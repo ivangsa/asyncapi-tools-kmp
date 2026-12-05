@@ -14,7 +14,8 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 ## Log
 - Phase 1 (M1.001–M1.017, M1.021–M1.027, M1.029) ported JS-shaped, then D20.
 - Phase 1b R.001–R.005 done (sealed MetaModel, typed CommonModel, interpreter on map-contract, Partials/Draft*/JsPropsObject deleted). Q14 (sparse tuple crash) fixed.
-- R.006–R.008 in progress (wt/r3).
+- R.006–R.008 done: jscompat trimmed, ProcessorOptions/ModelLogger (no global Logger), explicitApi. 352 tests.
+- In progress: M1.018–M1.019 (wt/m118), parser P.001–P.004 (wt/parser), in parallel.
 
 ## For the final report
 - OQ10 (jsTrim) open; OQ1–3, OQ5–7 open (non-blocking).
