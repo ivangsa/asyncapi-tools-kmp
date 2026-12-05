@@ -19,7 +19,7 @@ dependencies {
 ## Quick Start
 
 ```kotlin
-import io.zenwave360.asyncapi.AsyncApiParser
+import com.asyncapi.kmp.parser.AsyncApiParser
 
 val document = AsyncApiParser("asyncapi.yaml")
     .dereference()
