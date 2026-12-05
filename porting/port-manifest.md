@@ -58,7 +58,7 @@ Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/g
 | M1.024 | `helpers/ConstrainedTypes.ts` | 315 | - | - | M1.001, M1.005, M1.008, M1.022, M1.023 | todo |
 | M1.025 | `helpers/ConstrainHelpers.ts` | 132 | `test/helpers/ConstrainHelpers.spec.ts` | - | M1.001, M1.002, M1.005, M1.022, M1.023, M1.024 | todo |
 | M1.026 | `helpers/Splitter.ts` | 159 | `test/helpers/Splitter.spec.ts` | - | M1.002 | done |
-| M1.027 | `helpers/FilterHelpers.ts` | 43 | - | - | M1.005 | todo |
+| M1.027 | `helpers/FilterHelpers.ts` | 43 | - | - | M1.005 | done |
 | M1.028 | `helpers/PresetHelpers.ts` | 21 | - | - | M1.020 | todo |
 | M1.029 | `models/SimplificationOptions.ts` | 7 | - | - | - | done |
 
