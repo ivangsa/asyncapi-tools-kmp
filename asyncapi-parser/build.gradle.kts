@@ -9,7 +9,7 @@ kotlin {
         compilations["main"].packageJson {
             customField("name", "@asyncapi/parser-kmp")
             customField("description", "AsyncAPI Parser for Kotlin Multiplatform")
-            customField("license", "MIT")
+            customField("license", "Apache-2.0")
         }
     }
 

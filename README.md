@@ -25,7 +25,7 @@ gradle/libs.versions.toml shared version catalog
 
 ## Build
 
-JDK 17–21 (Gradle 8.10 does not run on JDK 25; see `.sdkmanrc`), Node.js 18+.
+JDK 17+ (see `.sdkmanrc`), Node.js 18+. Gradle 9.9, Kotlin 2.5.
 
 ```bash
 ./gradlew build                      # all modules
@@ -33,3 +33,7 @@ JDK 17–21 (Gradle 8.10 does not run on JDK 25; see `.sdkmanrc`), Node.js 18+.
 ```
 
 Versioning and releases: [RELEASING.md](RELEASING.md).
+
+## License
+
+[Apache-2.0](LICENSE)
