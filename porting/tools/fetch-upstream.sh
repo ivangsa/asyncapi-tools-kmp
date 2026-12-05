@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+# Fetch pinned upstream sources (read-only porting reference) into .upstream/ (gitignored).
+# Pins = what Modelina f8e205b actually runs (its package-lock.json), so the oracle matches.
+set -eu
+cd "$(dirname "$0")/../.."
+fetch() { # name repo ref
+  dir=".upstream/$1"
+  [ -d "$dir/.git" ] || git clone -q --filter=blob:none "$2" "$dir"
+  git -C "$dir" fetch -q --tags origin
+  git -C "$dir" -c advice.detachedHead=false checkout -q "$3"
+  echo "$1 @ $3 ($(git -C "$dir" rev-parse --short HEAD))"
+}
+fetch modelina              https://github.com/asyncapi/modelina.git              f8e205b
+fetch parser-js             https://github.com/asyncapi/parser-js.git             @asyncapi/parser@3.6.0
+fetch avro-schema-parser    https://github.com/asyncapi/avro-schema-parser.git    v3.0.24
+fetch openapi-schema-parser https://github.com/asyncapi/openapi-schema-parser.git v3.0.24

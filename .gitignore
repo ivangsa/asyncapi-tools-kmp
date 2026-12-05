@@ -8,3 +8,4 @@ local.properties
 .vscode/
 .DS_Store
 node_modules/
+.upstream/
