@@ -1,0 +1,220 @@
+# Core design under D20 (proposal)
+
+Status: proposal, design only. Scope: phase-1 core (`metamodel`, `interpreter`, `input`, `split`, `constrain`, `render`, `util`, `jscompat`).
+Basis: current Kotlin on `main` @ bebda30 (~4.7k main / ~5.7k test lines) and upstream `f8e205b`.
+Rule kept throughout: generated text byte-identical (D10/D19); everything else is free (D20).
+
+## 1. Input schema representation
+
+**Recommendation: no schema classes.** Delete `Draft4/6/7Schema` (and do not port `AsyncapiV2Schema`, `OpenapiV3Schema`, `SwaggerV2Schema`). The interpreter reads map-contract values directly: a schema is `Map<String, Any?>` or `Boolean`.
+
+Why the classes exist upstream, and what replaces them:
+| upstream use | replacement |
+|---|---|
+| `X.toSchema(input)` deep copy (identity-preserving) before interpreting | processors that annotate (`x-modelgen-inferred-name`, re-linked `allOf`/`oneOf`) build an identity-preserving `MutableMap` copy (`copySchemaGraph`, `util`); never mutate the caller's map |
+| `instanceof Draft4Schema` (const ignored), `instanceof Draft4/6Schema` (if/then/else ignored) | `SchemaDialect` of the run |
+| `instanceof AsyncapiV2/SwaggerV2/OpenapiV3Schema` (discriminator, const→enum) | `SchemaDialect` of the run |
+| typed TS fields | small internal read view (extension properties) |
+
+All nodes of one run have the same class upstream (toSchema converts the whole tree), so a per-run dialect is exact. Plain objects (tests, direct callers) match no `instanceof`: that is `DRAFT7`.
+
+```kotlin
+internal enum class SchemaDialect(val hasConst: Boolean, val hasIfThenElse: Boolean, val discriminator: Discriminator) {
+    DRAFT4(false, false, NONE), DRAFT6(true, false, NONE), DRAFT7(true, true, NONE),
+    ASYNCAPI(true, true, STRING), SWAGGER2(true, true, STRING), OPENAPI3(true, true, PROPERTY_NAME),
+}
+internal typealias Schema = Map<String, Any?>            // a schema value is Schema | Boolean
+internal val Schema.allOf: List<Any?>? get() = this["allOf"] as? List<Any?>
+internal val Schema.properties: Map<String, Any?>? get() = this["properties"] as? Map<String, Any?>
+internal fun Schema.string(key: String): String? = this[key] as? String
+// ~30 one-liners; wrong JSON type (e.g. `properties: null`) reads as absent ⇒ Q4 disappears.
+```
+Notes: `reflectSchemaNames` upstream runs on the raw input before `toSchema`, so its `instanceof Draft4/6` never matches: it always walks draft-6/7 keywords. Keep that (comment, no quirk). `originalInput` everywhere = the map-contract node (or the processor's copy), exactly what presets read upstream.
+
+## 2. CommonModel and interpreter
+
+`CommonModel` becomes an internal typed class (graph node: no data class, identity only, rule 7):
+```kotlin
+internal class CommonModel {
+    var id: String? = null                     // $id
+    var type: TypeSpec? = null                 // keeps upstream string | string[] shape (observable: isNullable, any-type checks in CommonModelToMetaModel)
+    var enum: MutableList<Any?>? = null
+    var const: ConstValue? = null              // ConstValue(value: Any?): distinguishes absent from JSON null
+    var discriminator: String? = null
+    var items: Items? = null                   // sealed: Items.Single(model) | Items.Tuple(MutableList<CommonModel>)
+    var properties: MutableMap<String, CommonModel>? = null
+    var additionalProperties: CommonModel? = null
+    var patternProperties: MutableMap<String, CommonModel>? = null
+    var additionalItems: CommonModel? = null
+    var required: MutableList<String>? = null
+    var union: MutableList<CommonModel>? = null
+    var extend: MutableList<CommonModel>? = null
+    var format: String? = null
+    var originalInput: Any? = null             // Schema | Boolean
+    fun deepCopy(): CommonModel                // was toCommonModel(model); identity-preserving
+    // addTypes/removeType/setType, addItem/addItemTuple/addItemUnion, addEnum/removeEnum,
+    // addProperty/addAdditionalProperty/addPatternProperty/addAdditionalItems, addExtendedModel, isRequired
+}
+internal sealed interface TypeSpec { class One(val name: String); class Many(val names: MutableList<String>) }
+```
+- Mutable on purpose: the interpreter builds it incrementally and merges in place.
+- Nullable collections keep JS "undefined vs empty" (`{}`/`[]` are truthy in JS, so upstream `!x` is `x == null` here).
+- **Sharing is preserved, not fixed:** `mergeTo.properties = mergeFrom.properties`, `mergeTo.type = mergeFrom.type` then in-place `push` alias lists/maps between models upstream; this can change output, so merge keeps the same assignments. Values read from input are copied (input may be immutable; upstream never mutates input-aliased lists in place).
+- Merge (`mergeCommonModels`, companion → top-level internal `merge(to, from, originalInput, options)`) keeps the algorithm and order; quirks stay fixed: Q4 (gone, view), Q9 (`TypeSpec.contains` = equality), Q12 (const copied verbatim; `deepCopy` never descends into `const`/`enum`/`originalInput`), Q13 (`const` merge = `to.const ?: from.const`, property re-apply when `from.const != null`). Enum/required dedup uses `jsonValueEquals` (numbers by value, `1L == 1.0`; containers by identity) because JS dedups `1`/`1.0` and that shows in enums.
+- `MergingOptions(constrictModels: Boolean = true)`.
+
+**Interpreter structure**
+```kotlin
+internal class Interpreter(private val dialect: SchemaDialect = SchemaDialect.DRAFT7) {
+    private var anonymCounter = 1
+    private val seen = IdentityMap<Schema, CommonModel>(); private var seenTrue: CommonModel? = null
+    fun interpret(schema: Any?, ctx: InterpretContext = InterpretContext()): CommonModel?
+    fun interpretAndCombine(schema: Any?, into: CommonModel, rootSchema: Any?, ctx: InterpretContext, merging: MergingOptions = MergingOptions())
+    fun discriminatorProperty(schema: Any?): String?      // from dialect
+}
+internal data class InterpretContext(                       // per call; keywords derive copies (not: allowInheritance=false; properties: discriminator)
+    val allowInheritance: Boolean = false, val ignoreAdditionalProperties: Boolean = false,
+    val ignoreAdditionalItems: Boolean = false, val discriminator: String? = null, val disableCache: Boolean = false,
+)
+// interpreter/AllOf.kt etc.: internal fun Interpreter.interpretAllOf(schema: Schema, model: CommonModel, ctx: InterpretContext)
+```
+- Keyword functions = private/internal extension functions, one file per upstream keyword file, called in upstream order from `interpretSchemaObject`. No `InterpreterFunctions` table, no `open` methods.
+- Truthiness sites become explicit, per-site, value-domain-aware Kotlin: e.g. `interpretName` = `title.nonEmpty() ?: id.nonEmpty() ?: inferredName.nonEmpty()`; `format` set only if non-empty. Where upstream truthiness is a bug that shows in output (e.g. `CommonModelToMetaModel.ts:29` `if (commonModel.const)` drops `0/false/""`), log a quirk (D19) instead.
+- **Tests replace jest module mocks with behavior:** feed a schema map to a real `Interpreter`, assert the resulting `CommonModel` (or, from M1.018 on, the `MetaModel`). "Was keyword X called with options Y" becomes "the observable result of Y" (e.g. discriminator ⇒ property const becomes enum). No mocking seam in production code.
+
+## 3. MetaModel / ConstrainedMetaModel
+
+- `sealed class MetaModel(var name: String, val originalInput: Any?, val options: MetaModelOptions)` with final subclasses `AnyModel, FloatModel, IntegerModel, StringModel, BooleanModel, ReferenceModel, ObjectModel, ArrayModel, TupleModel, UnionModel, EnumModel, DictionaryModel`. Exhaustive `when` everywhere (constrain, split, type mapping).
+- `sealed class ConstrainedMetaModel(...)` is a **separate hierarchy** (not a subclass of `MetaModel`): fields `name`, `originalInput`, `type: String`, `options: ConstrainedMetaModelOptions`. This removes the "TS narrows `const`/`discriminator`/`extend`" casts: each hierarchy has its own option types.
+```kotlin
+class MetaModelOptions(var const: ConstOption? = null, var discriminator: DiscriminatorOption? = null,
+    var isNullable: Boolean = false, var format: String? = null, var extend: MutableList<MetaModel>? = null, var isExtended: Boolean = false)
+class ConstrainedMetaModelOptions(var const: ConstrainedConst? = null /* originalInput + value */,
+    var discriminator: ConstrainedDiscriminator? = null /* name + type */, var isNullable: Boolean = false, var format: String? = null,
+    var extend: MutableList<ConstrainedMetaModel>? = null, var isExtended: Boolean = false,
+    var parents: MutableList<ConstrainedMetaModel>? = null, var implementedBy: MutableList<ConstrainedMetaModel>? = null)
+```
+- `isNullable` default `false` (upstream readers only use truthiness or `=== true`; verified for all generators). Same for `isExtended`.
+- Option classes are plain mutable classes (not data classes: they hold graph refs). `DictionaryModel.serializationType: DictionarySerialization { NORMAL, UNWRAP }`.
+- `getNearestDependencies(visited: IdentitySet<ConstrainedMetaModel> = IdentitySet())` (Q5 fix becomes trivially natural; no `mergePartialAndDefault`). `containsPropertyType<T>()` inline reified.
+- Presets read `originalInput` through a public helper `fun Any?.field(key: String): Any?` (null-safe map lookup), not casts.
+
+## 4. Options and presets
+
+- Delete `Partials.kt`/`DeepPartial`. Options = immutable `data class`es with defaults; nested defaults = nested data classes with defaults; override with named args / `copy`. Upstream array-concat in `mergePartialAndDefault` only hits `presets` (default empty), so concat semantics are irrelevant.
+- Common generator options = interface implemented by each language's data class:
+```kotlin
+interface CommonGeneratorOptions<P : Any, DM : DependencyManager> {
+    val indentation: Indentation              // data class Indentation(val type = SPACES, val size = 2)
+    val defaultPreset: P
+    val presets: List<P>
+    val processorOptions: ProcessorOptions
+    val dependencyManager: (() -> DM)?        // null = language default factory (built from these options); share one instance via { shared }
+}
+data class TypeScriptOptions(
+    override val indentation: Indentation = Indentation(), override val presets: List<TypeScriptPreset> = emptyList(), ...,
+    val modelType: TsModelType = TsModelType.CLASS, val enumType: TsEnumType = TsEnumType.ENUM, ...,
+    val typeMapping: TypeMapping<TypeScriptOptions, TsDependencyManager> = TypeScriptDefaultTypeMapping,
+    val constraints: Constraints<TypeScriptOptions> = TypeScriptDefaultConstraints,
+) : CommonGeneratorOptions<TypeScriptPreset, TsDependencyManager>
+```
+  String unions (`'class' | 'interface'`) → enums. `Constraints`/`TypeMapping` become `data class`es of function values (partial override = `TypeScriptDefaultConstraints.copy(modelName = ...)`). Upstream's internal per-call `{ dependencyManager } as DeepPartial<Options>` becomes an explicit internal parameter of `render(...)`/`constrain(...)`.
+- **Presets (D9, callbacks, sync D8):** per language a data class of optional hook groups, hooks = `fun interface`s returning `String`:
+```kotlin
+fun interface PresetHook<A> { fun render(args: A): String }
+class ClassPresetArgs(val model: ConstrainedObjectModel, val inputModel: InputMetaModel, val renderer: TsClassRenderer, val content: String)
+data class TsClassPreset(val self: PresetHook<ClassPresetArgs>? = null, val ctor: ..., val property: PresetHook<ClassPropertyArgs>? = null, ...)
+data class TypeScriptPreset(val `class`: TsClassPreset? = null, val `interface`: ..., val enum: ..., val type: ...)
+```
+  Chaining identical to `AbstractRenderer.runPreset`: default preset first, then `presets` in order, each gets the previous `content`.
+  **Preset options:** `PresetWithOptions`/`isPresetWithOptions` (`utils/guards.ts`) are dropped; presets with options are factory functions capturing typed options (`typeScriptCommonPreset(TsCommonPresetOptions(marshalling = true))`). Hooks of the default preset read generator options via `renderer.options`. (Amends D9's "same args"; the JS facade maps `{preset, options}` to the factory.)
+- **Processor options (closes OQ14):** composition, flattened for the user:
+```kotlin
+data class ProcessorOptions(val jsonSchema: JsonSchemaOptions = JsonSchemaOptions(), val openapi: OpenApiOptions = OpenApiOptions())
+data class JsonSchemaOptions(val allowInheritance: Boolean = false, val ignoreAdditionalProperties: Boolean = false,
+    val ignoreAdditionalItems: Boolean = false, val interpretSingleEnumAsConst: Boolean = false,
+    val propertyNameForAdditionalProperties: String = "additionalProperties")
+```
+  Deprecated `interpreter` field dropped (no compat, D20). `discriminator`/`disableCache` are internal (`InterpretContext`). `jsonSchema` applies to every processor (upstream: AsyncAPI/OpenAPI also call `convertSchemaToMetaModel`).
+- **Sync vs suspend (D8):** `InputProcessor.process(input, options): InputMetaModel` is sync. JSON Schema path: `reflectSchemaNames` → (deref) → interpret. Sync `process` on JSON Schema containing a `$ref` string throws `UnresolvedRefException` with a pointer to the async entry. Async entry: `suspend fun JsonSchemaInputProcessor.processResolvingRefs(input, options): InputMetaModel` (reflect → `SchemaDereferencer` → same sync tail). Generators accept `Any?` or `InputMetaModel`, so the user chains `generate(processResolvingRefs(...))`; convenience `suspend fun AbstractGenerator.generateResolvingRefs(input)`. Java blocking / JS Promise wrappers in phase 6.
+
+## 5. Logger, FormatHelpers, constraints, Splitter, DependencyManager
+
+- **Logger (D18 relaxed):** keep global `Logger` with `Logger.setLogger(ModelLogger?)`; same levels and message texts. `interface ModelLogger { fun debug(message: String, vararg context: Any?) {} ... }` (defaults no-op; `message: String`, not `Any?`). Call sites build messages with Kotlin templates; Q10 stays fixed.
+- **FormatHelpers:** keep as public `object` (presets/users call it); internals keep `jsSplit`/`jsCodePoints` (they shape generated names). Q2/Q3 stay fixed. `IndentationTypes` enum kept.
+- **Constraints/constrainers:** keep algorithms (`constrainMetaModel`, `applyTypesAndConst`, cyclic handling). Public constraint helpers get Kotlin names (`NO_NUMBER_START_CHAR` → `noNumberStartChar`, `NO_DUPLICATE_PROPERTIES` → `noDuplicateProperties`, ...); contexts stay classes. `ApplyingTypesOptions.safeTypes: List<KClass<*>>` → `(ConstrainedMetaModel) -> Boolean`. Log-message `templateString` keeps `jsToString` (message text only, cheap).
+- **Splitter:** keep; `SplitOptions` → data class with `Boolean = false` fields.
+- **DependencyManager:** keep `open class AbstractDependencyManager(val dependencies: MutableList<String> = mutableListOf())`; `renderJavaScriptDependency`, `makeUnique` (identity) unchanged.
+- `OutputModel`, `RenderOutput`, `InputMetaModel`: plain classes; drop `ToOutputModelArg`/`toOutputModel` (constructor). `InputMetaModel.models: MutableMap<String, MetaModel>` insertion-ordered (model order is part of the golden).
+
+## 6. jscompat
+
+| keep (shows in generated text) | delete |
+|---|---|
+| `ChangeCase` (all), `jsonStringify`, `jsNumberToString` | `JsOperators.kt`: `jsTruthy`, `jsOr`, `jsStrictEquals`, `jsIncludes`, `jsUnique` |
+| `jsSplit`, `jsCodePoints` (FormatHelpers naming) | `JsPropsObject.kt` (`props`, `jsProp`, `jsGet`, `jsHas`, `objectEntries`, `isJsObject`, `internalToSchema`) |
+| `jsToString` (`${value}` of enum/const values in constrainers) | `util/Partials.kt` |
+| `jsonValueEquals` (renamed `jsSameValueZero`; enum/const dedup and comparison) | `interpreter.spreadObject` (→ `toMap()`), `jsArraySet` |
+
+Rule for agents unchanged (CLAUDE.md rule 6): a new helper needs a spec/golden on generated output.
+
+## 7. Public API surface
+
+```kotlin
+val gen = TypeScriptGenerator(TypeScriptOptions(modelType = TsModelType.INTERFACE, presets = listOf(typeScriptDescriptionPreset())))
+val models: List<OutputModel> = gen.generate(resolvedMap)                         // AsyncAPI/OpenAPI/Swagger/JSON Schema w/o $ref
+val files = gen.generateCompleteModels(resolvedMap, TsCompleteModelOptions(exportType = TsExportType.NAMED))
+val input = JsonSchemaInputProcessor().processResolvingRefs(rawSchema)             // suspend, D5/D8
+val more = gen.generate(input)
+Logger.setLogger(myLogger)
+```
+- **Public:** generators, their options/enums/preset types/hook args/renderers (presets receive them), built-in preset factories, `OutputModel`, `RenderOutput`, `InputMetaModel`, `MetaModel`/`ConstrainedMetaModel` hierarchies + options, `Constraints`/`TypeMapping` + contexts + constraint helpers, `FormatHelpers`, `IndentationTypes`, `ProcessorOptions`/`JsonSchemaOptions`/processors, `Logger`/`ModelLogger`, `AbstractDependencyManager` + language managers.
+- **Internal:** `CommonModel`, interpreter, `SchemaDialect`, schema view, `CommonModelToMetaModel`, splitter, `constrainMetaModel`/`applyTypesAndConst`, `jscompat`, `IdentityMap/Set`, `copySchemaGraph`.
+- Turn on `explicitApi()` for `asyncapi-modelina` in the last migration step; tests use `internal` freely (same module).
+
+## 8. Test strategy
+
+| file(s) | fate |
+|---|---|
+| `jscompat/*Test`, `util/FormatHelpersTest`, `util/IdentityTest`, `constrain/ConstraintsTest`, `constrain/TypeHelpersTest`, `render/DependencyHelpersTest`, `metamodel/RenderOutputTest`, `testing/SnapshotsTest` | survive (renames only) |
+| `constrain/ConstrainHelpersTest`, `metamodel/ConstrainedMetaModelTest`, `split/SplitterTest`, `metamodel/OutputModelTest`, `util/LoggingInterfaceTest`, `interpreter/UtilsTest`, `testing/TestConstrainer` | adapt to new constructors/options; same assertions |
+| `metamodel/CommonModelTest` (100 tests) | rewrite against typed API; keep merge/add*/type behaviors; drop prop-bag/`toCommonModel`-of-plain-map tests |
+| `interpreter/Interpret*Test` (16 files, ~90 tests), `InterpreterTest` | rewrite as behavior tests (schema in → model out); drop pure call-recording tests (dispatch order, "interpret called with options X") where no observable result exists; list dropped per commit |
+| `interpreter/IntepreterTest` (CommonModel snapshot) | drop (internal-structure snapshot, D20); replaced by explicit asserts |
+| `metamodel/Draft4/6/7SchemaTest`, `util/PartialsTest` | drop (code deleted); Q4 → view test "non-object `properties` ignored" |
+| `interpreter/InterpreterMocks.kt`, `metamodel/CommonModelJs.kt` (`JsView`) | delete |
+| `testing/JestMatchers.kt` | keep `MockFn`/`MockLogger` (Logger and TestConstrainer specs still record calls); delete `jestEquals`/`JsPrettyObject` glue once unused |
+| `testing/PrettyFormat.kt` | keep, reduced to strings/plain values (`.snap` entries of generated code are pretty-formatted strings) |
+
+Safety net during the refactor: step R3 below writes the behavior tests against the **current** implementation first, so the rewrite is verified by tests that already pass. From M1.018 on, `CommonModelToMetaModel` and JSON Schema processor specs plus oracle JSON-Schema cases (golden = TS output, usable from M2.001) are the real parity check.
+
+## 9. Migration plan
+
+Manifest: add section "Phase 1b: D20 core refactor" (R.001–R.008); M1.004 → `dropped (D20)`; M1.011–M1.013 → `dropped (D20)`.
+
+| step | commit | content | size (±lines) |
+|---|---|---|---|
+| R.001 | `refactor(R.001): drop Partials` | `getNearestDependencies(visited)`, delete `Partials.kt` + test | −200 |
+| R.002 | `refactor(R.002): sealed MetaModel hierarchies` | sealed `MetaModel`/`ConstrainedMetaModel`, split option types, `isNullable=false`, enums; adapt constrain/split/render + tests | ~800 touched |
+| R.003 | `test(R.003): behavioral interpreter specs` | new behavior tests on current code via a tiny test accessor; delete mock-based duplicates | +900 / −1100 |
+| R.004 | `refactor(R.004): typed CommonModel` | typed fields, `TypeSpec`, `Items`, `ConstValue`, merge; interpreter adapted mechanically; rewrite `CommonModelTest` | ~1800 touched |
+| R.005 | `refactor(R.005): interpreter on map-contract schemas` | schema view, `SchemaDialect`, `InterpretContext`, extension keyword fns; delete `Draft*Schema`, `JsPropsObject`, `InterpreterFunctions` | −700 net |
+| R.006 | `refactor(R.006): trim jscompat` | delete `JsOperators`, rename `jsonValueEquals`; remove test JS glue | −250 |
+| R.007 | `refactor(R.007): options, logger, naming` | `ProcessorOptions`/`JsonSchemaOptions` (closes OQ14), `ModelLogger`, constraint helper names, `SplitOptions` | ~400 touched |
+| R.008 | `build(R.008): explicitApi + docs` | visibility pass; CLAUDE.md test helpers, quirks Q4/Q11 rows (obsolete), GLOSSARY unchanged | small |
+
+Net: main ~4.7k → ~3.7k, tests ~5.7k → ~4.5k. Roughly 3–4 agent-days; each step green on JVM+JS.
+
+Impact on remaining tasks:
+- **M1.018** (`CommonModelToMetaModel` + `JsonSchemaInputProcessor`): written directly on typed `CommonModel` and sealed `MetaModel`; processor = dialect from `$schema`, `reflectSchemaNames` on a copy, sync/suspend split as in §4; log `if (commonModel.const)` falsy drop as a new quirk. Split into M1.018a (converter) and M1.018b (processor) if large.
+- **M1.019** `InputProcessor`: ordered list of processors (`asyncapi`, `swagger`, `openapi`, `avro` opt-in, JSON Schema default); constructor-injectable list replaces `setProcessor`.
+- **M1.020** `AbstractGenerator`/`AbstractRenderer`/`Preset`: per §4; `utils/guards.ts` dropped. Generation stays sync.
+- **M1.028** `PresetHelpers.hasPreset`: unused in upstream `src`; with typed lists it is `presets.any { it === p }` → `dropped (D20)`.
+- **Phase 2 (TypeScript)** and later generators: options/presets per §4 from the start; specs build data classes instead of partial objects; snapshot of generated code unchanged. Phase 3 processors produce copies + `SchemaDialect` instead of schema classes (no `AsyncapiV2Schema`/`OpenapiV3Schema`/`SwaggerV2Schema` tasks).
+
+## Owner questions
+
+1. **Third-party generators:** keep `AbstractGenerator`, renderers, `constrainMetaModel`, `split` public so users can write their own output language (upstream allows), or built-in languages only (all of that `internal`, smaller API)? Proposal assumes renderers public (presets need them) but the generator SPI internal.
+2. **Preset options:** OK to amend D9 so presets with options are factory functions capturing typed options (no `PresetWithOptions`, no `options` hook arg)? JS facade still accepts `{preset, options}`.
+3. **Logger:** keep global `Logger` (D18), or move it into generator options (no global mutable state, thread-safe on JVM)?
+4. **Timing:** run R.001–R.008 before M1.018 (recommended: M1.018–M1.020 are ~2.2k upstream lines that would otherwise be written against the JS-shaped core), or finish phase 1 first?
