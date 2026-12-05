@@ -111,9 +111,9 @@ public object FormatHelpers {
     ): String {
         val separator = options?.separator ?: ""
         val sb = StringBuilder()
-        // `[...string]` iterates code points, but `i` is compared with the UTF-16 `string.length`.
-        // QUIRK Q2: with astral chars before the end, a trailing separator is appended after the last replacement.
-        jsCodePoints(string).forEachIndexed { i, c ->
+        // QUIRK Q2 (fixed): upstream compares code-point index with UTF-16 `string.length` ⇒ trailing separator after astral chars.
+        val codePoints = jsCodePoints(string)
+        codePoints.forEachIndexed { i, c ->
             if (options?.exclude?.contains(c) == true) {
                 sb.append(c)
                 return@forEachIndexed
@@ -126,7 +126,7 @@ public object FormatHelpers {
             val sum = sb.toString()
             sb.append(if (sum.endsWith(separator) || sum.isEmpty()) "" else separator)
                 .append(replacement)
-                .append(if (i == string.length - 1) "" else separator)
+                .append(if (i == codePoints.size - 1) "" else separator)
         }
         return sb.toString()
     }
@@ -150,11 +150,11 @@ public object FormatHelpers {
         // if the content includes new lines ensure that they have the added indentation as well.
         if (content.contains("\n")) {
             val newLineArray = content.split("\n")
-            // QUIRK Q3: `accumulator === ''` check drops leading blank lines.
-            return newLineArray.fold("") { accumulator, value ->
+            // QUIRK Q3 (fixed): upstream checks `accumulator === ''` ⇒ leading blank lines dropped.
+            return newLineArray.foldIndexed("") { index, accumulator, value ->
                 // NOTE: Kotlin trim() vs JS trim() whitespace sets differ (U+001C..U+001F, U+FEFF); D15.
                 val newValue = if (value.trim() == "") value else "${getIndentation(size, type)}$value"
-                if (accumulator == "") newValue else "$accumulator\n$newValue"
+                if (index == 0) newValue else "$accumulator\n$newValue"
             }
         }
         return "${getIndentation(size, type)}$content"

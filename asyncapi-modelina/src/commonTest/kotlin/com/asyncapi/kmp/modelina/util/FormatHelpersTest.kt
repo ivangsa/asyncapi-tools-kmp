@@ -113,4 +113,18 @@ class FormatHelpersTest {
         )
         assertEquals("{?_", content)
     }
+
+    // QUIRK Q2 (fixed): upstream appends a trailing separator after astral chars ("😀_space_").
+    @Test
+    fun `should not append separator after last replacement with astral chars`() {
+        val content = FormatHelpers.replaceSpecialCharacters("😀 ", ReplaceSpecialCharactersOptions(separator = "_"))
+        assertEquals("😀_space", content)
+    }
+
+    // QUIRK Q3 (fixed): upstream drops leading blank lines ("\n\nfoo" -> "  foo").
+    @Test
+    fun `should keep leading blank lines when indenting`() {
+        assertEquals("\n\n  foo\n\n  bar", FormatHelpers.indent("\n\nfoo\n\nbar", 2))
+        assertEquals("\n  foo", FormatHelpers.indent("\nfoo", 2))
+    }
 }

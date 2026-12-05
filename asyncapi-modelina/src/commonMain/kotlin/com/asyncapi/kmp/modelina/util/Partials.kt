@@ -9,23 +9,12 @@ package com.asyncapi.kmp.modelina.util
  * Kotlin: Map/List/primitives/functions are not class instances; any other object is.
  */
 private fun isClass(obj: Any?): Boolean {
-    // QUIRK Q6 upstream reads `obj.constructor` unguarded: TypeError on null/undefined partial values.
-    if (obj == null) throw IllegalArgumentException("Cannot read properties of null (reading 'constructor')")
+    // QUIRK Q6 (fixed): upstream reads `obj.constructor` unguarded ⇒ TypeError on null/undefined partial values.
     return when (obj) {
+        null -> false
         is Map<*, *>, is List<*>, is String, is Number, is Boolean, is Function<*> -> false
         else -> true
     }
-}
-
-/** JS truthiness of `if (prop)`. */
-private fun isTruthy(value: Any?): Boolean = when (value) {
-    null -> false
-    is Boolean -> value
-    is String -> value.isNotEmpty()
-    is Double -> !(value == 0.0 || value.isNaN())
-    is Float -> !(value == 0.0f || value.isNaN())
-    is Number -> value.toLong() != 0L
-    else -> true
 }
 
 /** `Object.assign({}, value)` for the supported value model. */
@@ -62,8 +51,9 @@ internal fun mergePartialAndDefault(
 
     // deep merge the object into the target object
     for ((propName, prop) in customOptional) {
-        // typeof prop === 'object' (null included) && target[propName] !== undefined
-        val isObjectOrClass = (prop == null || (prop !is String && prop !is Number && prop !is Boolean && prop !is Function<*>)) &&
+        // typeof prop === 'object' && prop !== null && target[propName] !== undefined
+        // QUIRK Q6 (fixed): null excluded, so an explicit null overrides the default (upstream: TypeError).
+        val isObjectOrClass = prop != null && prop !is String && prop !is Number && prop !is Boolean && prop !is Function<*> &&
             target.containsKey(propName)
         val isRegularObject = !isClass(prop)
         val isArray = prop is List<*>
@@ -76,8 +66,9 @@ internal fun mergePartialAndDefault(
             }
         } else if (isObjectOrClass && isRegularObject) {
             target[propName] = mergePartialAndDefault(assignToNewObject(target[propName]), prop as Map<String, Any?>)
-        } else if (isTruthy(prop)) {
-            // QUIRK Q7 falsy partial values (false, 0, "") never override the default.
+        } else {
+            // QUIRK Q7 (fixed): upstream `else if (prop)` ⇒ falsy partial values (false, 0, "") never override the default.
+            // Ours: `prop !== undefined`; every map entry is defined (absent key = undefined).
             target[propName] = prop
         }
     }
