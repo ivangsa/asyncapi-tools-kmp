@@ -59,7 +59,7 @@ internal fun interpretOneOfWithAllOf(
         }
 
         interpreter.interpretAndCombineSchema(oneOfSchema, allOfModel, firstAllOfSchema, options)
-        allOfModel.`$id` = oneOfModel.`$id`
+        allOfModel.id = oneOfModel.id
 
         model.addItemUnion(allOfModel)
     }

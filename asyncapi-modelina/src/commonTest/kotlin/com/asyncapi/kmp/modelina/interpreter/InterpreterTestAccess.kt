@@ -1,6 +1,8 @@
 package com.asyncapi.kmp.modelina.interpreter
 
 import com.asyncapi.kmp.modelina.metamodel.CommonModel
+import com.asyncapi.kmp.modelina.metamodel.Items
+import com.asyncapi.kmp.modelina.metamodel.TypeSpec
 
 // Test access to the interpreter and CommonModel (R.003). Behavior specs read models only through this
 // file, so internal redesigns (typed CommonModel R.004, InterpretContext R.005) only change this file.
@@ -37,11 +39,14 @@ internal fun combineSchema(schema: Any?, model: CommonModel, rootSchema: Any?, i
 internal fun emptyModel(): CommonModel = CommonModel()
 
 /** `type` with its upstream shape: `String`, `List<String>` or `null`. */
-internal val CommonModel.typeValue: Any? get() = type
-internal val CommonModel.id: String? get() = `$id`
+internal val CommonModel.typeValue: Any? get() = when (val t = type) {
+    null -> null
+    is TypeSpec.One -> t.name
+    is TypeSpec.Many -> t.names
+}
 internal val CommonModel.enumValues: List<Any?>? get() = enum
-internal val CommonModel.hasConst: Boolean get() = has("const")
-internal val CommonModel.constValue: Any? get() = const
+internal val CommonModel.hasConst: Boolean get() = const != null
+internal val CommonModel.constValue: Any? get() = const?.value
 internal val CommonModel.requiredNames: List<String>? get() = required
 internal val CommonModel.formatValue: String? get() = format
 internal val CommonModel.discriminatorName: String? get() = discriminator
@@ -54,11 +59,10 @@ internal val CommonModel.additionalPropertiesModel: CommonModel? get() = additio
 internal val CommonModel.additionalItemsModel: CommonModel? get() = additionalItems
 
 /** `items` when it is a single model. */
-internal val CommonModel.itemModel: CommonModel? get() = items as? CommonModel
+internal val CommonModel.itemModel: CommonModel? get() = (items as? Items.Single)?.model
 
 /** `items` when it is a tuple. */
-@Suppress("UNCHECKED_CAST")
-internal val CommonModel.tupleModels: List<CommonModel>? get() = items as? List<CommonModel>
+internal val CommonModel.tupleModels: List<CommonModel>? get() = (items as? Items.Tuple)?.models
 internal val CommonModel.unionModels: List<CommonModel>? get() = union
 internal val CommonModel.extendModels: List<CommonModel>? get() = extend
 

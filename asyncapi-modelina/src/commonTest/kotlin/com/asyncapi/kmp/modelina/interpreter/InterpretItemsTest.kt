@@ -52,7 +52,12 @@ class InterpretItemsTest {
         assertEquals("array", model.typeValue)
     }
 
-    // `items: [false, {...}]` (hole in tuple): OQ15.
+    @Test
+    fun `multiple item schemas should fill gaps left by false item schemas`() {
+        // QUIRK Q14 (fixed): upstream leaves a hole (sparse array) and crashes in CommonModelToMetaModel
+        val model = assertNotNull(interpretSchema(obj("items" to arr(false, obj("type" to "string"), false))))
+        assertEquals(listOf<Any?>(ALL_TYPES, "string"), model.tupleModels?.map { it.typeValue })
+    }
 
     @Test
     fun `should merge items from allOf`() {

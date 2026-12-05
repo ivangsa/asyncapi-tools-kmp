@@ -71,7 +71,7 @@ See `porting/core-design.md` §9. Sequential; each = one commit, green build.
 | R.001 | drop Partials | done |
 | R.002 | sealed MetaModel / ConstrainedMetaModel hierarchies | done |
 | R.003 | behavioral interpreter specs (safety net) | done |
-| R.004 | typed CommonModel | todo |
+| R.004 | typed CommonModel | done |
 | R.005 | interpreter on map-contract schemas; delete Draft*Schema, JsPropsObject | todo |
 | R.006 | trim jscompat | todo |
 | R.007 | options, logger in options, naming (closes OQ14) | todo |

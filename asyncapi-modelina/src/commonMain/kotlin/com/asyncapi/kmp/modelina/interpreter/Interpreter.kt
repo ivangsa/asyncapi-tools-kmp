@@ -1,10 +1,9 @@
 package com.asyncapi.kmp.modelina.interpreter
 
-import com.asyncapi.kmp.modelina.jscompat.jsOr
-import com.asyncapi.kmp.modelina.jscompat.jsTruthy
 import com.asyncapi.kmp.modelina.metamodel.CommonModel
 import com.asyncapi.kmp.modelina.metamodel.MergingOptions
-import com.asyncapi.kmp.modelina.metamodel.defaultMergingOptions
+import com.asyncapi.kmp.modelina.metamodel.ALL_JSON_TYPES
+import com.asyncapi.kmp.modelina.metamodel.mergeCommonModels
 import com.asyncapi.kmp.modelina.metamodel.isJsObject
 import com.asyncapi.kmp.modelina.metamodel.jsGet
 import com.asyncapi.kmp.modelina.metamodel.jsHas
@@ -74,7 +73,7 @@ internal class InterpreterFunctions(
     val interpretNot: KeywordInterpreter = ::interpretNot,
     val mergeCommonModels: (CommonModel?, CommonModel, Any?, IdentityMap<CommonModel, CommonModel>, MergingOptions) -> CommonModel =
         { mergeTo, mergeFrom, originalInput, alreadyIterated, options ->
-            CommonModel.mergeCommonModels(mergeTo, mergeFrom, originalInput, alreadyIterated, options)
+            mergeCommonModels(mergeTo, mergeFrom, originalInput, options, alreadyIterated)
         },
 ) {
     companion object {
@@ -156,7 +155,7 @@ internal open class Interpreter internal constructor(private val functions: Inte
         interpreterOptions: InterpreterOptions = defaultInterpreterOptions,
     ) {
         if (schema == true) {
-            model.setType(mutableListOf("object", "string", "number", "array", "boolean", "null", "integer"))
+            model.setType(ALL_JSON_TYPES.toMutableList())
         } else if (isJsObject(schema)) {
             this.interpretSchemaObject(model, schema!!, interpreterOptions)
         }
@@ -167,16 +166,19 @@ internal open class Interpreter internal constructor(private val functions: Inte
         schema: Any,
         interpreterOptions: InterpreterOptions = defaultInterpreterOptions,
     ) {
-        jsGet(schema, "type")?.let { model.addTypes(it) }
+        when (val type = jsGet(schema, "type")) {
+            is String -> model.addTypes(type)
+            is List<*> -> model.addTypes(type.filterIsInstance<String>())
+        }
         // Handle nullable property from OpenAPI 3.0.x schemas
         if (jsHas(schema, "nullable") && jsGet(schema, "nullable") == true) {
             model.addTypes("null")
         }
-        // kept by reference, like upstream
-        jsGet(schema, "required")?.let { model["required"] = it }
+        // copied (upstream keeps the input list by reference but never mutates it)
+        (jsGet(schema, "required") as? List<*>)?.let { model.required = it.filterIsInstance<String>().toMutableList() }
         val format = jsGet(schema, "format")
-        if (jsTruthy(format)) {
-            model["format"] = format
+        if (format is String && format.isNotEmpty()) {
+            model.format = format
         }
 
         with(functions) {
@@ -199,7 +201,7 @@ internal open class Interpreter internal constructor(private val functions: Inte
         }
 
         //All schemas MUST have ids as we do not know how it will be generated and when it will be needed
-        model.`$id` = jsOr(functions.interpretName(schema)) { "anonymSchema${this.anonymCounter++}" } as String
+        model.id = functions.interpretName(schema)?.takeIf { it.isNotEmpty() } ?: "anonymSchema${this.anonymCounter++}"
     }
 
     /**
@@ -215,7 +217,7 @@ internal open class Interpreter internal constructor(private val functions: Inte
         currentModel: CommonModel,
         rootSchema: Any?,
         interpreterOptions: InterpreterOptions = defaultInterpreterOptions,
-        mergingOptions: MergingOptions = defaultMergingOptions,
+        mergingOptions: MergingOptions = MergingOptions(),
     ) {
         // `typeof schema !== 'object'` (Kotlin null = undefined)
         if (!isJsObject(schema)) {

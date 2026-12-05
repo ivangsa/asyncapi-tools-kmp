@@ -1,6 +1,7 @@
 package com.asyncapi.kmp.modelina.interpreter
 
 import com.asyncapi.kmp.modelina.metamodel.CommonModel
+import com.asyncapi.kmp.modelina.metamodel.ConstValue
 import com.asyncapi.kmp.modelina.metamodel.Draft4Schema
 import com.asyncapi.kmp.modelina.metamodel.jsGet
 import com.asyncapi.kmp.modelina.metamodel.jsHas
@@ -27,7 +28,7 @@ internal fun interpretConst(
     //  interpreterOptions.discriminator` -> `model.enum = [schema.const]`
 
     val const = jsGet(schema, "const")
-    model["const"] = const
+    model.const = ConstValue(const)
 
     //If schema does not contain type interpret the schema
     if (jsGet(schema, "type") == null) {

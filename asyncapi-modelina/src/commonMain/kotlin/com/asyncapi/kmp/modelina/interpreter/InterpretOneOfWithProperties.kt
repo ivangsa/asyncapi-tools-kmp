@@ -41,7 +41,7 @@ internal fun interpretOneOfWithProperties(
 
         interpreter.interpretAndCombineSchema(oneOfSchema, schemaModel, schema, options)
         model.setType(null as String?)
-        schemaModel.`$id` = oneOfModel.`$id`
+        schemaModel.id = oneOfModel.id
 
         model.addItemUnion(schemaModel)
     }

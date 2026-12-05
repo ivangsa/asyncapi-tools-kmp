@@ -32,7 +32,7 @@ internal fun interpretNot(
         }
     } else if (notSchema is Boolean) {
         Logger.warn(
-            "Encountered boolean not schema for model ${model.`$id` ?: "undefined"}. This schema are not applied!",
+            "Encountered boolean not schema for model ${model.id ?: "undefined"}. This schema are not applied!",
             schema,
         )
     }

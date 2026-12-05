@@ -5,7 +5,7 @@ import com.asyncapi.kmp.modelina.jscompat.jsOr
 import com.asyncapi.kmp.modelina.jscompat.jsTruthy
 import com.asyncapi.kmp.modelina.metamodel.CommonModel
 import com.asyncapi.kmp.modelina.metamodel.isJsObject
-import com.asyncapi.kmp.modelina.metamodel.typeIncludes
+import com.asyncapi.kmp.modelina.metamodel.TypeSpec
 import com.asyncapi.kmp.modelina.metamodel.jsGet
 
 /**
@@ -28,11 +28,11 @@ internal fun isModelObject(model: CommonModel): Boolean {
     val type = model.type
     if (type != null) {
         // If all possible JSON types are defined, don't split it even if it does contain object.
-        if (type is List<*> && type.size == 7) {
+        if (type is TypeSpec.Many && type.names.size == 7) {
             return false
         }
         // QUIRK Q9 (fixed): string type -> equality, upstream substring (`'xobjecty'.includes('object')`)
-        return typeIncludes(type, "object")
+        return "object" in type
     }
     return false
 }

@@ -27,7 +27,7 @@ class UtilsTest {
         @Test
         fun `should return true if model type is object`() {
             val model = CommonModel()
-            model.type = "object"
+            model.setType("object")
             val isModel = isModelObject(model)
             assertEquals(true, isModel)
         }
@@ -35,7 +35,7 @@ class UtilsTest {
         @Test
         fun `should return true if model type contains object`() {
             val model = CommonModel()
-            model.type = mutableListOf("object", "string")
+            model.setType(mutableListOf("object", "string"))
             val isModel = isModelObject(model)
             assertEquals(true, isModel)
         }
@@ -43,7 +43,7 @@ class UtilsTest {
         @Test
         fun `should return false if contains all types`() {
             val model = CommonModel()
-            model.type = mutableListOf("object", "string", "number", "array", "boolean", "null", "integer")
+            model.setType(mutableListOf("object", "string", "number", "array", "boolean", "null", "integer"))
             val isModel = isModelObject(model)
             assertEquals(false, isModel)
         }

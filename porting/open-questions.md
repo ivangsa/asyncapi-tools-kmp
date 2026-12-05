@@ -7,6 +7,5 @@
 - **OQ6 (D3/D4):** naming and API of the Avro opt-in (AsyncAPI Avro payloads + standalone `.avsc`).
 - **OQ7:** upstream AsyncAPI processor walks v3 docs through parser-js v2-API downgrade (`ConvertDocumentParserAPIVersion`); confirm model order/naming parity on the corpus early in phase 3.
 
-Closed: OQ4 → D17, OQ8 → `docs/map-contract.md`, OQ9 → D18.
+Closed: OQ4 → D17, OQ8 → `docs/map-contract.md`, OQ9 → D18, OQ15 → Q14 (R.004).
 - **OQ10 (D15):** `FormatHelpers.indent` uses Kotlin `trim()`; JS `trim()` also strips U+001C..U+001F, U+FEFF. Add `jsTrim` only if a golden fails?
-- **OQ15 (R.003):** tuple `items` with an uninterpretable (`false`) entry before others (`items: [false, {...}]`): upstream builds a sparse array (later `CommonModelToMetaModel` reads `undefined`); port throws in `jsArraySet`. Decide in R.004 (`Items.Tuple`): skip hole, AnyModel, or error. Probably a quirk.

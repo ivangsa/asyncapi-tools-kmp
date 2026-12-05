@@ -51,7 +51,7 @@ internal fun interpretAllOf(
             val freshModel = interpreter.interpret(subSchema, options.copy())
             if (freshModel != null && isModelObject(freshModel)) {
                 Logger.info(
-                    "Processing allOf, inheritance is enabled, ${model.`$id` ?: "undefined"} inherits from ${freshModel.`$id` ?: "undefined"}",
+                    "Processing allOf, inheritance is enabled, ${model.id ?: "undefined"} inherits from ${freshModel.id ?: "undefined"}",
                     model,
                     subModel,
                 )

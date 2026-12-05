@@ -2,7 +2,6 @@ package com.asyncapi.kmp.modelina.interpreter
 
 import com.asyncapi.kmp.modelina.metamodel.CommonModel
 import com.asyncapi.kmp.modelina.metamodel.jsGet
-import com.asyncapi.kmp.modelina.metamodel.typeIncludes
 
 /**
  * Interpreter function for additionalItems keyword.
@@ -19,7 +18,7 @@ internal fun interpretAdditionalItems(
     interpreterOptions: InterpreterOptions = Interpreter.defaultInterpreterOptions,
 ) {
     // `model.type?.includes('array') === false`. QUIRK Q9 (fixed): string type compared by equality, upstream substring.
-    if (schema is Boolean || (model.type != null && !typeIncludes(model.type, "array"))) {
+    if (schema is Boolean || model.type?.contains("array") == false) {
         return
     }
     val hasArrayTypes = jsGet(schema, "items") != null

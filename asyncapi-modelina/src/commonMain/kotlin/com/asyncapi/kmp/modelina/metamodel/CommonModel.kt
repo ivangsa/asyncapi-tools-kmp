@@ -1,201 +1,155 @@
 package com.asyncapi.kmp.modelina.metamodel
 
-import com.asyncapi.kmp.modelina.jscompat.jsIncludes
-import com.asyncapi.kmp.modelina.jscompat.jsOr
 import com.asyncapi.kmp.modelina.jscompat.jsSameValueZero
 import com.asyncapi.kmp.modelina.jscompat.jsStrictEquals
-import com.asyncapi.kmp.modelina.jscompat.jsTruthy
 import com.asyncapi.kmp.modelina.jscompat.jsUnique
 import com.asyncapi.kmp.modelina.util.IdentityMap
 import com.asyncapi.kmp.modelina.util.Logger
 
-public data class MergingOptions(
+// Upstream: src/models/CommonModel.ts
+// Typed (D20, core-design §2). Graph node: shared/cyclic, identity only (rule 7). Nullable fields/collections
+// keep upstream "undefined vs empty" (`{}`/`[]` are truthy in JS, so upstream `!x` is `x == null` here).
+// Aliasing between models (`mergeTo.type = mergeFrom.type`, then in-place push) is kept on purpose.
+
+internal class MergingOptions(
     /**
      * When models are merged, should merging models constrict the `merging to` model?
      * If false, `required` keyword would no longer be applied from the `merging from` model.
      */
-    val constrictModels: Boolean? = null,
+    val constrictModels: Boolean = true,
 )
 
-public val defaultMergingOptions: MergingOptions = MergingOptions(constrictModels = true)
+/** Upstream `type: string | string[]`. [Many] holds a mutable list that merges may share between models. */
+internal sealed interface TypeSpec {
+    val names: List<String>
+    operator fun contains(name: String): Boolean = name in names // QUIRK Q9 (fixed): equality, upstream substring for string type
 
-/**
- * Common internal representation for a model.
- *
- * JS class instance with arbitrary own props ([JsPropsObject]).
- */
-public class CommonModel : JsPropsObject() {
-    public var extend: MutableList<CommonModel>? by jsProp("extend")
-    public var originalInput: Any? by jsProp("originalInput")
-    public var `$id`: String? by jsProp("\$id")
-    /** `string | string[]` */
-    public var type: Any? by jsProp("type")
-    public var enum: MutableList<Any?>? by jsProp("enum")
-    public var const: Any? by jsProp("const")
-    public var discriminator: String? by jsProp("discriminator")
-    /** `CommonModel | CommonModel[]` */
-    public var items: Any? by jsProp("items")
-    public var properties: MutableMap<String, CommonModel>? by jsProp("properties")
-    public var additionalProperties: CommonModel? by jsProp("additionalProperties")
-    public var patternProperties: MutableMap<String, CommonModel>? by jsProp("patternProperties")
-    public var required: MutableList<String>? by jsProp("required")
-    public var additionalItems: CommonModel? by jsProp("additionalItems")
-    public var union: MutableList<CommonModel>? by jsProp("union")
-    public var format: String? by jsProp("format")
+    class One(val name: String) : TypeSpec {
+        override val names: List<String> get() = listOf(name)
+    }
 
-    /**
-     * Retrieves data from originalInput by given key
-     *
-     * @param key given key
-     * @returns {any}
-     */
-    public fun getFromOriginalInput(key: String): Any? {
-        val input = jsOr(this.originalInput) { LinkedHashMap<String, Any?>() }
-        if (input is Boolean) {
-            return null
+    class Many(override val names: MutableList<String>) : TypeSpec
+}
+
+/** Upstream `items: CommonModel | CommonModel[]`. */
+internal sealed interface Items {
+    class Single(val model: CommonModel) : Items
+
+    /** Dense list: gaps are filled (QUIRK Q14 (fixed)). Mutated in place; may be shared between models. */
+    class Tuple(val models: MutableList<CommonModel>) : Items
+}
+
+/** A defined `const` (value may be JSON `null`). */
+internal class ConstValue(val value: Any?)
+
+/** Common internal representation for a model. */
+internal class CommonModel {
+    var id: String? = null
+    var type: TypeSpec? = null
+    var enum: MutableList<Any?>? = null
+    var const: ConstValue? = null
+    var discriminator: String? = null
+    var items: Items? = null
+    var properties: MutableMap<String, CommonModel>? = null
+    var additionalProperties: CommonModel? = null
+    var patternProperties: MutableMap<String, CommonModel>? = null
+    var additionalItems: CommonModel? = null
+    var required: MutableList<String>? = null
+    var union: MutableList<CommonModel>? = null
+    var extend: MutableList<CommonModel>? = null
+    var format: String? = null
+
+    /** Map-contract schema (`Map`) or `Boolean`. */
+    var originalInput: Any? = null
+
+    /** Retrieves data from originalInput by given key. */
+    fun getFromOriginalInput(key: String): Any? = (originalInput as? Map<*, *>)?.get(key)
+
+    /** Set the type of the model (`null` = undefined). */
+    fun setType(type: String?) {
+        this.type = type?.let { TypeSpec.One(it) }
+    }
+
+    /** Set the types of the model; [types] is kept by reference when it has 2+ entries, like upstream. */
+    fun setType(types: MutableList<String>) {
+        type = when (types.size) {
+            0 -> null
+            1 -> TypeSpec.One(types[0])
+            else -> TypeSpec.Many(types)
         }
-        return jsGet(input, key)
     }
 
-    /**
-     * Set the types of the model
-     *
-     * @param type `string | undefined`
-     */
-    public fun setType(type: String?) {
-        setTypeImpl(type)
+    /** Removes types from model type. */
+    fun removeType(typesToRemove: TypeSpec) {
+        for (t in typesToRemove.names.toList()) removeType(t)
     }
 
-    /**
-     * Set the types of the model
-     *
-     * @param type `string[]` (kept by reference, like upstream; pass a mutable list)
-     */
-    public fun setType(type: List<String>) {
-        setTypeImpl(type)
-    }
-
-    // single `setType(type: Any?)` would clash with the `type` property setter on JVM
-    private fun setTypeImpl(type: Any?) {
-        if (type is List<*>) {
-            if (type.isEmpty()) {
-                this.type = null
-                return
-            } else if (type.size == 1) {
-                this.type = type[0]
-                return
-            }
+    /** Removes a type from model type. */
+    fun removeType(typeToRemove: String) {
+        when (val type = type) {
+            null -> {}
+            is TypeSpec.One -> if (type.name == typeToRemove) setType(null)
+            is TypeSpec.Many -> if (typeToRemove in type) setType(type.names.filterTo(ArrayList()) { it != typeToRemove })
         }
-        this.type = type
     }
 
+    /** Adds types to the existing model types, keeping a single entry per type. */
+    fun addTypes(types: List<String>) {
+        for (t in types) addTypes(t)
+    }
+
+    /** Adds a type to the existing model types, keeping a single entry per type. */
+    fun addTypes(type: String) {
+        when (val current = this.type) {
+            null -> this.type = TypeSpec.One(type)
+            is TypeSpec.One -> if (current.name != type) this.type = TypeSpec.Many(mutableListOf(current.name, type))
+            is TypeSpec.Many -> if (type !in current) current.names.add(type)
+        }
+    }
+
+    /** Checks if given property name is required in object. */
+    fun isRequired(propertyName: String): Boolean = required?.contains(propertyName) == true
+
     /**
-     * Removes type(s) from model type
+     * Adds an item to the model. If items already exist the two are merged.
      *
-     * @param typesToRemove `string | string[]`
+     * @param originalInput corresponding input that got interpreted to this model
      */
-    public fun removeType(typesToRemove: Any) {
-        if (typesToRemove is List<*>) {
-            for (type in typesToRemove) {
-                this.removeType(type!!)
-            }
-        } else if (this.type != null && typeIncludes(this.type, typesToRemove)) { // QUIRK Q9 (fixed): string type -> equality, upstream substring
-            val type = this.type
-            if (type is List<*>) {
-                this.setTypeImpl(
-                    type.filterTo(ArrayList()) { el ->
-                        !jsStrictEquals(el, typesToRemove)
-                    },
+    fun addItem(itemModel: CommonModel, originalInput: Any?) {
+        when (val current = items) {
+            null -> items = Items.Single(itemModel)
+            is Items.Single -> {
+                Logger.warn(
+                    "While trying to add item to model ${jsStr(id)}, duplicate items found. Merging models together to form a unified item model.",
+                    itemModel,
+                    originalInput,
+                    this,
                 )
-            } else {
-                this.setType(null)
+                items = Items.Single(mergeCommonModels(current.model, itemModel, originalInput))
             }
+            // upstream merges the array as if it were a model; unreachable from the interpreter
+            is Items.Tuple -> error("addItem on tuple items")
         }
     }
 
     /**
-     * Adds types to the existing model types.
+     * Adds a tuple item to the model. If an item already exists at [index] it is merged.
      *
-     * Makes sure to only keep a single type incase of duplicates.
-     *
-     * @param types which types we should try and add to the existing output (`string[] | string`)
-     */
-    public fun addTypes(types: Any) {
-        val type = this.type
-        if (types is List<*>) {
-            for (t in types) {
-                this.addTypes(t!!)
-            }
-        } else if (type == null) {
-            this.type = types
-        } else if (type !is List<*> && !jsStrictEquals(type, types)) {
-            this.type = mutableListOf(type, types)
-        } else if (type is List<*> && !jsIncludes(type, types)) {
-            @Suppress("UNCHECKED_CAST")
-            (type as MutableList<Any?>).add(types)
-        }
-    }
-
-    /**
-     * Checks if given property name is required in object
-     *
-     * @param propertyName given property name
-     * @returns {boolean}
-     */
-    public fun isRequired(propertyName: String): Boolean {
-        val required = this.required ?: return false
-        return jsIncludes(required, propertyName)
-    }
-
-    /**
-     * Adds an item to the model.
-     *
-     * If items already exist the two are merged.
-     *
-     * @param itemModel
      * @param originalInput corresponding input that got interpreted to this model
      */
-    public fun addItem(itemModel: CommonModel, originalInput: Any?) {
-        if (this.items != null) {
-            Logger.warn(
-                "While trying to add item to model ${jsStr(this.`$id`)}, duplicate items found. Merging models together to form a unified item model.",
-                itemModel,
-                originalInput,
-                this,
-            )
-            this.items = mergeCommonModels(
-                this.items as CommonModel,
-                itemModel,
-                originalInput,
-            )
-        } else {
-            this.items = itemModel
-        }
-    }
-
-    /**
-     * Adds a tuple to the model.
-     *
-     * If a item already exist it will be merged.
-     *
-     * @param tupleModel
-     * @param originalInput corresponding input that got interpreted to this model
-     * @param index
-     */
-    public fun addItemTuple(tupleModel: CommonModel, originalInput: Any?, index: Int) {
-        var modelItems = this.items
-        if (modelItems !is MutableList<*>) {
+    fun addItemTuple(tupleModel: CommonModel, originalInput: Any?, index: Int) {
+        var tuple = items as? Items.Tuple
+        if (tuple == null) {
             Logger.warn(
                 "Trying to add item tuple to a non-tuple item, will drop existing item model",
                 tupleModel,
                 originalInput,
                 index,
             )
-            modelItems = ArrayList<CommonModel>()
+            tuple = Items.Tuple(ArrayList())
         }
-        @Suppress("UNCHECKED_CAST")
-        modelItems as MutableList<CommonModel?>
-        val existingModelAtIndex = modelItems.getOrNull(index)
+        val models = tuple.models
+        val existingModelAtIndex = models.getOrNull(index)
         if (existingModelAtIndex != null) {
             Logger.warn(
                 // QUIRK Q10 (fixed): upstream single-quoted, prints `${index}` literally
@@ -204,195 +158,129 @@ public class CommonModel : JsPropsObject() {
                 originalInput,
                 index,
             )
-            modelItems[index] = mergeCommonModels(
-                existingModelAtIndex,
-                tupleModel,
-                originalInput,
-            )
+            models[index] = mergeCommonModels(existingModelAtIndex, tupleModel, originalInput)
         } else {
-            jsArraySet(modelItems, index, tupleModel)
+            // QUIRK Q14 (fixed): upstream leaves a hole (sparse array, crashes later); gap = any-type model
+            while (models.size < index) models.add(anyTypeModel())
+            models.add(tupleModel)
         }
-        this.items = modelItems
+        items = tuple
+    }
+
+    /** Adds a union model to the model. */
+    fun addItemUnion(unionModel: CommonModel) {
+        val union = union
+        if (union != null) union.add(unionModel) else this.union = mutableListOf(unionModel)
+    }
+
+    /** Add enum value to the model, without duplicates. */
+    fun addEnum(enumValue: Any?) {
+        val enum = enum ?: ArrayList<Any?>().also { enum = it }
+        if (enum.none { jsSameValueZero(it, enumValue) }) enum.add(enumValue)
+    }
+
+    /** Remove enum values from model. */
+    fun removeEnum(enumsToRemove: List<Any?>) {
+        for (e in enumsToRemove) removeEnum(e)
+    }
+
+    /** Remove enum value from model (a list value removes each of its entries, like upstream). */
+    fun removeEnum(enumToRemove: Any?) {
+        if (enumToRemove is List<*>) return removeEnum(enumToRemove as List<Any?>)
+        val enum = enum ?: return
+        val filteredEnums = enum.filterTo(ArrayList()) { !jsStrictEquals(enumToRemove, it) }
+        this.enum = filteredEnums.ifEmpty { null }
     }
 
     /**
-     * Adds a union model to the model.
+     * Adds a property to the model. If the property already exist the two are merged.
      *
-     * @param unionModel
-     */
-    public fun addItemUnion(unionModel: CommonModel) {
-        val union = this.union
-        if (union != null) {
-            union.add(unionModel)
-        } else {
-            this.union = mutableListOf(unionModel)
-        }
-    }
-
-    /**
-     * Add enum value to the model.
-     *
-     * Ensures no duplicates are added.
-     *
-     * @param enumValue
-     */
-    public fun addEnum(enumValue: Any?) {
-        if (this.enum == null) {
-            this.enum = ArrayList()
-        }
-        val enum = this.enum!!
-        if (enum.none { jsSameValueZero(it, enumValue) }) {
-            enum.add(enumValue)
-        }
-    }
-
-    /**
-     * Remove enum from model.
-     *
-     * @param enumsToRemove `any | any[]`; Kotlin `null` = JS `undefined` (no-op).
-     */
-    public fun removeEnum(enumsToRemove: Any?) {
-        val enum = this.enum
-        if (enum == null || enumsToRemove == null) {
-            return
-        }
-        if (enumsToRemove is List<*>) {
-            for (enumToRemove in enumsToRemove) {
-                this.removeEnum(enumToRemove)
-            }
-            return
-        }
-        val filteredEnums = enum.filterTo(ArrayList()) { el ->
-            !jsStrictEquals(enumsToRemove, el)
-        }
-        if (filteredEnums.isEmpty()) {
-            this.enum = null
-        } else {
-            this.enum = filteredEnums
-        }
-    }
-
-    /**
-     * Adds a property to the model.
-     * If the property already exist the two are merged.
-     *
-     * @param propertyName
-     * @param propertyModel
      * @param originalInput corresponding input that got interpreted to this model
      */
-    public fun addProperty(propertyName: String, propertyModel: CommonModel, originalInput: Any?) {
-        if (this.properties == null) {
-            this.properties = LinkedHashMap()
-        }
-        val properties = this.properties!!
-        // QUIRK Q11 (NOT replicated): upstream `{}[name] !== undefined` is also true for Object.prototype keys
-        // (`constructor`, `toString`, ...); not replicable here, plain key lookup.
-        if (properties[propertyName] != null) {
+    fun addProperty(propertyName: String, propertyModel: CommonModel, originalInput: Any?) {
+        val properties = properties ?: LinkedHashMap<String, CommonModel>().also { properties = it }
+        // QUIRK Q11 (obsolete): typed map lookup; upstream `{}[name]` also hits Object.prototype keys
+        val existing = properties[propertyName]
+        if (existing != null) {
             Logger.warn(
                 "While trying to add property to model, duplicate properties found. Merging models together for property $propertyName",
                 propertyModel,
                 originalInput,
                 this,
             )
-            properties[propertyName] = mergeCommonModels(
-                properties[propertyName],
-                propertyModel,
-                originalInput,
-            )
+            properties[propertyName] = mergeCommonModels(existing, propertyModel, originalInput)
         } else {
             properties[propertyName] = propertyModel
         }
     }
 
     /**
-     * Adds additionalProperty to the model.
-     * If another model already exist the two are merged.
+     * Adds additionalProperty to the model. If another model already exist the two are merged.
      *
-     * @param additionalPropertiesModel
-     * @param originalInput corresponding input that got interpreted to this model corresponding input that got interpreted to this model
+     * @param originalInput corresponding input that got interpreted to this model
      */
-    public fun addAdditionalProperty(additionalPropertiesModel: CommonModel, originalInput: Any?) {
-        if (this.additionalProperties != null) {
+    fun addAdditionalProperty(additionalPropertiesModel: CommonModel, originalInput: Any?) {
+        val existing = additionalProperties
+        if (existing != null) {
             Logger.warn(
                 "While trying to add additionalProperties to model, but it is already present, merging models together",
                 additionalPropertiesModel,
                 originalInput,
                 this,
             )
-            this.additionalProperties = mergeCommonModels(
-                this.additionalProperties,
-                additionalPropertiesModel,
-                originalInput,
-            )
+            additionalProperties = mergeCommonModels(existing, additionalPropertiesModel, originalInput)
         } else {
-            this.additionalProperties = additionalPropertiesModel
+            additionalProperties = additionalPropertiesModel
         }
     }
 
     /**
-     * Adds a patternProperty to the model.
-     * If the pattern already exist the two models are merged.
+     * Adds a patternProperty to the model. If the pattern already exist the two models are merged.
      *
-     * @param pattern
-     * @param patternModel
      * @param originalInput corresponding input that got interpreted to this model
      */
-    public fun addPatternProperty(pattern: String, patternModel: CommonModel, originalInput: Any?) {
-        if (this.patternProperties == null) {
-            this.patternProperties = LinkedHashMap()
-        }
-        val patternProperties = this.patternProperties!!
-        if (patternProperties[pattern] != null) {
+    fun addPatternProperty(pattern: String, patternModel: CommonModel, originalInput: Any?) {
+        val patternProperties = patternProperties ?: LinkedHashMap<String, CommonModel>().also { patternProperties = it }
+        val existing = patternProperties[pattern]
+        if (existing != null) {
             Logger.warn(
                 "While trying to add patternProperty to model, duplicate patterns found. Merging pattern models together for pattern $pattern",
                 patternModel,
                 originalInput,
                 this,
             )
-            patternProperties[pattern] = mergeCommonModels(
-                patternProperties[pattern],
-                patternModel,
-                originalInput,
-            )
+            patternProperties[pattern] = mergeCommonModels(existing, patternModel, originalInput)
         } else {
             patternProperties[pattern] = patternModel
         }
     }
 
     /**
-     * Adds additionalItems to the model.
-     * If another model already exist the two are merged.
+     * Adds additionalItems to the model. If another model already exist the two are merged.
      *
-     * @param additionalItemsModel
      * @param originalInput corresponding input that got interpreted to this model
      */
-    public fun addAdditionalItems(additionalItemsModel: CommonModel, originalInput: Any?) {
-        if (this.additionalItems != null) {
+    fun addAdditionalItems(additionalItemsModel: CommonModel, originalInput: Any?) {
+        val existing = additionalItems
+        if (existing != null) {
             Logger.warn(
                 "While trying to add additionalItems to model, but it is already present, merging models together",
                 additionalItemsModel,
                 originalInput,
                 this,
             )
-            this.additionalItems = mergeCommonModels(
-                this.additionalItems,
-                additionalItemsModel,
-                originalInput,
-            )
+            additionalItems = mergeCommonModels(existing, additionalItemsModel, originalInput)
         } else {
-            this.additionalItems = additionalItemsModel
+            additionalItems = additionalItemsModel
         }
     }
 
     /**
      * Adds another model this model should extend.
-     *
-     * It is only allowed to extend if the other model have $id and is not already being extended.
-     *
-     * @param extendedModel
+     * Only allowed if the other model has an id and is not already being extended.
      */
-    public fun addExtendedModel(extendedModel: CommonModel) {
-        if (extendedModel.`$id` == null || idIncludesAnonymousSchema(extendedModel)) {
+    fun addExtendedModel(extendedModel: CommonModel) {
+        if (extendedModel.id == null || extendedModel.hasAnonymousId()) {
             Logger.error(
                 "Found no \$id for allOf model and cannot extend the existing model, this should never happen.",
                 this,
@@ -400,444 +288,282 @@ public class CommonModel : JsPropsObject() {
             )
             return
         }
-
-        if (this.extend?.find { commonModel -> commonModel.`$id` == extendedModel.`$id` } != null) {
-            Logger.info(
-                "${jsStr(this.`$id`)} model already extends model ${extendedModel.`$id`}.",
-                this,
-                extendedModel,
-            )
+        if (extend?.any { it.id == extendedModel.id } == true) {
+            Logger.info("${jsStr(id)} model already extends model ${extendedModel.id}.", this, extendedModel)
             return
         }
-        this.extend = this.extend ?: ArrayList()
-        this.extend!!.add(extendedModel)
+        val extend = extend ?: ArrayList<CommonModel>().also { extend = it }
+        extend.add(extendedModel)
     }
 
-    public companion object {
-        /**
-         * Takes a deep copy of the input object and converts it to an instance of CommonModel.
-         *
-         * @param object to transform (map-contract `Map` or CommonModel)
-         * @returns CommonModel instance of the object
-         */
-        public fun toCommonModel(`object`: Any): CommonModel {
-            val convertedSchema = internalToSchema(`object`, ::CommonModel, VALUE_PROPS, OBJECT_PROPS)
-            if (convertedSchema is CommonModel) {
-                return convertedSchema
-            }
-            throw Exception("Could not convert input to expected copy of CommonModel")
+    /**
+     * Identity-preserving deep copy of the model graph (upstream `CommonModel.toCommonModel`).
+     * `enum`, `const` and `originalInput` are kept as is (QUIRK Q12 (fixed): upstream deep-copies `const`).
+     */
+    fun deepCopy(): CommonModel = deepCopy(IdentityMap())
+
+    private fun deepCopy(seen: IdentityMap<CommonModel, CommonModel>): CommonModel {
+        seen[this]?.let { return it }
+        val copy = CommonModel()
+        seen[this] = copy
+        copy.id = id
+        copy.type = when (val t = type) {
+            null -> null
+            is TypeSpec.One -> t
+            is TypeSpec.Many -> TypeSpec.Many(t.names.toMutableList())
         }
-
-        // QUIRK Q12 (fixed): `const` copied verbatim; upstream deep-copies it (object/array const -> CommonModel / copied arrays).
-        private val VALUE_PROPS = setOf("originalInput", "enum", "const")
-        private val OBJECT_PROPS = setOf("properties", "patternProperties")
-
-        /**
-         * Returns true if the $id of a CommonModel includes anonymous_schema
-         *
-         * @param commonModel
-         */
-        private fun idIncludesAnonymousSchema(commonModel: CommonModel): Boolean =
-            commonModel.`$id`?.contains("anonymous_schema") == true
-
-        /**
-         * Merge two common model properties together
-         *
-         * @param mergeTo
-         * @param mergeFrom
-         * @param originalInput corresponding input that got interpreted to this model
-         * @param alreadyIteratedModels
-         */
-        private fun mergeProperties(
-            mergeTo: CommonModel,
-            mergeFrom: CommonModel,
-            originalInput: Any?,
-            alreadyIteratedModels: IdentityMap<CommonModel, CommonModel> = IdentityMap(),
-            options: MergingOptions = defaultMergingOptions,
-        ) {
-            if (!jsTruthy(mergeTo.properties)) {
-                mergeTo.properties = mergeFrom.properties
-                return
-            }
-
-            if (!jsTruthy(mergeFrom.properties)) {
-                return
-            }
-
-            mergeTo.properties = LinkedHashMap(mergeTo.properties!!)
-
-            for ((propName, propValue) in mergeFrom.properties!!.entries.toList()) {
-                val toProperties = mergeTo.properties!!
-                if (!jsTruthy(toProperties[propName])) {
-                    toProperties[propName] = propValue
-                } else {
-                    Logger.warn(
-                        "Found duplicate properties $propName for model. Model property from ${
-                            idOrUnknown(mergeFrom)
-                        } merged into ${idOrUnknown(mergeTo)}",
-                        mergeTo,
-                        mergeFrom,
-                        originalInput,
-                    )
-
-                    // takes a deep copy of the mergeTo model if the id of mergeTo is anonymous to avoid carrying over properties to other models
-                    val mergeToModel = if (idIncludesAnonymousSchema(toProperties[propName]!!)) {
-                        toCommonModel(toProperties[propName]!!)
-                    } else {
-                        toProperties[propName]!!
-                    }
-
-                    val mergedModel = mergeCommonModels(
-                        mergeToModel,
-                        propValue,
-                        originalInput,
-                        alreadyIteratedModels,
-                        options,
-                    )
-
-                    // QUIRK Q13 (fixed): any defined const is re-applied; upstream `if (propValue.const)` skips falsy ones
-                    if (propValue.has("const")) {
-                        mergeTo.properties!![propName] = toCommonModel(mergedModel)
-                        mergeTo.properties!![propName]!!["const"] = propValue["const"]
-                    } else {
-                        mergeTo.properties!![propName] = mergedModel
-                    }
-                }
-            }
+        copy.enum = enum
+        copy.const = const
+        copy.discriminator = discriminator
+        copy.items = when (val i = items) {
+            null -> null
+            is Items.Single -> Items.Single(i.model.deepCopy(seen))
+            is Items.Tuple -> Items.Tuple(i.models.mapTo(ArrayList()) { it.deepCopy(seen) })
         }
+        copy.properties = properties?.let { copyMap(it, seen) }
+        copy.additionalProperties = additionalProperties?.deepCopy(seen)
+        copy.patternProperties = patternProperties?.let { copyMap(it, seen) }
+        copy.additionalItems = additionalItems?.deepCopy(seen)
+        copy.required = required?.toMutableList()
+        copy.union = union?.mapTo(ArrayList()) { it.deepCopy(seen) }
+        copy.extend = extend?.mapTo(ArrayList()) { it.deepCopy(seen) }
+        copy.format = format
+        copy.originalInput = originalInput
+        return copy
+    }
 
-        /**
-         * Merge two common model additionalProperties together
-         *
-         * @param mergeTo
-         * @param mergeFrom
-         * @param originalInput corresponding input that got interpreted to this model
-         * @param alreadyIteratedModels
-         */
-        private fun mergeAdditionalProperties(
-            mergeTo: CommonModel,
-            mergeFrom: CommonModel,
-            originalInput: Any?,
-            alreadyIteratedModels: IdentityMap<CommonModel, CommonModel> = IdentityMap(),
-            options: MergingOptions = defaultMergingOptions,
-        ) {
-            val mergeToAdditionalProperties = mergeTo.additionalProperties
-            val mergeFromAdditionalProperties = mergeFrom.additionalProperties
-            if (mergeFromAdditionalProperties != null) {
-                if (mergeToAdditionalProperties == null) {
-                    mergeTo.additionalProperties = mergeFromAdditionalProperties
-                } else {
-                    Logger.warn(
-                        "Found duplicate additionalProperties for model. additionalProperties from ${
-                            idOrUnknown(mergeFrom)
-                        } merged into ${idOrUnknown(mergeTo)}",
-                        mergeTo,
-                        mergeFrom,
-                        originalInput,
-                    )
-                    mergeTo.additionalProperties = mergeCommonModels(
-                        mergeToAdditionalProperties,
-                        mergeFromAdditionalProperties,
-                        originalInput,
-                        alreadyIteratedModels,
-                        options,
-                    )
-                }
-            }
+    private fun copyMap(map: Map<String, CommonModel>, seen: IdentityMap<CommonModel, CommonModel>) =
+        map.entries.associateTo(LinkedHashMap()) { (k, v) -> k to v.deepCopy(seen) }
+
+    internal fun hasAnonymousId(): Boolean = id?.contains("anonymous_schema") == true
+}
+
+/** All JSON types (`true` schema / tuple gap). */
+internal val ALL_JSON_TYPES: List<String> = listOf("object", "string", "number", "array", "boolean", "null", "integer")
+
+private fun anyTypeModel(): CommonModel = CommonModel().apply { setType(ALL_JSON_TYPES.toMutableList()) }
+
+/**
+ * Merge [mergeFrom] into [mergeTo]: only merge if left side is undefined and right side is set OR both sides are defined.
+ *
+ * @param originalInput corresponding input that got interpreted to this model
+ */
+internal fun mergeCommonModels(
+    mergeTo: CommonModel?,
+    mergeFrom: CommonModel,
+    originalInput: Any?,
+    options: MergingOptions = MergingOptions(),
+    alreadyIteratedModels: IdentityMap<CommonModel, CommonModel> = IdentityMap(),
+): CommonModel {
+    if (mergeTo == null) return mergeFrom
+    Logger.debug("Merging model ${idOrUnknown(mergeFrom)} into ${idOrUnknown(mergeTo)}", mergeTo, mergeFrom, originalInput)
+    alreadyIteratedModels[mergeFrom]?.let { return it }
+    alreadyIteratedModels[mergeFrom] = mergeTo
+
+    mergeAdditionalProperties(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
+    mergePatternProperties(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
+    mergeAdditionalItems(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
+    mergeProperties(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
+    mergeItems(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
+    mergeTypes(mergeTo, mergeFrom)
+
+    mergeFrom.enum?.let { fromEnum -> mergeTo.enum = jsUnique(mergeTo.enum.orEmpty() + fromEnum) }
+
+    // QUIRK Q13 (fixed): a defined const (also falsy or JSON null) wins; upstream `||` replaces 0/false/""
+    mergeTo.const = mergeTo.const ?: mergeFrom.const
+
+    val fromRequired = mergeFrom.required
+    if (fromRequired != null && options.constrictModels) {
+        mergeTo.required = (mergeTo.required.orEmpty() + fromRequired).distinct().toMutableList()
+    }
+
+    mergeTo.format = mergeTo.format.nonEmpty() ?: mergeFrom.format
+    mergeTo.id = if (mergeTo.hasAnonymousId() && !mergeFrom.hasAnonymousId()) {
+        mergeFrom.id
+    } else {
+        mergeTo.id.nonEmpty() ?: mergeFrom.id
+    }
+    mergeTo.extend = mergeTo.extend ?: mergeFrom.extend
+    mergeTo.originalInput = originalInput
+    return mergeTo
+}
+
+/** Merge two common model properties together. */
+private fun mergeProperties(
+    mergeTo: CommonModel,
+    mergeFrom: CommonModel,
+    originalInput: Any?,
+    alreadyIteratedModels: IdentityMap<CommonModel, CommonModel>,
+    options: MergingOptions,
+) {
+    if (mergeTo.properties == null) {
+        mergeTo.properties = mergeFrom.properties
+        return
+    }
+    val fromProperties = mergeFrom.properties ?: return
+    mergeTo.properties = LinkedHashMap(mergeTo.properties!!)
+
+    // `mergeTo.properties` is re-read on each access: nested merges of cyclic graphs may replace it, like upstream
+    for ((propName, propValue) in fromProperties.entries.toList()) {
+        val existing = mergeTo.properties!![propName]
+        if (existing == null) {
+            mergeTo.properties!![propName] = propValue
+            continue
         }
+        Logger.warn(
+            "Found duplicate properties $propName for model. Model property from ${idOrUnknown(mergeFrom)} merged into ${idOrUnknown(mergeTo)}",
+            mergeTo,
+            mergeFrom,
+            originalInput,
+        )
+        // deep copy of the mergeTo model if its id is anonymous, to avoid carrying over properties to other models
+        val mergeToModel = if (existing.hasAnonymousId()) existing.deepCopy() else existing
+        val mergedModel = mergeCommonModels(mergeToModel, propValue, originalInput, options, alreadyIteratedModels)
+        // QUIRK Q13 (fixed): any defined const is re-applied; upstream `if (propValue.const)` skips falsy ones
+        val const = propValue.const
+        mergeTo.properties!![propName] = if (const != null) mergedModel.deepCopy().also { it.const = const } else mergedModel
+    }
+}
 
-        /**
-         * Merge two common model additionalItems together
-         *
-         * @param mergeTo
-         * @param mergeFrom
-         * @param originalInput corresponding input that got interpreted to this model
-         * @param alreadyIteratedModels
-         */
-        private fun mergeAdditionalItems(
-            mergeTo: CommonModel,
-            mergeFrom: CommonModel,
-            originalInput: Any?,
-            alreadyIteratedModels: IdentityMap<CommonModel, CommonModel> = IdentityMap(),
-            options: MergingOptions = defaultMergingOptions,
-        ) {
-            val mergeToAdditionalItems = mergeTo.additionalItems
-            val mergeFromAdditionalItems = mergeFrom.additionalItems
-            if (mergeFromAdditionalItems != null) {
-                if (mergeToAdditionalItems == null) {
-                    mergeTo.additionalItems = mergeFromAdditionalItems
-                } else {
-                    Logger.warn(
-                        "Found duplicate additionalItems for model. additionalItems from ${
-                            idOrUnknown(mergeFrom)
-                        } merged into ${idOrUnknown(mergeTo)}",
-                        mergeTo,
-                        mergeFrom,
-                        originalInput,
-                    )
-                    mergeTo.additionalItems = mergeCommonModels(
-                        mergeToAdditionalItems,
-                        mergeFromAdditionalItems,
-                        originalInput,
-                        alreadyIteratedModels,
-                        options,
-                    )
-                }
-            }
-        }
+/** Merge two common model additionalProperties together. */
+private fun mergeAdditionalProperties(
+    mergeTo: CommonModel,
+    mergeFrom: CommonModel,
+    originalInput: Any?,
+    alreadyIteratedModels: IdentityMap<CommonModel, CommonModel>,
+    options: MergingOptions,
+) {
+    val from = mergeFrom.additionalProperties ?: return
+    val to = mergeTo.additionalProperties
+    if (to == null) {
+        mergeTo.additionalProperties = from
+        return
+    }
+    Logger.warn(
+        "Found duplicate additionalProperties for model. additionalProperties from ${idOrUnknown(mergeFrom)} merged into ${idOrUnknown(mergeTo)}",
+        mergeTo,
+        mergeFrom,
+        originalInput,
+    )
+    mergeTo.additionalProperties = mergeCommonModels(to, from, originalInput, options, alreadyIteratedModels)
+}
 
-        /**
-         * Merge items together, prefer tuples over simple array since it is more strict.
-         *
-         * @param mergeTo
-         * @param mergeFrom
-         * @param originalInput corresponding input that got interpreted to this model
-         * @param alreadyIteratedModels
-         */
-        @Suppress("UNCHECKED_CAST")
-        private fun mergeItems(
-            mergeTo: CommonModel,
-            mergeFrom: CommonModel,
-            originalInput: Any?,
-            alreadyIteratedModels: IdentityMap<CommonModel, CommonModel> = IdentityMap(),
-            options: MergingOptions = defaultMergingOptions,
-        ) {
-            if (mergeFrom.items == null) {
-                return
-            }
-            if (mergeFrom.items is List<*> && (mergeFrom.items as List<*>).isEmpty()) {
-                return
-            }
-            if (mergeTo.items == null) {
-                mergeTo.items = mergeFrom.items
-                return
-            }
-            val mergeToItems = mergeTo.items
+/** Merge two common model additionalItems together. */
+private fun mergeAdditionalItems(
+    mergeTo: CommonModel,
+    mergeFrom: CommonModel,
+    originalInput: Any?,
+    alreadyIteratedModels: IdentityMap<CommonModel, CommonModel>,
+    options: MergingOptions,
+) {
+    val from = mergeFrom.additionalItems ?: return
+    val to = mergeTo.additionalItems
+    if (to == null) {
+        mergeTo.additionalItems = from
+        return
+    }
+    Logger.warn(
+        "Found duplicate additionalItems for model. additionalItems from ${idOrUnknown(mergeFrom)} merged into ${idOrUnknown(mergeTo)}",
+        mergeTo,
+        mergeFrom,
+        originalInput,
+    )
+    mergeTo.additionalItems = mergeCommonModels(to, from, originalInput, options, alreadyIteratedModels)
+}
 
-            //mergeFrom and mergeTo is not tuple
-            if (mergeFrom.items !is List<*> && mergeToItems !is List<*>) {
-                mergeTo.items = mergeCommonModels(
-                    mergeToItems as CommonModel,
-                    mergeFrom.items as CommonModel,
+/** Merge items together, prefer tuples over simple array since it is more strict. */
+private fun mergeItems(
+    mergeTo: CommonModel,
+    mergeFrom: CommonModel,
+    originalInput: Any?,
+    alreadyIteratedModels: IdentityMap<CommonModel, CommonModel>,
+    options: MergingOptions,
+) {
+    val fromItems = mergeFrom.items ?: return
+    if (fromItems is Items.Tuple && fromItems.models.isEmpty()) return
+    val toItems = mergeTo.items
+    if (toItems == null) {
+        mergeTo.items = fromItems
+        return
+    }
+    when {
+        // neither is a tuple
+        fromItems is Items.Single && toItems is Items.Single ->
+            mergeTo.items = Items.Single(
+                mergeCommonModels(toItems.model, fromItems.model, originalInput, options, alreadyIteratedModels),
+            )
+        // both are tuples: merge per index, in place (the list may be shared)
+        fromItems is Items.Tuple && toItems is Items.Tuple -> {
+            var index = 0
+            while (index < fromItems.models.size) { // live iteration, like upstream
+                val target = (mergeTo.items as Items.Tuple).models // JS evaluates the assignment target first
+                val merged = mergeCommonModels(
+                    toItems.models.getOrNull(index),
+                    fromItems.models[index],
                     originalInput,
-                    alreadyIteratedModels,
                     options,
+                    alreadyIteratedModels,
                 )
-            }
-
-            //mergeFrom and mergeTo is tuple
-            if (mergeFrom.items is List<*> && mergeToItems is List<*>) {
-                val fromItems = mergeFrom.items as List<CommonModel>
-                var index = 0
-                while (index < fromItems.size) { // live array iterator
-                    val mergeFromTupleModel = fromItems[index]
-                    val target = mergeTo.items as MutableList<CommonModel?> // JS evaluates the target first
-                    jsArraySet(
-                        target,
-                        index,
-                        mergeCommonModels(
-                            mergeToItems.getOrNull(index) as CommonModel?,
-                            mergeFromTupleModel,
-                            originalInput,
-                            alreadyIteratedModels,
-                            options,
-                        ),
-                    )
-                    index++
-                }
-            }
-
-            //mergeFrom is a tuple && mergeTo is not, use mergeFrom items (the tuple is prioritized)
-            if (mergeFrom.items is List<*> && mergeToItems !is List<*>) {
-                mergeTo.items = mergeFrom.items
-            }
-            //mergeFrom is not tuple && mergeTo is, do nothing
-        }
-
-        /**
-         * Merge two common model pattern properties together
-         *
-         * @param mergeTo
-         * @param mergeFrom
-         * @param originalInput corresponding input that got interpreted to this model
-         * @param alreadyIteratedModels
-         */
-        private fun mergePatternProperties(
-            mergeTo: CommonModel,
-            mergeFrom: CommonModel,
-            originalInput: Any?,
-            alreadyIteratedModels: IdentityMap<CommonModel, CommonModel> = IdentityMap(),
-            options: MergingOptions = defaultMergingOptions,
-        ) {
-            val mergeToPatternProperties = mergeTo.patternProperties
-            val mergeFromPatternProperties = mergeFrom.patternProperties
-            if (mergeFromPatternProperties != null) {
-                if (mergeToPatternProperties == null) {
-                    mergeTo.patternProperties = mergeFromPatternProperties
-                } else {
-                    for ((pattern, patternModel) in mergeFromPatternProperties.entries.toList()) {
-                        if (mergeToPatternProperties[pattern] != null) {
-                            Logger.warn(
-                                "Found duplicate pattern $pattern for model. Model pattern for ${
-                                    idOrUnknown(mergeFrom)
-                                } merged into ${idOrUnknown(mergeTo)}",
-                                mergeTo,
-                                mergeFrom,
-                                originalInput,
-                            )
-                            mergeToPatternProperties[pattern] = mergeCommonModels(
-                                mergeToPatternProperties[pattern],
-                                patternModel,
-                                originalInput,
-                                alreadyIteratedModels,
-                                options,
-                            )
-                        } else {
-                            mergeToPatternProperties[pattern] = patternModel
-                        }
-                    }
-                }
+                if (index < target.size) target[index] = merged else target.add(merged)
+                index++
             }
         }
+        // mergeFrom is a tuple and mergeTo is not: the tuple is prioritized
+        fromItems is Items.Tuple -> mergeTo.items = fromItems
+        // mergeFrom is not a tuple and mergeTo is: do nothing
+        else -> {}
+    }
+}
 
-        /**
-         * Merge types together
-         *
-         * @param mergeTo
-         * @param mergeFrom
-         */
-        private fun mergeTypes(mergeTo: CommonModel, mergeFrom: CommonModel) {
-            //Only add the types that do not already exist
-            val addToType = { type: Any? ->
-                val toType = mergeTo.type
-                // QUIRK Q9 (fixed): string type -> equality, upstream substring
-                if (toType != null && !typeIncludes(toType, type)) {
-                    if (toType is List<*>) {
-                        @Suppress("UNCHECKED_CAST")
-                        (toType as MutableList<Any?>).add(type)
-                    } else {
-                        mergeTo.type = mutableListOf(toType, type)
-                    }
-                }
-            }
-            val fromType = mergeFrom.type
-            if (fromType != null) {
-                if (mergeTo.type == null) {
-                    mergeTo.type = fromType
-                } else if (fromType is List<*>) {
-                    for (type in fromType.toList()) {
-                        addToType(type)
-                    }
-                } else {
-                    addToType(fromType)
-                }
-            }
-        }
-
-        /**
-         * Only merge if left side is undefined and right side is sat OR both sides are defined
-         *
-         * @param mergeTo
-         * @param mergeFrom
-         * @param originalInput corresponding input that got interpreted to this model
-         * @param alreadyIteratedModels
-         */
-        public fun mergeCommonModels(
-            mergeTo: CommonModel?,
-            mergeFrom: CommonModel,
-            originalInput: Any?,
-            options: MergingOptions = defaultMergingOptions,
-        ): CommonModel = mergeCommonModels(mergeTo, mergeFrom, originalInput, IdentityMap(), options)
-
-        /** Upstream signature (`alreadyIteratedModels: Map<CommonModel, CommonModel>`); identity map is internal. */
-        internal fun mergeCommonModels(
-            mergeTo: CommonModel?,
-            mergeFrom: CommonModel,
-            originalInput: Any?,
-            alreadyIteratedModels: IdentityMap<CommonModel, CommonModel>,
-            options: MergingOptions = defaultMergingOptions,
-        ): CommonModel {
-            if (mergeTo == null) {
-                return mergeFrom
-            }
-            Logger.debug(
-                "Merging model ${idOrUnknown(mergeFrom)} into ${idOrUnknown(mergeTo)}",
+/** Merge two common model pattern properties together. */
+private fun mergePatternProperties(
+    mergeTo: CommonModel,
+    mergeFrom: CommonModel,
+    originalInput: Any?,
+    alreadyIteratedModels: IdentityMap<CommonModel, CommonModel>,
+    options: MergingOptions,
+) {
+    val from = mergeFrom.patternProperties ?: return
+    val to = mergeTo.patternProperties
+    if (to == null) {
+        mergeTo.patternProperties = from
+        return
+    }
+    for ((pattern, patternModel) in from.entries.toList()) {
+        val existing = to[pattern]
+        if (existing != null) {
+            Logger.warn(
+                "Found duplicate pattern $pattern for model. Model pattern for ${idOrUnknown(mergeFrom)} merged into ${idOrUnknown(mergeTo)}",
                 mergeTo,
                 mergeFrom,
                 originalInput,
             )
-            alreadyIteratedModels[mergeFrom]?.let { return it }
-            alreadyIteratedModels[mergeFrom] = mergeTo
-
-            mergeAdditionalProperties(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
-            mergePatternProperties(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
-            mergeAdditionalItems(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
-            mergeProperties(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
-            mergeItems(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
-            mergeTypes(mergeTo, mergeFrom)
-
-            val fromEnum = mergeFrom.enum
-            if (fromEnum != null) {
-                mergeTo.enum = jsUnique(mergeTo.enum.orEmpty() + fromEnum)
-            }
-
-            // QUIRK Q13 (fixed): `??`; upstream `||` replaces falsy const (0, false, "") by mergeFrom.const
-            if (mergeTo["const"] == null) {
-                if (mergeFrom.has("const")) mergeTo["const"] = mergeFrom["const"] else mergeTo.props.remove("const")
-            }
-
-            if (mergeFrom.required != null && options.constrictModels == true) {
-                @Suppress("UNCHECKED_CAST")
-                mergeTo.required = jsUnique(mergeTo.required.orEmpty() + mergeFrom.required!!) as MutableList<String>
-            }
-
-            assignOr(mergeTo, mergeFrom, "format")
-
-            if (idIncludesAnonymousSchema(mergeTo) && !idIncludesAnonymousSchema(mergeFrom)) {
-                mergeTo.`$id` = mergeFrom.`$id`
-            } else {
-                assignOr(mergeTo, mergeFrom, "\$id")
-            }
-            mergeTo.extend = mergeTo.extend ?: mergeFrom.extend
-            mergeTo.originalInput = originalInput
-            return mergeTo
+            to[pattern] = mergeCommonModels(existing, patternModel, originalInput, options, alreadyIteratedModels)
+        } else {
+            to[pattern] = patternModel
         }
-
-        /** `mergeTo[key] = mergeTo[key] || mergeFrom[key]` (keeps JS `null` vs `undefined`). */
-        private fun assignOr(mergeTo: CommonModel, mergeFrom: CommonModel, key: String) {
-            if (jsTruthy(mergeTo.props[key])) return
-            if (mergeFrom.props.containsKey(key)) {
-                mergeTo.props[key] = mergeFrom.props[key]
-            } else {
-                mergeTo.props.remove(key)
-            }
-        }
-
-        /** `${model.$id || 'unknown'}` */
-        private fun idOrUnknown(model: CommonModel): String =
-            jsOr(model.`$id`) { "unknown" } as String
     }
 }
 
-/**
- * `type.includes(value)` where type is `string | string[]`. QUIRK Q9 (fixed): string type compared by equality;
- * upstream `String.includes` is a substring match (`'xobjecty'.includes('object')`).
- */
-internal fun typeIncludes(type: Any?, value: Any?): Boolean =
-    if (type is String) jsStrictEquals(type, value) else jsIncludes(type, value)
+/** Merge types together, only adding the types that do not already exist. */
+private fun mergeTypes(mergeTo: CommonModel, mergeFrom: CommonModel) {
+    val fromType = mergeFrom.type ?: return
+    if (mergeTo.type == null) {
+        mergeTo.type = fromType // shared, like upstream
+        return
+    }
+    for (type in fromType.names.toList()) {
+        when (val toType = mergeTo.type!!) {
+            is TypeSpec.One -> if (toType.name != type) mergeTo.type = TypeSpec.Many(mutableListOf(toType.name, type))
+            is TypeSpec.Many -> if (type !in toType) toType.names.add(type)
+        }
+    }
+}
+
+private fun String?.nonEmpty(): String? = this?.takeIf { it.isNotEmpty() }
+
+/** `${model.$id || 'unknown'}` */
+private fun idOrUnknown(model: CommonModel): String = model.id.nonEmpty() ?: "unknown"
 
 /** `${value}` for an optional string (undefined -> "undefined"). */
 private fun jsStr(value: String?): String = value ?: "undefined"
-
-/**
- * JS `array[index] = value`. Writing past the end would create holes (sparse array): not representable,
- * unreachable from the interpreter (tuple indexes are added in order).
- */
-private fun <T> jsArraySet(array: MutableList<T>, index: Int, value: T) {
-    when {
-        index < array.size -> array[index] = value
-        index == array.size -> array.add(value)
-        else -> throw IndexOutOfBoundsException("sparse array write at $index (size ${array.size})")
-    }
-}
-

@@ -1,5 +1,9 @@
 package com.asyncapi.kmp.modelina.metamodel
 
+import com.asyncapi.kmp.modelina.interpreter.ALL_TYPES
+import com.asyncapi.kmp.modelina.interpreter.itemModel
+import com.asyncapi.kmp.modelina.interpreter.tupleModels
+import com.asyncapi.kmp.modelina.interpreter.typeValue
 import com.asyncapi.kmp.modelina.testing.MockLogger
 import com.asyncapi.kmp.modelina.util.Logger
 import kotlin.test.AfterTest
@@ -7,17 +11,29 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertIs
 import kotlin.test.assertNotEquals
-import kotlin.test.assertNotNull
+import kotlin.test.assertNotSame
 import kotlin.test.assertNull
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
+
+// Port of test/models/CommonModel.spec.ts as behavior specs on the typed CommonModel (D20, R.004).
+// Dropped: the `toCommonModel` of plain-object accessor tests ($id, enum, type x2, items x2, properties,
+// additionalProperties x3, additionalItems x3, extend, originalInput): no property bag any more.
 
 private fun obj(vararg pairs: Pair<String, Any?>): MutableMap<String, Any?> = linkedMapOf(*pairs)
 
+private fun model(type: String? = null, id: String? = null): CommonModel =
+    CommonModel().apply {
+        setType(type)
+        this.id = id
+    }
+
+private fun types(vararg names: String): TypeSpec = TypeSpec.Many(mutableListOf(*names))
+
 /**
- * `jest.spyOn(CommonModel, 'mergeCommonModels')` replacement: every call with a defined `mergeTo` logs
- * `Logger.debug('Merging model ...', mergeTo, mergeFrom, originalInput)` first, so the debug log records the calls.
+ * `jest.spyOn(CommonModel, 'mergeCommonModels')` replacement: every merge with a defined `mergeTo` logs
+ * `Logger.debug('Merging model ...', mergeTo, mergeFrom, originalInput)` first.
  */
 abstract class MergeSpy {
     private val logger = MockLogger()
@@ -30,196 +46,62 @@ abstract class MergeSpy {
 
     fun assertMergeNotCalled() = logger.debugMock.assertCalledTimes(0)
 
-    fun assertMergeNthCalledWith(n: Int, vararg args: Any?) {
-        assertTrue(logger.debugMock.calls.size >= n, "mergeCommonModels called ${logger.debugMock.calls.size} times")
-        assertJsEquals(args.toList(), logger.debugMock.calls[n - 1].drop(1))
+    internal fun assertMergeNthCalledWith(n: Int, mergeTo: CommonModel, mergeFrom: CommonModel, originalInput: Any?) {
+        val calls = logger.debugMock.calls
+        assertTrue(calls.size >= n, "mergeCommonModels called ${calls.size} times")
+        val args = calls[n - 1]
+        assertSame(mergeTo, args[1])
+        assertSame(mergeFrom, args[2])
+        assertSame(originalInput, args[3])
     }
 }
 
 class CommonModelTest {
-    class Id {
-        @Test
-        fun `should return a string`() {
-            val doc = obj("\$id" to "test")
-            val d = CommonModel.toCommonModel(doc)
-            assertNotNull(d.`$id`)
-            assertIs<String>(d.`$id`)
-            assertEquals(doc["\$id"], d.`$id`)
-        }
-    }
-
-    class EnumProp {
-        @Test
-        fun `should return a number`() {
-            val doc = obj("type" to "string", "enum" to mutableListOf("test"))
-            val d = CommonModel.toCommonModel(doc)
-            assertNotNull(d.enum)
-            assertIs<List<*>>(d.enum)
-            assertJsEquals(doc["enum"], d.enum)
-        }
-    }
-
-    class TypeProp {
-        @Test
-        fun `should return a string`() {
-            val doc = obj("type" to "string")
-            val d = CommonModel.toCommonModel(doc)
-            assertNotNull(d.type)
-            assertIs<String>(d.type)
-            assertEquals(doc["type"], d.type)
-        }
-
-        @Test
-        fun `should return an array of strings`() {
-            val doc = obj("type" to mutableListOf("number", "string"))
-            val d = CommonModel.toCommonModel(doc)
-            assertNotNull(d.type)
-            assertIs<List<*>>(d.type)
-            assertJsEquals(doc["type"], d.type)
-        }
-    }
-
-    class Items {
-        @Test
-        fun `should return a CommonModel object`() {
-            val doc = obj("items" to obj("type" to "string"))
-            val d = CommonModel.toCommonModel(doc)
-            assertNotNull(d.items)
-            assertIs<CommonModel>(d.items)
-            assertJsEquals(doc["items"], d.items)
-        }
-
-        @Test
-        fun `should return an array of CommonModel objects`() {
-            val doc = obj("items" to mutableListOf(obj("type" to "string"), obj("type" to "number")))
-            val d = CommonModel.toCommonModel(doc)
-            assertNotNull(d.items)
-            assertIs<List<*>>(d.items)
-            for ((i, s) in (d.items as List<*>).withIndex()) {
-                assertIs<CommonModel>(s)
-                assertJsEquals((doc["items"] as List<*>)[i], s)
-            }
-        }
-    }
-
-    class Properties {
-        @Test
-        fun `should return a map of CommonModel objects`() {
-            val doc = obj("properties" to obj("test" to obj("type" to "string")))
-            val d = CommonModel.toCommonModel(doc)
-            assertNotNull(d.properties)
-            assertIs<Map<*, *>>(d.properties)
-            for (key in d.properties!!.keys) {
-                val s = d.properties!![key]
-                assertNotNull(s)
-                assertIs<CommonModel>(s)
-                assertJsEquals((doc["properties"] as Map<*, *>)[key], s)
-            }
-        }
-    }
-
-    class AdditionalProperties {
-        @Test
-        fun `should return a CommonModel object`() {
-            val doc = obj("additionalProperties" to obj("type" to "string"))
-            val d = CommonModel.toCommonModel(doc)
-            assertNotNull(d.additionalProperties)
-            assertIs<CommonModel>(d.additionalProperties)
-            assertJsEquals(doc["additionalProperties"], d.additionalProperties)
-        }
-
-        @Test
-        fun `should return a boolean`() {
-            val doc = obj("additionalProperties" to true)
-            val d = CommonModel.toCommonModel(doc)
-            // untyped access: the TS type says CommonModel, the value is a boolean
-            assertNotNull(d["additionalProperties"])
-            assertIs<Boolean>(d["additionalProperties"])
-            assertEquals(doc["additionalProperties"], d["additionalProperties"])
-        }
-
-        @Test
-        fun `should return undefined when not defined`() {
-            val doc = obj()
-            val d = CommonModel.toCommonModel(doc)
-            assertNull(d.additionalProperties)
-        }
-    }
-
-    class AdditionalItems {
-        @Test
-        fun `should return a CommonModel object`() {
-            val doc = obj("additionalItems" to obj("type" to "string"))
-            val d = CommonModel.toCommonModel(doc)
-            assertIs<CommonModel>(d)
-            assertNotNull(d.additionalItems)
-            assertIs<CommonModel>(d.additionalItems)
-            assertJsEquals(doc["additionalItems"], d.additionalItems)
-        }
-
-        @Test
-        fun `should return undefined when not defined`() {
-            val doc = obj()
-            val d = CommonModel.toCommonModel(doc)
-            assertIs<CommonModel>(d)
-            assertNull(d.additionalItems)
-        }
-
-        @Test
-        fun `should return undefined when undefined`() {
-            // `{ additionalItems: undefined }`: map-contract maps cannot hold undefined (absent key)
-            val doc = obj()
-            val d = CommonModel.toCommonModel(doc)
-            assertIs<CommonModel>(d)
-            assertNull(d.additionalItems)
-        }
-    }
-
-    class Extend {
-        @Test
-        fun `should return a string`() {
-            val doc = obj("extend" to "reference")
-            val d = CommonModel.toCommonModel(doc)
-            // untyped access: the TS type says CommonModel[], the value is a string
-            assertNotNull(d["extend"])
-            assertIs<String>(d["extend"])
-            assertEquals(doc["extend"], d["extend"])
-        }
-    }
-
-    class OriginalInput {
-        @Test
-        fun `should return the input as is`() {
-            val doc = obj("originalInput" to obj("type" to "string", "minLength" to 2L))
-            val d = CommonModel.toCommonModel(doc)
-            assertNotNull(d.originalInput)
-            assertJsEquals(doc["originalInput"], d.originalInput)
-        }
-    }
-
-    class ToCommonModel {
+    class DeepCopy {
         @Test
         fun `should never return the same instance of properties`() {
-            val doc = obj("type" to "string", "properties" to obj("test" to obj("type" to "string")))
-            val d = CommonModel.toCommonModel(doc)
-            val d2 = CommonModel.toCommonModel(d)
-            d.properties!!["test"]!!.`$id` = "test"
-            assertEquals("test", d.properties!!["test"]!!.`$id`)
-            assertNotEquals("test", d2.properties!!["test"]!!.`$id`)
+            val d = model("string").apply { properties = linkedMapOf("test" to model("string")) }
+            val d2 = d.deepCopy()
+            d.properties!!["test"]!!.id = "test"
+            assertEquals("test", d.properties!!["test"]!!.id)
+            assertNotEquals("test", d2.properties!!["test"]!!.id)
         }
 
         @Test
         fun `should never return the same instance of items`() {
-            val doc = obj("type" to "string", "items" to mutableListOf(obj("type" to "string")))
-            val d = CommonModel.toCommonModel(doc)
-            val d2 = CommonModel.toCommonModel(d)
-            @Suppress("UNCHECKED_CAST")
-            val dItems = d.items as List<CommonModel>
-            @Suppress("UNCHECKED_CAST")
-            val d2Items = d2.items as List<CommonModel>
-            dItems[0].`$id` = "test"
-            assertEquals("test", dItems[0].`$id`)
-            assertNotEquals("test", d2Items[0].`$id`)
+            val d = model("string").apply { items = Items.Tuple(mutableListOf(model("string"))) }
+            val d2 = d.deepCopy()
+            d.tupleModels!![0].id = "test"
+            assertEquals("test", d.tupleModels!![0].id)
+            assertNotEquals("test", d2.tupleModels!![0].id)
+        }
+
+        @Test
+        fun `should keep cycles and shared models`() {
+            val shared = model("string")
+            val d = model("object").apply { properties = linkedMapOf("a" to shared, "b" to shared) }
+            d.properties!!["self"] = d
+            val copy = d.deepCopy()
+            assertNotSame(d, copy)
+            assertSame(copy, copy.properties!!["self"])
+            assertSame(copy.properties!!["a"], copy.properties!!["b"])
+            assertNotSame(shared, copy.properties!!["a"])
+        }
+
+        @Test
+        fun `should keep const, enum and originalInput as is`() {
+            // QUIRK Q12 (fixed): upstream deep-copies const
+            val constValue = obj("a" to 1L)
+            val input = obj("type" to "object")
+            val d = model().apply {
+                const = ConstValue(constValue)
+                enum = mutableListOf("x")
+                originalInput = input
+            }
+            val copy = d.deepCopy()
+            assertSame(constValue, copy.const!!.value)
+            assertSame(d.enum, copy.enum)
+            assertSame(input, copy.originalInput)
         }
     }
 
@@ -227,667 +109,465 @@ class CommonModelTest {
         @Test
         fun `should handle recursive models`() {
             val doc = obj()
-            var doc1 = CommonModel.toCommonModel(doc)
+            var doc1 = model()
             doc1.properties = linkedMapOf("recursive" to doc1)
-            val doc2 = CommonModel.toCommonModel(doc)
+            val doc2 = model()
             doc2.properties = linkedMapOf("recursive" to doc2)
-            doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-            assertNotNull(doc1.properties)
-            assertNotNull(doc1.properties!!["recursive"])
-            assertJsEquals(doc1, doc1.properties!!["recursive"])
+            doc1 = mergeCommonModels(doc1, doc2, doc)
+            assertSame(doc1, doc1.properties!!["recursive"])
         }
 
         class Id {
             @Test
             fun `should be merged when only right side is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.`$id` = "test"
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertEquals(doc2.`$id`, doc1.`$id`)
+                val doc1 = mergeCommonModels(model(), model(id = "test"), obj())
+                assertEquals("test", doc1.id)
             }
 
             @Test
             fun `should not be merged when both sides are defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.`$id` = "test"
-                doc1.`$id` = "temp"
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertNotEquals(doc2.`$id`, doc1.`$id`)
-                assertEquals("temp", doc1.`$id`)
+                val doc1 = mergeCommonModels(model(id = "temp"), model(id = "test"), obj())
+                assertEquals("temp", doc1.id)
             }
 
             @Test
             fun `should not change if nothing is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertNull(doc1.`$id`)
+                assertNull(mergeCommonModels(model(), model(), obj()).id)
             }
         }
 
         class Required {
             @Test
             fun `should contain the same if right side is not defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1.required = mutableListOf("test")
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(listOf("test"), doc1.required)
+                val doc1 = model().apply { required = mutableListOf("test") }
+                assertEquals(listOf("test"), mergeCommonModels(doc1, model(), obj()).required?.toList())
             }
 
             @Test
             fun `should be merged when only right side is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.required = mutableListOf("test")
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(doc2.required, doc1.required)
+                val doc2 = model().apply { required = mutableListOf("test") }
+                assertEquals(listOf("test"), mergeCommonModels(model(), doc2, obj()).required?.toList())
             }
 
             @Test
             fun `should be merged when both sides are defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1.required = mutableListOf("test")
-                doc2.required = mutableListOf("test2")
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(listOf("test", "test2"), doc1.required)
+                val doc1 = model().apply { required = mutableListOf("test") }
+                val doc2 = model().apply { required = mutableListOf("test2") }
+                assertEquals(listOf("test", "test2"), mergeCommonModels(doc1, doc2, obj()).required?.toList())
             }
 
             @Test
             fun `should only contain one if duplicate`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1.required = mutableListOf("test")
-                doc2.required = mutableListOf("test")
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(listOf("test"), doc1.required)
+                val doc1 = model().apply { required = mutableListOf("test") }
+                val doc2 = model().apply { required = mutableListOf("test") }
+                assertEquals(listOf("test"), mergeCommonModels(doc1, doc2, obj()).required?.toList())
             }
 
             @Test
             fun `should not change if nothing is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertNull(doc1.required)
+                assertNull(mergeCommonModels(model(), model(), obj()).required)
+            }
+
+            @Test
+            fun `should not be merged when not constricting models`() {
+                val doc2 = model().apply { required = mutableListOf("test") }
+                assertNull(mergeCommonModels(model(), doc2, obj(), MergingOptions(constrictModels = false)).required)
             }
         }
 
         class Format {
             @Test
             fun `should be merged when only right side is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.format = "date-time"
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertEquals(doc2.format, doc1.format)
+                val doc2 = model().apply { format = "date-time" }
+                assertEquals("date-time", mergeCommonModels(model(), doc2, obj()).format)
             }
 
             @Test
             fun `should not be merged when both sides are defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.format = "date-time"
-                doc1.format = "date"
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertNotEquals(doc2.format, doc1.format)
-                assertEquals("date", doc1.format)
+                val doc1 = model().apply { format = "date" }
+                val doc2 = model().apply { format = "date-time" }
+                assertEquals("date", mergeCommonModels(doc1, doc2, obj()).format)
             }
 
             @Test
             fun `should not change if nothing is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertNull(doc1.format)
+                assertNull(mergeCommonModels(model(), model(), obj()).format)
             }
         }
 
         class Extend {
             @Test
             fun `should be merged when only right side is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.extend = mutableListOf(doc1)
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(doc2.extend, doc1.extend)
+                val doc1 = model()
+                val doc2 = model().apply { extend = mutableListOf(doc1) }
+                val merged = mergeCommonModels(doc1, doc2, obj())
+                assertSame(doc2.extend, merged.extend)
             }
 
             @Test
             fun `should be merged when both sides are defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.`$id` = "test"
-                doc1.`$id` = "temp"
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(doc2.extend, doc1.extend)
+                val merged = mergeCommonModels(model(id = "temp"), model(id = "test"), obj())
+                assertNull(merged.extend)
             }
 
             @Test
             fun `should not change if nothing is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertNull(doc1.extend)
+                assertNull(mergeCommonModels(model(), model(), obj()).extend)
             }
         }
 
         class TypeProp {
             @Test
             fun `should be merged when only right side is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.type = mutableListOf("string")
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(doc2.type, doc1.type)
+                val doc2 = model("string")
+                assertEquals("string", mergeCommonModels(model(), doc2, obj()).typeValue)
             }
 
             @Test
             fun `should be merged when both sides are defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.type = mutableListOf("string")
-                doc1.type = mutableListOf("number")
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(listOf("number", "string"), doc1.type)
+                val doc1 = model("number")
+                val doc2 = model("string")
+                assertEquals(listOf("number", "string"), mergeCommonModels(doc1, doc2, obj()).typeValue)
             }
 
             @Test
             fun `should not change if nothing is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertNull(doc1.extend)
+                assertNull(mergeCommonModels(model(), model(), obj()).typeValue)
+            }
+
+            @Test
+            fun `should share the type list of the right side when left side is undefined`() {
+                val doc2 = model().apply { type = types("number", "string") }
+                val merged = mergeCommonModels(model(), doc2, obj())
+                merged.addTypes("boolean")
+                assertEquals(listOf("number", "string", "boolean"), doc2.typeValue)
             }
         }
 
         class EnumProp {
             @Test
             fun `should be merged when only right side is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.enum = mutableListOf("string")
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(doc2.enum, doc1.enum)
+                val doc2 = model().apply { enum = mutableListOf("string") }
+                assertEquals(listOf<Any?>("string"), mergeCommonModels(model(), doc2, obj()).enum?.toList())
             }
 
             @Test
             fun `Should not contain duplicate values`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.enum = mutableListOf("string")
-                doc1.enum = mutableListOf("string")
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(listOf("string"), doc1.enum)
+                val doc1 = model().apply { enum = mutableListOf("string") }
+                val doc2 = model().apply { enum = mutableListOf("string") }
+                assertEquals(listOf<Any?>("string"), mergeCommonModels(doc1, doc2, obj()).enum?.toList())
             }
 
             @Test
             fun `should be merged when both sides are defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.enum = mutableListOf("string")
-                doc1.enum = mutableListOf("number")
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(listOf("number", "string"), doc1.enum)
+                val doc1 = model().apply { enum = mutableListOf("number") }
+                val doc2 = model().apply { enum = mutableListOf("string") }
+                assertEquals(listOf<Any?>("number", "string"), mergeCommonModels(doc1, doc2, obj()).enum?.toList())
             }
 
             @Test
             fun `should not change if nothing is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertNull(doc1.enum)
+                assertNull(mergeCommonModels(model(), model(), obj()).enum)
             }
         }
 
-        class Items {
+        class Const {
+            @Test
+            fun `should keep a defined falsy const`() {
+                // QUIRK Q13 (fixed): upstream `||` replaces falsy consts
+                val doc1 = model().apply { const = ConstValue(false) }
+                val doc2 = model().apply { const = ConstValue("x") }
+                assertEquals(false, mergeCommonModels(doc1, doc2, obj()).const?.value)
+            }
+
             @Test
             fun `should be merged when only right side is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.items = CommonModel.toCommonModel(obj("type" to "string"))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(doc2.items, doc1.items)
+                val doc2 = model().apply { const = ConstValue(0L) }
+                assertEquals(0L, mergeCommonModels(model(), doc2, obj()).const?.value)
+            }
+        }
+
+        class ItemsProp {
+            @Test
+            fun `should be merged when only right side is defined`() {
+                val item = model("string")
+                val doc2 = model().apply { items = Items.Single(item) }
+                assertSame(item, mergeCommonModels(model(), doc2, obj()).itemModel)
             }
 
             @Test
             fun `should be merged when only left side is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1.items = CommonModel.toCommonModel(obj("type" to "string"))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsMatchObject(obj("type" to "string"), doc1.items)
+                val doc1 = model().apply { items = Items.Single(model("string")) }
+                assertEquals("string", mergeCommonModels(doc1, model(), obj()).itemModel?.typeValue)
             }
 
             @Test
             fun `should handle empty items`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertNull(doc1.items)
+                assertNull(mergeCommonModels(model(), model(), obj()).items)
             }
 
             @Test
             fun `should be merged when both sides are defined as schemas`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.items = CommonModel.toCommonModel(obj("type" to "string"))
-                doc1.items = CommonModel.toCommonModel(obj("type" to "number"))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsMatchObject(obj("type" to listOf("number", "string")), doc1.items)
+                val doc1 = model().apply { items = Items.Single(model("number")) }
+                val doc2 = model().apply { items = Items.Single(model("string")) }
+                assertEquals(listOf("number", "string"), mergeCommonModels(doc1, doc2, obj()).itemModel?.typeValue)
             }
 
             @Test
             fun `should not do anything if right side is an empty array`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.items = mutableListOf<CommonModel>()
-                doc1.items = CommonModel.toCommonModel(obj("type" to "number"))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsMatchObject(obj("type" to "number"), doc1.items)
+                val doc1 = model().apply { items = Items.Single(model("number")) }
+                val doc2 = model().apply { items = Items.Tuple(mutableListOf()) }
+                assertEquals("number", mergeCommonModels(doc1, doc2, obj()).itemModel?.typeValue)
             }
 
             @Test
             fun `Should handle left side is a tuple and right side is not`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.items = CommonModel.toCommonModel(obj("type" to "string"))
-                doc1.items = mutableListOf(CommonModel.toCommonModel(obj("type" to "number")))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsMatchObject(listOf(obj("type" to "number")), doc1.items)
+                val doc1 = model().apply { items = Items.Tuple(mutableListOf(model("number"))) }
+                val doc2 = model().apply { items = Items.Single(model("string")) }
+                assertEquals(listOf<Any?>("number"), mergeCommonModels(doc1, doc2, obj()).tupleModels?.map { it.typeValue })
             }
 
             @Test
             fun `Should handle right side is a tuple and left side is not`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.items = mutableListOf(CommonModel.toCommonModel(obj("type" to "string")))
-                doc1.items = CommonModel.toCommonModel(obj("type" to "number"))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsMatchObject(listOf(obj("type" to "string")), doc1.items)
+                val doc1 = model().apply { items = Items.Single(model("number")) }
+                val doc2 = model().apply { items = Items.Tuple(mutableListOf(model("string"))) }
+                assertEquals(listOf<Any?>("string"), mergeCommonModels(doc1, doc2, obj()).tupleModels?.map { it.typeValue })
             }
 
             @Test
             fun `should be merged when both sides are defined as array of schemas with different lengths`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.items = mutableListOf(
-                    CommonModel.toCommonModel(obj("type" to "string")),
-                    CommonModel.toCommonModel(obj("type" to "boolean")),
-                )
-                doc1.items = mutableListOf(CommonModel.toCommonModel(obj("type" to "number")))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsMatchObject(
-                    listOf(obj("type" to listOf("number", "string")), obj("type" to "boolean")),
-                    doc1.items,
+                val doc1 = model().apply { items = Items.Tuple(mutableListOf(model("number"))) }
+                val doc2 = model().apply { items = Items.Tuple(mutableListOf(model("string"), model("boolean"))) }
+                assertEquals(
+                    listOf(listOf("number", "string"), "boolean"),
+                    mergeCommonModels(doc1, doc2, obj()).tupleModels?.map { it.typeValue },
                 )
             }
 
             @Test
             fun `should not change if nothing is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertNull(doc1.items)
+                assertNull(mergeCommonModels(model(), model(), obj()).items)
             }
         }
 
         class Properties {
             @Test
             fun `should be merged when only right side is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.properties = linkedMapOf("testProp" to CommonModel.toCommonModel(obj("type" to "string")))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(doc2.properties, doc1.properties)
+                val doc2 = model().apply { properties = linkedMapOf("testProp" to model("string")) }
+                assertSame(doc2.properties, mergeCommonModels(model(), doc2, obj()).properties)
             }
 
             @Test
             fun `should be merged when both sides are defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.properties = linkedMapOf("testProp" to CommonModel.toCommonModel(obj("type" to "string")))
-                doc1.properties = linkedMapOf("testProp2" to CommonModel.toCommonModel(obj("type" to "number")))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(
-                    obj("testProp" to obj("type" to "string"), "testProp2" to obj("type" to "number")),
-                    doc1.properties,
-                )
+                val doc1 = model().apply { properties = linkedMapOf("testProp2" to model("number")) }
+                val doc2 = model().apply { properties = linkedMapOf("testProp" to model("string")) }
+                val props = mergeCommonModels(doc1, doc2, obj()).properties!!
+                assertEquals(listOf("testProp2", "testProp"), props.keys.toList())
+                assertEquals("string", props["testProp"]?.typeValue)
+                assertEquals("number", props["testProp2"]?.typeValue)
             }
 
             @Test
             fun `should be merged together when both sides are defined`() {
                 val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.properties = linkedMapOf("testProp" to CommonModel.toCommonModel(obj("type" to "string")))
-                doc1.properties = linkedMapOf("testProp" to CommonModel.toCommonModel(obj("type" to "number")))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(
-                    obj("testProp" to obj("type" to listOf("number", "string"), "originalInput" to obj())),
-                    doc1.properties,
-                )
+                val doc1 = model().apply { properties = linkedMapOf("testProp" to model("number")) }
+                val doc2 = model().apply { properties = linkedMapOf("testProp" to model("string")) }
+                val prop = mergeCommonModels(doc1, doc2, doc).properties!!["testProp"]!!
+                assertEquals(listOf("number", "string"), prop.typeValue)
+                assertSame(doc, prop.originalInput)
             }
 
             @Test
             fun `should not change if nothing is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertNull(doc1.properties)
+                assertNull(mergeCommonModels(model(), model(), obj()).properties)
             }
 
             @Test
             fun `should not carry over properties to other models`() {
-                val petModel = CommonModel.toCommonModel(
-                    obj(
-                        "title" to "Pet",
-                        "type" to "object",
-                        "discriminator" to "petType",
-                        "properties" to obj(
-                            "petType" to obj("\$id" to "PetType", "type" to "string"),
-                            "name" to obj("type" to "string"),
-                        ),
-                    ),
-                )
-
+                val petModel = model("object", "Pet").apply {
+                    discriminator = "petType"
+                    properties = linkedMapOf("petType" to model("string", "PetType"), "name" to model("string"))
+                }
                 val cat = obj()
-                val catModel = CommonModel.toCommonModel(cat)
-                CommonModel.mergeCommonModels(catModel, petModel, cat)
-                CommonModel.mergeCommonModels(
+                val catModel = model()
+                mergeCommonModels(catModel, petModel, cat)
+                mergeCommonModels(
                     catModel,
-                    CommonModel.toCommonModel(
-                        obj(
-                            "title" to "Cat",
-                            "properties" to obj(
-                                "petType" to obj("const" to "Cat"),
-                                "huntingSkill" to obj("type" to "string"),
-                            ),
-                        ),
-                    ),
+                    model(id = "Cat").apply {
+                        properties = linkedMapOf(
+                            "petType" to model().apply { const = ConstValue("Cat") },
+                            "huntingSkill" to model("string"),
+                        )
+                    },
                     cat,
                 )
 
                 val dog = obj()
-                val dogModel = CommonModel.toCommonModel(dog)
-                CommonModel.mergeCommonModels(dogModel, petModel, dog)
-                CommonModel.mergeCommonModels(
+                val dogModel = model()
+                mergeCommonModels(dogModel, petModel, dog)
+                mergeCommonModels(
                     dogModel,
-                    CommonModel.toCommonModel(
-                        obj(
-                            "title" to "Dog",
-                            "properties" to obj(
-                                "petType" to obj("const" to "Dog"),
-                                "packSize" to obj("type" to "integer"),
-                            ),
-                        ),
-                    ),
+                    model(id = "Dog").apply {
+                        properties = linkedMapOf(
+                            "petType" to model().apply { const = ConstValue("Dog") },
+                            "packSize" to model("integer"),
+                        )
+                    },
                     dog,
                 )
 
-                assertTrue(catModel.properties!!.containsKey("petType"))
-                assertEquals("PetType", catModel.properties?.get("petType")?.`$id`)
-                assertTrue(catModel.properties!!.containsKey("name"))
-                assertTrue(catModel.properties!!.containsKey("huntingSkill"))
-                assertFalse(catModel.properties!!.containsKey("packSize"))
+                val catProps = catModel.properties!!
+                assertEquals("PetType", catProps["petType"]?.id)
+                assertTrue(catProps.containsKey("name"))
+                assertTrue(catProps.containsKey("huntingSkill"))
+                assertFalse(catProps.containsKey("packSize"))
 
-                assertTrue(dogModel.properties!!.containsKey("petType"))
-                assertEquals("PetType", dogModel.properties?.get("petType")?.`$id`)
-                assertTrue(dogModel.properties!!.containsKey("name"))
-                assertTrue(dogModel.properties!!.containsKey("packSize"))
-                assertFalse(dogModel.properties!!.containsKey("huntingSkill"))
+                val dogProps = dogModel.properties!!
+                assertEquals("PetType", dogProps["petType"]?.id)
+                assertTrue(dogProps.containsKey("name"))
+                assertTrue(dogProps.containsKey("packSize"))
+                assertFalse(dogProps.containsKey("huntingSkill"))
             }
 
             @Test
             fun `should not carry over properties to other models when mergeTo property is anonymous_schema`() {
-                val pet = obj(
-                    "title" to "Pet",
-                    "type" to "object",
-                    "properties" to obj(
-                        "breed" to obj("\$id" to "anonymous_schema_1", "type" to "string"),
-                    ),
-                )
-                val petModel = CommonModel.toCommonModel(pet)
-
+                val petModel = model("object", "Pet").apply {
+                    properties = linkedMapOf("breed" to model("string", "anonymous_schema_1"))
+                }
                 val cat = obj()
-                val catModel = CommonModel.toCommonModel(cat)
-                CommonModel.mergeCommonModels(catModel, petModel, cat)
-                CommonModel.mergeCommonModels(
+                val catModel = model()
+                mergeCommonModels(catModel, petModel, cat)
+                mergeCommonModels(
                     catModel,
-                    CommonModel.toCommonModel(
-                        obj(
-                            "title" to "Cat",
-                            "properties" to obj(
-                                "breed" to obj("\$id" to "CatBreed", "type" to "string"),
-                            ),
-                        ),
-                    ),
+                    model(id = "Cat").apply { properties = linkedMapOf("breed" to model("string", "CatBreed")) },
                     cat,
                 )
 
                 val dog = obj()
-                val dogModel = CommonModel.toCommonModel(dog)
-                CommonModel.mergeCommonModels(dogModel, petModel, dog)
-                CommonModel.mergeCommonModels(
+                val dogModel = model()
+                mergeCommonModels(dogModel, petModel, dog)
+                mergeCommonModels(
                     dogModel,
-                    CommonModel.toCommonModel(
-                        obj(
-                            "title" to "Dog",
-                            "properties" to obj(
-                                "breed" to obj("\$id" to "DogBreed", "type" to "string"),
-                            ),
-                        ),
-                    ),
+                    model(id = "Dog").apply { properties = linkedMapOf("breed" to model("string", "DogBreed")) },
                     dog,
                 )
 
-                assertTrue(catModel.properties!!.containsKey("breed"))
-                assertEquals("CatBreed", catModel.properties?.get("breed")?.`$id`)
-
-                assertTrue(dogModel.properties!!.containsKey("breed"))
-                assertEquals("DogBreed", dogModel.properties?.get("breed")?.`$id`)
+                assertEquals("CatBreed", catModel.properties?.get("breed")?.id)
+                assertEquals("DogBreed", dogModel.properties?.get("breed")?.id)
             }
 
             @Test
             fun `should be merged when mergeTo property is anonymous_schema and mergeFrom property is not anonymous_schema`() {
-                val doc = obj(
-                    "\$id" to "CloudEvent",
-                    "type" to "object",
-                    "properties" to obj(
-                        "type" to obj("\$id" to "anonymous_schema_1", "type" to "string"),
-                    ),
-                )
-                val mergeTo = CommonModel.toCommonModel(doc)
-                val mergeFrom = CommonModel.toCommonModel(
-                    obj(
-                        "\$id" to "Cat",
-                        "type" to "object",
-                        "properties" to obj(
-                            "type" to obj("\$id" to "CatType", "const" to "Cat"),
-                        ),
-                    ),
-                )
-                val merged = CommonModel.mergeCommonModels(mergeTo, mergeFrom, doc)
-                assertTrue(merged.properties?.get("type")?.`$id`!!.contains("CatType"))
+                val mergeTo = model("object", "CloudEvent").apply {
+                    properties = linkedMapOf("type" to model("string", "anonymous_schema_1"))
+                }
+                val mergeFrom = model("object", "Cat").apply {
+                    properties = linkedMapOf("type" to model(id = "CatType").apply { const = ConstValue("Cat") })
+                }
+                val merged = mergeCommonModels(mergeTo, mergeFrom, obj())
+                assertEquals("CatType", merged.properties?.get("type")?.id)
+                assertEquals("Cat", merged.properties?.get("type")?.const?.value)
             }
         }
 
         class PatternProperties {
             @Test
             fun `should be merged when only right side is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.patternProperties = linkedMapOf("pattern1" to CommonModel.toCommonModel(obj("type" to "string")))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(doc2.patternProperties, doc1.patternProperties)
+                val doc2 = model().apply { patternProperties = linkedMapOf("pattern1" to model("string")) }
+                assertSame(doc2.patternProperties, mergeCommonModels(model(), doc2, obj()).patternProperties)
             }
 
             @Test
             fun `should be merged when both sides are defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.patternProperties = linkedMapOf("pattern1" to CommonModel.toCommonModel(obj("type" to "string")))
-                doc1.patternProperties = linkedMapOf("pattern2" to CommonModel.toCommonModel(obj("type" to "number")))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(
-                    obj("pattern1" to obj("type" to "string"), "pattern2" to obj("type" to "number")),
-                    doc1.patternProperties,
-                )
+                val doc1 = model().apply { patternProperties = linkedMapOf("pattern2" to model("number")) }
+                val doc2 = model().apply { patternProperties = linkedMapOf("pattern1" to model("string")) }
+                val patterns = mergeCommonModels(doc1, doc2, obj()).patternProperties!!
+                assertEquals(setOf("pattern1", "pattern2"), patterns.keys)
+                assertEquals("string", patterns["pattern1"]?.typeValue)
+                assertEquals("number", patterns["pattern2"]?.typeValue)
             }
 
             @Test
             fun `should be merged together when both sides are defined`() {
                 val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.patternProperties = linkedMapOf("pattern1" to CommonModel.toCommonModel(obj("type" to "string")))
-                doc1.patternProperties = linkedMapOf("pattern1" to CommonModel.toCommonModel(obj("type" to "number")))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(
-                    obj("pattern1" to obj("type" to listOf("number", "string"), "originalInput" to obj())),
-                    doc1.patternProperties,
-                )
+                val doc1 = model().apply { patternProperties = linkedMapOf("pattern1" to model("number")) }
+                val doc2 = model().apply { patternProperties = linkedMapOf("pattern1" to model("string")) }
+                val pattern = mergeCommonModels(doc1, doc2, doc).patternProperties!!["pattern1"]!!
+                assertEquals(listOf("number", "string"), pattern.typeValue)
+                assertSame(doc, pattern.originalInput)
             }
 
             @Test
             fun `should not change if nothing is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertNull(doc1.patternProperties)
+                assertNull(mergeCommonModels(model(), model(), obj()).patternProperties)
             }
         }
 
         class AddPatternProperty : MergeSpy() {
             @Test
             fun `should add patternProperty to model`() {
-                val patternPropertyModel = CommonModel()
-                val pattern = "TestPattern"
-                patternPropertyModel.`$id` = "test"
-                val model = CommonModel()
-                model.addPatternProperty(pattern, patternPropertyModel, obj())
-                assertJsEquals(obj("TestPattern" to patternPropertyModel), model.patternProperties)
+                val patternPropertyModel = model(id = "test")
+                val m = model()
+                m.addPatternProperty("TestPattern", patternPropertyModel, obj())
+                assertSame(patternPropertyModel, m.patternProperties?.get("TestPattern"))
                 assertMergeNotCalled()
             }
 
             @Test
             fun `should merge additionalProperties together`() {
-                val patternPropertyModel = CommonModel()
-                val pattern = "TestPattern"
-                patternPropertyModel.`$id` = "test"
-                val model = CommonModel()
-                model.addPatternProperty(pattern, patternPropertyModel, obj())
-                model.addPatternProperty(pattern, patternPropertyModel, obj())
-                assertJsEquals(obj("TestPattern" to patternPropertyModel), model.patternProperties)
-                assertMergeNthCalledWith(1, patternPropertyModel, patternPropertyModel, obj())
+                val patternPropertyModel = model(id = "test")
+                val input = obj()
+                val m = model()
+                m.addPatternProperty("TestPattern", patternPropertyModel, input)
+                m.addPatternProperty("TestPattern", patternPropertyModel, input)
+                assertSame(patternPropertyModel, m.patternProperties?.get("TestPattern"))
+                assertMergeNthCalledWith(1, patternPropertyModel, patternPropertyModel, input)
             }
         }
 
         class AdditionalProperties {
             @Test
             fun `should be merged when only right side is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.additionalProperties = CommonModel.toCommonModel(obj("type" to "string"))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(doc2.additionalProperties, doc1.additionalProperties)
+                val doc2 = model().apply { additionalProperties = model("string") }
+                assertSame(doc2.additionalProperties, mergeCommonModels(model(), doc2, obj()).additionalProperties)
             }
 
             @Test
             fun `should be merged together when both sides are defined`() {
                 val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.additionalProperties = CommonModel.toCommonModel(obj("type" to "string"))
-                doc1.additionalProperties = CommonModel.toCommonModel(obj("type" to "number"))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(
-                    obj("type" to listOf("number", "string"), "originalInput" to obj()),
-                    doc1.additionalProperties,
-                )
+                val doc1 = model().apply { additionalProperties = model("number") }
+                val doc2 = model().apply { additionalProperties = model("string") }
+                val merged = mergeCommonModels(doc1, doc2, doc).additionalProperties!!
+                assertEquals(listOf("number", "string"), merged.typeValue)
+                assertSame(doc, merged.originalInput)
             }
 
             @Test
             fun `should not change if nothing is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertNull(doc1.additionalProperties)
+                assertNull(mergeCommonModels(model(), model(), obj()).additionalProperties)
             }
         }
 
         class AdditionalItems {
             @Test
             fun `should be merged when only right side is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.additionalItems = CommonModel.toCommonModel(obj("type" to "string"))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(doc2.additionalItems, doc1.additionalItems)
+                val doc2 = model().apply { additionalItems = model("string") }
+                assertSame(doc2.additionalItems, mergeCommonModels(model(), doc2, obj()).additionalItems)
             }
 
             @Test
             fun `should be merged together when both sides are defined`() {
                 val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc2.additionalItems = CommonModel.toCommonModel(obj("type" to "string"))
-                doc1.additionalItems = CommonModel.toCommonModel(obj("type" to "number"))
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertJsEquals(
-                    obj("type" to listOf("number", "string"), "originalInput" to obj()),
-                    doc1.additionalItems,
-                )
+                val doc1 = model().apply { additionalItems = model("number") }
+                val doc2 = model().apply { additionalItems = model("string") }
+                val merged = mergeCommonModels(doc1, doc2, doc).additionalItems!!
+                assertEquals(listOf("number", "string"), merged.typeValue)
+                assertSame(doc, merged.originalInput)
             }
 
             @Test
             fun `should not change if nothing is defined`() {
-                val doc = obj()
-                var doc1 = CommonModel.toCommonModel(doc)
-                val doc2 = CommonModel.toCommonModel(doc)
-                doc1 = CommonModel.mergeCommonModels(doc1, doc2, doc)
-                assertNull(doc1.additionalItems)
+                assertNull(mergeCommonModels(model(), model(), obj()).additionalItems)
             }
         }
     }
@@ -895,296 +575,304 @@ class CommonModelTest {
     class AddItem : MergeSpy() {
         @Test
         fun `should add items to model`() {
-            val itemModel = CommonModel()
-            itemModel.`$id` = "test"
-            val model = CommonModel()
-            model.addItem(itemModel, obj())
-            assertJsEquals(itemModel, model.items)
+            val itemModel = model(id = "test")
+            val m = model()
+            m.addItem(itemModel, obj())
+            assertSame(itemModel, m.itemModel)
             assertMergeNotCalled()
         }
 
         @Test
         fun `should merge items together`() {
-            val itemModel = CommonModel()
-            itemModel.`$id` = "test"
-            val model = CommonModel()
-            model.items = itemModel
-            model.addItem(itemModel, obj())
-            model.addItem(itemModel, obj())
-            assertJsEquals(itemModel, model.items)
-            assertMergeNthCalledWith(1, itemModel, itemModel, obj())
+            val itemModel = model(id = "test")
+            val input = obj()
+            val m = model().apply { items = Items.Single(itemModel) }
+            m.addItem(itemModel, input)
+            m.addItem(itemModel, input)
+            assertSame(itemModel, m.itemModel)
+            assertMergeNthCalledWith(1, itemModel, itemModel, input)
         }
     }
 
     class AddItemTuple : MergeSpy() {
         @Test
         fun `should add tuple item to model`() {
-            val itemModel = CommonModel()
-            itemModel.`$id` = "test"
-            val model = CommonModel()
-            model.addItemTuple(itemModel, obj(), 0)
-            assertJsEquals(listOf(itemModel), model.items)
+            val itemModel = model(id = "test")
+            val m = model()
+            m.addItemTuple(itemModel, obj(), 0)
+            assertEquals(1, m.tupleModels?.size)
+            assertSame(itemModel, m.tupleModels!![0])
             assertMergeNotCalled()
         }
 
         @Test
         fun `should merge tuple item if same index`() {
-            val itemModel = CommonModel()
-            itemModel.`$id` = "test"
-            val model = CommonModel()
-            model.items = itemModel
-            model.addItemTuple(itemModel, obj(), 0)
-            model.addItemTuple(itemModel, obj(), 0)
-            assertJsEquals(listOf(itemModel), model.items)
-            assertMergeNthCalledWith(1, itemModel, itemModel, obj())
+            val itemModel = model(id = "test")
+            val input = obj()
+            val m = model().apply { items = Items.Single(itemModel) }
+            m.addItemTuple(itemModel, input, 0)
+            m.addItemTuple(itemModel, input, 0)
+            assertEquals(1, m.tupleModels?.size)
+            assertSame(itemModel, m.tupleModels!![0])
+            assertMergeNthCalledWith(1, itemModel, itemModel, input)
+        }
+
+        @Test
+        fun `should fill index gaps with any-type models`() {
+            // QUIRK Q14 (fixed): upstream leaves a hole (sparse array)
+            val itemModel = model(id = "test")
+            val m = model()
+            m.addItemTuple(itemModel, obj(), 1)
+            assertEquals(ALL_TYPES, m.tupleModels!![0].typeValue)
+            assertSame(itemModel, m.tupleModels!![1])
         }
     }
 
     class AddProperty : MergeSpy() {
         @Test
         fun `should add property to model`() {
-            val propertyModel = CommonModel()
-            propertyModel.`$id` = "test"
-            val model = CommonModel()
-            model.addProperty("test", propertyModel, obj())
-            assertJsEquals(obj("test" to propertyModel), model.properties)
+            val propertyModel = model(id = "test")
+            val m = model()
+            m.addProperty("test", propertyModel, obj())
+            assertEquals(listOf("test"), m.properties?.keys?.toList())
+            assertSame(propertyModel, m.properties!!["test"])
             assertMergeNotCalled()
         }
 
         @Test
         fun `should merge if already existing property`() {
-            val propertyModel = CommonModel()
-            propertyModel.`$id` = "test"
-            val model = CommonModel()
-            model.properties = linkedMapOf("test" to propertyModel)
-            model.addProperty("test", propertyModel, obj())
-            assertJsEquals(obj("test" to propertyModel), model.properties)
-            assertMergeNthCalledWith(1, propertyModel, propertyModel, obj())
+            val propertyModel = model(id = "test")
+            val input = obj()
+            val m = model().apply { properties = linkedMapOf("test" to propertyModel) }
+            m.addProperty("test", propertyModel, input)
+            assertSame(propertyModel, m.properties!!["test"])
+            assertMergeNthCalledWith(1, propertyModel, propertyModel, input)
         }
     }
 
     class AddExtendedModel {
         @Test
         fun `should extend model`() {
-            val extendedModel = CommonModel()
-            extendedModel.`$id` = "test"
-            val model = CommonModel()
-            model.addExtendedModel(extendedModel)
-            assertJsEquals(listOf(extendedModel), model.extend)
+            val extendedModel = model(id = "test")
+            val m = model()
+            m.addExtendedModel(extendedModel)
+            assertEquals(1, m.extend?.size)
+            assertSame(extendedModel, m.extend!![0])
         }
 
         @Test
         fun `should ignore model if it has no $id`() {
-            val extendedModel = CommonModel()
-            val model = CommonModel()
-            model.addExtendedModel(extendedModel)
-            assertNull(model.extend)
+            val m = model()
+            m.addExtendedModel(model())
+            assertNull(m.extend)
         }
 
         @Test
         fun `should ignore duplicate model $id`() {
-            val extendedModel = CommonModel()
-            extendedModel.`$id` = "test"
-            val model = CommonModel()
-            model.addExtendedModel(extendedModel)
-            model.addExtendedModel(extendedModel)
-            assertJsEquals(listOf(extendedModel), model.extend)
+            val extendedModel = model(id = "test")
+            val m = model()
+            m.addExtendedModel(extendedModel)
+            m.addExtendedModel(extendedModel)
+            assertEquals(1, m.extend?.size)
+            assertSame(extendedModel, m.extend!![0])
         }
     }
 
     class SetTypes {
         @Test
         fun `should set multiple types`() {
-            val model = CommonModel()
-            model.setType(mutableListOf("type1", "type2"))
-            assertJsEquals(listOf("type1", "type2"), model.type)
+            val m = model()
+            m.setType(mutableListOf("type1", "type2"))
+            assertEquals(listOf("type1", "type2"), m.typeValue)
         }
 
         @Test
         fun `should set array type as regular type with length 1`() {
-            val model = CommonModel()
-            model.setType(mutableListOf("type"))
-            assertEquals("type", model.type)
+            val m = model()
+            m.setType(mutableListOf("type"))
+            assertEquals("type", m.typeValue)
         }
 
         @Test
         fun `should set type undefined with array of length 0`() {
-            val model = CommonModel()
-            model.setType(mutableListOf<String>())
-            assertNull(model.type)
+            val m = model()
+            m.setType(mutableListOf())
+            assertNull(m.typeValue)
         }
 
         @Test
         fun `should set type as is`() {
-            val model = CommonModel()
-            model.setType("type")
-            assertEquals("type", model.type)
+            val m = model()
+            m.setType("type")
+            assertEquals("type", m.typeValue)
         }
 
         @Test
         fun `should set type overwriting existing type`() {
-            val model = CommonModel()
-            model.type = mutableListOf("type1")
-            model.setType("type2")
-            assertEquals("type2", model.type)
+            val m = model().apply { type = types("type1") }
+            m.setType("type2")
+            assertEquals("type2", m.typeValue)
         }
 
         @Test
         fun `should overwrite already sat type`() {
-            val model = CommonModel()
-            model.setType("type1")
-            model.setType("type2")
-            assertEquals("type2", model.type)
+            val m = model()
+            m.setType("type1")
+            m.setType("type2")
+            assertEquals("type2", m.typeValue)
         }
     }
 
     class AddAdditionalProperty : MergeSpy() {
         @Test
         fun `should add additionalProperties to model`() {
-            val additionalPropertiesModel = CommonModel()
-            additionalPropertiesModel.`$id` = "test"
-            val model = CommonModel()
-            model.addAdditionalProperty(additionalPropertiesModel, obj())
-            assertJsEquals(additionalPropertiesModel, model.additionalProperties)
+            val additionalPropertiesModel = model(id = "test")
+            val m = model()
+            m.addAdditionalProperty(additionalPropertiesModel, obj())
+            assertSame(additionalPropertiesModel, m.additionalProperties)
             assertMergeNotCalled()
         }
 
         @Test
         fun `should merge additionalProperties together`() {
-            val additionalPropertiesModel = CommonModel()
-            additionalPropertiesModel.`$id` = "test"
-            val model = CommonModel()
-            model.addAdditionalProperty(additionalPropertiesModel, obj())
-            model.addAdditionalProperty(additionalPropertiesModel, obj())
-            assertJsEquals(additionalPropertiesModel, model.additionalProperties)
-            assertMergeNthCalledWith(1, additionalPropertiesModel, additionalPropertiesModel, obj())
+            val additionalPropertiesModel = model(id = "test")
+            val input = obj()
+            val m = model()
+            m.addAdditionalProperty(additionalPropertiesModel, input)
+            m.addAdditionalProperty(additionalPropertiesModel, input)
+            assertSame(additionalPropertiesModel, m.additionalProperties)
+            assertMergeNthCalledWith(1, additionalPropertiesModel, additionalPropertiesModel, input)
         }
     }
 
     class AddAdditionalItems : MergeSpy() {
         @Test
         fun `should add additionalItems to model`() {
-            val additionalItemsModel = CommonModel()
-            additionalItemsModel.`$id` = "test"
-            val model = CommonModel()
-            model.addAdditionalItems(additionalItemsModel, obj())
-            assertJsEquals(additionalItemsModel, model.additionalItems)
+            val additionalItemsModel = model(id = "test")
+            val m = model()
+            m.addAdditionalItems(additionalItemsModel, obj())
+            assertSame(additionalItemsModel, m.additionalItems)
             assertMergeNotCalled()
         }
 
         @Test
         fun `should merge additionalItems together`() {
-            val additionalItemsModel = CommonModel()
-            additionalItemsModel.`$id` = "test"
-            val model = CommonModel()
-            model.addAdditionalItems(additionalItemsModel, obj())
-            model.addAdditionalItems(additionalItemsModel, obj())
-            assertJsEquals(additionalItemsModel, model.additionalItems)
-            assertMergeNthCalledWith(1, additionalItemsModel, additionalItemsModel, obj())
+            val additionalItemsModel = model(id = "test")
+            val input = obj()
+            val m = model()
+            m.addAdditionalItems(additionalItemsModel, input)
+            m.addAdditionalItems(additionalItemsModel, input)
+            assertSame(additionalItemsModel, m.additionalItems)
+            assertMergeNthCalledWith(1, additionalItemsModel, additionalItemsModel, input)
         }
     }
 
     class AddEnum {
         @Test
         fun `should add enum`() {
-            val model = CommonModel()
-            val enumToAdd = "test"
-            model.addEnum(enumToAdd)
-            assertJsEquals(listOf(enumToAdd), model.enum)
+            val m = model()
+            m.addEnum("test")
+            assertEquals(listOf<Any?>("test"), m.enum?.toList())
         }
 
         @Test
         fun `should not add enum if it already exist`() {
-            val model = CommonModel()
-            val enumToAdd = "test"
-            model.addEnum(enumToAdd)
-            model.addEnum(enumToAdd)
-            assertJsEquals(listOf(enumToAdd), model.enum)
+            val m = model()
+            m.addEnum("test")
+            m.addEnum("test")
+            assertEquals(listOf<Any?>("test"), m.enum?.toList())
         }
     }
 
     class AddTypes {
         @Test
         fun `should add multiple types`() {
-            val model = CommonModel()
-            model.addTypes(listOf("type1", "type2"))
-            assertJsEquals(listOf("type1", "type2"), model.type)
+            val m = model()
+            m.addTypes(listOf("type1", "type2"))
+            assertEquals(listOf("type1", "type2"), m.typeValue)
         }
 
         @Test
         fun `should add type as is`() {
-            val model = CommonModel()
-            model.addTypes("type")
-            assertEquals("type", model.type)
+            val m = model()
+            m.addTypes("type")
+            assertEquals("type", m.typeValue)
         }
 
         @Test
         fun `should add type to existing type`() {
-            val model = CommonModel()
-            model.type = mutableListOf("type1")
-            model.addTypes("type2")
-            assertJsEquals(listOf("type1", "type2"), model.type)
+            val m = model().apply { type = types("type1") }
+            m.addTypes("type2")
+            assertEquals(listOf("type1", "type2"), m.typeValue)
         }
 
         @Test
         fun `should set an array when adding two types`() {
-            val model = CommonModel()
-            model.addTypes("type1")
-            model.addTypes("type2")
-            assertJsEquals(listOf("type1", "type2"), model.type)
+            val m = model()
+            m.addTypes("type1")
+            m.addTypes("type2")
+            assertEquals(listOf("type1", "type2"), m.typeValue)
         }
     }
 
     class RemoveType {
         @Test
         fun `should remove single type`() {
-            val model = CommonModel()
-            model.addTypes("type1")
-            model.removeType("type1")
-            assertNull(model.type)
+            val m = model()
+            m.addTypes("type1")
+            m.removeType("type1")
+            assertNull(m.typeValue)
         }
 
         @Test
         fun `should not remove non matching type`() {
-            val model = CommonModel()
-            model.addTypes("type")
-            model.removeType("type1")
-            assertEquals("type", model.type)
+            val m = model()
+            m.addTypes("type")
+            m.removeType("type1")
+            assertEquals("type", m.typeValue)
         }
 
         @Test
         fun `should remove multiple types`() {
-            val model = CommonModel()
-            model.addTypes(listOf("type1", "type2"))
-            model.removeType(listOf("type1", "type2"))
-            assertNull(model.type)
+            val m = model()
+            m.addTypes(listOf("type1", "type2"))
+            m.removeType(types("type1", "type2"))
+            assertNull(m.typeValue)
+        }
+
+        @Test
+        fun `should not remove a type that only contains the removed type`() {
+            // QUIRK Q9 (fixed): upstream substring match on a string type
+            val m = model("xobjecty")
+            m.removeType("object")
+            assertEquals("xobjecty", m.typeValue)
         }
     }
 
     class RemoveEnum {
         @Test
         fun `should remove single enum`() {
-            val model = CommonModel()
-            model.addEnum("enum1")
-            model.removeEnum("enum1")
-            assertNull(model.enum)
+            val m = model()
+            m.addEnum("enum1")
+            m.removeEnum("enum1")
+            assertNull(m.enum)
         }
 
         @Test
         fun `should not remove non matching enum`() {
-            val model = CommonModel()
-            model.addEnum("enum")
-            model.removeEnum("enum1")
-            assertJsEquals(listOf("enum"), model.enum)
+            val m = model()
+            m.addEnum("enum")
+            m.removeEnum("enum1")
+            assertEquals(listOf<Any?>("enum"), m.enum?.toList())
         }
 
         @Test
         fun `should remove multiple enums`() {
-            val model = CommonModel()
-            model.addEnum("enum1")
-            model.addEnum("enum2")
-            model.removeEnum(listOf("enum1", "enum2"))
-            assertNull(model.enum)
+            val m = model()
+            m.addEnum("enum1")
+            m.addEnum("enum2")
+            m.removeEnum(listOf("enum1", "enum2"))
+            assertNull(m.enum)
         }
     }
 
@@ -1193,23 +881,21 @@ class CommonModelTest {
             @Test
             fun `should work`() {
                 val doc = obj("type" to "string", "description" to "Some description")
-                val d = CommonModel.toCommonModel(doc)
-                d.originalInput = doc
-                val desc = d.getFromOriginalInput("description")
-                assertEquals(doc["description"], desc)
+                val d = model("string").apply { originalInput = doc }
+                assertEquals("Some description", d.getFromOriginalInput("description"))
             }
         }
 
         class IsRequired {
             @Test
             fun `check that property is required`() {
-                val doc = obj("type" to "object", "properties" to obj("prop" to obj("type" to "string")))
-                val d = CommonModel.toCommonModel(doc)
-                d.required = mutableListOf("prop")
+                val d = model("object").apply {
+                    properties = linkedMapOf("prop" to model("string"))
+                    required = mutableListOf("prop")
+                }
                 assertEquals(true, d.isRequired("prop"))
                 assertEquals(false, d.isRequired("propX"))
             }
         }
     }
 }
-
