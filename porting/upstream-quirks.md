@@ -9,3 +9,4 @@
 | Q5 | `src/models/ConstrainedMetaModel.ts:34-36` `getNearestDependencies` | Default `alreadyVisitedNodes` array is module-level and only shallow-copied by `mergePartialAndDefault` ⇒ calls without arg share/grow it; later calls skip models visited by earlier ones. On JVM also shared across threads. | Fresh array per call. |
 | Q6 | `src/utils/Partials.ts:20` `isClass` | Reads `obj.constructor` unguarded ⇒ TypeError on null/undefined partial values. | Guard null. |
 | Q7 | `src/utils/Partials.ts:47` `else if (prop)` | Falsy partial values (`false`, `0`, `""`) never override the default. | `prop !== undefined`. |
+| Q8 | `src/helpers/Constraints.ts:7-13` `NO_NUMBER_START_CHAR` | `!isNaN(+firstChar)`: JS `+" "` (any whitespace/line terminator) is 0 ⇒ `" a"` → `"number_ a"`. | Only `[0-9]` counts as number start. |

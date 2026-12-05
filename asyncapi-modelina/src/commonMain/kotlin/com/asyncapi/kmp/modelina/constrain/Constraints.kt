@@ -21,7 +21,7 @@ fun NO_NUMBER_START_CHAR(value: String): String {
  * `!isNaN(+c)` for a one-code-unit string: JS `Number(c)` is a number for ASCII digits and for
  * StrWhiteSpaceChar (whitespace/line terminators trim to "" -> 0).
  */
-// QUIRK Q? a leading whitespace char counts as a number start ⇒ `" a"` -> `"number_ a"`.
+// QUIRK Q8 a leading whitespace char counts as a number start ⇒ `" a"` -> `"number_ a"`.
 private fun isNotNaNUnaryPlus(c: Char): Boolean = c in '0'..'9' || isJsWhiteSpaceOrLineTerminator(c)
 
 private fun isJsWhiteSpaceOrLineTerminator(c: Char): Boolean = when (c) {
