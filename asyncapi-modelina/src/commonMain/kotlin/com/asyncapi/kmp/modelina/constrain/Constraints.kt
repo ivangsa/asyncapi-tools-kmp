@@ -9,7 +9,7 @@ import com.asyncapi.kmp.modelina.metamodel.ObjectModel
 
 // QUIRK Q8 (fixed): upstream `!isNaN(+firstChar)` also matches whitespace/line terminators ⇒ `" a"` -> `"number_ a"`.
 // Ours: only `[0-9]` counts as a number start.
-fun noNumberStartChar(value: String): String {
+public fun noNumberStartChar(value: String): String {
     if (value.isNotEmpty() && value[0] in '0'..'9') {
         return "number_$value"
     }
@@ -26,7 +26,7 @@ fun noNumberStartChar(value: String): String {
  * @param propertyName one of the properties in objectModel which might have been manipulated
  * @param namingFormatter the name formatter which are used to format the property key
  */
-fun noDuplicateProperties(
+public fun noDuplicateProperties(
     constrainedObjectModel: ConstrainedObjectModel,
     objectModel: ObjectModel,
     propertyName: String,
@@ -65,7 +65,7 @@ fun noDuplicateProperties(
  * @param onNameChangeToCheck callback to change the enum key which is being checked as part of the existing models.
  * @return the potential new enum key that does not clash with existing enum keys.
  */
-fun noDuplicateEnumKeys(
+public fun noDuplicateEnumKeys(
     constrainedEnumModel: ConstrainedEnumModel,
     enumModel: EnumModel,
     enumKey: String,
@@ -102,14 +102,14 @@ fun noDuplicateEnumKeys(
     return newEnumKey
 }
 
-fun noEmptyValue(value: String): String {
+public fun noEmptyValue(value: String): String {
     if (value == "") {
         return "empty"
     }
     return value
 }
 
-fun noReservedKeywords(
+public fun noReservedKeywords(
     propertyName: String,
     reservedKeywordCallback: (value: String) -> Boolean,
 ): String {
@@ -119,7 +119,7 @@ fun noReservedKeywords(
     return propertyName
 }
 
-fun checkForReservedKeyword(
+public fun checkForReservedKeyword(
     word: String,
     wordList: List<String>,
     forceLowerCase: Boolean = true,

@@ -5,10 +5,10 @@ package com.asyncapi.kmp.modelina.metamodel
  *
  * Upstream: src/models/OutputModel.ts (`ToOutputModelArg`/`toOutputModel` factory -> constructor, D20)
  */
-class OutputModel(
-    val result: String,
-    val model: ConstrainedMetaModel,
-    val modelName: String,
-    val inputModel: InputMetaModel,
-    val dependencies: List<String>,
+public class OutputModel(
+    public val result: String,
+    public val model: ConstrainedMetaModel,
+    public val modelName: String,
+    public val inputModel: InputMetaModel,
+    public val dependencies: List<String>,
 )

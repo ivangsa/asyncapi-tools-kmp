@@ -11,7 +11,7 @@ import com.asyncapi.kmp.modelina.util.ModelLogger
  * @property jsonSchema applies to every processor (AsyncAPI/OpenAPI/Swagger schemas are interpreted the same way)
  * @property logger receives processing messages (D21: no global logger)
  */
-data class ProcessorOptions(
+public data class ProcessorOptions(
     val jsonSchema: JsonSchemaOptions = JsonSchemaOptions(),
     val openapi: OpenApiOptions = OpenApiOptions(),
     val logger: ModelLogger = ModelLogger.NONE,
@@ -33,7 +33,7 @@ data class ProcessorOptions(
  * `{const: 'test'}`, reducing the number of enums being created.
  * @property propertyNameForAdditionalProperties property name used to represent `additionalProperties`
  */
-data class JsonSchemaOptions(
+public data class JsonSchemaOptions(
     val allowInheritance: Boolean = false,
     val ignoreAdditionalProperties: Boolean = false,
     val ignoreAdditionalItems: Boolean = false,
@@ -48,6 +48,6 @@ data class JsonSchemaOptions(
  *
  * @property includeComponentSchemas also generate models for all `components.schemas`
  */
-data class OpenApiOptions(
+public data class OpenApiOptions(
     val includeComponentSchemas: Boolean = false,
 )

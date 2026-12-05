@@ -17,7 +17,7 @@ import com.asyncapi.kmp.modelina.util.ModelLogger
  * Default: every model type (the upstream default list holds all of them).
  * @param logger receives the cyclic-model warning
  */
-fun <Options, DependencyManager : AbstractDependencyManager?> constrainMetaModel(
+internal fun <Options, DependencyManager : AbstractDependencyManager?> constrainMetaModel(
     typeMapping: TypeMapping<Options, DependencyManager>,
     constrainRules: Constraints<Options>,
     context: ConstrainContext<Options, MetaModel, DependencyManager>,

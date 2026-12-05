@@ -4,112 +4,112 @@ package com.asyncapi.kmp.modelina.metamodel
 // Sealed hierarchy (D20): exhaustive `when` in constrain/split/type mapping. Graph nodes: identity only (rule 7).
 
 /** `const` of a model: the raw input value. */
-class ConstOption(
-    var originalInput: Any?,
+public class ConstOption(
+    public var originalInput: Any?,
 )
 
 /** Discriminator property name of a model. */
-class DiscriminatorOption(
-    var discriminator: String,
+public class DiscriminatorOption(
+    public var discriminator: String,
 )
 
 /** Plain mutable class, not a data class: holds graph references. */
-class MetaModelOptions(
-    var const: ConstOption? = null,
-    var discriminator: DiscriminatorOption? = null,
-    var isNullable: Boolean = false,
-    var format: String? = null,
-    var extend: MutableList<MetaModel>? = null,
-    var isExtended: Boolean = false,
+public class MetaModelOptions(
+    public var const: ConstOption? = null,
+    public var discriminator: DiscriminatorOption? = null,
+    public var isNullable: Boolean = false,
+    public var format: String? = null,
+    public var extend: MutableList<MetaModel>? = null,
+    public var isExtended: Boolean = false,
 )
 
 /** Upstream `serializationType: 'unwrap' | 'normal'`. */
-enum class DictionarySerialization { NORMAL, UNWRAP }
+public enum class DictionarySerialization { NORMAL, UNWRAP }
 
-sealed class MetaModel(
-    var name: String,
-    val originalInput: Any?,
-    val options: MetaModelOptions,
+public sealed class MetaModel(
+    public var name: String,
+    public val originalInput: Any?,
+    public val options: MetaModelOptions,
 )
 
-class ReferenceModel(
+public class ReferenceModel(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,
-    var ref: MetaModel,
+    public var ref: MetaModel,
 ) : MetaModel(name, originalInput, options)
 
-class AnyModel(name: String, originalInput: Any?, options: MetaModelOptions) :
+public class AnyModel(name: String, originalInput: Any?, options: MetaModelOptions) :
     MetaModel(name, originalInput, options)
 
-class FloatModel(name: String, originalInput: Any?, options: MetaModelOptions) :
+public class FloatModel(name: String, originalInput: Any?, options: MetaModelOptions) :
     MetaModel(name, originalInput, options)
 
-class IntegerModel(name: String, originalInput: Any?, options: MetaModelOptions) :
+public class IntegerModel(name: String, originalInput: Any?, options: MetaModelOptions) :
     MetaModel(name, originalInput, options)
 
-class StringModel(name: String, originalInput: Any?, options: MetaModelOptions) :
+public class StringModel(name: String, originalInput: Any?, options: MetaModelOptions) :
     MetaModel(name, originalInput, options)
 
-class BooleanModel(name: String, originalInput: Any?, options: MetaModelOptions) :
+public class BooleanModel(name: String, originalInput: Any?, options: MetaModelOptions) :
     MetaModel(name, originalInput, options)
 
-class TupleValueModel(
-    var index: Int,
-    var value: MetaModel,
+public class TupleValueModel(
+    public var index: Int,
+    public var value: MetaModel,
 )
 
-class TupleModel(
+public class TupleModel(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,
-    var tuple: MutableList<TupleValueModel>,
+    public var tuple: MutableList<TupleValueModel>,
 ) : MetaModel(name, originalInput, options)
 
-class ObjectPropertyModel(
-    var propertyName: String,
-    var required: Boolean,
-    var property: MetaModel,
+public class ObjectPropertyModel(
+    public var propertyName: String,
+    public var required: Boolean,
+    public var property: MetaModel,
 )
 
-class ObjectModel(
+public class ObjectModel(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,
-    var properties: MutableMap<String, ObjectPropertyModel>,
+    public var properties: MutableMap<String, ObjectPropertyModel>,
 ) : MetaModel(name, originalInput, options)
 
-class ArrayModel(
+public class ArrayModel(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,
-    var valueModel: MetaModel,
+    public var valueModel: MetaModel,
 ) : MetaModel(name, originalInput, options)
 
-class UnionModel(
+public class UnionModel(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,
-    var union: MutableList<MetaModel>,
+    public var union: MutableList<MetaModel>,
 ) : MetaModel(name, originalInput, options)
 
-class EnumValueModel(
-    var key: String,
-    var value: Any?,
+public class EnumValueModel(
+    public var key: String,
+    public var value: Any?,
 )
 
-class EnumModel(
+public class EnumModel(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,
-    var values: MutableList<EnumValueModel>,
+    public var values: MutableList<EnumValueModel>,
 ) : MetaModel(name, originalInput, options)
 
-class DictionaryModel(
+public class DictionaryModel(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,
-    var key: MetaModel,
-    var value: MetaModel,
-    var serializationType: DictionarySerialization = DictionarySerialization.NORMAL,
+    public var key: MetaModel,
+    public var value: MetaModel,
+    public var serializationType: DictionarySerialization = DictionarySerialization.NORMAL,
 ) : MetaModel(name, originalInput, options)

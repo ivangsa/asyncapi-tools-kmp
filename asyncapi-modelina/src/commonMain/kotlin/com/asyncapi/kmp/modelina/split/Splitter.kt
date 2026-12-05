@@ -16,7 +16,7 @@ import com.asyncapi.kmp.modelina.metamodel.UnionModel
 // Port of `helpers/Splitter.ts`. Model lists compared by identity (rule 7).
 
 /** Which model kinds [split] moves out into their own models. */
-data class SplitOptions(
+internal data class SplitOptions(
     val splitEnum: Boolean = false,
     val splitUnion: Boolean = false,
     val splitArray: Boolean = false,
@@ -91,7 +91,7 @@ private fun trySplitModel(
  *
  * @return an array of all the split models
  */
-fun split(
+internal fun split(
     model: MetaModel,
     options: SplitOptions,
     models: MutableList<MetaModel> = mutableListOf(model),

@@ -19,47 +19,47 @@ import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
 // Port of `helpers/TypeHelpers.ts`.
 // `dependencyManager` is nullable: upstream specs omit it (`{ constrainedModel, options }`).
 
-class TypeContext<out T : ConstrainedMetaModel, Options, DependencyManager : AbstractDependencyManager?>(
+public class TypeContext<out T : ConstrainedMetaModel, Options, DependencyManager : AbstractDependencyManager?>(
     /**
      * If the model is a property in an object model this can be used to conditionally change types based on property information.
      */
-    val partOfProperty: ConstrainedObjectPropertyModel? = null,
+    public val partOfProperty: ConstrainedObjectPropertyModel? = null,
     /**
      * The underlying options provided to the generator
      */
-    val options: Options,
+    public val options: Options,
     /**
      * The specific constrained model that we are trying to find the type for
      */
-    val constrainedModel: T,
+    public val constrainedModel: T,
     /**
      * Dependency manager that can be used to add custom dependencies to the rendering of the model, such as when using external types.
      */
-    val dependencyManager: DependencyManager,
+    public val dependencyManager: DependencyManager,
 )
 
-typealias TypeMappingFunction<T, Options, DependencyManager> =
+public typealias TypeMappingFunction<T, Options, DependencyManager> =
     (context: TypeContext<T, Options, DependencyManager>) -> String
 
 /** TS object type used as a literal (spread/overridden): Kotlin class with [copy]. Property names as upstream. */
 @Suppress("PropertyName")
-open class TypeMapping<Options, DependencyManager : AbstractDependencyManager?>(
-    val Object: TypeMappingFunction<ConstrainedObjectModel, Options, DependencyManager>,
-    val Reference: TypeMappingFunction<ConstrainedReferenceModel, Options, DependencyManager>,
-    val Any: TypeMappingFunction<ConstrainedAnyModel, Options, DependencyManager>,
-    val Float: TypeMappingFunction<ConstrainedFloatModel, Options, DependencyManager>,
-    val Integer: TypeMappingFunction<ConstrainedIntegerModel, Options, DependencyManager>,
-    val String: TypeMappingFunction<ConstrainedStringModel, Options, DependencyManager>,
-    val Boolean: TypeMappingFunction<ConstrainedBooleanModel, Options, DependencyManager>,
-    val Tuple: TypeMappingFunction<ConstrainedTupleModel, Options, DependencyManager>,
-    val Array: TypeMappingFunction<ConstrainedArrayModel, Options, DependencyManager>,
-    val Enum: TypeMappingFunction<ConstrainedEnumModel, Options, DependencyManager>,
-    val Union: TypeMappingFunction<ConstrainedUnionModel, Options, DependencyManager>,
-    val Dictionary: TypeMappingFunction<ConstrainedDictionaryModel, Options, DependencyManager>,
+public open class TypeMapping<Options, DependencyManager : AbstractDependencyManager?>(
+    public val Object: TypeMappingFunction<ConstrainedObjectModel, Options, DependencyManager>,
+    public val Reference: TypeMappingFunction<ConstrainedReferenceModel, Options, DependencyManager>,
+    public val Any: TypeMappingFunction<ConstrainedAnyModel, Options, DependencyManager>,
+    public val Float: TypeMappingFunction<ConstrainedFloatModel, Options, DependencyManager>,
+    public val Integer: TypeMappingFunction<ConstrainedIntegerModel, Options, DependencyManager>,
+    public val String: TypeMappingFunction<ConstrainedStringModel, Options, DependencyManager>,
+    public val Boolean: TypeMappingFunction<ConstrainedBooleanModel, Options, DependencyManager>,
+    public val Tuple: TypeMappingFunction<ConstrainedTupleModel, Options, DependencyManager>,
+    public val Array: TypeMappingFunction<ConstrainedArrayModel, Options, DependencyManager>,
+    public val Enum: TypeMappingFunction<ConstrainedEnumModel, Options, DependencyManager>,
+    public val Union: TypeMappingFunction<ConstrainedUnionModel, Options, DependencyManager>,
+    public val Dictionary: TypeMappingFunction<ConstrainedDictionaryModel, Options, DependencyManager>,
 ) {
     /** `{ ...typeMapping, x }`. */
     @Suppress("LocalVariableName")
-    fun copy(
+    public fun copy(
         Object: TypeMappingFunction<ConstrainedObjectModel, Options, DependencyManager> = this.Object,
         Reference: TypeMappingFunction<ConstrainedReferenceModel, Options, DependencyManager> = this.Reference,
         Any: TypeMappingFunction<ConstrainedAnyModel, Options, DependencyManager> = this.Any,
@@ -87,7 +87,7 @@ private fun <N : ConstrainedMetaModel, Options, DependencyManager : AbstractDepe
 private fun <N : ConstrainedMetaModel, Options, DependencyManager : AbstractDependencyManager?> TypeContext<*, Options, DependencyManager>.self(): TypeContext<N, Options, DependencyManager> =
     this as TypeContext<N, Options, DependencyManager>
 
-fun <T : ConstrainedMetaModel, Options, DependencyManager : AbstractDependencyManager?> getTypeFromMapping(
+internal fun <T : ConstrainedMetaModel, Options, DependencyManager : AbstractDependencyManager?> getTypeFromMapping(
     typeMapping: TypeMapping<Options, DependencyManager>,
     context: TypeContext<T, Options, DependencyManager>,
 ): String {

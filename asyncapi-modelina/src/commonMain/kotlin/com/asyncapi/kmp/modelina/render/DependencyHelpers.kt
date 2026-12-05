@@ -9,7 +9,7 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
  *
  * @param moduleSystem `"CJS"` | `"ESM"`
  */
-fun renderJavaScriptDependency(
+internal fun renderJavaScriptDependency(
     toImport: String,
     fromModule: String,
     moduleSystem: String,
@@ -24,7 +24,7 @@ fun renderJavaScriptDependency(
  *
  * @param array to make unique
  */
-fun makeUnique(array: List<ConstrainedMetaModel>): MutableList<ConstrainedMetaModel> {
+internal fun makeUnique(array: List<ConstrainedMetaModel>): MutableList<ConstrainedMetaModel> {
     val seen = HashSet<String>()
     return array.filterTo(ArrayList()) { item ->
         val naiveIdentifier = item.name + item.type

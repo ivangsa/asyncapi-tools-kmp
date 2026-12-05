@@ -45,7 +45,7 @@ import com.asyncapi.kmp.modelina.util.IdentityMap
 // -> explicit copies. `dependencyManager: undefined as never` in upstream specs -> nullable bound.
 // Function types -> typealiases of Kotlin function types.
 
-class ConstrainContext<Options, out M : MetaModel, DependencyManager : AbstractDependencyManager?>(
+internal class ConstrainContext<Options, out M : MetaModel, DependencyManager : AbstractDependencyManager?>(
     val partOfProperty: ConstrainedObjectPropertyModel? = null,
     val metaModel: M,
     val constrainedName: String,
@@ -53,53 +53,53 @@ class ConstrainContext<Options, out M : MetaModel, DependencyManager : AbstractD
     val dependencyManager: DependencyManager,
 )
 
-class EnumKeyContext<Options>(
-    val enumKey: String,
-    val constrainedEnumModel: ConstrainedEnumModel,
-    val enumModel: EnumModel,
-    val options: Options,
+public class EnumKeyContext<Options>(
+    public val enumKey: String,
+    public val constrainedEnumModel: ConstrainedEnumModel,
+    public val enumModel: EnumModel,
+    public val options: Options,
 )
-typealias EnumKeyConstraint<Options> = (context: EnumKeyContext<Options>) -> String
+public typealias EnumKeyConstraint<Options> = (context: EnumKeyContext<Options>) -> String
 
-class EnumValueContext<Options>(
-    val enumValue: Any?,
-    val constrainedEnumModel: ConstrainedEnumModel,
-    val enumModel: EnumModel,
-    val options: Options,
+public class EnumValueContext<Options>(
+    public val enumValue: Any?,
+    public val constrainedEnumModel: ConstrainedEnumModel,
+    public val enumModel: EnumModel,
+    public val options: Options,
 )
-typealias EnumValueConstraint<Options> = (context: EnumValueContext<Options>) -> Any?
+public typealias EnumValueConstraint<Options> = (context: EnumValueContext<Options>) -> Any?
 
-class ModelNameContext<Options>(
-    val modelName: String,
-    val options: Options,
+public class ModelNameContext<Options>(
+    public val modelName: String,
+    public val options: Options,
 )
-typealias ModelNameConstraint<Options> = (context: ModelNameContext<Options>) -> String
+public typealias ModelNameConstraint<Options> = (context: ModelNameContext<Options>) -> String
 
-class PropertyKeyContext<Options>(
-    val constrainedObjectPropertyModel: ConstrainedObjectPropertyModel,
-    val objectPropertyModel: ObjectPropertyModel,
-    val constrainedObjectModel: ConstrainedObjectModel,
-    val objectModel: ObjectModel,
-    val options: Options,
+public class PropertyKeyContext<Options>(
+    public val constrainedObjectPropertyModel: ConstrainedObjectPropertyModel,
+    public val objectPropertyModel: ObjectPropertyModel,
+    public val constrainedObjectModel: ConstrainedObjectModel,
+    public val objectModel: ObjectModel,
+    public val options: Options,
 )
-typealias PropertyKeyConstraint<Options> = (context: PropertyKeyContext<Options>) -> String
+public typealias PropertyKeyConstraint<Options> = (context: PropertyKeyContext<Options>) -> String
 
-class ConstantContext<Options>(
-    val constrainedMetaModel: ConstrainedMetaModel,
-    val options: Options,
+public class ConstantContext<Options>(
+    public val constrainedMetaModel: ConstrainedMetaModel,
+    public val options: Options,
 )
-typealias ConstantConstraint<Options> = (context: ConstantContext<Options>) -> Any?
+public typealias ConstantConstraint<Options> = (context: ConstantContext<Options>) -> Any?
 
 /** TS interface used as an object literal (spread/overridden): Kotlin class with [copy]. */
-open class Constraints<Options>(
-    val enumKey: EnumKeyConstraint<Options>,
-    val enumValue: EnumValueConstraint<Options>,
-    val modelName: ModelNameConstraint<Options>,
-    val propertyKey: PropertyKeyConstraint<Options>,
-    val constant: ConstantConstraint<Options>,
+public open class Constraints<Options>(
+    public val enumKey: EnumKeyConstraint<Options>,
+    public val enumValue: EnumValueConstraint<Options>,
+    public val modelName: ModelNameConstraint<Options>,
+    public val propertyKey: PropertyKeyConstraint<Options>,
+    public val constant: ConstantConstraint<Options>,
 ) {
     /** `{ ...constraints, x }`. */
-    fun copy(
+    public fun copy(
         enumKey: EnumKeyConstraint<Options> = this.enumKey,
         enumValue: EnumValueConstraint<Options> = this.enumValue,
         modelName: ModelNameConstraint<Options> = this.modelName,

@@ -5,7 +5,7 @@ package com.asyncapi.kmp.modelina.metamodel
  *
  * Port of `models/InputMetaModel.ts`.
  */
-open class InputMetaModel {
-    var models: MutableMap<String, MetaModel> = LinkedHashMap()
-    var originalInput: Any? = LinkedHashMap<String, Any?>()
+public class InputMetaModel {
+    public var models: MutableMap<String, MetaModel> = LinkedHashMap()
+    public var originalInput: Any? = LinkedHashMap<String, Any?>()
 }
