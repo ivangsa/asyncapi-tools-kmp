@@ -1,0 +1,51 @@
+// Convention for publishing a library to Maven Central with its own version.
+// Each module sets: version (in its gradle.properties), POM_NAME, POM_DESCRIPTION.
+plugins {
+    id("com.vanniktech.maven.publish")
+}
+
+val hasSigningCredentials = sequenceOf(
+    "signingInMemoryKey",
+    "signingKey",
+    "signing.secretKeyRingFile",
+).any { !providers.gradleProperty(it).orNull.isNullOrBlank() }
+
+// Local staging repository: the release build publishes here with NO credentials
+// (publishAllPublicationsToLocalStagingRepository); a separate privileged job
+// signs and uploads to the Central Portal without running Gradle code.
+publishing {
+    repositories {
+        maven {
+            name = "localStaging"
+            url = uri(layout.buildDirectory.dir("staging-deploy"))
+        }
+    }
+}
+
+mavenPublishing {
+    publishToMavenCentral()
+    if (hasSigningCredentials) signAllPublications()
+    pom {
+        name.set(providers.gradleProperty("POM_NAME"))
+        description.set(providers.gradleProperty("POM_DESCRIPTION"))
+        url.set("https://github.com/asyncapi/asyncapi-tools-kmp")
+        licenses {
+            license {
+                name.set("MIT License")
+                url.set("https://opensource.org/licenses/MIT")
+            }
+        }
+        developers {
+            developer {
+                id.set("asyncapi")
+                name.set("AsyncAPI Initiative")
+                url.set("https://www.asyncapi.com")
+            }
+        }
+        scm {
+            connection.set("scm:git:git://github.com/asyncapi/asyncapi-tools-kmp.git")
+            developerConnection.set("scm:git:ssh://github.com/asyncapi/asyncapi-tools-kmp.git")
+            url.set("https://github.com/asyncapi/asyncapi-tools-kmp")
+        }
+    }
+}

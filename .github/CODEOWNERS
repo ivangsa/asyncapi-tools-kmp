@@ -1,0 +1,9 @@
+# Files that can alter the release pipeline or run code while credentials are present.
+/.github/            @ivangsa
+/build-logic/        @ivangsa
+/*.gradle.kts        @ivangsa
+/gradle/             @ivangsa
+/gradlew             @ivangsa
+/gradlew.bat         @ivangsa
+/*/release-notes/    @ivangsa
+/RELEASING.md        @ivangsa

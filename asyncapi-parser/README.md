@@ -1,18 +1,18 @@
-# asyncapi-parser-kmp
+# asyncapi-parser (KMP)
 
 Lightweight AsyncAPI Parser for Kotlin Multiplatform with trait composition and semantic navigation, built on top of [json-schema-ref-parser-kmp](https://github.com/ZenWave360/json-schema-ref-parser-kmp)'s dereferencing and JSON Merge Patch: AsyncAPI adds `traits`/`x-traits` composition on top of plain `$ref` dereferencing and `allOf` merging, so this module exists as a separate, focused layer rather than folding AsyncAPI-specific behavior into the generic core.
 
 ```kotlin
 dependencies {
-    implementation("io.zenwave360.jsonrefparser:asyncapi-parser-kmp:<version>")
+    implementation("com.asyncapi.kmp:asyncapi-parser:<version>")
 }
 ```
 
 ```xml
 <dependency>
-  <groupId>io.zenwave360.jsonrefparser</groupId>
-  <artifactId>asyncapi-parser-kmp-jvm</artifactId>
-  <version>${asyncapi-parser-kmp-jvm.version}</version>
+  <groupId>com.asyncapi.kmp</groupId>
+  <artifactId>asyncapi-parser-jvm</artifactId>
+  <version>${asyncapi-parser.version}</version>
 </dependency>
 ```
 

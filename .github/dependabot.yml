@@ -1,7 +1,7 @@
 # Dependabot keeps release-relevant dependencies current:
 #  - github-actions: bumps the full-SHA pins in .github/workflows (supply-chain
 #    control -- pinned actions only move via a reviewable PR).
-#  - gradle: dependency/plugin updates against the working branch 'develop'.
+#  - gradle: dependency/plugin updates against main.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
@@ -10,6 +10,6 @@ updates:
       interval: "weekly"
   - package-ecosystem: "gradle"
     directory: "/"
-    target-branch: "develop"
+    target-branch: "main"
     schedule:
       interval: "weekly"
