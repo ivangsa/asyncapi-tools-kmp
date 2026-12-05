@@ -35,21 +35,21 @@ Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/g
 | M1.001 | `generators/AbstractDependencyManager.ts` | 15 | - | - | - | done |
 | M1.002 | `models/MetaModel.ts` | 123 | - | - | - | done |
 | M1.003 | `models/InputMetaModel.ts` | 10 | - | - | M1.002 | done |
-| M1.004 | `utils/Partials.ts` | 62 | `test/utils/Partials.spec.ts` | - | - | done |
+| M1.004 | `utils/Partials.ts` | 62 | `test/utils/Partials.spec.ts` | - | - | dropped (D20/D21, removed by R.00x) |
 | M1.005 | `helpers/DependencyHelpers.ts`<br>`models/ConstrainedMetaModel.ts` | 365 | `test/helpers/DependencyHelpers.spec.ts`<br>`test/models/ConstrainedMetaModel.spec.ts` | - | M1.002, M1.004 | done (29/31 ConstrainedMetaModel spec tests deferred to M1.022) |
 | M1.006 | `models/OutputModel.ts` | 50 | `test/models/OutputModel.spec.ts` | - | M1.003, M1.005 | done |
 | M1.007 | `helpers/FormatHelpers.ts` | 251 | `test/helpers/FormatHelpers.spec.ts` | - | - | done |
 | M1.008 | `utils/LoggingInterface.ts` | 51 | `test/utils/LoggingInterface.spec.ts` | - | - | done |
 | M1.009 | `models/CommonModel.ts` | 859 | `test/models/CommonModel.spec.ts` | - | M1.008 | done |
 | M1.010 | `interpreter/Utils.ts` | 59 | `test/interpreter/unit/Utils.spec.ts` | - | M1.009 | done (14/15: BigInt test skipped, no BigInt in map contract) |
-| M1.011 | `models/Draft4Schema.ts` | 112 | `test/models/Draft4Schema.spec.ts` | - | - | done |
-| M1.012 | `models/Draft6Schema.ts` | 123 | `test/models/Draft6Schema.spec.ts` | - | - | done |
-| M1.013 | `models/Draft7Schema.ts` | 133 | `test/models/Draft7Schema.spec.ts` | - | - | done |
+| M1.011 | `models/Draft4Schema.ts` | 112 | `test/models/Draft4Schema.spec.ts` | - | - | dropped (D20/D21, removed by R.00x) |
+| M1.012 | `models/Draft6Schema.ts` | 123 | `test/models/Draft6Schema.spec.ts` | - | - | dropped (D20/D21, removed by R.00x) |
+| M1.013 | `models/Draft7Schema.ts` | 133 | `test/models/Draft7Schema.spec.ts` | - | - | dropped (D20/D21, removed by R.00x) |
 | M1.014 | `interpreter/InterpretAdditionalItems.ts`<br>`interpreter/InterpretAdditionalProperties.ts`<br>`interpreter/InterpretAllOf.ts`<br>`interpreter/InterpretAnyOf.ts`<br>`interpreter/InterpretConst.ts`<br>`interpreter/InterpretDependencies.ts`<br>`interpreter/InterpretEnum.ts`<br>`interpreter/InterpretItems.ts`<br>`interpreter/InterpretNot.ts`<br>`interpreter/InterpretOneOf.ts`<br>`interpreter/InterpretOneOfWithAllOf.ts`<br>`interpreter/InterpretOneOfWithProperties.ts`<br>`interpreter/InterpretPatternProperties.ts`<br>`interpreter/InterpretProperties.ts`<br>`interpreter/InterpretThenElse.ts`<br>`interpreter/Interpreter.ts` | 1041 | `test/interpreter/unit/InterpretAdditionalItems.spec.ts`<br>`test/interpreter/unit/InterpretAdditionalProperties.spec.ts`<br>`test/interpreter/unit/InterpretAllOf.spec.ts`<br>`test/interpreter/unit/InterpretAnyOf.spec.ts`<br>`test/interpreter/unit/InterpretConst.spec.ts`<br>`test/interpreter/unit/InterpretDependencies.spec.ts`<br>`test/interpreter/unit/InterpretEnum.spec.ts`<br>`test/interpreter/unit/InterpretItems.spec.ts`<br>`test/interpreter/unit/InterpretNot.spec.ts`<br>`test/interpreter/unit/InterpretOneOf.spec.ts`<br>`test/interpreter/unit/InterpretOneOfWithAllOf.spec.ts`<br>`test/interpreter/unit/interpretOneOfWithProperties.spec.ts`<br>`test/interpreter/unit/interpretPatternProperties.spec.ts`<br>`test/interpreter/unit/InterpretProperties.spec.ts`<br>`test/interpreter/unit/InterpretThenElse.spec.ts`<br>`test/interpreter/unit/Interpreter.spec.ts`<br>`test/interpreter/Intepreter.spec.ts` | `Intepreter.spec.ts.snap` | M1.008, M1.009, M1.010, M1.011, M1.012, M1.013 | done (88/106; 18 discriminator/nullable/const tests deferred to M3.001-003) |
 | M1.015 | `models/ProcessorOptions.ts` | 19 | - | - | M1.014 | done (only `interpreter`; `jsonSchema` in M1.018, `openapi`/`asyncapi` in M3) |
 | M1.016 | `models/RenderOutput.ts` | 21 | `test/models/RenderOutput.spec.ts` | - | - | done |
 | M1.017 | `processors/AbstractInputProcessor.ts` | 11 | - | - | M1.003, M1.015 | done |
-| M1.018 | `helpers/CommonModelToMetaModel.ts`<br>`processors/JsonSchemaInputProcessor.ts` | 1315 | `test/helpers/CommonModelToMetaModel.spec.ts`<br>`test/processors/JsonSchemaInputProcessor.spec.ts` | - | M1.002, M1.003, M1.008, M1.009, M1.011, M1.012, M1.013, M1.014, M1.015, M1.017 | todo |
+| M1.018 | `helpers/CommonModelToMetaModel.ts`<br>`processors/JsonSchemaInputProcessor.ts` | 1315 | `test/helpers/CommonModelToMetaModel.spec.ts`<br>`test/processors/JsonSchemaInputProcessor.spec.ts` | - | M1.002, M1.003, M1.008, M1.009, M1.011, M1.012, M1.013, M1.014, M1.015, M1.017, R.008 | todo |
 | M1.019 | `processors/InputProcessor.ts` | 68 | `test/processors/InputProcessor.spec.ts` | - | M1.003, M1.015, M1.017, M1.018 | todo |
 | M1.020 | `generators/AbstractGenerator.ts`<br>`generators/AbstractRenderer.ts`<br>`models/Preset.ts`<br>`utils/guards.ts` | 506 | `test/generators/AbstractGenerator.spec.ts`<br>`test/generators/AbstractRenderer.spec.ts` | - | M1.001, M1.002, M1.003, M1.004, M1.005, M1.006, M1.007, M1.015, M1.016, M1.019 | todo |
 | M1.021 | `helpers/Constraints.ts` | 134 | `test/helpers/Constraints.spec.ts` | - | M1.002, M1.005 | done |
@@ -61,6 +61,21 @@ Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/g
 | M1.027 | `helpers/FilterHelpers.ts` | 43 | - | - | M1.005 | done |
 | M1.028 | `helpers/PresetHelpers.ts` | 21 | - | - | M1.020 | todo |
 | M1.029 | `models/SimplificationOptions.ts` | 7 | - | - | - | done |
+
+## Phase 1b: D20 core refactor (before M1.018, D21)
+
+See `porting/core-design.md` §9. Sequential; each = one commit, green build.
+
+| id | scope | status |
+|---|---|---|
+| R.001 | drop Partials | todo |
+| R.002 | sealed MetaModel / ConstrainedMetaModel hierarchies | todo |
+| R.003 | behavioral interpreter specs (safety net) | todo |
+| R.004 | typed CommonModel | todo |
+| R.005 | interpreter on map-contract schemas; delete Draft*Schema, JsPropsObject | todo |
+| R.006 | trim jscompat | todo |
+| R.007 | options, logger in options, naming (closes OQ14) | todo |
+| R.008 | explicitApi + docs | todo |
 
 ## Phase 2: TypeScript generator
 

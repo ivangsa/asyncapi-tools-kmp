@@ -212,9 +212,8 @@ Impact on remaining tasks:
 - **M1.028** `PresetHelpers.hasPreset`: unused in upstream `src`; with typed lists it is `presets.any { it === p }` → `dropped (D20)`.
 - **Phase 2 (TypeScript)** and later generators: options/presets per §4 from the start; specs build data classes instead of partial objects; snapshot of generated code unchanged. Phase 3 processors produce copies + `SchemaDialect` instead of schema classes (no `AsyncapiV2Schema`/`OpenapiV3Schema`/`SwaggerV2Schema` tasks).
 
-## Owner questions
-
-1. **Third-party generators:** keep `AbstractGenerator`, renderers, `constrainMetaModel`, `split` public so users can write their own output language (upstream allows), or built-in languages only (all of that `internal`, smaller API)? Proposal assumes renderers public (presets need them) but the generator SPI internal.
-2. **Preset options:** OK to amend D9 so presets with options are factory functions capturing typed options (no `PresetWithOptions`, no `options` hook arg)? JS facade still accepts `{preset, options}`.
-3. **Logger:** keep global `Logger` (D18), or move it into generator options (no global mutable state, thread-safe on JVM)?
-4. **Timing:** run R.001–R.008 before M1.018 (recommended: M1.018–M1.020 are ~2.2k upstream lines that would otherwise be written against the JS-shaped core), or finish phase 1 first?
+## Owner decisions (D21)
+1. Custom output-language generators: **not supported**; `AbstractGenerator`, constrain and split APIs are internal (can open later).
+2. Presets with options: **factory functions** (amends D9); no `PresetWithOptions`, no `options` hook arg.
+3. Logger: **in generator/processor options**, no-op default; no global mutable `Logger` (amends D18).
+4. Timing: **R.001–R.008 before M1.018**.

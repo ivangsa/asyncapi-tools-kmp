@@ -9,4 +9,3 @@
 
 Closed: OQ4 → D17, OQ8 → `docs/map-contract.md`, OQ9 → D18.
 - **OQ10 (D15):** `FormatHelpers.indent` uses Kotlin `trim()`; JS `trim()` also strips U+001C..U+001F, U+FEFF. Add `jsTrim` only if a golden fails?
-- **OQ14 (M1.018):** `JsonSchemaProcessorOptions extends InterpreterOptions` upstream (data classes here: compose/convert); add `ProcessorOptions.jsonSchema`; how suspend `$ref` entry point (D8) fits sync `AbstractInputProcessor.process`.

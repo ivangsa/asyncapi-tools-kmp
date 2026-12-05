@@ -119,3 +119,8 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
   - **Traceability:** each Kotlin file/class carries a KDoc `Upstream: src/...` line; manifest stays the coverage checklist.
 - **Alternatives:** faithful 1:1 port (D11/D16 as first applied); looser "equivalent output" parity.
 - **Why:** owner decision: nobody migrates from Modelina JS to KMP by swapping packages; a JS-shaped Kotlin core is harder to maintain and extend. Exact generated output keeps verification binary.
+
+## D21 — D20 core design choices (amends D9, D18; closes OQ11, OQ14)
+- **Decision:** core redesign per `porting/core-design.md`, executed as R.001–R.008 before M1.018. Built-in output languages only: `AbstractGenerator`, constrainers, splitter internal. Presets with options are factory functions (e.g. `tsCommonPreset(options)`), no `{preset, options}` pairs (amends D9). Logger passed in generator/processor options, no-op by default, no global mutable state (amends D18). Input schemas read as map-contract values via internal views; no Draft*/OpenAPI/Swagger/AsyncAPI schema classes.
+- **Why:** owner decisions on the design proposal; smallest stable public API, idiomatic Kotlin, no global state.
+
