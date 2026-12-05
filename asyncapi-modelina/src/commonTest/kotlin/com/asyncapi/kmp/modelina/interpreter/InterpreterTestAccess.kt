@@ -3,6 +3,7 @@ package com.asyncapi.kmp.modelina.interpreter
 import com.asyncapi.kmp.modelina.metamodel.CommonModel
 import com.asyncapi.kmp.modelina.metamodel.Items
 import com.asyncapi.kmp.modelina.metamodel.TypeSpec
+import com.asyncapi.kmp.modelina.util.ModelLogger
 
 // Test access to the interpreter and CommonModel (R.003). Behavior specs read models only through this
 // file, so internal redesigns (typed CommonModel R.004, InterpretContext R.005) only change this file.
@@ -21,7 +22,8 @@ internal fun interpretSchema(
     ignoreAdditionalItems: Boolean = false,
     disableCache: Boolean = false,
     dialect: SchemaDialect = SchemaDialect.DRAFT7,
-    interpreter: Interpreter = Interpreter(dialect),
+    logger: ModelLogger = ModelLogger.NONE,
+    interpreter: Interpreter = Interpreter(dialect, logger),
 ): CommonModel? = interpreter.interpret(
     schema,
     InterpretContext(

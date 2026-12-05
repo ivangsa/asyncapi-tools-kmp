@@ -32,6 +32,8 @@ val generateTestPaths by tasks.registering {
 }
 
 kotlin {
+    // Public API = what a Kotlin user needs to generate models (core-design §7, D21).
+    explicitApi()
     sourceSets {
         commonTest {
             kotlin.srcDir(generateTestPaths)

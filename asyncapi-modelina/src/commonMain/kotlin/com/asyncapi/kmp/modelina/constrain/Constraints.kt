@@ -1,5 +1,3 @@
-@file:Suppress("FunctionName")
-
 package com.asyncapi.kmp.modelina.constrain
 
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumModel
@@ -7,11 +5,11 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.metamodel.EnumModel
 import com.asyncapi.kmp.modelina.metamodel.ObjectModel
 
-// Port of `helpers/Constraints.ts`.
+// Port of `helpers/Constraints.ts`. Helper names in Kotlin style (`NO_NUMBER_START_CHAR` -> `noNumberStartChar`, ...).
 
 // QUIRK Q8 (fixed): upstream `!isNaN(+firstChar)` also matches whitespace/line terminators ⇒ `" a"` -> `"number_ a"`.
 // Ours: only `[0-9]` counts as a number start.
-fun NO_NUMBER_START_CHAR(value: String): String {
+public fun noNumberStartChar(value: String): String {
     if (value.isNotEmpty() && value[0] in '0'..'9') {
         return "number_$value"
     }
@@ -19,7 +17,7 @@ fun NO_NUMBER_START_CHAR(value: String): String {
 }
 
 /**
- * Because a lot of the other constrain functions (such as NO_NUMBER_START_CHAR, NO_EMPTY_VALUE, etc) they might manipulate the property names by append, prepend, or manipulate it any other way.
+ * Because a lot of the other constrain functions (such as noNumberStartChar, noEmptyValue, etc) they might manipulate the property names by append, prepend, or manipulate it any other way.
  * We then need to make sure that they don't clash with any existing properties, this is what this function handles.
  * If so, prepend `reserved_` to the property name and recheck.
  *
@@ -28,7 +26,7 @@ fun NO_NUMBER_START_CHAR(value: String): String {
  * @param propertyName one of the properties in objectModel which might have been manipulated
  * @param namingFormatter the name formatter which are used to format the property key
  */
-fun NO_DUPLICATE_PROPERTIES(
+public fun noDuplicateProperties(
     constrainedObjectModel: ConstrainedObjectModel,
     objectModel: ObjectModel,
     propertyName: String,
@@ -43,7 +41,7 @@ fun NO_DUPLICATE_PROPERTIES(
     val alreadyPartOfConstrainedModel = constrainedObjectModel.properties.keys.contains(formattedPropertyName)
     if (alreadyPartOfMetaModel || alreadyPartOfConstrainedModel) {
         newPropertyName = "reserved_$propertyName"
-        newPropertyName = NO_DUPLICATE_PROPERTIES(
+        newPropertyName = noDuplicateProperties(
             constrainedObjectModel,
             objectModel,
             newPropertyName,
@@ -54,7 +52,7 @@ fun NO_DUPLICATE_PROPERTIES(
 }
 
 /**
- * Because a lot of the other constrain functions (such as NO_NUMBER_START_CHAR, NO_EMPTY_VALUE, etc) they might manipulate the enum keys by append, prepend, or manipulate it any other way.
+ * Because a lot of the other constrain functions (such as noNumberStartChar, noEmptyValue, etc) they might manipulate the enum keys by append, prepend, or manipulate it any other way.
  * We then need to make sure that they don't clash with any existing enum keys, this is what this function handles.
  * If so, prepend `reserved_` to the enum key and recheck.
  *
@@ -67,7 +65,7 @@ fun NO_DUPLICATE_PROPERTIES(
  * @param onNameChangeToCheck callback to change the enum key which is being checked as part of the existing models.
  * @return the potential new enum key that does not clash with existing enum keys.
  */
-fun NO_DUPLICATE_ENUM_KEYS(
+public fun noDuplicateEnumKeys(
     constrainedEnumModel: ConstrainedEnumModel,
     enumModel: EnumModel,
     enumKey: String,
@@ -91,7 +89,7 @@ fun NO_DUPLICATE_ENUM_KEYS(
     if (alreadyPartOfMetaModel || alreadyPartOfConstrainedModel) {
         newEnumKey = onNameChange(newEnumKey)
         keyToCheck = onNameChangeToCheck(keyToCheck)
-        newEnumKey = NO_DUPLICATE_ENUM_KEYS(
+        newEnumKey = noDuplicateEnumKeys(
             constrainedEnumModel,
             enumModel,
             newEnumKey,
@@ -104,14 +102,14 @@ fun NO_DUPLICATE_ENUM_KEYS(
     return newEnumKey
 }
 
-fun NO_EMPTY_VALUE(value: String): String {
+public fun noEmptyValue(value: String): String {
     if (value == "") {
         return "empty"
     }
     return value
 }
 
-fun NO_RESERVED_KEYWORDS(
+public fun noReservedKeywords(
     propertyName: String,
     reservedKeywordCallback: (value: String) -> Boolean,
 ): String {
@@ -121,7 +119,7 @@ fun NO_RESERVED_KEYWORDS(
     return propertyName
 }
 
-fun checkForReservedKeyword(
+public fun checkForReservedKeyword(
     word: String,
     wordList: List<String>,
     forceLowerCase: Boolean = true,

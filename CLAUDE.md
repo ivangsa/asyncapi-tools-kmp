@@ -30,12 +30,15 @@ Clean Kotlin implementation with feature parity (D20): upstream TS defines WHAT 
 9. **Scope**: touch only your task's files (+ manifest/quirks rows); refactor already-ported code only as needed by your task, mention it in the commit. Missing dependency or blocking question → mark `blocked` with a one-line reason and add it to `porting/open-questions.md`. Do not port ahead.
 10. **Done** = tests green on JVM and JS (`./gradlew :asyncapi-modelina:build`), no golden exceptions, quirks fixed + logged, manifest row `done`.
 
-## Test helpers (`asyncapi-modelina/src/commonTest/.../testing`)
+## Test helpers (`asyncapi-modelina/src/commonTest/.../testing` unless noted)
 - `SnapFile.upstream("<dir>/__snapshots__/<Spec>.spec.ts.snap")[key]` + `assertMatchesSnapshot(snap, key, value)`. Key = jest name: describe blocks + test name + ` 1`.
-- `prettyFormat(value)`: jest 27 pretty-format, for snapshots of plain values (D20: internal-structure snapshots are not ported).
-- `TestPaths.UPSTREAM_TEST`: pinned upstream fixtures (`sh porting/tools/sync-fixtures.sh` after re-pin). `readTextFile`, `readJsonFile(...).toPlain()` → map-contract values.
+- `prettyFormat(value)`: jest 27 pretty-format of strings/plain values (snapshot entries of generated code). No internal-structure snapshots (D20).
+- `TestPaths.UPSTREAM_TEST`: pinned upstream fixtures (`sh porting/tools/sync-fixtures.sh` after re-pin). `readTextFile`/`readTextFileLf`, `readJsonFile(...).toPlain()` → map-contract values.
 - `Golden.load("<group>/<case>.json")` + `assertMatchesGolden(golden, models)`: oracle goldens.
-- `IdentityMap`/`IdentitySet` (`util`), `jsonStringify`, `jsNumberToString`, change-case functions (`jscompat`).
+- `MockFn` (`jest.fn()` recorder: `calls`, `assertCalledTimes`, `assertCalledWith` on plain values), `MockLogger` (`ModelLogger` with a `MockFn` per level; inject it, there is no global logger, D21).
+- `mockedTypeMapping`/`mockedConstraints` + `MockedTypeMappingCalls`/`MockedConstraintsCalls`, `clearConstrainerMocks()` (upstream `TestConstrainer`).
+- `interpreter/InterpreterTestAccess.kt`: `obj(...)`/`arr(...)` JSON literals, `interpretSchema(schema, allowInheritance=…, dialect=…, logger=…)`, `combineSchema`, read-only `CommonModel` views (`typeValue`, `property(name)`, `itemModel`, `tupleModels`, `constValue`, ...). Interpreter specs use only these.
+- Also: `IdentityMap`/`IdentitySet` (`util`), `jsonStringify`, `jsNumberToString`, `jsonValueEquals`, change-case functions (`jscompat`).
 
 ## Oracle (`oracle/`, Node 18+)
 - `npm ci && npm run build-modelina` once (builds pinned Modelina into `oracle/.modelina`).

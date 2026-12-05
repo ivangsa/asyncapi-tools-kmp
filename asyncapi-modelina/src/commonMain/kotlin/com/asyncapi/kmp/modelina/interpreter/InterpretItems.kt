@@ -11,10 +11,10 @@ internal fun Interpreter.interpretItems(schema: Schema, model: CommonModel, ctx:
     if (items is List<*>) {
         for ((index, itemSchema) in items.withIndex()) {
             val itemModel = interpret(itemSchema, ctx) ?: continue
-            model.addItemTuple(itemModel, schema, index)
+            model.addItemTuple(itemModel, schema, index, logger)
         }
     } else {
         val itemModel = interpret(items, ctx) ?: return
-        model.addItem(itemModel, schema)
+        model.addItem(itemModel, schema, logger)
     }
 }

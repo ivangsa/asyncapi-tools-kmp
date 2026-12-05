@@ -9,7 +9,7 @@ import com.asyncapi.kmp.modelina.metamodel.DictionarySerialization
 /**
  * Filter out all properties that are dictionary models with unwrap serialization type.
  */
-fun getNormalProperties(
+internal fun getNormalProperties(
     properties: Map<String, ConstrainedObjectPropertyModel>,
 ): List<Pair<String, ConstrainedObjectPropertyModel>> =
     properties.entries.map { it.key to it.value }.filter { (_, value) ->
@@ -21,7 +21,7 @@ fun getNormalProperties(
 /**
  * Filter out all properties that are dictionary models with unwrap serialization type.
  */
-fun getDictionary(
+internal fun getDictionary(
     properties: Map<String, ConstrainedObjectPropertyModel>,
 ): List<Pair<String, ConstrainedObjectPropertyModel>> =
     properties.entries.map { it.key to it.value }.filter { (_, value) ->
@@ -32,6 +32,6 @@ fun getDictionary(
 /**
  * Filter properties and return unconstrained property names for each property
  */
-fun getOriginalPropertyList(
+internal fun getOriginalPropertyList(
     properties: Map<String, ConstrainedObjectPropertyModel>,
 ): List<String> = properties.entries.map { (_, model) -> model.unconstrainedPropertyName }

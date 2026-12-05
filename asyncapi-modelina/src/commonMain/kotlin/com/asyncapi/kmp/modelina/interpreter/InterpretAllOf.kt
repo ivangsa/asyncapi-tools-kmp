@@ -1,7 +1,6 @@
 package com.asyncapi.kmp.modelina.interpreter
 
 import com.asyncapi.kmp.modelina.metamodel.CommonModel
-import com.asyncapi.kmp.modelina.util.Logger
 
 // Upstream: src/interpreter/InterpretAllOf.ts
 
@@ -33,16 +32,16 @@ internal fun Interpreter.interpretAllOf(schema: Schema, model: CommonModel, ctx0
         if (ctx.allowInheritance) {
             val freshModel = interpret(subSchema, ctx)
             if (freshModel != null && isModelObject(freshModel)) {
-                Logger.info(
+                logger.info(
                     "Processing allOf, inheritance is enabled, ${model.id ?: "undefined"} inherits from ${freshModel.id ?: "undefined"}",
                     model,
                     subModel,
                 )
-                model.addExtendedModel(freshModel)
+                model.addExtendedModel(freshModel, logger)
             }
         }
 
-        Logger.info(
+        logger.info(
             "Processing allOf, inheritance is not enabled. AllOf model is merged together with already interpreted model",
             model,
             subModel,

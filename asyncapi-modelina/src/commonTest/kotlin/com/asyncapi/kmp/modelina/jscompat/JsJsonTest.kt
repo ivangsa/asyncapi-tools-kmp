@@ -9,6 +9,8 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class JsJsonTest {
     private val fixture = readJsonFile("${TestPaths.MODULE_DIR}/src/commonTest/resources/jscompat/json-stringify.json").jsonObject
@@ -39,5 +41,18 @@ class JsJsonTest {
     fun sharedNonCircularNodeIsFine() {
         val shared = mapOf("x" to 1L)
         assertEquals("""{"a":{"x":1},"b":{"x":1}}""", jsonStringify(mapOf("a" to shared, "b" to shared)))
+    }
+
+    @Test
+    fun jsonValueEqualsComparesNumbersByValueAndContainersByIdentity() {
+        assertTrue(jsonValueEquals(1L, 1.0))
+        assertTrue(jsonValueEquals(Double.NaN, Double.NaN))
+        assertTrue(jsonValueEquals("a", "a"))
+        assertTrue(jsonValueEquals(null, null))
+        assertFalse(jsonValueEquals("1", 1L))
+        assertFalse(jsonValueEquals(true, 1L))
+        assertFalse(jsonValueEquals(mapOf("a" to 1L), mapOf("a" to 1L)))
+        val shared = listOf(1L)
+        assertTrue(jsonValueEquals(shared, shared))
     }
 }

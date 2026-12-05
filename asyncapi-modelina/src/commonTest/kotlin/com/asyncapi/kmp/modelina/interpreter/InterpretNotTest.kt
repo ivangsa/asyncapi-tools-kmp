@@ -1,9 +1,6 @@
 package com.asyncapi.kmp.modelina.interpreter
 
 import com.asyncapi.kmp.modelina.testing.MockLogger
-import com.asyncapi.kmp.modelina.util.Logger
-import kotlin.test.AfterTest
-import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -14,12 +11,6 @@ import kotlin.test.assertTrue
 // interpreted schema instead of a pre-filled model.
 class InterpretNotTest {
     private val logger = MockLogger()
-
-    @BeforeTest
-    fun mockLogger() = Logger.setLogger(logger)
-
-    @AfterTest
-    fun restoreLogger() = Logger.setLogger(null)
 
     @Test
     fun `should not do anything if not is not defined`() {
@@ -37,7 +28,7 @@ class InterpretNotTest {
 
     @Test
     fun `should warn about true schemas`() {
-        val model = assertNotNull(interpretSchema(obj("type" to "string", "not" to true)))
+        val model = assertNotNull(interpretSchema(obj("type" to "string", "not" to true), logger = logger))
         assertEquals("string", model.typeValue)
         assertTrue(logger.warnMock.calls.isNotEmpty())
     }

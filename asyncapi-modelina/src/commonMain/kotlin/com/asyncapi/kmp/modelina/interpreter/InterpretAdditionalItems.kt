@@ -11,5 +11,5 @@ internal fun Interpreter.interpretAdditionalItems(schema: Schema, model: CommonM
     val hasArrayTypes = schema.items != null
     val defaultAdditionalItems = !(hasArrayTypes && ctx.ignoreAdditionalItems)
     val additionalItemsModel = interpret(schema.additionalItems ?: defaultAdditionalItems, ctx) ?: return
-    model.addAdditionalItems(additionalItemsModel, schema)
+    model.addAdditionalItems(additionalItemsModel, schema, logger)
 }

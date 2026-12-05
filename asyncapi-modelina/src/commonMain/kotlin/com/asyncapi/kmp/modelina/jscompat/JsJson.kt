@@ -82,3 +82,15 @@ internal fun quoteJsonString(sb: StringBuilder, s: String) {
 }
 
 private fun hex4(c: Char): String = c.code.toString(16).padStart(4, '0')
+
+/**
+ * Equality of map-contract values as JS `Set`/`includes` (SameValueZero) sees them: numbers by value
+ * (`1L == 1.0`, NaN equals NaN), strings/booleans by value, containers by identity (rule 7).
+ * Shows in generated enums (`1`/`1.0` dedup).
+ */
+internal fun jsonValueEquals(a: Any?, b: Any?): Boolean = when {
+    a is Number && b is Number -> a.toDouble().let { x -> b.toDouble().let { y -> x == y || (x.isNaN() && y.isNaN()) } }
+    a is String && b is String -> a == b
+    a is Boolean && b is Boolean -> a == b
+    else -> a === b
+}
