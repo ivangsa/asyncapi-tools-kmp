@@ -1,4 +1,6 @@
-# Upstream quirks (replicated, D14)
+# Upstream quirks (fixed in the port, D19; D14 superseded)
+
+Until each row is marked fixed, the code may still replicate it (ported under D14). "Proposed fix" = our behavior.
 
 | Id | Upstream location | Behavior | Proposed fix |
 |---|---|---|---|

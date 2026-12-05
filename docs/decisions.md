@@ -81,7 +81,7 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Alternatives:** `asyncapi-map-contract` module (constants, validator, fixtures) depended on by both.
 - **Why:** no types to share (`Map<String, Any?>` is the type); duplicating ~4 constant names is cheaper than another published artifact.
 
-## D14 — Replicate upstream bugs until parity ("quirks")
+## D14 — ~~Replicate upstream bugs until parity ("quirks")~~ (superseded by D19)
 - **Decision:** port replicates upstream behavior bit-for-bit, bugs included. Each known bug logged in `porting/upstream-quirks.md` (id, upstream file:line, behavior, proposed fix) and marked `// QUIRK Qn` in Kotlin. Fixes only after parity, as explicit deviations (option or major version), also reported upstream.
 - **Alternatives:** fix while porting + golden exceptions; agent fixes "obvious" bugs.
 - **Why:** verification is binary exact text (D10); exceptions during the port make port bugs indistinguishable from "fixes".
@@ -105,3 +105,7 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Decision:** port upstream global `Logger` (`utils/LoggingInterface.ts`) with `setLogger`, same levels and messages.
 - **Why:** no reason to deviate; messages may be asserted by specs.
 
+## D19 — Fix upstream quirks instead of replicating them (supersedes D14, closes OQ12)
+- **Decision:** known upstream bugs are fixed in the port, not replicated. Each one keeps a row in `porting/upstream-quirks.md` (id, upstream file:line, upstream behavior, our behavior) and a `// QUIRK Qn (fixed)` marker. Upstream specs/snapshots that assert the buggy behavior are ported with the fixed expectation and the marker. Oracle goldens affected by a fix are produced from upstream + a minimal patch `oracle/patches/Qn.patch` (applied by `build-modelina.sh`), so golden comparison stays exact (D10) and every deviation is a reviewable diff. Patches/rows are candidates for upstream PRs.
+- **Alternatives:** replicate until parity (D14).
+- **Why:** owner decision: the port is a new library; no value in carrying known bugs. The patched oracle keeps "port bug" vs "intentional fix" distinguishable.
