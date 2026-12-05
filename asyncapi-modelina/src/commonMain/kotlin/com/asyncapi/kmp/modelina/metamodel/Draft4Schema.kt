@@ -126,7 +126,7 @@ public class Draft4Schema {
 
         /** JS `Object.entries(value)` for map-contract values. */
         private fun objectEntries(value: Any?): List<Pair<String, Any?>> = when (value) {
-            // QUIRK Q?: `properties: null` (etc.) throws TypeError upstream (`Object.entries(null)`).
+            // QUIRK Q4: `properties: null` (etc.) throws TypeError upstream (`Object.entries(null)`).
             null -> throw Exception("Cannot convert undefined or null to object")
             is Map<*, *> -> value.entries.map { it.key.toString() to it.value }
             is Draft4Schema -> value.props.entries.map { it.key to it.value }
