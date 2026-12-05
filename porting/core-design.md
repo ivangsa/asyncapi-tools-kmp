@@ -217,3 +217,7 @@ Impact on remaining tasks:
 2. Presets with options: **factory functions** (amends D9); no `PresetWithOptions`, no `options` hook arg.
 3. Logger: **in generator/processor options**, no-op default; no global mutable `Logger` (amends D18).
 4. Timing: **R.001–R.008 before M1.018**.
+
+## Deviations during implementation
+- R.001 `getNearestDependencies`: `IdentitySet` is internal, so it cannot be a public parameter. Public API = no-arg `getNearestDependencies()` (fresh visited set per call, Q5); recursion is private (R.002: one exhaustive `when`, no overrides).
+- R.002 `ConstrainedMetaModel` constructor keeps upstream copy semantics: stores a copy of the options with fresh `ConstrainedConst`/`ConstrainedDiscriminator` (lists shared), so models never share option objects (cyclic `AnyModel` replacement, future generator constrainers). `safeTypes` stays `List<KClass<*>>` until R.007.

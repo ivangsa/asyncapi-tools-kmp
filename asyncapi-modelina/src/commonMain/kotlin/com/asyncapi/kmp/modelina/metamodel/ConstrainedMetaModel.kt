@@ -2,83 +2,56 @@ package com.asyncapi.kmp.modelina.metamodel
 
 import com.asyncapi.kmp.modelina.render.makeUnique
 import com.asyncapi.kmp.modelina.util.IdentitySet
-import kotlin.reflect.KClass
 
-// Port of `models/ConstrainedMetaModel.ts`.
-// TS narrows `const`/`discriminator`/`extend` types in ConstrainedMetaModelOptions; a Kotlin `var` cannot,
-// so they keep the MetaModelOptions types. The ConstrainedMetaModel constructor always stores
-// ConstrainedMetaModelOptionsConst/ConstrainedMetaModelOptionsDiscriminator copies.
+// Upstream: src/models/ConstrainedMetaModel.ts
+// Separate sealed hierarchy (not a MetaModel subclass, D20): its own option types replace TS narrowing.
 
-open class ConstrainedMetaModelOptionsConst(
-    originalInput: Any?,
+/** Constrained `const`: raw input value + value rendered by the constant constraint. */
+class ConstrainedConst(
+    var originalInput: Any?,
     var value: Any? = null,
-) : MetaModelOptionsConst(originalInput)
+)
 
-open class ConstrainedMetaModelOptionsDiscriminator(
-    discriminator: String,
+/** Constrained discriminator: property name + its type, once all union members have the same one. */
+class ConstrainedDiscriminator(
+    var discriminator: String,
     var type: String? = null,
-) : MetaModelOptionsDiscriminator(discriminator)
+)
 
-open class ConstrainedMetaModelOptions(
-    const: MetaModelOptionsConst? = null,
-    discriminator: MetaModelOptionsDiscriminator? = null,
-    isNullable: Boolean? = null,
-    format: String? = null,
-    extend: MutableList<MetaModel>? = null,
-    isExtended: Boolean? = null,
+/** Plain mutable class, not a data class: holds graph references. */
+class ConstrainedMetaModelOptions(
+    var const: ConstrainedConst? = null,
+    var discriminator: ConstrainedDiscriminator? = null,
+    var isNullable: Boolean = false,
+    var format: String? = null,
+    var extend: MutableList<ConstrainedMetaModel>? = null,
+    var isExtended: Boolean = false,
     var parents: MutableList<ConstrainedMetaModel>? = null,
     var implementedBy: MutableList<ConstrainedMetaModel>? = null,
-) : MetaModelOptions(const, discriminator, isNullable, format, extend, isExtended)
+)
 
 /**
- * Shared loop of the composite models: references are dependencies; other models not yet [visited]
- * are searched recursively. Result made unique by identity.
+ * Upstream constructor: `{ ...options }` plus copies of `const` and `discriminator`
+ * (lists stay shared). Models never share option objects.
  */
-private fun nearestOf(models: List<ConstrainedMetaModel>, visited: IdentitySet<ConstrainedMetaModel>): MutableList<ConstrainedMetaModel> {
-    val dependencyModels: MutableList<ConstrainedMetaModel> = ArrayList()
-    for (model in models) {
-        if (model is ConstrainedReferenceModel) {
-            dependencyModels.add(model)
-        } else if (model !in visited) {
-            //Lets check the non-reference model for dependencies
-            dependencyModels.addAll(model.nearestDependencies(visited))
-        }
-    }
-    return dependencyModels
-}
+private fun ConstrainedMetaModelOptions.copyForModel(): ConstrainedMetaModelOptions = ConstrainedMetaModelOptions(
+    const = const?.let { ConstrainedConst(it.originalInput, it.value) },
+    discriminator = discriminator?.let { ConstrainedDiscriminator(it.discriminator, it.type) },
+    isNullable = isNullable,
+    format = format,
+    extend = extend,
+    isExtended = isExtended,
+    parents = parents,
+    implementedBy = implementedBy,
+)
 
-abstract class ConstrainedMetaModel(
-    name: String,
-    originalInput: Any?,
+sealed class ConstrainedMetaModel(
+    var name: String,
+    val originalInput: Any?,
     options: ConstrainedMetaModelOptions,
     var type: String,
-) : MetaModel(name, originalInput, options) {
-    // `{ ...options }`: shallow copy, nested lists shared.
-    final override val options: ConstrainedMetaModelOptions = ConstrainedMetaModelOptions(
-        const = options.const,
-        discriminator = options.discriminator,
-        isNullable = options.isNullable,
-        format = options.format,
-        extend = options.extend,
-        isExtended = options.isExtended,
-        parents = options.parents,
-        implementedBy = options.implementedBy,
-    )
-
-    init {
-        options.const?.let { c ->
-            this.options.const = ConstrainedMetaModelOptionsConst(
-                originalInput = c.originalInput,
-                value = (c as? ConstrainedMetaModelOptionsConst)?.value,
-            )
-        }
-        options.discriminator?.let { d ->
-            this.options.discriminator = ConstrainedMetaModelOptionsDiscriminator(
-                discriminator = d.discriminator,
-                type = (d as? ConstrainedMetaModelOptionsDiscriminator)?.type,
-            )
-        }
-    }
+) {
+    val options: ConstrainedMetaModelOptions = options.copyForModel()
 
     /**
      * Get the nearest constrained meta models for the constrained model.
@@ -86,14 +59,48 @@ abstract class ConstrainedMetaModel(
      * This is often used when you want to know which other models you are referencing.
      */
     // QUIRK Q5 (fixed): upstream default visited list is module-level and shared across calls; here fresh per call.
-    fun getNearestDependencies(): List<ConstrainedMetaModel> = nearestDependencies(IdentitySet())
-
-    /** [visited] = models already searched in this call (identity). */
-    internal open fun nearestDependencies(visited: IdentitySet<ConstrainedMetaModel>): List<ConstrainedMetaModel> =
-        emptyList()
+    fun getNearestDependencies(): List<ConstrainedMetaModel> = nearestDependencies(this, IdentitySet())
 }
 
-open class ConstrainedReferenceModel(
+/** [visited] = models already searched in this call (identity). */
+private fun nearestDependencies(model: ConstrainedMetaModel, visited: IdentitySet<ConstrainedMetaModel>): List<ConstrainedMetaModel> {
+    val children: List<ConstrainedMetaModel> = when (model) {
+        is ConstrainedArrayModel -> {
+            visited.add(model)
+            val valueModel = model.valueModel
+            return when {
+                valueModel is ConstrainedReferenceModel -> mutableListOf(valueModel)
+                valueModel !in visited -> nearestDependencies(valueModel, visited)
+                else -> mutableListOf()
+            }
+        }
+        is ConstrainedTupleModel -> model.tuple.map { it.value }
+        is ConstrainedUnionModel -> model.union.toList()
+        is ConstrainedDictionaryModel -> listOf(model.key, model.value)
+        is ConstrainedObjectModel -> model.properties.values.map { it.property }
+        is ConstrainedReferenceModel, is ConstrainedAnyModel, is ConstrainedFloatModel, is ConstrainedIntegerModel,
+        is ConstrainedStringModel, is ConstrainedBooleanModel, is ConstrainedEnumModel,
+        -> return emptyList()
+    }
+    visited.add(model)
+    var dependencyModels: MutableList<ConstrainedMetaModel> = ArrayList()
+    for (child in children) {
+        if (child is ConstrainedReferenceModel) {
+            dependencyModels.add(child)
+        } else if (child !in visited) {
+            //Lets check the non-reference model for dependencies
+            dependencyModels.addAll(nearestDependencies(child, visited))
+        }
+    }
+    if (model is ConstrainedObjectModel) {
+        //Ensure no self references
+        dependencyModels = dependencyModels.filterTo(ArrayList()) { it.name != model.name }
+    }
+    //Ensure no duplicate references
+    return makeUnique(dependencyModels)
+}
+
+class ConstrainedReferenceModel(
     name: String,
     originalInput: Any?,
     options: ConstrainedMetaModelOptions,
@@ -101,94 +108,64 @@ open class ConstrainedReferenceModel(
     var ref: ConstrainedMetaModel,
 ) : ConstrainedMetaModel(name, originalInput, options, type)
 
-open class ConstrainedAnyModel(name: String, originalInput: Any?, options: ConstrainedMetaModelOptions, type: String) :
+class ConstrainedAnyModel(name: String, originalInput: Any?, options: ConstrainedMetaModelOptions, type: String) :
     ConstrainedMetaModel(name, originalInput, options, type)
 
-open class ConstrainedFloatModel(name: String, originalInput: Any?, options: ConstrainedMetaModelOptions, type: String) :
+class ConstrainedFloatModel(name: String, originalInput: Any?, options: ConstrainedMetaModelOptions, type: String) :
     ConstrainedMetaModel(name, originalInput, options, type)
 
-open class ConstrainedIntegerModel(name: String, originalInput: Any?, options: ConstrainedMetaModelOptions, type: String) :
+class ConstrainedIntegerModel(name: String, originalInput: Any?, options: ConstrainedMetaModelOptions, type: String) :
     ConstrainedMetaModel(name, originalInput, options, type)
 
-open class ConstrainedStringModel(name: String, originalInput: Any?, options: ConstrainedMetaModelOptions, type: String) :
+class ConstrainedStringModel(name: String, originalInput: Any?, options: ConstrainedMetaModelOptions, type: String) :
     ConstrainedMetaModel(name, originalInput, options, type)
 
-open class ConstrainedBooleanModel(name: String, originalInput: Any?, options: ConstrainedMetaModelOptions, type: String) :
+class ConstrainedBooleanModel(name: String, originalInput: Any?, options: ConstrainedMetaModelOptions, type: String) :
     ConstrainedMetaModel(name, originalInput, options, type)
 
-open class ConstrainedTupleValueModel(
+class ConstrainedTupleValueModel(
     var index: Int,
     var value: ConstrainedMetaModel,
 )
 
-open class ConstrainedTupleModel(
+class ConstrainedTupleModel(
     name: String,
     originalInput: Any?,
     options: ConstrainedMetaModelOptions,
     type: String,
     var tuple: MutableList<ConstrainedTupleValueModel>,
-) : ConstrainedMetaModel(name, originalInput, options, type) {
-    override fun nearestDependencies(visited: IdentitySet<ConstrainedMetaModel>): List<ConstrainedMetaModel> {
-        visited.add(this)
-        var dependencyModels = nearestOf(tuple.map { it.value }, visited)
+) : ConstrainedMetaModel(name, originalInput, options, type)
 
-        //Ensure no duplicate references
-        dependencyModels = makeUnique(dependencyModels)
-
-        return dependencyModels
-    }
-}
-
-open class ConstrainedObjectPropertyModel(
+class ConstrainedObjectPropertyModel(
     var propertyName: String,
     var unconstrainedPropertyName: String,
     var required: Boolean,
     var property: ConstrainedMetaModel,
 )
 
-open class ConstrainedArrayModel(
+class ConstrainedArrayModel(
     name: String,
     originalInput: Any?,
     options: ConstrainedMetaModelOptions,
     type: String,
     var valueModel: ConstrainedMetaModel,
-) : ConstrainedMetaModel(name, originalInput, options, type) {
-    override fun nearestDependencies(visited: IdentitySet<ConstrainedMetaModel>): List<ConstrainedMetaModel> {
-        visited.add(this)
-        if (valueModel is ConstrainedReferenceModel) {
-            return mutableListOf(valueModel)
-        } else if (valueModel !in visited) {
-            return valueModel.nearestDependencies(visited)
-        }
-        return mutableListOf()
-    }
-}
+) : ConstrainedMetaModel(name, originalInput, options, type)
 
-open class ConstrainedUnionModel(
+class ConstrainedUnionModel(
     name: String,
     originalInput: Any?,
     options: ConstrainedMetaModelOptions,
     type: String,
     var union: MutableList<ConstrainedMetaModel>,
-) : ConstrainedMetaModel(name, originalInput, options, type) {
-    override fun nearestDependencies(visited: IdentitySet<ConstrainedMetaModel>): List<ConstrainedMetaModel> {
-        visited.add(this)
-        var dependencyModels = nearestOf(union.toList(), visited)
+) : ConstrainedMetaModel(name, originalInput, options, type)
 
-        //Ensure no duplicate references
-        dependencyModels = makeUnique(dependencyModels)
-
-        return dependencyModels
-    }
-}
-
-open class ConstrainedEnumValueModel(
+class ConstrainedEnumValueModel(
     var key: String,
     var value: Any?,
     var originalInput: Any?,
 )
 
-open class ConstrainedEnumModel(
+class ConstrainedEnumModel(
     name: String,
     originalInput: Any?,
     options: ConstrainedMetaModelOptions,
@@ -196,54 +173,24 @@ open class ConstrainedEnumModel(
     var values: MutableList<ConstrainedEnumValueModel>,
 ) : ConstrainedMetaModel(name, originalInput, options, type)
 
-/** [serializationType]: `"unwrap"` | `"normal"`. */
-open class ConstrainedDictionaryModel(
+class ConstrainedDictionaryModel(
     name: String,
     originalInput: Any?,
     options: ConstrainedMetaModelOptions,
     type: String,
     var key: ConstrainedMetaModel,
     var value: ConstrainedMetaModel,
-    var serializationType: String = "normal",
-) : ConstrainedMetaModel(name, originalInput, options, type) {
-    override fun nearestDependencies(visited: IdentitySet<ConstrainedMetaModel>): List<ConstrainedMetaModel> {
-        visited.add(this)
-        var dependencyModels = nearestOf(listOf(key, value), visited)
+    var serializationType: DictionarySerialization = DictionarySerialization.NORMAL,
+) : ConstrainedMetaModel(name, originalInput, options, type)
 
-        //Ensure no duplicate references
-        dependencyModels = makeUnique(dependencyModels)
-
-        return dependencyModels
-    }
-}
-
-open class ConstrainedObjectModel(
+class ConstrainedObjectModel(
     name: String,
     originalInput: Any?,
     options: ConstrainedMetaModelOptions,
     type: String,
     var properties: MutableMap<String, ConstrainedObjectPropertyModel>,
 ) : ConstrainedMetaModel(name, originalInput, options, type) {
-    override fun nearestDependencies(visited: IdentitySet<ConstrainedMetaModel>): List<ConstrainedMetaModel> {
-        visited.add(this)
-        var dependencyModels = nearestOf(properties.values.map { it.property }, visited)
-
-        //Ensure no self references
-        dependencyModels = dependencyModels.filterTo(ArrayList()) { referenceModel ->
-            referenceModel.name != name
-        }
-
-        //Ensure no duplicate references
-        dependencyModels = makeUnique(dependencyModels)
-
-        return dependencyModels
-    }
-
-    /** TS takes a constructor (`instanceof`); Kotlin takes its [KClass]. */
-    fun containsPropertyType(propertyType: KClass<*>): Boolean {
-        val foundPropertiesWithType = properties.values.filter { property ->
-            propertyType.isInstance(property.property)
-        }
-        return foundPropertiesWithType.isNotEmpty()
-    }
+    /** Upstream takes a constructor (`instanceof`). */
+    inline fun <reified T : ConstrainedMetaModel> containsPropertyType(): Boolean =
+        properties.values.any { it.property is T }
 }

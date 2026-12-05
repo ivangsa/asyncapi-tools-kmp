@@ -104,6 +104,5 @@ fun <T : ConstrainedMetaModel, Options, DependencyManager : AbstractDependencyMa
         is ConstrainedEnumModel -> typeMapping.Enum(context.with(constrainedModel))
         is ConstrainedUnionModel -> typeMapping.Union(context.with(constrainedModel))
         is ConstrainedDictionaryModel -> typeMapping.Dictionary(context.with(constrainedModel))
-        else -> throw Exception("Could not find type for model")
     }
 }

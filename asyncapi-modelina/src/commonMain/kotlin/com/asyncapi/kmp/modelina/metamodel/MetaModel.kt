@@ -1,116 +1,115 @@
 package com.asyncapi.kmp.modelina.metamodel
 
-// Port of `models/MetaModel.ts`.
-// TS interfaces/object literals -> open classes with mutable nullable props (null = JS undefined/absent).
+// Upstream: src/models/MetaModel.ts
+// Sealed hierarchy (D20): exhaustive `when` in constrain/split/type mapping. Graph nodes: identity only (rule 7).
 
-open class MetaModelOptionsConst(
+/** `const` of a model: the raw input value. */
+class ConstOption(
     var originalInput: Any?,
 )
 
-open class MetaModelOptionsDiscriminator(
+/** Discriminator property name of a model. */
+class DiscriminatorOption(
     var discriminator: String,
 )
 
-/**
- * Upstream declares `isNullable?: boolean = false`, but every upstream site builds options as an
- * object literal (`{}`), never `new MetaModelOptions()`, so the initializer never applies: default `null`.
- */
-open class MetaModelOptions(
-    var const: MetaModelOptionsConst? = null,
-    var discriminator: MetaModelOptionsDiscriminator? = null,
-    var isNullable: Boolean? = null,
+/** Plain mutable class, not a data class: holds graph references. */
+class MetaModelOptions(
+    var const: ConstOption? = null,
+    var discriminator: DiscriminatorOption? = null,
+    var isNullable: Boolean = false,
     var format: String? = null,
     var extend: MutableList<MetaModel>? = null,
-    var isExtended: Boolean? = null,
+    var isExtended: Boolean = false,
 )
 
-open class MetaModel(
-    var name: String,
-    var originalInput: Any?,
-    options: MetaModelOptions,
-) {
-    open val options: MetaModelOptions = options
-}
+/** Upstream `serializationType: 'unwrap' | 'normal'`. */
+enum class DictionarySerialization { NORMAL, UNWRAP }
 
-open class ReferenceModel(
+sealed class MetaModel(
+    var name: String,
+    val originalInput: Any?,
+    val options: MetaModelOptions,
+)
+
+class ReferenceModel(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,
     var ref: MetaModel,
 ) : MetaModel(name, originalInput, options)
 
-open class AnyModel(name: String, originalInput: Any?, options: MetaModelOptions) :
+class AnyModel(name: String, originalInput: Any?, options: MetaModelOptions) :
     MetaModel(name, originalInput, options)
 
-open class FloatModel(name: String, originalInput: Any?, options: MetaModelOptions) :
+class FloatModel(name: String, originalInput: Any?, options: MetaModelOptions) :
     MetaModel(name, originalInput, options)
 
-open class IntegerModel(name: String, originalInput: Any?, options: MetaModelOptions) :
+class IntegerModel(name: String, originalInput: Any?, options: MetaModelOptions) :
     MetaModel(name, originalInput, options)
 
-open class StringModel(name: String, originalInput: Any?, options: MetaModelOptions) :
+class StringModel(name: String, originalInput: Any?, options: MetaModelOptions) :
     MetaModel(name, originalInput, options)
 
-open class BooleanModel(name: String, originalInput: Any?, options: MetaModelOptions) :
+class BooleanModel(name: String, originalInput: Any?, options: MetaModelOptions) :
     MetaModel(name, originalInput, options)
 
-open class TupleValueModel(
+class TupleValueModel(
     var index: Int,
     var value: MetaModel,
 )
 
-open class TupleModel(
+class TupleModel(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,
     var tuple: MutableList<TupleValueModel>,
 ) : MetaModel(name, originalInput, options)
 
-open class ObjectPropertyModel(
+class ObjectPropertyModel(
     var propertyName: String,
     var required: Boolean,
     var property: MetaModel,
 )
 
-open class ObjectModel(
+class ObjectModel(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,
     var properties: MutableMap<String, ObjectPropertyModel>,
 ) : MetaModel(name, originalInput, options)
 
-open class ArrayModel(
+class ArrayModel(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,
     var valueModel: MetaModel,
 ) : MetaModel(name, originalInput, options)
 
-open class UnionModel(
+class UnionModel(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,
     var union: MutableList<MetaModel>,
 ) : MetaModel(name, originalInput, options)
 
-open class EnumValueModel(
+class EnumValueModel(
     var key: String,
     var value: Any?,
 )
 
-open class EnumModel(
+class EnumModel(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,
     var values: MutableList<EnumValueModel>,
 ) : MetaModel(name, originalInput, options)
 
-/** [serializationType]: `"unwrap"` | `"normal"`. */
-open class DictionaryModel(
+class DictionaryModel(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,
     var key: MetaModel,
     var value: MetaModel,
-    var serializationType: String = "normal",
+    var serializationType: DictionarySerialization = DictionarySerialization.NORMAL,
 ) : MetaModel(name, originalInput, options)

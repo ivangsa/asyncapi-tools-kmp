@@ -13,13 +13,6 @@ import kotlin.test.assertSame
 // Test names: describe block + `it` text (names repeat across describe blocks).
 // `expect(dependencies[0]).toEqual(x)`: x is always the same instance here -> assertSame.
 class ConstrainedMetaModelTest {
-    private class ConstrainedTestModel(
-        name: String,
-        originalInput: Any?,
-        options: ConstrainedMetaModelOptions,
-        type: String,
-    ) : ConstrainedMetaModel(name, originalInput, options, type)
-
     private fun opts() = MetaModelOptions()
 
     /** `constrainMetaModel(mockedTypeMapping, mockedConstraints, { metaModel, constrainedName: '', options: undefined, dependencyManager: undefined as never })`. */
@@ -34,31 +27,37 @@ class ConstrainedMetaModelTest {
         ),
     )
 
+    // upstream builds a ConstrainedTestModel from `metaModel.options as any`; options types differ here, so via constrain
     @Test
     fun `should not carry over options from metaModel to constrainedModel`() {
         val metaModel = StringModel(
             "",
             null,
             MetaModelOptions(
-                const = MetaModelOptionsConst(originalInput = "testConst"),
-                discriminator = MetaModelOptionsDiscriminator(discriminator = "testDiscriminator"),
+                const = ConstOption(originalInput = "testConst"),
+                discriminator = DiscriminatorOption(discriminator = "testDiscriminator"),
             ),
         )
 
-        // upstream passes `metaModel.options as any`; Kotlin needs a ConstrainedMetaModelOptions holding the same objects
-        val constrainedTestModel = ConstrainedTestModel(
-            "",
-            null,
-            ConstrainedMetaModelOptions(
-                const = metaModel.options.const,
-                discriminator = metaModel.options.discriminator,
-            ),
-            "",
-        )
+        val constrainedTestModel = constrain(metaModel)
 
-        assertEquals(false, constrainedTestModel.options === metaModel.options)
-        assertEquals(false, constrainedTestModel.options.const === metaModel.options.const)
-        assertEquals(false, constrainedTestModel.options.discriminator === metaModel.options.discriminator)
+        assertEquals("testConst", constrainedTestModel.options.const?.originalInput)
+        assertEquals("testDiscriminator", constrainedTestModel.options.discriminator?.discriminator)
+        assertEquals(false, constrainedTestModel.options.const === constrain(metaModel).options.const)
+    }
+
+    @Test
+    fun `constructor copies options, const and discriminator`() {
+        val options = ConstrainedMetaModelOptions(
+            const = ConstrainedConst("c", "v"),
+            discriminator = ConstrainedDiscriminator("d", "t"),
+        )
+        val model = ConstrainedAnyModel("", null, options, "")
+        assertEquals(false, model.options === options)
+        assertEquals(false, model.options.const === options.const)
+        assertEquals(false, model.options.discriminator === options.discriminator)
+        assertEquals("v", model.options.const?.value)
+        assertEquals("t", model.options.discriminator?.type)
     }
 
     // describe('ReferenceModel')
@@ -274,8 +273,8 @@ class ConstrainedMetaModelTest {
             "",
             linkedMapOf("string" to stringObjectPropertyModel),
         )
-        assertEquals(true, rawModel.containsPropertyType(ConstrainedStringModel::class))
-        assertEquals(false, rawModel.containsPropertyType(ConstrainedBooleanModel::class))
+        assertEquals(true, rawModel.containsPropertyType<ConstrainedStringModel>())
+        assertEquals(false, rawModel.containsPropertyType<ConstrainedBooleanModel>())
     }
 
     // describe('EnumModel')

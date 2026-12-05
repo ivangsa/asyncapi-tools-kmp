@@ -69,7 +69,7 @@ See `porting/core-design.md` §9. Sequential; each = one commit, green build.
 | id | scope | status |
 |---|---|---|
 | R.001 | drop Partials | done |
-| R.002 | sealed MetaModel / ConstrainedMetaModel hierarchies | todo |
+| R.002 | sealed MetaModel / ConstrainedMetaModel hierarchies | done |
 | R.003 | behavioral interpreter specs (safety net) | todo |
 | R.004 | typed CommonModel | todo |
 | R.005 | interpreter on map-contract schemas; delete Draft*Schema, JsPropsObject | todo |

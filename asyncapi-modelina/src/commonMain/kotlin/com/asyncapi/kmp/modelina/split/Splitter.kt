@@ -61,11 +61,11 @@ private fun trySplitModel(
             // If a model with the same name is not extended somewhere, we have to force both not to be extended
             if (m.name == model.name) {
                 // if both are extended we can continue
-                if (m.options.isExtended == true && model.options.isExtended == true) {
+                if (m.options.isExtended && model.options.isExtended) {
                     continue
                 }
 
-                if (m.options.isExtended == true || model.options.isExtended == true) {
+                if (m.options.isExtended || model.options.isExtended) {
                     m.options.isExtended = false
                     model.options.isExtended = false
                 }

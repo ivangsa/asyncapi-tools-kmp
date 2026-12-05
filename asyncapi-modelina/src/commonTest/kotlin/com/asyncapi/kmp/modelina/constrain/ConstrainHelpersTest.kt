@@ -22,8 +22,8 @@ import com.asyncapi.kmp.modelina.metamodel.FloatModel
 import com.asyncapi.kmp.modelina.metamodel.IntegerModel
 import com.asyncapi.kmp.modelina.metamodel.MetaModel
 import com.asyncapi.kmp.modelina.metamodel.MetaModelOptions
-import com.asyncapi.kmp.modelina.metamodel.MetaModelOptionsConst
-import com.asyncapi.kmp.modelina.metamodel.MetaModelOptionsDiscriminator
+import com.asyncapi.kmp.modelina.metamodel.ConstOption
+import com.asyncapi.kmp.modelina.metamodel.DiscriminatorOption
 import com.asyncapi.kmp.modelina.metamodel.ObjectModel
 import com.asyncapi.kmp.modelina.metamodel.ObjectPropertyModel
 import com.asyncapi.kmp.modelina.metamodel.ReferenceModel
@@ -124,7 +124,7 @@ class ConstrainHelpersTest {
     // describe('constrain ReferenceModel')
     @Test
     fun `constrain ReferenceModel should constrain correctly`() {
-        val stringModel = StringModel("", null, MetaModelOptions(const = MetaModelOptionsConst("testConst")))
+        val stringModel = StringModel("", null, MetaModelOptions(const = ConstOption("testConst")))
         val metaModel = ReferenceModel("", null, opts(), stringModel)
         val constrainedModel = constrainMetaModel(mockedTypeMapping, mockedConstraints, context(metaModel))
         assertEquals(true, constrainedModel is ConstrainedReferenceModel)
@@ -176,7 +176,7 @@ class ConstrainHelpersTest {
     // describe('constrain StringModel')
     @Test
     fun `constrain StringModel should constrain correctly`() {
-        val metaModel = StringModel("", null, MetaModelOptions(const = MetaModelOptionsConst("testConst")))
+        val metaModel = StringModel("", null, MetaModelOptions(const = ConstOption("testConst")))
         val constrainedModel = constrainMetaModel(mockedTypeMapping, mockedConstraints, context(metaModel))
         assertEquals(true, constrainedModel is ConstrainedStringModel)
         MockedConstraintsCalls.modelName.assertCalledTimes(1)
@@ -271,14 +271,14 @@ class ConstrainHelpersTest {
         val metaModel = UnionModel(
             "",
             null,
-            MetaModelOptions(discriminator = MetaModelOptionsDiscriminator("testDiscriminator")),
+            MetaModelOptions(discriminator = DiscriminatorOption("testDiscriminator")),
             mutableListOf(refModel),
         )
         val constrainedModel = constrainMetaModel(mockedTypeMapping, mockedConstraints, context(metaModel))
         assertEquals(true, constrainedModel is ConstrainedUnionModel)
         assertEquals(
             "string",
-            (constrainedModel.options.discriminator as? com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModelOptionsDiscriminator)?.type,
+            constrainedModel.options.discriminator?.type,
         )
     }
 
@@ -289,7 +289,7 @@ class ConstrainHelpersTest {
         val metaModel = EnumModel(
             "test",
             null,
-            MetaModelOptions(const = MetaModelOptionsConst(123)),
+            MetaModelOptions(const = ConstOption(123)),
             mutableListOf(metaModelValue),
         )
         val constrainedModel = constrainMetaModel(mockedTypeMapping, mockedConstraints, context(metaModel))

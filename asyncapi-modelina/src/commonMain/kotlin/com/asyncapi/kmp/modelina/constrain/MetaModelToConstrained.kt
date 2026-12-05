@@ -6,6 +6,8 @@ import com.asyncapi.kmp.modelina.metamodel.BooleanModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedAnyModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedArrayModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedBooleanModel
+import com.asyncapi.kmp.modelina.metamodel.ConstrainedConst
+import com.asyncapi.kmp.modelina.metamodel.ConstrainedDiscriminator
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedDictionaryModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumValueModel
@@ -119,9 +121,9 @@ private val placeHolderConstrainedObject = ConstrainedAnyModel("", null, Constra
 private fun getConstrainedMetaModelOptions(metaModel: MetaModel): ConstrainedMetaModelOptions {
     val options = ConstrainedMetaModelOptions()
 
-    options.const = metaModel.options.const
+    options.const = metaModel.options.const?.let { ConstrainedConst(it.originalInput) }
     options.isNullable = metaModel.options.isNullable
-    options.discriminator = metaModel.options.discriminator
+    options.discriminator = metaModel.options.discriminator?.let { ConstrainedDiscriminator(it.discriminator) }
     options.format = metaModel.options.format
     options.isExtended = metaModel.options.isExtended
 
@@ -314,7 +316,7 @@ private fun <Options, DependencyManager : AbstractDependencyManager?> objectMode
 
     val extendList = context.metaModel.options.extend
     if (!extendList.isNullOrEmpty()) {
-        val extend = ArrayList<MetaModel>()
+        val extend = ArrayList<ConstrainedMetaModel>()
         options.extend = extend
 
         for (extendModel in extendList.toList()) {
@@ -417,54 +419,45 @@ internal fun <Options, DependencyManager : AbstractDependencyManager?> metaModel
         ModelNameContext(modelName = context.metaModel.name, options = context.options),
     )
     val metaModel = context.metaModel
+    fun rememberSimple(model: ConstrainedMetaModel) = model.also { alreadySeenModels[metaModel] = it }
 
-    when (metaModel) {
-        is ObjectModel -> return objectModelFactory(
+    return when (metaModel) {
+        is ObjectModel -> objectModelFactory(
             constrainRules,
             context.with(metaModel = metaModel, constrainedName = constrainedName),
             alreadySeenModels,
         )
-        is ReferenceModel -> return referenceModelFactory(
+        is ReferenceModel -> referenceModelFactory(
             constrainRules,
             context.with(metaModel = metaModel, constrainedName = constrainedName),
             alreadySeenModels,
         )
-        is DictionaryModel -> return dictionaryModelFactory(
+        is DictionaryModel -> dictionaryModelFactory(
             constrainRules,
             context.with(metaModel = metaModel, constrainedName = constrainedName),
             alreadySeenModels,
         )
-        is TupleModel -> return tupleModelFactory(
+        is TupleModel -> tupleModelFactory(
             constrainRules,
             context.with(metaModel = metaModel, constrainedName = constrainedName),
             alreadySeenModels,
         )
-        is ArrayModel -> return arrayModelFactory(
+        is ArrayModel -> arrayModelFactory(
             constrainRules,
             context.with(metaModel = metaModel, constrainedName = constrainedName),
             alreadySeenModels,
         )
-        is UnionModel -> return unionModelFactory(
+        is UnionModel -> unionModelFactory(
             constrainRules,
             context.with(metaModel = metaModel, constrainedName = constrainedName),
             alreadySeenModels,
         )
-        else -> {}
+        // Simple models are those who does not have properties that can contain other MetaModels.
+        is EnumModel -> rememberSimple(enumModelFactory(constrainRules, context.with(metaModel = metaModel, constrainedName = constrainedName)))
+        is BooleanModel -> rememberSimple(booleanModelFactory(context.with(metaModel = metaModel, constrainedName = constrainedName)))
+        is AnyModel -> rememberSimple(anyModelFactory(context.with(metaModel = metaModel, constrainedName = constrainedName)))
+        is FloatModel -> rememberSimple(floatModelFactory(context.with(metaModel = metaModel, constrainedName = constrainedName)))
+        is IntegerModel -> rememberSimple(integerModelFactory(context.with(metaModel = metaModel, constrainedName = constrainedName)))
+        is StringModel -> rememberSimple(stringModelFactory(context.with(metaModel = metaModel, constrainedName = constrainedName)))
     }
-    // Simple models are those who does not have properties that can contain other MetaModels.
-    val simpleModel: ConstrainedMetaModel? = when (metaModel) {
-        is EnumModel -> enumModelFactory(constrainRules, context.with(metaModel = metaModel, constrainedName = constrainedName))
-        is BooleanModel -> booleanModelFactory(context.with(metaModel = metaModel, constrainedName = constrainedName))
-        is AnyModel -> anyModelFactory(context.with(metaModel = metaModel, constrainedName = constrainedName))
-        is FloatModel -> floatModelFactory(context.with(metaModel = metaModel, constrainedName = constrainedName))
-        is IntegerModel -> integerModelFactory(context.with(metaModel = metaModel, constrainedName = constrainedName))
-        is StringModel -> stringModelFactory(context.with(metaModel = metaModel, constrainedName = constrainedName))
-        else -> null
-    }
-    if (simpleModel != null) {
-        alreadySeenModels[context.metaModel] = simpleModel
-        return simpleModel
-    }
-
-    throw Exception("Could not constrain model")
 }

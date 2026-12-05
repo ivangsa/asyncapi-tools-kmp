@@ -3,13 +3,16 @@ package com.asyncapi.kmp.modelina.constrain
 import com.asyncapi.kmp.modelina.jscompat.jsToString
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedAnyModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedArrayModel
+import com.asyncapi.kmp.modelina.metamodel.ConstrainedBooleanModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedDictionaryModel
+import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumModel
+import com.asyncapi.kmp.modelina.metamodel.ConstrainedFloatModel
+import com.asyncapi.kmp.modelina.metamodel.ConstrainedIntegerModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
-import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModelOptionsConst
-import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModelOptionsDiscriminator
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectPropertyModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedReferenceModel
+import com.asyncapi.kmp.modelina.metamodel.ConstrainedStringModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedTupleModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedUnionModel
 import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
@@ -79,8 +82,7 @@ private fun <GeneratorOptions, DependencyManager : AbstractDependencyManager?> a
         val constrainedConstant = context.constrainRules.constant(
             ConstantContext(constrainedMetaModel = constrainedModel, options = context.generatorOptions),
         )
-        // the ConstrainedMetaModel constructor always stores a ConstrainedMetaModelOptionsConst
-        (const as ConstrainedMetaModelOptionsConst).value = constrainedConstant
+        const.value = constrainedConstant
     }
     context.alreadySeenModels[constrainedModel] = constrainedModel.type
 }
@@ -162,7 +164,9 @@ private fun <GeneratorOptions, DependencyManager : AbstractDependencyManager?> w
         is ConstrainedArrayModel -> walkArrayNode(context)
         is ConstrainedUnionModel -> walkUnionNode(context)
         is ConstrainedReferenceModel -> walkReferenceNode(context)
-        else -> {}
+        is ConstrainedAnyModel, is ConstrainedFloatModel, is ConstrainedIntegerModel, is ConstrainedStringModel,
+        is ConstrainedBooleanModel, is ConstrainedEnumModel,
+        -> {}
     }
 
     applyTypeAndConst(context.with(constrainedModel = constrainedModel))
@@ -285,7 +289,6 @@ private fun addDiscriminatorTypeToUnionModel(constrainedModel: ConstrainedUnionM
     }
 
     if (propertyTypes.size == 1) {
-        // the ConstrainedMetaModel constructor always stores a ConstrainedMetaModelOptionsDiscriminator
-        (discriminator as ConstrainedMetaModelOptionsDiscriminator).type = propertyTypes.first()
+        discriminator.type = propertyTypes.first()
     }
 }

@@ -2,6 +2,7 @@ package com.asyncapi.kmp.modelina.render
 
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedDictionaryModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectPropertyModel
+import com.asyncapi.kmp.modelina.metamodel.DictionarySerialization
 
 // Port of `helpers/FilterHelpers.ts`. TS `[string, T][]` tuples -> `Pair`.
 
@@ -14,7 +15,7 @@ fun getNormalProperties(
     properties.entries.map { it.key to it.value }.filter { (_, value) ->
         val property = value.property
         property !is ConstrainedDictionaryModel ||
-            (property is ConstrainedDictionaryModel && property.serializationType != "unwrap")
+            (property is ConstrainedDictionaryModel && property.serializationType != DictionarySerialization.UNWRAP)
     }
 
 /**
@@ -25,7 +26,7 @@ fun getDictionary(
 ): List<Pair<String, ConstrainedObjectPropertyModel>> =
     properties.entries.map { it.key to it.value }.filter { (_, value) ->
         val property = value.property
-        property is ConstrainedDictionaryModel && property.serializationType == "unwrap"
+        property is ConstrainedDictionaryModel && property.serializationType == DictionarySerialization.UNWRAP
     }
 
 /**

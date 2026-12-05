@@ -6,8 +6,8 @@ import com.asyncapi.kmp.modelina.metamodel.EnumModel
 import com.asyncapi.kmp.modelina.metamodel.EnumValueModel
 import com.asyncapi.kmp.modelina.metamodel.MetaModel
 import com.asyncapi.kmp.modelina.metamodel.MetaModelOptions
-import com.asyncapi.kmp.modelina.metamodel.MetaModelOptionsConst
-import com.asyncapi.kmp.modelina.metamodel.MetaModelOptionsDiscriminator
+import com.asyncapi.kmp.modelina.metamodel.ConstOption
+import com.asyncapi.kmp.modelina.metamodel.DiscriminatorOption
 import com.asyncapi.kmp.modelina.metamodel.ObjectModel
 import com.asyncapi.kmp.modelina.metamodel.ObjectPropertyModel
 import com.asyncapi.kmp.modelina.metamodel.ReferenceModel
@@ -265,8 +265,8 @@ private fun jsProps(v: Any): Map<String, Any?>? = when (v) {
         "extend" to v.extend,
         "isExtended" to v.isExtended,
     )
-    is MetaModelOptionsConst -> mapOf("originalInput" to v.originalInput)
-    is MetaModelOptionsDiscriminator -> mapOf("discriminator" to v.discriminator)
+    is ConstOption -> mapOf("originalInput" to v.originalInput)
+    is DiscriminatorOption -> mapOf("discriminator" to v.discriminator)
     is ObjectPropertyModel -> mapOf("propertyName" to v.propertyName, "required" to v.required, "property" to v.property)
     is TupleValueModel -> mapOf("index" to v.index, "value" to v.value)
     is EnumValueModel -> mapOf("key" to v.key, "value" to v.value)
