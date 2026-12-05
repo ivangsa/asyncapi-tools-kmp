@@ -8,8 +8,6 @@ import com.asyncapi.kmp.modelina.jscompat.jsTruthy
 import com.asyncapi.kmp.modelina.jscompat.jsUnique
 import com.asyncapi.kmp.modelina.util.IdentityMap
 import com.asyncapi.kmp.modelina.util.Logger
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
 
 public data class MergingOptions(
     /**
@@ -24,38 +22,26 @@ public val defaultMergingOptions: MergingOptions = MergingOptions(constrictModel
 /**
  * Common internal representation for a model.
  *
- * JS class instance with arbitrary own properties: [props] holds them in insertion order (like
- * `Object.entries`). Absent key = JS `undefined`; key with `null` = JS `null`. Typed accessors are views
- * over [props] (unchecked, like TS types); setting `null` through them removes the key.
- * Graph node: may be shared/cyclic, identity semantics only (no equals/hashCode/toString, rule 7).
+ * JS class instance with arbitrary own props ([JsPropsObject]).
  */
-public class CommonModel {
-    /** Own enumerable properties, insertion-ordered. */
-    public val props: MutableMap<String, Any?> = LinkedHashMap()
-
-    public operator fun get(name: String): Any? = props[name]
-    public operator fun set(name: String, value: Any?) {
-        props[name] = value
-    }
-    public fun has(name: String): Boolean = props.containsKey(name)
-
-    public var extend: MutableList<CommonModel>? by prop("extend")
-    public var originalInput: Any? by prop("originalInput")
-    public var `$id`: String? by prop("\$id")
+public class CommonModel : JsPropsObject() {
+    public var extend: MutableList<CommonModel>? by jsProp("extend")
+    public var originalInput: Any? by jsProp("originalInput")
+    public var `$id`: String? by jsProp("\$id")
     /** `string | string[]` */
-    public var type: Any? by prop("type")
-    public var enum: MutableList<Any?>? by prop("enum")
-    public var const: Any? by prop("const")
-    public var discriminator: String? by prop("discriminator")
+    public var type: Any? by jsProp("type")
+    public var enum: MutableList<Any?>? by jsProp("enum")
+    public var const: Any? by jsProp("const")
+    public var discriminator: String? by jsProp("discriminator")
     /** `CommonModel | CommonModel[]` */
-    public var items: Any? by prop("items")
-    public var properties: MutableMap<String, CommonModel>? by prop("properties")
-    public var additionalProperties: CommonModel? by prop("additionalProperties")
-    public var patternProperties: MutableMap<String, CommonModel>? by prop("patternProperties")
-    public var required: MutableList<String>? by prop("required")
-    public var additionalItems: CommonModel? by prop("additionalItems")
-    public var union: MutableList<CommonModel>? by prop("union")
-    public var format: String? by prop("format")
+    public var items: Any? by jsProp("items")
+    public var properties: MutableMap<String, CommonModel>? by jsProp("properties")
+    public var additionalProperties: CommonModel? by jsProp("additionalProperties")
+    public var patternProperties: MutableMap<String, CommonModel>? by jsProp("patternProperties")
+    public var required: MutableList<String>? by jsProp("required")
+    public var additionalItems: CommonModel? by jsProp("additionalItems")
+    public var union: MutableList<CommonModel>? by jsProp("union")
+    public var format: String? by jsProp("format")
 
     /**
      * Retrieves data from originalInput by given key
@@ -113,7 +99,7 @@ public class CommonModel {
             for (type in typesToRemove) {
                 this.removeType(type!!)
             }
-        } else if (this.type != null && jsIncludes(this.type, typesToRemove)) { // QUIRK Q9: string type -> substring match
+        } else if (this.type != null && typeIncludes(this.type, typesToRemove)) { // QUIRK Q9 (fixed): string type -> equality, upstream substring
             val type = this.type
             if (type is List<*>) {
                 this.setTypeImpl(
@@ -212,8 +198,8 @@ public class CommonModel {
         val existingModelAtIndex = modelItems.getOrNull(index)
         if (existingModelAtIndex != null) {
             Logger.warn(
-                // QUIRK Q10: single-quoted upstream, `${index}` is printed literally
-                "Trying to add item tuple at index \${index} but it was already occupied, merging models",
+                // QUIRK Q10 (fixed): upstream single-quoted, prints `${index}` literally
+                "Trying to add item tuple at index $index but it was already occupied, merging models",
                 tupleModel,
                 originalInput,
                 index,
@@ -435,55 +421,16 @@ public class CommonModel {
          * @returns CommonModel instance of the object
          */
         public fun toCommonModel(`object`: Any): CommonModel {
-            val convertedSchema = internalToSchema(`object`)
+            val convertedSchema = internalToSchema(`object`, ::CommonModel, VALUE_PROPS, OBJECT_PROPS)
             if (convertedSchema is CommonModel) {
                 return convertedSchema
             }
             throw Exception("Could not convert input to expected copy of CommonModel")
         }
 
-        // Objects = map-contract Map or CommonModel instance; arrays = List.
-        private fun internalToSchema(
-            `object`: Any?,
-            seenSchemas: IdentityMap<Any, CommonModel> = IdentityMap(),
-        ): Any? {
-            // if primitive types return as is
-            if (`object` == null || (`object` !is Map<*, *> && `object` !is List<*> && `object` !is CommonModel)) {
-                return `object`
-            }
-
-            seenSchemas[`object`]?.let { return it }
-
-            if (`object` is List<*>) {
-                val copy = ArrayList<Any?>(`object`.size)
-                for (item in `object`) {
-                    copy.add(internalToSchema(item, seenSchemas))
-                }
-                return copy
-            }
-            //Nothing else left then to create an object
-            val schema = CommonModel()
-            seenSchemas[`object`] = schema
-            for ((propName, prop) in objectEntries(`object`)) {
-                // (`prop === undefined` -> continue: absent keys are not iterated)
-                var copyProp: Any? = prop
-                // Ignore value properties (those with `any` type) as they should be saved as is regardless of value
-                // QUIRK Q12: `const` IS deep-copied: object/array const values become CommonModel / copied arrays.
-                if (propName != "originalInput" && propName != "enum") {
-                    if (propName == "properties" || propName == "patternProperties") {
-                        val copyMap = LinkedHashMap<String, Any?>()
-                        for ((propName2, prop2) in objectEntries(prop)) {
-                            copyMap[propName2] = internalToSchema(prop2, seenSchemas)
-                        }
-                        copyProp = copyMap
-                    } else {
-                        copyProp = internalToSchema(prop, seenSchemas)
-                    }
-                }
-                schema.props[propName] = copyProp
-            }
-            return schema
-        }
+        // QUIRK Q12 (fixed): `const` copied verbatim; upstream deep-copies it (object/array const -> CommonModel / copied arrays).
+        private val VALUE_PROPS = setOf("originalInput", "enum", "const")
+        private val OBJECT_PROPS = setOf("properties", "patternProperties")
 
         /**
          * Returns true if the $id of a CommonModel includes anonymous_schema
@@ -548,10 +495,10 @@ public class CommonModel {
                         options,
                     )
 
-                    // QUIRK Q13: falsy const (0, false, "") is not re-applied
-                    if (jsTruthy(propValue.const)) {
+                    // QUIRK Q13 (fixed): any defined const is re-applied; upstream `if (propValue.const)` skips falsy ones
+                    if (propValue.has("const")) {
                         mergeTo.properties!![propName] = toCommonModel(mergedModel)
-                        mergeTo.properties!![propName]!!.const = propValue.const
+                        mergeTo.properties!![propName]!!["const"] = propValue["const"]
                     } else {
                         mergeTo.properties!![propName] = mergedModel
                     }
@@ -763,8 +710,8 @@ public class CommonModel {
             //Only add the types that do not already exist
             val addToType = { type: Any? ->
                 val toType = mergeTo.type
-                // QUIRK Q9: string type -> substring match
-                if (toType != null && !jsIncludes(toType, type)) {
+                // QUIRK Q9 (fixed): string type -> equality, upstream substring
+                if (toType != null && !typeIncludes(toType, type)) {
                     if (toType is List<*>) {
                         @Suppress("UNCHECKED_CAST")
                         (toType as MutableList<Any?>).add(type)
@@ -834,8 +781,10 @@ public class CommonModel {
                 mergeTo.enum = jsUnique(mergeTo.enum.orEmpty() + fromEnum)
             }
 
-            // QUIRK Q13: falsy const (0, false, "") is replaced by mergeFrom.const (often undefined)
-            assignOr(mergeTo, mergeFrom, "const")
+            // QUIRK Q13 (fixed): `??`; upstream `||` replaces falsy const (0, false, "") by mergeFrom.const
+            if (mergeTo["const"] == null) {
+                if (mergeFrom.has("const")) mergeTo["const"] = mergeFrom["const"] else mergeTo.props.remove("const")
+            }
 
             if (mergeFrom.required != null && options.constrictModels == true) {
                 @Suppress("UNCHECKED_CAST")
@@ -867,31 +816,18 @@ public class CommonModel {
         /** `${model.$id || 'unknown'}` */
         private fun idOrUnknown(model: CommonModel): String =
             jsOr(model.`$id`) { "unknown" } as String
-
-        /** JS `Object.entries(value)` for map-contract values. */
-        private fun objectEntries(value: Any?): List<Pair<String, Any?>> = when (value) {
-            // upstream throws TypeError (`Object.entries(null)`)
-            null -> throw Exception("Cannot convert undefined or null to object")
-            is Map<*, *> -> value.entries.map { it.key.toString() to it.value }
-            is CommonModel -> value.props.entries.map { it.key to it.value }
-            is List<*> -> value.mapIndexed { i, v -> i.toString() to v }
-            is String -> value.mapIndexed { i, c -> i.toString() to c.toString() }
-            else -> emptyList()
-        }
     }
 }
 
+/**
+ * `type.includes(value)` where type is `string | string[]`. QUIRK Q9 (fixed): string type compared by equality;
+ * upstream `String.includes` is a substring match (`'xobjecty'.includes('object')`).
+ */
+internal fun typeIncludes(type: Any?, value: Any?): Boolean =
+    if (type is String) jsStrictEquals(type, value) else jsIncludes(type, value)
+
 /** `${value}` for an optional string (undefined -> "undefined"). */
 private fun jsStr(value: String?): String = value ?: "undefined"
-
-/** JS `obj[key]` for map-contract values / CommonModel. */
-private fun jsGet(obj: Any?, key: String): Any? = when (obj) {
-    is Map<*, *> -> obj[key]
-    is CommonModel -> obj.props[key]
-    is List<*> -> key.toIntOrNull()?.takeIf { it.toString() == key }?.let { obj.getOrNull(it) }
-    is String -> key.toIntOrNull()?.takeIf { it.toString() == key }?.let { obj.getOrNull(it)?.toString() }
-    else -> null
-}
 
 /**
  * JS `array[index] = value`. Writing past the end would create holes (sparse array): not representable,
@@ -905,11 +841,3 @@ private fun <T> jsArraySet(array: MutableList<T>, index: Int, value: T) {
     }
 }
 
-private fun <T> prop(name: String): ReadWriteProperty<CommonModel, T?> =
-    object : ReadWriteProperty<CommonModel, T?> {
-        @Suppress("UNCHECKED_CAST")
-        override fun getValue(thisRef: CommonModel, property: KProperty<*>): T? = thisRef.props[name] as T?
-        override fun setValue(thisRef: CommonModel, property: KProperty<*>, value: T?) {
-            if (value == null) thisRef.props.remove(name) else thisRef.props[name] = value
-        }
-    }
