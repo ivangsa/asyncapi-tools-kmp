@@ -8,8 +8,6 @@ import com.asyncapi.kmp.modelina.jscompat.jsTruthy
 import com.asyncapi.kmp.modelina.jscompat.jsUnique
 import com.asyncapi.kmp.modelina.util.IdentityMap
 import com.asyncapi.kmp.modelina.util.Logger
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
 
 public data class MergingOptions(
     /**
@@ -24,38 +22,26 @@ public val defaultMergingOptions: MergingOptions = MergingOptions(constrictModel
 /**
  * Common internal representation for a model.
  *
- * JS class instance with arbitrary own properties: [props] holds them in insertion order (like
- * `Object.entries`). Absent key = JS `undefined`; key with `null` = JS `null`. Typed accessors are views
- * over [props] (unchecked, like TS types); setting `null` through them removes the key.
- * Graph node: may be shared/cyclic, identity semantics only (no equals/hashCode/toString, rule 7).
+ * JS class instance with arbitrary own props ([JsPropsObject]).
  */
-public class CommonModel {
-    /** Own enumerable properties, insertion-ordered. */
-    public val props: MutableMap<String, Any?> = LinkedHashMap()
-
-    public operator fun get(name: String): Any? = props[name]
-    public operator fun set(name: String, value: Any?) {
-        props[name] = value
-    }
-    public fun has(name: String): Boolean = props.containsKey(name)
-
-    public var extend: MutableList<CommonModel>? by prop("extend")
-    public var originalInput: Any? by prop("originalInput")
-    public var `$id`: String? by prop("\$id")
+public class CommonModel : JsPropsObject() {
+    public var extend: MutableList<CommonModel>? by jsProp("extend")
+    public var originalInput: Any? by jsProp("originalInput")
+    public var `$id`: String? by jsProp("\$id")
     /** `string | string[]` */
-    public var type: Any? by prop("type")
-    public var enum: MutableList<Any?>? by prop("enum")
-    public var const: Any? by prop("const")
-    public var discriminator: String? by prop("discriminator")
+    public var type: Any? by jsProp("type")
+    public var enum: MutableList<Any?>? by jsProp("enum")
+    public var const: Any? by jsProp("const")
+    public var discriminator: String? by jsProp("discriminator")
     /** `CommonModel | CommonModel[]` */
-    public var items: Any? by prop("items")
-    public var properties: MutableMap<String, CommonModel>? by prop("properties")
-    public var additionalProperties: CommonModel? by prop("additionalProperties")
-    public var patternProperties: MutableMap<String, CommonModel>? by prop("patternProperties")
-    public var required: MutableList<String>? by prop("required")
-    public var additionalItems: CommonModel? by prop("additionalItems")
-    public var union: MutableList<CommonModel>? by prop("union")
-    public var format: String? by prop("format")
+    public var items: Any? by jsProp("items")
+    public var properties: MutableMap<String, CommonModel>? by jsProp("properties")
+    public var additionalProperties: CommonModel? by jsProp("additionalProperties")
+    public var patternProperties: MutableMap<String, CommonModel>? by jsProp("patternProperties")
+    public var required: MutableList<String>? by jsProp("required")
+    public var additionalItems: CommonModel? by jsProp("additionalItems")
+    public var union: MutableList<CommonModel>? by jsProp("union")
+    public var format: String? by jsProp("format")
 
     /**
      * Retrieves data from originalInput by given key
@@ -435,55 +421,16 @@ public class CommonModel {
          * @returns CommonModel instance of the object
          */
         public fun toCommonModel(`object`: Any): CommonModel {
-            val convertedSchema = internalToSchema(`object`)
+            val convertedSchema = internalToSchema(`object`, ::CommonModel, VALUE_PROPS, OBJECT_PROPS)
             if (convertedSchema is CommonModel) {
                 return convertedSchema
             }
             throw Exception("Could not convert input to expected copy of CommonModel")
         }
 
-        // Objects = map-contract Map or CommonModel instance; arrays = List.
-        private fun internalToSchema(
-            `object`: Any?,
-            seenSchemas: IdentityMap<Any, CommonModel> = IdentityMap(),
-        ): Any? {
-            // if primitive types return as is
-            if (`object` == null || (`object` !is Map<*, *> && `object` !is List<*> && `object` !is CommonModel)) {
-                return `object`
-            }
-
-            seenSchemas[`object`]?.let { return it }
-
-            if (`object` is List<*>) {
-                val copy = ArrayList<Any?>(`object`.size)
-                for (item in `object`) {
-                    copy.add(internalToSchema(item, seenSchemas))
-                }
-                return copy
-            }
-            //Nothing else left then to create an object
-            val schema = CommonModel()
-            seenSchemas[`object`] = schema
-            for ((propName, prop) in objectEntries(`object`)) {
-                // (`prop === undefined` -> continue: absent keys are not iterated)
-                var copyProp: Any? = prop
-                // Ignore value properties (those with `any` type) as they should be saved as is regardless of value
-                // QUIRK Q12: `const` IS deep-copied: object/array const values become CommonModel / copied arrays.
-                if (propName != "originalInput" && propName != "enum") {
-                    if (propName == "properties" || propName == "patternProperties") {
-                        val copyMap = LinkedHashMap<String, Any?>()
-                        for ((propName2, prop2) in objectEntries(prop)) {
-                            copyMap[propName2] = internalToSchema(prop2, seenSchemas)
-                        }
-                        copyProp = copyMap
-                    } else {
-                        copyProp = internalToSchema(prop, seenSchemas)
-                    }
-                }
-                schema.props[propName] = copyProp
-            }
-            return schema
-        }
+        private val VALUE_PROPS = setOf("originalInput", "enum")
+        // QUIRK Q12: `const` IS deep-copied: object/array const values become CommonModel / copied arrays.
+        private val OBJECT_PROPS = setOf("properties", "patternProperties")
 
         /**
          * Returns true if the $id of a CommonModel includes anonymous_schema
@@ -867,31 +814,11 @@ public class CommonModel {
         /** `${model.$id || 'unknown'}` */
         private fun idOrUnknown(model: CommonModel): String =
             jsOr(model.`$id`) { "unknown" } as String
-
-        /** JS `Object.entries(value)` for map-contract values. */
-        private fun objectEntries(value: Any?): List<Pair<String, Any?>> = when (value) {
-            // upstream throws TypeError (`Object.entries(null)`)
-            null -> throw Exception("Cannot convert undefined or null to object")
-            is Map<*, *> -> value.entries.map { it.key.toString() to it.value }
-            is CommonModel -> value.props.entries.map { it.key to it.value }
-            is List<*> -> value.mapIndexed { i, v -> i.toString() to v }
-            is String -> value.mapIndexed { i, c -> i.toString() to c.toString() }
-            else -> emptyList()
-        }
     }
 }
 
 /** `${value}` for an optional string (undefined -> "undefined"). */
 private fun jsStr(value: String?): String = value ?: "undefined"
-
-/** JS `obj[key]` for map-contract values / CommonModel. */
-private fun jsGet(obj: Any?, key: String): Any? = when (obj) {
-    is Map<*, *> -> obj[key]
-    is CommonModel -> obj.props[key]
-    is List<*> -> key.toIntOrNull()?.takeIf { it.toString() == key }?.let { obj.getOrNull(it) }
-    is String -> key.toIntOrNull()?.takeIf { it.toString() == key }?.let { obj.getOrNull(it)?.toString() }
-    else -> null
-}
 
 /**
  * JS `array[index] = value`. Writing past the end would create holes (sparse array): not representable,
@@ -905,11 +832,3 @@ private fun <T> jsArraySet(array: MutableList<T>, index: Int, value: T) {
     }
 }
 
-private fun <T> prop(name: String): ReadWriteProperty<CommonModel, T?> =
-    object : ReadWriteProperty<CommonModel, T?> {
-        @Suppress("UNCHECKED_CAST")
-        override fun getValue(thisRef: CommonModel, property: KProperty<*>): T? = thisRef.props[name] as T?
-        override fun setValue(thisRef: CommonModel, property: KProperty<*>, value: T?) {
-            if (value == null) thisRef.props.remove(name) else thisRef.props[name] = value
-        }
-    }
