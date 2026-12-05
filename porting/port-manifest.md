@@ -39,9 +39,9 @@ Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/g
 | M1.005 | `helpers/DependencyHelpers.ts`<br>`models/ConstrainedMetaModel.ts` | 365 | `test/helpers/DependencyHelpers.spec.ts`<br>`test/models/ConstrainedMetaModel.spec.ts` | - | M1.002, M1.004 | done (29/31 ConstrainedMetaModel spec tests deferred to M1.022) |
 | M1.006 | `models/OutputModel.ts` | 50 | `test/models/OutputModel.spec.ts` | - | M1.003, M1.005 | done |
 | M1.007 | `helpers/FormatHelpers.ts` | 251 | `test/helpers/FormatHelpers.spec.ts` | - | - | done |
-| M1.008 | `utils/LoggingInterface.ts` | 51 | `test/utils/LoggingInterface.spec.ts` | - | - | todo |
-| M1.009 | `models/CommonModel.ts` | 859 | `test/models/CommonModel.spec.ts` | - | M1.008 | todo |
-| M1.010 | `interpreter/Utils.ts` | 59 | `test/interpreter/unit/Utils.spec.ts` | - | M1.009 | todo |
+| M1.008 | `utils/LoggingInterface.ts` | 51 | `test/utils/LoggingInterface.spec.ts` | - | - | done |
+| M1.009 | `models/CommonModel.ts` | 859 | `test/models/CommonModel.spec.ts` | - | M1.008 | done |
+| M1.010 | `interpreter/Utils.ts` | 59 | `test/interpreter/unit/Utils.spec.ts` | - | M1.009 | done (14/15: BigInt test skipped, no BigInt in map contract) |
 | M1.011 | `models/Draft4Schema.ts` | 112 | `test/models/Draft4Schema.spec.ts` | - | - | done |
 | M1.012 | `models/Draft6Schema.ts` | 123 | `test/models/Draft6Schema.spec.ts` | - | - | done |
 | M1.013 | `models/Draft7Schema.ts` | 133 | `test/models/Draft7Schema.spec.ts` | - | - | done |

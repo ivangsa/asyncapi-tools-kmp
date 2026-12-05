@@ -29,7 +29,7 @@ internal fun isModelObject(model: CommonModel): Boolean {
         if (type is List<*> && type.size == 7) {
             return false
         }
-        // QUIRK Q?: string type -> substring match (`'xobjecty'.includes('object')`)
+        // QUIRK Q9: string type -> substring match (`'xobjecty'.includes('object')`)
         return jsIncludes(type, "object")
     }
     return false

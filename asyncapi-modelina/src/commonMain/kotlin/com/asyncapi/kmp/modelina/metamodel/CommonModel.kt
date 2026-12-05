@@ -113,7 +113,7 @@ public class CommonModel {
             for (type in typesToRemove) {
                 this.removeType(type!!)
             }
-        } else if (this.type != null && jsIncludes(this.type, typesToRemove)) { // QUIRK Q?: string type -> substring match
+        } else if (this.type != null && jsIncludes(this.type, typesToRemove)) { // QUIRK Q9: string type -> substring match
             val type = this.type
             if (type is List<*>) {
                 this.setTypeImpl(
@@ -212,7 +212,7 @@ public class CommonModel {
         val existingModelAtIndex = modelItems.getOrNull(index)
         if (existingModelAtIndex != null) {
             Logger.warn(
-                // QUIRK Q?: single-quoted upstream, `${index}` is printed literally
+                // QUIRK Q10: single-quoted upstream, `${index}` is printed literally
                 "Trying to add item tuple at index \${index} but it was already occupied, merging models",
                 tupleModel,
                 originalInput,
@@ -299,7 +299,7 @@ public class CommonModel {
             this.properties = LinkedHashMap()
         }
         val properties = this.properties!!
-        // QUIRK Q?: upstream `{}[name] !== undefined` is also true for Object.prototype keys
+        // QUIRK Q11 (NOT replicated): upstream `{}[name] !== undefined` is also true for Object.prototype keys
         // (`constructor`, `toString`, ...); not replicable here, plain key lookup.
         if (properties[propertyName] != null) {
             Logger.warn(
@@ -468,7 +468,7 @@ public class CommonModel {
                 // (`prop === undefined` -> continue: absent keys are not iterated)
                 var copyProp: Any? = prop
                 // Ignore value properties (those with `any` type) as they should be saved as is regardless of value
-                // QUIRK Q?: `const` IS deep-copied: object/array const values become CommonModel / copied arrays.
+                // QUIRK Q12: `const` IS deep-copied: object/array const values become CommonModel / copied arrays.
                 if (propName != "originalInput" && propName != "enum") {
                     if (propName == "properties" || propName == "patternProperties") {
                         val copyMap = LinkedHashMap<String, Any?>()
@@ -548,7 +548,7 @@ public class CommonModel {
                         options,
                     )
 
-                    // QUIRK Q?: falsy const (0, false, "") is not re-applied
+                    // QUIRK Q13: falsy const (0, false, "") is not re-applied
                     if (jsTruthy(propValue.const)) {
                         mergeTo.properties!![propName] = toCommonModel(mergedModel)
                         mergeTo.properties!![propName]!!.const = propValue.const
@@ -763,7 +763,7 @@ public class CommonModel {
             //Only add the types that do not already exist
             val addToType = { type: Any? ->
                 val toType = mergeTo.type
-                // QUIRK Q?: string type -> substring match
+                // QUIRK Q9: string type -> substring match
                 if (toType != null && !jsIncludes(toType, type)) {
                     if (toType is List<*>) {
                         @Suppress("UNCHECKED_CAST")
@@ -834,7 +834,7 @@ public class CommonModel {
                 mergeTo.enum = jsUnique(mergeTo.enum.orEmpty() + fromEnum)
             }
 
-            // QUIRK Q?: falsy const (0, false, "") is replaced by mergeFrom.const (often undefined)
+            // QUIRK Q13: falsy const (0, false, "") is replaced by mergeFrom.const (often undefined)
             assignOr(mergeTo, mergeFrom, "const")
 
             if (mergeFrom.required != null && options.constrictModels == true) {
