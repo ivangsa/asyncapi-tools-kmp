@@ -99,7 +99,7 @@ public class CommonModel : JsPropsObject() {
             for (type in typesToRemove) {
                 this.removeType(type!!)
             }
-        } else if (this.type != null && jsIncludes(this.type, typesToRemove)) { // QUIRK Q9: string type -> substring match
+        } else if (this.type != null && typeIncludes(this.type, typesToRemove)) { // QUIRK Q9 (fixed): string type -> equality, upstream substring
             val type = this.type
             if (type is List<*>) {
                 this.setTypeImpl(
@@ -198,8 +198,8 @@ public class CommonModel : JsPropsObject() {
         val existingModelAtIndex = modelItems.getOrNull(index)
         if (existingModelAtIndex != null) {
             Logger.warn(
-                // QUIRK Q10: single-quoted upstream, `${index}` is printed literally
-                "Trying to add item tuple at index \${index} but it was already occupied, merging models",
+                // QUIRK Q10 (fixed): upstream single-quoted, prints `${index}` literally
+                "Trying to add item tuple at index $index but it was already occupied, merging models",
                 tupleModel,
                 originalInput,
                 index,
@@ -428,8 +428,8 @@ public class CommonModel : JsPropsObject() {
             throw Exception("Could not convert input to expected copy of CommonModel")
         }
 
-        private val VALUE_PROPS = setOf("originalInput", "enum")
-        // QUIRK Q12: `const` IS deep-copied: object/array const values become CommonModel / copied arrays.
+        // QUIRK Q12 (fixed): `const` copied verbatim; upstream deep-copies it (object/array const -> CommonModel / copied arrays).
+        private val VALUE_PROPS = setOf("originalInput", "enum", "const")
         private val OBJECT_PROPS = setOf("properties", "patternProperties")
 
         /**
@@ -495,10 +495,10 @@ public class CommonModel : JsPropsObject() {
                         options,
                     )
 
-                    // QUIRK Q13: falsy const (0, false, "") is not re-applied
-                    if (jsTruthy(propValue.const)) {
+                    // QUIRK Q13 (fixed): any defined const is re-applied; upstream `if (propValue.const)` skips falsy ones
+                    if (propValue.has("const")) {
                         mergeTo.properties!![propName] = toCommonModel(mergedModel)
-                        mergeTo.properties!![propName]!!.const = propValue.const
+                        mergeTo.properties!![propName]!!["const"] = propValue["const"]
                     } else {
                         mergeTo.properties!![propName] = mergedModel
                     }
@@ -710,8 +710,8 @@ public class CommonModel : JsPropsObject() {
             //Only add the types that do not already exist
             val addToType = { type: Any? ->
                 val toType = mergeTo.type
-                // QUIRK Q9: string type -> substring match
-                if (toType != null && !jsIncludes(toType, type)) {
+                // QUIRK Q9 (fixed): string type -> equality, upstream substring
+                if (toType != null && !typeIncludes(toType, type)) {
                     if (toType is List<*>) {
                         @Suppress("UNCHECKED_CAST")
                         (toType as MutableList<Any?>).add(type)
@@ -781,8 +781,10 @@ public class CommonModel : JsPropsObject() {
                 mergeTo.enum = jsUnique(mergeTo.enum.orEmpty() + fromEnum)
             }
 
-            // QUIRK Q13: falsy const (0, false, "") is replaced by mergeFrom.const (often undefined)
-            assignOr(mergeTo, mergeFrom, "const")
+            // QUIRK Q13 (fixed): `??`; upstream `||` replaces falsy const (0, false, "") by mergeFrom.const
+            if (mergeTo["const"] == null) {
+                if (mergeFrom.has("const")) mergeTo["const"] = mergeFrom["const"] else mergeTo.props.remove("const")
+            }
 
             if (mergeFrom.required != null && options.constrictModels == true) {
                 @Suppress("UNCHECKED_CAST")
@@ -816,6 +818,13 @@ public class CommonModel : JsPropsObject() {
             jsOr(model.`$id`) { "unknown" } as String
     }
 }
+
+/**
+ * `type.includes(value)` where type is `string | string[]`. QUIRK Q9 (fixed): string type compared by equality;
+ * upstream `String.includes` is a substring match (`'xobjecty'.includes('object')`).
+ */
+internal fun typeIncludes(type: Any?, value: Any?): Boolean =
+    if (type is String) jsStrictEquals(type, value) else jsIncludes(type, value)
 
 /** `${value}` for an optional string (undefined -> "undefined"). */
 private fun jsStr(value: String?): String = value ?: "undefined"

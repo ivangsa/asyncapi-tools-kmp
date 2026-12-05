@@ -101,12 +101,14 @@ internal fun <T : JsPropsObject> internalToSchema(
         if (propName !in valueProps) {
             // Special cases are properties that should be a basic object
             if (propName in objectProps) {
-                // QUIRK Q4: `null` throws TypeError (`Object.entries(null)`).
-                val copyMap = LinkedHashMap<String, Any?>()
-                for ((propName2, prop2) in objectEntries(prop)) {
-                    copyMap[propName2] = internalToSchema(prop2, create, valueProps, objectProps, seenSchemas)
+                // QUIRK Q4 (fixed): `null` kept as is; upstream throws TypeError (`Object.entries(null)`).
+                if (prop != null) {
+                    val copyMap = LinkedHashMap<String, Any?>()
+                    for ((propName2, prop2) in objectEntries(prop)) {
+                        copyMap[propName2] = internalToSchema(prop2, create, valueProps, objectProps, seenSchemas)
+                    }
+                    copyProp = copyMap
                 }
-                copyProp = copyMap
             } else {
                 copyProp = internalToSchema(prop, create, valueProps, objectProps, seenSchemas)
             }

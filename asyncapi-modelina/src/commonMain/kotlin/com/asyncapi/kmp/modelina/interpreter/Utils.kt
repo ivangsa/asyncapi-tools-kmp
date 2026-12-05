@@ -1,11 +1,11 @@
 package com.asyncapi.kmp.modelina.interpreter
 
-import com.asyncapi.kmp.modelina.jscompat.jsIncludes
 import com.asyncapi.kmp.modelina.jscompat.jsNumberToString
 import com.asyncapi.kmp.modelina.jscompat.jsOr
 import com.asyncapi.kmp.modelina.jscompat.jsTruthy
 import com.asyncapi.kmp.modelina.metamodel.CommonModel
 import com.asyncapi.kmp.modelina.metamodel.isJsObject
+import com.asyncapi.kmp.modelina.metamodel.typeIncludes
 import com.asyncapi.kmp.modelina.metamodel.jsGet
 
 /**
@@ -31,8 +31,8 @@ internal fun isModelObject(model: CommonModel): Boolean {
         if (type is List<*> && type.size == 7) {
             return false
         }
-        // QUIRK Q9: string type -> substring match (`'xobjecty'.includes('object')`)
-        return jsIncludes(type, "object")
+        // QUIRK Q9 (fixed): string type -> equality, upstream substring (`'xobjecty'.includes('object')`)
+        return typeIncludes(type, "object")
     }
     return false
 }
