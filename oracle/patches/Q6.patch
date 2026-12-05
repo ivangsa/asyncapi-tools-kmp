@@ -1,0 +1,23 @@
+diff --git a/src/utils/Partials.ts b/src/utils/Partials.ts
+index c8a4524..dfc2fc2 100644
+--- a/src/utils/Partials.ts
++++ b/src/utils/Partials.ts
+@@ -16,6 +16,9 @@ export type DeepPartial<T> = T extends Function
+  * @param obj
+  */
+ function isClass(obj: any): boolean {
++  if (obj === null || obj === undefined) {
++    return false;
++  }
+   const isCtorClass =
+     obj.constructor && obj.constructor.toString().substring(0, 5) === 'class';
+   if (obj.prototype === undefined) {
+@@ -44,7 +47,7 @@ export function mergePartialAndDefault<T extends Record<string, any>>(
+   // deep merge the object into the target object
+   for (const [propName, prop] of Object.entries(customOptional)) {
+     const isObjectOrClass =
+-      typeof prop === 'object' && target[propName] !== undefined;
++      typeof prop === 'object' && prop !== null && target[propName] !== undefined;
+     const isRegularObject = !isClass(prop);
+     const isArray = Array.isArray(prop);
+     if (isArray) {

@@ -1,5 +1,6 @@
 // Oracle harness (D10): runs pinned upstream Modelina on every case and writes goldens.
 // usage: node run.mjs [case-glob-substring]
+// Modelina = pin + oracle/patches/*.patch (quirk fixes, D19, applied by build-modelina.sh); goldens' `modelina` = .modelina/PINNED.
 //   cases:   oracle/cases/<group>/<name>.json
 //   goldens: oracle/goldens/<group>/<name>.json (committed; Kotlin tests read them, no Node at test time)
 //

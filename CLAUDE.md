@@ -51,6 +51,7 @@ The upstream TS code is the spec: port WHAT it does exactly; decisions only cove
 
 ## Oracle (`oracle/`, Node 18+)
 - `npm ci && npm run build-modelina` once (builds pinned Modelina into `oracle/.modelina`).
+- `build-modelina.sh` applies `oracle/patches/*.patch` (sorted; quirk fixes, D19) and records them in `.modelina/PINNED` (e.g. `f8e205b+Q2+Q8`), which goldens show as `modelina`.
 - Add a case `oracle/cases/<group>/<name>.json` (format in `oracle/run.mjs`), then `npm run goldens [-- <filter>]`; commit case + golden.
 - `npm run jscompat` regenerates jscompat expected values.
 
