@@ -4,9 +4,9 @@
 
 ### Prerequisites
 
-- JDK 17–21
+- JDK 17 or higher
 - Node.js 18 or higher
-- `json-schema-ref-parser-kmp` >= `0.9.22`.
+- `json-schema-ref-parser-kmp` >= `0.9.24`.
 
 ### Build Commands
 
