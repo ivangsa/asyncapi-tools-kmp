@@ -63,7 +63,7 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Alternatives:** live diff at test time (Node in CI); normalized comparison (whitespace, import order).
 - **Why:** agents/CI verify with `./gradlew build` alone; upstream snapshots are exact text; any further normalization would hide port bugs. Windows dev ⇒ CRLF normalization required.
 
-## D11 — Test case sources (three layers)
+## D11 — Test case sources (three layers) (layer 1 amended by D20)
 - **Decision:**
   1. 1:1 port of upstream `*.spec.ts` → `*Test.kt` (same inputs/assertions); `toMatchSnapshot()` expectations read from upstream `.snap` files by entry name (small `.snap` parser). Explicit exclusion list for XSD, TypeScript processor, AsyncAPI 2.x, JsonBinPack specs (D3, D8). This layer is the per-file "done" criterion.
   2. `examples/` → `oracle/cases/examples/<name>.json` (input + options) → goldens via harness.
@@ -101,7 +101,7 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Alternatives:** sibling directory outside the repo; Node required in every CI build.
 - **Why:** worktrees and agents only see the repo; atomic commits (code + goldens + manifest status); `./gradlew build` stays the single verification command; parser-side ports (D2, D4) must match what the oracle actually runs.
 
-## D18 — Logger ported as-is (closes OQ9)
+## D18 — Logger ported as-is (closes OQ9) (relaxed by D20: same messages/levels, idiomatic API)
 - **Decision:** port upstream global `Logger` (`utils/LoggingInterface.ts`) with `setLogger`, same levels and messages.
 - **Why:** no reason to deviate; messages may be asserted by specs.
 
@@ -109,3 +109,13 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Decision:** known upstream bugs are fixed in the port, not replicated. Each one keeps a row in `porting/upstream-quirks.md` (id, upstream file:line, upstream behavior, our behavior) and a `// QUIRK Qn (fixed)` marker. Upstream specs/snapshots that assert the buggy behavior are ported with the fixed expectation and the marker. Oracle goldens affected by a fix are produced from upstream + a minimal patch `oracle/patches/Qn.patch` (applied by `build-modelina.sh`), so golden comparison stays exact (D10) and every deviation is a reviewable diff. Patches/rows are candidates for upstream PRs.
 - **Alternatives:** replicate until parity (D14).
 - **Why:** owner decision: the port is a new library; no value in carrying known bugs. The patched oracle keeps "port bug" vs "intentional fix" distinguishable.
+
+## D20 — Clean Kotlin implementation with feature parity, not a drop-in replacement
+- **Decision:** Modelina KMP is a new library: same features and same generated output as Modelina JS, but an idiomatic Kotlin design. Not API- or structure-compatible with the JS package.
+  - **Fixed:** generated output. Oracle goldens and upstream snapshots of *generated code* must match exactly (D10; bug fixes via D19 patches). This is the parity criterion.
+  - **Free:** internal design and public API. Typed models (no JS-object property bags), options as data classes with defaults (no `DeepPartial`/`mergePartialAndDefault`), sealed types for unions, Kotlin naming, any file/package layout. Upstream concept names from `docs/GLOSSARY.md` (CommonModel, MetaModel, ConstrainedMetaModel, Preset, Generator, ...) are kept.
+  - **No JS emulation** in logic (truthiness, `||` on falsy values, `in`, prototype lookups, JS-typed specs). `jscompat` only where JS behavior shows in generated text (change-case, number formatting, `JSON.stringify`, key order if a golden needs it).
+  - **Specs** (amends D11 layer 1): upstream `*.spec.ts` are a behavior catalog. Port each behavioral assertion as an idiomatic test against our API; drop tests that only exercise JS typing tricks, mocks of internals, or internal-structure snapshots (e.g. pretty-format of CommonModel), listing dropped ones per task. Snapshots of generated code stay mandatory.
+  - **Traceability:** each Kotlin file/class carries a KDoc `Upstream: src/...` line; manifest stays the coverage checklist.
+- **Alternatives:** faithful 1:1 port (D11/D16 as first applied); looser "equivalent output" parity.
+- **Why:** owner decision: nobody migrates from Modelina JS to KMP by swapping packages; a JS-shaped Kotlin core is harder to maintain and extend. Exact generated output keeps verification binary.
