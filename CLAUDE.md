@@ -35,12 +35,12 @@ The upstream TS code is the spec: port WHAT it does exactly; decisions only cove
    | JS-semantics shims (D15) | `jscompat` |
    Same class/function names as upstream; one Kotlin file per upstream file. Public API only where upstream exports it from `src/index.ts`; everything else `internal`.
 4. **Port the specs 1:1** (D11) to `src/commonTest/kotlin/<same package>/<Name>Test.kt`. Test names = upstream `it(...)` text in backticks. `toMatchSnapshot()` → compare with the upstream `.snap` entry via the snap reader (M0.005); never hand-copy snapshot text into tests.
-5. **Exactness** (D10, D14): output must match upstream text byte-for-byte (after LF normalization). Upstream bugs are replicated: add `// QUIRK Qn` and a row in `porting/upstream-quirks.md`. Never "fix" upstream behavior, never relax a golden, never add a test exception.
+5. **Exactness** (D10, D19): output must match upstream text byte-for-byte (after LF normalization), except for known upstream bugs, which are FIXED, not replicated (D19): add `// QUIRK Qn (fixed)` + a row in `porting/upstream-quirks.md` (upstream behavior vs ours); a spec asserting the bug is ported with the fixed expectation and the marker; a golden affected by the fix gets `oracle/patches/Qn.patch` (minimal upstream TS patch) and is regenerated. Never relax a golden or add a test exception. JS-semantics differences that are not bugs (number formatting, key order, etc.) are still matched (D15).
 6. **JS semantics** (D15): only `jscompat` helpers that already exist, or add one when a ported spec/golden fails because of JS vs Kotlin behavior; cite the failing test in the commit. Regexes must behave the same on `java.util.regex` and JS `RegExp`.
 7. **Graphs**: schema maps can be cyclic and shared. Never put them in hash-based collections or call `equals`/`hashCode`/`toString` on them; use `IdentityMap`/`IdentitySet` (M0.002).
 8. **Common code only**: no `java.*`, no `kotlin.jvm`, no platform APIs in `commonMain`. Sync API (D8): no `suspend` except the JSON-Schema-with-`$ref` entry point.
 9. **Scope**: touch only files of your task (+ manifest/quirks rows). Missing dependency or a blocking question → mark `blocked` with a one-line reason in the manifest and add it to `porting/open-questions.md`. Do not port ahead.
-10. **Done** = ported specs green on JVM and JS (`./gradlew :asyncapi-modelina:build`), no golden exceptions, quirks logged, manifest row `done`.
+10. **Done** = ported specs green on JVM and JS (`./gradlew :asyncapi-modelina:build`), no golden exceptions, quirks fixed + logged, manifest row `done`.
 
 ## Test helpers (`asyncapi-modelina/src/commonTest/.../testing`)
 - `SnapFile.upstream("<dir>/__snapshots__/<Spec>.spec.ts.snap")[key]` + `assertMatchesSnapshot(snap, key, value)`. Key = jest name: describe blocks + test name + ` 1`.

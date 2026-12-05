@@ -10,5 +10,4 @@
 Closed: OQ4 → D17, OQ8 → `docs/map-contract.md`, OQ9 → D18.
 - **OQ10 (D15):** `FormatHelpers.indent` uses Kotlin `trim()`; JS `trim()` also strips U+001C..U+001F, U+FEFF. Add `jsTrim` only if a golden fails?
 - **OQ11 (M1.014):** Draft4/6/7 (and later OpenAPI/Swagger/AsyncAPI schema models) have no common type; interpreter needs the union. Add internal `SchemaProps` interface (`props`/`has`/`get`) when porting M1.014? Also `JsPrettyObject` for `originalInput` snapshots in test code.
-- **OQ12 (D14):** Q11 (Object.prototype key collisions in `CommonModel`) not replicated: deliberate deviation for property names `constructor`/`toString`/`__proto__`. Accept, or replicate via jscompat prototype-key list?
 - **OQ13:** shared internal "JS object with props" base (`props`/`get`/`set`/`has`/`objectEntries`) for CommonModel + Draft4/6/7 (+ later schema models); needed by M1.014 (`interpretName`, `getFromOriginalInput`). Do it in M1.014. Supersedes OQ11 part 1.
