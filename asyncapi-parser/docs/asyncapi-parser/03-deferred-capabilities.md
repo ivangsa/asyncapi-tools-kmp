@@ -59,8 +59,9 @@ Requirements:
 - Collision-safe across external documents.
 - Same declaration identity for all resolved usages.
 - Optional usage pointer remains distinct from declaration identity.
-- Never inject generated IDs into source or effective JSON.
-- Never use counters such as `anonymous-message-3`.
+- ~~Never inject generated IDs into source or effective JSON.~~
+- ~~Never use counters such as `anonymous-message-3`.~~
+- REVOKED by specs/decisions.md D2: the parser injects parser-js `x-parser-schema-id` / `x-parser-message-name` (counter-based, parser-js compatible) into the effective JSON. Deterministic ids here remain a separate, optional API.
 
 ### Promotion trigger
 
