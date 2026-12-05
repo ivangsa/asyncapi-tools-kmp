@@ -1,130 +1,64 @@
 package com.asyncapi.kmp.modelina.interpreter
 
-import com.asyncapi.kmp.modelina.metamodel.CommonModel
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 
-// jest.mock(CommonModel): `model.addAdditionalProperty` toHaveBeenNthCalledWith(1, m, schema) -> on a fresh model the
-// real method sets `model.additionalProperties = m`; not.toHaveBeenCalled -> stays undefined.
+// Port of test/interpreter/unit/InterpretAdditionalProperties.spec.ts as behavior specs (D20).
 class InterpretAdditionalPropertiesTest {
     @Test
     fun `should try and interpret additionalProperties schema`() {
-        val schema = obj("additionalProperties" to obj("type" to "string"))
-        val model = CommonModel()
-        model.type = "object"
-        val interpreter = MockInterpreter()
-        val mockedReturnModel = CommonModel()
-        interpreter.interpretReturn = mockedReturnModel
-
-        interpretAdditionalProperties(schema, model, interpreter)
-
-        interpreter.interpretMock.assertJsNthCalledWith(1, obj("type" to "string"), Interpreter.defaultInterpreterOptions)
-        assertSame(mockedReturnModel, model.additionalProperties)
-    }
-
-    @Test
-    fun `should ignore model if interpreter cannot interpret additionalProperty schema`() {
-        val schema = obj()
-        val model = CommonModel()
-        model.type = "object"
-        val interpreter = MockInterpreter()
-        interpreter.interpretReturn = null
-
-        interpretAdditionalProperties(schema, model, interpreter)
-
-        assertNull(model.additionalProperties)
+        val additionalProperties = obj("type" to "string")
+        val model = assertNotNull(interpretSchema(obj("type" to "object", "additionalProperties" to additionalProperties)))
+        assertEquals("string", model.additionalPropertiesModel?.typeValue)
+        assertSame(additionalProperties, model.additionalPropertiesModel?.input)
     }
 
     @Test
     fun `should be able to define additionalProperties as false`() {
-        val schema = obj("additionalProperties" to false)
-        val model = CommonModel()
-        model.type = "object"
-        val interpreter = MockInterpreter()
-        interpreter.interpretReturn = null
-
-        interpretAdditionalProperties(schema, model, interpreter)
-
-        interpreter.interpretMock.assertJsNthCalledWith(1, false, Interpreter.defaultInterpreterOptions)
-        assertNull(model.additionalProperties)
+        val model = assertNotNull(interpretSchema(obj("type" to "object", "additionalProperties" to false)))
+        assertNull(model.additionalPropertiesModel)
     }
 
     @Test
     fun `should only work if model is object type`() {
-        val schema = obj()
-        val model = CommonModel()
-        model.type = "string"
-        val interpreter = MockInterpreter()
-        val mockedReturnModel = CommonModel()
-        interpreter.interpretReturn = mockedReturnModel
-
-        interpretAdditionalProperties(schema, model, interpreter)
-
-        interpreter.interpretMock.assertCalledTimes(0)
-        assertNull(model.additionalProperties)
+        val schema = obj("type" to "string", "additionalProperties" to obj("type" to "string"))
+        assertNull(interpretSchema(schema)?.additionalPropertiesModel)
+        // no type yet when additionalProperties is interpreted (`properties` adds `object` later)
+        val untyped = obj("properties" to obj("a" to obj("type" to "string")), "additionalProperties" to obj("type" to "string"))
+        assertNull(interpretSchema(untyped)?.additionalPropertiesModel)
     }
 
     @Test
     fun `should default to true`() {
-        val schema = obj()
-        val model = CommonModel()
-        model.type = "object"
-        val interpreter = MockInterpreter()
-        val mockedReturnModel = CommonModel()
-        interpreter.interpretReturn = mockedReturnModel
-
-        interpretAdditionalProperties(schema, model, interpreter)
-
-        interpreter.interpretMock.assertJsNthCalledWith(1, true, Interpreter.defaultInterpreterOptions)
-        assertSame(mockedReturnModel, model.additionalProperties)
+        val model = assertNotNull(interpretSchema(obj("type" to "object")))
+        assertEquals(ALL_TYPES, model.additionalPropertiesModel?.typeValue)
+        assertEquals(true, model.additionalPropertiesModel?.input)
     }
 
     @Test
     fun `should apply ignoreAdditionalProperties for schemas with properties`() {
-        val schema = obj("properties" to obj("property1" to obj("type" to "string")))
-        val model = CommonModel()
-        model.type = "object"
-        val interpreter = MockInterpreter()
-        val options = InterpreterOptions(ignoreAdditionalProperties = true)
-        val mockedReturnModel = CommonModel()
-        interpreter.interpretReturn = mockedReturnModel
-
-        interpretAdditionalProperties(schema, model, interpreter, options)
-
-        interpreter.interpretMock.assertJsNthCalledWith(1, false, options)
-        assertSame(mockedReturnModel, model.additionalProperties)
+        val schema = obj("type" to "object", "properties" to obj("property1" to obj("type" to "string")))
+        val model = assertNotNull(interpretSchema(schema, ignoreAdditionalProperties = true))
+        assertNull(model.additionalPropertiesModel)
     }
 
     @Test
     fun `should not apply ignoreAdditionalProperties for schemas explicit additionalProperties`() {
-        val schema = obj("additionalProperties" to true)
-        val model = CommonModel()
-        model.type = "object"
-        val interpreter = MockInterpreter()
-        val options = InterpreterOptions(ignoreAdditionalProperties = true)
-        val mockedReturnModel = CommonModel()
-        interpreter.interpretReturn = mockedReturnModel
-
-        interpretAdditionalProperties(schema, model, interpreter, options)
-
-        interpreter.interpretMock.assertJsNthCalledWith(1, true, options)
-        assertSame(mockedReturnModel, model.additionalProperties)
+        val schema = obj(
+            "type" to "object",
+            "properties" to obj("property1" to obj("type" to "string")),
+            "additionalProperties" to true,
+        )
+        val model = assertNotNull(interpretSchema(schema, ignoreAdditionalProperties = true))
+        assertEquals(ALL_TYPES, model.additionalPropertiesModel?.typeValue)
     }
 
     @Test
     fun `should not apply ignoreAdditionalProperties if no other properties defined`() {
-        val schema = obj()
-        val model = CommonModel()
-        model.type = "object"
-        val interpreter = MockInterpreter()
-        val options = InterpreterOptions(ignoreAdditionalProperties = true)
-        val mockedReturnModel = CommonModel()
-        interpreter.interpretReturn = mockedReturnModel
-
-        interpretAdditionalProperties(schema, model, interpreter, options)
-
-        interpreter.interpretMock.assertJsNthCalledWith(1, true, options)
-        assertSame(mockedReturnModel, model.additionalProperties)
+        val model = assertNotNull(interpretSchema(obj("type" to "object"), ignoreAdditionalProperties = true))
+        assertEquals(ALL_TYPES, model.additionalPropertiesModel?.typeValue)
     }
 }

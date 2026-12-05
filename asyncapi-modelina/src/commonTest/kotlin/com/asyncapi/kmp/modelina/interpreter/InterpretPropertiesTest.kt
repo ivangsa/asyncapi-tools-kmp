@@ -1,68 +1,53 @@
 package com.asyncapi.kmp.modelina.interpreter
 
-import com.asyncapi.kmp.modelina.metamodel.CommonModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertSame
-import kotlin.test.assertTrue
 
 /**
+ * Port of test/interpreter/unit/InterpretProperties.spec.ts as behavior specs (D20).
+ *
  * Some of these test are purely theoretical and have little if any merit
  * on a JSON Schema which actually makes sense but are used to test the principles.
- *
- * jest.mock(CommonModel): `addTypes`/`addProperty` calls -> real `type`/`properties` of a fresh model.
  */
 class InterpretPropertiesTest {
     @Test
     fun `should not do anything if schema does not contain properties`() {
-        val schema = obj()
-        val model = CommonModel()
-        val interpreter = MockInterpreter()
-        interpreter.interpretReturn = CommonModel()
-
-        interpretProperties(schema, model, interpreter)
-
-        assertTrue(model.props.isEmpty())
+        val model = assertNotNull(interpretSchema(obj("type" to "string")))
+        assertNull(model.propertyNames)
+        assertEquals("string", model.typeValue)
     }
 
     @Test
     fun `should ignore model if interpreter cannot interpret property schema`() {
-        val schema = obj("properties" to obj("property1" to obj("type" to "string")))
-        val model = CommonModel()
-        val interpreter = MockInterpreter()
-        interpreter.interpretReturn = null
-
-        interpretProperties(schema, model, interpreter)
-
-        assertNull(model.properties)
+        val model = assertNotNull(interpretSchema(obj("properties" to obj("property1" to false))))
+        assertNull(model.property("property1"))
+        assertEquals("object", model.typeValue)
     }
 
     @Test
     fun `should infer type of model`() {
-        val schema = obj("properties" to obj("property1" to obj("type" to "string")))
-        val model = CommonModel()
-        val interpreter = MockInterpreter()
-        interpreter.interpretReturn = CommonModel()
-
-        interpretProperties(schema, model, interpreter)
-
-        assertEquals("object", model.type)
+        val model = assertNotNull(interpretSchema(obj("properties" to obj("property1" to obj("type" to "string")))))
+        assertEquals("object", model.typeValue)
     }
 
     @Test
     fun `should go trough properties and add it to model`() {
-        val schema = obj("properties" to obj("property1" to obj("type" to "string")))
-        val model = CommonModel()
-        val interpreter = MockInterpreter()
-        val mockedReturnModel = CommonModel()
-        interpreter.interpretReturn = mockedReturnModel
+        val property1 = obj("type" to "string")
+        val model = assertNotNull(interpretSchema(obj("properties" to obj("property1" to property1, "property2" to true))))
+        assertEquals(listOf("property1", "property2"), model.propertyNames)
+        assertEquals("string", model.property("property1")?.typeValue)
+        assertSame(property1, model.property("property1")?.input)
+        assertEquals(ALL_TYPES, model.property("property2")?.typeValue)
+    }
 
-        interpretProperties(schema, model, interpreter)
-
-        interpreter.interpretMock.assertJsNthCalledWith(1, obj("type" to "string"), Interpreter.defaultInterpreterOptions)
-        assertEquals(listOf("property1"), model.properties?.keys?.toList())
-        assertSame(mockedReturnModel, model.properties!!["property1"])
+    @Test
+    fun `should share models of the same property schema`() {
+        val shared = obj("type" to "string")
+        val model = assertNotNull(interpretSchema(obj("properties" to obj("a" to shared, "b" to shared))))
+        assertSame(model.property("a"), model.property("b"))
     }
 
     // `should set discriminator when discriminator is set in interpreterOptions` (AsyncapiV2Schema): ported with M3.001.

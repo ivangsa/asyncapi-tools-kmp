@@ -1,130 +1,63 @@
 package com.asyncapi.kmp.modelina.interpreter
 
-import com.asyncapi.kmp.modelina.metamodel.CommonModel
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 
-// jest.mock(CommonModel): `model.addAdditionalItems` toHaveBeenNthCalledWith(1, m, schema) -> on a fresh model the
-// real method sets `model.additionalItems = m`; not.toHaveBeenCalled -> `additionalItems` stays undefined.
+// Port of test/interpreter/unit/InterpretAdditionalItems.spec.ts as behavior specs (D20).
 class InterpretAdditionalItemsTest {
     @Test
     fun `should try and interpret additionalItems schema`() {
-        val schema = obj("additionalItems" to obj("type" to "string"))
-        val model = CommonModel()
-        model.type = "array"
-        val interpreter = MockInterpreter()
-        val mockedReturnModel = CommonModel()
-        interpreter.interpretReturn = mockedReturnModel
-
-        interpretAdditionalItems(schema, model, interpreter)
-
-        interpreter.interpretMock.assertJsNthCalledWith(1, obj("type" to "string"), Interpreter.defaultInterpreterOptions)
-        assertSame(mockedReturnModel, model.additionalItems)
-    }
-
-    @Test
-    fun `should ignore model if interpreter cannot interpret additionalItems schema`() {
-        val schema = obj()
-        val model = CommonModel()
-        model.type = "array"
-        val interpreter = MockInterpreter()
-        interpreter.interpretReturn = null
-
-        interpretAdditionalItems(schema, model, interpreter)
-
-        assertNull(model.additionalItems)
+        val additionalItems = obj("type" to "string")
+        val model = assertNotNull(interpretSchema(obj("type" to "array", "additionalItems" to additionalItems)))
+        assertEquals("string", model.additionalItemsModel?.typeValue)
+        assertSame(additionalItems, model.additionalItemsModel?.input)
     }
 
     @Test
     fun `should be able to define additionalItems as false`() {
-        val schema = obj("additionalItems" to false)
-        val model = CommonModel()
-        model.type = "array"
-        val interpreter = MockInterpreter()
-        interpreter.interpretReturn = null
-
-        interpretAdditionalItems(schema, model, interpreter)
-
-        interpreter.interpretMock.assertJsNthCalledWith(1, false, Interpreter.defaultInterpreterOptions)
-        assertNull(model.additionalItems)
+        val model = assertNotNull(interpretSchema(obj("type" to "array", "additionalItems" to false)))
+        assertNull(model.additionalItemsModel)
     }
 
     @Test
     fun `should only work if model is array type`() {
-        val schema = obj()
-        val model = CommonModel()
-        model.type = "string"
-        val interpreter = MockInterpreter()
-        val mockedReturnModel = CommonModel()
-        interpreter.interpretReturn = mockedReturnModel
+        val model = assertNotNull(interpretSchema(obj("type" to "string", "additionalItems" to obj("type" to "string"))))
+        assertNull(model.additionalItemsModel)
+    }
 
-        interpretAdditionalItems(schema, model, interpreter)
-
-        interpreter.interpretMock.assertCalledTimes(0)
-        assertNull(model.additionalItems)
+    @Test
+    fun `should apply to models without type`() {
+        val model = assertNotNull(interpretSchema(obj("additionalItems" to obj("type" to "string"))))
+        assertEquals("string", model.additionalItemsModel?.typeValue)
     }
 
     @Test
     fun `should default to true`() {
-        val schema = obj()
-        val model = CommonModel()
-        model.type = "array"
-        val interpreter = MockInterpreter()
-        val mockedReturnModel = CommonModel()
-        interpreter.interpretReturn = mockedReturnModel
-
-        interpretAdditionalItems(schema, model, interpreter)
-
-        interpreter.interpretMock.assertJsNthCalledWith(1, true, Interpreter.defaultInterpreterOptions)
-        assertSame(mockedReturnModel, model.additionalItems)
+        val model = assertNotNull(interpretSchema(obj("type" to "array")))
+        assertEquals(ALL_TYPES, model.additionalItemsModel?.typeValue)
+        assertEquals(true, model.additionalItemsModel?.input)
     }
 
     @Test
     fun `should apply ignoreAdditionalItems for schemas with items`() {
-        val schema = obj("items" to obj("type" to "string"))
-        val model = CommonModel()
-        model.type = "array"
-        val interpreter = MockInterpreter()
-        val mockedReturnModel = CommonModel()
-        val options = InterpreterOptions(ignoreAdditionalItems = true)
-        interpreter.interpretReturn = mockedReturnModel
-
-        interpretAdditionalItems(schema, model, interpreter, options)
-
-        interpreter.interpretMock.assertJsNthCalledWith(1, false, options)
-        assertSame(mockedReturnModel, model.additionalItems)
+        val schema = obj("type" to "array", "items" to obj("type" to "string"))
+        val model = assertNotNull(interpretSchema(schema, ignoreAdditionalItems = true))
+        assertNull(model.additionalItemsModel)
     }
 
     @Test
     fun `should not apply ignoreAdditionalItems for schemas without items`() {
-        val schema = obj()
-        val model = CommonModel()
-        model.type = "array"
-        val interpreter = MockInterpreter()
-        val mockedReturnModel = CommonModel()
-        val options = InterpreterOptions(ignoreAdditionalItems = true)
-        interpreter.interpretReturn = mockedReturnModel
-
-        interpretAdditionalItems(schema, model, interpreter, options)
-
-        interpreter.interpretMock.assertJsNthCalledWith(1, true, options)
-        assertSame(mockedReturnModel, model.additionalItems)
+        val model = assertNotNull(interpretSchema(obj("type" to "array"), ignoreAdditionalItems = true))
+        assertEquals(ALL_TYPES, model.additionalItemsModel?.typeValue)
     }
 
     @Test
     fun `should not apply ignoreAdditionalItems for schemas with explicit additionalItems`() {
-        val schema = obj("additionalItems" to true)
-        val model = CommonModel()
-        model.type = "array"
-        val interpreter = MockInterpreter()
-        val mockedReturnModel = CommonModel()
-        val options = InterpreterOptions(ignoreAdditionalItems = true)
-        interpreter.interpretReturn = mockedReturnModel
-
-        interpretAdditionalItems(schema, model, interpreter, options)
-
-        interpreter.interpretMock.assertJsNthCalledWith(1, true, options)
-        assertSame(mockedReturnModel, model.additionalItems)
+        val schema = obj("type" to "array", "items" to obj("type" to "string"), "additionalItems" to obj("type" to "number"))
+        val model = assertNotNull(interpretSchema(schema, ignoreAdditionalItems = true))
+        assertEquals("number", model.additionalItemsModel?.typeValue)
     }
 }

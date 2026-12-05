@@ -9,3 +9,4 @@
 
 Closed: OQ4 → D17, OQ8 → `docs/map-contract.md`, OQ9 → D18.
 - **OQ10 (D15):** `FormatHelpers.indent` uses Kotlin `trim()`; JS `trim()` also strips U+001C..U+001F, U+FEFF. Add `jsTrim` only if a golden fails?
+- **OQ15 (R.003):** tuple `items` with an uninterpretable (`false`) entry before others (`items: [false, {...}]`): upstream builds a sparse array (later `CommonModelToMetaModel` reads `undefined`); port throws in `jsArraySet`. Decide in R.004 (`Items.Tuple`): skip hole, AnyModel, or error. Probably a quirk.

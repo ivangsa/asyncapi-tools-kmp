@@ -1,92 +1,89 @@
 package com.asyncapi.kmp.modelina.interpreter
 
-import com.asyncapi.kmp.modelina.metamodel.CommonModel
 import kotlin.test.Test
-import kotlin.test.assertSame
-import kotlin.test.assertTrue
-
-private val interpreterOptionsAllowInheritance = InterpreterOptions(allowInheritance = true)
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 
 /**
+ * Port of test/interpreter/unit/InterpretAllOf.spec.ts as behavior specs (D20).
+ *
  * Some of these test are purely theoretical and have little if any merit
  * on a JSON Schema which actually makes sense but are used to test the principles.
- *
- * jest.mock(CommonModel/Utils): `JSON.stringify(model) === JSON.stringify(new CommonModel())` -> no own props;
- * `isModelObject` mocked true -> interpreted model typed `object`.
  */
 class InterpretAllOfTest {
     @Test
     fun `should not do anything if schema does not contain allOf`() {
-        val model = CommonModel()
-        val interpreter = MockInterpreter()
-        interpreter.interpretReturn = CommonModel()
-
-        interpretAllOf(obj(), model, interpreter)
-
-        interpreter.interpretAndCombineSchemaMock.assertCalledTimes(0)
-        assertTrue(model.props.isEmpty())
+        val model = assertNotNull(interpretSchema(obj("type" to "object"), allowInheritance = true))
+        assertNull(model.extendModels)
+        assertNull(model.propertyNames)
     }
 
     @Test
     fun `should combine schemas if inheritance is disabled`() {
-        val model = CommonModel()
-        val schema = obj("allOf" to arr(obj()))
-        val interpreter = MockInterpreter()
-        interpreter.interpretReturn = CommonModel()
-
-        interpretAllOf(schema, model, interpreter, InterpreterOptions(allowInheritance = false))
-
-        interpreter.interpretMock.assertJsNthCalledWith(1, obj(), InterpreterOptions(allowInheritance = false))
-        interpreter.interpretAndCombineSchemaMock.assertJsNthCalledWith(
-            1,
-            (schema["allOf"] as List<*>)[0],
-            model,
-            schema,
-            InterpreterOptions(allowInheritance = false),
+        val schema = obj(
+            "allOf" to arr(
+                obj("type" to "object", "\$id" to "a", "properties" to obj("a" to obj("type" to "string"))),
+                obj("properties" to obj("b" to obj("type" to "number"))),
+            ),
         )
-        assertTrue(model.props.isEmpty())
+        val model = assertNotNull(interpretSchema(schema))
+        assertEquals("object", model.typeValue)
+        assertEquals(listOf("a", "b"), model.propertyNames)
+        assertNull(model.extendModels)
     }
 
     @Test
     fun `should ignore model if interpreter cannot interpret schema`() {
-        val model = CommonModel()
-        val schema = obj("allOf" to arr(obj()))
-        val interpreter = MockInterpreter()
-        interpreter.interpretReturn = null
-
-        interpretAllOf(schema, model, interpreter, interpreterOptionsAllowInheritance)
-
-        interpreter.interpretAndCombineSchemaMock.assertCalledTimes(0)
-        assertTrue(model.props.isEmpty())
+        val model = assertNotNull(interpretSchema(obj("allOf" to arr(false)), allowInheritance = true))
+        assertNull(model.extendModels)
+        assertNull(model.typeValue)
     }
 
     @Test
     fun `should handle empty allOf array`() {
-        val model = CommonModel()
-        val schema = obj("allOf" to arr())
-        val interpreter = MockInterpreter()
-        interpreter.interpretReturn = CommonModel()
-
-        interpretAllOf(schema, model, interpreter, interpreterOptionsAllowInheritance)
-
-        interpreter.interpretAndCombineSchemaMock.assertCalledTimes(0)
-        assertTrue(model.props.isEmpty())
+        val model = assertNotNull(interpretSchema(obj("allOf" to arr()), allowInheritance = true))
+        assertNull(model.extendModels)
+        assertNull(model.typeValue)
     }
 
     @Test
     fun `should extend model`() {
-        val model = CommonModel()
-        val schema = obj("allOf" to arr(obj("type" to "object", "\$id" to "test")))
-        val interpreter = MockInterpreter()
-        val interpretedModel = CommonModel()
-        interpretedModel.`$id` = "test"
-        interpretedModel.type = "object" // `isModelObject` mocked to return true
-        interpreter.interpretReturn = interpretedModel
+        val schema = obj("allOf" to arr(obj("type" to "object", "\$id" to "test", "properties" to obj("a" to obj("type" to "string")))))
+        val model = assertNotNull(interpretSchema(schema, allowInheritance = true))
+        assertEquals(listOf("test"), model.extendModels?.map { it.id })
+        // still merged as well
+        assertEquals(listOf("a"), model.propertyNames)
+    }
 
-        interpretAllOf(schema, model, interpreter, interpreterOptionsAllowInheritance)
+    @Test
+    fun `should not extend non-object models`() {
+        val schema = obj("allOf" to arr(obj("type" to "string", "\$id" to "test")))
+        val model = assertNotNull(interpretSchema(schema, allowInheritance = true))
+        assertNull(model.extendModels)
+        assertEquals("string", model.typeValue)
+    }
 
-        // isModelObject toHaveBeenCalled + addExtendedModel toHaveBeenCalledWith(interpretedModel)
-        assertSame(interpretedModel, model.extend?.single())
+    @Test
+    fun `should ignore allOf when oneOf is present`() {
+        val schema = obj(
+            "allOf" to arr(obj("type" to "object", "\$id" to "test")),
+            "oneOf" to arr(obj("type" to "object", "\$id" to "one")),
+        )
+        val model = assertNotNull(interpretSchema(schema, allowInheritance = true))
+        assertNull(model.extendModels)
+    }
+
+    @Test
+    fun `should fail if inheritance is enabled and cache disabled`() {
+        val e = assertFailsWith<Exception> {
+            interpretSchema(obj("allOf" to arr(obj("type" to "object"))), allowInheritance = true, disableCache = true)
+        }
+        assertEquals(
+            "Inheritance is enabled in combination with allOf but cache is disabled. Inheritance will not work as expected.",
+            e.message,
+        )
     }
 
     // `should set discriminator` (AsyncapiV2Schema): ported with M3.001.

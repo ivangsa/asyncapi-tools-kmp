@@ -1,51 +1,40 @@
 package com.asyncapi.kmp.modelina.interpreter
 
-import com.asyncapi.kmp.modelina.metamodel.CommonModel
 import kotlin.test.Test
-import kotlin.test.assertTrue
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 
 /**
+ * Port of test/interpreter/unit/InterpretDependencies.spec.ts as behavior specs (D20).
+ *
  * Some of these test are purely theoretical and have little if any merit
  * on a JSON Schema which actually makes sense but are used to test the principles.
  */
 class InterpretDependenciesTest {
     @Test
     fun `should not do anything if schema does not contain dependencies`() {
-        val model = CommonModel()
-        val interpreter = MockInterpreter()
-
-        interpretDependencies(obj(), model, interpreter)
-
-        interpreter.interpretAndCombineSchemaMock.assertCalledTimes(0)
-        assertTrue(model.props.isEmpty())
+        val model = assertNotNull(interpretSchema(obj("type" to "string")))
+        assertNull(model.propertyNames)
+        assertEquals("string", model.typeValue)
     }
 
     @Test
     fun `should not do anything with property dependencies`() {
-        val model = CommonModel()
-        val interpreter = MockInterpreter()
-        val schema = obj("dependencies" to obj("dep1" to arr("dep2")))
-
-        interpretDependencies(schema, model, interpreter)
-
-        interpreter.interpretAndCombineSchemaMock.assertCalledTimes(0)
-        assertTrue(model.props.isEmpty())
+        val model = assertNotNull(interpretSchema(obj("dependencies" to obj("dep1" to arr("dep2")))))
+        assertNull(model.typeValue)
+        assertNull(model.propertyNames)
     }
 
     @Test
     fun `should interpret and combine schema dependencies`() {
-        val model = CommonModel()
-        val schema = obj("dependencies" to obj("dep1" to obj()))
-        val interpreter = MockInterpreter()
-
-        interpretDependencies(schema, model, interpreter)
-
-        interpreter.interpretAndCombineSchemaMock.assertJsNthCalledWith(
-            1,
-            (schema["dependencies"] as Map<*, *>)["dep1"],
-            model,
-            schema,
-            Interpreter.defaultInterpreterOptions,
+        val schema = obj(
+            "type" to "object",
+            "properties" to obj("a" to obj("type" to "string")),
+            "dependencies" to obj("a" to obj("properties" to obj("b" to obj("type" to "number")))),
         )
+        val model = assertNotNull(interpretSchema(schema))
+        assertEquals(listOf("a", "b"), model.propertyNames)
+        assertEquals("number", model.property("b")?.typeValue)
     }
 }

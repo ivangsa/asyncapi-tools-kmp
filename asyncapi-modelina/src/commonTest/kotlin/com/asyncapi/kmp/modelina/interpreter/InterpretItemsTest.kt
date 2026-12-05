@@ -1,99 +1,69 @@
 package com.asyncapi.kmp.modelina.interpreter
 
-import com.asyncapi.kmp.modelina.metamodel.CommonModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 
-// jest.mock(CommonModel): `addItem`/`addItemTuple` calls -> real `items` of a fresh model; `addTypes('array')`
-// call -> real `type`.
+// Port of test/interpreter/unit/InterpretItems.spec.ts as behavior specs (D20).
 class InterpretItemsTest {
     @Test
     fun `should not do anything if schema does not contain items`() {
-        val schema = obj()
-        val model = CommonModel()
-        val interpreter = MockInterpreter()
-        interpreter.interpretReturn = CommonModel()
-
-        interpretItems(schema, model, interpreter)
-
-        assertNull(model.type)
-        assertNull(model.items)
+        val model = assertNotNull(interpretSchema(obj()))
+        assertNull(model.typeValue)
+        assertNull(model.itemModel)
+        assertNull(model.tupleModels)
     }
 
     @Test
     fun `should ignore model if interpreter cannot interpret item schema`() {
-        val schema = obj("items" to obj("type" to "string"))
-        val model = CommonModel()
-        val interpreter = MockInterpreter()
-        interpreter.interpretReturn = null
-
-        interpretItems(schema, model, interpreter)
-
-        // upstream `type` toBeUndefined only because `addTypes` is mocked; real addTypes('array') ran
-        assertEquals("array", model.type)
-        assertNull(model.items)
+        val model = assertNotNull(interpretSchema(obj("items" to false)))
+        assertEquals("array", model.typeValue)
+        assertNull(model.itemModel)
+        assertNull(model.tupleModels)
     }
 
-    class `single item schemas` {
-        @Test
-        fun `should set items`() {
-            val schema = obj("items" to obj("type" to "string"))
-            val model = CommonModel()
-            val interpreter = MockInterpreter()
-            val mockedReturnModel = CommonModel()
-            interpreter.interpretReturn = mockedReturnModel
-
-            interpretItems(schema, model, interpreter)
-
-            interpreter.interpretMock.assertJsNthCalledWith(1, obj("type" to "string"), Interpreter.defaultInterpreterOptions)
-            assertSame(mockedReturnModel, model.items)
-        }
-
-        @Test
-        fun `should infer type of model`() {
-            val schema = obj("items" to obj("type" to "string"))
-            val model = CommonModel()
-            val interpreter = MockInterpreter()
-            interpreter.interpretReturn = CommonModel()
-
-            interpretItems(schema, model, interpreter)
-
-            assertEquals("array", model.type)
-        }
+    // describe('single item schemas')
+    @Test
+    fun `single item schemas should set items`() {
+        val items = obj("type" to "string")
+        val model = assertNotNull(interpretSchema(obj("items" to items)))
+        assertEquals("string", model.itemModel?.typeValue)
+        assertSame(items, model.itemModel?.input)
     }
 
-    class `multiple item schemas` {
-        @Test
-        fun `should set items`() {
-            val schema = obj("items" to arr(obj("type" to "string"), obj("type" to "number")))
-            val model = CommonModel()
-            val interpreter = MockInterpreter()
-            val mockedReturnModel = CommonModel()
-            interpreter.interpretReturn = mockedReturnModel
+    @Test
+    fun `single item schemas should infer type of model`() {
+        val model = assertNotNull(interpretSchema(obj("items" to obj("type" to "string"))))
+        assertEquals("array", model.typeValue)
+    }
 
-            interpretItems(schema, model, interpreter)
+    // describe('multiple item schemas')
+    @Test
+    fun `multiple item schemas should set items`() {
+        val model = assertNotNull(interpretSchema(obj("items" to arr(obj("type" to "string"), obj("type" to "number")))))
+        assertEquals(listOf<Any?>("string", "number"), model.tupleModels?.map { it.typeValue })
+    }
 
-            interpreter.interpretMock.assertJsNthCalledWith(1, obj("type" to "string"), Interpreter.defaultInterpreterOptions)
-            interpreter.interpretMock.assertJsNthCalledWith(2, obj("type" to "number"), Interpreter.defaultInterpreterOptions)
-            // addItemTuple(m, schema, 0), addItemTuple(m, schema, 1)
-            val items = model.items as List<*>
-            assertEquals(2, items.size)
-            assertSame(mockedReturnModel, items[0])
-            assertSame(mockedReturnModel, items[1])
-        }
+    @Test
+    fun `multiple item schemas should infer type of model`() {
+        val model = assertNotNull(interpretSchema(obj("items" to arr(obj("type" to "string"), obj("type" to "number")))))
+        assertEquals("array", model.typeValue)
+    }
 
-        @Test
-        fun `should infer type of model`() {
-            val schema = obj("items" to arr(obj("type" to "string"), obj("type" to "number")))
-            val model = CommonModel()
-            val interpreter = MockInterpreter()
-            interpreter.interpretReturn = CommonModel()
+    // `items: [false, {...}]` (hole in tuple): OQ15.
 
-            interpretItems(schema, model, interpreter)
-
-            assertEquals("array", model.type)
-        }
+    @Test
+    fun `should merge items from allOf`() {
+        val schema = obj(
+            "allOf" to arr(
+                obj("items" to obj("type" to "string")),
+                obj("items" to obj("type" to "number")),
+            ),
+        )
+        val model = assertNotNull(interpretSchema(schema))
+        assertEquals("array", model.typeValue)
+        assertEquals(listOf("string", "number"), model.itemModel?.typeValue)
     }
 }

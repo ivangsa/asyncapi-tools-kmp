@@ -1,49 +1,41 @@
 package com.asyncapi.kmp.modelina.interpreter
 
-import com.asyncapi.kmp.modelina.metamodel.CommonModel
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
-import kotlin.test.assertTrue
 
+// Port of test/interpreter/unit/InterpretThenElse.spec.ts as behavior specs (D20).
 class InterpretThenElseTest {
     @Test
     fun `should not do anything if schema does not contain then or else`() {
-        val model = CommonModel()
-        val interpreter = MockInterpreter()
-
-        InterpretThenElse(obj(), model, interpreter)
-
-        interpreter.interpretMock.assertCalledTimes(0)
-        assertNull(model.union) // addItemUnion not.toHaveBeenCalled
-        assertTrue(model.props.isEmpty())
+        val schema = obj("type" to "object", "if" to obj("properties" to obj("a" to obj("type" to "string"))))
+        val model = assertNotNull(interpretSchema(schema))
+        assertNull(model.propertyNames)
+        assertNull(model.unionModels)
     }
+
+    private fun eventSchema() = obj(
+        "type" to "object",
+        "properties" to obj("event_time" to obj("type" to "string", "format" to "date-time")),
+        "required" to arr("event_time"),
+    )
 
     @Test
     fun `should handle required properties`() {
-        val model1 = CommonModel()
-        val model2 = CommonModel()
+        val model1 = assertNotNull(interpretSchema(obj("then" to eventSchema())))
+        assertNotNull(model1.property("event_time"))
+        assertNull(model1.requiredNames)
 
-        fun eventSchema() = obj(
-            "type" to "object",
-            "properties" to obj("event_time" to obj("type" to "string", "format" to "date-time")),
-            "required" to arr("event_time"),
-        )
+        val model2 = assertNotNull(interpretSchema(obj("else" to obj("allOf" to arr(eventSchema())))))
+        assertNotNull(model2.property("event_time"))
+        assertNull(model2.requiredNames)
+    }
 
-        InterpretThenElse(obj("then" to eventSchema()), model1, Interpreter(), InterpreterOptions())
-
-        assertNotNull(model1.properties?.get("event_time"))
-        assertNull(model1.required)
-
-        InterpretThenElse(
-            obj("else" to obj("allOf" to arr(eventSchema()))),
-            model2,
-            Interpreter(),
-            InterpreterOptions(),
-        )
-
-        assertNotNull(model2.properties?.get("event_time"))
-        assertNull(model2.required)
+    @Test
+    fun `should keep own required properties`() {
+        val model = assertNotNull(interpretSchema(obj("required" to arr("a"), "then" to eventSchema())))
+        assertEquals(listOf("a"), model.requiredNames)
     }
 
     @Test
@@ -58,9 +50,9 @@ class InterpretThenElseTest {
             "then" to obj("properties" to obj("test" to obj("required" to arr("test2")))),
         )
 
-        val model = Interpreter().interpret(schema)
+        val model = assertNotNull(interpretSchema(schema))
 
-        assertNotNull(model?.properties?.get("test"))
-        assertNull(model?.properties?.get("test")?.required)
+        assertNotNull(model.property("test"))
+        assertNull(model.property("test")?.requiredNames)
     }
 }

@@ -1,296 +1,246 @@
 package com.asyncapi.kmp.modelina.interpreter
 
-import com.asyncapi.kmp.modelina.metamodel.CommonModel
-import com.asyncapi.kmp.modelina.metamodel.Draft7Schema
-import com.asyncapi.kmp.modelina.metamodel.assertJsEquals
-import com.asyncapi.kmp.modelina.metamodel.assertJsMatchObject
-import com.asyncapi.kmp.modelina.metamodel.defaultMergingOptions
-import com.asyncapi.kmp.modelina.testing.MockFn
-import com.asyncapi.kmp.modelina.util.IdentityMap
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNotSame
 import kotlin.test.assertNull
 import kotlin.test.assertSame
-import kotlin.test.assertTrue
 
 /**
- * `jest.mock` of Utils, InterpretProperties, InterpretConst, InterpretEnum, InterpretAllOf, InterpretItems,
- * InterpretAdditionalProperties, InterpretNot, InterpretDependencies, InterpretAdditionalItems,
- * InterpretThenElse and `CommonModel.mergeCommonModels = jest.fn()`: recording no-ops injected through
- * [InterpreterFunctions] (not mocked upstream: patternProperties, oneOf*, anyOf).
- */
-private class Mocks {
-    val interpretName = MockFn()
-    val interpretProperties = MockFn()
-    val interpretConst = MockFn()
-    val interpretEnum = MockFn()
-    val interpretAllOf = MockFn()
-    val interpretItems = MockFn()
-    val interpretAdditionalProperties = MockFn()
-    val interpretNot = MockFn()
-    val interpretDependencies = MockFn()
-    val interpretAdditionalItems = MockFn()
-    val interpretThenElse = MockFn()
-    val mergeCommonModels = MockFn()
-
-    val functions = InterpreterFunctions(
-        interpretName = { s -> interpretName.record(s); null },
-        interpretProperties = { s, m, i, o -> interpretProperties.record(s, m, i, o) },
-        interpretConst = { s, m, o -> interpretConst.record(s, m, o) },
-        interpretEnum = { s, m -> interpretEnum.record(s, m) },
-        interpretAllOf = { s, m, i, o -> interpretAllOf.record(s, m, i, o) },
-        interpretItems = { s, m, i, o -> interpretItems.record(s, m, i, o) },
-        interpretAdditionalProperties = { s, m, i, o -> interpretAdditionalProperties.record(s, m, i, o) },
-        interpretNot = { s, m, i, o -> interpretNot.record(s, m, i, o) },
-        interpretDependencies = { s, m, i, o -> interpretDependencies.record(s, m, i, o) },
-        interpretAdditionalItems = { s, m, i, o -> interpretAdditionalItems.record(s, m, i, o) },
-        interpretThenElse = { s, m, i, o -> interpretThenElse.record(s, m, i, o) },
-        mergeCommonModels = { to, from, input, iterated, options ->
-            mergeCommonModels.record(to, from, input, iterated, options)
-            to ?: from
-        },
-    )
-
-    fun interpreter() = Interpreter(functions)
-}
-
-/** `toHaveBeenNthCalledWith(1, schema, expect.anything(), interpreter|expect.anything(), options)`. */
-private fun MockFn.assertKeywordCall(schema: Any?, interpreter: Interpreter?, options: InterpreterOptions?) {
-    assertTrue(calls.isNotEmpty(), "not called")
-    val args = calls[0]
-    assertSame(schema, args[0])
-    assertNotNull(args[1])
-    if (interpreter != null) assertSame(interpreter, args[2]) else assertNotNull(args[2])
-    if (options != null) assertEquals(options, args[3])
-}
-
-/**
+ * Port of test/interpreter/unit/Interpreter.spec.ts and test/interpreter/Intepreter.spec.ts as behavior specs (D20):
+ * schema in, model out, real Interpreter. "should always try to interpret X" = keyword X has its effect.
+ *
  * Some of these test are purely theoretical and have little if any merit
  * on a JSON Schema which actually makes sense but are used to test the principles.
  */
 class InterpreterTest {
-    private val mocks = Mocks()
-
     @Test
     fun `should return empty model if false schema`() {
-        val schema = false
-        val interpreter = mocks.interpreter()
-        val model = interpreter.interpret(schema)
-        assertNull(model)
+        assertNull(interpretSchema(false))
     }
 
     @Test
     fun `should inherit types from schema`() {
-        val schema = obj("type" to arr("string", "number"))
-        val interpreter = mocks.interpreter()
-        val model = interpreter.interpret(schema)
-        assertNotNull(model)
-        assertJsEquals(listOf("string", "number"), model.type)
+        val model = assertNotNull(interpretSchema(obj("type" to arr("string", "number"))))
+        assertEquals(listOf("string", "number"), model.typeValue)
     }
 
     @Test
     fun `should inherit type from schema`() {
-        val schema = obj("type" to "string", "format" to "date-time")
-        val interpreter = mocks.interpreter()
-        val model = interpreter.interpret(schema)
-        assertNotNull(model)
-        assertEquals("string", model.type)
-        assertEquals("date-time", model.format)
+        val model = assertNotNull(interpretSchema(obj("type" to "string", "format" to "date-time")))
+        assertEquals("string", model.typeValue)
+        assertEquals("date-time", model.formatValue)
+    }
+
+    @Test
+    fun `should ignore empty format`() {
+        val model = assertNotNull(interpretSchema(obj("type" to "string", "format" to "")))
+        assertNull(model.formatValue)
     }
 
     @Test
     fun `should return model with all types if true schema`() {
-        val schema = true
-        val interpreter = mocks.interpreter()
-        val model = interpreter.interpret(schema)
-        assertNotNull(model)
-        assertJsEquals(listOf("object", "string", "number", "array", "boolean", "null", "integer"), model.type)
+        val model = assertNotNull(interpretSchema(true))
+        assertEquals(ALL_TYPES, model.typeValue)
+        assertEquals(true, model.input)
+        assertNull(model.id)
     }
 
     @Test
     fun `should set id of model if enum`() {
-        val schema = obj("enum" to arr("value"))
-        val interpreter = mocks.interpreter()
-        // (isEnum mocked to return true: not called by the Interpreter)
-        val model = interpreter.interpret(schema)
-        assertNotNull(model)
-        mocks.interpretName.assertNthCalledWith(1, schema)
-        assertEquals("anonymSchema1", model.`$id`)
+        val model = assertNotNull(interpretSchema(obj("enum" to arr("value"))))
+        assertEquals("anonymSchema1", model.id)
     }
 
     @Test
     fun `should set id of model if object`() {
-        val schema = obj("type" to "object")
-        val interpreter = mocks.interpreter()
-        val model = interpreter.interpret(schema)
-        assertNotNull(model)
-        mocks.interpretName.assertNthCalledWith(1, schema)
-        assertEquals("anonymSchema1", model.`$id`)
+        val model = assertNotNull(interpretSchema(obj("type" to "object")))
+        assertEquals("anonymSchema1", model.id)
     }
 
     @Test
     fun `should set custom id of model if object`() {
-        val schema = obj("\$id" to "test")
-        val interpreter = mocks.interpreter()
-        val model = interpreter.interpret(schema)
-        assertNotNull(model)
-        mocks.interpretName.assertNthCalledWith(1, schema)
+        val model = assertNotNull(interpretSchema(obj("\$id" to "test")))
+        assertEquals("test", model.id)
+    }
+
+    @Test
+    fun `should prefer title over id and inferred name`() {
+        val model = assertNotNull(
+            interpretSchema(obj("title" to "t", "\$id" to "i", "x-modelgen-inferred-name" to "n")),
+        )
+        assertEquals("t", model.id)
+        assertEquals("n", interpretSchema(obj("x-modelgen-inferred-name" to "n"))?.id)
+    }
+
+    @Test
+    fun `should number anonymous schemas in completion order`() {
+        val model = assertNotNull(
+            interpretSchema(obj("properties" to obj("a" to obj("type" to "string"), "b" to obj("type" to "string")))),
+        )
+        assertEquals("anonymSchema1", model.property("a")?.id)
+        assertEquals("anonymSchema2", model.property("b")?.id)
+        assertEquals("anonymSchema3", model.id)
     }
 
     @Test
     fun `should set required list of properties`() {
-        val schema = obj("required" to arr("test"))
-        val interpreter = mocks.interpreter()
-        val model = interpreter.interpret(schema)
-        assertNotNull(model)
-        assertJsEquals(schema["required"], model.required)
+        val model = assertNotNull(interpretSchema(obj("required" to arr("test"))))
+        assertEquals(listOf("test"), model.requiredNames)
     }
 
     @Test
     fun `should support recursive schemas`() {
-        val schema1 = Draft7Schema()
+        val schema1 = obj()
         val schema2 = obj("anyOf" to arr(schema1))
-        schema1.anyOf = mutableListOf(schema2)
-        val interpreter = mocks.interpreter()
-        val model = interpreter.interpret(schema1)
-        assertNotNull(model)
-        assertJsMatchObject(obj("originalInput" to schema1, "\$id" to "anonymSchema2"), model)
+        schema1["anyOf"] = arr(schema2)
+        val model = assertNotNull(interpretSchema(schema1))
+        assertSame(schema1, model.input)
+        assertEquals("anonymSchema2", model.id)
+        val inner = assertNotNull(model.unionModels?.single())
+        assertEquals("anonymSchema1", inner.id)
+        assertSame(model, inner.unionModels?.single())
     }
 
-    class combineSchemas {
-        private val mocks = Mocks()
+    // describe('combineSchemas')
+    @Test
+    fun `combineSchemas should combine single schema with model`() {
+        val schema = obj("required" to arr("test"))
+        val model = emptyModel()
+        combineSchema(schema, model, schema)
+        assertEquals(listOf("test"), model.requiredNames)
+        assertEquals("anonymSchema1", model.id)
+        assertSame(schema, model.input)
+    }
 
-        @Test
-        fun `should combine single schema with model`() {
-            val schema = obj("required" to arr("test"))
-            val interpreter = mocks.interpreter()
-            val model = CommonModel()
-            val expectedSimplifiedModel = CommonModel()
-            expectedSimplifiedModel.`$id` = "anonymSchema1"
-            expectedSimplifiedModel.required = mutableListOf("test")
-            expectedSimplifiedModel.originalInput = schema
-            interpreter.interpretAndCombineSchema(schema, model, schema)
-            // toHaveBeenNthCalledWith(1, model, expectedSimplifiedModel, schema, new Map(), defaultMergingOptions)
-            val args = mocks.mergeCommonModels.calls[0]
-            assertSame(model, args[0])
-            assertJsEquals(expectedSimplifiedModel, args[1])
-            assertSame(schema, args[2])
-            assertTrue((args[3] as IdentityMap<*, *>).isEmpty())
-            assertEquals(defaultMergingOptions, args[4])
-        }
+    @Test
+    fun `combineSchemas should ignore non-object schemas`() {
+        val model = emptyModel()
+        combineSchema(true, model, true)
+        assertNull(model.typeValue)
+        assertNull(model.input)
     }
 
     @Test
     fun `should always try to interpret properties`() {
-        val schema = obj()
-        val interpreter = mocks.interpreter()
-        interpreter.interpret(schema)
-        mocks.interpretProperties.assertKeywordCall(schema, interpreter, Interpreter.defaultInterpreterOptions)
+        val model = assertNotNull(interpretSchema(obj("properties" to obj("a" to obj("type" to "string")))))
+        assertEquals("string", model.property("a")?.typeValue)
     }
 
     @Test
     fun `should always try to interpret const`() {
-        val schema = obj()
-        val interpreter = mocks.interpreter()
-        interpreter.interpret(schema)
-        val args = mocks.interpretConst.calls[0]
-        assertSame(schema, args[0])
-        assertNotNull(args[1])
-        assertNotNull(args[2])
+        val model = assertNotNull(interpretSchema(obj("const" to "x")))
+        assertEquals("x", model.constValue)
     }
 
     @Test
     fun `should always try to interpret enum`() {
-        val schema = obj()
-        val interpreter = mocks.interpreter()
-        interpreter.interpret(schema)
-        val args = mocks.interpretEnum.calls[0]
-        assertSame(schema, args[0])
-        assertNotNull(args[1])
+        val model = assertNotNull(interpretSchema(obj("enum" to arr("a", "b"))))
+        assertEquals(listOf("a", "b"), model.enumValues)
     }
 
     @Test
     fun `should always try to interpret allOf`() {
-        val schema = obj()
-        val interpreter = mocks.interpreter()
-        interpreter.interpret(schema)
-        mocks.interpretAllOf.assertKeywordCall(schema, null, Interpreter.defaultInterpreterOptions)
+        val model = assertNotNull(interpretSchema(obj("allOf" to arr(obj("properties" to obj("a" to obj("type" to "string")))))))
+        assertEquals("string", model.property("a")?.typeValue)
     }
 
     @Test
     fun `should always try to interpret items`() {
-        val schema = obj()
-        val interpreter = mocks.interpreter()
-        interpreter.interpret(schema)
-        mocks.interpretItems.assertKeywordCall(schema, interpreter, Interpreter.defaultInterpreterOptions)
+        val model = assertNotNull(interpretSchema(obj("items" to obj("type" to "string"))))
+        assertEquals("string", model.itemModel?.typeValue)
     }
 
     @Test
     fun `should always try to interpret additionalProperties`() {
-        val schema = obj()
-        val interpreter = mocks.interpreter()
-        interpreter.interpret(schema)
-        mocks.interpretAdditionalProperties.assertKeywordCall(schema, interpreter, Interpreter.defaultInterpreterOptions)
+        val model = assertNotNull(interpretSchema(obj("type" to "object", "additionalProperties" to obj("type" to "string"))))
+        assertEquals("string", model.additionalPropertiesModel?.typeValue)
     }
 
     @Test
     fun `should always try to interpret not`() {
-        val schema = obj()
-        val interpreter = mocks.interpreter()
-        interpreter.interpret(schema)
-        mocks.interpretNot.assertKeywordCall(schema, interpreter, Interpreter.defaultInterpreterOptions)
+        val model = assertNotNull(interpretSchema(obj("type" to arr("string", "number"), "not" to obj("type" to "string"))))
+        assertEquals("number", model.typeValue)
     }
 
     @Test
     fun `should always try to interpret dependencies`() {
-        val schema = obj()
-        val interpreter = mocks.interpreter()
-        interpreter.interpret(schema)
-        mocks.interpretDependencies.assertKeywordCall(schema, null, Interpreter.defaultInterpreterOptions)
+        val model = assertNotNull(
+            interpretSchema(obj("dependencies" to obj("a" to obj("properties" to obj("b" to obj("type" to "string")))))),
+        )
+        assertEquals("string", model.property("b")?.typeValue)
     }
 
     @Test
     fun `should always try to interpret if then else`() {
-        val schema = obj()
-        val interpreter = mocks.interpreter()
-        interpreter.interpret(schema)
-        mocks.interpretThenElse.assertKeywordCall(schema, null, Interpreter.defaultInterpreterOptions)
+        val model = assertNotNull(interpretSchema(obj("then" to obj("properties" to obj("a" to obj("type" to "string"))))))
+        assertEquals("string", model.property("a")?.typeValue)
     }
 
     @Test
     fun `should always try to interpret additionalItems`() {
-        val schema = obj()
-        val interpreter = mocks.interpreter()
-        interpreter.interpret(schema)
-        mocks.interpretAdditionalItems.assertKeywordCall(schema, null, Interpreter.defaultInterpreterOptions)
+        val model = assertNotNull(interpretSchema(obj("type" to "array", "additionalItems" to obj("type" to "string"))))
+        assertEquals("string", model.additionalItemsModel?.typeValue)
     }
 
     @Test
     fun `should support primitive roots`() {
         val schema = obj("type" to "string")
-        val interpreter = mocks.interpreter()
-        val actualModel = interpreter.interpret(schema)
-        assertNotNull(actualModel)
-        assertJsEquals(
-            obj("originalInput" to obj("type" to "string"), "\$id" to "anonymSchema1", "type" to "string"),
-            actualModel,
-        )
+        val model = assertNotNull(interpretSchema(schema))
+        assertSame(schema, model.input)
+        assertEquals("anonymSchema1", model.id)
+        assertEquals("string", model.typeValue)
+        assertNull(model.additionalItemsModel)
+        assertNull(model.additionalPropertiesModel)
+        assertNull(model.propertyNames)
+        assertNull(model.itemModel)
+        assertNull(model.enumValues)
     }
 
     // describe('discriminatorProperty') (AsyncapiV2Schema, SwaggerV2Schema, OpenapiV3Schema): ported with M3.001-M3.003.
 
     @Test
+    fun `should use cache for the same schema`() {
+        val schema = obj("type" to "object")
+        val interpreter = Interpreter()
+        assertSame(interpretSchema(schema, interpreter = interpreter), interpretSchema(schema, interpreter = interpreter))
+    }
+
+    @Test
     fun `should not use cache if disableCache is set`() {
         val schema = obj("type" to "object")
-        val interpreter = mocks.interpreter()
-        val model1 = interpreter.interpret(schema, InterpreterOptions(disableCache = false))
-        assertNotNull(model1)
-        val model2 = interpreter.interpret(schema, InterpreterOptions(disableCache = true))
-        assertNotNull(model2)
+        val interpreter = Interpreter()
+        val model1 = assertNotNull(interpretSchema(schema, interpreter = interpreter))
+        val model2 = assertNotNull(interpretSchema(schema, disableCache = true, interpreter = interpreter))
         assertNotSame(model1, model2)
     }
 
     // describe('nullable') (OpenapiV3Schema): ported with M3.002.
+
+    // test/interpreter/Intepreter.spec.ts (snapshot of the CommonModel, D20: explicit asserts instead)
+    @Test
+    fun `should return multiple separate models`() {
+        val testProp = obj("\$id" to "schema2", "type" to "object")
+        val schema = obj("\$id" to "schema1", "properties" to obj("testProp" to testProp))
+        val model = assertNotNull(interpretSchema(schema))
+
+        assertEquals("schema1", model.id)
+        assertEquals("object", model.typeValue)
+        assertSame(schema, model.input)
+        // additionalItems: interpreted before `properties` made the model an object
+        assertEquals(ALL_TYPES, model.additionalItemsModel?.typeValue)
+        assertEquals(true, model.additionalItemsModel?.input)
+        assertNull(model.additionalPropertiesModel)
+        assertEquals(listOf("testProp"), model.propertyNames)
+
+        val prop = assertNotNull(model.property("testProp"))
+        assertNotSame(model, prop)
+        assertEquals("schema2", prop.id)
+        assertEquals("object", prop.typeValue)
+        assertSame(testProp, prop.input)
+        assertEquals(ALL_TYPES, prop.additionalPropertiesModel?.typeValue)
+        assertNull(prop.additionalItemsModel)
+        assertNull(prop.propertyNames)
+    }
 }
