@@ -39,9 +39,9 @@ Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/g
 | M1.005 | `helpers/DependencyHelpers.ts`<br>`models/ConstrainedMetaModel.ts` | 365 | `test/helpers/DependencyHelpers.spec.ts`<br>`test/models/ConstrainedMetaModel.spec.ts` | - | M1.002, M1.004 | done (29/31 ConstrainedMetaModel spec tests deferred to M1.022) |
 | M1.006 | `models/OutputModel.ts` | 50 | `test/models/OutputModel.spec.ts` | - | M1.003, M1.005 | done |
 | M1.007 | `helpers/FormatHelpers.ts` | 251 | `test/helpers/FormatHelpers.spec.ts` | - | - | done |
-| M1.008 | `utils/LoggingInterface.ts` | 51 | `test/utils/LoggingInterface.spec.ts` | - | - | todo |
-| M1.009 | `models/CommonModel.ts` | 859 | `test/models/CommonModel.spec.ts` | - | M1.008 | todo |
-| M1.010 | `interpreter/Utils.ts` | 59 | `test/interpreter/unit/Utils.spec.ts` | - | M1.009 | todo |
+| M1.008 | `utils/LoggingInterface.ts` | 51 | `test/utils/LoggingInterface.spec.ts` | - | - | done |
+| M1.009 | `models/CommonModel.ts` | 859 | `test/models/CommonModel.spec.ts` | - | M1.008 | done |
+| M1.010 | `interpreter/Utils.ts` | 59 | `test/interpreter/unit/Utils.spec.ts` | - | M1.009 | done (14/15: BigInt test skipped, no BigInt in map contract) |
 | M1.011 | `models/Draft4Schema.ts` | 112 | `test/models/Draft4Schema.spec.ts` | - | - | done |
 | M1.012 | `models/Draft6Schema.ts` | 123 | `test/models/Draft6Schema.spec.ts` | - | - | done |
 | M1.013 | `models/Draft7Schema.ts` | 133 | `test/models/Draft7Schema.spec.ts` | - | - | done |
@@ -52,13 +52,13 @@ Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/g
 | M1.018 | `helpers/CommonModelToMetaModel.ts`<br>`processors/JsonSchemaInputProcessor.ts` | 1315 | `test/helpers/CommonModelToMetaModel.spec.ts`<br>`test/processors/JsonSchemaInputProcessor.spec.ts` | - | M1.002, M1.003, M1.008, M1.009, M1.011, M1.012, M1.013, M1.014, M1.015, M1.017 | todo |
 | M1.019 | `processors/InputProcessor.ts` | 68 | `test/processors/InputProcessor.spec.ts` | - | M1.003, M1.015, M1.017, M1.018 | todo |
 | M1.020 | `generators/AbstractGenerator.ts`<br>`generators/AbstractRenderer.ts`<br>`models/Preset.ts`<br>`utils/guards.ts` | 506 | `test/generators/AbstractGenerator.spec.ts`<br>`test/generators/AbstractRenderer.spec.ts` | - | M1.001, M1.002, M1.003, M1.004, M1.005, M1.006, M1.007, M1.015, M1.016, M1.019 | todo |
-| M1.021 | `helpers/Constraints.ts` | 134 | `test/helpers/Constraints.spec.ts` | - | M1.002, M1.005 | todo |
+| M1.021 | `helpers/Constraints.ts` | 134 | `test/helpers/Constraints.spec.ts` | - | M1.002, M1.005 | done |
 | M1.022 | `helpers/MetaModelToConstrained.ts` | 556 | `test/models/ConstrainedMetaModel.spec.ts` (29 tests deferred from M1.005, need `test/TestUtils/TestConstrainer.ts`) | - | M1.001, M1.002, M1.005 | todo |
 | M1.023 | `helpers/TypeHelpers.ts` | 146 | `test/helpers/TypeHelpers.spec.ts` | - | M1.001, M1.005 | todo |
 | M1.024 | `helpers/ConstrainedTypes.ts` | 315 | - | - | M1.001, M1.005, M1.008, M1.022, M1.023 | todo |
 | M1.025 | `helpers/ConstrainHelpers.ts` | 132 | `test/helpers/ConstrainHelpers.spec.ts` | - | M1.001, M1.002, M1.005, M1.022, M1.023, M1.024 | todo |
-| M1.026 | `helpers/Splitter.ts` | 159 | `test/helpers/Splitter.spec.ts` | - | M1.002 | todo |
-| M1.027 | `helpers/FilterHelpers.ts` | 43 | - | - | M1.005 | todo |
+| M1.026 | `helpers/Splitter.ts` | 159 | `test/helpers/Splitter.spec.ts` | - | M1.002 | done |
+| M1.027 | `helpers/FilterHelpers.ts` | 43 | - | - | M1.005 | done |
 | M1.028 | `helpers/PresetHelpers.ts` | 21 | - | - | M1.020 | todo |
 | M1.029 | `models/SimplificationOptions.ts` | 7 | - | - | - | done |
 

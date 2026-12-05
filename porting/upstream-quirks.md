@@ -9,3 +9,9 @@
 | Q5 | `src/models/ConstrainedMetaModel.ts:34-36` `getNearestDependencies` | Default `alreadyVisitedNodes` array is module-level and only shallow-copied by `mergePartialAndDefault` ⇒ calls without arg share/grow it; later calls skip models visited by earlier ones. On JVM also shared across threads. | Fresh array per call. |
 | Q6 | `src/utils/Partials.ts:20` `isClass` | Reads `obj.constructor` unguarded ⇒ TypeError on null/undefined partial values. | Guard null. |
 | Q7 | `src/utils/Partials.ts:47` `else if (prop)` | Falsy partial values (`false`, `0`, `""`) never override the default. | `prop !== undefined`. |
+| Q8 | `src/helpers/Constraints.ts:7-13` `NO_NUMBER_START_CHAR` | `!isNaN(+firstChar)`: JS `+" "` (any whitespace/line terminator) is 0 ⇒ `" a"` → `"number_ a"`. | Only `[0-9]` counts as number start. |
+| Q9 | `src/models/CommonModel.ts` `removeType`/`mergeTypes`, `src/interpreter/Utils.ts` `isModelObject` | `type` as string ⇒ `.includes` is substring match (`'xobjecty'.includes('object')`). | Compare equality. |
+| Q10 | `src/models/CommonModel.ts` `addItemTuple` | Warn message single-quoted ⇒ `${index}` printed literally. | Template literal. |
+| Q11 | `src/models/CommonModel.ts` `addProperty`/`addPatternProperty`/`mergeProperties` | `{}[name] !== undefined` also true for `Object.prototype` keys (`constructor`, `toString`, `__proto__`) ⇒ merge branch. **Not replicated** (plain key lookup); see OQ12. | `Object.hasOwn`. |
+| Q12 | `src/models/CommonModel.ts` `internalToSchema` | `const` deep-copied ⇒ object/array const become `CommonModel`/copied arrays. | Copy `const` verbatim. |
+| Q13 | `src/models/CommonModel.ts` `mergeCommonModels`/`mergeProperties` | `mergeTo.const \|\| mergeFrom.const` drops falsy consts (0, false, ""); `mergeProperties` doesn't re-apply falsy `const`. | `??`. |
