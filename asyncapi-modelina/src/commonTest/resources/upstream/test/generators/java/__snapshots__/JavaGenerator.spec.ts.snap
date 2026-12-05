@@ -1,0 +1,2611 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`JavaGenerator allowInheritance should create interface for Animal, Pet and Dog 1`] = `
+Array [
+  "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\\"petType\\", visible=true)
+@JsonSubTypes({
+  @JsonSubTypes.Type(value = Boxer.class, name = \\"Boxer\\"),
+  @JsonSubTypes.Type(value = Cat.class, name = \\"Cat\\")
+})
+/**
+ * Animal represents a union of types: Boxer, Cat
+ */
+public interface Animal {
+  String getPetType();
+}",
+  "public class Boxer implements Animal, Dog {
+  @JsonProperty(\\"breed\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private final String breed = \\"Boxer\\";
+  @NotNull
+  @JsonProperty(\\"petType\\")
+  private String petType;
+  @JsonProperty(\\"color\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String color;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getBreed() { return this.breed; }
+
+  @Override
+  public String getPetType() { return this.petType; }
+
+  @Override
+  public String getColor() { return this.color; }
+  @Override
+  public void setColor(String color) { this.color = color; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Boxer self = (Boxer) o;
+      return 
+        Objects.equals(this.breed, self.breed) &&
+        Objects.equals(this.petType, self.petType) &&
+        Objects.equals(this.color, self.color) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)breed, (Object)petType, (Object)color, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Boxer {\\\\n\\" +   
+      \\"    breed: \\" + toIndentedString(breed) + \\"\\\\n\\" +
+      \\"    petType: \\" + toIndentedString(petType) + \\"\\\\n\\" +
+      \\"    color: \\" + toIndentedString(color) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public interface Dog extends Pet {
+  String getColor();
+  void setColor(String color);
+}",
+  "public interface Pet {
+  String getColor();
+  void setColor(String color);
+}",
+  "public class Cat implements Animal, Pet {
+  @NotNull
+  @JsonProperty(\\"petType\\")
+  private String petType;
+  @JsonProperty(\\"color\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String color;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  @Override
+  public String getPetType() { return this.petType; }
+
+  @Override
+  public String getColor() { return this.color; }
+  @Override
+  public void setColor(String color) { this.color = color; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Cat self = (Cat) o;
+      return 
+        Objects.equals(this.petType, self.petType) &&
+        Objects.equals(this.color, self.color) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)petType, (Object)color, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Cat {\\\\n\\" +   
+      \\"    petType: \\" + toIndentedString(petType) + \\"\\\\n\\" +
+      \\"    color: \\" + toIndentedString(color) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator allowInheritance with allOf with caching enabled should create interface for Pet without causing infinite loop 1`] = `
+Array [
+  "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\\"petType\\", visible=true)
+@JsonSubTypes({
+  @JsonSubTypes.Type(value = Fish.class, name = \\"Fish\\"),
+  @JsonSubTypes.Type(value = Bird.class, name = \\"Bird\\"),
+  @JsonSubTypes.Type(value = FlyingFish.class, name = \\"FlyingFish\\")
+})
+/**
+ * Pet represents a union of types: Fish, Bird, FlyingFish
+ */
+public interface Pet {
+  String getPetType();
+}",
+  "public class Owner {
+  @JsonProperty(\\"name\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String name;
+  @Valid
+  @JsonProperty(\\"pets\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private List<Pet> pets;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getName() { return this.name; }
+  public void setName(String name) { this.name = name; }
+
+  public List<Pet> getPets() { return this.pets; }
+  public void setPets(List<Pet> pets) { this.pets = pets; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Owner self = (Owner) o;
+      return 
+        Objects.equals(this.name, self.name) &&
+        Objects.equals(this.pets, self.pets) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)name, (Object)pets, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Owner {\\\\n\\" +   
+      \\"    name: \\" + toIndentedString(name) + \\"\\\\n\\" +
+      \\"    pets: \\" + toIndentedString(pets) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public class Fish implements Pet {
+  @NotNull
+  @JsonProperty(\\"petType\\")
+  private String petType;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getPetType() { return this.petType; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Fish self = (Fish) o;
+      return 
+        Objects.equals(this.petType, self.petType) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)petType, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Fish {\\\\n\\" +   
+      \\"    petType: \\" + toIndentedString(petType) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public class Bird implements Pet {
+  @NotNull
+  @JsonProperty(\\"petType\\")
+  private String petType;
+  @JsonProperty(\\"breed\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Object breed;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getPetType() { return this.petType; }
+
+  public Object getBreed() { return this.breed; }
+  public void setBreed(Object breed) { this.breed = breed; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Bird self = (Bird) o;
+      return 
+        Objects.equals(this.petType, self.petType) &&
+        Objects.equals(this.breed, self.breed) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)petType, (Object)breed, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Bird {\\\\n\\" +   
+      \\"    petType: \\" + toIndentedString(petType) + \\"\\\\n\\" +
+      \\"    breed: \\" + toIndentedString(breed) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public class FlyingFish implements Pet, Fish {
+  @NotNull
+  @JsonProperty(\\"petType\\")
+  private String petType;
+  @JsonProperty(\\"breed\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private final String breed = \\"FlyingNemo\\";
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getPetType() { return this.petType; }
+
+  public String getBreed() { return this.breed; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    FlyingFish self = (FlyingFish) o;
+      return 
+        Objects.equals(this.petType, self.petType) &&
+        Objects.equals(this.breed, self.breed) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)petType, (Object)breed, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class FlyingFish {\\\\n\\" +   
+      \\"    petType: \\" + toIndentedString(petType) + \\"\\\\n\\" +
+      \\"    breed: \\" + toIndentedString(breed) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator allowInheritance with automatically determine of discriminator const should fill in petType with class name 1`] = `
+Array [
+  "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\\"petType\\", visible=true)
+@JsonSubTypes({
+  @JsonSubTypes.Type(value = Fish.class, name = \\"Fish\\"),
+  @JsonSubTypes.Type(value = Bird.class, name = \\"Bird\\"),
+  @JsonSubTypes.Type(value = FlyingFish.class, name = \\"FlyingFish\\")
+})
+/**
+ * Pet represents a union of types: Fish, Bird, FlyingFish
+ */
+public interface Pet {
+  String getPetType();
+}",
+  "public class Owner {
+  @JsonProperty(\\"name\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String name;
+  @Valid
+  @JsonProperty(\\"pets\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private List<Pet> pets;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getName() { return this.name; }
+  public void setName(String name) { this.name = name; }
+
+  public List<Pet> getPets() { return this.pets; }
+  public void setPets(List<Pet> pets) { this.pets = pets; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Owner self = (Owner) o;
+      return 
+        Objects.equals(this.name, self.name) &&
+        Objects.equals(this.pets, self.pets) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)name, (Object)pets, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Owner {\\\\n\\" +   
+      \\"    name: \\" + toIndentedString(name) + \\"\\\\n\\" +
+      \\"    pets: \\" + toIndentedString(pets) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public class Fish implements Pet {
+  @NotNull
+  @JsonProperty(\\"petType\\")
+  private final String petType = \\"Fish\\";
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getPetType() { return this.petType; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Fish self = (Fish) o;
+      return 
+        Objects.equals(this.petType, self.petType) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)petType, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Fish {\\\\n\\" +   
+      \\"    petType: \\" + toIndentedString(petType) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public class Bird implements Pet {
+  @NotNull
+  @JsonProperty(\\"petType\\")
+  private final String petType = \\"Bird\\";
+  @JsonProperty(\\"breed\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String breed;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getPetType() { return this.petType; }
+
+  public String getBreed() { return this.breed; }
+  public void setBreed(String breed) { this.breed = breed; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Bird self = (Bird) o;
+      return 
+        Objects.equals(this.petType, self.petType) &&
+        Objects.equals(this.breed, self.breed) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)petType, (Object)breed, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Bird {\\\\n\\" +   
+      \\"    petType: \\" + toIndentedString(petType) + \\"\\\\n\\" +
+      \\"    breed: \\" + toIndentedString(breed) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public class FlyingFish implements Pet, Fish {
+  @NotNull
+  @JsonProperty(\\"petType\\")
+  private final String petType = \\"FlyingFish\\";
+  @JsonProperty(\\"breed\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private final String breed = \\"FlyingNemo\\";
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getPetType() { return this.petType; }
+
+  public String getBreed() { return this.breed; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    FlyingFish self = (FlyingFish) o;
+      return 
+        Objects.equals(this.petType, self.petType) &&
+        Objects.equals(this.breed, self.breed) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)petType, (Object)breed, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class FlyingFish {\\\\n\\" +   
+      \\"    petType: \\" + toIndentedString(petType) + \\"\\\\n\\" +
+      \\"    breed: \\" + toIndentedString(breed) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator allowInheritance with discriminator containing a special character should create interface for Animal, Pet and Fish 1`] = `
+Array [
+  "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\\"@petType\\", visible=true)
+@JsonSubTypes({
+  @JsonSubTypes.Type(value = FlyingFish.class, name = \\"FlyingFish\\"),
+  @JsonSubTypes.Type(value = Bird.class, name = \\"Bird\\")
+})
+/**
+ * Animal represents a union of types: FlyingFish, Bird
+ */
+public interface Animal {
+  String getAtPetType();
+}",
+  "public class FlyingFish implements Animal, Fish {
+  @JsonProperty(\\"breed\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private final String breed = \\"FlyingNemo\\";
+  @NotNull
+  @JsonProperty(\\"@petType\\")
+  private String atPetType;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getBreed() { return this.breed; }
+
+  @Override
+  public String getAtPetType() { return this.atPetType; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    FlyingFish self = (FlyingFish) o;
+      return 
+        Objects.equals(this.breed, self.breed) &&
+        Objects.equals(this.atPetType, self.atPetType) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)breed, (Object)atPetType, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class FlyingFish {\\\\n\\" +   
+      \\"    breed: \\" + toIndentedString(breed) + \\"\\\\n\\" +
+      \\"    atPetType: \\" + toIndentedString(atPetType) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public interface Fish extends Pet {
+  
+}",
+  "public interface Pet {
+  
+}",
+  "public class Bird implements Animal, Pet {
+  @NotNull
+  @JsonProperty(\\"@petType\\")
+  private String atPetType;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  @Override
+  public String getAtPetType() { return this.atPetType; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Bird self = (Bird) o;
+      return 
+        Objects.equals(this.atPetType, self.atPetType) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)atPetType, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Bird {\\\\n\\" +   
+      \\"    atPetType: \\" + toIndentedString(atPetType) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator oneOf/discriminator should create an interface 1`] = `
+Array [
+  "/**
+ * Vehicle represents a union of types: Car, Truck
+ */
+public interface Vehicle {
+  VehicleType getVehicleType();
+}",
+  "public class Car implements Vehicle {
+  private final VehicleType vehicleType = VehicleType.CAR;
+  private Map<String, Object> additionalProperties;
+
+  public VehicleType getVehicleType() { return this.vehicleType; }
+
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+}",
+  "public enum VehicleType {
+  CAR((String)\\"Car\\"), TRUCK((String)\\"Truck\\");
+
+  private final String value;
+
+  VehicleType(String value) {
+    this.value = value;
+  }
+
+  public String getValue() {
+    return value;
+  }
+
+  public static VehicleType fromValue(String value) {
+    for (VehicleType e : VehicleType.values()) {
+      if (e.value.equals(value)) {
+        return e;
+      }
+    }
+    throw new IllegalArgumentException(\\"Unexpected value '\\" + value + \\"'\\");
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+}",
+  "public class Truck implements Vehicle {
+  private final VehicleType vehicleType = VehicleType.TRUCK;
+  private Map<String, Object> additionalProperties;
+
+  public VehicleType getVehicleType() { return this.vehicleType; }
+
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+}",
+]
+`;
+
+exports[`JavaGenerator oneOf/discriminator with jackson preset date-time format should render java.time.OffsetDateTime 1`] = `
+Array [
+  "public class Event {
+  @Valid
+  @NotNull
+  @JsonProperty(\\"action\\")
+  private Action action;
+  @JsonProperty(\\"event_time\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private java.time.OffsetDateTime eventTime;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public Action getAction() { return this.action; }
+  public void setAction(Action action) { this.action = action; }
+
+  public java.time.OffsetDateTime getEventTime() { return this.eventTime; }
+  public void setEventTime(java.time.OffsetDateTime eventTime) { this.eventTime = eventTime; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Event self = (Event) o;
+      return 
+        Objects.equals(this.action, self.action) &&
+        Objects.equals(this.eventTime, self.eventTime) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)action, (Object)eventTime, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Event {\\\\n\\" +   
+      \\"    action: \\" + toIndentedString(action) + \\"\\\\n\\" +
+      \\"    eventTime: \\" + toIndentedString(eventTime) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public enum Action {
+  ADD((String)\\"ADD\\"), UPDATE((String)\\"UPDATE\\"), DELETE((String)\\"DELETE\\");
+
+  private final String value;
+
+  Action(String value) {
+    this.value = value;
+  }
+
+  @JsonValue
+  public String getValue() {
+    return value;
+  }
+
+  @JsonCreator
+  public static Action fromValue(String value) {
+    for (Action e : Action.values()) {
+      if (e.value.equals(value)) {
+        return e;
+      }
+    }
+    throw new IllegalArgumentException(\\"Unexpected value '\\" + value + \\"'\\");
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator oneOf/discriminator with jackson preset handle allOf with const in CloudEvent type 1`] = `
+Array [
+  "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\\"type\\", visible=true)
+@JsonSubTypes({
+  @JsonSubTypes.Type(value = Dog.class, name = \\"Dog\\"),
+  @JsonSubTypes.Type(value = Cat.class, name = \\"Cat\\")
+})
+/**
+ * Pet represents a union of types: Dog, Cat
+ */
+public interface Pet {
+  CloudEventType getType();
+}",
+  "public class Dog implements Pet {
+  @NotNull
+  @JsonProperty(\\"id\\")
+  private String id;
+  @NotNull
+  @JsonProperty(\\"source\\")
+  private String source;
+  @NotNull
+  @JsonProperty(\\"specversion\\")
+  private final String specversion = \\"1.0\\";
+  @Valid
+  @NotNull
+  @JsonProperty(\\"type\\")
+  private final CloudEventType type = CloudEventType.DOG;
+  @JsonProperty(\\"dataschema\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String dataschema;
+  @JsonProperty(\\"time\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private java.time.OffsetDateTime time;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getId() { return this.id; }
+  public void setId(String id) { this.id = id; }
+
+  public String getSource() { return this.source; }
+  public void setSource(String source) { this.source = source; }
+
+  public String getSpecversion() { return this.specversion; }
+
+  public CloudEventType getType() { return this.type; }
+
+  public String getDataschema() { return this.dataschema; }
+  public void setDataschema(String dataschema) { this.dataschema = dataschema; }
+
+  public java.time.OffsetDateTime getTime() { return this.time; }
+  public void setTime(java.time.OffsetDateTime time) { this.time = time; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Dog self = (Dog) o;
+      return 
+        Objects.equals(this.id, self.id) &&
+        Objects.equals(this.source, self.source) &&
+        Objects.equals(this.specversion, self.specversion) &&
+        Objects.equals(this.type, self.type) &&
+        Objects.equals(this.dataschema, self.dataschema) &&
+        Objects.equals(this.time, self.time) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)id, (Object)source, (Object)specversion, (Object)type, (Object)dataschema, (Object)time, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Dog {\\\\n\\" +   
+      \\"    id: \\" + toIndentedString(id) + \\"\\\\n\\" +
+      \\"    source: \\" + toIndentedString(source) + \\"\\\\n\\" +
+      \\"    specversion: \\" + toIndentedString(specversion) + \\"\\\\n\\" +
+      \\"    type: \\" + toIndentedString(type) + \\"\\\\n\\" +
+      \\"    dataschema: \\" + toIndentedString(dataschema) + \\"\\\\n\\" +
+      \\"    time: \\" + toIndentedString(time) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public enum CloudEventType {
+  DOG((String)\\"Dog\\"), CAT((String)\\"Cat\\");
+
+  private final String value;
+
+  CloudEventType(String value) {
+    this.value = value;
+  }
+
+  @JsonValue
+  public String getValue() {
+    return value;
+  }
+
+  @JsonCreator
+  public static CloudEventType fromValue(String value) {
+    for (CloudEventType e : CloudEventType.values()) {
+      if (e.value.equals(value)) {
+        return e;
+      }
+    }
+    throw new IllegalArgumentException(\\"Unexpected value '\\" + value + \\"'\\");
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+}",
+  "public class Cat implements Pet {
+  @NotNull
+  @JsonProperty(\\"id\\")
+  private String id;
+  @NotNull
+  @JsonProperty(\\"source\\")
+  private String source;
+  @NotNull
+  @JsonProperty(\\"specversion\\")
+  private final String specversion = \\"1.0\\";
+  @Valid
+  @NotNull
+  @JsonProperty(\\"type\\")
+  private final CloudEventType type = CloudEventType.CAT;
+  @JsonProperty(\\"dataschema\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String dataschema;
+  @JsonProperty(\\"time\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private java.time.OffsetDateTime time;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getId() { return this.id; }
+  public void setId(String id) { this.id = id; }
+
+  public String getSource() { return this.source; }
+  public void setSource(String source) { this.source = source; }
+
+  public String getSpecversion() { return this.specversion; }
+
+  public CloudEventType getType() { return this.type; }
+
+  public String getDataschema() { return this.dataschema; }
+  public void setDataschema(String dataschema) { this.dataschema = dataschema; }
+
+  public java.time.OffsetDateTime getTime() { return this.time; }
+  public void setTime(java.time.OffsetDateTime time) { this.time = time; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Cat self = (Cat) o;
+      return 
+        Objects.equals(this.id, self.id) &&
+        Objects.equals(this.source, self.source) &&
+        Objects.equals(this.specversion, self.specversion) &&
+        Objects.equals(this.type, self.type) &&
+        Objects.equals(this.dataschema, self.dataschema) &&
+        Objects.equals(this.time, self.time) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)id, (Object)source, (Object)specversion, (Object)type, (Object)dataschema, (Object)time, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Cat {\\\\n\\" +   
+      \\"    id: \\" + toIndentedString(id) + \\"\\\\n\\" +
+      \\"    source: \\" + toIndentedString(source) + \\"\\\\n\\" +
+      \\"    specversion: \\" + toIndentedString(specversion) + \\"\\\\n\\" +
+      \\"    type: \\" + toIndentedString(type) + \\"\\\\n\\" +
+      \\"    dataschema: \\" + toIndentedString(dataschema) + \\"\\\\n\\" +
+      \\"    time: \\" + toIndentedString(time) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator oneOf/discriminator with jackson preset handle one const with discriminator 1`] = `
+Array [
+  "public class Dog {
+  @NotNull
+  @JsonProperty(\\"id\\")
+  private String id;
+  @Valid
+  @NotNull
+  @JsonProperty(\\"type\\")
+  private final CloudEventType type = CloudEventType.DOG;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getId() { return this.id; }
+  public void setId(String id) { this.id = id; }
+
+  public CloudEventType getType() { return this.type; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Dog self = (Dog) o;
+      return 
+        Objects.equals(this.id, self.id) &&
+        Objects.equals(this.type, self.type) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)id, (Object)type, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Dog {\\\\n\\" +   
+      \\"    id: \\" + toIndentedString(id) + \\"\\\\n\\" +
+      \\"    type: \\" + toIndentedString(type) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public enum CloudEventType {
+  DOG((String)\\"Dog\\");
+
+  private final String value;
+
+  CloudEventType(String value) {
+    this.value = value;
+  }
+
+  @JsonValue
+  public String getValue() {
+    return value;
+  }
+
+  @JsonCreator
+  public static CloudEventType fromValue(String value) {
+    for (CloudEventType e : CloudEventType.values()) {
+      if (e.value.equals(value)) {
+        return e;
+      }
+    }
+    throw new IllegalArgumentException(\\"Unexpected value '\\" + value + \\"'\\");
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator oneOf/discriminator with jackson preset handle setting title with const 1`] = `
+Array [
+  "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\\"type\\", visible=true)
+@JsonSubTypes({
+  @JsonSubTypes.Type(value = Dog.class, name = \\"Dog\\"),
+  @JsonSubTypes.Type(value = Cat.class, name = \\"Cat\\")
+})
+/**
+ * Pet represents a union of types: Dog, Cat
+ */
+public interface Pet {
+  
+}",
+  "public class Dog implements Pet {
+  @Valid
+  @NotNull
+  @JsonProperty(\\"type\\")
+  private final DogType type = DogType.DOG;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public DogType getType() { return this.type; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Dog self = (Dog) o;
+      return 
+        Objects.equals(this.type, self.type) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)type, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Dog {\\\\n\\" +   
+      \\"    type: \\" + toIndentedString(type) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public enum DogType {
+  DOG((String)\\"Dog\\");
+
+  private final String value;
+
+  DogType(String value) {
+    this.value = value;
+  }
+
+  @JsonValue
+  public String getValue() {
+    return value;
+  }
+
+  @JsonCreator
+  public static DogType fromValue(String value) {
+    for (DogType e : DogType.values()) {
+      if (e.value.equals(value)) {
+        return e;
+      }
+    }
+    throw new IllegalArgumentException(\\"Unexpected value '\\" + value + \\"'\\");
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+}",
+  "public class Cat implements Pet {
+  @Valid
+  @NotNull
+  @JsonProperty(\\"type\\")
+  private final CatType type = CatType.CAT;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public CatType getType() { return this.type; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Cat self = (Cat) o;
+      return 
+        Objects.equals(this.type, self.type) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)type, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Cat {\\\\n\\" +   
+      \\"    type: \\" + toIndentedString(type) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public enum CatType {
+  CAT((String)\\"Cat\\");
+
+  private final String value;
+
+  CatType(String value) {
+    this.value = value;
+  }
+
+  @JsonValue
+  public String getValue() {
+    return value;
+  }
+
+  @JsonCreator
+  public static CatType fromValue(String value) {
+    for (CatType e : CatType.values()) {
+      if (e.value.equals(value)) {
+        return e;
+      }
+    }
+    throw new IllegalArgumentException(\\"Unexpected value '\\" + value + \\"'\\");
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator oneOf/discriminator with jackson preset should create an interface for child models 1`] = `
+Array [
+  "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\\"vehicleType\\", visible=true)
+@JsonSubTypes({
+  @JsonSubTypes.Type(value = Car.class, name = \\"Car\\"),
+  @JsonSubTypes.Type(value = Truck.class, name = \\"Truck\\")
+})
+/**
+ * Vehicle represents a union of types: Car, Truck
+ */
+public interface Vehicle {
+  VehicleType getVehicleType();
+}",
+  "public class Cargo {
+  @Valid
+  @JsonProperty(\\"vehicle\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Vehicle vehicle;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public Vehicle getVehicle() { return this.vehicle; }
+  public void setVehicle(Vehicle vehicle) { this.vehicle = vehicle; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Cargo self = (Cargo) o;
+      return 
+        Objects.equals(this.vehicle, self.vehicle) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)vehicle, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Cargo {\\\\n\\" +   
+      \\"    vehicle: \\" + toIndentedString(vehicle) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public class Car implements Vehicle {
+  @Valid
+  @NotNull
+  @JsonProperty(\\"vehicleType\\")
+  private final VehicleType vehicleType = VehicleType.CAR;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public VehicleType getVehicleType() { return this.vehicleType; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Car self = (Car) o;
+      return 
+        Objects.equals(this.vehicleType, self.vehicleType) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)vehicleType, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Car {\\\\n\\" +   
+      \\"    vehicleType: \\" + toIndentedString(vehicleType) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public enum VehicleType {
+  CAR((String)\\"Car\\"), TRUCK((String)\\"Truck\\");
+
+  private final String value;
+
+  VehicleType(String value) {
+    this.value = value;
+  }
+
+  @JsonValue
+  public String getValue() {
+    return value;
+  }
+
+  @JsonCreator
+  public static VehicleType fromValue(String value) {
+    for (VehicleType e : VehicleType.values()) {
+      if (e.value.equals(value)) {
+        return e;
+      }
+    }
+    throw new IllegalArgumentException(\\"Unexpected value '\\" + value + \\"'\\");
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+}",
+  "public class Truck implements Vehicle {
+  @Valid
+  @NotNull
+  @JsonProperty(\\"vehicleType\\")
+  private final VehicleType vehicleType = VehicleType.TRUCK;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public VehicleType getVehicleType() { return this.vehicleType; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Truck self = (Truck) o;
+      return 
+        Objects.equals(this.vehicleType, self.vehicleType) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)vehicleType, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Truck {\\\\n\\" +   
+      \\"    vehicleType: \\" + toIndentedString(vehicleType) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator render optionals correctly when enabled should render optional if no default 1`] = `
+Array [
+  "public class Pet {
+  @NotNull
+  @JsonProperty(\\"@petType\\")
+  private String atPetType;
+  @JsonProperty(\\"color\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String color;
+  @JsonProperty(\\"gender\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String gender = \\"male\\";
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getAtPetType() { return this.atPetType; }
+  public void setAtPetType(String atPetType) { this.atPetType = atPetType; }
+
+  public Optional<String> getColor() { return ofNullable(this.color); }
+  public void setColor(String color) { this.color = color; }
+
+  public String getGender() { return this.gender; }
+  public void setGender(String gender) { this.gender = gender; }
+
+  @JsonAnyGetter
+  public Optional<Map<String, Object>> getAdditionalProperties() { return ofNullable(this.additionalProperties); }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Pet self = (Pet) o;
+      return 
+        Objects.equals(this.atPetType, self.atPetType) &&
+        Objects.equals(this.color, self.color) &&
+        Objects.equals(this.gender, self.gender) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)atPetType, (Object)color, (Object)gender, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Pet {\\\\n\\" +   
+      \\"    atPetType: \\" + toIndentedString(atPetType) + \\"\\\\n\\" +
+      \\"    color: \\" + toIndentedString(color) + \\"\\\\n\\" +
+      \\"    gender: \\" + toIndentedString(gender) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator renders discriminator containing a special character when discriminator has a default 1`] = `
+Array [
+  "/**
+ * Pet represents a union of types: Fish, Bird
+ */
+public interface Pet {
+  String getAtType();
+}",
+  "public class Owner {
+  private Pet[] pets;
+
+  public Pet[] getPets() { return this.pets; }
+  public void setPets(Pet[] pets) { this.pets = pets; }
+}",
+  "public class Fish implements Pet {
+  private final String atType = \\"Fish\\";
+  private Map<String, Object> additionalProperties;
+
+  public String getAtType() { return this.atType; }
+
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+}",
+  "public class Bird implements Pet {
+  private final String atType = \\"Bird\\";
+  private Map<String, Object> additionalProperties;
+
+  public String getAtType() { return this.atType; }
+
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+}",
+]
+`;
+
+exports[`JavaGenerator should not render optional imports when only required field 1`] = `
+"public class OtherClass {
+  private String color;
+
+  public String getColor() { return this.color; }
+  public void setColor(String color) { this.color = color; }
+}"
+`;
+
+exports[`JavaGenerator should not render reserved keyword 1`] = `
+"public class Address {
+  private String reservedReservedEnum;
+  private String reservedEnum;
+
+  public String getReservedReservedEnum() { return this.reservedReservedEnum; }
+  public void setReservedReservedEnum(String reservedReservedEnum) { this.reservedReservedEnum = reservedReservedEnum; }
+
+  public String getReservedEnum() { return this.reservedEnum; }
+  public void setReservedEnum(String reservedEnum) { this.reservedEnum = reservedEnum; }
+}"
+`;
+
+exports[`JavaGenerator should render \`class\` type 1`] = `
+Array [
+  "",
+  "",
+  "",
+  "public class Address {
+  private String streetName;
+  private String city;
+  private String state;
+  private double houseNumber;
+  private Boolean marriage;
+  private Object members;
+  private Object[] arrayType;
+  private Map<String, Object> additionalProperties;
+
+  public String getStreetName() { return this.streetName; }
+  public void setStreetName(String streetName) { this.streetName = streetName; }
+
+  public String getCity() { return this.city; }
+  public void setCity(String city) { this.city = city; }
+
+  public String getState() { return this.state; }
+  public void setState(String state) { this.state = state; }
+
+  public double getHouseNumber() { return this.houseNumber; }
+  public void setHouseNumber(double houseNumber) { this.houseNumber = houseNumber; }
+
+  public Boolean getMarriage() { return this.marriage; }
+  public void setMarriage(Boolean marriage) { this.marriage = marriage; }
+
+  public Object getMembers() { return this.members; }
+  public void setMembers(Object members) { this.members = members; }
+
+  public Object[] getArrayType() { return this.arrayType; }
+  public void setArrayType(Object[] arrayType) { this.arrayType = arrayType; }
+
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+}",
+]
+`;
+
+exports[`JavaGenerator should render \`enum\` type (integer type) 1`] = `
+"public enum Numbers {
+  NUMBER_0((int)0), NUMBER_1((int)1), NUMBER_2((int)2), NUMBER_3((int)3);
+
+  private final int value;
+
+  Numbers(int value) {
+    this.value = value;
+  }
+
+  public int getValue() {
+    return value;
+  }
+
+  public static Numbers fromValue(int value) {
+    for (Numbers e : Numbers.values()) {
+      if (e.value == value) {
+        return e;
+      }
+    }
+    throw new IllegalArgumentException(\\"Unexpected value '\\" + value + \\"'\\");
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+}"
+`;
+
+exports[`JavaGenerator should render \`enum\` type (string type) 1`] = `
+"public enum States {
+  TEXAS((String)\\"Texas\\"), ALABAMA((String)\\"Alabama\\"), CALIFORNIA((String)\\"California\\"), NEW_YORK((String)\\"New York\\");
+
+  private final String value;
+
+  States(String value) {
+    this.value = value;
+  }
+
+  public String getValue() {
+    return value;
+  }
+
+  public static States fromValue(String value) {
+    for (States e : States.values()) {
+      if (e.value.equals(value)) {
+        return e;
+      }
+    }
+    throw new IllegalArgumentException(\\"Unexpected value '\\" + value + \\"'\\");
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+}"
+`;
+
+exports[`JavaGenerator should render \`enum\` type (union type) 1`] = `
+"public enum Union {
+  TEXAS((Object)\\"Texas\\"), ALABAMA((Object)\\"Alabama\\"), NUMBER_0((Object)0), NUMBER_1((Object)1), RESERVED_NUMBER_1((Object)\\"1\\"), TRUE((Object)\\"true\\"), CURLYLEFT_QUOTATION_TEST_QUOTATION_COLON_QUOTATION_TEST_QUOTATION_CURLYRIGHT((Object)\\"{\\\\\\"test\\\\\\":\\\\\\"test\\\\\\"}\\");
+
+  private final Object value;
+
+  Union(Object value) {
+    this.value = value;
+  }
+
+  public Object getValue() {
+    return value;
+  }
+
+  public static Union fromValue(Object value) {
+    for (Union e : Union.values()) {
+      if (e.value.equals(value)) {
+        return e;
+      }
+    }
+    throw new IllegalArgumentException(\\"Unexpected value '\\" + value + \\"'\\");
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+}"
+`;
+
+exports[`JavaGenerator should render List type for collections 1`] = `
+"public class CustomClass {
+  private List<Object> arrayType;
+
+  public List<Object> getArrayType() { return this.arrayType; }
+  public void setArrayType(List<Object> arrayType) { this.arrayType = arrayType; }
+}"
+`;
+
+exports[`JavaGenerator should render custom preset for \`enum\` type 1`] = `
+"@EnumAnnotation
+public enum CustomEnum {
+  TEXAS((String)\\"Texas\\"), ALABAMA((String)\\"Alabama\\"), CALIFORNIA((String)\\"California\\");
+
+  private final String value;
+
+  CustomEnum(String value) {
+    this.value = value;
+  }
+
+  public String getValue() {
+    return value;
+  }
+
+  public static CustomEnum fromValue(String value) {
+    for (CustomEnum e : CustomEnum.values()) {
+      if (e.value.equals(value)) {
+        return e;
+      }
+    }
+    throw new IllegalArgumentException(\\"Unexpected value '\\" + value + \\"'\\");
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+}"
+`;
+
+exports[`JavaGenerator should render enums with translated special characters 1`] = `
+"public enum States {
+  TEST_PLUS((String)\\"test+\\"), TEST((String)\\"test\\"), TEST_MINUS((String)\\"test-\\"), TEST_QUESTION_EXCLAMATION((String)\\"test?!\\"), ASTERISK_TEST((String)\\"*test\\");
+
+  private final String value;
+
+  States(String value) {
+    this.value = value;
+  }
+
+  public String getValue() {
+    return value;
+  }
+
+  public static States fromValue(String value) {
+    for (States e : States.values()) {
+      if (e.value.equals(value)) {
+        return e;
+      }
+    }
+    throw new IllegalArgumentException(\\"Unexpected value '\\" + value + \\"'\\");
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+}"
+`;
+
+exports[`JavaGenerator should render import for date, time and duration when used 1`] = `
+"public class OtherClass {
+  private LocalDate birthdate;
+  private java.time.OffsetDateTime creationDate;
+  private OffsetTime creationTime;
+  private Duration duration;
+
+  public LocalDate getBirthdate() { return this.birthdate; }
+  public void setBirthdate(LocalDate birthdate) { this.birthdate = birthdate; }
+
+  public java.time.OffsetDateTime getCreationDate() { return this.creationDate; }
+  public void setCreationDate(java.time.OffsetDateTime creationDate) { this.creationDate = creationDate; }
+
+  public OffsetTime getCreationTime() { return this.creationTime; }
+  public void setCreationTime(OffsetTime creationTime) { this.creationTime = creationTime; }
+
+  public Duration getDuration() { return this.duration; }
+  public void setDuration(Duration duration) { this.duration = duration; }
+}"
+`;
+
+exports[`JavaGenerator should render models and their dependencies 1`] = `
+Array [
+  "package test.packageName;
+
+
+",
+  "package test.packageName;
+
+
+",
+  "package test.packageName;
+
+
+",
+  "package test.packageName;
+import test.packageName.OtherModel;
+import java.util.Map;
+public class Address {
+  private String streetName;
+  private String city;
+  private String state;
+  private double houseNumber;
+  private Boolean marriage;
+  private Object members;
+  private Object[] arrayType;
+  private OtherModel otherModel;
+  private Map<String, Object> additionalProperties;
+
+  public String getStreetName() { return this.streetName; }
+  public void setStreetName(String streetName) { this.streetName = streetName; }
+
+  public String getCity() { return this.city; }
+  public void setCity(String city) { this.city = city; }
+
+  public String getState() { return this.state; }
+  public void setState(String state) { this.state = state; }
+
+  public double getHouseNumber() { return this.houseNumber; }
+  public void setHouseNumber(double houseNumber) { this.houseNumber = houseNumber; }
+
+  public Boolean getMarriage() { return this.marriage; }
+  public void setMarriage(Boolean marriage) { this.marriage = marriage; }
+
+  public Object getMembers() { return this.members; }
+  public void setMembers(Object members) { this.members = members; }
+
+  public Object[] getArrayType() { return this.arrayType; }
+  public void setArrayType(Object[] arrayType) { this.arrayType = arrayType; }
+
+  public OtherModel getOtherModel() { return this.otherModel; }
+  public void setOtherModel(OtherModel otherModel) { this.otherModel = otherModel; }
+
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+}",
+  "package test.packageName;
+
+import java.util.Map;
+public class OtherModel {
+  private String streetName;
+  private Map<String, Object> additionalProperties;
+
+  public String getStreetName() { return this.streetName; }
+  public void setStreetName(String streetName) { this.streetName = streetName; }
+
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+}",
+]
+`;
+
+exports[`JavaGenerator should render optional for non-required field 1`] = `
+"public class OtherClass {
+  private String color;
+  private String[] tools;
+
+  public Optional<String> getColor() { return ofNullable(this.color); }
+  public void setColor(String color) { this.color = color; }
+
+  public Optional<String[]> getTools() { return ofNullable(this.tools); }
+  public void setTools(String[] tools) { this.tools = tools; }
+}"
+`;
+
+exports[`JavaGenerator should work custom preset for \`class\` type 1`] = `
+"public class CustomClass {
+  @JsonProperty(\\"property\\")
+  private String property;
+  @JsonProperty(\\"additionalProperties\\")
+  private Map<String, Object> additionalProperties;
+
+  @JsonProperty(\\"property\\")
+  public String getProperty() { return this.property; }
+  @JsonProperty(\\"property\\")
+  public void setProperty(String property) { this.property = property; }
+
+  @JsonProperty(\\"additionalProperties\\")
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  @JsonProperty(\\"additionalProperties\\")
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+}"
+`;
+
+exports[`JavaGenerator when collection type is list and unique items is true it should render a set should create a set for unique arrays 1`] = `
+Array [
+  "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\\"petType\\", visible=true)
+@JsonSubTypes({
+  @JsonSubTypes.Type(value = Bird.class, name = \\"Bird\\")
+})
+/**
+ * Pet represents a union of types: Bird
+ */
+public interface Pet {
+  String getPetType();
+}",
+  "public class Owner {
+  @JsonProperty(\\"name\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String name;
+  @Valid
+  @JsonProperty(\\"pets\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private List<Pet> pets;
+  @Valid
+  @JsonProperty(\\"possibleDuplicatePets\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private List<Pet> possibleDuplicatePets;
+  @Valid
+  @JsonProperty(\\"uniquePets\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Set<Pet> uniquePets;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getName() { return this.name; }
+  public void setName(String name) { this.name = name; }
+
+  public List<Pet> getPets() { return this.pets; }
+  public void setPets(List<Pet> pets) { this.pets = pets; }
+
+  public List<Pet> getPossibleDuplicatePets() { return this.possibleDuplicatePets; }
+  public void setPossibleDuplicatePets(List<Pet> possibleDuplicatePets) { this.possibleDuplicatePets = possibleDuplicatePets; }
+
+  public Set<Pet> getUniquePets() { return this.uniquePets; }
+  public void setUniquePets(Set<Pet> uniquePets) { this.uniquePets = uniquePets; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Owner self = (Owner) o;
+      return 
+        Objects.equals(this.name, self.name) &&
+        Objects.equals(this.pets, self.pets) &&
+        Objects.equals(this.possibleDuplicatePets, self.possibleDuplicatePets) &&
+        Objects.equals(this.uniquePets, self.uniquePets) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)name, (Object)pets, (Object)possibleDuplicatePets, (Object)uniquePets, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Owner {\\\\n\\" +   
+      \\"    name: \\" + toIndentedString(name) + \\"\\\\n\\" +
+      \\"    pets: \\" + toIndentedString(pets) + \\"\\\\n\\" +
+      \\"    possibleDuplicatePets: \\" + toIndentedString(possibleDuplicatePets) + \\"\\\\n\\" +
+      \\"    uniquePets: \\" + toIndentedString(uniquePets) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+  "public class Bird implements Pet {
+  @NotNull
+  @JsonProperty(\\"petType\\")
+  private final String petType = \\"Bird\\";
+  @JsonProperty(\\"breed\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Object breed;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public String getPetType() { return this.petType; }
+
+  public Object getBreed() { return this.breed; }
+  public void setBreed(Object breed) { this.breed = breed; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Bird self = (Bird) o;
+      return 
+        Objects.equals(this.petType, self.petType) &&
+        Objects.equals(this.breed, self.breed) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)petType, (Object)breed, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Bird {\\\\n\\" +   
+      \\"    petType: \\" + toIndentedString(petType) + \\"\\\\n\\" +
+      \\"    breed: \\" + toIndentedString(breed) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator when default is used, render field with default should create enum field with default 1`] = `
+Array [
+  "public class Owner {
+  private LegalForm legalForm = LegalForm.UNKNOWN;
+
+  public LegalForm getLegalForm() { return this.legalForm; }
+  public void setLegalForm(LegalForm legalForm) { this.legalForm = legalForm; }
+}",
+  "public enum LegalForm {
+  UNKNOWN((String)\\"UNKNOWN\\"), PERSON((String)\\"PERSON\\"), CORPORATION((String)\\"CORPORATION\\");
+
+  private final String value;
+
+  LegalForm(String value) {
+    this.value = value;
+  }
+
+  public String getValue() {
+    return value;
+  }
+
+  public static LegalForm fromValue(String value) {
+    for (LegalForm e : LegalForm.values()) {
+      if (e.value.equals(value)) {
+        return e;
+      }
+    }
+    throw new IllegalArgumentException(\\"Unexpected value '\\" + value + \\"'\\");
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator when default is used, render field with default should create enum field without default if invalid 1`] = `
+Array [
+  "public class Owner {
+  private LegalForm legalForm;
+
+  public LegalForm getLegalForm() { return this.legalForm; }
+  public void setLegalForm(LegalForm legalForm) { this.legalForm = legalForm; }
+}",
+  "public enum LegalForm {
+  PERSON((String)\\"PERSON\\"), CORPORATION((String)\\"CORPORATION\\");
+
+  private final String value;
+
+  LegalForm(String value) {
+    this.value = value;
+  }
+
+  public String getValue() {
+    return value;
+  }
+
+  public static LegalForm fromValue(String value) {
+    for (LegalForm e : LegalForm.values()) {
+      if (e.value.equals(value)) {
+        return e;
+      }
+    }
+    throw new IllegalArgumentException(\\"Unexpected value '\\" + value + \\"'\\");
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator when default is used, render field with default should create field with default 1`] = `
+Array [
+  "public class Owner {
+  @JsonProperty(\\"id\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private UUID id = UUID.fromString(\\"e3395ed6-89e2-458a-b9e0-d2e2c2bab6e6\\");
+  @JsonProperty(\\"name\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String name;
+  @JsonProperty(\\"age\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Integer age = 18;
+  @JsonProperty(\\"daysSince\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Long daysSince = 544999999;
+  @JsonProperty(\\"daysBefore\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Double daysBefore = 100.5;
+  @JsonProperty(\\"creationTime\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private java.time.OffsetDateTime creationTime = java.time.OffsetDateTime.parse(\\"2023-01-01T00:00:00Z\\");
+  @JsonProperty(\\"gender\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String gender = \\"male\\";
+  @JsonProperty(\\"birthdate\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private LocalDate birthdate = LocalDate.parse(\\"2000-01-01\\");
+  @JsonProperty(\\"isEmployed\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Boolean isEmployed = true;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public UUID getId() { return this.id; }
+  public void setId(UUID id) { this.id = id; }
+
+  public String getName() { return this.name; }
+  public void setName(String name) { this.name = name; }
+
+  public Integer getAge() { return this.age; }
+  public void setAge(Integer age) { this.age = age; }
+
+  public Long getDaysSince() { return this.daysSince; }
+  public void setDaysSince(Long daysSince) { this.daysSince = daysSince; }
+
+  public Double getDaysBefore() { return this.daysBefore; }
+  public void setDaysBefore(Double daysBefore) { this.daysBefore = daysBefore; }
+
+  public java.time.OffsetDateTime getCreationTime() { return this.creationTime; }
+  public void setCreationTime(java.time.OffsetDateTime creationTime) { this.creationTime = creationTime; }
+
+  public String getGender() { return this.gender; }
+  public void setGender(String gender) { this.gender = gender; }
+
+  public LocalDate getBirthdate() { return this.birthdate; }
+  public void setBirthdate(LocalDate birthdate) { this.birthdate = birthdate; }
+
+  public Boolean getIsEmployed() { return this.isEmployed; }
+  public void setIsEmployed(Boolean isEmployed) { this.isEmployed = isEmployed; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Owner self = (Owner) o;
+      return 
+        Objects.equals(this.id, self.id) &&
+        Objects.equals(this.name, self.name) &&
+        Objects.equals(this.age, self.age) &&
+        Objects.equals(this.daysSince, self.daysSince) &&
+        Objects.equals(this.daysBefore, self.daysBefore) &&
+        Objects.equals(this.creationTime, self.creationTime) &&
+        Objects.equals(this.gender, self.gender) &&
+        Objects.equals(this.birthdate, self.birthdate) &&
+        Objects.equals(this.isEmployed, self.isEmployed) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)id, (Object)name, (Object)age, (Object)daysSince, (Object)daysBefore, (Object)creationTime, (Object)gender, (Object)birthdate, (Object)isEmployed, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Owner {\\\\n\\" +   
+      \\"    id: \\" + toIndentedString(id) + \\"\\\\n\\" +
+      \\"    name: \\" + toIndentedString(name) + \\"\\\\n\\" +
+      \\"    age: \\" + toIndentedString(age) + \\"\\\\n\\" +
+      \\"    daysSince: \\" + toIndentedString(daysSince) + \\"\\\\n\\" +
+      \\"    daysBefore: \\" + toIndentedString(daysBefore) + \\"\\\\n\\" +
+      \\"    creationTime: \\" + toIndentedString(creationTime) + \\"\\\\n\\" +
+      \\"    gender: \\" + toIndentedString(gender) + \\"\\\\n\\" +
+      \\"    birthdate: \\" + toIndentedString(birthdate) + \\"\\\\n\\" +
+      \\"    isEmployed: \\" + toIndentedString(isEmployed) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator when default with custom type mappings is used, render field with default should create field with default and custom type mappings 1`] = `
+Array [
+  "public class Owner {
+  @JsonProperty(\\"id\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private UUID id = UUID.fromString(\\"e3395ed6-89e2-458a-b9e0-d2e2c2bab6e6\\");
+  @JsonProperty(\\"name\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String name;
+  @JsonProperty(\\"age\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Integer age = 18;
+  @JsonProperty(\\"daysSince\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Long daysSince = 544999999;
+  @JsonProperty(\\"daysBefore\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private BigDecimal daysBefore = new BigDecimal(100.5);
+  @JsonProperty(\\"creationTime\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Instant creationTime = Instant.parse(\\"2023-01-01T00:00:00Z\\");
+  @JsonProperty(\\"gender\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String gender = \\"male\\";
+  @JsonProperty(\\"birthdate\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private LocalDate birthdate = LocalDate.parse(\\"2000-01-01\\");
+  @JsonProperty(\\"isEmployed\\")
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Boolean isEmployed = true;
+  @JsonAnySetter
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Map<String, Object> additionalProperties;
+
+  public UUID getId() { return this.id; }
+  public void setId(UUID id) { this.id = id; }
+
+  public String getName() { return this.name; }
+  public void setName(String name) { this.name = name; }
+
+  public Integer getAge() { return this.age; }
+  public void setAge(Integer age) { this.age = age; }
+
+  public Long getDaysSince() { return this.daysSince; }
+  public void setDaysSince(Long daysSince) { this.daysSince = daysSince; }
+
+  public BigDecimal getDaysBefore() { return this.daysBefore; }
+  public void setDaysBefore(BigDecimal daysBefore) { this.daysBefore = daysBefore; }
+
+  public Instant getCreationTime() { return this.creationTime; }
+  public void setCreationTime(Instant creationTime) { this.creationTime = creationTime; }
+
+  public String getGender() { return this.gender; }
+  public void setGender(String gender) { this.gender = gender; }
+
+  public LocalDate getBirthdate() { return this.birthdate; }
+  public void setBirthdate(LocalDate birthdate) { this.birthdate = birthdate; }
+
+  public Boolean getIsEmployed() { return this.isEmployed; }
+  public void setIsEmployed(Boolean isEmployed) { this.isEmployed = isEmployed; }
+
+  @JsonAnyGetter
+  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }
+  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Owner self = (Owner) o;
+      return 
+        Objects.equals(this.id, self.id) &&
+        Objects.equals(this.name, self.name) &&
+        Objects.equals(this.age, self.age) &&
+        Objects.equals(this.daysSince, self.daysSince) &&
+        Objects.equals(this.daysBefore, self.daysBefore) &&
+        Objects.equals(this.creationTime, self.creationTime) &&
+        Objects.equals(this.gender, self.gender) &&
+        Objects.equals(this.birthdate, self.birthdate) &&
+        Objects.equals(this.isEmployed, self.isEmployed) &&
+        Objects.equals(this.additionalProperties, self.additionalProperties);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash((Object)id, (Object)name, (Object)age, (Object)daysSince, (Object)daysBefore, (Object)creationTime, (Object)gender, (Object)birthdate, (Object)isEmployed, (Object)additionalProperties);
+  }
+
+  @Override
+  public String toString() {
+    return \\"class Owner {\\\\n\\" +   
+      \\"    id: \\" + toIndentedString(id) + \\"\\\\n\\" +
+      \\"    name: \\" + toIndentedString(name) + \\"\\\\n\\" +
+      \\"    age: \\" + toIndentedString(age) + \\"\\\\n\\" +
+      \\"    daysSince: \\" + toIndentedString(daysSince) + \\"\\\\n\\" +
+      \\"    daysBefore: \\" + toIndentedString(daysBefore) + \\"\\\\n\\" +
+      \\"    creationTime: \\" + toIndentedString(creationTime) + \\"\\\\n\\" +
+      \\"    gender: \\" + toIndentedString(gender) + \\"\\\\n\\" +
+      \\"    birthdate: \\" + toIndentedString(birthdate) + \\"\\\\n\\" +
+      \\"    isEmployed: \\" + toIndentedString(isEmployed) + \\"\\\\n\\" +
+      \\"    additionalProperties: \\" + toIndentedString(additionalProperties) + \\"\\\\n\\" +
+    \\"}\\";
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return \\"null\\";
+    }
+    return o.toString().replace(\\"\\\\n\\", \\"\\\\n    \\");
+  }
+}",
+]
+`;
+
+exports[`JavaGenerator with inheritance using records should create interface with getters without "get" prefix 1`] = `
+Array [
+  "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\\"petType\\", visible=true)
+@JsonSubTypes({
+  @JsonSubTypes.Type(value = Cat.class, name = \\"Cat\\"),
+  @JsonSubTypes.Type(value = Dog.class, name = \\"Dog\\")
+})
+/**
+ * Pet represents a union of types: Cat, Dog
+ */
+public interface Pet {
+  String petType();
+}",
+  "public record Owner(String name, List<Pet> pet) {
+  
+}",
+  "public record Cat(String petType, String color) implements Pet {
+  
+}",
+  "public record Dog(String petType, String color) implements Pet {
+  
+}",
+]
+`;

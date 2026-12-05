@@ -1,0 +1,21 @@
+{
+  "case": "smoke/typescript-address.json",
+  "modelina": "f8e205b",
+  "models": [
+    {
+      "modelName": "Address",
+      "result": "class Address {\n  private _streetName: string;\n  private _houseNumber: number;\n  private _marriage?: boolean;\n  private _members?: string | number | boolean;\n  private _arrayType: (string | number | any)[];\n  private _reservedStatus?: ReservedStatus;\n  private _reservedLocation?: ReservedLocation;\n  private _additionalProperties?: Map<string, any | string>;\n\n  constructor(input: {\n    streetName: string,\n    houseNumber: number,\n    marriage?: boolean,\n    members?: string | number | boolean,\n    arrayType: (string | number | any)[],\n    reservedStatus?: ReservedStatus,\n    reservedLocation?: ReservedLocation,\n    additionalProperties?: Map<string, any | string>,\n  }) {\n    this._streetName = input.streetName;\n    this._houseNumber = input.houseNumber;\n    this._marriage = input.marriage;\n    this._members = input.members;\n    this._arrayType = input.arrayType;\n    this._reservedStatus = input.reservedStatus;\n    this._reservedLocation = input.reservedLocation;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get streetName(): string { return this._streetName; }\n  set streetName(streetName: string) { this._streetName = streetName; }\n\n  get houseNumber(): number { return this._houseNumber; }\n  set houseNumber(houseNumber: number) { this._houseNumber = houseNumber; }\n\n  get marriage(): boolean | undefined { return this._marriage; }\n  set marriage(marriage: boolean | undefined) { this._marriage = marriage; }\n\n  get members(): string | number | boolean | undefined { return this._members; }\n  set members(members: string | number | boolean | undefined) { this._members = members; }\n\n  get arrayType(): (string | number | any)[] { return this._arrayType; }\n  set arrayType(arrayType: (string | number | any)[]) { this._arrayType = arrayType; }\n\n  get reservedStatus(): ReservedStatus | undefined { return this._reservedStatus; }\n  set reservedStatus(reservedStatus: ReservedStatus | undefined) { this._reservedStatus = reservedStatus; }\n\n  get reservedLocation(): ReservedLocation | undefined { return this._reservedLocation; }\n  set reservedLocation(reservedLocation: ReservedLocation | undefined) { this._reservedLocation = reservedLocation; }\n\n  get additionalProperties(): Map<string, any | string> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any | string> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ReservedStatus",
+      "result": "enum ReservedStatus {\n  ACTIVE = \"active\",\n  INACTIVE = \"inactive\",\n  PENDING_SPACE_REVIEW = \"pending review\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ReservedLocation",
+      "result": "class ReservedLocation {\n  private _lat: number;\n  private _lng: number;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    lat: number,\n    lng: number,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._lat = input.lat;\n    this._lng = input.lng;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get lat(): number { return this._lat; }\n  set lat(lat: number) { this._lat = lat; }\n\n  get lng(): number { return this._lng; }\n  set lng(lng: number) { this._lng = lng; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

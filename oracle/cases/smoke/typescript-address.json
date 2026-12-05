@@ -1,0 +1,26 @@
+{
+  "description": "Smoke: JSON Schema object with nested object, enum, array, additionalProperties -> TypeScript classes (defaults)",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "$id": "Address",
+    "type": "object",
+    "properties": {
+      "street_name": { "type": "string" },
+      "house_number": { "type": "number" },
+      "marriage": { "type": "boolean", "description": "Status if marriage live in given house" },
+      "members": { "oneOf": [{ "type": "string" }, { "type": "number" }, { "type": "boolean" }] },
+      "array_type": { "type": "array", "items": [{ "type": "string" }, { "type": "number" }] },
+      "status": { "type": "string", "enum": ["active", "inactive", "pending review"] },
+      "location": {
+        "$id": "Location",
+        "type": "object",
+        "properties": { "lat": { "type": "number" }, "lng": { "type": "number" } },
+        "required": ["lat", "lng"]
+      }
+    },
+    "patternProperties": { "^S(.?*)test&": { "type": "string" } },
+    "required": ["street_name", "house_number", "array_type"]
+  }
+}

@@ -11,13 +11,13 @@ Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/g
 
 | id | task | status |
 |---|---|---|
-| M0.001 | package skeleton `com.asyncapi.kmp.modelina.{input,interpreter,metamodel,split,constrain,render,generators}` + test source layout | todo |
-| M0.002 | `IdentityMap` / `IdentitySet` (identity-keyed, insertion-ordered), common | todo |
-| M0.003 | `jscompat`: literal port of `change-case` ^4.1.2 | todo |
-| M0.004 | `jscompat`: `jsonStringify` + JS number formatting | todo |
-| M0.005 | `.snap` reader (jest snapshot format), usable from `commonTest` on JVM + JS | todo |
-| M0.006 | upstream test fixtures + `.snap` files pinned into the repo; resource path helper for JVM + JS tests | todo |
-| M0.007 | `oracle/` Node harness pinned to `f8e205b`, golden format, first case + Kotlin golden reader | todo |
+| M0.001 | package skeleton `com.asyncapi.kmp.modelina.{input,interpreter,metamodel,split,constrain,render,generators}` + test source layout | done |
+| M0.002 | `IdentityMap` / `IdentitySet` (identity-keyed, insertion-ordered), common | done |
+| M0.003 | `jscompat`: literal port of `change-case` ^4.1.2 | done |
+| M0.004 | `jscompat`: `jsonStringify` + JS number formatting | done |
+| M0.005 | `.snap` reader (jest snapshot format), usable from `commonTest` on JVM + JS | done |
+| M0.006 | upstream test fixtures + `.snap` files pinned into the repo; resource path helper for JVM + JS tests | done |
+| M0.007 | `oracle/` Node harness pinned to `f8e205b`, golden format, first case + Kotlin golden reader | done |
 
 ## Parser tasks (prereq of phase 3, independent of Modelina)
 

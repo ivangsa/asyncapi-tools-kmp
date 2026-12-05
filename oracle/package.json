@@ -1,0 +1,21 @@
+{
+  "name": "asyncapi-tools-kmp-oracle",
+  "private": true,
+  "description": "Oracle harness: runs upstream TS tools to produce goldens for the KMP port (D10, D17). Node is needed only to regenerate goldens.",
+  "type": "module",
+  "scripts": {
+    "jscompat": "node jscompat/generate.mjs ../asyncapi-modelina/src/commonTest/resources/jscompat",
+    "build-modelina": "sh build-modelina.sh",
+    "goldens": "node run.mjs"
+  },
+  "dependencies": {
+    "change-case": "4.1.2",
+    "no-case": "3.0.4",
+    "camel-case": "4.1.2",
+    "pascal-case": "3.1.2",
+    "param-case": "3.0.4",
+    "constant-case": "3.0.4",
+    "snake-case": "3.0.4",
+    "dot-case": "3.0.4"
+  }
+}

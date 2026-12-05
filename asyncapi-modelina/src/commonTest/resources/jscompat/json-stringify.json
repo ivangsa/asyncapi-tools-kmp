@@ -1,0 +1,124 @@
+{
+ "strings": [
+  {
+   "input": "",
+   "json": "\"\""
+  },
+  {
+   "input": "plain",
+   "json": "\"plain\""
+  },
+  {
+   "input": "quote\"",
+   "json": "\"quote\\\"\""
+  },
+  {
+   "input": "backslash",
+   "json": "\"backslash\""
+  },
+  {
+   "input": "\b\f\n\r\t",
+   "json": "\"\\b\\f\\n\\r\\t\""
+  },
+  {
+   "input": "\u0000\u0001\u001f",
+   "json": "\"\\u0000\\u0001\\u001f\""
+  },
+  {
+   "input": "",
+   "json": "\"\""
+  },
+  {
+   "input": "é😀",
+   "json": "\"é😀\""
+  },
+  {
+   "input": "\ud800",
+   "json": "\"\\ud800\""
+  },
+  {
+   "input": "\udc00x",
+   "json": "\"\\udc00x\""
+  },
+  {
+   "input": "a\ud83dz",
+   "json": "\"a\\ud83dz\""
+  },
+  {
+   "input": "  ",
+   "json": "\"  \""
+  },
+  {
+   "input": "</script>",
+   "json": "\"</script>\""
+  }
+ ],
+ "structures": [
+  {
+   "input": {},
+   "json": "{}"
+  },
+  {
+   "input": [],
+   "json": "[]"
+  },
+  {
+   "input": [
+    1,
+    "a",
+    true,
+    null
+   ],
+   "json": "[1,\"a\",true,null]"
+  },
+  {
+   "input": {
+    "a": 1,
+    "b": [
+     1,
+     2,
+     {
+      "c": "d"
+     }
+    ],
+    "e": null,
+    "f": false
+   },
+   "json": "{\"a\":1,\"b\":[1,2,{\"c\":\"d\"}],\"e\":null,\"f\":false}"
+  },
+  {
+   "input": {
+    "quo\"te": "v",
+    "z": 1,
+    "a": 2
+   },
+   "json": "{\"quo\\\"te\":\"v\",\"z\":1,\"a\":2}"
+  },
+  {
+   "input": [
+    [
+     []
+    ]
+   ],
+   "json": "[[[]]]"
+  },
+  {
+   "input": {
+    "nested": {
+     "deeper": {
+      "n": 1.5e-7
+     }
+    }
+   },
+   "json": "{\"nested\":{\"deeper\":{\"n\":1.5e-7}}}"
+  },
+  {
+   "input": [
+    1e+21,
+    0,
+    0.1
+   ],
+   "json": "[1e+21,0,0.1]"
+  }
+ ]
+}

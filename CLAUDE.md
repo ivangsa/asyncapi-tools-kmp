@@ -42,6 +42,18 @@ The upstream TS code is the spec: port WHAT it does exactly; decisions only cove
 9. **Scope**: touch only files of your task (+ manifest/quirks rows). Missing dependency or a blocking question → mark `blocked` with a one-line reason in the manifest and add it to `porting/open-questions.md`. Do not port ahead.
 10. **Done** = ported specs green on JVM and JS (`./gradlew :asyncapi-modelina:build`), no golden exceptions, quirks logged, manifest row `done`.
 
+## Test helpers (`asyncapi-modelina/src/commonTest/.../testing`)
+- `SnapFile.upstream("<dir>/__snapshots__/<Spec>.spec.ts.snap")[key]` + `assertMatchesSnapshot(snap, key, value)`. Key = jest name: describe blocks + test name + ` 1`.
+- `prettyFormat(value)`: jest 27 pretty-format. Ported model classes implement `JsPrettyObject` in test code (constructor name + JS own props; `JsUndefined` for undefined).
+- `TestPaths.UPSTREAM_TEST`: pinned upstream fixtures (`sh porting/tools/sync-fixtures.sh` after re-pin). `readTextFile`, `readJsonFile(...).toPlain()` → map-contract values.
+- `Golden.load("<group>/<case>.json")` + `assertMatchesGolden(golden, models)`: oracle goldens.
+- `IdentityMap`/`IdentitySet` (`util`), `jsonStringify`, `jsNumberToString`, change-case functions (`jscompat`).
+
+## Oracle (`oracle/`, Node 18+)
+- `npm ci && npm run build-modelina` once (builds pinned Modelina into `oracle/.modelina`).
+- Add a case `oracle/cases/<group>/<name>.json` (format in `oracle/run.mjs`), then `npm run goldens [-- <filter>]`; commit case + golden.
+- `npm run jscompat` regenerates jscompat expected values.
+
 ## Commits
 - One task per commit: `port(M1.009): CommonModel` (task id + upstream name). Infra: `build: ...`, `docs: ...`, `test: ...`.
 - Body only if non-obvious (quirks added, jscompat additions, deviations).

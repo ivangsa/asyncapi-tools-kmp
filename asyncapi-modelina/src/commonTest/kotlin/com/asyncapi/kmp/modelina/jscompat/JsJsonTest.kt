@@ -1,0 +1,43 @@
+package com.asyncapi.kmp.modelina.jscompat
+
+import com.asyncapi.kmp.modelina.testing.TestPaths
+import com.asyncapi.kmp.modelina.testing.readJsonFile
+import com.asyncapi.kmp.modelina.testing.toPlain
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+
+class JsJsonTest {
+    private val fixture = readJsonFile("${TestPaths.MODULE_DIR}/src/commonTest/resources/jscompat/json-stringify.json").jsonObject
+
+    @Test
+    fun stringsAreEscapedLikeJs() {
+        for (c in fixture["strings"]!!.jsonArray.map { it.jsonObject }) {
+            val input = c["input"]!!.jsonPrimitive.content
+            assertEquals(c["json"]!!.jsonPrimitive.content, jsonStringify(input), "input code units ${input.map { it.code }}")
+        }
+    }
+
+    @Test
+    fun structuresMatchJs() {
+        for (c in fixture["structures"]!!.jsonArray.map { it.jsonObject }) {
+            assertEquals(c["json"]!!.jsonPrimitive.content, jsonStringify(c["input"]!!.toPlain()))
+        }
+    }
+
+    @Test
+    fun circularStructureThrowsLikeJs() {
+        val a = LinkedHashMap<String, Any?>()
+        a["self"] = listOf(a)
+        assertFailsWith<JsCircularStructureException> { jsonStringify(a) }
+    }
+
+    @Test
+    fun sharedNonCircularNodeIsFine() {
+        val shared = mapOf("x" to 1L)
+        assertEquals("""{"a":{"x":1},"b":{"x":1}}""", jsonStringify(mapOf("a" to shared, "b" to shared)))
+    }
+}
