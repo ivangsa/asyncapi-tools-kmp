@@ -35,17 +35,17 @@ class GetNearestDependenciesArgument(
     val alreadyVisitedNodes: MutableList<Any?>,
 )
 
-// QUIRK Q5 mergePartialAndDefault shallow-copies this default, so calls without `arg` push into this
-// shared list: it grows across all calls (process-wide; also shared between JVM threads) and later
-// calls skip any model visited by an earlier top-level call.
-private val defaultGetNearestDependenciesArgument: Map<String, Any?> = mapOf(
+// QUIRK Q5 (fixed) upstream default is module-level and only shallow-copied by mergePartialAndDefault, so
+// calls without `arg` push into one shared array that grows across calls (later calls skip models visited
+// by earlier ones). Here the default is a fresh list per call.
+private fun defaultGetNearestDependenciesArgument(): Map<String, Any?> = mapOf(
     "alreadyVisitedNodes" to ArrayList<Any?>(),
 )
 
 @Suppress("UNCHECKED_CAST")
 private fun argumentsToUse(arg: GetNearestDependenciesArgument?): GetNearestDependenciesArgument {
     val merged = mergePartialAndDefault(
-        defaultGetNearestDependenciesArgument,
+        defaultGetNearestDependenciesArgument(),
         arg?.let { mapOf("alreadyVisitedNodes" to it.alreadyVisitedNodes) },
     )
     return GetNearestDependenciesArgument(merged["alreadyVisitedNodes"] as MutableList<Any?>)
