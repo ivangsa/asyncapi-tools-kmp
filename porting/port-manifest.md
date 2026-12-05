@@ -32,12 +32,12 @@ Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/g
 
 | id | upstream src | loc | specs | snapshots | deps | status |
 |---|---|---|---|---|---|---|
-| M1.001 | `generators/AbstractDependencyManager.ts` | 15 | - | - | - | todo |
-| M1.002 | `models/MetaModel.ts` | 123 | - | - | - | todo |
-| M1.003 | `models/InputMetaModel.ts` | 10 | - | - | M1.002 | todo |
-| M1.004 | `utils/Partials.ts` | 62 | `test/utils/Partials.spec.ts` | - | - | todo |
-| M1.005 | `helpers/DependencyHelpers.ts`<br>`models/ConstrainedMetaModel.ts` | 365 | `test/helpers/DependencyHelpers.spec.ts`<br>`test/models/ConstrainedMetaModel.spec.ts` | - | M1.002, M1.004 | todo |
-| M1.006 | `models/OutputModel.ts` | 50 | `test/models/OutputModel.spec.ts` | - | M1.003, M1.005 | todo |
+| M1.001 | `generators/AbstractDependencyManager.ts` | 15 | - | - | - | done |
+| M1.002 | `models/MetaModel.ts` | 123 | - | - | - | done |
+| M1.003 | `models/InputMetaModel.ts` | 10 | - | - | M1.002 | done |
+| M1.004 | `utils/Partials.ts` | 62 | `test/utils/Partials.spec.ts` | - | - | done |
+| M1.005 | `helpers/DependencyHelpers.ts`<br>`models/ConstrainedMetaModel.ts` | 365 | `test/helpers/DependencyHelpers.spec.ts`<br>`test/models/ConstrainedMetaModel.spec.ts` | - | M1.002, M1.004 | done (29/31 ConstrainedMetaModel spec tests deferred to M1.022) |
+| M1.006 | `models/OutputModel.ts` | 50 | `test/models/OutputModel.spec.ts` | - | M1.003, M1.005 | done |
 | M1.007 | `helpers/FormatHelpers.ts` | 251 | `test/helpers/FormatHelpers.spec.ts` | - | - | done |
 | M1.008 | `utils/LoggingInterface.ts` | 51 | `test/utils/LoggingInterface.spec.ts` | - | - | todo |
 | M1.009 | `models/CommonModel.ts` | 859 | `test/models/CommonModel.spec.ts` | - | M1.008 | todo |
@@ -53,7 +53,7 @@ Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/g
 | M1.019 | `processors/InputProcessor.ts` | 68 | `test/processors/InputProcessor.spec.ts` | - | M1.003, M1.015, M1.017, M1.018 | todo |
 | M1.020 | `generators/AbstractGenerator.ts`<br>`generators/AbstractRenderer.ts`<br>`models/Preset.ts`<br>`utils/guards.ts` | 506 | `test/generators/AbstractGenerator.spec.ts`<br>`test/generators/AbstractRenderer.spec.ts` | - | M1.001, M1.002, M1.003, M1.004, M1.005, M1.006, M1.007, M1.015, M1.016, M1.019 | todo |
 | M1.021 | `helpers/Constraints.ts` | 134 | `test/helpers/Constraints.spec.ts` | - | M1.002, M1.005 | todo |
-| M1.022 | `helpers/MetaModelToConstrained.ts` | 556 | - | - | M1.001, M1.002, M1.005 | todo |
+| M1.022 | `helpers/MetaModelToConstrained.ts` | 556 | `test/models/ConstrainedMetaModel.spec.ts` (29 tests deferred from M1.005, need `test/TestUtils/TestConstrainer.ts`) | - | M1.001, M1.002, M1.005 | todo |
 | M1.023 | `helpers/TypeHelpers.ts` | 146 | `test/helpers/TypeHelpers.spec.ts` | - | M1.001, M1.005 | todo |
 | M1.024 | `helpers/ConstrainedTypes.ts` | 315 | - | - | M1.001, M1.005, M1.008, M1.022, M1.023 | todo |
 | M1.025 | `helpers/ConstrainHelpers.ts` | 132 | `test/helpers/ConstrainHelpers.spec.ts` | - | M1.001, M1.002, M1.005, M1.022, M1.023, M1.024 | todo |

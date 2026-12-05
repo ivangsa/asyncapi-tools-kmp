@@ -9,7 +9,7 @@ package com.asyncapi.kmp.modelina.util
  * Kotlin: Map/List/primitives/functions are not class instances; any other object is.
  */
 private fun isClass(obj: Any?): Boolean {
-    // QUIRK Q? upstream reads `obj.constructor` unguarded: TypeError on null/undefined partial values.
+    // QUIRK Q6 upstream reads `obj.constructor` unguarded: TypeError on null/undefined partial values.
     if (obj == null) throw IllegalArgumentException("Cannot read properties of null (reading 'constructor')")
     return when (obj) {
         is Map<*, *>, is List<*>, is String, is Number, is Boolean, is Function<*> -> false
@@ -77,7 +77,7 @@ internal fun mergePartialAndDefault(
         } else if (isObjectOrClass && isRegularObject) {
             target[propName] = mergePartialAndDefault(assignToNewObject(target[propName]), prop as Map<String, Any?>)
         } else if (isTruthy(prop)) {
-            // QUIRK Q? falsy partial values (false, 0, "") never override the default.
+            // QUIRK Q7 falsy partial values (false, 0, "") never override the default.
             target[propName] = prop
         }
     }
