@@ -2,7 +2,7 @@ package com.asyncapi.kmp.modelina.metamodel
 
 import com.asyncapi.kmp.modelina.jscompat.jsonValueEquals
 import com.asyncapi.kmp.modelina.util.IdentityMap
-import com.asyncapi.kmp.modelina.util.Logger
+import com.asyncapi.kmp.modelina.util.ModelLogger
 
 // Upstream: src/models/CommonModel.ts
 // Typed (D20, core-design §2). Graph node: shared/cyclic, identity only (rule 7). Nullable fields/collections
@@ -113,17 +113,17 @@ internal class CommonModel {
      *
      * @param originalInput corresponding input that got interpreted to this model
      */
-    fun addItem(itemModel: CommonModel, originalInput: Any?) {
+    fun addItem(itemModel: CommonModel, originalInput: Any?, logger: ModelLogger = ModelLogger.NONE) {
         when (val current = items) {
             null -> items = Items.Single(itemModel)
             is Items.Single -> {
-                Logger.warn(
+                logger.warn(
                     "While trying to add item to model ${jsStr(id)}, duplicate items found. Merging models together to form a unified item model.",
                     itemModel,
                     originalInput,
                     this,
                 )
-                items = Items.Single(mergeCommonModels(current.model, itemModel, originalInput))
+                items = Items.Single(mergeCommonModels(current.model, itemModel, originalInput, logger = logger))
             }
             // upstream merges the array as if it were a model; unreachable from the interpreter
             is Items.Tuple -> error("addItem on tuple items")
@@ -135,10 +135,10 @@ internal class CommonModel {
      *
      * @param originalInput corresponding input that got interpreted to this model
      */
-    fun addItemTuple(tupleModel: CommonModel, originalInput: Any?, index: Int) {
+    fun addItemTuple(tupleModel: CommonModel, originalInput: Any?, index: Int, logger: ModelLogger = ModelLogger.NONE) {
         var tuple = items as? Items.Tuple
         if (tuple == null) {
-            Logger.warn(
+            logger.warn(
                 "Trying to add item tuple to a non-tuple item, will drop existing item model",
                 tupleModel,
                 originalInput,
@@ -149,14 +149,14 @@ internal class CommonModel {
         val models = tuple.models
         val existingModelAtIndex = models.getOrNull(index)
         if (existingModelAtIndex != null) {
-            Logger.warn(
+            logger.warn(
                 // QUIRK Q10 (fixed): upstream single-quoted, prints `${index}` literally
                 "Trying to add item tuple at index $index but it was already occupied, merging models",
                 tupleModel,
                 originalInput,
                 index,
             )
-            models[index] = mergeCommonModels(existingModelAtIndex, tupleModel, originalInput)
+            models[index] = mergeCommonModels(existingModelAtIndex, tupleModel, originalInput, logger = logger)
         } else {
             // QUIRK Q14 (fixed): upstream leaves a hole (sparse array, crashes later); gap = any-type model
             while (models.size < index) models.add(anyTypeModel())
@@ -195,18 +195,23 @@ internal class CommonModel {
      *
      * @param originalInput corresponding input that got interpreted to this model
      */
-    fun addProperty(propertyName: String, propertyModel: CommonModel, originalInput: Any?) {
+    fun addProperty(
+        propertyName: String,
+        propertyModel: CommonModel,
+        originalInput: Any?,
+        logger: ModelLogger = ModelLogger.NONE,
+    ) {
         val properties = properties ?: LinkedHashMap<String, CommonModel>().also { properties = it }
         // QUIRK Q11 (obsolete): typed map lookup; upstream `{}[name]` also hits Object.prototype keys
         val existing = properties[propertyName]
         if (existing != null) {
-            Logger.warn(
+            logger.warn(
                 "While trying to add property to model, duplicate properties found. Merging models together for property $propertyName",
                 propertyModel,
                 originalInput,
                 this,
             )
-            properties[propertyName] = mergeCommonModels(existing, propertyModel, originalInput)
+            properties[propertyName] = mergeCommonModels(existing, propertyModel, originalInput, logger = logger)
         } else {
             properties[propertyName] = propertyModel
         }
@@ -217,16 +222,20 @@ internal class CommonModel {
      *
      * @param originalInput corresponding input that got interpreted to this model
      */
-    fun addAdditionalProperty(additionalPropertiesModel: CommonModel, originalInput: Any?) {
+    fun addAdditionalProperty(
+        additionalPropertiesModel: CommonModel,
+        originalInput: Any?,
+        logger: ModelLogger = ModelLogger.NONE,
+    ) {
         val existing = additionalProperties
         if (existing != null) {
-            Logger.warn(
+            logger.warn(
                 "While trying to add additionalProperties to model, but it is already present, merging models together",
                 additionalPropertiesModel,
                 originalInput,
                 this,
             )
-            additionalProperties = mergeCommonModels(existing, additionalPropertiesModel, originalInput)
+            additionalProperties = mergeCommonModels(existing, additionalPropertiesModel, originalInput, logger = logger)
         } else {
             additionalProperties = additionalPropertiesModel
         }
@@ -237,17 +246,22 @@ internal class CommonModel {
      *
      * @param originalInput corresponding input that got interpreted to this model
      */
-    fun addPatternProperty(pattern: String, patternModel: CommonModel, originalInput: Any?) {
+    fun addPatternProperty(
+        pattern: String,
+        patternModel: CommonModel,
+        originalInput: Any?,
+        logger: ModelLogger = ModelLogger.NONE,
+    ) {
         val patternProperties = patternProperties ?: LinkedHashMap<String, CommonModel>().also { patternProperties = it }
         val existing = patternProperties[pattern]
         if (existing != null) {
-            Logger.warn(
+            logger.warn(
                 "While trying to add patternProperty to model, duplicate patterns found. Merging pattern models together for pattern $pattern",
                 patternModel,
                 originalInput,
                 this,
             )
-            patternProperties[pattern] = mergeCommonModels(existing, patternModel, originalInput)
+            patternProperties[pattern] = mergeCommonModels(existing, patternModel, originalInput, logger = logger)
         } else {
             patternProperties[pattern] = patternModel
         }
@@ -258,16 +272,20 @@ internal class CommonModel {
      *
      * @param originalInput corresponding input that got interpreted to this model
      */
-    fun addAdditionalItems(additionalItemsModel: CommonModel, originalInput: Any?) {
+    fun addAdditionalItems(
+        additionalItemsModel: CommonModel,
+        originalInput: Any?,
+        logger: ModelLogger = ModelLogger.NONE,
+    ) {
         val existing = additionalItems
         if (existing != null) {
-            Logger.warn(
+            logger.warn(
                 "While trying to add additionalItems to model, but it is already present, merging models together",
                 additionalItemsModel,
                 originalInput,
                 this,
             )
-            additionalItems = mergeCommonModels(existing, additionalItemsModel, originalInput)
+            additionalItems = mergeCommonModels(existing, additionalItemsModel, originalInput, logger = logger)
         } else {
             additionalItems = additionalItemsModel
         }
@@ -277,9 +295,9 @@ internal class CommonModel {
      * Adds another model this model should extend.
      * Only allowed if the other model has an id and is not already being extended.
      */
-    fun addExtendedModel(extendedModel: CommonModel) {
+    fun addExtendedModel(extendedModel: CommonModel, logger: ModelLogger = ModelLogger.NONE) {
         if (extendedModel.id == null || extendedModel.hasAnonymousId()) {
-            Logger.error(
+            logger.error(
                 "Found no \$id for allOf model and cannot extend the existing model, this should never happen.",
                 this,
                 extendedModel,
@@ -287,7 +305,7 @@ internal class CommonModel {
             return
         }
         if (extend?.any { it.id == extendedModel.id } == true) {
-            Logger.info("${jsStr(id)} model already extends model ${extendedModel.id}.", this, extendedModel)
+            logger.info("${jsStr(id)} model already extends model ${extendedModel.id}.", this, extendedModel)
             return
         }
         val extend = extend ?: ArrayList<CommonModel>().also { extend = it }
@@ -352,17 +370,18 @@ internal fun mergeCommonModels(
     originalInput: Any?,
     options: MergingOptions = MergingOptions(),
     alreadyIteratedModels: IdentityMap<CommonModel, CommonModel> = IdentityMap(),
+    logger: ModelLogger = ModelLogger.NONE,
 ): CommonModel {
     if (mergeTo == null) return mergeFrom
-    Logger.debug("Merging model ${idOrUnknown(mergeFrom)} into ${idOrUnknown(mergeTo)}", mergeTo, mergeFrom, originalInput)
+    logger.debug("Merging model ${idOrUnknown(mergeFrom)} into ${idOrUnknown(mergeTo)}", mergeTo, mergeFrom, originalInput)
     alreadyIteratedModels[mergeFrom]?.let { return it }
     alreadyIteratedModels[mergeFrom] = mergeTo
 
-    mergeAdditionalProperties(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
-    mergePatternProperties(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
-    mergeAdditionalItems(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
-    mergeProperties(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
-    mergeItems(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
+    mergeAdditionalProperties(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options, logger)
+    mergePatternProperties(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options, logger)
+    mergeAdditionalItems(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options, logger)
+    mergeProperties(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options, logger)
+    mergeItems(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options, logger)
     mergeTypes(mergeTo, mergeFrom)
 
     mergeFrom.enum?.let { fromEnum ->
@@ -397,6 +416,7 @@ private fun mergeProperties(
     originalInput: Any?,
     alreadyIteratedModels: IdentityMap<CommonModel, CommonModel>,
     options: MergingOptions,
+    logger: ModelLogger,
 ) {
     if (mergeTo.properties == null) {
         mergeTo.properties = mergeFrom.properties
@@ -412,7 +432,7 @@ private fun mergeProperties(
             mergeTo.properties!![propName] = propValue
             continue
         }
-        Logger.warn(
+        logger.warn(
             "Found duplicate properties $propName for model. Model property from ${idOrUnknown(mergeFrom)} merged into ${idOrUnknown(mergeTo)}",
             mergeTo,
             mergeFrom,
@@ -420,7 +440,7 @@ private fun mergeProperties(
         )
         // deep copy of the mergeTo model if its id is anonymous, to avoid carrying over properties to other models
         val mergeToModel = if (existing.hasAnonymousId()) existing.deepCopy() else existing
-        val mergedModel = mergeCommonModels(mergeToModel, propValue, originalInput, options, alreadyIteratedModels)
+        val mergedModel = mergeCommonModels(mergeToModel, propValue, originalInput, options, alreadyIteratedModels, logger)
         // QUIRK Q13 (fixed): any defined const is re-applied; upstream `if (propValue.const)` skips falsy ones
         val const = propValue.const
         mergeTo.properties!![propName] = if (const != null) mergedModel.deepCopy().also { it.const = const } else mergedModel
@@ -434,6 +454,7 @@ private fun mergeAdditionalProperties(
     originalInput: Any?,
     alreadyIteratedModels: IdentityMap<CommonModel, CommonModel>,
     options: MergingOptions,
+    logger: ModelLogger,
 ) {
     val from = mergeFrom.additionalProperties ?: return
     val to = mergeTo.additionalProperties
@@ -441,13 +462,13 @@ private fun mergeAdditionalProperties(
         mergeTo.additionalProperties = from
         return
     }
-    Logger.warn(
+    logger.warn(
         "Found duplicate additionalProperties for model. additionalProperties from ${idOrUnknown(mergeFrom)} merged into ${idOrUnknown(mergeTo)}",
         mergeTo,
         mergeFrom,
         originalInput,
     )
-    mergeTo.additionalProperties = mergeCommonModels(to, from, originalInput, options, alreadyIteratedModels)
+    mergeTo.additionalProperties = mergeCommonModels(to, from, originalInput, options, alreadyIteratedModels, logger)
 }
 
 /** Merge two common model additionalItems together. */
@@ -457,6 +478,7 @@ private fun mergeAdditionalItems(
     originalInput: Any?,
     alreadyIteratedModels: IdentityMap<CommonModel, CommonModel>,
     options: MergingOptions,
+    logger: ModelLogger,
 ) {
     val from = mergeFrom.additionalItems ?: return
     val to = mergeTo.additionalItems
@@ -464,13 +486,13 @@ private fun mergeAdditionalItems(
         mergeTo.additionalItems = from
         return
     }
-    Logger.warn(
+    logger.warn(
         "Found duplicate additionalItems for model. additionalItems from ${idOrUnknown(mergeFrom)} merged into ${idOrUnknown(mergeTo)}",
         mergeTo,
         mergeFrom,
         originalInput,
     )
-    mergeTo.additionalItems = mergeCommonModels(to, from, originalInput, options, alreadyIteratedModels)
+    mergeTo.additionalItems = mergeCommonModels(to, from, originalInput, options, alreadyIteratedModels, logger)
 }
 
 /** Merge items together, prefer tuples over simple array since it is more strict. */
@@ -480,6 +502,7 @@ private fun mergeItems(
     originalInput: Any?,
     alreadyIteratedModels: IdentityMap<CommonModel, CommonModel>,
     options: MergingOptions,
+    logger: ModelLogger,
 ) {
     val fromItems = mergeFrom.items ?: return
     if (fromItems is Items.Tuple && fromItems.models.isEmpty()) return
@@ -492,7 +515,7 @@ private fun mergeItems(
         // neither is a tuple
         fromItems is Items.Single && toItems is Items.Single ->
             mergeTo.items = Items.Single(
-                mergeCommonModels(toItems.model, fromItems.model, originalInput, options, alreadyIteratedModels),
+                mergeCommonModels(toItems.model, fromItems.model, originalInput, options, alreadyIteratedModels, logger),
             )
         // both are tuples: merge per index, in place (the list may be shared)
         fromItems is Items.Tuple && toItems is Items.Tuple -> {
@@ -505,6 +528,7 @@ private fun mergeItems(
                     originalInput,
                     options,
                     alreadyIteratedModels,
+                    logger,
                 )
                 if (index < target.size) target[index] = merged else target.add(merged)
                 index++
@@ -524,6 +548,7 @@ private fun mergePatternProperties(
     originalInput: Any?,
     alreadyIteratedModels: IdentityMap<CommonModel, CommonModel>,
     options: MergingOptions,
+    logger: ModelLogger,
 ) {
     val from = mergeFrom.patternProperties ?: return
     val to = mergeTo.patternProperties
@@ -534,13 +559,13 @@ private fun mergePatternProperties(
     for ((pattern, patternModel) in from.entries.toList()) {
         val existing = to[pattern]
         if (existing != null) {
-            Logger.warn(
+            logger.warn(
                 "Found duplicate pattern $pattern for model. Model pattern for ${idOrUnknown(mergeFrom)} merged into ${idOrUnknown(mergeTo)}",
                 mergeTo,
                 mergeFrom,
                 originalInput,
             )
-            to[pattern] = mergeCommonModels(existing, patternModel, originalInput, options, alreadyIteratedModels)
+            to[pattern] = mergeCommonModels(existing, patternModel, originalInput, options, alreadyIteratedModels, logger)
         } else {
             to[pattern] = patternModel
         }

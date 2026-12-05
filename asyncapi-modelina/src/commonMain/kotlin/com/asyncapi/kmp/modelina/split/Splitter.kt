@@ -15,18 +15,18 @@ import com.asyncapi.kmp.modelina.metamodel.UnionModel
 
 // Port of `helpers/Splitter.ts`. Model lists compared by identity (rule 7).
 
-/** TS object-literal type; `null` = absent. */
-open class SplitOptions(
-    var splitEnum: Boolean? = null,
-    var splitUnion: Boolean? = null,
-    var splitArray: Boolean? = null,
-    var splitTuple: Boolean? = null,
-    var splitString: Boolean? = null,
-    var splitInteger: Boolean? = null,
-    var splitFloat: Boolean? = null,
-    var splitBoolean: Boolean? = null,
-    var splitObject: Boolean? = null,
-    var splitDictionary: Boolean? = null,
+/** Which model kinds [split] moves out into their own models. */
+data class SplitOptions(
+    val splitEnum: Boolean = false,
+    val splitUnion: Boolean = false,
+    val splitArray: Boolean = false,
+    val splitTuple: Boolean = false,
+    val splitString: Boolean = false,
+    val splitInteger: Boolean = false,
+    val splitFloat: Boolean = false,
+    val splitBoolean: Boolean = false,
+    val splitObject: Boolean = false,
+    val splitDictionary: Boolean = false,
 )
 
 /**
@@ -39,16 +39,16 @@ private fun trySplitModel(
     models: MutableList<MetaModel>,
 ): MetaModel {
     val shouldSplit =
-        (options.splitEnum == true && model is EnumModel) ||
-            (options.splitUnion == true && model is UnionModel) ||
-            (options.splitArray == true && model is ArrayModel) ||
-            (options.splitTuple == true && model is TupleModel) ||
-            (options.splitString == true && model is StringModel) ||
-            (options.splitInteger == true && model is IntegerModel) ||
-            (options.splitFloat == true && model is FloatModel) ||
-            (options.splitBoolean == true && model is BooleanModel) ||
-            (options.splitObject == true && model is ObjectModel) ||
-            (options.splitDictionary == true && model is DictionaryModel)
+        (options.splitEnum && model is EnumModel) ||
+            (options.splitUnion && model is UnionModel) ||
+            (options.splitArray && model is ArrayModel) ||
+            (options.splitTuple && model is TupleModel) ||
+            (options.splitString && model is StringModel) ||
+            (options.splitInteger && model is IntegerModel) ||
+            (options.splitFloat && model is FloatModel) ||
+            (options.splitBoolean && model is BooleanModel) ||
+            (options.splitObject && model is ObjectModel) ||
+            (options.splitDictionary && model is DictionaryModel)
 
     if (shouldSplit) {
         var hasModel = false

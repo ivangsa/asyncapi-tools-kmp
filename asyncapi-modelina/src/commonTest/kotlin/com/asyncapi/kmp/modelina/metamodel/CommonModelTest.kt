@@ -5,9 +5,6 @@ import com.asyncapi.kmp.modelina.interpreter.itemModel
 import com.asyncapi.kmp.modelina.interpreter.tupleModels
 import com.asyncapi.kmp.modelina.interpreter.typeValue
 import com.asyncapi.kmp.modelina.testing.MockLogger
-import com.asyncapi.kmp.modelina.util.Logger
-import kotlin.test.AfterTest
-import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -33,16 +30,10 @@ private fun types(vararg names: String): TypeSpec = TypeSpec.Many(mutableListOf(
 
 /**
  * `jest.spyOn(CommonModel, 'mergeCommonModels')` replacement: every merge with a defined `mergeTo` logs
- * `Logger.debug('Merging model ...', mergeTo, mergeFrom, originalInput)` first.
+ * `logger.debug('Merging model ...', mergeTo, mergeFrom, originalInput)` first. Tests pass [logger] to `add*`.
  */
 abstract class MergeSpy {
-    private val logger = MockLogger()
-
-    @BeforeTest
-    fun spyOn() = Logger.setLogger(logger)
-
-    @AfterTest
-    fun clearAllMocks() = Logger.setLogger(null)
+    internal val logger = MockLogger()
 
     fun assertMergeNotCalled() = logger.debugMock.assertCalledTimes(0)
 
@@ -508,7 +499,7 @@ class CommonModelTest {
             fun `should add patternProperty to model`() {
                 val patternPropertyModel = model(id = "test")
                 val m = model()
-                m.addPatternProperty("TestPattern", patternPropertyModel, obj())
+                m.addPatternProperty("TestPattern", patternPropertyModel, obj(), logger)
                 assertSame(patternPropertyModel, m.patternProperties?.get("TestPattern"))
                 assertMergeNotCalled()
             }
@@ -518,8 +509,8 @@ class CommonModelTest {
                 val patternPropertyModel = model(id = "test")
                 val input = obj()
                 val m = model()
-                m.addPatternProperty("TestPattern", patternPropertyModel, input)
-                m.addPatternProperty("TestPattern", patternPropertyModel, input)
+                m.addPatternProperty("TestPattern", patternPropertyModel, input, logger)
+                m.addPatternProperty("TestPattern", patternPropertyModel, input, logger)
                 assertSame(patternPropertyModel, m.patternProperties?.get("TestPattern"))
                 assertMergeNthCalledWith(1, patternPropertyModel, patternPropertyModel, input)
             }
@@ -577,7 +568,7 @@ class CommonModelTest {
         fun `should add items to model`() {
             val itemModel = model(id = "test")
             val m = model()
-            m.addItem(itemModel, obj())
+            m.addItem(itemModel, obj(), logger)
             assertSame(itemModel, m.itemModel)
             assertMergeNotCalled()
         }
@@ -587,8 +578,8 @@ class CommonModelTest {
             val itemModel = model(id = "test")
             val input = obj()
             val m = model().apply { items = Items.Single(itemModel) }
-            m.addItem(itemModel, input)
-            m.addItem(itemModel, input)
+            m.addItem(itemModel, input, logger)
+            m.addItem(itemModel, input, logger)
             assertSame(itemModel, m.itemModel)
             assertMergeNthCalledWith(1, itemModel, itemModel, input)
         }
@@ -599,7 +590,7 @@ class CommonModelTest {
         fun `should add tuple item to model`() {
             val itemModel = model(id = "test")
             val m = model()
-            m.addItemTuple(itemModel, obj(), 0)
+            m.addItemTuple(itemModel, obj(), 0, logger)
             assertEquals(1, m.tupleModels?.size)
             assertSame(itemModel, m.tupleModels!![0])
             assertMergeNotCalled()
@@ -610,8 +601,8 @@ class CommonModelTest {
             val itemModel = model(id = "test")
             val input = obj()
             val m = model().apply { items = Items.Single(itemModel) }
-            m.addItemTuple(itemModel, input, 0)
-            m.addItemTuple(itemModel, input, 0)
+            m.addItemTuple(itemModel, input, 0, logger)
+            m.addItemTuple(itemModel, input, 0, logger)
             assertEquals(1, m.tupleModels?.size)
             assertSame(itemModel, m.tupleModels!![0])
             assertMergeNthCalledWith(1, itemModel, itemModel, input)
@@ -622,7 +613,7 @@ class CommonModelTest {
             // QUIRK Q14 (fixed): upstream leaves a hole (sparse array)
             val itemModel = model(id = "test")
             val m = model()
-            m.addItemTuple(itemModel, obj(), 1)
+            m.addItemTuple(itemModel, obj(), 1, logger)
             assertEquals(ALL_TYPES, m.tupleModels!![0].typeValue)
             assertSame(itemModel, m.tupleModels!![1])
         }
@@ -633,7 +624,7 @@ class CommonModelTest {
         fun `should add property to model`() {
             val propertyModel = model(id = "test")
             val m = model()
-            m.addProperty("test", propertyModel, obj())
+            m.addProperty("test", propertyModel, obj(), logger)
             assertEquals(listOf("test"), m.properties?.keys?.toList())
             assertSame(propertyModel, m.properties!!["test"])
             assertMergeNotCalled()
@@ -644,7 +635,7 @@ class CommonModelTest {
             val propertyModel = model(id = "test")
             val input = obj()
             val m = model().apply { properties = linkedMapOf("test" to propertyModel) }
-            m.addProperty("test", propertyModel, input)
+            m.addProperty("test", propertyModel, input, logger)
             assertSame(propertyModel, m.properties!!["test"])
             assertMergeNthCalledWith(1, propertyModel, propertyModel, input)
         }
@@ -728,7 +719,7 @@ class CommonModelTest {
         fun `should add additionalProperties to model`() {
             val additionalPropertiesModel = model(id = "test")
             val m = model()
-            m.addAdditionalProperty(additionalPropertiesModel, obj())
+            m.addAdditionalProperty(additionalPropertiesModel, obj(), logger)
             assertSame(additionalPropertiesModel, m.additionalProperties)
             assertMergeNotCalled()
         }
@@ -738,8 +729,8 @@ class CommonModelTest {
             val additionalPropertiesModel = model(id = "test")
             val input = obj()
             val m = model()
-            m.addAdditionalProperty(additionalPropertiesModel, input)
-            m.addAdditionalProperty(additionalPropertiesModel, input)
+            m.addAdditionalProperty(additionalPropertiesModel, input, logger)
+            m.addAdditionalProperty(additionalPropertiesModel, input, logger)
             assertSame(additionalPropertiesModel, m.additionalProperties)
             assertMergeNthCalledWith(1, additionalPropertiesModel, additionalPropertiesModel, input)
         }
@@ -750,7 +741,7 @@ class CommonModelTest {
         fun `should add additionalItems to model`() {
             val additionalItemsModel = model(id = "test")
             val m = model()
-            m.addAdditionalItems(additionalItemsModel, obj())
+            m.addAdditionalItems(additionalItemsModel, obj(), logger)
             assertSame(additionalItemsModel, m.additionalItems)
             assertMergeNotCalled()
         }
@@ -760,8 +751,8 @@ class CommonModelTest {
             val additionalItemsModel = model(id = "test")
             val input = obj()
             val m = model()
-            m.addAdditionalItems(additionalItemsModel, input)
-            m.addAdditionalItems(additionalItemsModel, input)
+            m.addAdditionalItems(additionalItemsModel, input, logger)
+            m.addAdditionalItems(additionalItemsModel, input, logger)
             assertSame(additionalItemsModel, m.additionalItems)
             assertMergeNthCalledWith(1, additionalItemsModel, additionalItemsModel, input)
         }

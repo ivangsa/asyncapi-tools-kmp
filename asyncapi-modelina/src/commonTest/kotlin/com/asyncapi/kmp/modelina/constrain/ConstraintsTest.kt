@@ -24,35 +24,35 @@ class ConstraintsTest {
     // describe('NO_NUMBER_START_CHAR')
     @Test
     fun `should not prepend anything to empty values`() {
-        val renderedValue = NO_NUMBER_START_CHAR("")
+        val renderedValue = noNumberStartChar("")
         assertEquals("", renderedValue)
     }
 
     @Test
     fun `should prepend something to numbers`() {
-        val renderedValue = NO_NUMBER_START_CHAR("1")
+        val renderedValue = noNumberStartChar("1")
         assertEquals("number_1", renderedValue)
     }
 
     // QUIRK Q8 (fixed): upstream treats leading whitespace as a number (" a" -> "number_ a").
     @Test
     fun `should not prepend anything to leading whitespace`() {
-        assertEquals(" a", NO_NUMBER_START_CHAR(" a"))
-        assertEquals("\ta", NO_NUMBER_START_CHAR("\ta"))
-        assertEquals(" a", NO_NUMBER_START_CHAR(" a"))
-        assertEquals("a1", NO_NUMBER_START_CHAR("a1"))
+        assertEquals(" a", noNumberStartChar(" a"))
+        assertEquals("\ta", noNumberStartChar("\ta"))
+        assertEquals(" a", noNumberStartChar(" a"))
+        assertEquals("a1", noNumberStartChar("a1"))
     }
 
     // describe('NO_EMPTY_VALUE')
     @Test
     fun `should not allow empty values`() {
-        val renderedValue = NO_EMPTY_VALUE("")
+        val renderedValue = noEmptyValue("")
         assertEquals("empty", renderedValue)
     }
 
     @Test
     fun `should not do anything to nonempty values`() {
-        val renderedValue = NO_EMPTY_VALUE("1")
+        val renderedValue = noEmptyValue("1")
         assertEquals("1", renderedValue)
     }
 
@@ -66,7 +66,7 @@ class ConstraintsTest {
             MetaModelOptions(),
             linkedMapOf("Test" to ObjectPropertyModel("Test", false, anyModel())),
         )
-        val renderedValue = NO_DUPLICATE_PROPERTIES(constrainedModel, metaModel, "Test", FormatHelpers::toPascalCase)
+        val renderedValue = noDuplicateProperties(constrainedModel, metaModel, "Test", FormatHelpers::toPascalCase)
         assertEquals("Test", renderedValue)
     }
 
@@ -82,7 +82,7 @@ class ConstraintsTest {
                 "Test" to ObjectPropertyModel("Test", false, anyModel()),
             ),
         )
-        val renderedValue = NO_DUPLICATE_PROPERTIES(constrainedModel, metaModel, "test", FormatHelpers::toPascalCase)
+        val renderedValue = noDuplicateProperties(constrainedModel, metaModel, "test", FormatHelpers::toPascalCase)
         assertEquals("reserved_test", renderedValue)
     }
 
@@ -98,7 +98,7 @@ class ConstraintsTest {
                 "Test" to ObjectPropertyModel("Test", false, anyModel()),
             ),
         )
-        val renderedValue = NO_DUPLICATE_PROPERTIES(constrainedModel, metaModel, "Test", FormatHelpers::toPascalCase)
+        val renderedValue = noDuplicateProperties(constrainedModel, metaModel, "Test", FormatHelpers::toPascalCase)
         assertEquals("Test", renderedValue)
     }
 
@@ -129,7 +129,7 @@ class ConstraintsTest {
                 "ReservedTest" to ObjectPropertyModel("ReservedTest", false, anyModel()),
             ),
         )
-        val renderedValue = NO_DUPLICATE_PROPERTIES(constrainedModel, metaModel, "test", FormatHelpers::toPascalCase)
+        val renderedValue = noDuplicateProperties(constrainedModel, metaModel, "test", FormatHelpers::toPascalCase)
         assertEquals("reserved_reserved_test", renderedValue)
     }
 
@@ -138,7 +138,7 @@ class ConstraintsTest {
     fun `should not do anything with no duplicate enum keys`() {
         val constrainedModel = ConstrainedEnumModel("", null, ConstrainedMetaModelOptions(), "", mutableListOf())
         val metaModel = EnumModel("", null, MetaModelOptions(), mutableListOf(EnumValueModel("test", anyModel())))
-        val renderedValue = NO_DUPLICATE_ENUM_KEYS(constrainedModel, metaModel, "test", FormatHelpers::toPascalCase)
+        val renderedValue = noDuplicateEnumKeys(constrainedModel, metaModel, "test", FormatHelpers::toPascalCase)
         assertEquals("test", renderedValue)
     }
 
@@ -151,7 +151,7 @@ class ConstraintsTest {
             MetaModelOptions(),
             mutableListOf(EnumValueModel("test", anyModel()), EnumValueModel("Test", anyModel())),
         )
-        val renderedValue = NO_DUPLICATE_ENUM_KEYS(constrainedModel, metaModel, "test", FormatHelpers::toPascalCase)
+        val renderedValue = noDuplicateEnumKeys(constrainedModel, metaModel, "test", FormatHelpers::toPascalCase)
         assertEquals("reserved_test", renderedValue)
     }
 
@@ -164,7 +164,7 @@ class ConstraintsTest {
             MetaModelOptions(),
             mutableListOf(EnumValueModel("test", anyModel()), EnumValueModel("Test", anyModel())),
         )
-        val renderedValue = NO_DUPLICATE_ENUM_KEYS(constrainedModel, metaModel, "Test", FormatHelpers::toPascalCase)
+        val renderedValue = noDuplicateEnumKeys(constrainedModel, metaModel, "Test", FormatHelpers::toPascalCase)
         assertEquals("Test", renderedValue)
     }
 
@@ -190,7 +190,7 @@ class ConstraintsTest {
                 EnumValueModel("ReservedTest", anyModel()),
             ),
         )
-        val renderedValue = NO_DUPLICATE_ENUM_KEYS(constrainedModel, metaModel, "test", FormatHelpers::toPascalCase)
+        val renderedValue = noDuplicateEnumKeys(constrainedModel, metaModel, "test", FormatHelpers::toPascalCase)
         assertEquals("reserved_reserved_test", renderedValue)
     }
 }

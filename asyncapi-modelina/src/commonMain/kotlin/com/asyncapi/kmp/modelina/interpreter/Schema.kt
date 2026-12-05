@@ -40,6 +40,19 @@ internal enum class SchemaDialect(
     ASYNCAPI(true, true, Discriminator.STRING, true),
     SWAGGER2(true, true, Discriminator.STRING, true),
     OPENAPI3(true, true, Discriminator.PROPERTY_NAME, true),
+    ;
+
+    companion object {
+        /**
+         * Dialect of a JSON Schema document from its root `$schema` (upstream `JsonSchemaInputProcessor.process`):
+         * draft-04/06 URIs (with or without `#`), anything else (absent, draft-07, unknown) is [DRAFT7].
+         */
+        fun ofJsonSchema(input: Any?): SchemaDialect = when ((input as? Map<*, *>)?.get("\$schema")) {
+            "http://json-schema.org/draft-04/schema", "http://json-schema.org/draft-04/schema#" -> DRAFT4
+            "http://json-schema.org/draft-06/schema", "http://json-schema.org/draft-06/schema#" -> DRAFT6
+            else -> DRAFT7
+        }
+    }
 }
 
 /** [this] as a JSON object schema, or null. */

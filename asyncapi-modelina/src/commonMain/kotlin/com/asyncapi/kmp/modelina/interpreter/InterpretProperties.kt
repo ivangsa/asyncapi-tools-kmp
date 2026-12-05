@@ -13,6 +13,6 @@ internal fun Interpreter.interpretProperties(schema: Schema, model: CommonModel,
         val discriminator = ctx.discriminator?.takeIf { it == propertyName }
         if (!discriminator.isNullOrEmpty()) model.discriminator = discriminator
         val propertyModel = interpret(propertySchema, ctx.copy(discriminator = discriminator)) ?: continue
-        model.addProperty(propertyName, propertyModel, schema)
+        model.addProperty(propertyName, propertyModel, schema, logger)
     }
 }

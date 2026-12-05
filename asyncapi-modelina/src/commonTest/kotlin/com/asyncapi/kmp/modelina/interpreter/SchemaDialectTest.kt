@@ -1,5 +1,7 @@
 package com.asyncapi.kmp.modelina.interpreter
 
+import com.asyncapi.kmp.modelina.metamodel.JsonSchemaOptions
+import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -58,5 +60,26 @@ class SchemaDialectTest {
         assertEquals("object", model.typeValue)
         assertNull(model.propertyNames)
         assertNull(model.patternNames)
+    }
+
+    // upstream JsonSchemaInputProcessor.process: dialect by `$schema`
+    @Test
+    fun `json schema dialect from schema keyword`() {
+        assertEquals(SchemaDialect.DRAFT4, SchemaDialect.ofJsonSchema(obj("\$schema" to "http://json-schema.org/draft-04/schema#")))
+        assertEquals(SchemaDialect.DRAFT4, SchemaDialect.ofJsonSchema(obj("\$schema" to "http://json-schema.org/draft-04/schema")))
+        assertEquals(SchemaDialect.DRAFT6, SchemaDialect.ofJsonSchema(obj("\$schema" to "http://json-schema.org/draft-06/schema#")))
+        assertEquals(SchemaDialect.DRAFT6, SchemaDialect.ofJsonSchema(obj("\$schema" to "http://json-schema.org/draft-06/schema")))
+        assertEquals(SchemaDialect.DRAFT7, SchemaDialect.ofJsonSchema(obj("\$schema" to "http://json-schema.org/draft-07/schema#")))
+        assertEquals(SchemaDialect.DRAFT7, SchemaDialect.ofJsonSchema(obj("\$schema" to "https://example.com/other")))
+        assertEquals(SchemaDialect.DRAFT7, SchemaDialect.ofJsonSchema(obj()))
+        assertEquals(SchemaDialect.DRAFT7, SchemaDialect.ofJsonSchema(true))
+    }
+
+    @Test
+    fun `json schema options map to the interpret context`() {
+        val ctx = JsonSchemaOptions(allowInheritance = true, ignoreAdditionalProperties = true, ignoreAdditionalItems = true)
+            .toInterpretContext()
+        assertEquals(InterpretContext(allowInheritance = true, ignoreAdditionalProperties = true, ignoreAdditionalItems = true), ctx)
+        assertEquals(InterpretContext(), ProcessorOptions().jsonSchema.toInterpretContext())
     }
 }

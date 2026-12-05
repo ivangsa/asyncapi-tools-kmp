@@ -340,20 +340,9 @@ class ConstrainHelpersTest {
             ),
             mockedConstraints,
             context(unionA),
-            listOf(
-                ConstrainedAnyModel::class,
-                ConstrainedBooleanModel::class,
-                ConstrainedFloatModel::class,
-                ConstrainedIntegerModel::class,
-                ConstrainedStringModel::class,
-                ConstrainedReferenceModel::class,
-                ConstrainedObjectModel::class,
-                ConstrainedEnumModel::class,
-                ConstrainedObjectModel::class,
-                ConstrainedArrayModel::class,
-                ConstrainedDictionaryModel::class,
-                ConstrainedTupleModel::class,
-            ),
+            safeTypes = { model ->
+                model !is ConstrainedUnionModel // upstream list in this spec: every type except union
+            },
         )
         assertEquals(true, constrainedModel is ConstrainedUnionModel)
         assertEquals("string and string and any", constrainedModel.type)

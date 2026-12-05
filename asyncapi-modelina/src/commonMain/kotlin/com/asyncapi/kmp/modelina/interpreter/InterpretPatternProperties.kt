@@ -8,6 +8,6 @@ import com.asyncapi.kmp.modelina.metamodel.CommonModel
 internal fun Interpreter.interpretPatternProperties(schema: Schema, model: CommonModel, ctx: InterpretContext) {
     for ((pattern, patternSchema) in schema.patternProperties.orEmpty()) {
         val patternModel = interpret(patternSchema, ctx) ?: continue
-        model.addPatternProperty(pattern, patternModel, schema)
+        model.addPatternProperty(pattern, patternModel, schema, logger)
     }
 }

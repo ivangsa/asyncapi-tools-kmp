@@ -11,5 +11,5 @@ internal fun Interpreter.interpretAdditionalProperties(schema: Schema, model: Co
     //Only ignore additionalProperties if the schema already has properties defined, otherwise its gonna be interpreted as a map
     val defaultAdditionalProperties = !(hasProperties && ctx.ignoreAdditionalProperties)
     val additionalPropertiesModel = interpret(schema.additionalProperties ?: defaultAdditionalProperties, ctx) ?: return
-    model.addAdditionalProperty(additionalPropertiesModel, schema)
+    model.addAdditionalProperty(additionalPropertiesModel, schema, logger)
 }

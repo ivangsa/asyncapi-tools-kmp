@@ -17,12 +17,11 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedTupleModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedUnionModel
 import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
 import com.asyncapi.kmp.modelina.util.IdentityMap
-import com.asyncapi.kmp.modelina.util.Logger
-import kotlin.reflect.KClass
+import com.asyncapi.kmp.modelina.util.ModelLogger
 
 // Port of `helpers/ConstrainedTypes.ts`.
 // `alreadySeenModels: Map<ConstrainedMetaModel, string | undefined>` -> IdentityMap with String? values
-// (`has` = containsKey, value null = walked but not typed yet). `safeTypes` (constructors) -> KClass list.
+// (`has` = containsKey, value null = walked but not typed yet). `safeTypes` (constructors) -> predicate.
 
 internal class ApplyingTypesOptions<GeneratorOptions, DependencyManager : AbstractDependencyManager?>(
     /**
@@ -31,7 +30,7 @@ internal class ApplyingTypesOptions<GeneratorOptions, DependencyManager : Abstra
      *
      * A safe type, means that it does not depend on other meta models to determine it's type.
      */
-    val safeTypes: List<KClass<*>>,
+    val safeTypes: (ConstrainedMetaModel) -> Boolean,
     val constrainedModel: ConstrainedMetaModel,
     val typeMapping: TypeMapping<GeneratorOptions, DependencyManager>,
     val alreadySeenModels: IdentityMap<ConstrainedMetaModel, String?>,
@@ -39,6 +38,7 @@ internal class ApplyingTypesOptions<GeneratorOptions, DependencyManager : Abstra
     val partOfProperty: ConstrainedObjectPropertyModel? = null,
     val dependencyManager: DependencyManager,
     val constrainRules: Constraints<GeneratorOptions>,
+    val logger: ModelLogger = ModelLogger.NONE,
 ) {
     /** `{ ...context, constrainedModel, partOfProperty }`. */
     fun with(
@@ -46,7 +46,7 @@ internal class ApplyingTypesOptions<GeneratorOptions, DependencyManager : Abstra
         partOfProperty: ConstrainedObjectPropertyModel? = this.partOfProperty,
     ): ApplyingTypesOptions<GeneratorOptions, DependencyManager> = ApplyingTypesOptions(
         safeTypes, constrainedModel, typeMapping, alreadySeenModels, generatorOptions, partOfProperty,
-        dependencyManager, constrainRules,
+        dependencyManager, constrainRules, logger,
     )
 }
 
@@ -116,7 +116,7 @@ internal fun <GeneratorOptions, DependencyManager : AbstractDependencyManager?> 
         //Cyclic models detected, having to make the edge (right before cyclic occur) to use AnyModel (most open type we have)
         //With the same information as the node we are currently on.
         //This is to open up the cycle so we can finish determining types.
-        Logger.warn(
+        context.logger.warn(
             "Cyclic models detected, we have to replace ${templateString(constrainedModel.originalInput)} with AnyModel...",
         )
         val anyModel = ConstrainedAnyModel(
@@ -135,11 +135,8 @@ internal fun <GeneratorOptions, DependencyManager : AbstractDependencyManager?> 
     alreadySeenModels[constrainedModel] = null
 
     //Walk over all safe models that can determine it's type right away
-    for (safeType in safeTypes) {
-        if (safeType.isInstance(constrainedModel)) {
-            applyTypeAndConst(context.with(constrainedModel = constrainedModel))
-            break
-        }
+    if (safeTypes(constrainedModel)) {
+        applyTypeAndConst(context.with(constrainedModel = constrainedModel))
     }
 
     //Walk over all nested models

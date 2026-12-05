@@ -2,9 +2,11 @@ package com.asyncapi.kmp.modelina.interpreter
 
 import com.asyncapi.kmp.modelina.metamodel.ALL_JSON_TYPES
 import com.asyncapi.kmp.modelina.metamodel.CommonModel
+import com.asyncapi.kmp.modelina.metamodel.JsonSchemaOptions
 import com.asyncapi.kmp.modelina.metamodel.MergingOptions
 import com.asyncapi.kmp.modelina.metamodel.mergeCommonModels
 import com.asyncapi.kmp.modelina.util.IdentityMap
+import com.asyncapi.kmp.modelina.util.ModelLogger
 
 // Upstream: src/interpreter/Interpreter.ts
 
@@ -27,8 +29,18 @@ internal data class InterpretContext(
     val disableCache: Boolean = false,
 )
 
-/** Transforms map-contract schemas into [CommonModel]s. One instance per run (anonymous ids, cache). */
-internal class Interpreter(val dialect: SchemaDialect = SchemaDialect.DRAFT7) {
+/** Interpreter context of a run (upstream passes `options.jsonSchema` to `Interpreter.interpret`). */
+internal fun JsonSchemaOptions.toInterpretContext(): InterpretContext = InterpretContext(
+    allowInheritance = allowInheritance,
+    ignoreAdditionalProperties = ignoreAdditionalProperties,
+    ignoreAdditionalItems = ignoreAdditionalItems,
+)
+
+/** Transforms map-contract schemas into [CommonModel]s. One instance per run (anonymous ids, cache, [logger]). */
+internal class Interpreter(
+    val dialect: SchemaDialect = SchemaDialect.DRAFT7,
+    val logger: ModelLogger = ModelLogger.NONE,
+) {
     private var anonymCounter = 1
     private val seen = IdentityMap<Schema, CommonModel>()
     private var seenTrue: CommonModel? = null
@@ -101,7 +113,7 @@ internal class Interpreter(val dialect: SchemaDialect = SchemaDialect.DRAFT7) {
     ) {
         if (schema.asSchema() == null) return
         val model = interpret(schema, ctx) ?: return
-        mergeCommonModels(into, model, rootSchema, merging)
+        mergeCommonModels(into, model, rootSchema, merging, logger = logger)
     }
 
     /** The discriminator property name of [schema], if the dialect has one and the schema sets it. */
