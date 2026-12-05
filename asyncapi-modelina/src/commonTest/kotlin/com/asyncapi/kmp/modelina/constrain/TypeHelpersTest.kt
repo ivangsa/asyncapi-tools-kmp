@@ -14,7 +14,7 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedReferenceModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedStringModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedTupleModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedUnionModel
-import com.asyncapi.kmp.modelina.metamodel.GetNearestDependenciesArgument
+import com.asyncapi.kmp.modelina.util.IdentitySet
 import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -41,7 +41,7 @@ class TypeHelpersTest {
 
     private class CustomConstrainedMetaModel(name: String, originalInput: Any?, type: String) :
         ConstrainedMetaModel(name, originalInput, ConstrainedMetaModelOptions(), type) {
-        override fun getNearestDependencies(arg: GetNearestDependenciesArgument?): List<ConstrainedMetaModel> =
+        override fun nearestDependencies(visited: IdentitySet<ConstrainedMetaModel>): List<ConstrainedMetaModel> =
             throw Exception("Method not implemented.")
     }
 

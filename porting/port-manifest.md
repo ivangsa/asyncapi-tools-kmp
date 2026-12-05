@@ -68,7 +68,7 @@ See `porting/core-design.md` §9. Sequential; each = one commit, green build.
 
 | id | scope | status |
 |---|---|---|
-| R.001 | drop Partials | todo |
+| R.001 | drop Partials | done |
 | R.002 | sealed MetaModel / ConstrainedMetaModel hierarchies | todo |
 | R.003 | behavioral interpreter specs (safety net) | todo |
 | R.004 | typed CommonModel | todo |

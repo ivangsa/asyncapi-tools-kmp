@@ -1,7 +1,7 @@
 package com.asyncapi.kmp.modelina.metamodel
 
 import com.asyncapi.kmp.modelina.render.makeUnique
-import com.asyncapi.kmp.modelina.util.mergePartialAndDefault
+import com.asyncapi.kmp.modelina.util.IdentitySet
 import kotlin.reflect.KClass
 
 // Port of `models/ConstrainedMetaModel.ts`.
@@ -30,28 +30,22 @@ open class ConstrainedMetaModelOptions(
     var implementedBy: MutableList<ConstrainedMetaModel>? = null,
 ) : MetaModelOptions(const, discriminator, isNullable, format, extend, isExtended)
 
-/** [alreadyVisitedNodes] is compared by identity (JS `includes`). */
-class GetNearestDependenciesArgument(
-    val alreadyVisitedNodes: MutableList<Any?>,
-)
-
-// QUIRK Q5 (fixed) upstream default is module-level and only shallow-copied by mergePartialAndDefault, so
-// calls without `arg` push into one shared array that grows across calls (later calls skip models visited
-// by earlier ones). Here the default is a fresh list per call.
-private fun defaultGetNearestDependenciesArgument(): Map<String, Any?> = mapOf(
-    "alreadyVisitedNodes" to ArrayList<Any?>(),
-)
-
-@Suppress("UNCHECKED_CAST")
-private fun argumentsToUse(arg: GetNearestDependenciesArgument?): GetNearestDependenciesArgument {
-    val merged = mergePartialAndDefault(
-        defaultGetNearestDependenciesArgument(),
-        arg?.let { mapOf("alreadyVisitedNodes" to it.alreadyVisitedNodes) },
-    )
-    return GetNearestDependenciesArgument(merged["alreadyVisitedNodes"] as MutableList<Any?>)
+/**
+ * Shared loop of the composite models: references are dependencies; other models not yet [visited]
+ * are searched recursively. Result made unique by identity.
+ */
+private fun nearestOf(models: List<ConstrainedMetaModel>, visited: IdentitySet<ConstrainedMetaModel>): MutableList<ConstrainedMetaModel> {
+    val dependencyModels: MutableList<ConstrainedMetaModel> = ArrayList()
+    for (model in models) {
+        if (model is ConstrainedReferenceModel) {
+            dependencyModels.add(model)
+        } else if (model !in visited) {
+            //Lets check the non-reference model for dependencies
+            dependencyModels.addAll(model.nearestDependencies(visited))
+        }
+    }
+    return dependencyModels
 }
-
-private fun List<Any?>.includesIdentity(value: Any?): Boolean = any { it === value }
 
 abstract class ConstrainedMetaModel(
     name: String,
@@ -91,7 +85,11 @@ abstract class ConstrainedMetaModel(
      *
      * This is often used when you want to know which other models you are referencing.
      */
-    open fun getNearestDependencies(arg: GetNearestDependenciesArgument? = null): List<ConstrainedMetaModel> =
+    // QUIRK Q5 (fixed): upstream default visited list is module-level and shared across calls; here fresh per call.
+    fun getNearestDependencies(): List<ConstrainedMetaModel> = nearestDependencies(IdentitySet())
+
+    /** [visited] = models already searched in this call (identity). */
+    internal open fun nearestDependencies(visited: IdentitySet<ConstrainedMetaModel>): List<ConstrainedMetaModel> =
         emptyList()
 }
 
@@ -130,18 +128,9 @@ open class ConstrainedTupleModel(
     type: String,
     var tuple: MutableList<ConstrainedTupleValueModel>,
 ) : ConstrainedMetaModel(name, originalInput, options, type) {
-    override fun getNearestDependencies(arg: GetNearestDependenciesArgument?): List<ConstrainedMetaModel> {
-        val argumentsToUse = argumentsToUse(arg)
-        argumentsToUse.alreadyVisitedNodes.add(this)
-        var dependencyModels: MutableList<ConstrainedMetaModel> = ArrayList()
-        for (tupleModel in tuple.toList()) {
-            if (tupleModel.value is ConstrainedReferenceModel) {
-                dependencyModels.add(tupleModel.value)
-            } else if (!argumentsToUse.alreadyVisitedNodes.includesIdentity(tupleModel.value)) {
-                //Lets check the non-reference model for dependencies
-                dependencyModels.addAll(tupleModel.value.getNearestDependencies(argumentsToUse))
-            }
-        }
+    override fun nearestDependencies(visited: IdentitySet<ConstrainedMetaModel>): List<ConstrainedMetaModel> {
+        visited.add(this)
+        var dependencyModels = nearestOf(tuple.map { it.value }, visited)
 
         //Ensure no duplicate references
         dependencyModels = makeUnique(dependencyModels)
@@ -164,13 +153,12 @@ open class ConstrainedArrayModel(
     type: String,
     var valueModel: ConstrainedMetaModel,
 ) : ConstrainedMetaModel(name, originalInput, options, type) {
-    override fun getNearestDependencies(arg: GetNearestDependenciesArgument?): List<ConstrainedMetaModel> {
-        val argumentsToUse = argumentsToUse(arg)
-        argumentsToUse.alreadyVisitedNodes.add(this)
+    override fun nearestDependencies(visited: IdentitySet<ConstrainedMetaModel>): List<ConstrainedMetaModel> {
+        visited.add(this)
         if (valueModel is ConstrainedReferenceModel) {
             return mutableListOf(valueModel)
-        } else if (!argumentsToUse.alreadyVisitedNodes.includesIdentity(valueModel)) {
-            return valueModel.getNearestDependencies(argumentsToUse)
+        } else if (valueModel !in visited) {
+            return valueModel.nearestDependencies(visited)
         }
         return mutableListOf()
     }
@@ -183,18 +171,9 @@ open class ConstrainedUnionModel(
     type: String,
     var union: MutableList<ConstrainedMetaModel>,
 ) : ConstrainedMetaModel(name, originalInput, options, type) {
-    override fun getNearestDependencies(arg: GetNearestDependenciesArgument?): List<ConstrainedMetaModel> {
-        val argumentsToUse = argumentsToUse(arg)
-        argumentsToUse.alreadyVisitedNodes.add(this)
-        var dependencyModels: MutableList<ConstrainedMetaModel> = ArrayList()
-        for (unionModel in union.toList()) {
-            if (unionModel is ConstrainedReferenceModel) {
-                dependencyModels.add(unionModel)
-            } else if (!argumentsToUse.alreadyVisitedNodes.includesIdentity(unionModel)) {
-                //Lets check the non-reference model for dependencies
-                dependencyModels.addAll(unionModel.getNearestDependencies(argumentsToUse))
-            }
-        }
+    override fun nearestDependencies(visited: IdentitySet<ConstrainedMetaModel>): List<ConstrainedMetaModel> {
+        visited.add(this)
+        var dependencyModels = nearestOf(union.toList(), visited)
 
         //Ensure no duplicate references
         dependencyModels = makeUnique(dependencyModels)
@@ -227,19 +206,9 @@ open class ConstrainedDictionaryModel(
     var value: ConstrainedMetaModel,
     var serializationType: String = "normal",
 ) : ConstrainedMetaModel(name, originalInput, options, type) {
-    override fun getNearestDependencies(arg: GetNearestDependenciesArgument?): List<ConstrainedMetaModel> {
-        val argumentsToUse = argumentsToUse(arg)
-        argumentsToUse.alreadyVisitedNodes.add(this)
-        val dependencies = listOf(key, value)
-        var dependencyModels: MutableList<ConstrainedMetaModel> = ArrayList()
-        for (model in dependencies) {
-            if (model is ConstrainedReferenceModel) {
-                dependencyModels.add(model)
-            } else if (!argumentsToUse.alreadyVisitedNodes.includesIdentity(model)) {
-                //Lets check the non-reference model for dependencies
-                dependencyModels.addAll(model.getNearestDependencies(argumentsToUse))
-            }
-        }
+    override fun nearestDependencies(visited: IdentitySet<ConstrainedMetaModel>): List<ConstrainedMetaModel> {
+        visited.add(this)
+        var dependencyModels = nearestOf(listOf(key, value), visited)
 
         //Ensure no duplicate references
         dependencyModels = makeUnique(dependencyModels)
@@ -255,18 +224,9 @@ open class ConstrainedObjectModel(
     type: String,
     var properties: MutableMap<String, ConstrainedObjectPropertyModel>,
 ) : ConstrainedMetaModel(name, originalInput, options, type) {
-    override fun getNearestDependencies(arg: GetNearestDependenciesArgument?): List<ConstrainedMetaModel> {
-        val argumentsToUse = argumentsToUse(arg)
-        argumentsToUse.alreadyVisitedNodes.add(this)
-        var dependencyModels: MutableList<ConstrainedMetaModel> = ArrayList()
-        for (modelProperty in properties.values.toList()) {
-            if (modelProperty.property is ConstrainedReferenceModel) {
-                dependencyModels.add(modelProperty.property)
-            } else if (!argumentsToUse.alreadyVisitedNodes.includesIdentity(modelProperty.property)) {
-                //Lets check the non-reference model for dependencies
-                dependencyModels.addAll(modelProperty.property.getNearestDependencies(argumentsToUse))
-            }
-        }
+    override fun nearestDependencies(visited: IdentitySet<ConstrainedMetaModel>): List<ConstrainedMetaModel> {
+        visited.add(this)
+        var dependencyModels = nearestOf(properties.values.map { it.property }, visited)
 
         //Ensure no self references
         dependencyModels = dependencyModels.filterTo(ArrayList()) { referenceModel ->
