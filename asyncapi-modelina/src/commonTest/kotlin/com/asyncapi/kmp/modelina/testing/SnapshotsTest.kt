@@ -62,11 +62,6 @@ class SnapshotsTest {
         val cyclic = LinkedHashMap<String, Any?>()
         cyclic["me"] = cyclic
         assertEquals("Object {\n  \"me\": [Circular],\n}", prettyFormat(cyclic))
-        val obj = object : JsPrettyObject {
-            override val jsConstructorName = "CommonModel"
-            override fun jsProperties() = mapOf("type" to "string", "\$id" to JsUndefined)
-        }
-        assertEquals("CommonModel {\n  \"\$id\": undefined,\n  \"type\": \"string\",\n}", prettyFormat(obj))
     }
 }
 

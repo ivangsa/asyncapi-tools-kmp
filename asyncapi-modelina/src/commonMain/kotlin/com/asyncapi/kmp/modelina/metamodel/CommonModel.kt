@@ -1,8 +1,6 @@
 package com.asyncapi.kmp.modelina.metamodel
 
-import com.asyncapi.kmp.modelina.jscompat.jsSameValueZero
-import com.asyncapi.kmp.modelina.jscompat.jsStrictEquals
-import com.asyncapi.kmp.modelina.jscompat.jsUnique
+import com.asyncapi.kmp.modelina.jscompat.jsonValueEquals
 import com.asyncapi.kmp.modelina.util.IdentityMap
 import com.asyncapi.kmp.modelina.util.Logger
 
@@ -176,7 +174,7 @@ internal class CommonModel {
     /** Add enum value to the model, without duplicates. */
     fun addEnum(enumValue: Any?) {
         val enum = enum ?: ArrayList<Any?>().also { enum = it }
-        if (enum.none { jsSameValueZero(it, enumValue) }) enum.add(enumValue)
+        if (enum.none { jsonValueEquals(it, enumValue) }) enum.add(enumValue)
     }
 
     /** Remove enum values from model. */
@@ -188,7 +186,7 @@ internal class CommonModel {
     fun removeEnum(enumToRemove: Any?) {
         if (enumToRemove is List<*>) return removeEnum(enumToRemove as List<Any?>)
         val enum = enum ?: return
-        val filteredEnums = enum.filterTo(ArrayList()) { !jsStrictEquals(enumToRemove, it) }
+        val filteredEnums = enum.filterTo(ArrayList()) { !jsonValueEquals(enumToRemove, it) }
         this.enum = filteredEnums.ifEmpty { null }
     }
 
@@ -367,7 +365,11 @@ internal fun mergeCommonModels(
     mergeItems(mergeTo, mergeFrom, originalInput, alreadyIteratedModels, options)
     mergeTypes(mergeTo, mergeFrom)
 
-    mergeFrom.enum?.let { fromEnum -> mergeTo.enum = jsUnique(mergeTo.enum.orEmpty() + fromEnum) }
+    mergeFrom.enum?.let { fromEnum ->
+        val merged = ArrayList<Any?>()
+        for (v in mergeTo.enum.orEmpty() + fromEnum) if (merged.none { jsonValueEquals(it, v) }) merged.add(v)
+        mergeTo.enum = merged
+    }
 
     // QUIRK Q13 (fixed): a defined const (also falsy or JSON null) wins; upstream `||` replaces 0/false/""
     mergeTo.const = mergeTo.const ?: mergeFrom.const

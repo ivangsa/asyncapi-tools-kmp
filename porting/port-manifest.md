@@ -73,7 +73,7 @@ See `porting/core-design.md` §9. Sequential; each = one commit, green build.
 | R.003 | behavioral interpreter specs (safety net) | done |
 | R.004 | typed CommonModel | done |
 | R.005 | interpreter on map-contract schemas; delete Draft*Schema, JsPropsObject | done |
-| R.006 | trim jscompat | todo |
+| R.006 | trim jscompat | done |
 | R.007 | options, logger in options, naming (closes OQ14) | todo |
 | R.008 | explicitApi + docs | todo |
 
