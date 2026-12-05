@@ -38,7 +38,7 @@ Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/g
 | M1.004 | `utils/Partials.ts` | 62 | `test/utils/Partials.spec.ts` | - | - | todo |
 | M1.005 | `helpers/DependencyHelpers.ts`<br>`models/ConstrainedMetaModel.ts` | 365 | `test/helpers/DependencyHelpers.spec.ts`<br>`test/models/ConstrainedMetaModel.spec.ts` | - | M1.002, M1.004 | todo |
 | M1.006 | `models/OutputModel.ts` | 50 | `test/models/OutputModel.spec.ts` | - | M1.003, M1.005 | todo |
-| M1.007 | `helpers/FormatHelpers.ts` | 251 | `test/helpers/FormatHelpers.spec.ts` | - | - | todo |
+| M1.007 | `helpers/FormatHelpers.ts` | 251 | `test/helpers/FormatHelpers.spec.ts` | - | - | done |
 | M1.008 | `utils/LoggingInterface.ts` | 51 | `test/utils/LoggingInterface.spec.ts` | - | - | todo |
 | M1.009 | `models/CommonModel.ts` | 859 | `test/models/CommonModel.spec.ts` | - | M1.008 | todo |
 | M1.010 | `interpreter/Utils.ts` | 59 | `test/interpreter/unit/Utils.spec.ts` | - | M1.009 | todo |
@@ -47,7 +47,7 @@ Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/g
 | M1.013 | `models/Draft7Schema.ts` | 133 | `test/models/Draft7Schema.spec.ts` | - | - | todo |
 | M1.014 | `interpreter/InterpretAdditionalItems.ts`<br>`interpreter/InterpretAdditionalProperties.ts`<br>`interpreter/InterpretAllOf.ts`<br>`interpreter/InterpretAnyOf.ts`<br>`interpreter/InterpretConst.ts`<br>`interpreter/InterpretDependencies.ts`<br>`interpreter/InterpretEnum.ts`<br>`interpreter/InterpretItems.ts`<br>`interpreter/InterpretNot.ts`<br>`interpreter/InterpretOneOf.ts`<br>`interpreter/InterpretOneOfWithAllOf.ts`<br>`interpreter/InterpretOneOfWithProperties.ts`<br>`interpreter/InterpretPatternProperties.ts`<br>`interpreter/InterpretProperties.ts`<br>`interpreter/InterpretThenElse.ts`<br>`interpreter/Interpreter.ts` | 1041 | `test/interpreter/unit/InterpretAdditionalItems.spec.ts`<br>`test/interpreter/unit/InterpretAdditionalProperties.spec.ts`<br>`test/interpreter/unit/InterpretAllOf.spec.ts`<br>`test/interpreter/unit/InterpretAnyOf.spec.ts`<br>`test/interpreter/unit/InterpretConst.spec.ts`<br>`test/interpreter/unit/InterpretDependencies.spec.ts`<br>`test/interpreter/unit/InterpretEnum.spec.ts`<br>`test/interpreter/unit/InterpretItems.spec.ts`<br>`test/interpreter/unit/InterpretNot.spec.ts`<br>`test/interpreter/unit/InterpretOneOf.spec.ts`<br>`test/interpreter/unit/InterpretOneOfWithAllOf.spec.ts`<br>`test/interpreter/unit/interpretOneOfWithProperties.spec.ts`<br>`test/interpreter/unit/interpretPatternProperties.spec.ts`<br>`test/interpreter/unit/InterpretProperties.spec.ts`<br>`test/interpreter/unit/InterpretThenElse.spec.ts`<br>`test/interpreter/unit/Interpreter.spec.ts`<br>`test/interpreter/Intepreter.spec.ts` | `Intepreter.spec.ts.snap` | M1.008, M1.009, M1.010, M1.011, M1.012, M1.013 | todo |
 | M1.015 | `models/ProcessorOptions.ts` | 19 | - | - | M1.014 | todo |
-| M1.016 | `models/RenderOutput.ts` | 21 | `test/models/RenderOutput.spec.ts` | - | - | todo |
+| M1.016 | `models/RenderOutput.ts` | 21 | `test/models/RenderOutput.spec.ts` | - | - | done |
 | M1.017 | `processors/AbstractInputProcessor.ts` | 11 | - | - | M1.003, M1.015 | todo |
 | M1.018 | `helpers/CommonModelToMetaModel.ts`<br>`processors/JsonSchemaInputProcessor.ts` | 1315 | `test/helpers/CommonModelToMetaModel.spec.ts`<br>`test/processors/JsonSchemaInputProcessor.spec.ts` | - | M1.002, M1.003, M1.008, M1.009, M1.011, M1.012, M1.013, M1.014, M1.015, M1.017 | todo |
 | M1.019 | `processors/InputProcessor.ts` | 68 | `test/processors/InputProcessor.spec.ts` | - | M1.003, M1.015, M1.017, M1.018 | todo |
@@ -60,7 +60,7 @@ Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/g
 | M1.026 | `helpers/Splitter.ts` | 159 | `test/helpers/Splitter.spec.ts` | - | M1.002 | todo |
 | M1.027 | `helpers/FilterHelpers.ts` | 43 | - | - | M1.005 | todo |
 | M1.028 | `helpers/PresetHelpers.ts` | 21 | - | - | M1.020 | todo |
-| M1.029 | `models/SimplificationOptions.ts` | 7 | - | - | - | todo |
+| M1.029 | `models/SimplificationOptions.ts` | 7 | - | - | - | done |
 
 ## Phase 2: TypeScript generator
 

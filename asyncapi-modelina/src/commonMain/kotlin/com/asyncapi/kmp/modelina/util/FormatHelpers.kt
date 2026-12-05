@@ -112,7 +112,7 @@ public object FormatHelpers {
         val separator = options?.separator ?: ""
         val sb = StringBuilder()
         // `[...string]` iterates code points, but `i` is compared with the UTF-16 `string.length`.
-        // QUIRK Q?: with astral chars before the end, a trailing separator is appended after the last replacement.
+        // QUIRK Q2: with astral chars before the end, a trailing separator is appended after the last replacement.
         jsCodePoints(string).forEachIndexed { i, c ->
             if (options?.exclude?.contains(c) == true) {
                 sb.append(c)
@@ -150,7 +150,7 @@ public object FormatHelpers {
         // if the content includes new lines ensure that they have the added indentation as well.
         if (content.contains("\n")) {
             val newLineArray = content.split("\n")
-            // QUIRK Q?: `accumulator === ''` check drops leading blank lines.
+            // QUIRK Q3: `accumulator === ''` check drops leading blank lines.
             return newLineArray.fold("") { accumulator, value ->
                 // NOTE: Kotlin trim() vs JS trim() whitespace sets differ (U+001C..U+001F, U+FEFF); D15.
                 val newValue = if (value.trim() == "") value else "${getIndentation(size, type)}$value"

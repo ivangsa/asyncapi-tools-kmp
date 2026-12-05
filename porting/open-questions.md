@@ -8,3 +8,4 @@
 - **OQ7:** upstream AsyncAPI processor walks v3 docs through parser-js v2-API downgrade (`ConvertDocumentParserAPIVersion`); confirm model order/naming parity on the corpus early in phase 3.
 
 Closed: OQ4 → D17, OQ8 → `docs/map-contract.md`, OQ9 → D18.
+- **OQ10 (D15):** `FormatHelpers.indent` uses Kotlin `trim()`; JS `trim()` also strips U+001C..U+001F, U+FEFF. Add `jsTrim` only if a golden fails?
