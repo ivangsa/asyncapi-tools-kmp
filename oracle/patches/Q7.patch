@@ -1,0 +1,13 @@
+diff --git a/src/utils/Partials.ts b/src/utils/Partials.ts
+index c8a4524..76cfcab 100644
+--- a/src/utils/Partials.ts
++++ b/src/utils/Partials.ts
+@@ -52,7 +52,7 @@ export function mergePartialAndDefault<T extends Record<string, any>>(
+       target[propName] = [...(target[propName] ?? []), ...(prop ?? [])];
+     } else if (isObjectOrClass && isRegularObject) {
+       target[propName] = mergePartialAndDefault(target[propName], prop);
+-    } else if (prop) {
++    } else if (prop !== undefined) {
+       target[propName] = prop;
+     }
+   }

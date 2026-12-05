@@ -60,4 +60,20 @@ class PartialsTest {
         assertEquals(mapOf("array" to listOf<String>()), defaultOptions)
         assertEquals(mapOf<String, Any?>("array" to listOf("test")), realizedOptions)
     }
+
+    // QUIRK Q6 (fixed): upstream throws TypeError on null partial values.
+    @Test
+    fun `should override with null partial values`() {
+        val defaultOptions = mapOf("nestedObject" to mapOf("nested" to "test"), "testProp" to "test")
+        val realizedOptions = mergePartialAndDefault(defaultOptions, mapOf("nestedObject" to null, "testProp" to null))
+        assertEquals(mapOf<String, Any?>("nestedObject" to null, "testProp" to null), realizedOptions)
+    }
+
+    // QUIRK Q7 (fixed): upstream ignores falsy partial values (false, 0, "").
+    @Test
+    fun `should override with falsy partial values`() {
+        val defaultOptions = mapOf("b" to true, "n" to 1, "s" to "x")
+        val realizedOptions = mergePartialAndDefault(defaultOptions, mapOf("b" to false, "n" to 0, "s" to ""))
+        assertEquals(mapOf<String, Any?>("b" to false, "n" to 0, "s" to ""), realizedOptions)
+    }
 }

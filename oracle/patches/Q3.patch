@@ -1,0 +1,19 @@
+diff --git a/src/helpers/FormatHelpers.ts b/src/helpers/FormatHelpers.ts
+index af6244b..963090b 100644
+--- a/src/helpers/FormatHelpers.ts
++++ b/src/helpers/FormatHelpers.ts
+@@ -187,12 +187,12 @@ export class FormatHelpers {
+     // if the content includes new lines ensure that they have the added indentation as well.
+     if (content.includes('\n')) {
+       const newLineArray = content.split('\n');
+-      return newLineArray.reduce((accumulator, value) => {
++      return newLineArray.reduce((accumulator, value, index) => {
+         const newValue =
+           value.trim() === ''
+             ? value
+             : `${this.getIndentation(size, type)}${value}`;
+-        return accumulator === '' ? newValue : `${accumulator}\n${newValue}`;
++        return index === 0 ? newValue : `${accumulator}\n${newValue}`;
+       }, '');
+     }
+     return `${this.getIndentation(size, type)}${content}`;

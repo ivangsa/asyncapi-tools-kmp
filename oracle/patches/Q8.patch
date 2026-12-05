@@ -1,0 +1,13 @@
+diff --git a/src/helpers/Constraints.ts b/src/helpers/Constraints.ts
+index 79beee4..08749c1 100644
+--- a/src/helpers/Constraints.ts
++++ b/src/helpers/Constraints.ts
+@@ -6,7 +6,7 @@ import { ObjectModel, EnumModel } from '../models/MetaModel';
+ 
+ export function NO_NUMBER_START_CHAR(value: string): string {
+   const firstChar = value.charAt(0);
+-  if (firstChar !== '' && !isNaN(+firstChar)) {
++  if (/^[0-9]$/.test(firstChar)) {
+     return `number_${value}`;
+   }
+   return value;

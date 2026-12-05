@@ -9,27 +9,13 @@ import com.asyncapi.kmp.modelina.metamodel.ObjectModel
 
 // Port of `helpers/Constraints.ts`.
 
+// QUIRK Q8 (fixed): upstream `!isNaN(+firstChar)` also matches whitespace/line terminators ⇒ `" a"` -> `"number_ a"`.
+// Ours: only `[0-9]` counts as a number start.
 fun NO_NUMBER_START_CHAR(value: String): String {
-    val firstChar = if (value.isEmpty()) "" else value.substring(0, 1)
-    if (firstChar != "" && isNotNaNUnaryPlus(firstChar[0])) {
+    if (value.isNotEmpty() && value[0] in '0'..'9') {
         return "number_$value"
     }
     return value
-}
-
-/**
- * `!isNaN(+c)` for a one-code-unit string: JS `Number(c)` is a number for ASCII digits and for
- * StrWhiteSpaceChar (whitespace/line terminators trim to "" -> 0).
- */
-// QUIRK Q8 a leading whitespace char counts as a number start ⇒ `" a"` -> `"number_ a"`.
-private fun isNotNaNUnaryPlus(c: Char): Boolean = c in '0'..'9' || isJsWhiteSpaceOrLineTerminator(c)
-
-private fun isJsWhiteSpaceOrLineTerminator(c: Char): Boolean = when (c) {
-    '\u0009', '\u000B', '\u000C', ' ', ' ', '﻿', // WhiteSpace (non-Zs)
-    ' ', ' ', ' ', '　', // Zs
-    '\u000A', '\u000D', ' ', ' ', // LineTerminator
-    -> true
-    else -> c in ' '..' ' // Zs
 }
 
 /**

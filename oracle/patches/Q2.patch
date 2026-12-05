@@ -1,0 +1,23 @@
+diff --git a/src/helpers/FormatHelpers.ts b/src/helpers/FormatHelpers.ts
+index af6244b..acb50fc 100644
+--- a/src/helpers/FormatHelpers.ts
++++ b/src/helpers/FormatHelpers.ts
+@@ -141,7 +141,8 @@ export class FormatHelpers {
+     options?: ReplaceSpecialCharactersOptions
+   ): string {
+     const separator = options?.separator ?? '';
+-    return [...string].reduce((sum: string, c: string, i: number) => {
++    const chars = [...string];
++    return chars.reduce((sum: string, c: string, i: number) => {
+       if (options?.exclude?.includes(c)) {
+         return sum + c;
+       }
+@@ -153,7 +154,7 @@ export class FormatHelpers {
+         sum +
+         (sum.endsWith(separator) || sum.length === 0 ? '' : separator) +
+         replacement +
+-        (i === string.length - 1 ? '' : separator)
++        (i === chars.length - 1 ? '' : separator)
+       );
+     }, '');
+   }

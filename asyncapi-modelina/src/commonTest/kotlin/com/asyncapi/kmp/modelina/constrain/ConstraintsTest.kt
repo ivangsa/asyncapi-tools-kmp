@@ -34,6 +34,15 @@ class ConstraintsTest {
         assertEquals("number_1", renderedValue)
     }
 
+    // QUIRK Q8 (fixed): upstream treats leading whitespace as a number (" a" -> "number_ a").
+    @Test
+    fun `should not prepend anything to leading whitespace`() {
+        assertEquals(" a", NO_NUMBER_START_CHAR(" a"))
+        assertEquals("\ta", NO_NUMBER_START_CHAR("\ta"))
+        assertEquals(" a", NO_NUMBER_START_CHAR(" a"))
+        assertEquals("a1", NO_NUMBER_START_CHAR("a1"))
+    }
+
     // describe('NO_EMPTY_VALUE')
     @Test
     fun `should not allow empty values`() {
