@@ -1,57 +1,20 @@
 package com.asyncapi.kmp.modelina.interpreter
 
 import com.asyncapi.kmp.modelina.metamodel.CommonModel
-import com.asyncapi.kmp.modelina.metamodel.jsGet
 
-/**
- * Interpreter function for items keyword.
- *
- * @param schema
- * @param model
- * @param interpreter
- * @param interpreterOptions to control the interpret process
- */
-internal fun interpretItems(
-    schema: Any?,
-    model: CommonModel,
-    interpreter: Interpreter,
-    interpreterOptions: InterpreterOptions = Interpreter.defaultInterpreterOptions,
-) {
-    val items = jsGet(schema, "items")
-    if (schema is Boolean || items == null) {
-        return
-    }
+// Upstream: src/interpreter/InterpretItems.ts
+
+/** Interpreter function for items keyword. */
+internal fun Interpreter.interpretItems(schema: Schema, model: CommonModel, ctx: InterpretContext) {
+    val items = schema.items ?: return
     model.addTypes("array")
-    interpretArrayItems(schema, items, model, interpreter, interpreterOptions)
-}
-
-/**
- * Internal function to process all item schemas
- *
- * @param rootSchema
- * @param itemSchemas
- * @param model
- * @param interpreter
- * @param interpreterOptions to control the interpret process
- */
-private fun interpretArrayItems(
-    rootSchema: Any?,
-    itemSchemas: Any?,
-    model: CommonModel,
-    interpreter: Interpreter,
-    interpreterOptions: InterpreterOptions = Interpreter.defaultInterpreterOptions,
-) {
-    if (itemSchemas is List<*>) {
-        for ((index, itemSchema) in itemSchemas.withIndex()) {
-            val itemModel = interpreter.interpret(itemSchema, interpreterOptions)
-            if (itemModel != null) {
-                model.addItemTuple(itemModel, rootSchema, index)
-            }
+    if (items is List<*>) {
+        for ((index, itemSchema) in items.withIndex()) {
+            val itemModel = interpret(itemSchema, ctx) ?: continue
+            model.addItemTuple(itemModel, schema, index)
         }
     } else {
-        val itemModel = interpreter.interpret(itemSchemas, interpreterOptions)
-        if (itemModel != null) {
-            model.addItem(itemModel, rootSchema)
-        }
+        val itemModel = interpret(items, ctx) ?: return
+        model.addItem(itemModel, schema)
     }
 }

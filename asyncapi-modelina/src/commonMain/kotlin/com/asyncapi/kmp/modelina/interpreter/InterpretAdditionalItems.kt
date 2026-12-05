@@ -1,37 +1,15 @@
 package com.asyncapi.kmp.modelina.interpreter
 
 import com.asyncapi.kmp.modelina.metamodel.CommonModel
-import com.asyncapi.kmp.modelina.metamodel.jsGet
 
-/**
- * Interpreter function for additionalItems keyword.
- *
- * @param schema
- * @param model
- * @param interpreter
- * @param interpreterOptions to control the interpret process
- */
-internal fun interpretAdditionalItems(
-    schema: Any?,
-    model: CommonModel,
-    interpreter: Interpreter,
-    interpreterOptions: InterpreterOptions = Interpreter.defaultInterpreterOptions,
-) {
-    // `model.type?.includes('array') === false`. QUIRK Q9 (fixed): string type compared by equality, upstream substring.
-    if (schema is Boolean || model.type?.contains("array") == false) {
-        return
-    }
-    val hasArrayTypes = jsGet(schema, "items") != null
-    var defaultAdditionalItems = true
-    if (hasArrayTypes && interpreterOptions.ignoreAdditionalItems != null) {
-        defaultAdditionalItems = !interpreterOptions.ignoreAdditionalItems
-    }
+// Upstream: src/interpreter/InterpretAdditionalItems.ts
 
-    val additionalItemsModel = interpreter.interpret(
-        jsGet(schema, "additionalItems") ?: defaultAdditionalItems,
-        interpreterOptions,
-    )
-    if (additionalItemsModel != null) {
-        model.addAdditionalItems(additionalItemsModel, schema)
-    }
+/** Interpreter function for additionalItems keyword. */
+internal fun Interpreter.interpretAdditionalItems(schema: Schema, model: CommonModel, ctx: InterpretContext) {
+    // QUIRK Q9 (fixed): string type compared by equality, upstream substring.
+    if (model.type?.contains("array") == false) return
+    val hasArrayTypes = schema.items != null
+    val defaultAdditionalItems = !(hasArrayTypes && ctx.ignoreAdditionalItems)
+    val additionalItemsModel = interpret(schema.additionalItems ?: defaultAdditionalItems, ctx) ?: return
+    model.addAdditionalItems(additionalItemsModel, schema)
 }

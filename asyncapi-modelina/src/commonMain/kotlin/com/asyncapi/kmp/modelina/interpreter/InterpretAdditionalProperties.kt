@@ -1,39 +1,15 @@
 package com.asyncapi.kmp.modelina.interpreter
 
-import com.asyncapi.kmp.modelina.jscompat.jsOr
 import com.asyncapi.kmp.modelina.metamodel.CommonModel
-import com.asyncapi.kmp.modelina.metamodel.jsGet
-import com.asyncapi.kmp.modelina.metamodel.objectEntries
 
-/**
- * Interpreter function for additionalProperties keyword.
- *
- * @param schema
- * @param model
- * @param interpreter
- * @param interpreterOptions to control the interpret process
- */
-internal fun interpretAdditionalProperties(
-    schema: Any?,
-    model: CommonModel,
-    interpreter: Interpreter,
-    interpreterOptions: InterpreterOptions = Interpreter.defaultInterpreterOptions,
-) {
-    if (schema is Boolean || !isModelObject(model)) {
-        return
-    }
-    var defaultAdditionalProperties = true
-    val hasProperties = objectEntries(jsOr(jsGet(schema, "properties")) { emptyMap<String, Any?>() }).isNotEmpty()
+// Upstream: src/interpreter/InterpretAdditionalProperties.ts
+
+/** Interpreter function for additionalProperties keyword. */
+internal fun Interpreter.interpretAdditionalProperties(schema: Schema, model: CommonModel, ctx: InterpretContext) {
+    if (!isModelObject(model)) return
+    val hasProperties = !schema.properties.isNullOrEmpty()
     //Only ignore additionalProperties if the schema already has properties defined, otherwise its gonna be interpreted as a map
-    if (hasProperties && interpreterOptions.ignoreAdditionalProperties == true) {
-        defaultAdditionalProperties = false
-    }
-
-    val additionalProperties = jsGet(schema, "additionalProperties") ?: defaultAdditionalProperties
-
-    val additionalPropertiesModel = interpreter.interpret(additionalProperties, interpreterOptions)
-
-    if (additionalPropertiesModel != null) {
-        model.addAdditionalProperty(additionalPropertiesModel, schema)
-    }
+    val defaultAdditionalProperties = !(hasProperties && ctx.ignoreAdditionalProperties)
+    val additionalPropertiesModel = interpret(schema.additionalProperties ?: defaultAdditionalProperties, ctx) ?: return
+    model.addAdditionalProperty(additionalPropertiesModel, schema)
 }

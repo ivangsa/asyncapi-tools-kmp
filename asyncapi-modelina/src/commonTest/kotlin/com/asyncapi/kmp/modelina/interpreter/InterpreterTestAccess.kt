@@ -20,10 +20,11 @@ internal fun interpretSchema(
     ignoreAdditionalProperties: Boolean = false,
     ignoreAdditionalItems: Boolean = false,
     disableCache: Boolean = false,
-    interpreter: Interpreter = Interpreter(),
+    dialect: SchemaDialect = SchemaDialect.DRAFT7,
+    interpreter: Interpreter = Interpreter(dialect),
 ): CommonModel? = interpreter.interpret(
     schema,
-    InterpreterOptions(
+    InterpretContext(
         allowInheritance = allowInheritance,
         ignoreAdditionalProperties = ignoreAdditionalProperties,
         ignoreAdditionalItems = ignoreAdditionalItems,
@@ -33,7 +34,7 @@ internal fun interpretSchema(
 
 /** Interpret [schema] and merge it into [model] (`interpretAndCombineSchema`). */
 internal fun combineSchema(schema: Any?, model: CommonModel, rootSchema: Any?, interpreter: Interpreter = Interpreter()) =
-    interpreter.interpretAndCombineSchema(schema, model, rootSchema)
+    interpreter.interpretAndCombine(schema, model, rootSchema)
 
 /** Fresh empty model. */
 internal fun emptyModel(): CommonModel = CommonModel()

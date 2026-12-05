@@ -1,45 +1,19 @@
 package com.asyncapi.kmp.modelina.interpreter
 
-import com.asyncapi.kmp.modelina.jscompat.jsTruthy
 import com.asyncapi.kmp.modelina.metamodel.CommonModel
-import com.asyncapi.kmp.modelina.metamodel.jsGet
 
-/**
- * Interpreter function for oneOf keyword.
- *
- * It puts the schema reference into the items field.
- *
- * @param schema
- * @param model
- * @param interpreter
- * @param interpreterOptions to control the interpret process
- */
-internal fun interpretOneOf(
-    schema: Any?,
-    model: CommonModel,
-    interpreter: Interpreter,
-    interpreterOptions: InterpreterOptions = Interpreter.defaultInterpreterOptions,
-) {
-    val oneOf = jsGet(schema, "oneOf")
-    if (schema is Boolean ||
-        oneOf == null ||
-        jsTruthy(jsGet(schema, "allOf")) ||
-        jsTruthy(jsGet(schema, "properties"))
-    ) {
-        return
-    }
+// Upstream: src/interpreter/InterpretOneOf.ts
 
-    val discriminator = interpreter.discriminatorProperty(schema)
-    val options = interpreterOptions.copy(discriminator = discriminator)
+/** Interpreter function for oneOf keyword: oneOf schemas become union members. */
+internal fun Interpreter.interpretOneOf(schema: Schema, model: CommonModel, ctx0: InterpretContext) {
+    val oneOf = schema.oneOf ?: return
+    if (schema.allOf != null || schema.properties != null) return
+    val discriminator = discriminatorProperty(schema)
+    val ctx = ctx0.copy(discriminator = discriminator)
     model.discriminator = discriminator
-
-    for (oneOfSchema in oneOf as List<*>) {
-        val oneOfModel = interpreter.interpret(oneOfSchema, options) ?: continue
-
-        if (jsTruthy(oneOfModel.discriminator)) {
-            model.discriminator = oneOfModel.discriminator
-        }
-
+    for (oneOfSchema in oneOf) {
+        val oneOfModel = interpret(oneOfSchema, ctx) ?: continue
+        if (!oneOfModel.discriminator.isNullOrEmpty()) model.discriminator = oneOfModel.discriminator
         model.addItemUnion(oneOfModel)
     }
 }
