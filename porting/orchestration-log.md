@@ -18,9 +18,13 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - M1.018–M1.019 done: CommonModelToMetaModel, JsonSchemaInputProcessor (sync + suspend $ref via json-schema-ref-parser-kmp), InputProcessor. Q1, Q15 fixed; oracle patches Q1/Q12/Q13/Q15.
 - 2026-12-05: 5-hour usage limit hit mid-batch; agents resumed after reset.
 - One transient build failure after merging m118 (green on rerun, no changes); likely Gradle contention with parallel parser build.
-- In progress: M1.020+M1.028 (wt/m120), parser P.001–P.004 (wt/parser).
+- Parser P.001–P.004 done (assignParserIds, Avro + OpenAPI convertSchemaFormats, map-contract test; 103 tests; parser oracle `oracle/parser/` with 6 parser-js goldens, exact). Quirk ids renumbered Q16–Q29 (collision with Q15).
+- In progress: M1.020+M1.028 (wt/m120).
 
 ## For the final report
+- Parser keeps 4 upstream quirks on purpose (Q16, Q17, Q24, Q25): needed for parser-js id parity (ids drive Modelina model names) or asserted by upstream spec. Exception to D19, justified by D10 output parity.
+- AsyncAPI end-to-end goldens (phase 3) hitting parser fixes Q18–Q23, Q26–Q29 need oracle patches on parser-js / schema-parsers too, not only Modelina.
+- map-contract corrected: not every schema gets x-parser-schema-id (Modelina must fall back to $id); D4 wording corrected (no x-parser-original-schema-format in parser-js 3.x).
 - json-schema-ref-parser-kmp gaps (fix in library): OQ2 ($ref sibling precedence: upstream siblings win, JSRP target wins), OQ16 (circular $ref left unresolved with OnCircular.RESOLVE in 0.9.24; no map-input API → JSON text round-trip), OQ17 (default baseUri memory://anonymous vs cwd).
 - OQ10 (jsTrim) open; OQ1–3, OQ5–7 open (non-blocking).
 - Q3 fix changes JS MarshallingPreset / C# Newtonsoft snapshots (fixed expectation when ported).
