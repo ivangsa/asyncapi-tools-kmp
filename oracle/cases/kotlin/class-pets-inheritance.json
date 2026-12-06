@@ -1,0 +1,13 @@
+{
+  "description": "Kotlin: pets schema with allowInheritance",
+  "generator": "kotlin",
+  "generatorOptions": {
+    "processorOptions": {
+      "jsonSchema": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

@@ -1,0 +1,9 @@
+{
+  "description": "Kotlin: collectionType List (explicit)",
+  "generator": "kotlin",
+  "generatorOptions": {
+    "collectionType": "List"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/constrained.json"
+}

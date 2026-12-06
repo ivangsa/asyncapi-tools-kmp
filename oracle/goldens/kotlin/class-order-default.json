@@ -1,0 +1,51 @@
+{
+  "case": "kotlin/class-order-default.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Order",
+      "result": "data class Order(\n    val id: String,\n    val status: Status,\n    val priority: Priority? = null,\n    val items: List<LineItem>,\n    val customer: Customer,\n    val shippingAddress: Address? = null,\n    val billingAddress: Any? = null,\n    val tags: List<Any>? = null,\n    val coordinates: List<Any>? = null,\n    val metadata: Map<String, String>? = null,\n    val notes: String? = null,\n    val kind: String? = null,\n    val version: Double? = null,\n    val paid: Boolean? = null,\n    val reservedClass: String? = null,\n    val location: String? = null,\n    val name: String? = null,\n    val number_1stMinusChoice: String? = null,\n    val anything: Any? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "enum class Status(val value: String) {\n    NEW(\"new\"), \n    IN_PROGRESS(\"in progress\"), \n    SHIPPED(\"shipped\"), \n    DELIVERED_PLUS_RETURNED(\"delivered+returned\"), \n    EMPTY(\"\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "enum class Priority(val value: Int) {\n    NUMBER_1(1), \n    NUMBER_2(2), \n    NUMBER_3(3);\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LineItem",
+      "result": "data class LineItem(\n    val sku: String,\n    val quantity: Int,\n    val price: Double? = null,\n    val discount: Any? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Discount",
+      "result": "data class Discount(\n    val code: String? = null,\n    val kind: DiscountKind? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "enum class DiscountKind(val value: Any) {\n    PERCENT(\"percent\"), \n    FIXED(\"fixed\"), \n    NUMBER_3(3), \n    TRUE(true), \n    CURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT(\"{\\\"custom\\\":\\\"x\\\"}\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Customer",
+      "result": "data class Customer(\n    val email: String,\n    val address: Address? = null,\n    val previousOrders: List<Order>? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "data class Address(\n    val street: String,\n    val city: String,\n    val zip: String? = null,\n    val country: Country? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Country",
+      "result": "enum class Country(val value: String) {\n    ES(\"ES\"), \n    US(\"US\"), \n    DE(\"DE\");\n}",
+      "dependencies": []
+    }
+  ]
+}

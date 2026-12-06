@@ -1,0 +1,44 @@
+package com.asyncapi.kmp.modelina.generators.kotlin
+
+import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumModel
+import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
+import com.asyncapi.kmp.modelina.render.CommonPreset
+import com.asyncapi.kmp.modelina.render.EnumItemPresetArgs
+import com.asyncapi.kmp.modelina.render.EnumPreset
+import com.asyncapi.kmp.modelina.render.PresetArgs
+import com.asyncapi.kmp.modelina.render.PresetHook
+import com.asyncapi.kmp.modelina.render.PropertyPresetArgs
+
+// Upstream: src/generators/kotlin/KotlinPreset.ts. Hook groups = data classes with `null` defaults (D20);
+// `class` is a Kotlin keyword: groups are named `classPreset`, `enumPreset`.
+
+/** Hooks of `class` rendering (the Kotlin renderer has no ctor/getter/setter hooks). */
+public data class KotlinClassPreset(
+    override val self: PresetHook<PresetArgs<KotlinClassRenderer, ConstrainedObjectModel>>? = null,
+    override val additionalContent: PresetHook<PresetArgs<KotlinClassRenderer, ConstrainedObjectModel>>? = null,
+    val property: PresetHook<PropertyPresetArgs<KotlinClassRenderer>>? = null,
+) : CommonPreset<KotlinClassRenderer, ConstrainedObjectModel>
+
+/**
+ * Hooks of `enum class` rendering.
+ *
+ * @property fromValue content after the items (upstream: run by the renderer, no built-in preset sets it)
+ */
+public data class KotlinEnumPreset(
+    override val self: PresetHook<PresetArgs<KotlinEnumRenderer, ConstrainedEnumModel>>? = null,
+    override val additionalContent: PresetHook<PresetArgs<KotlinEnumRenderer, ConstrainedEnumModel>>? = null,
+    override val item: PresetHook<EnumItemPresetArgs<KotlinEnumRenderer>>? = null,
+    val fromValue: PresetHook<PresetArgs<KotlinEnumRenderer, ConstrainedEnumModel>>? = null,
+) : EnumPreset<KotlinEnumRenderer>
+
+/** A Kotlin preset: hooks per renderer; `null` groups are skipped. */
+public data class KotlinPreset(
+    val classPreset: KotlinClassPreset? = null,
+    val enumPreset: KotlinEnumPreset? = null,
+)
+
+/** Built-in rendering; runs before the custom presets. Upstream: `KOTLIN_DEFAULT_PRESET`. */
+public val KotlinDefaultPreset: KotlinPreset = KotlinPreset(
+    classPreset = KotlinDefaultClassPreset,
+    enumPreset = KotlinDefaultEnumPreset,
+)

@@ -1,0 +1,51 @@
+{
+  "case": "kotlin/indentation-tabs.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Order",
+      "result": "data class Order(\n\tval id: String,\n\tval status: Status,\n\tval priority: Priority? = null,\n\tval items: List<LineItem>,\n\tval customer: Customer,\n\tval shippingAddress: Address? = null,\n\tval billingAddress: Any? = null,\n\tval tags: List<Any>? = null,\n\tval coordinates: List<Any>? = null,\n\tval metadata: Map<String, String>? = null,\n\tval notes: String? = null,\n\tval kind: String? = null,\n\tval version: Double? = null,\n\tval paid: Boolean? = null,\n\tval reservedClass: String? = null,\n\tval location: String? = null,\n\tval name: String? = null,\n\tval number_1stMinusChoice: String? = null,\n\tval anything: Any? = null,\n\tval additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "enum class Status(val value: String) {\n\tNEW(\"new\"), \n\tIN_PROGRESS(\"in progress\"), \n\tSHIPPED(\"shipped\"), \n\tDELIVERED_PLUS_RETURNED(\"delivered+returned\"), \n\tEMPTY(\"\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "enum class Priority(val value: Int) {\n\tNUMBER_1(1), \n\tNUMBER_2(2), \n\tNUMBER_3(3);\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LineItem",
+      "result": "data class LineItem(\n\tval sku: String,\n\tval quantity: Int,\n\tval price: Double? = null,\n\tval discount: Any? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Discount",
+      "result": "data class Discount(\n\tval code: String? = null,\n\tval kind: DiscountKind? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "enum class DiscountKind(val value: Any) {\n\tPERCENT(\"percent\"), \n\tFIXED(\"fixed\"), \n\tNUMBER_3(3), \n\tTRUE(true), \n\tCURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT(\"{\\\"custom\\\":\\\"x\\\"}\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Customer",
+      "result": "data class Customer(\n\tval email: String,\n\tval address: Address? = null,\n\tval previousOrders: List<Order>? = null,\n\tval additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "data class Address(\n\tval street: String,\n\tval city: String,\n\tval zip: String? = null,\n\tval country: Country? = null,\n\tval additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Country",
+      "result": "enum class Country(val value: String) {\n\tES(\"ES\"), \n\tUS(\"US\"), \n\tDE(\"DE\");\n}",
+      "dependencies": []
+    }
+  ]
+}

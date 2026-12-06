@@ -1,0 +1,8 @@
+{
+  "description": "Kotlin: complete models, default package",
+  "generator": "kotlin",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json",
+  "completeModels": {}
+}

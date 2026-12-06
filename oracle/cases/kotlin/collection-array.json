@@ -1,0 +1,9 @@
+{
+  "description": "Kotlin: collectionType Array (arrays and tuples)",
+  "generator": "kotlin",
+  "generatorOptions": {
+    "collectionType": "Array"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

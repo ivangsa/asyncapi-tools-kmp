@@ -1,0 +1,10 @@
+{
+  "description": "Kotlin: complete models, package with reserved keywords escaped",
+  "generator": "kotlin",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json",
+  "completeModels": {
+    "packageName": "com.class.when.Models"
+  }
+}
