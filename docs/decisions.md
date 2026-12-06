@@ -21,7 +21,7 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Deviation from upstream:** upstream generates Avro payload models by default (`examples/asyncapi-avro-schema`). Oracle parity for Avro only applies with the opt-in on.
 
 ## D4 — Schema-format conversion lives in the parser
-- **Decision:** asyncapi-parser KMP ports parser-js `avro-schema-parser` and `openapi-schema-parser` as opt-in step `convertSchemaFormats()`. Converts message payloads to JSON Schema, writes `x-parser-original-schema-format` / `x-parser-original-payload` like parser-js. Modelina AsyncAPI processor skips payloads whose original format is Avro unless Avro opt-in (D3). Standalone `.avsc` (opt-in) uses ported `AvroToMetaModel`.
+- **Decision:** asyncapi-parser KMP ports parser-js `avro-schema-parser` and `openapi-schema-parser` as opt-in step `convertSchemaFormats()`. Converts message payloads to JSON Schema, keeps `schemaFormat` (original format) and writes `x-parser-original-payload` like parser-js 3.x (which does not write `x-parser-original-schema-format`; corrected after P.002). Modelina AsyncAPI processor skips payloads whose original format is Avro unless Avro opt-in (D3). Standalone `.avsc` (opt-in) uses ported `AvroToMetaModel`.
 - **Alternatives:** (B) Modelina converts formats inside its AsyncAPI processor; (C) single Avro path via `AvroToMetaModel` for AsyncAPI too.
 - **Why:** mirrors upstream placement (parser-js packages), keeps both upstream Avro paths oracle-identical, JSON stays ecosystem-compatible (same reasoning as D2).
 
