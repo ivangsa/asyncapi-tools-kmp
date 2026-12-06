@@ -59,7 +59,7 @@ Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/g
 | M1.025 | `helpers/ConstrainHelpers.ts` | 132 | `test/helpers/ConstrainHelpers.spec.ts` | - | M1.001, M1.002, M1.005, M1.022, M1.023, M1.024 | done |
 | M1.026 | `helpers/Splitter.ts` | 159 | `test/helpers/Splitter.spec.ts` | - | M1.002 | done |
 | M1.027 | `helpers/FilterHelpers.ts` | 43 | - | - | M1.005 | done |
-| M1.028 | `helpers/PresetHelpers.ts` | 21 | - | - | M1.020 | todo |
+| M1.028 | `helpers/PresetHelpers.ts` | 21 | - | - | M1.020 | dropped (D20: `hasPreset` unused in upstream src; without `PresetWithOptions` (D21) it is `presets.any { it === p }`) |
 | M1.029 | `models/SimplificationOptions.ts` | 7 | - | - | - | done |
 
 ## Phase 1b: D20 core refactor (before M1.018, D21)
