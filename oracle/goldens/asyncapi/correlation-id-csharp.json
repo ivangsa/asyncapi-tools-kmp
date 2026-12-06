@@ -1,0 +1,20 @@
+{
+  "case": "asyncapi/correlation-id-csharp.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "LightMeasuredPayload",
+      "result": "public partial class LightMeasuredPayload\n{\n  private int? lumens;\n  private System.DateTimeOffset? sentAt;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public int? Lumens \n  {\n    get { return lumens; }\n    set { this.lumens = value; }\n  }\n\n  public System.DateTimeOffset? SentAt \n  {\n    get { return sentAt; }\n    set { this.sentAt = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "DimLightPayload",
+      "result": "public partial class DimLightPayload\n{\n  private int? percentage;\n  private System.DateTimeOffset? sentAt;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public int? Percentage \n  {\n    get { return percentage; }\n    set { this.percentage = value; }\n  }\n\n  public System.DateTimeOffset? SentAt \n  {\n    get { return sentAt; }\n    set { this.sentAt = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    }
+  ]
+}

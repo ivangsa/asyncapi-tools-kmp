@@ -1,0 +1,11 @@
+{
+  "case": "examples/typescript-use-js-reserved-keyword.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "class Root {\n  private _reservedLocation?: string;\n\n  constructor(input: {\n    reservedLocation?: string,\n  }) {\n    this._reservedLocation = input.reservedLocation;\n  }\n\n  get reservedLocation(): string | undefined { return this._reservedLocation; }\n  set reservedLocation(reservedLocation: string | undefined) { this._reservedLocation = reservedLocation; }\n}",
+      "dependencies": []
+    }
+  ]
+}

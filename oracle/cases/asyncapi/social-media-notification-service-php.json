@@ -1,0 +1,8 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example social-media/notification-service (multi-file, relative $refs via file URI) -> php (default options)",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/social-media/notification-service/asyncapi.yaml",
+  "inputUri": true
+}

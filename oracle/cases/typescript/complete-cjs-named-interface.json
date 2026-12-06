@@ -7,7 +7,7 @@
   },
   "presets": [],
   "inputFile": "oracle/inputs/jsonschema/order.json",
-  "completeModelOptions": {
+  "completeModels": {
     "exportType": "named"
   }
 }

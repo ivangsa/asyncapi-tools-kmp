@@ -1,0 +1,26 @@
+{
+  "case": "asyncapi/oneof-typescript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_1",
+      "result": "type AnonymousSchema_1 = ObjectWithKey | ObjectWithKey2;",
+      "dependencies": []
+    },
+    {
+      "modelName": "Test2",
+      "result": "type Test2 = ObjectWithKey | ObjectWithKey2;",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey",
+      "result": "class ObjectWithKey {\n  private _key?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    key?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._key = input.key;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get key(): string | undefined { return this._key; }\n  set key(key: string | undefined) { this._key = key; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey2",
+      "result": "class ObjectWithKey2 {\n  private _key2?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    key2?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._key2 = input.key2;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get key2(): string | undefined { return this._key2; }\n  set key2(key2: string | undefined) { this._key2 = key2; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

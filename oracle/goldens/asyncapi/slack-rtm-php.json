@@ -1,0 +1,606 @@
+{
+  "case": "asyncapi/slack-rtm-php.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_1",
+      "result": "final class AnonymousSchema_1\n{\n  private ?float $id;\n  private ?AnonymousSchema_3 $type;\n  private ?string $channel;\n  private ?string $text;\n  private mixed $additionalProperties;\n\n  public function getId(): ?float { return $this->id; }\n  public function setId(?float $id): void { $this->id = $id; }\n\n  public function getType(): ?AnonymousSchema_3 { return $this->type; }\n  public function setType(?AnonymousSchema_3 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getText(): ?string { return $this->text; }\n  public function setText(?string $text): void { $this->text = $text; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_3",
+      "result": "enum AnonymousSchema_3\n{\n  case MESSAGE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_6",
+      "result": "final class AnonymousSchema_6\n{\n  private ?AnonymousSchema_7 $type;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_7 { return $this->type; }\n  public function setType(?AnonymousSchema_7 $type): void { $this->type = $type; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_7",
+      "result": "enum AnonymousSchema_7\n{\n  case HELLO;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "final class AnonymousSchema_8\n{\n  private ?AnonymousSchema_9 $type;\n  private ?AnonymousSchema_10 $error;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_9 { return $this->type; }\n  public function setType(?AnonymousSchema_9 $type): void { $this->type = $type; }\n\n  public function getError(): ?AnonymousSchema_10 { return $this->error; }\n  public function setError(?AnonymousSchema_10 $error): void { $this->error = $error; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_9",
+      "result": "enum AnonymousSchema_9\n{\n  case ERROR;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_10",
+      "result": "final class AnonymousSchema_10\n{\n  private ?float $code;\n  private ?string $msg;\n  private mixed $additionalProperties;\n\n  public function getCode(): ?float { return $this->code; }\n  public function setCode(?float $code): void { $this->code = $code; }\n\n  public function getMsg(): ?string { return $this->msg; }\n  public function setMsg(?string $msg): void { $this->msg = $msg; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_13",
+      "result": "final class AnonymousSchema_13\n{\n  private ?AnonymousSchema_14 $type;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_14 { return $this->type; }\n  public function setType(?AnonymousSchema_14 $type): void { $this->type = $type; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_14",
+      "result": "enum AnonymousSchema_14\n{\n  case ACCOUNTS_CHANGED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "final class AnonymousSchema_15\n{\n  private ?AnonymousSchema_16 $type;\n  private ?AnonymousSchema_17 $bot;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_16 { return $this->type; }\n  public function setType(?AnonymousSchema_16 $type): void { $this->type = $type; }\n\n  public function getBot(): ?AnonymousSchema_17 { return $this->bot; }\n  public function setBot(?AnonymousSchema_17 $bot): void { $this->bot = $bot; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_16",
+      "result": "enum AnonymousSchema_16\n{\n  case BOT_ADDED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_17",
+      "result": "final class AnonymousSchema_17\n{\n  private ?string $id;\n  private ?string $appId;\n  private ?string $name;\n  private mixed $icons;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getAppId(): ?string { return $this->appId; }\n  public function setAppId(?string $appId): void { $this->appId = $appId; }\n\n  public function getName(): ?string { return $this->name; }\n  public function setName(?string $name): void { $this->name = $name; }\n\n  public function getIcons(): mixed { return $this->icons; }\n  public function setIcons(mixed $icons): void { $this->icons = $icons; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_23",
+      "result": "final class AnonymousSchema_23\n{\n  private ?AnonymousSchema_24 $type;\n  private ?AnonymousSchema_25 $bot;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_24 { return $this->type; }\n  public function setType(?AnonymousSchema_24 $type): void { $this->type = $type; }\n\n  public function getBot(): ?AnonymousSchema_25 { return $this->bot; }\n  public function setBot(?AnonymousSchema_25 $bot): void { $this->bot = $bot; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_24",
+      "result": "enum AnonymousSchema_24\n{\n  case BOT_ADDED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_25",
+      "result": "final class AnonymousSchema_25\n{\n  private ?string $id;\n  private ?string $appId;\n  private ?string $name;\n  private mixed $icons;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getAppId(): ?string { return $this->appId; }\n  public function setAppId(?string $appId): void { $this->appId = $appId; }\n\n  public function getName(): ?string { return $this->name; }\n  public function setName(?string $name): void { $this->name = $name; }\n\n  public function getIcons(): mixed { return $this->icons; }\n  public function setIcons(mixed $icons): void { $this->icons = $icons; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_31",
+      "result": "final class AnonymousSchema_31\n{\n  private ?AnonymousSchema_32 $type;\n  private ?string $channel;\n  private ?string $user;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_32 { return $this->type; }\n  public function setType(?AnonymousSchema_32 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getUser(): ?string { return $this->user; }\n  public function setUser(?string $user): void { $this->user = $user; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_32",
+      "result": "enum AnonymousSchema_32\n{\n  case CHANNEL_ARCHIVE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_35",
+      "result": "final class AnonymousSchema_35\n{\n  private ?AnonymousSchema_36 $type;\n  private ?AnonymousSchema_37 $channel;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_36 { return $this->type; }\n  public function setType(?AnonymousSchema_36 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?AnonymousSchema_37 { return $this->channel; }\n  public function setChannel(?AnonymousSchema_37 $channel): void { $this->channel = $channel; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_36",
+      "result": "enum AnonymousSchema_36\n{\n  case CHANNEL_CREATED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_37",
+      "result": "final class AnonymousSchema_37\n{\n  private ?string $id;\n  private ?string $name;\n  private ?float $created;\n  private ?string $creator;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getName(): ?string { return $this->name; }\n  public function setName(?string $name): void { $this->name = $name; }\n\n  public function getCreated(): ?float { return $this->created; }\n  public function setCreated(?float $created): void { $this->created = $created; }\n\n  public function getCreator(): ?string { return $this->creator; }\n  public function setCreator(?string $creator): void { $this->creator = $creator; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_42",
+      "result": "final class AnonymousSchema_42\n{\n  private ?AnonymousSchema_43 $type;\n  private ?string $channel;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_43 { return $this->type; }\n  public function setType(?AnonymousSchema_43 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_43",
+      "result": "enum AnonymousSchema_43\n{\n  case CHANNEL_DELETED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_45",
+      "result": "final class AnonymousSchema_45\n{\n  private ?AnonymousSchema_46 $type;\n  private ?string $latest;\n  private ?string $ts;\n  private ?string $eventTs;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_46 { return $this->type; }\n  public function setType(?AnonymousSchema_46 $type): void { $this->type = $type; }\n\n  public function getLatest(): ?string { return $this->latest; }\n  public function setLatest(?string $latest): void { $this->latest = $latest; }\n\n  public function getTs(): ?string { return $this->ts; }\n  public function setTs(?string $ts): void { $this->ts = $ts; }\n\n  public function getEventTs(): ?string { return $this->eventTs; }\n  public function setEventTs(?string $eventTs): void { $this->eventTs = $eventTs; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_46",
+      "result": "enum AnonymousSchema_46\n{\n  case CHANNEL_HISTORY_CHANGED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_50",
+      "result": "final class AnonymousSchema_50\n{\n  private ?AnonymousSchema_51 $type;\n  private ?AnonymousSchema_52 $channel;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_51 { return $this->type; }\n  public function setType(?AnonymousSchema_51 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?AnonymousSchema_52 { return $this->channel; }\n  public function setChannel(?AnonymousSchema_52 $channel): void { $this->channel = $channel; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_51",
+      "result": "enum AnonymousSchema_51\n{\n  case CHANNEL_JOINED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_52",
+      "result": "final class AnonymousSchema_52\n{\n  private ?string $id;\n  private ?string $name;\n  private ?float $created;\n  private ?string $creator;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getName(): ?string { return $this->name; }\n  public function setName(?string $name): void { $this->name = $name; }\n\n  public function getCreated(): ?float { return $this->created; }\n  public function setCreated(?float $created): void { $this->created = $created; }\n\n  public function getCreator(): ?string { return $this->creator; }\n  public function setCreator(?string $creator): void { $this->creator = $creator; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_57",
+      "result": "final class AnonymousSchema_57\n{\n  private ?AnonymousSchema_58 $type;\n  private ?string $channel;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_58 { return $this->type; }\n  public function setType(?AnonymousSchema_58 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_58",
+      "result": "enum AnonymousSchema_58\n{\n  case CHANNEL_LEFT;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_60",
+      "result": "final class AnonymousSchema_60\n{\n  private ?AnonymousSchema_61 $type;\n  private ?string $channel;\n  private ?string $ts;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_61 { return $this->type; }\n  public function setType(?AnonymousSchema_61 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getTs(): ?string { return $this->ts; }\n  public function setTs(?string $ts): void { $this->ts = $ts; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_61",
+      "result": "enum AnonymousSchema_61\n{\n  case CHANNEL_MARKED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_64",
+      "result": "final class AnonymousSchema_64\n{\n  private ?AnonymousSchema_65 $type;\n  private ?AnonymousSchema_66 $channel;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_65 { return $this->type; }\n  public function setType(?AnonymousSchema_65 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?AnonymousSchema_66 { return $this->channel; }\n  public function setChannel(?AnonymousSchema_66 $channel): void { $this->channel = $channel; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_65",
+      "result": "enum AnonymousSchema_65\n{\n  case CHANNEL_RENAME;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_66",
+      "result": "final class AnonymousSchema_66\n{\n  private ?string $id;\n  private ?string $name;\n  private ?float $created;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getName(): ?string { return $this->name; }\n  public function setName(?string $name): void { $this->name = $name; }\n\n  public function getCreated(): ?float { return $this->created; }\n  public function setCreated(?float $created): void { $this->created = $created; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_70",
+      "result": "final class AnonymousSchema_70\n{\n  private ?AnonymousSchema_71 $type;\n  private ?string $channel;\n  private ?string $user;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_71 { return $this->type; }\n  public function setType(?AnonymousSchema_71 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getUser(): ?string { return $this->user; }\n  public function setUser(?string $user): void { $this->user = $user; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_71",
+      "result": "enum AnonymousSchema_71\n{\n  case CHANNEL_UNARCHIVE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_74",
+      "result": "final class AnonymousSchema_74\n{\n  private ?AnonymousSchema_75 $type;\n  private ?string $eventTs;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_75 { return $this->type; }\n  public function setType(?AnonymousSchema_75 $type): void { $this->type = $type; }\n\n  public function getEventTs(): ?string { return $this->eventTs; }\n  public function setEventTs(?string $eventTs): void { $this->eventTs = $eventTs; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_75",
+      "result": "enum AnonymousSchema_75\n{\n  case COMMANDS_CHANGED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_77",
+      "result": "final class AnonymousSchema_77\n{\n  private ?AnonymousSchema_78 $type;\n  private ?string $user;\n  private ?AnonymousSchema_80 $dndStatus;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_78 { return $this->type; }\n  public function setType(?AnonymousSchema_78 $type): void { $this->type = $type; }\n\n  public function getUser(): ?string { return $this->user; }\n  public function setUser(?string $user): void { $this->user = $user; }\n\n  public function getDndStatus(): ?AnonymousSchema_80 { return $this->dndStatus; }\n  public function setDndStatus(?AnonymousSchema_80 $dndStatus): void { $this->dndStatus = $dndStatus; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_78",
+      "result": "enum AnonymousSchema_78\n{\n  case DND_UPDATED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_80",
+      "result": "final class AnonymousSchema_80\n{\n  private ?bool $dndEnabled;\n  private ?float $nextDndStartTs;\n  private ?float $nextDndEndTs;\n  private ?bool $snoozeEnabled;\n  private ?float $snoozeEndtime;\n  private mixed $additionalProperties;\n\n  public function getDndEnabled(): ?bool { return $this->dndEnabled; }\n  public function setDndEnabled(?bool $dndEnabled): void { $this->dndEnabled = $dndEnabled; }\n\n  public function getNextDndStartTs(): ?float { return $this->nextDndStartTs; }\n  public function setNextDndStartTs(?float $nextDndStartTs): void { $this->nextDndStartTs = $nextDndStartTs; }\n\n  public function getNextDndEndTs(): ?float { return $this->nextDndEndTs; }\n  public function setNextDndEndTs(?float $nextDndEndTs): void { $this->nextDndEndTs = $nextDndEndTs; }\n\n  public function getSnoozeEnabled(): ?bool { return $this->snoozeEnabled; }\n  public function setSnoozeEnabled(?bool $snoozeEnabled): void { $this->snoozeEnabled = $snoozeEnabled; }\n\n  public function getSnoozeEndtime(): ?float { return $this->snoozeEndtime; }\n  public function setSnoozeEndtime(?float $snoozeEndtime): void { $this->snoozeEndtime = $snoozeEndtime; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_86",
+      "result": "final class AnonymousSchema_86\n{\n  private ?AnonymousSchema_87 $type;\n  private ?string $user;\n  private ?AnonymousSchema_89 $dndStatus;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_87 { return $this->type; }\n  public function setType(?AnonymousSchema_87 $type): void { $this->type = $type; }\n\n  public function getUser(): ?string { return $this->user; }\n  public function setUser(?string $user): void { $this->user = $user; }\n\n  public function getDndStatus(): ?AnonymousSchema_89 { return $this->dndStatus; }\n  public function setDndStatus(?AnonymousSchema_89 $dndStatus): void { $this->dndStatus = $dndStatus; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_87",
+      "result": "enum AnonymousSchema_87\n{\n  case DND_UPDATED_USER;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_89",
+      "result": "final class AnonymousSchema_89\n{\n  private ?bool $dndEnabled;\n  private ?float $nextDndStartTs;\n  private ?float $nextDndEndTs;\n  private mixed $additionalProperties;\n\n  public function getDndEnabled(): ?bool { return $this->dndEnabled; }\n  public function setDndEnabled(?bool $dndEnabled): void { $this->dndEnabled = $dndEnabled; }\n\n  public function getNextDndStartTs(): ?float { return $this->nextDndStartTs; }\n  public function setNextDndStartTs(?float $nextDndStartTs): void { $this->nextDndStartTs = $nextDndStartTs; }\n\n  public function getNextDndEndTs(): ?float { return $this->nextDndEndTs; }\n  public function setNextDndEndTs(?float $nextDndEndTs): void { $this->nextDndEndTs = $nextDndEndTs; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_93",
+      "result": "final class AnonymousSchema_93\n{\n  private ?AnonymousSchema_94 $type;\n  private ?string $emailDomain;\n  private ?string $eventTs;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_94 { return $this->type; }\n  public function setType(?AnonymousSchema_94 $type): void { $this->type = $type; }\n\n  public function getEmailDomain(): ?string { return $this->emailDomain; }\n  public function setEmailDomain(?string $emailDomain): void { $this->emailDomain = $emailDomain; }\n\n  public function getEventTs(): ?string { return $this->eventTs; }\n  public function setEventTs(?string $eventTs): void { $this->eventTs = $eventTs; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_94",
+      "result": "enum AnonymousSchema_94\n{\n  case EMAIL_DOMAIN_CHANGED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_97",
+      "result": "final class AnonymousSchema_97\n{\n  private ?AnonymousSchema_98 $type;\n  private ?AnonymousSchema_99 $subtype;\n  private ?array $names;\n  private ?string $eventTs;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_98 { return $this->type; }\n  public function setType(?AnonymousSchema_98 $type): void { $this->type = $type; }\n\n  public function getSubtype(): ?AnonymousSchema_99 { return $this->subtype; }\n  public function setSubtype(?AnonymousSchema_99 $subtype): void { $this->subtype = $subtype; }\n\n  public function getNames(): ?array { return $this->names; }\n  public function setNames(?array $names): void { $this->names = $names; }\n\n  public function getEventTs(): ?string { return $this->eventTs; }\n  public function setEventTs(?string $eventTs): void { $this->eventTs = $eventTs; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_98",
+      "result": "enum AnonymousSchema_98\n{\n  case EMOJI_CHANGED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_99",
+      "result": "enum AnonymousSchema_99\n{\n  case REMOVE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_103",
+      "result": "final class AnonymousSchema_103\n{\n  private ?AnonymousSchema_104 $type;\n  private ?AnonymousSchema_105 $subtype;\n  private ?string $name;\n  private ?string $value;\n  private ?string $eventTs;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_104 { return $this->type; }\n  public function setType(?AnonymousSchema_104 $type): void { $this->type = $type; }\n\n  public function getSubtype(): ?AnonymousSchema_105 { return $this->subtype; }\n  public function setSubtype(?AnonymousSchema_105 $subtype): void { $this->subtype = $subtype; }\n\n  public function getName(): ?string { return $this->name; }\n  public function setName(?string $name): void { $this->name = $name; }\n\n  public function getValue(): ?string { return $this->value; }\n  public function setValue(?string $value): void { $this->value = $value; }\n\n  public function getEventTs(): ?string { return $this->eventTs; }\n  public function setEventTs(?string $eventTs): void { $this->eventTs = $eventTs; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_104",
+      "result": "enum AnonymousSchema_104\n{\n  case EMOJI_CHANGED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_105",
+      "result": "enum AnonymousSchema_105\n{\n  case ADD;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_109",
+      "result": "final class AnonymousSchema_109\n{\n  private ?AnonymousSchema_110 $type;\n  private ?string $fileId;\n  private ?AnonymousSchema_112 $file;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_110 { return $this->type; }\n  public function setType(?AnonymousSchema_110 $type): void { $this->type = $type; }\n\n  public function getFileId(): ?string { return $this->fileId; }\n  public function setFileId(?string $fileId): void { $this->fileId = $fileId; }\n\n  public function getFile(): ?AnonymousSchema_112 { return $this->file; }\n  public function setFile(?AnonymousSchema_112 $file): void { $this->file = $file; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_110",
+      "result": "enum AnonymousSchema_110\n{\n  case FILE_CHANGE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_112",
+      "result": "final class AnonymousSchema_112\n{\n  private ?string $id;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_114",
+      "result": "final class AnonymousSchema_114\n{\n  private ?AnonymousSchema_115 $type;\n  private mixed $comment;\n  private ?string $fileId;\n  private ?AnonymousSchema_118 $file;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_115 { return $this->type; }\n  public function setType(?AnonymousSchema_115 $type): void { $this->type = $type; }\n\n  public function getComment(): mixed { return $this->comment; }\n  public function setComment(mixed $comment): void { $this->comment = $comment; }\n\n  public function getFileId(): ?string { return $this->fileId; }\n  public function setFileId(?string $fileId): void { $this->fileId = $fileId; }\n\n  public function getFile(): ?AnonymousSchema_118 { return $this->file; }\n  public function setFile(?AnonymousSchema_118 $file): void { $this->file = $file; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_115",
+      "result": "enum AnonymousSchema_115\n{\n  case FILE_COMMENT_ADDED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_118",
+      "result": "final class AnonymousSchema_118\n{\n  private ?string $id;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_120",
+      "result": "final class AnonymousSchema_120\n{\n  private ?AnonymousSchema_121 $type;\n  private ?string $comment;\n  private ?string $fileId;\n  private ?AnonymousSchema_124 $file;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_121 { return $this->type; }\n  public function setType(?AnonymousSchema_121 $type): void { $this->type = $type; }\n\n  public function getComment(): ?string { return $this->comment; }\n  public function setComment(?string $comment): void { $this->comment = $comment; }\n\n  public function getFileId(): ?string { return $this->fileId; }\n  public function setFileId(?string $fileId): void { $this->fileId = $fileId; }\n\n  public function getFile(): ?AnonymousSchema_124 { return $this->file; }\n  public function setFile(?AnonymousSchema_124 $file): void { $this->file = $file; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_121",
+      "result": "enum AnonymousSchema_121\n{\n  case FILE_COMMENT_DELETED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_124",
+      "result": "final class AnonymousSchema_124\n{\n  private ?string $id;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_126",
+      "result": "final class AnonymousSchema_126\n{\n  private ?AnonymousSchema_127 $type;\n  private mixed $comment;\n  private ?string $fileId;\n  private ?AnonymousSchema_130 $file;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_127 { return $this->type; }\n  public function setType(?AnonymousSchema_127 $type): void { $this->type = $type; }\n\n  public function getComment(): mixed { return $this->comment; }\n  public function setComment(mixed $comment): void { $this->comment = $comment; }\n\n  public function getFileId(): ?string { return $this->fileId; }\n  public function setFileId(?string $fileId): void { $this->fileId = $fileId; }\n\n  public function getFile(): ?AnonymousSchema_130 { return $this->file; }\n  public function setFile(?AnonymousSchema_130 $file): void { $this->file = $file; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_127",
+      "result": "enum AnonymousSchema_127\n{\n  case FILE_COMMENT_EDITED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_130",
+      "result": "final class AnonymousSchema_130\n{\n  private ?string $id;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_132",
+      "result": "final class AnonymousSchema_132\n{\n  private ?AnonymousSchema_133 $type;\n  private ?string $fileId;\n  private ?AnonymousSchema_135 $file;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_133 { return $this->type; }\n  public function setType(?AnonymousSchema_133 $type): void { $this->type = $type; }\n\n  public function getFileId(): ?string { return $this->fileId; }\n  public function setFileId(?string $fileId): void { $this->fileId = $fileId; }\n\n  public function getFile(): ?AnonymousSchema_135 { return $this->file; }\n  public function setFile(?AnonymousSchema_135 $file): void { $this->file = $file; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_133",
+      "result": "enum AnonymousSchema_133\n{\n  case FILE_CREATED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_135",
+      "result": "final class AnonymousSchema_135\n{\n  private ?string $id;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_137",
+      "result": "final class AnonymousSchema_137\n{\n  private ?AnonymousSchema_138 $type;\n  private ?string $fileId;\n  private ?string $eventTs;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_138 { return $this->type; }\n  public function setType(?AnonymousSchema_138 $type): void { $this->type = $type; }\n\n  public function getFileId(): ?string { return $this->fileId; }\n  public function setFileId(?string $fileId): void { $this->fileId = $fileId; }\n\n  public function getEventTs(): ?string { return $this->eventTs; }\n  public function setEventTs(?string $eventTs): void { $this->eventTs = $eventTs; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_138",
+      "result": "enum AnonymousSchema_138\n{\n  case FILE_DELETED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_141",
+      "result": "final class AnonymousSchema_141\n{\n  private ?AnonymousSchema_142 $type;\n  private ?string $fileId;\n  private ?AnonymousSchema_144 $file;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_142 { return $this->type; }\n  public function setType(?AnonymousSchema_142 $type): void { $this->type = $type; }\n\n  public function getFileId(): ?string { return $this->fileId; }\n  public function setFileId(?string $fileId): void { $this->fileId = $fileId; }\n\n  public function getFile(): ?AnonymousSchema_144 { return $this->file; }\n  public function setFile(?AnonymousSchema_144 $file): void { $this->file = $file; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_142",
+      "result": "enum AnonymousSchema_142\n{\n  case FILE_PUBLIC;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_144",
+      "result": "final class AnonymousSchema_144\n{\n  private ?string $id;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_146",
+      "result": "final class AnonymousSchema_146\n{\n  private ?AnonymousSchema_147 $type;\n  private ?string $fileId;\n  private ?AnonymousSchema_149 $file;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_147 { return $this->type; }\n  public function setType(?AnonymousSchema_147 $type): void { $this->type = $type; }\n\n  public function getFileId(): ?string { return $this->fileId; }\n  public function setFileId(?string $fileId): void { $this->fileId = $fileId; }\n\n  public function getFile(): ?AnonymousSchema_149 { return $this->file; }\n  public function setFile(?AnonymousSchema_149 $file): void { $this->file = $file; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_147",
+      "result": "enum AnonymousSchema_147\n{\n  case FILE_SHARED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_149",
+      "result": "final class AnonymousSchema_149\n{\n  private ?string $id;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_151",
+      "result": "final class AnonymousSchema_151\n{\n  private ?AnonymousSchema_152 $type;\n  private ?string $fileId;\n  private ?AnonymousSchema_154 $file;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_152 { return $this->type; }\n  public function setType(?AnonymousSchema_152 $type): void { $this->type = $type; }\n\n  public function getFileId(): ?string { return $this->fileId; }\n  public function setFileId(?string $fileId): void { $this->fileId = $fileId; }\n\n  public function getFile(): ?AnonymousSchema_154 { return $this->file; }\n  public function setFile(?AnonymousSchema_154 $file): void { $this->file = $file; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_152",
+      "result": "enum AnonymousSchema_152\n{\n  case FILE_UNSHARED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_154",
+      "result": "final class AnonymousSchema_154\n{\n  private ?string $id;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_156",
+      "result": "final class AnonymousSchema_156\n{\n  private ?AnonymousSchema_157 $type;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_157 { return $this->type; }\n  public function setType(?AnonymousSchema_157 $type): void { $this->type = $type; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_157",
+      "result": "enum AnonymousSchema_157\n{\n  case GOODBYE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_158",
+      "result": "final class AnonymousSchema_158\n{\n  private ?AnonymousSchema_159 $type;\n  private ?string $channel;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_159 { return $this->type; }\n  public function setType(?AnonymousSchema_159 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_159",
+      "result": "enum AnonymousSchema_159\n{\n  case GROUP_ARCHIVE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_161",
+      "result": "final class AnonymousSchema_161\n{\n  private ?AnonymousSchema_162 $type;\n  private ?string $user;\n  private ?string $channel;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_162 { return $this->type; }\n  public function setType(?AnonymousSchema_162 $type): void { $this->type = $type; }\n\n  public function getUser(): ?string { return $this->user; }\n  public function setUser(?string $user): void { $this->user = $user; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_162",
+      "result": "enum AnonymousSchema_162\n{\n  case GROUP_CLOSE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_165",
+      "result": "final class AnonymousSchema_165\n{\n  private ?AnonymousSchema_166 $type;\n  private ?string $latest;\n  private ?string $ts;\n  private ?string $eventTs;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_166 { return $this->type; }\n  public function setType(?AnonymousSchema_166 $type): void { $this->type = $type; }\n\n  public function getLatest(): ?string { return $this->latest; }\n  public function setLatest(?string $latest): void { $this->latest = $latest; }\n\n  public function getTs(): ?string { return $this->ts; }\n  public function setTs(?string $ts): void { $this->ts = $ts; }\n\n  public function getEventTs(): ?string { return $this->eventTs; }\n  public function setEventTs(?string $eventTs): void { $this->eventTs = $eventTs; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_166",
+      "result": "enum AnonymousSchema_166\n{\n  case GROUP_HISTORY_CHANGED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_170",
+      "result": "final class AnonymousSchema_170\n{\n  private ?AnonymousSchema_171 $type;\n  private ?AnonymousSchema_172 $channel;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_171 { return $this->type; }\n  public function setType(?AnonymousSchema_171 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?AnonymousSchema_172 { return $this->channel; }\n  public function setChannel(?AnonymousSchema_172 $channel): void { $this->channel = $channel; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_171",
+      "result": "enum AnonymousSchema_171\n{\n  case GROUP_JOINED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_172",
+      "result": "final class AnonymousSchema_172\n{\n  private ?string $id;\n  private ?string $name;\n  private ?float $created;\n  private ?string $creator;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getName(): ?string { return $this->name; }\n  public function setName(?string $name): void { $this->name = $name; }\n\n  public function getCreated(): ?float { return $this->created; }\n  public function setCreated(?float $created): void { $this->created = $created; }\n\n  public function getCreator(): ?string { return $this->creator; }\n  public function setCreator(?string $creator): void { $this->creator = $creator; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_177",
+      "result": "final class AnonymousSchema_177\n{\n  private ?AnonymousSchema_178 $type;\n  private ?string $channel;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_178 { return $this->type; }\n  public function setType(?AnonymousSchema_178 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_178",
+      "result": "enum AnonymousSchema_178\n{\n  case GROUP_LEFT;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_180",
+      "result": "final class AnonymousSchema_180\n{\n  private ?AnonymousSchema_181 $type;\n  private ?string $channel;\n  private ?string $ts;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_181 { return $this->type; }\n  public function setType(?AnonymousSchema_181 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getTs(): ?string { return $this->ts; }\n  public function setTs(?string $ts): void { $this->ts = $ts; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_181",
+      "result": "enum AnonymousSchema_181\n{\n  case GROUP_MARKED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_184",
+      "result": "final class AnonymousSchema_184\n{\n  private ?AnonymousSchema_185 $type;\n  private ?string $user;\n  private ?string $channel;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_185 { return $this->type; }\n  public function setType(?AnonymousSchema_185 $type): void { $this->type = $type; }\n\n  public function getUser(): ?string { return $this->user; }\n  public function setUser(?string $user): void { $this->user = $user; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_185",
+      "result": "enum AnonymousSchema_185\n{\n  case GROUP_OPEN;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_188",
+      "result": "final class AnonymousSchema_188\n{\n  private ?AnonymousSchema_189 $type;\n  private ?AnonymousSchema_190 $channel;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_189 { return $this->type; }\n  public function setType(?AnonymousSchema_189 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?AnonymousSchema_190 { return $this->channel; }\n  public function setChannel(?AnonymousSchema_190 $channel): void { $this->channel = $channel; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_189",
+      "result": "enum AnonymousSchema_189\n{\n  case GROUP_RENAME;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_190",
+      "result": "final class AnonymousSchema_190\n{\n  private ?string $id;\n  private ?string $name;\n  private ?float $created;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getName(): ?string { return $this->name; }\n  public function setName(?string $name): void { $this->name = $name; }\n\n  public function getCreated(): ?float { return $this->created; }\n  public function setCreated(?float $created): void { $this->created = $created; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_194",
+      "result": "final class AnonymousSchema_194\n{\n  private ?AnonymousSchema_195 $type;\n  private ?string $channel;\n  private ?string $user;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_195 { return $this->type; }\n  public function setType(?AnonymousSchema_195 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getUser(): ?string { return $this->user; }\n  public function setUser(?string $user): void { $this->user = $user; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_195",
+      "result": "enum AnonymousSchema_195\n{\n  case GROUP_UNARCHIVE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_198",
+      "result": "final class AnonymousSchema_198\n{\n  private ?AnonymousSchema_199 $type;\n  private ?string $channel;\n  private ?string $user;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_199 { return $this->type; }\n  public function setType(?AnonymousSchema_199 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getUser(): ?string { return $this->user; }\n  public function setUser(?string $user): void { $this->user = $user; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_199",
+      "result": "enum AnonymousSchema_199\n{\n  case IM_CLOSE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_202",
+      "result": "final class AnonymousSchema_202\n{\n  private ?AnonymousSchema_203 $type;\n  private ?AnonymousSchema_204 $channel;\n  private ?string $user;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_203 { return $this->type; }\n  public function setType(?AnonymousSchema_203 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?AnonymousSchema_204 { return $this->channel; }\n  public function setChannel(?AnonymousSchema_204 $channel): void { $this->channel = $channel; }\n\n  public function getUser(): ?string { return $this->user; }\n  public function setUser(?string $user): void { $this->user = $user; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_203",
+      "result": "enum AnonymousSchema_203\n{\n  case IM_CREATED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_204",
+      "result": "final class AnonymousSchema_204\n{\n  private ?string $id;\n  private ?string $name;\n  private ?float $created;\n  private ?string $creator;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getName(): ?string { return $this->name; }\n  public function setName(?string $name): void { $this->name = $name; }\n\n  public function getCreated(): ?float { return $this->created; }\n  public function setCreated(?float $created): void { $this->created = $created; }\n\n  public function getCreator(): ?string { return $this->creator; }\n  public function setCreator(?string $creator): void { $this->creator = $creator; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_210",
+      "result": "final class AnonymousSchema_210\n{\n  private ?AnonymousSchema_211 $type;\n  private ?string $channel;\n  private ?string $ts;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_211 { return $this->type; }\n  public function setType(?AnonymousSchema_211 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getTs(): ?string { return $this->ts; }\n  public function setTs(?string $ts): void { $this->ts = $ts; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_211",
+      "result": "enum AnonymousSchema_211\n{\n  case IM_MARKED;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_214",
+      "result": "final class AnonymousSchema_214\n{\n  private ?AnonymousSchema_215 $type;\n  private ?string $channel;\n  private ?string $user;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_215 { return $this->type; }\n  public function setType(?AnonymousSchema_215 $type): void { $this->type = $type; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getUser(): ?string { return $this->user; }\n  public function setUser(?string $user): void { $this->user = $user; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_215",
+      "result": "enum AnonymousSchema_215\n{\n  case IM_OPEN;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_218",
+      "result": "final class AnonymousSchema_218\n{\n  private ?AnonymousSchema_219 $type;\n  private ?string $presence;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_219 { return $this->type; }\n  public function setType(?AnonymousSchema_219 $type): void { $this->type = $type; }\n\n  public function getPresence(): ?string { return $this->presence; }\n  public function setPresence(?string $presence): void { $this->presence = $presence; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_219",
+      "result": "enum AnonymousSchema_219\n{\n  case MANUAL_PRESENCE_CHANGE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_221",
+      "result": "final class AnonymousSchema_221\n{\n  private ?AnonymousSchema_222 $type;\n  private ?string $user;\n  private ?string $channel;\n  private ?AnonymousSchema_225 $channelType;\n  private ?string $team;\n  private ?string $inviter;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_222 { return $this->type; }\n  public function setType(?AnonymousSchema_222 $type): void { $this->type = $type; }\n\n  public function getUser(): ?string { return $this->user; }\n  public function setUser(?string $user): void { $this->user = $user; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getChannelType(): ?AnonymousSchema_225 { return $this->channelType; }\n  public function setChannelType(?AnonymousSchema_225 $channelType): void { $this->channelType = $channelType; }\n\n  public function getTeam(): ?string { return $this->team; }\n  public function setTeam(?string $team): void { $this->team = $team; }\n\n  public function getInviter(): ?string { return $this->inviter; }\n  public function setInviter(?string $inviter): void { $this->inviter = $inviter; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_222",
+      "result": "enum AnonymousSchema_222\n{\n  case MEMBER_JOINED_CHANNEL;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_225",
+      "result": "enum AnonymousSchema_225\n{\n  case C;\n  case G;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_228",
+      "result": "final class AnonymousSchema_228\n{\n  private ?AnonymousSchema_229 $type;\n  private ?string $user;\n  private ?string $channel;\n  private ?string $text;\n  private ?string $ts;\n  private ?array $attachments;\n  private ?AnonymousSchema_254 $edited;\n  private mixed $additionalProperties;\n\n  public function getType(): ?AnonymousSchema_229 { return $this->type; }\n  public function setType(?AnonymousSchema_229 $type): void { $this->type = $type; }\n\n  public function getUser(): ?string { return $this->user; }\n  public function setUser(?string $user): void { $this->user = $user; }\n\n  public function getChannel(): ?string { return $this->channel; }\n  public function setChannel(?string $channel): void { $this->channel = $channel; }\n\n  public function getText(): ?string { return $this->text; }\n  public function setText(?string $text): void { $this->text = $text; }\n\n  public function getTs(): ?string { return $this->ts; }\n  public function setTs(?string $ts): void { $this->ts = $ts; }\n\n  public function getAttachments(): ?array { return $this->attachments; }\n  public function setAttachments(?array $attachments): void { $this->attachments = $attachments; }\n\n  public function getEdited(): ?AnonymousSchema_254 { return $this->edited; }\n  public function setEdited(?AnonymousSchema_254 $edited): void { $this->edited = $edited; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_229",
+      "result": "enum AnonymousSchema_229\n{\n  case MESSAGE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Attachment",
+      "result": "final class Attachment\n{\n  private ?string $fallback;\n  private ?string $color;\n  private ?string $pretext;\n  private ?string $authorName;\n  private ?string $authorLink;\n  private ?string $authorIcon;\n  private ?string $title;\n  private ?string $titleLink;\n  private ?string $text;\n  private ?array $fields;\n  private ?string $imageUrl;\n  private ?string $thumbUrl;\n  private ?string $footer;\n  private ?string $footerIcon;\n  private ?float $ts;\n  private mixed $additionalProperties;\n\n  public function getFallback(): ?string { return $this->fallback; }\n  public function setFallback(?string $fallback): void { $this->fallback = $fallback; }\n\n  public function getColor(): ?string { return $this->color; }\n  public function setColor(?string $color): void { $this->color = $color; }\n\n  public function getPretext(): ?string { return $this->pretext; }\n  public function setPretext(?string $pretext): void { $this->pretext = $pretext; }\n\n  public function getAuthorName(): ?string { return $this->authorName; }\n  public function setAuthorName(?string $authorName): void { $this->authorName = $authorName; }\n\n  public function getAuthorLink(): ?string { return $this->authorLink; }\n  public function setAuthorLink(?string $authorLink): void { $this->authorLink = $authorLink; }\n\n  public function getAuthorIcon(): ?string { return $this->authorIcon; }\n  public function setAuthorIcon(?string $authorIcon): void { $this->authorIcon = $authorIcon; }\n\n  public function getTitle(): ?string { return $this->title; }\n  public function setTitle(?string $title): void { $this->title = $title; }\n\n  public function getTitleLink(): ?string { return $this->titleLink; }\n  public function setTitleLink(?string $titleLink): void { $this->titleLink = $titleLink; }\n\n  public function getText(): ?string { return $this->text; }\n  public function setText(?string $text): void { $this->text = $text; }\n\n  public function getFields(): ?array { return $this->fields; }\n  public function setFields(?array $fields): void { $this->fields = $fields; }\n\n  public function getImageUrl(): ?string { return $this->imageUrl; }\n  public function setImageUrl(?string $imageUrl): void { $this->imageUrl = $imageUrl; }\n\n  public function getThumbUrl(): ?string { return $this->thumbUrl; }\n  public function setThumbUrl(?string $thumbUrl): void { $this->thumbUrl = $thumbUrl; }\n\n  public function getFooter(): ?string { return $this->footer; }\n  public function setFooter(?string $footer): void { $this->footer = $footer; }\n\n  public function getFooterIcon(): ?string { return $this->footerIcon; }\n  public function setFooterIcon(?string $footerIcon): void { $this->footerIcon = $footerIcon; }\n\n  public function getTs(): ?float { return $this->ts; }\n  public function setTs(?float $ts): void { $this->ts = $ts; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_245",
+      "result": "final class AnonymousSchema_245\n{\n  private ?string $title;\n  private ?string $value;\n  private ?bool $short;\n  private mixed $additionalProperties;\n\n  public function getTitle(): ?string { return $this->title; }\n  public function setTitle(?string $title): void { $this->title = $title; }\n\n  public function getValue(): ?string { return $this->value; }\n  public function setValue(?string $value): void { $this->value = $value; }\n\n  public function getShort(): ?bool { return $this->short; }\n  public function setShort(?bool $short): void { $this->short = $short; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_254",
+      "result": "final class AnonymousSchema_254\n{\n  private ?string $user;\n  private ?string $ts;\n  private mixed $additionalProperties;\n\n  public function getUser(): ?string { return $this->user; }\n  public function setUser(?string $user): void { $this->user = $user; }\n\n  public function getTs(): ?string { return $this->ts; }\n  public function setTs(?string $ts): void { $this->ts = $ts; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

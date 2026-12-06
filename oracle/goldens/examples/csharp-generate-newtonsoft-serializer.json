@@ -1,0 +1,16 @@
+{
+  "case": "examples/csharp-generate-newtonsoft-serializer.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "[JsonConverter(typeof(RootConverter))]\npublic partial class Root\n{\n  private string email;\n  private string? name;\n\n  public string Email \n  {\n    get { return email; }\n    set { this.email = value; }\n  }\n\n  public string? Name \n  {\n    get { return name; }\n    set { this.name = value; }\n  }\n\n\n    public string Serialize()\n    {\n      return JsonConvert.SerializeObject(this);\n    }\n    public static Root Deserialize(string json)\n    {\n      return JsonConvert.DeserializeObject<Root>(json);\n    }\n}\n\npublic class RootConverter : JsonConverter<Root>\n{\n  public override Root ReadJson(JsonReader reader, System.Type objectType, Root existingValue, bool hasExistingValue, JsonSerializer serializer)\n{\n  JObject jo = JObject.Load(reader);\n  Root value = new Root();\n\n  if(jo[\"email\"] is null){\n  throw new JsonSerializationException(\"Required property 'email' is missing\");\n}\nvalue.Email = jo[\"email\"].ToObject<string>(serializer);\n\nif(jo[\"name\"] != null) {\n  value.Name = jo[\"name\"].ToObject<string?>(serializer);\n}\n\n  \n  return value;\n}\n  public override void WriteJson(JsonWriter writer, Root value, JsonSerializer serializer)\n{\n  JObject jo = new JObject();\n\n  if (value.Email != null)\n{\n  jo.Add(\"email\", JToken.FromObject(value.Email, serializer));\n}\nif (value.Name != null)\n{\n  jo.Add(\"name\", JToken.FromObject(value.Name, serializer));\n}\n  \n\n  jo.WriteTo(writer);\n}\n\n  public override bool CanRead => true;\n  public override bool CanWrite => true;\n}",
+      "dependencies": [
+        "using Newtonsoft.Json;",
+        "using Newtonsoft.Json.Linq;",
+        "using System.Collections.Generic;",
+        "using System.Linq;"
+      ]
+    }
+  ]
+}

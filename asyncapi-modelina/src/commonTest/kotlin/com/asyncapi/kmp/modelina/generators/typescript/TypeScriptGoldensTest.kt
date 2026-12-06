@@ -2,6 +2,7 @@ package com.asyncapi.kmp.modelina.generators.typescript
 
 import com.asyncapi.kmp.modelina.generators.Indentation
 import com.asyncapi.kmp.modelina.metamodel.JsonSchemaOptions
+import com.asyncapi.kmp.modelina.metamodel.OpenApiOptions
 import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import com.asyncapi.kmp.modelina.testing.Golden
 import com.asyncapi.kmp.modelina.testing.GoldenModel
@@ -24,19 +25,17 @@ import kotlin.test.assertTrue
 import kotlin.test.fail
 
 /**
- * Runs every TypeScript oracle golden under `oracle/goldens/typescript/` and `oracle/goldens/examples/` (D10).
+ * Runs every TypeScript oracle golden under `oracle/goldens/` (all groups: typescript, examples, asyncapi, ...) (D10).
  * Skipped (counted): other generators (later phases) and non-JSON-Schema inputs (AsyncAPI/OpenAPI/Swagger/Avro,
  * phase 3). Unknown options or presets fail, so cases never pass by ignoring a setting.
  */
 class TypeScriptGoldensTest {
-    private val groups = listOf("typescript", "examples")
-
     @Test
     fun `every TypeScript golden matches`() = runTest {
         val skipped = mutableListOf<String>()
         val failures = mutableListOf<String>()
         var passed = 0
-        for (case in groups.flatMap { caseFiles(it) }) {
+        for (case in caseFiles("")) {
             val golden = Golden.load(case)
             val skipReason = skipReason(golden.caseJson)
             if (skipReason != null) {
@@ -58,9 +57,10 @@ class TypeScriptGoldensTest {
 
     /** Case paths relative to `oracle/cases` that have a golden. */
     private fun caseFiles(dir: String): List<String> = listFiles("${TestPaths.ORACLE_DIR}/goldens/$dir").flatMap { name ->
+        val path = if (dir.isEmpty()) name else "$dir/$name"
         when {
-            name.endsWith(".json") -> listOf("$dir/$name")
-            '.' !in name -> caseFiles("$dir/$name")
+            name.endsWith(".json") -> listOf(path)
+            '.' !in name -> caseFiles(path)
             else -> emptyList()
         }
     }
@@ -69,7 +69,9 @@ class TypeScriptGoldensTest {
         val generator = case["generator"]?.jsonPrimitive?.content
         if (generator != "typescript") return "generator $generator"
         val inputFile = case["inputFile"]?.jsonPrimitive?.content
-        if (inputFile != null && !inputFile.endsWith(".json")) return "input file $inputFile"
+        if (inputFile != null && (!inputFile.endsWith(".json") || case["inputUri"]?.jsonPrimitive?.boolean == true)) {
+            return "input file $inputFile"
+        }
         val input = input(case) as? Map<*, *> ?: return null
         for (key in listOf("asyncapi", "openapi", "swagger")) if (key in input) return "$key input"
         val type = input["type"]
@@ -85,7 +87,7 @@ class TypeScriptGoldensTest {
             .copy(presets = case["presets"]?.jsonArray?.map { preset(it.jsonObject) } ?: emptyList())
         val generator = TypeScriptGenerator(options)
         val input = input(case)
-        val complete = case["completeModelOptions"]?.jsonObject
+        val complete = case["completeModels"]?.jsonObject
         val models = if (complete == null) {
             generator.generateResolvingRefs(input)
         } else {
@@ -130,15 +132,29 @@ class TypeScriptGoldensTest {
         var options = ProcessorOptions()
         for ((key, value) in json) {
             options = when (key) {
-                "jsonSchema" -> options.copy(jsonSchema = jsonSchemaOptions(value.jsonObject))
+                "jsonSchema" -> options.copy(jsonSchema = jsonSchemaOptions(value.jsonObject, options.jsonSchema))
+                // upstream deprecated `interpreter` options = the JSON Schema ones (dropped in the port, R.005)
+                "interpreter" -> options.copy(jsonSchema = jsonSchemaOptions(value.jsonObject, options.jsonSchema))
+                "openapi" -> options.copy(openapi = openApiOptions(value.jsonObject))
                 else -> fail("unsupported processor option $key")
             }
         }
         return options
     }
 
-    private fun jsonSchemaOptions(json: JsonObject): JsonSchemaOptions {
-        var options = JsonSchemaOptions()
+    private fun openApiOptions(json: JsonObject): OpenApiOptions {
+        var options = OpenApiOptions()
+        for ((key, value) in json) {
+            options = when (key) {
+                "includeComponentSchemas" -> options.copy(includeComponentSchemas = value.jsonPrimitive.boolean)
+                else -> fail("unsupported OpenAPI option $key")
+            }
+        }
+        return options
+    }
+
+    private fun jsonSchemaOptions(json: JsonObject, initial: JsonSchemaOptions): JsonSchemaOptions {
+        var options = initial
         for ((key, value) in json) {
             options = when (key) {
                 "allowInheritance" -> options.copy(allowInheritance = value.jsonPrimitive.boolean)

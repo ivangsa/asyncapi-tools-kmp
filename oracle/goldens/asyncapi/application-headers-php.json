@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/application-headers-php.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "LightMeasuredPayload",
+      "result": "final class LightMeasuredPayload\n{\n  private ?int $lumens;\n  private ?string $sentAt;\n  private mixed $additionalProperties;\n\n  public function getLumens(): ?int { return $this->lumens; }\n  public function setLumens(?int $lumens): void { $this->lumens = $lumens; }\n\n  public function getSentAt(): ?string { return $this->sentAt; }\n  public function setSentAt(?string $sentAt): void { $this->sentAt = $sentAt; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "case": "asyncapi/kraken-websocket-request-reply-message-filter-in-reply-java.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "SubscriptionStatus",
+      "result": "/**\n * SubscriptionStatus represents a union of types: SubscriptionStatusError, SubscriptionStatusSuccess\n */\npublic interface SubscriptionStatus {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Pong",
+      "result": "public class Pong {\n  private final String event = \"pong\";\n  private Integer reqid;\n  private Map<String, Object> additionalProperties;\n\n  public String getEvent() { return this.event; }\n\n  public Integer getReqid() { return this.reqid; }\n  public void setReqid(Integer reqid) { this.reqid = reqid; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Ping",
+      "result": "public class Ping {\n  private final String event = \"ping\";\n  private Integer reqid;\n  private Map<String, Object> additionalProperties;\n\n  public String getEvent() { return this.event; }\n\n  public Integer getReqid() { return this.reqid; }\n  public void setReqid(Integer reqid) { this.reqid = reqid; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "public class Heartbeat {\n  private final String event = \"heartbeat\";\n  private Map<String, Object> additionalProperties;\n\n  public String getEvent() { return this.event; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "SystemStatus",
+      "result": "public class SystemStatus {\n  private final String event = \"systemStatus\";\n  private Integer connectionId;\n  private Status status;\n  private String version;\n  private Map<String, Object> additionalProperties;\n\n  public String getEvent() { return this.event; }\n\n  public Integer getConnectionId() { return this.connectionId; }\n  public void setConnectionId(Integer connectionId) { this.connectionId = connectionId; }\n\n  public Status getStatus() { return this.status; }\n  public void setStatus(Status status) { this.status = status; }\n\n  public String getVersion() { return this.version; }\n  public void setVersion(String version) { this.version = version; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Status",
+      "result": "public enum Status {\n  ONLINE((String)\"online\"), MAINTENANCE((String)\"maintenance\"), CANCEL_ONLY((String)\"cancel_only\"), LIMIT_ONLY((String)\"limit_only\"), POST_ONLY((String)\"post_only\");\n\n  private final String value;\n\n  Status(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static Status fromValue(String value) {\n    for (Status e : Status.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "SubscriptionStatusError",
+      "result": "public class SubscriptionStatusError implements SubscriptionStatus {\n  private String errorMessage;\n  private final String event = \"subscriptionStatus\";\n  private Integer reqid;\n  private String[] pair;\n  private Status status;\n  private AnonymousSchema_10 subscription;\n  private Map<String, Object> additionalProperties;\n\n  public String getErrorMessage() { return this.errorMessage; }\n  public void setErrorMessage(String errorMessage) { this.errorMessage = errorMessage; }\n\n  public String getEvent() { return this.event; }\n\n  public Integer getReqid() { return this.reqid; }\n  public void setReqid(Integer reqid) { this.reqid = reqid; }\n\n  public String[] getPair() { return this.pair; }\n  public void setPair(String[] pair) { this.pair = pair; }\n\n  public Status getStatus() { return this.status; }\n  public void setStatus(Status status) { this.status = status; }\n\n  public AnonymousSchema_10 getSubscription() { return this.subscription; }\n  public void setSubscription(AnonymousSchema_10 subscription) { this.subscription = subscription; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_10",
+      "result": "public class AnonymousSchema_10 {\n  private Depth depth = Depth.NUMBER_10;\n  private Interval interval = Interval.NUMBER_1;\n  private Integer maxratecount;\n  private Name name;\n  private String token;\n  private Map<String, Object> additionalProperties;\n\n  public Depth getDepth() { return this.depth; }\n  public void setDepth(Depth depth) { this.depth = depth; }\n\n  public Interval getInterval() { return this.interval; }\n  public void setInterval(Interval interval) { this.interval = interval; }\n\n  public Integer getMaxratecount() { return this.maxratecount; }\n  public void setMaxratecount(Integer maxratecount) { this.maxratecount = maxratecount; }\n\n  public Name getName() { return this.name; }\n  public void setName(Name name) { this.name = name; }\n\n  public String getToken() { return this.token; }\n  public void setToken(String token) { this.token = token; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Depth",
+      "result": "public enum Depth {\n  NUMBER_10((int)10), NUMBER_25((int)25), NUMBER_100((int)100), NUMBER_500((int)500), NUMBER_1000((int)1000);\n\n  private final int value;\n\n  Depth(int value) {\n    this.value = value;\n  }\n\n  public int getValue() {\n    return value;\n  }\n\n  public static Depth fromValue(int value) {\n    for (Depth e : Depth.values()) {\n      if (e.value == value) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Interval",
+      "result": "public enum Interval {\n  NUMBER_1((int)1), NUMBER_5((int)5), NUMBER_15((int)15), NUMBER_30((int)30), NUMBER_60((int)60), NUMBER_240((int)240), NUMBER_1440((int)1440), NUMBER_10080((int)10080), NUMBER_21600((int)21600);\n\n  private final int value;\n\n  Interval(int value) {\n    this.value = value;\n  }\n\n  public int getValue() {\n    return value;\n  }\n\n  public static Interval fromValue(int value) {\n    for (Interval e : Interval.values()) {\n      if (e.value == value) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Name",
+      "result": "public enum Name {\n  BOOK((String)\"book\"), OHLC((String)\"ohlc\"), OPEN_ORDERS((String)\"openOrders\"), OWN_TRADES((String)\"ownTrades\"), SPREAD((String)\"spread\"), TICKER((String)\"ticker\"), TRADE((String)\"trade\");\n\n  private final String value;\n\n  Name(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static Name fromValue(String value) {\n    for (Name e : Name.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "SubscriptionStatusSuccess",
+      "result": "public class SubscriptionStatusSuccess implements SubscriptionStatus {\n  private String channelId;\n  private String channelName;\n  private final String event = \"subscriptionStatus\";\n  private Integer reqid;\n  private String[] pair;\n  private Status status;\n  private AnonymousSchema_10 subscription;\n  private Map<String, Object> additionalProperties;\n\n  public String getChannelId() { return this.channelId; }\n  public void setChannelId(String channelId) { this.channelId = channelId; }\n\n  public String getChannelName() { return this.channelName; }\n  public void setChannelName(String channelName) { this.channelName = channelName; }\n\n  public String getEvent() { return this.event; }\n\n  public Integer getReqid() { return this.reqid; }\n  public void setReqid(Integer reqid) { this.reqid = reqid; }\n\n  public String[] getPair() { return this.pair; }\n  public void setPair(String[] pair) { this.pair = pair; }\n\n  public Status getStatus() { return this.status; }\n  public void setStatus(Status status) { this.status = status; }\n\n  public AnonymousSchema_10 getSubscription() { return this.subscription; }\n  public void setSubscription(AnonymousSchema_10 subscription) { this.subscription = subscription; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_16",
+      "result": "public class AnonymousSchema_16 {\n  private final String event = \"currencyInfo\";\n  private Integer reqid;\n  private Map<String, Object> data;\n  private Map<String, Object> additionalProperties;\n\n  public String getEvent() { return this.event; }\n\n  public Integer getReqid() { return this.reqid; }\n  public void setReqid(Integer reqid) { this.reqid = reqid; }\n\n  public Map<String, Object> getData() { return this.data; }\n  public void setData(Map<String, Object> data) { this.data = data; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Subscribe",
+      "result": "public class Subscribe {\n  private final String event = \"subscribe\";\n  private Integer reqid;\n  private String[] pair;\n  private AnonymousSchema_13 subscription;\n  private Map<String, Object> additionalProperties;\n\n  public String getEvent() { return this.event; }\n\n  public Integer getReqid() { return this.reqid; }\n  public void setReqid(Integer reqid) { this.reqid = reqid; }\n\n  public String[] getPair() { return this.pair; }\n  public void setPair(String[] pair) { this.pair = pair; }\n\n  public AnonymousSchema_13 getSubscription() { return this.subscription; }\n  public void setSubscription(AnonymousSchema_13 subscription) { this.subscription = subscription; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_13",
+      "result": "public class AnonymousSchema_13 {\n  private Depth depth = Depth.NUMBER_10;\n  private Interval interval = Interval.NUMBER_1;\n  private Name name;\n  private Boolean ratecounter;\n  private Boolean snapshot = true;\n  private String token;\n  private Map<String, Object> additionalProperties;\n\n  public Depth getDepth() { return this.depth; }\n  public void setDepth(Depth depth) { this.depth = depth; }\n\n  public Interval getInterval() { return this.interval; }\n  public void setInterval(Interval interval) { this.interval = interval; }\n\n  public Name getName() { return this.name; }\n  public void setName(Name name) { this.name = name; }\n\n  public Boolean getRatecounter() { return this.ratecounter; }\n  public void setRatecounter(Boolean ratecounter) { this.ratecounter = ratecounter; }\n\n  public Boolean getSnapshot() { return this.snapshot; }\n  public void setSnapshot(Boolean snapshot) { this.snapshot = snapshot; }\n\n  public String getToken() { return this.token; }\n  public void setToken(String token) { this.token = token; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Unsubscribe",
+      "result": "public class Unsubscribe {\n  private final String event = \"unsubscribe\";\n  private Integer reqid;\n  private String[] pair;\n  private AnonymousSchema_15 subscription;\n  private Map<String, Object> additionalProperties;\n\n  public String getEvent() { return this.event; }\n\n  public Integer getReqid() { return this.reqid; }\n  public void setReqid(Integer reqid) { this.reqid = reqid; }\n\n  public String[] getPair() { return this.pair; }\n  public void setPair(String[] pair) { this.pair = pair; }\n\n  public AnonymousSchema_15 getSubscription() { return this.subscription; }\n  public void setSubscription(AnonymousSchema_15 subscription) { this.subscription = subscription; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "public class AnonymousSchema_15 {\n  private Depth depth = Depth.NUMBER_10;\n  private Interval interval = Interval.NUMBER_1;\n  private Name name;\n  private String token;\n  private Map<String, Object> additionalProperties;\n\n  public Depth getDepth() { return this.depth; }\n  public void setDepth(Depth depth) { this.depth = depth; }\n\n  public Interval getInterval() { return this.interval; }\n  public void setInterval(Interval interval) { this.interval = interval; }\n\n  public Name getName() { return this.name; }\n  public void setName(Name name) { this.name = name; }\n\n  public String getToken() { return this.token; }\n  public void setToken(String token) { this.token = token; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

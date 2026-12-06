@@ -1,0 +1,21 @@
+{
+  "case": "asyncapi/anyof-kotlin.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey",
+      "result": "data class ObjectWithKey(\n    val key: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey2",
+      "result": "data class ObjectWithKey2(\n    val key2: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/mercure-javascript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_2",
+      "result": "class AnonymousSchema_2 {\n  atId;\n  atType;\n  reservedName;\n  isbn;\n  reservedAbstract;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('atId')) {\n      this.atId = input.atId;\n    }\n    if (input.hasOwnProperty('atType')) {\n      this.atType = input.atType;\n    }\n    if (input.hasOwnProperty('reservedName')) {\n      this.reservedName = input.reservedName;\n    }\n    if (input.hasOwnProperty('isbn')) {\n      this.isbn = input.isbn;\n    }\n    if (input.hasOwnProperty('reservedAbstract')) {\n      this.reservedAbstract = input.reservedAbstract;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get atId() { return this.atId; }\n  set atId(atId) { this.atId = atId; }\n\n  get atType() { return this.atType; }\n  set atType(atType) { this.atType = atType; }\n\n  get reservedName() { return this.reservedName; }\n  set reservedName(reservedName) { this.reservedName = reservedName; }\n\n  get isbn() { return this.isbn; }\n  set isbn(isbn) { this.isbn = isbn; }\n\n  get reservedAbstract() { return this.reservedAbstract; }\n  set reservedAbstract(reservedAbstract) { this.reservedAbstract = reservedAbstract; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

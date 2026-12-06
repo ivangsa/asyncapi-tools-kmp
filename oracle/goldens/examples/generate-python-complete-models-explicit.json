@@ -1,0 +1,22 @@
+{
+  "case": "examples/generate-python-complete-models-explicit.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "from __future__ import annotations\nfrom typing import Any, Dict\nfrom modelina.obj_property import ObjProperty\nclass Root: \n  def __init__(self, input: Dict):\n    if 'email' in input:\n      self._email: str = input['email']\n    if 'obj_property' in input:\n      self._obj_property: ObjProperty = ObjProperty(input['obj_property'])\n\n  @property\n  def email(self) -> str:\n    return self._email\n  @email.setter\n  def email(self, email: str):\n    self._email = email\n\n  @property\n  def obj_property(self) -> ObjProperty:\n    return self._obj_property\n  @obj_property.setter\n  def obj_property(self, obj_property: ObjProperty):\n    self._obj_property = obj_property\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "ObjProperty",
+      "result": "from __future__ import annotations\nfrom typing import Any, Dict\n\nclass ObjProperty: \n  def __init__(self, input: Dict):\n    if 'number' in input:\n      self._number: float = input['number']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def number(self) -> float:\n    return self._number\n  @number.setter\n  def number(self, number: float):\n    self._number = number\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    }
+  ]
+}

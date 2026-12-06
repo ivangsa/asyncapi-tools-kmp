@@ -1,0 +1,22 @@
+{
+  "case": "asyncapi/correlation-id-python.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "LightMeasuredPayload",
+      "result": "class LightMeasuredPayload: \n  def __init__(self, input: Dict):\n    if 'lumens' in input:\n      self._lumens: int = input['lumens']\n    if 'sent_at' in input:\n      self._sent_at: str = input['sent_at']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def lumens(self) -> int:\n    return self._lumens\n  @lumens.setter\n  def lumens(self, lumens: int):\n    self._lumens = lumens\n\n  @property\n  def sent_at(self) -> str:\n    return self._sent_at\n  @sent_at.setter\n  def sent_at(self, sent_at: str):\n    self._sent_at = sent_at\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "DimLightPayload",
+      "result": "class DimLightPayload: \n  def __init__(self, input: Dict):\n    if 'percentage' in input:\n      self._percentage: int = input['percentage']\n    if 'sent_at' in input:\n      self._sent_at: str = input['sent_at']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def percentage(self) -> int:\n    return self._percentage\n  @percentage.setter\n  def percentage(self, percentage: int):\n    self._percentage = percentage\n\n  @property\n  def sent_at(self) -> str:\n    return self._sent_at\n  @sent_at.setter\n  def sent_at(self, sent_at: str):\n    self._sent_at = sent_at\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    }
+  ]
+}

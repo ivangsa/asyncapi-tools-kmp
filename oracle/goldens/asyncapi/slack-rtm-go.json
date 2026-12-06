@@ -1,0 +1,606 @@
+{
+  "case": "asyncapi/slack-rtm-go.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "type Root struct {\n  AnonymousSchema_6\n  AnonymousSchema_8\n  AnonymousSchema_13\n  AnonymousSchema_15\n  AnonymousSchema_23\n  AnonymousSchema_31\n  AnonymousSchema_35\n  AnonymousSchema_42\n  AnonymousSchema_45\n  AnonymousSchema_50\n  AnonymousSchema_57\n  AnonymousSchema_60\n  AnonymousSchema_64\n  AnonymousSchema_70\n  AnonymousSchema_74\n  AnonymousSchema_77\n  AnonymousSchema_86\n  AnonymousSchema_93\n  AnonymousSchema_97\n  AnonymousSchema_103\n  AnonymousSchema_109\n  AnonymousSchema_114\n  AnonymousSchema_120\n  AnonymousSchema_126\n  AnonymousSchema_132\n  AnonymousSchema_137\n  AnonymousSchema_141\n  AnonymousSchema_146\n  AnonymousSchema_151\n  AnonymousSchema_156\n  AnonymousSchema_158\n  AnonymousSchema_161\n  AnonymousSchema_165\n  AnonymousSchema_170\n  AnonymousSchema_177\n  AnonymousSchema_180\n  AnonymousSchema_184\n  AnonymousSchema_188\n  AnonymousSchema_194\n  AnonymousSchema_198\n  AnonymousSchema_202\n  AnonymousSchema_210\n  AnonymousSchema_214\n  AnonymousSchema_218\n  AnonymousSchema_221\n  AnonymousSchema_228\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_1",
+      "result": "type AnonymousSchema_1 struct {\n  Id float64\n  ReservedType *AnonymousSchema_3\n  Channel string\n  Text string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_3",
+      "result": "type AnonymousSchema_3 uint\n\nconst (\n  AnonymousSchema_3Message AnonymousSchema_3 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_3) Value() any {\n\tif op >= AnonymousSchema_3(len(AnonymousSchema_3Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_3Values[op]\n}\n\nvar AnonymousSchema_3Values = []any{\"message\"}\nvar ValuesToAnonymousSchema_3 = map[any]AnonymousSchema_3{\n  AnonymousSchema_3Values[AnonymousSchema_3Message]: AnonymousSchema_3Message,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_6",
+      "result": "type AnonymousSchema_6 struct {\n  ReservedType *AnonymousSchema_7\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_7",
+      "result": "type AnonymousSchema_7 uint\n\nconst (\n  AnonymousSchema_7Hello AnonymousSchema_7 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_7) Value() any {\n\tif op >= AnonymousSchema_7(len(AnonymousSchema_7Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_7Values[op]\n}\n\nvar AnonymousSchema_7Values = []any{\"hello\"}\nvar ValuesToAnonymousSchema_7 = map[any]AnonymousSchema_7{\n  AnonymousSchema_7Values[AnonymousSchema_7Hello]: AnonymousSchema_7Hello,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "type AnonymousSchema_8 struct {\n  ReservedType *AnonymousSchema_9\n  Error *AnonymousSchema_10\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_9",
+      "result": "type AnonymousSchema_9 uint\n\nconst (\n  AnonymousSchema_9Error AnonymousSchema_9 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_9) Value() any {\n\tif op >= AnonymousSchema_9(len(AnonymousSchema_9Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_9Values[op]\n}\n\nvar AnonymousSchema_9Values = []any{\"error\"}\nvar ValuesToAnonymousSchema_9 = map[any]AnonymousSchema_9{\n  AnonymousSchema_9Values[AnonymousSchema_9Error]: AnonymousSchema_9Error,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_10",
+      "result": "type AnonymousSchema_10 struct {\n  Code float64\n  Msg string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_13",
+      "result": "type AnonymousSchema_13 struct {\n  ReservedType *AnonymousSchema_14\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_14",
+      "result": "type AnonymousSchema_14 uint\n\nconst (\n  AnonymousSchema_14AccountsChanged AnonymousSchema_14 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_14) Value() any {\n\tif op >= AnonymousSchema_14(len(AnonymousSchema_14Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_14Values[op]\n}\n\nvar AnonymousSchema_14Values = []any{\"accounts_changed\"}\nvar ValuesToAnonymousSchema_14 = map[any]AnonymousSchema_14{\n  AnonymousSchema_14Values[AnonymousSchema_14AccountsChanged]: AnonymousSchema_14AccountsChanged,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "type AnonymousSchema_15 struct {\n  ReservedType *AnonymousSchema_16\n  Bot *AnonymousSchema_17\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_16",
+      "result": "type AnonymousSchema_16 uint\n\nconst (\n  AnonymousSchema_16BotAdded AnonymousSchema_16 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_16) Value() any {\n\tif op >= AnonymousSchema_16(len(AnonymousSchema_16Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_16Values[op]\n}\n\nvar AnonymousSchema_16Values = []any{\"bot_added\"}\nvar ValuesToAnonymousSchema_16 = map[any]AnonymousSchema_16{\n  AnonymousSchema_16Values[AnonymousSchema_16BotAdded]: AnonymousSchema_16BotAdded,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_17",
+      "result": "type AnonymousSchema_17 struct {\n  Id string\n  AppId string\n  Name string\n  Icons map[string]string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_23",
+      "result": "type AnonymousSchema_23 struct {\n  ReservedType *AnonymousSchema_24\n  Bot *AnonymousSchema_25\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_24",
+      "result": "type AnonymousSchema_24 uint\n\nconst (\n  AnonymousSchema_24BotAdded AnonymousSchema_24 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_24) Value() any {\n\tif op >= AnonymousSchema_24(len(AnonymousSchema_24Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_24Values[op]\n}\n\nvar AnonymousSchema_24Values = []any{\"bot_added\"}\nvar ValuesToAnonymousSchema_24 = map[any]AnonymousSchema_24{\n  AnonymousSchema_24Values[AnonymousSchema_24BotAdded]: AnonymousSchema_24BotAdded,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_25",
+      "result": "type AnonymousSchema_25 struct {\n  Id string\n  AppId string\n  Name string\n  Icons map[string]string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_31",
+      "result": "type AnonymousSchema_31 struct {\n  ReservedType *AnonymousSchema_32\n  Channel string\n  User string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_32",
+      "result": "type AnonymousSchema_32 uint\n\nconst (\n  AnonymousSchema_32ChannelArchive AnonymousSchema_32 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_32) Value() any {\n\tif op >= AnonymousSchema_32(len(AnonymousSchema_32Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_32Values[op]\n}\n\nvar AnonymousSchema_32Values = []any{\"channel_archive\"}\nvar ValuesToAnonymousSchema_32 = map[any]AnonymousSchema_32{\n  AnonymousSchema_32Values[AnonymousSchema_32ChannelArchive]: AnonymousSchema_32ChannelArchive,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_35",
+      "result": "type AnonymousSchema_35 struct {\n  ReservedType *AnonymousSchema_36\n  Channel *AnonymousSchema_37\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_36",
+      "result": "type AnonymousSchema_36 uint\n\nconst (\n  AnonymousSchema_36ChannelCreated AnonymousSchema_36 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_36) Value() any {\n\tif op >= AnonymousSchema_36(len(AnonymousSchema_36Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_36Values[op]\n}\n\nvar AnonymousSchema_36Values = []any{\"channel_created\"}\nvar ValuesToAnonymousSchema_36 = map[any]AnonymousSchema_36{\n  AnonymousSchema_36Values[AnonymousSchema_36ChannelCreated]: AnonymousSchema_36ChannelCreated,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_37",
+      "result": "type AnonymousSchema_37 struct {\n  Id string\n  Name string\n  Created float64\n  Creator string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_42",
+      "result": "type AnonymousSchema_42 struct {\n  ReservedType *AnonymousSchema_43\n  Channel string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_43",
+      "result": "type AnonymousSchema_43 uint\n\nconst (\n  AnonymousSchema_43ChannelDeleted AnonymousSchema_43 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_43) Value() any {\n\tif op >= AnonymousSchema_43(len(AnonymousSchema_43Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_43Values[op]\n}\n\nvar AnonymousSchema_43Values = []any{\"channel_deleted\"}\nvar ValuesToAnonymousSchema_43 = map[any]AnonymousSchema_43{\n  AnonymousSchema_43Values[AnonymousSchema_43ChannelDeleted]: AnonymousSchema_43ChannelDeleted,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_45",
+      "result": "type AnonymousSchema_45 struct {\n  ReservedType *AnonymousSchema_46\n  Latest string\n  Ts string\n  EventTs string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_46",
+      "result": "type AnonymousSchema_46 uint\n\nconst (\n  AnonymousSchema_46ChannelHistoryChanged AnonymousSchema_46 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_46) Value() any {\n\tif op >= AnonymousSchema_46(len(AnonymousSchema_46Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_46Values[op]\n}\n\nvar AnonymousSchema_46Values = []any{\"channel_history_changed\"}\nvar ValuesToAnonymousSchema_46 = map[any]AnonymousSchema_46{\n  AnonymousSchema_46Values[AnonymousSchema_46ChannelHistoryChanged]: AnonymousSchema_46ChannelHistoryChanged,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_50",
+      "result": "type AnonymousSchema_50 struct {\n  ReservedType *AnonymousSchema_51\n  Channel *AnonymousSchema_52\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_51",
+      "result": "type AnonymousSchema_51 uint\n\nconst (\n  AnonymousSchema_51ChannelJoined AnonymousSchema_51 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_51) Value() any {\n\tif op >= AnonymousSchema_51(len(AnonymousSchema_51Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_51Values[op]\n}\n\nvar AnonymousSchema_51Values = []any{\"channel_joined\"}\nvar ValuesToAnonymousSchema_51 = map[any]AnonymousSchema_51{\n  AnonymousSchema_51Values[AnonymousSchema_51ChannelJoined]: AnonymousSchema_51ChannelJoined,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_52",
+      "result": "type AnonymousSchema_52 struct {\n  Id string\n  Name string\n  Created float64\n  Creator string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_57",
+      "result": "type AnonymousSchema_57 struct {\n  ReservedType *AnonymousSchema_58\n  Channel string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_58",
+      "result": "type AnonymousSchema_58 uint\n\nconst (\n  AnonymousSchema_58ChannelLeft AnonymousSchema_58 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_58) Value() any {\n\tif op >= AnonymousSchema_58(len(AnonymousSchema_58Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_58Values[op]\n}\n\nvar AnonymousSchema_58Values = []any{\"channel_left\"}\nvar ValuesToAnonymousSchema_58 = map[any]AnonymousSchema_58{\n  AnonymousSchema_58Values[AnonymousSchema_58ChannelLeft]: AnonymousSchema_58ChannelLeft,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_60",
+      "result": "type AnonymousSchema_60 struct {\n  ReservedType *AnonymousSchema_61\n  Channel string\n  Ts string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_61",
+      "result": "type AnonymousSchema_61 uint\n\nconst (\n  AnonymousSchema_61ChannelMarked AnonymousSchema_61 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_61) Value() any {\n\tif op >= AnonymousSchema_61(len(AnonymousSchema_61Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_61Values[op]\n}\n\nvar AnonymousSchema_61Values = []any{\"channel_marked\"}\nvar ValuesToAnonymousSchema_61 = map[any]AnonymousSchema_61{\n  AnonymousSchema_61Values[AnonymousSchema_61ChannelMarked]: AnonymousSchema_61ChannelMarked,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_64",
+      "result": "type AnonymousSchema_64 struct {\n  ReservedType *AnonymousSchema_65\n  Channel *AnonymousSchema_66\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_65",
+      "result": "type AnonymousSchema_65 uint\n\nconst (\n  AnonymousSchema_65ChannelRename AnonymousSchema_65 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_65) Value() any {\n\tif op >= AnonymousSchema_65(len(AnonymousSchema_65Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_65Values[op]\n}\n\nvar AnonymousSchema_65Values = []any{\"channel_rename\"}\nvar ValuesToAnonymousSchema_65 = map[any]AnonymousSchema_65{\n  AnonymousSchema_65Values[AnonymousSchema_65ChannelRename]: AnonymousSchema_65ChannelRename,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_66",
+      "result": "type AnonymousSchema_66 struct {\n  Id string\n  Name string\n  Created float64\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_70",
+      "result": "type AnonymousSchema_70 struct {\n  ReservedType *AnonymousSchema_71\n  Channel string\n  User string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_71",
+      "result": "type AnonymousSchema_71 uint\n\nconst (\n  AnonymousSchema_71ChannelUnarchive AnonymousSchema_71 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_71) Value() any {\n\tif op >= AnonymousSchema_71(len(AnonymousSchema_71Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_71Values[op]\n}\n\nvar AnonymousSchema_71Values = []any{\"channel_unarchive\"}\nvar ValuesToAnonymousSchema_71 = map[any]AnonymousSchema_71{\n  AnonymousSchema_71Values[AnonymousSchema_71ChannelUnarchive]: AnonymousSchema_71ChannelUnarchive,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_74",
+      "result": "type AnonymousSchema_74 struct {\n  ReservedType *AnonymousSchema_75\n  EventTs string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_75",
+      "result": "type AnonymousSchema_75 uint\n\nconst (\n  AnonymousSchema_75CommandsChanged AnonymousSchema_75 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_75) Value() any {\n\tif op >= AnonymousSchema_75(len(AnonymousSchema_75Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_75Values[op]\n}\n\nvar AnonymousSchema_75Values = []any{\"commands_changed\"}\nvar ValuesToAnonymousSchema_75 = map[any]AnonymousSchema_75{\n  AnonymousSchema_75Values[AnonymousSchema_75CommandsChanged]: AnonymousSchema_75CommandsChanged,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_77",
+      "result": "type AnonymousSchema_77 struct {\n  ReservedType *AnonymousSchema_78\n  User string\n  DndStatus *AnonymousSchema_80\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_78",
+      "result": "type AnonymousSchema_78 uint\n\nconst (\n  AnonymousSchema_78DndUpdated AnonymousSchema_78 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_78) Value() any {\n\tif op >= AnonymousSchema_78(len(AnonymousSchema_78Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_78Values[op]\n}\n\nvar AnonymousSchema_78Values = []any{\"dnd_updated\"}\nvar ValuesToAnonymousSchema_78 = map[any]AnonymousSchema_78{\n  AnonymousSchema_78Values[AnonymousSchema_78DndUpdated]: AnonymousSchema_78DndUpdated,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_80",
+      "result": "type AnonymousSchema_80 struct {\n  DndEnabled bool\n  NextDndStartTs float64\n  NextDndEndTs float64\n  SnoozeEnabled bool\n  SnoozeEndtime float64\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_86",
+      "result": "type AnonymousSchema_86 struct {\n  ReservedType *AnonymousSchema_87\n  User string\n  DndStatus *AnonymousSchema_89\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_87",
+      "result": "type AnonymousSchema_87 uint\n\nconst (\n  AnonymousSchema_87DndUpdatedUser AnonymousSchema_87 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_87) Value() any {\n\tif op >= AnonymousSchema_87(len(AnonymousSchema_87Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_87Values[op]\n}\n\nvar AnonymousSchema_87Values = []any{\"dnd_updated_user\"}\nvar ValuesToAnonymousSchema_87 = map[any]AnonymousSchema_87{\n  AnonymousSchema_87Values[AnonymousSchema_87DndUpdatedUser]: AnonymousSchema_87DndUpdatedUser,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_89",
+      "result": "type AnonymousSchema_89 struct {\n  DndEnabled bool\n  NextDndStartTs float64\n  NextDndEndTs float64\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_93",
+      "result": "type AnonymousSchema_93 struct {\n  ReservedType *AnonymousSchema_94\n  EmailDomain string\n  EventTs string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_94",
+      "result": "type AnonymousSchema_94 uint\n\nconst (\n  AnonymousSchema_94EmailDomainChanged AnonymousSchema_94 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_94) Value() any {\n\tif op >= AnonymousSchema_94(len(AnonymousSchema_94Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_94Values[op]\n}\n\nvar AnonymousSchema_94Values = []any{\"email_domain_changed\"}\nvar ValuesToAnonymousSchema_94 = map[any]AnonymousSchema_94{\n  AnonymousSchema_94Values[AnonymousSchema_94EmailDomainChanged]: AnonymousSchema_94EmailDomainChanged,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_97",
+      "result": "type AnonymousSchema_97 struct {\n  ReservedType *AnonymousSchema_98\n  Subtype *AnonymousSchema_99\n  Names []string\n  EventTs string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_98",
+      "result": "type AnonymousSchema_98 uint\n\nconst (\n  AnonymousSchema_98EmojiChanged AnonymousSchema_98 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_98) Value() any {\n\tif op >= AnonymousSchema_98(len(AnonymousSchema_98Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_98Values[op]\n}\n\nvar AnonymousSchema_98Values = []any{\"emoji_changed\"}\nvar ValuesToAnonymousSchema_98 = map[any]AnonymousSchema_98{\n  AnonymousSchema_98Values[AnonymousSchema_98EmojiChanged]: AnonymousSchema_98EmojiChanged,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_99",
+      "result": "type AnonymousSchema_99 uint\n\nconst (\n  AnonymousSchema_99Remove AnonymousSchema_99 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_99) Value() any {\n\tif op >= AnonymousSchema_99(len(AnonymousSchema_99Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_99Values[op]\n}\n\nvar AnonymousSchema_99Values = []any{\"remove\"}\nvar ValuesToAnonymousSchema_99 = map[any]AnonymousSchema_99{\n  AnonymousSchema_99Values[AnonymousSchema_99Remove]: AnonymousSchema_99Remove,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_103",
+      "result": "type AnonymousSchema_103 struct {\n  ReservedType *AnonymousSchema_104\n  Subtype *AnonymousSchema_105\n  Name string\n  Value string\n  EventTs string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_104",
+      "result": "type AnonymousSchema_104 uint\n\nconst (\n  AnonymousSchema_104EmojiChanged AnonymousSchema_104 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_104) Value() any {\n\tif op >= AnonymousSchema_104(len(AnonymousSchema_104Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_104Values[op]\n}\n\nvar AnonymousSchema_104Values = []any{\"emoji_changed\"}\nvar ValuesToAnonymousSchema_104 = map[any]AnonymousSchema_104{\n  AnonymousSchema_104Values[AnonymousSchema_104EmojiChanged]: AnonymousSchema_104EmojiChanged,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_105",
+      "result": "type AnonymousSchema_105 uint\n\nconst (\n  AnonymousSchema_105Add AnonymousSchema_105 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_105) Value() any {\n\tif op >= AnonymousSchema_105(len(AnonymousSchema_105Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_105Values[op]\n}\n\nvar AnonymousSchema_105Values = []any{\"add\"}\nvar ValuesToAnonymousSchema_105 = map[any]AnonymousSchema_105{\n  AnonymousSchema_105Values[AnonymousSchema_105Add]: AnonymousSchema_105Add,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_109",
+      "result": "type AnonymousSchema_109 struct {\n  ReservedType *AnonymousSchema_110\n  FileId string\n  File *AnonymousSchema_112\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_110",
+      "result": "type AnonymousSchema_110 uint\n\nconst (\n  AnonymousSchema_110FileChange AnonymousSchema_110 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_110) Value() any {\n\tif op >= AnonymousSchema_110(len(AnonymousSchema_110Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_110Values[op]\n}\n\nvar AnonymousSchema_110Values = []any{\"file_change\"}\nvar ValuesToAnonymousSchema_110 = map[any]AnonymousSchema_110{\n  AnonymousSchema_110Values[AnonymousSchema_110FileChange]: AnonymousSchema_110FileChange,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_112",
+      "result": "type AnonymousSchema_112 struct {\n  Id string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_114",
+      "result": "type AnonymousSchema_114 struct {\n  ReservedType *AnonymousSchema_115\n  Comment interface{}\n  FileId string\n  File *AnonymousSchema_118\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_115",
+      "result": "type AnonymousSchema_115 uint\n\nconst (\n  AnonymousSchema_115FileCommentAdded AnonymousSchema_115 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_115) Value() any {\n\tif op >= AnonymousSchema_115(len(AnonymousSchema_115Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_115Values[op]\n}\n\nvar AnonymousSchema_115Values = []any{\"file_comment_added\"}\nvar ValuesToAnonymousSchema_115 = map[any]AnonymousSchema_115{\n  AnonymousSchema_115Values[AnonymousSchema_115FileCommentAdded]: AnonymousSchema_115FileCommentAdded,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_118",
+      "result": "type AnonymousSchema_118 struct {\n  Id string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_120",
+      "result": "type AnonymousSchema_120 struct {\n  ReservedType *AnonymousSchema_121\n  Comment string\n  FileId string\n  File *AnonymousSchema_124\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_121",
+      "result": "type AnonymousSchema_121 uint\n\nconst (\n  AnonymousSchema_121FileCommentDeleted AnonymousSchema_121 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_121) Value() any {\n\tif op >= AnonymousSchema_121(len(AnonymousSchema_121Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_121Values[op]\n}\n\nvar AnonymousSchema_121Values = []any{\"file_comment_deleted\"}\nvar ValuesToAnonymousSchema_121 = map[any]AnonymousSchema_121{\n  AnonymousSchema_121Values[AnonymousSchema_121FileCommentDeleted]: AnonymousSchema_121FileCommentDeleted,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_124",
+      "result": "type AnonymousSchema_124 struct {\n  Id string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_126",
+      "result": "type AnonymousSchema_126 struct {\n  ReservedType *AnonymousSchema_127\n  Comment interface{}\n  FileId string\n  File *AnonymousSchema_130\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_127",
+      "result": "type AnonymousSchema_127 uint\n\nconst (\n  AnonymousSchema_127FileCommentEdited AnonymousSchema_127 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_127) Value() any {\n\tif op >= AnonymousSchema_127(len(AnonymousSchema_127Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_127Values[op]\n}\n\nvar AnonymousSchema_127Values = []any{\"file_comment_edited\"}\nvar ValuesToAnonymousSchema_127 = map[any]AnonymousSchema_127{\n  AnonymousSchema_127Values[AnonymousSchema_127FileCommentEdited]: AnonymousSchema_127FileCommentEdited,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_130",
+      "result": "type AnonymousSchema_130 struct {\n  Id string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_132",
+      "result": "type AnonymousSchema_132 struct {\n  ReservedType *AnonymousSchema_133\n  FileId string\n  File *AnonymousSchema_135\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_133",
+      "result": "type AnonymousSchema_133 uint\n\nconst (\n  AnonymousSchema_133FileCreated AnonymousSchema_133 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_133) Value() any {\n\tif op >= AnonymousSchema_133(len(AnonymousSchema_133Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_133Values[op]\n}\n\nvar AnonymousSchema_133Values = []any{\"file_created\"}\nvar ValuesToAnonymousSchema_133 = map[any]AnonymousSchema_133{\n  AnonymousSchema_133Values[AnonymousSchema_133FileCreated]: AnonymousSchema_133FileCreated,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_135",
+      "result": "type AnonymousSchema_135 struct {\n  Id string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_137",
+      "result": "type AnonymousSchema_137 struct {\n  ReservedType *AnonymousSchema_138\n  FileId string\n  EventTs string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_138",
+      "result": "type AnonymousSchema_138 uint\n\nconst (\n  AnonymousSchema_138FileDeleted AnonymousSchema_138 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_138) Value() any {\n\tif op >= AnonymousSchema_138(len(AnonymousSchema_138Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_138Values[op]\n}\n\nvar AnonymousSchema_138Values = []any{\"file_deleted\"}\nvar ValuesToAnonymousSchema_138 = map[any]AnonymousSchema_138{\n  AnonymousSchema_138Values[AnonymousSchema_138FileDeleted]: AnonymousSchema_138FileDeleted,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_141",
+      "result": "type AnonymousSchema_141 struct {\n  ReservedType *AnonymousSchema_142\n  FileId string\n  File *AnonymousSchema_144\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_142",
+      "result": "type AnonymousSchema_142 uint\n\nconst (\n  AnonymousSchema_142FilePublic AnonymousSchema_142 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_142) Value() any {\n\tif op >= AnonymousSchema_142(len(AnonymousSchema_142Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_142Values[op]\n}\n\nvar AnonymousSchema_142Values = []any{\"file_public\"}\nvar ValuesToAnonymousSchema_142 = map[any]AnonymousSchema_142{\n  AnonymousSchema_142Values[AnonymousSchema_142FilePublic]: AnonymousSchema_142FilePublic,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_144",
+      "result": "type AnonymousSchema_144 struct {\n  Id string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_146",
+      "result": "type AnonymousSchema_146 struct {\n  ReservedType *AnonymousSchema_147\n  FileId string\n  File *AnonymousSchema_149\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_147",
+      "result": "type AnonymousSchema_147 uint\n\nconst (\n  AnonymousSchema_147FileShared AnonymousSchema_147 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_147) Value() any {\n\tif op >= AnonymousSchema_147(len(AnonymousSchema_147Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_147Values[op]\n}\n\nvar AnonymousSchema_147Values = []any{\"file_shared\"}\nvar ValuesToAnonymousSchema_147 = map[any]AnonymousSchema_147{\n  AnonymousSchema_147Values[AnonymousSchema_147FileShared]: AnonymousSchema_147FileShared,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_149",
+      "result": "type AnonymousSchema_149 struct {\n  Id string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_151",
+      "result": "type AnonymousSchema_151 struct {\n  ReservedType *AnonymousSchema_152\n  FileId string\n  File *AnonymousSchema_154\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_152",
+      "result": "type AnonymousSchema_152 uint\n\nconst (\n  AnonymousSchema_152FileUnshared AnonymousSchema_152 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_152) Value() any {\n\tif op >= AnonymousSchema_152(len(AnonymousSchema_152Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_152Values[op]\n}\n\nvar AnonymousSchema_152Values = []any{\"file_unshared\"}\nvar ValuesToAnonymousSchema_152 = map[any]AnonymousSchema_152{\n  AnonymousSchema_152Values[AnonymousSchema_152FileUnshared]: AnonymousSchema_152FileUnshared,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_154",
+      "result": "type AnonymousSchema_154 struct {\n  Id string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_156",
+      "result": "type AnonymousSchema_156 struct {\n  ReservedType *AnonymousSchema_157\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_157",
+      "result": "type AnonymousSchema_157 uint\n\nconst (\n  AnonymousSchema_157Goodbye AnonymousSchema_157 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_157) Value() any {\n\tif op >= AnonymousSchema_157(len(AnonymousSchema_157Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_157Values[op]\n}\n\nvar AnonymousSchema_157Values = []any{\"goodbye\"}\nvar ValuesToAnonymousSchema_157 = map[any]AnonymousSchema_157{\n  AnonymousSchema_157Values[AnonymousSchema_157Goodbye]: AnonymousSchema_157Goodbye,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_158",
+      "result": "type AnonymousSchema_158 struct {\n  ReservedType *AnonymousSchema_159\n  Channel string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_159",
+      "result": "type AnonymousSchema_159 uint\n\nconst (\n  AnonymousSchema_159GroupArchive AnonymousSchema_159 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_159) Value() any {\n\tif op >= AnonymousSchema_159(len(AnonymousSchema_159Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_159Values[op]\n}\n\nvar AnonymousSchema_159Values = []any{\"group_archive\"}\nvar ValuesToAnonymousSchema_159 = map[any]AnonymousSchema_159{\n  AnonymousSchema_159Values[AnonymousSchema_159GroupArchive]: AnonymousSchema_159GroupArchive,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_161",
+      "result": "type AnonymousSchema_161 struct {\n  ReservedType *AnonymousSchema_162\n  User string\n  Channel string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_162",
+      "result": "type AnonymousSchema_162 uint\n\nconst (\n  AnonymousSchema_162GroupClose AnonymousSchema_162 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_162) Value() any {\n\tif op >= AnonymousSchema_162(len(AnonymousSchema_162Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_162Values[op]\n}\n\nvar AnonymousSchema_162Values = []any{\"group_close\"}\nvar ValuesToAnonymousSchema_162 = map[any]AnonymousSchema_162{\n  AnonymousSchema_162Values[AnonymousSchema_162GroupClose]: AnonymousSchema_162GroupClose,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_165",
+      "result": "type AnonymousSchema_165 struct {\n  ReservedType *AnonymousSchema_166\n  Latest string\n  Ts string\n  EventTs string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_166",
+      "result": "type AnonymousSchema_166 uint\n\nconst (\n  AnonymousSchema_166GroupHistoryChanged AnonymousSchema_166 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_166) Value() any {\n\tif op >= AnonymousSchema_166(len(AnonymousSchema_166Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_166Values[op]\n}\n\nvar AnonymousSchema_166Values = []any{\"group_history_changed\"}\nvar ValuesToAnonymousSchema_166 = map[any]AnonymousSchema_166{\n  AnonymousSchema_166Values[AnonymousSchema_166GroupHistoryChanged]: AnonymousSchema_166GroupHistoryChanged,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_170",
+      "result": "type AnonymousSchema_170 struct {\n  ReservedType *AnonymousSchema_171\n  Channel *AnonymousSchema_172\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_171",
+      "result": "type AnonymousSchema_171 uint\n\nconst (\n  AnonymousSchema_171GroupJoined AnonymousSchema_171 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_171) Value() any {\n\tif op >= AnonymousSchema_171(len(AnonymousSchema_171Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_171Values[op]\n}\n\nvar AnonymousSchema_171Values = []any{\"group_joined\"}\nvar ValuesToAnonymousSchema_171 = map[any]AnonymousSchema_171{\n  AnonymousSchema_171Values[AnonymousSchema_171GroupJoined]: AnonymousSchema_171GroupJoined,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_172",
+      "result": "type AnonymousSchema_172 struct {\n  Id string\n  Name string\n  Created float64\n  Creator string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_177",
+      "result": "type AnonymousSchema_177 struct {\n  ReservedType *AnonymousSchema_178\n  Channel string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_178",
+      "result": "type AnonymousSchema_178 uint\n\nconst (\n  AnonymousSchema_178GroupLeft AnonymousSchema_178 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_178) Value() any {\n\tif op >= AnonymousSchema_178(len(AnonymousSchema_178Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_178Values[op]\n}\n\nvar AnonymousSchema_178Values = []any{\"group_left\"}\nvar ValuesToAnonymousSchema_178 = map[any]AnonymousSchema_178{\n  AnonymousSchema_178Values[AnonymousSchema_178GroupLeft]: AnonymousSchema_178GroupLeft,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_180",
+      "result": "type AnonymousSchema_180 struct {\n  ReservedType *AnonymousSchema_181\n  Channel string\n  Ts string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_181",
+      "result": "type AnonymousSchema_181 uint\n\nconst (\n  AnonymousSchema_181GroupMarked AnonymousSchema_181 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_181) Value() any {\n\tif op >= AnonymousSchema_181(len(AnonymousSchema_181Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_181Values[op]\n}\n\nvar AnonymousSchema_181Values = []any{\"group_marked\"}\nvar ValuesToAnonymousSchema_181 = map[any]AnonymousSchema_181{\n  AnonymousSchema_181Values[AnonymousSchema_181GroupMarked]: AnonymousSchema_181GroupMarked,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_184",
+      "result": "type AnonymousSchema_184 struct {\n  ReservedType *AnonymousSchema_185\n  User string\n  Channel string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_185",
+      "result": "type AnonymousSchema_185 uint\n\nconst (\n  AnonymousSchema_185GroupOpen AnonymousSchema_185 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_185) Value() any {\n\tif op >= AnonymousSchema_185(len(AnonymousSchema_185Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_185Values[op]\n}\n\nvar AnonymousSchema_185Values = []any{\"group_open\"}\nvar ValuesToAnonymousSchema_185 = map[any]AnonymousSchema_185{\n  AnonymousSchema_185Values[AnonymousSchema_185GroupOpen]: AnonymousSchema_185GroupOpen,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_188",
+      "result": "type AnonymousSchema_188 struct {\n  ReservedType *AnonymousSchema_189\n  Channel *AnonymousSchema_190\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_189",
+      "result": "type AnonymousSchema_189 uint\n\nconst (\n  AnonymousSchema_189GroupRename AnonymousSchema_189 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_189) Value() any {\n\tif op >= AnonymousSchema_189(len(AnonymousSchema_189Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_189Values[op]\n}\n\nvar AnonymousSchema_189Values = []any{\"group_rename\"}\nvar ValuesToAnonymousSchema_189 = map[any]AnonymousSchema_189{\n  AnonymousSchema_189Values[AnonymousSchema_189GroupRename]: AnonymousSchema_189GroupRename,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_190",
+      "result": "type AnonymousSchema_190 struct {\n  Id string\n  Name string\n  Created float64\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_194",
+      "result": "type AnonymousSchema_194 struct {\n  ReservedType *AnonymousSchema_195\n  Channel string\n  User string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_195",
+      "result": "type AnonymousSchema_195 uint\n\nconst (\n  AnonymousSchema_195GroupUnarchive AnonymousSchema_195 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_195) Value() any {\n\tif op >= AnonymousSchema_195(len(AnonymousSchema_195Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_195Values[op]\n}\n\nvar AnonymousSchema_195Values = []any{\"group_unarchive\"}\nvar ValuesToAnonymousSchema_195 = map[any]AnonymousSchema_195{\n  AnonymousSchema_195Values[AnonymousSchema_195GroupUnarchive]: AnonymousSchema_195GroupUnarchive,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_198",
+      "result": "type AnonymousSchema_198 struct {\n  ReservedType *AnonymousSchema_199\n  Channel string\n  User string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_199",
+      "result": "type AnonymousSchema_199 uint\n\nconst (\n  AnonymousSchema_199ImClose AnonymousSchema_199 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_199) Value() any {\n\tif op >= AnonymousSchema_199(len(AnonymousSchema_199Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_199Values[op]\n}\n\nvar AnonymousSchema_199Values = []any{\"im_close\"}\nvar ValuesToAnonymousSchema_199 = map[any]AnonymousSchema_199{\n  AnonymousSchema_199Values[AnonymousSchema_199ImClose]: AnonymousSchema_199ImClose,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_202",
+      "result": "type AnonymousSchema_202 struct {\n  ReservedType *AnonymousSchema_203\n  Channel *AnonymousSchema_204\n  User string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_203",
+      "result": "type AnonymousSchema_203 uint\n\nconst (\n  AnonymousSchema_203ImCreated AnonymousSchema_203 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_203) Value() any {\n\tif op >= AnonymousSchema_203(len(AnonymousSchema_203Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_203Values[op]\n}\n\nvar AnonymousSchema_203Values = []any{\"im_created\"}\nvar ValuesToAnonymousSchema_203 = map[any]AnonymousSchema_203{\n  AnonymousSchema_203Values[AnonymousSchema_203ImCreated]: AnonymousSchema_203ImCreated,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_204",
+      "result": "type AnonymousSchema_204 struct {\n  Id string\n  Name string\n  Created float64\n  Creator string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_210",
+      "result": "type AnonymousSchema_210 struct {\n  ReservedType *AnonymousSchema_211\n  Channel string\n  Ts string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_211",
+      "result": "type AnonymousSchema_211 uint\n\nconst (\n  AnonymousSchema_211ImMarked AnonymousSchema_211 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_211) Value() any {\n\tif op >= AnonymousSchema_211(len(AnonymousSchema_211Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_211Values[op]\n}\n\nvar AnonymousSchema_211Values = []any{\"im_marked\"}\nvar ValuesToAnonymousSchema_211 = map[any]AnonymousSchema_211{\n  AnonymousSchema_211Values[AnonymousSchema_211ImMarked]: AnonymousSchema_211ImMarked,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_214",
+      "result": "type AnonymousSchema_214 struct {\n  ReservedType *AnonymousSchema_215\n  Channel string\n  User string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_215",
+      "result": "type AnonymousSchema_215 uint\n\nconst (\n  AnonymousSchema_215ImOpen AnonymousSchema_215 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_215) Value() any {\n\tif op >= AnonymousSchema_215(len(AnonymousSchema_215Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_215Values[op]\n}\n\nvar AnonymousSchema_215Values = []any{\"im_open\"}\nvar ValuesToAnonymousSchema_215 = map[any]AnonymousSchema_215{\n  AnonymousSchema_215Values[AnonymousSchema_215ImOpen]: AnonymousSchema_215ImOpen,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_218",
+      "result": "type AnonymousSchema_218 struct {\n  ReservedType *AnonymousSchema_219\n  Presence string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_219",
+      "result": "type AnonymousSchema_219 uint\n\nconst (\n  AnonymousSchema_219ManualPresenceChange AnonymousSchema_219 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_219) Value() any {\n\tif op >= AnonymousSchema_219(len(AnonymousSchema_219Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_219Values[op]\n}\n\nvar AnonymousSchema_219Values = []any{\"manual_presence_change\"}\nvar ValuesToAnonymousSchema_219 = map[any]AnonymousSchema_219{\n  AnonymousSchema_219Values[AnonymousSchema_219ManualPresenceChange]: AnonymousSchema_219ManualPresenceChange,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_221",
+      "result": "type AnonymousSchema_221 struct {\n  ReservedType *AnonymousSchema_222\n  User string\n  Channel string\n  ChannelType *AnonymousSchema_225\n  Team string\n  Inviter string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_222",
+      "result": "type AnonymousSchema_222 uint\n\nconst (\n  AnonymousSchema_222MemberJoinedChannel AnonymousSchema_222 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_222) Value() any {\n\tif op >= AnonymousSchema_222(len(AnonymousSchema_222Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_222Values[op]\n}\n\nvar AnonymousSchema_222Values = []any{\"member_joined_channel\"}\nvar ValuesToAnonymousSchema_222 = map[any]AnonymousSchema_222{\n  AnonymousSchema_222Values[AnonymousSchema_222MemberJoinedChannel]: AnonymousSchema_222MemberJoinedChannel,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_225",
+      "result": "type AnonymousSchema_225 uint\n\nconst (\n  AnonymousSchema_225C AnonymousSchema_225 = iota\n  AnonymousSchema_225G\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_225) Value() any {\n\tif op >= AnonymousSchema_225(len(AnonymousSchema_225Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_225Values[op]\n}\n\nvar AnonymousSchema_225Values = []any{\"C\",\"G\"}\nvar ValuesToAnonymousSchema_225 = map[any]AnonymousSchema_225{\n  AnonymousSchema_225Values[AnonymousSchema_225C]: AnonymousSchema_225C,\n  AnonymousSchema_225Values[AnonymousSchema_225G]: AnonymousSchema_225G,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_228",
+      "result": "type AnonymousSchema_228 struct {\n  ReservedType *AnonymousSchema_229\n  User string\n  Channel string\n  Text string\n  Ts string\n  Attachments []Attachment\n  Edited *AnonymousSchema_254\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_229",
+      "result": "type AnonymousSchema_229 uint\n\nconst (\n  AnonymousSchema_229Message AnonymousSchema_229 = iota\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_229) Value() any {\n\tif op >= AnonymousSchema_229(len(AnonymousSchema_229Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_229Values[op]\n}\n\nvar AnonymousSchema_229Values = []any{\"message\"}\nvar ValuesToAnonymousSchema_229 = map[any]AnonymousSchema_229{\n  AnonymousSchema_229Values[AnonymousSchema_229Message]: AnonymousSchema_229Message,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Attachment",
+      "result": "type Attachment struct {\n  Fallback string\n  Color string\n  Pretext string\n  AuthorName string\n  AuthorLink string\n  AuthorIcon string\n  Title string\n  TitleLink string\n  Text string\n  Fields []AnonymousSchema_245\n  ImageUrl string\n  ThumbUrl string\n  Footer string\n  FooterIcon string\n  Ts float64\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_245",
+      "result": "type AnonymousSchema_245 struct {\n  Title string\n  Value string\n  Short bool\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_254",
+      "result": "type AnonymousSchema_254 struct {\n  User string\n  Ts string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    }
+  ]
+}

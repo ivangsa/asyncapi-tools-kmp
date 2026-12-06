@@ -1,0 +1,36 @@
+{
+  "case": "asyncapi/gitter-streaming-dart.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_3",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_3 {\n  String? id;\n  String? text;\n  String? html;\n  DateTime? sent;\n  AnonymousUnderscoreSchemaUnderscore_8? fromUser;\n  bool? unread;\n  double? readBy;\n  List<String>? urls;\n  List<AnonymousUnderscoreSchemaUnderscore_23>? mentions;\n  List<AnonymousUnderscoreSchemaUnderscore_29>? issues;\n  List<Object>? meta;\n  double? v;\n  String? gv;\n\n  AnonymousUnderscoreSchemaUnderscore_3();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_8",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_8 {\n  String? id;\n  String? username;\n  String? displayName;\n  String? url;\n  String? avatarUrl;\n  String? avatarUrlSmall;\n  String? avatarUrlMedium;\n  double? v;\n  String? gv;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_8();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_23",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_23 {\n  String? screenName;\n  String? userId;\n  List<String>? userIds;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_23();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_29",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_29 {\n  String? number;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_29();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example application-headers -> dart (default options)",
+  "generator": "dart",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/application-headers.yml"
+}

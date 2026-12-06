@@ -1,0 +1,606 @@
+{
+  "case": "asyncapi/slack-rtm-kotlin.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_1",
+      "result": "data class AnonymousSchema_1(\n    val id: Double? = null,\n    val type: AnonymousSchema_3? = null,\n    val channel: String? = null,\n    val text: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_3",
+      "result": "enum class AnonymousSchema_3(val value: String) {\n    MESSAGE(\"message\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_6",
+      "result": "data class AnonymousSchema_6(\n    val type: AnonymousSchema_7? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_7",
+      "result": "enum class AnonymousSchema_7(val value: String) {\n    HELLO(\"hello\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "data class AnonymousSchema_8(\n    val type: AnonymousSchema_9? = null,\n    val error: AnonymousSchema_10? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_9",
+      "result": "enum class AnonymousSchema_9(val value: String) {\n    ERROR(\"error\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_10",
+      "result": "data class AnonymousSchema_10(\n    val code: Double? = null,\n    val msg: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_13",
+      "result": "data class AnonymousSchema_13(\n    val type: AnonymousSchema_14? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_14",
+      "result": "enum class AnonymousSchema_14(val value: String) {\n    ACCOUNTS_CHANGED(\"accounts_changed\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "data class AnonymousSchema_15(\n    val type: AnonymousSchema_16? = null,\n    val bot: AnonymousSchema_17? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_16",
+      "result": "enum class AnonymousSchema_16(val value: String) {\n    BOT_ADDED(\"bot_added\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_17",
+      "result": "data class AnonymousSchema_17(\n    val id: String? = null,\n    val appId: String? = null,\n    val name: String? = null,\n    val icons: Map<String, String>? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_23",
+      "result": "data class AnonymousSchema_23(\n    val type: AnonymousSchema_24? = null,\n    val bot: AnonymousSchema_25? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_24",
+      "result": "enum class AnonymousSchema_24(val value: String) {\n    BOT_ADDED(\"bot_added\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_25",
+      "result": "data class AnonymousSchema_25(\n    val id: String? = null,\n    val appId: String? = null,\n    val name: String? = null,\n    val icons: Map<String, String>? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_31",
+      "result": "data class AnonymousSchema_31(\n    val type: AnonymousSchema_32? = null,\n    val channel: String? = null,\n    val user: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_32",
+      "result": "enum class AnonymousSchema_32(val value: String) {\n    CHANNEL_ARCHIVE(\"channel_archive\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_35",
+      "result": "data class AnonymousSchema_35(\n    val type: AnonymousSchema_36? = null,\n    val channel: AnonymousSchema_37? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_36",
+      "result": "enum class AnonymousSchema_36(val value: String) {\n    CHANNEL_CREATED(\"channel_created\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_37",
+      "result": "data class AnonymousSchema_37(\n    val id: String? = null,\n    val name: String? = null,\n    val created: Double? = null,\n    val creator: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_42",
+      "result": "data class AnonymousSchema_42(\n    val type: AnonymousSchema_43? = null,\n    val channel: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_43",
+      "result": "enum class AnonymousSchema_43(val value: String) {\n    CHANNEL_DELETED(\"channel_deleted\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_45",
+      "result": "data class AnonymousSchema_45(\n    val type: AnonymousSchema_46? = null,\n    val latest: String? = null,\n    val ts: String? = null,\n    val eventTs: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_46",
+      "result": "enum class AnonymousSchema_46(val value: String) {\n    CHANNEL_HISTORY_CHANGED(\"channel_history_changed\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_50",
+      "result": "data class AnonymousSchema_50(\n    val type: AnonymousSchema_51? = null,\n    val channel: AnonymousSchema_52? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_51",
+      "result": "enum class AnonymousSchema_51(val value: String) {\n    CHANNEL_JOINED(\"channel_joined\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_52",
+      "result": "data class AnonymousSchema_52(\n    val id: String? = null,\n    val name: String? = null,\n    val created: Double? = null,\n    val creator: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_57",
+      "result": "data class AnonymousSchema_57(\n    val type: AnonymousSchema_58? = null,\n    val channel: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_58",
+      "result": "enum class AnonymousSchema_58(val value: String) {\n    CHANNEL_LEFT(\"channel_left\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_60",
+      "result": "data class AnonymousSchema_60(\n    val type: AnonymousSchema_61? = null,\n    val channel: String? = null,\n    val ts: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_61",
+      "result": "enum class AnonymousSchema_61(val value: String) {\n    CHANNEL_MARKED(\"channel_marked\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_64",
+      "result": "data class AnonymousSchema_64(\n    val type: AnonymousSchema_65? = null,\n    val channel: AnonymousSchema_66? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_65",
+      "result": "enum class AnonymousSchema_65(val value: String) {\n    CHANNEL_RENAME(\"channel_rename\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_66",
+      "result": "data class AnonymousSchema_66(\n    val id: String? = null,\n    val name: String? = null,\n    val created: Double? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_70",
+      "result": "data class AnonymousSchema_70(\n    val type: AnonymousSchema_71? = null,\n    val channel: String? = null,\n    val user: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_71",
+      "result": "enum class AnonymousSchema_71(val value: String) {\n    CHANNEL_UNARCHIVE(\"channel_unarchive\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_74",
+      "result": "data class AnonymousSchema_74(\n    val type: AnonymousSchema_75? = null,\n    val eventTs: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_75",
+      "result": "enum class AnonymousSchema_75(val value: String) {\n    COMMANDS_CHANGED(\"commands_changed\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_77",
+      "result": "data class AnonymousSchema_77(\n    val type: AnonymousSchema_78? = null,\n    val user: String? = null,\n    val dndStatus: AnonymousSchema_80? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_78",
+      "result": "enum class AnonymousSchema_78(val value: String) {\n    DND_UPDATED(\"dnd_updated\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_80",
+      "result": "data class AnonymousSchema_80(\n    val dndEnabled: Boolean? = null,\n    val nextDndStartTs: Double? = null,\n    val nextDndEndTs: Double? = null,\n    val snoozeEnabled: Boolean? = null,\n    val snoozeEndtime: Double? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_86",
+      "result": "data class AnonymousSchema_86(\n    val type: AnonymousSchema_87? = null,\n    val user: String? = null,\n    val dndStatus: AnonymousSchema_89? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_87",
+      "result": "enum class AnonymousSchema_87(val value: String) {\n    DND_UPDATED_USER(\"dnd_updated_user\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_89",
+      "result": "data class AnonymousSchema_89(\n    val dndEnabled: Boolean? = null,\n    val nextDndStartTs: Double? = null,\n    val nextDndEndTs: Double? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_93",
+      "result": "data class AnonymousSchema_93(\n    val type: AnonymousSchema_94? = null,\n    val emailDomain: String? = null,\n    val eventTs: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_94",
+      "result": "enum class AnonymousSchema_94(val value: String) {\n    EMAIL_DOMAIN_CHANGED(\"email_domain_changed\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_97",
+      "result": "data class AnonymousSchema_97(\n    val type: AnonymousSchema_98? = null,\n    val subtype: AnonymousSchema_99? = null,\n    val names: List<String>? = null,\n    val eventTs: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_98",
+      "result": "enum class AnonymousSchema_98(val value: String) {\n    EMOJI_CHANGED(\"emoji_changed\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_99",
+      "result": "enum class AnonymousSchema_99(val value: String) {\n    REMOVE(\"remove\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_103",
+      "result": "data class AnonymousSchema_103(\n    val type: AnonymousSchema_104? = null,\n    val subtype: AnonymousSchema_105? = null,\n    val name: String? = null,\n    val value: String? = null,\n    val eventTs: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_104",
+      "result": "enum class AnonymousSchema_104(val value: String) {\n    EMOJI_CHANGED(\"emoji_changed\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_105",
+      "result": "enum class AnonymousSchema_105(val value: String) {\n    ADD(\"add\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_109",
+      "result": "data class AnonymousSchema_109(\n    val type: AnonymousSchema_110? = null,\n    val fileId: String? = null,\n    val file: AnonymousSchema_112? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_110",
+      "result": "enum class AnonymousSchema_110(val value: String) {\n    FILE_CHANGE(\"file_change\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_112",
+      "result": "data class AnonymousSchema_112(\n    val id: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_114",
+      "result": "data class AnonymousSchema_114(\n    val type: AnonymousSchema_115? = null,\n    val comment: Any? = null,\n    val fileId: String? = null,\n    val file: AnonymousSchema_118? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_115",
+      "result": "enum class AnonymousSchema_115(val value: String) {\n    FILE_COMMENT_ADDED(\"file_comment_added\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_118",
+      "result": "data class AnonymousSchema_118(\n    val id: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_120",
+      "result": "data class AnonymousSchema_120(\n    val type: AnonymousSchema_121? = null,\n    val comment: String? = null,\n    val fileId: String? = null,\n    val file: AnonymousSchema_124? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_121",
+      "result": "enum class AnonymousSchema_121(val value: String) {\n    FILE_COMMENT_DELETED(\"file_comment_deleted\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_124",
+      "result": "data class AnonymousSchema_124(\n    val id: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_126",
+      "result": "data class AnonymousSchema_126(\n    val type: AnonymousSchema_127? = null,\n    val comment: Any? = null,\n    val fileId: String? = null,\n    val file: AnonymousSchema_130? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_127",
+      "result": "enum class AnonymousSchema_127(val value: String) {\n    FILE_COMMENT_EDITED(\"file_comment_edited\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_130",
+      "result": "data class AnonymousSchema_130(\n    val id: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_132",
+      "result": "data class AnonymousSchema_132(\n    val type: AnonymousSchema_133? = null,\n    val fileId: String? = null,\n    val file: AnonymousSchema_135? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_133",
+      "result": "enum class AnonymousSchema_133(val value: String) {\n    FILE_CREATED(\"file_created\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_135",
+      "result": "data class AnonymousSchema_135(\n    val id: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_137",
+      "result": "data class AnonymousSchema_137(\n    val type: AnonymousSchema_138? = null,\n    val fileId: String? = null,\n    val eventTs: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_138",
+      "result": "enum class AnonymousSchema_138(val value: String) {\n    FILE_DELETED(\"file_deleted\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_141",
+      "result": "data class AnonymousSchema_141(\n    val type: AnonymousSchema_142? = null,\n    val fileId: String? = null,\n    val file: AnonymousSchema_144? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_142",
+      "result": "enum class AnonymousSchema_142(val value: String) {\n    FILE_PUBLIC(\"file_public\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_144",
+      "result": "data class AnonymousSchema_144(\n    val id: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_146",
+      "result": "data class AnonymousSchema_146(\n    val type: AnonymousSchema_147? = null,\n    val fileId: String? = null,\n    val file: AnonymousSchema_149? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_147",
+      "result": "enum class AnonymousSchema_147(val value: String) {\n    FILE_SHARED(\"file_shared\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_149",
+      "result": "data class AnonymousSchema_149(\n    val id: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_151",
+      "result": "data class AnonymousSchema_151(\n    val type: AnonymousSchema_152? = null,\n    val fileId: String? = null,\n    val file: AnonymousSchema_154? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_152",
+      "result": "enum class AnonymousSchema_152(val value: String) {\n    FILE_UNSHARED(\"file_unshared\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_154",
+      "result": "data class AnonymousSchema_154(\n    val id: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_156",
+      "result": "data class AnonymousSchema_156(\n    val type: AnonymousSchema_157? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_157",
+      "result": "enum class AnonymousSchema_157(val value: String) {\n    GOODBYE(\"goodbye\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_158",
+      "result": "data class AnonymousSchema_158(\n    val type: AnonymousSchema_159? = null,\n    val channel: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_159",
+      "result": "enum class AnonymousSchema_159(val value: String) {\n    GROUP_ARCHIVE(\"group_archive\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_161",
+      "result": "data class AnonymousSchema_161(\n    val type: AnonymousSchema_162? = null,\n    val user: String? = null,\n    val channel: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_162",
+      "result": "enum class AnonymousSchema_162(val value: String) {\n    GROUP_CLOSE(\"group_close\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_165",
+      "result": "data class AnonymousSchema_165(\n    val type: AnonymousSchema_166? = null,\n    val latest: String? = null,\n    val ts: String? = null,\n    val eventTs: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_166",
+      "result": "enum class AnonymousSchema_166(val value: String) {\n    GROUP_HISTORY_CHANGED(\"group_history_changed\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_170",
+      "result": "data class AnonymousSchema_170(\n    val type: AnonymousSchema_171? = null,\n    val channel: AnonymousSchema_172? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_171",
+      "result": "enum class AnonymousSchema_171(val value: String) {\n    GROUP_JOINED(\"group_joined\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_172",
+      "result": "data class AnonymousSchema_172(\n    val id: String? = null,\n    val name: String? = null,\n    val created: Double? = null,\n    val creator: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_177",
+      "result": "data class AnonymousSchema_177(\n    val type: AnonymousSchema_178? = null,\n    val channel: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_178",
+      "result": "enum class AnonymousSchema_178(val value: String) {\n    GROUP_LEFT(\"group_left\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_180",
+      "result": "data class AnonymousSchema_180(\n    val type: AnonymousSchema_181? = null,\n    val channel: String? = null,\n    val ts: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_181",
+      "result": "enum class AnonymousSchema_181(val value: String) {\n    GROUP_MARKED(\"group_marked\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_184",
+      "result": "data class AnonymousSchema_184(\n    val type: AnonymousSchema_185? = null,\n    val user: String? = null,\n    val channel: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_185",
+      "result": "enum class AnonymousSchema_185(val value: String) {\n    GROUP_OPEN(\"group_open\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_188",
+      "result": "data class AnonymousSchema_188(\n    val type: AnonymousSchema_189? = null,\n    val channel: AnonymousSchema_190? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_189",
+      "result": "enum class AnonymousSchema_189(val value: String) {\n    GROUP_RENAME(\"group_rename\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_190",
+      "result": "data class AnonymousSchema_190(\n    val id: String? = null,\n    val name: String? = null,\n    val created: Double? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_194",
+      "result": "data class AnonymousSchema_194(\n    val type: AnonymousSchema_195? = null,\n    val channel: String? = null,\n    val user: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_195",
+      "result": "enum class AnonymousSchema_195(val value: String) {\n    GROUP_UNARCHIVE(\"group_unarchive\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_198",
+      "result": "data class AnonymousSchema_198(\n    val type: AnonymousSchema_199? = null,\n    val channel: String? = null,\n    val user: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_199",
+      "result": "enum class AnonymousSchema_199(val value: String) {\n    IM_CLOSE(\"im_close\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_202",
+      "result": "data class AnonymousSchema_202(\n    val type: AnonymousSchema_203? = null,\n    val channel: AnonymousSchema_204? = null,\n    val user: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_203",
+      "result": "enum class AnonymousSchema_203(val value: String) {\n    IM_CREATED(\"im_created\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_204",
+      "result": "data class AnonymousSchema_204(\n    val id: String? = null,\n    val name: String? = null,\n    val created: Double? = null,\n    val creator: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_210",
+      "result": "data class AnonymousSchema_210(\n    val type: AnonymousSchema_211? = null,\n    val channel: String? = null,\n    val ts: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_211",
+      "result": "enum class AnonymousSchema_211(val value: String) {\n    IM_MARKED(\"im_marked\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_214",
+      "result": "data class AnonymousSchema_214(\n    val type: AnonymousSchema_215? = null,\n    val channel: String? = null,\n    val user: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_215",
+      "result": "enum class AnonymousSchema_215(val value: String) {\n    IM_OPEN(\"im_open\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_218",
+      "result": "data class AnonymousSchema_218(\n    val type: AnonymousSchema_219? = null,\n    val presence: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_219",
+      "result": "enum class AnonymousSchema_219(val value: String) {\n    MANUAL_PRESENCE_CHANGE(\"manual_presence_change\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_221",
+      "result": "data class AnonymousSchema_221(\n    val type: AnonymousSchema_222? = null,\n    val user: String? = null,\n    val channel: String? = null,\n    val channelType: AnonymousSchema_225? = null,\n    val team: String? = null,\n    val inviter: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_222",
+      "result": "enum class AnonymousSchema_222(val value: String) {\n    MEMBER_JOINED_CHANNEL(\"member_joined_channel\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_225",
+      "result": "enum class AnonymousSchema_225(val value: String) {\n    C(\"C\"), \n    G(\"G\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_228",
+      "result": "data class AnonymousSchema_228(\n    val type: AnonymousSchema_229? = null,\n    val user: String? = null,\n    val channel: String? = null,\n    val text: String? = null,\n    val ts: String? = null,\n    val attachments: List<Attachment>? = null,\n    val edited: AnonymousSchema_254? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_229",
+      "result": "enum class AnonymousSchema_229(val value: String) {\n    MESSAGE(\"message\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Attachment",
+      "result": "data class Attachment(\n    val fallback: String? = null,\n    val color: String? = null,\n    val pretext: String? = null,\n    val authorName: String? = null,\n    val authorLink: String? = null,\n    val authorIcon: String? = null,\n    val title: String? = null,\n    val titleLink: String? = null,\n    val text: String? = null,\n    val fields: List<AnonymousSchema_245>? = null,\n    val imageUrl: String? = null,\n    val thumbUrl: String? = null,\n    val footer: String? = null,\n    val footerIcon: String? = null,\n    val ts: Double? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_245",
+      "result": "data class AnonymousSchema_245(\n    val title: String? = null,\n    val value: String? = null,\n    val short: Boolean? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_254",
+      "result": "data class AnonymousSchema_254(\n    val user: String? = null,\n    val ts: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    }
+  ]
+}

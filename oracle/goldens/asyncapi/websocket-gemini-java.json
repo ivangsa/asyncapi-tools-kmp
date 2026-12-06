@@ -1,0 +1,47 @@
+{
+  "case": "asyncapi/websocket-gemini-java.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Market",
+      "result": "/**\n * Market represents a union of types: Heartbeat, Update\n */\npublic interface Market {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "public class Heartbeat implements Market {\n  private final String type = \"heartbeat\";\n  private int socketSequence;\n  private Map<String, Object> additionalProperties;\n\n  public String getType() { return this.type; }\n\n  public int getSocketSequence() { return this.socketSequence; }\n  public void setSocketSequence(int socketSequence) { this.socketSequence = socketSequence; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Update",
+      "result": "public class Update implements Market {\n  private final String type = \"heartbeat\";\n  private final String eventId = \"heartbeat\";\n  private AnonymousSchema_5[] events;\n  private final String timestamp = \"heartbeat\";\n  private final String timestampms = \"heartbeat\";\n  private int socketSequence;\n  private Map<String, Object> additionalProperties;\n\n  public String getType() { return this.type; }\n\n  public String getEventId() { return this.eventId; }\n\n  public AnonymousSchema_5[] getEvents() { return this.events; }\n  public void setEvents(AnonymousSchema_5[] events) { this.events = events; }\n\n  public String getTimestamp() { return this.timestamp; }\n\n  public String getTimestampms() { return this.timestampms; }\n\n  public int getSocketSequence() { return this.socketSequence; }\n  public void setSocketSequence(int socketSequence) { this.socketSequence = socketSequence; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_5",
+      "result": "public class AnonymousSchema_5 {\n  private AnonymousSchema_6 type;\n  private Double price;\n  private AnonymousSchema_8 side;\n  private AnonymousSchema_9 reason;\n  private Double remaining;\n  private Double delta;\n\n  public AnonymousSchema_6 getType() { return this.type; }\n  public void setType(AnonymousSchema_6 type) { this.type = type; }\n\n  public Double getPrice() { return this.price; }\n  public void setPrice(Double price) { this.price = price; }\n\n  public AnonymousSchema_8 getSide() { return this.side; }\n  public void setSide(AnonymousSchema_8 side) { this.side = side; }\n\n  public AnonymousSchema_9 getReason() { return this.reason; }\n  public void setReason(AnonymousSchema_9 reason) { this.reason = reason; }\n\n  public Double getRemaining() { return this.remaining; }\n  public void setRemaining(Double remaining) { this.remaining = remaining; }\n\n  public Double getDelta() { return this.delta; }\n  public void setDelta(Double delta) { this.delta = delta; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_6",
+      "result": "public enum AnonymousSchema_6 {\n  TRADE((String)\"trade\"), CHANGE((String)\"change\"), AUCTION_COMMA_BLOCK_TRADE((String)\"auction, block_trade\");\n\n  private final String value;\n\n  AnonymousSchema_6(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_6 fromValue(String value) {\n    for (AnonymousSchema_6 e : AnonymousSchema_6.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "public enum AnonymousSchema_8 {\n  BID((String)\"bid\"), SIDE((String)\"side\");\n\n  private final String value;\n\n  AnonymousSchema_8(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_8 fromValue(String value) {\n    for (AnonymousSchema_8 e : AnonymousSchema_8.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_9",
+      "result": "public enum AnonymousSchema_9 {\n  PLACE((String)\"place\"), TRADE((String)\"trade\"), CANCEL((String)\"cancel\"), INITIAL((String)\"initial\");\n\n  private final String value;\n\n  AnonymousSchema_9(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_9 fromValue(String value) {\n    for (AnonymousSchema_9 e : AnonymousSchema_9.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    }
+  ]
+}

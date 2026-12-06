@@ -11,13 +11,15 @@
 //   "generatorOptions": { ...JSON-serializable generator options... },
 //   "presets": [ { "name": "TS_COMMON_PRESET", "options": { ... } } ],   // built-in presets by export name
 //   "input": { ...inline document... }  |  "inputFile": "path relative to repo root (json/yaml)",
-//   "completeModelOptions": { ... },                                   // optional: generateCompleteModels(input, these) instead of generate(input)
-//   "rewrittenVersion": false                                          // D12: asyncapi 3.N -> 3.0.0
+//   "inputUri": false,                    // with inputFile: pass `file://<abs path>` (upstream file-URI input; resolves relative $refs)
+//   "rewrittenVersion": false,                                         // D12: asyncapi 3.N -> 3.0.0
+//   "completeModels": { ...options }      // optional: generateCompleteModels(input, options) instead of generate(input)
 // }
+// generatorOptions is passed as-is, so it also carries processorOptions (e.g. {"processorOptions":{"interpreter":{...}}}).
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative, resolve } from 'node:path';
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '..');
@@ -44,6 +46,7 @@ function listCases(dir) {
 function loadInput(c) {
   if (c.input !== undefined) return c.input;
   const p = join(repo, c.inputFile);
+  if (c.inputUri) return pathToFileURL(p).href;
   const text = readFileSync(p, 'utf8');
   let input = /\.ya?ml$/.test(p) ? text : JSON.parse(text);
   if (c.rewrittenVersion) {
@@ -69,9 +72,8 @@ for (const casePath of listCases(casesDir).sort()) {
     return p.options ? { preset, options: p.options } : preset;
   });
   const generator = new Gen({ ...(c.generatorOptions ?? {}), presets });
-  const models = c.completeModelOptions !== undefined
-    ? await generator.generateCompleteModels(loadInput(c), c.completeModelOptions)
-    : await generator.generate(loadInput(c));
+  const input = loadInput(c);
+  const models = c.completeModels ? await generator.generateCompleteModels(input, c.completeModels) : await generator.generate(input);
   const golden = {
     case: rel,
     modelina: PIN,

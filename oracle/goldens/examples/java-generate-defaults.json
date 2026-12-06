@@ -1,0 +1,14 @@
+{
+  "case": "examples/java-generate-defaults.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "public class Root {\n  private UUID id = UUID.fromString(\"123e4567-e89b-12d3-a456-426614174000\");\n  private String gender = \"male\";\n  private Integer age = 18;\n  private Double height = 1.75;\n  private Boolean isEmployed = true;\n  private LocalDate birthdate = LocalDate.parse(\"2000-01-01\");\n  private java.time.OffsetDateTime creationTime = java.time.OffsetDateTime.parse(\"2023-10-01T12:00:00Z\");\n\n  public UUID getId() { return this.id; }\n  public void setId(UUID id) { this.id = id; }\n\n  public String getGender() { return this.gender; }\n  public void setGender(String gender) { this.gender = gender; }\n\n  public Integer getAge() { return this.age; }\n  public void setAge(Integer age) { this.age = age; }\n\n  public Double getHeight() { return this.height; }\n  public void setHeight(Double height) { this.height = height; }\n\n  public Boolean getIsEmployed() { return this.isEmployed; }\n  public void setIsEmployed(Boolean isEmployed) { this.isEmployed = isEmployed; }\n\n  public LocalDate getBirthdate() { return this.birthdate; }\n  public void setBirthdate(LocalDate birthdate) { this.birthdate = birthdate; }\n\n  public java.time.OffsetDateTime getCreationTime() { return this.creationTime; }\n  public void setCreationTime(java.time.OffsetDateTime creationTime) { this.creationTime = creationTime; }\n}",
+      "dependencies": [
+        "import java.time.LocalDate;",
+        "import java.util.UUID;"
+      ]
+    }
+  ]
+}

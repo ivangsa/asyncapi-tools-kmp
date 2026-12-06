@@ -1,0 +1,96 @@
+{
+  "case": "asyncapi/kraken-websocket-request-reply-message-filter-in-reply-kotlin.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Pong",
+      "result": "data class Pong(\n    val event: String? = null,\n    val reqid: Int? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Ping",
+      "result": "data class Ping(\n    val event: String,\n    val reqid: Int? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "data class Heartbeat(\n    val event: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "SystemStatus",
+      "result": "data class SystemStatus(\n    val event: String? = null,\n    val connectionId: Int? = null,\n    val status: Status? = null,\n    val version: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "enum class Status(val value: String) {\n    ONLINE(\"online\"), \n    MAINTENANCE(\"maintenance\"), \n    CANCEL_ONLY(\"cancel_only\"), \n    LIMIT_ONLY(\"limit_only\"), \n    POST_ONLY(\"post_only\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "SubscriptionStatusError",
+      "result": "data class SubscriptionStatusError(\n    val errorMessage: String,\n    val event: String,\n    val reqid: Int? = null,\n    val pair: List<String>? = null,\n    val status: Status? = null,\n    val subscription: AnonymousSchema_10? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_10",
+      "result": "data class AnonymousSchema_10(\n    val depth: Depth? = null,\n    val interval: Interval? = null,\n    val maxratecount: Int? = null,\n    val name: Name,\n    val token: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Depth",
+      "result": "enum class Depth(val value: Int) {\n    NUMBER_10(10), \n    NUMBER_25(25), \n    NUMBER_100(100), \n    NUMBER_500(500), \n    NUMBER_1000(1000);\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Interval",
+      "result": "enum class Interval(val value: Int) {\n    NUMBER_1(1), \n    NUMBER_5(5), \n    NUMBER_15(15), \n    NUMBER_30(30), \n    NUMBER_60(60), \n    NUMBER_240(240), \n    NUMBER_1440(1440), \n    NUMBER_10080(10080), \n    NUMBER_21600(21600);\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Name",
+      "result": "enum class Name(val value: String) {\n    BOOK(\"book\"), \n    OHLC(\"ohlc\"), \n    OPEN_ORDERS(\"openOrders\"), \n    OWN_TRADES(\"ownTrades\"), \n    SPREAD(\"spread\"), \n    TICKER(\"ticker\"), \n    TRADE(\"trade\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "SubscriptionStatusSuccess",
+      "result": "data class SubscriptionStatusSuccess(\n    val channelId: String,\n    val channelName: String,\n    val event: String,\n    val reqid: Int? = null,\n    val pair: List<String>? = null,\n    val status: Status? = null,\n    val subscription: AnonymousSchema_10? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_16",
+      "result": "data class AnonymousSchema_16(\n    val event: String,\n    val reqid: Int? = null,\n    val data: Map<String, Any>? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Subscribe",
+      "result": "data class Subscribe(\n    val event: String,\n    val reqid: Int? = null,\n    val pair: List<String>? = null,\n    val subscription: AnonymousSchema_13? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_13",
+      "result": "data class AnonymousSchema_13(\n    val depth: Depth? = null,\n    val interval: Interval? = null,\n    val name: Name,\n    val ratecounter: Boolean? = null,\n    val snapshot: Boolean? = null,\n    val token: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Unsubscribe",
+      "result": "data class Unsubscribe(\n    val event: String,\n    val reqid: Int? = null,\n    val pair: List<String>? = null,\n    val subscription: AnonymousSchema_15? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "data class AnonymousSchema_15(\n    val depth: Depth? = null,\n    val interval: Interval? = null,\n    val name: Name,\n    val token: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    }
+  ]
+}

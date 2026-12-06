@@ -1,0 +1,14 @@
+{
+  "case": "asyncapi/social-media-notification-service-python.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "CommentLikedPayload",
+      "result": "class CommentLikedPayload: \n  def __init__(self, input: Dict):\n    if 'comment_id' in input:\n      self._comment_id: str = input['comment_id']\n\n  @property\n  def comment_id(self) -> str:\n    return self._comment_id\n  @comment_id.setter\n  def comment_id(self, comment_id: str):\n    self._comment_id = comment_id\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Dict"
+      ]
+    }
+  ]
+}

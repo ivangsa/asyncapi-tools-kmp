@@ -1,0 +1,29 @@
+{
+  "description": "Upstream example csharp-generate-required-properties",
+  "generator": "csharp",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "requiredBoolean": {
+        "type": "boolean"
+      },
+      "notRequiredBoolean": {
+        "type": "boolean"
+      },
+      "requiredString": {
+        "type": "string"
+      },
+      "notRequiredString": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "requiredBoolean",
+      "requiredString"
+    ]
+  }
+}

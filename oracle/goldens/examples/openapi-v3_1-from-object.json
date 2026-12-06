@@ -1,0 +1,16 @@
+{
+  "case": "examples/openapi-v3_1-from-object.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "TestPost_200ApplicationJson",
+      "result": "class TestPost_200ApplicationJson {\n  private _email?: string;\n\n  constructor(input: {\n    email?: string,\n  }) {\n    this._email = input.email;\n  }\n\n  get email(): string | undefined { return this._email; }\n  set email(email: string | undefined) { this._email = email; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "TestPostMultipartFormMinusData",
+      "result": "class TestPostMultipartFormMinusData {\n  private _id?: string;\n  private _address?: Map<string, any>;\n  private _profileImage?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    address?: Map<string, any>,\n    profileImage?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._address = input.address;\n    this._profileImage = input.profileImage;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get address(): Map<string, any> | undefined { return this._address; }\n  set address(address: Map<string, any> | undefined) { this._address = address; }\n\n  get profileImage(): string | undefined { return this._profileImage; }\n  set profileImage(profileImage: string | undefined) { this._profileImage = profileImage; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

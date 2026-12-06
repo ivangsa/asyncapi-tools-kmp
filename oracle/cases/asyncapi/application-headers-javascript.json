@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example application-headers -> javascript (default options)",
+  "generator": "javascript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/application-headers.yml"
+}

@@ -1,0 +1,41 @@
+{
+  "case": "asyncapi/websocket-gemini-php.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "final class Heartbeat\n{\n  private string $type;\n  private int $socketSequence;\n  private mixed $additionalProperties;\n\n  public function getType(): string { return $this->type; }\n  public function setType(string $type): void { $this->type = $type; }\n\n  public function getSocketSequence(): int { return $this->socketSequence; }\n  public function setSocketSequence(int $socketSequence): void { $this->socketSequence = $socketSequence; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Update",
+      "result": "final class Update\n{\n  private string $type;\n  private string $eventId;\n  private array $events;\n  private string $timestamp;\n  private string $timestampms;\n  private int $socketSequence;\n  private mixed $additionalProperties;\n\n  public function getType(): string { return $this->type; }\n  public function setType(string $type): void { $this->type = $type; }\n\n  public function getEventId(): string { return $this->eventId; }\n  public function setEventId(string $eventId): void { $this->eventId = $eventId; }\n\n  public function getEvents(): array { return $this->events; }\n  public function setEvents(array $events): void { $this->events = $events; }\n\n  public function getTimestamp(): string { return $this->timestamp; }\n  public function setTimestamp(string $timestamp): void { $this->timestamp = $timestamp; }\n\n  public function getTimestampms(): string { return $this->timestampms; }\n  public function setTimestampms(string $timestampms): void { $this->timestampms = $timestampms; }\n\n  public function getSocketSequence(): int { return $this->socketSequence; }\n  public function setSocketSequence(int $socketSequence): void { $this->socketSequence = $socketSequence; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_5",
+      "result": "final class AnonymousSchema_5\n{\n  private ?AnonymousSchema_6 $type;\n  private ?float $price;\n  private ?AnonymousSchema_8 $side;\n  private ?AnonymousSchema_9 $reason;\n  private ?float $remaining;\n  private ?float $delta;\n\n  public function getType(): ?AnonymousSchema_6 { return $this->type; }\n  public function setType(?AnonymousSchema_6 $type): void { $this->type = $type; }\n\n  public function getPrice(): ?float { return $this->price; }\n  public function setPrice(?float $price): void { $this->price = $price; }\n\n  public function getSide(): ?AnonymousSchema_8 { return $this->side; }\n  public function setSide(?AnonymousSchema_8 $side): void { $this->side = $side; }\n\n  public function getReason(): ?AnonymousSchema_9 { return $this->reason; }\n  public function setReason(?AnonymousSchema_9 $reason): void { $this->reason = $reason; }\n\n  public function getRemaining(): ?float { return $this->remaining; }\n  public function setRemaining(?float $remaining): void { $this->remaining = $remaining; }\n\n  public function getDelta(): ?float { return $this->delta; }\n  public function setDelta(?float $delta): void { $this->delta = $delta; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_6",
+      "result": "enum AnonymousSchema_6\n{\n  case TRADE;\n  case CHANGE;\n  case AUCTION_COMMA_BLOCK_TRADE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "enum AnonymousSchema_8\n{\n  case BID;\n  case SIDE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_9",
+      "result": "enum AnonymousSchema_9\n{\n  case PLACE;\n  case TRADE;\n  case CANCEL;\n  case INITIAL;\n}\n",
+      "dependencies": []
+    }
+  ]
+}

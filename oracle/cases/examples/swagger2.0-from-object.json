@@ -1,0 +1,51 @@
+{
+  "description": "Upstream example swagger2.0-from-object",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "swagger": "2.0",
+    "info": {
+      "version": "0.1",
+      "title": "Simple basic api"
+    },
+    "paths": {
+      "/test": {
+        "post": {
+          "parameters": [
+            {
+              "in": "body",
+              "schema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                }
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "successful operation",
+              "schema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

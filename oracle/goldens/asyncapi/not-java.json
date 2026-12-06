@@ -1,0 +1,13 @@
+{
+  "case": "asyncapi/not-java.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "TestSchema",
+      "result": "public class TestSchema {\n  private Object key;\n  private Map<String, Object> additionalProperties;\n\n  public Object getKey() { return this.key; }\n  public void setKey(Object key) { this.key = key; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

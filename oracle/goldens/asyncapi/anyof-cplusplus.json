@@ -1,0 +1,31 @@
+{
+  "case": "asyncapi/anyof-cplusplus.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "object_with_key",
+      "result": "struct object_with_key {\n  std::optional<std::string> key;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "object_with_key2",
+      "result": "struct object_with_key2 {\n  std::optional<std::string> key2;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    }
+  ]
+}

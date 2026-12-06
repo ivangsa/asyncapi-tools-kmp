@@ -1,6 +1,7 @@
 #!/usr/bin/env sh
 # Fetch pinned upstream sources (read-only porting reference) into .upstream/ (gitignored).
 # Pins = what Modelina f8e205b actually runs (its package-lock.json), so the oracle matches.
+# spec v3.0.0: AsyncAPI 3.0 examples for the oracle corpus (D11 layer 3).
 set -eu
 cd "$(dirname "$0")/../.."
 fetch() { # name repo ref
@@ -14,3 +15,4 @@ fetch modelina              https://github.com/asyncapi/modelina.git            
 fetch parser-js             https://github.com/asyncapi/parser-js.git             @asyncapi/parser@3.6.0
 fetch avro-schema-parser    https://github.com/asyncapi/avro-schema-parser.git    v3.0.24
 fetch openapi-schema-parser https://github.com/asyncapi/openapi-schema-parser.git v3.0.24
+fetch spec                  https://github.com/asyncapi/spec.git                  v3.0.0

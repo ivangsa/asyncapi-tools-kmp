@@ -1,0 +1,13 @@
+{
+  "case": "asyncapi/mercure-java.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_2",
+      "result": "public class AnonymousSchema_2 {\n  private String atId;\n  private String atType;\n  private String name;\n  private String isbn;\n  private String reservedAbstract;\n  private Map<String, Object> additionalProperties;\n\n  public String getAtId() { return this.atId; }\n  public void setAtId(String atId) { this.atId = atId; }\n\n  public String getAtType() { return this.atType; }\n  public void setAtType(String atType) { this.atType = atType; }\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public String getIsbn() { return this.isbn; }\n  public void setIsbn(String isbn) { this.isbn = isbn; }\n\n  public String getReservedAbstract() { return this.reservedAbstract; }\n  public void setReservedAbstract(String reservedAbstract) { this.reservedAbstract = reservedAbstract; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

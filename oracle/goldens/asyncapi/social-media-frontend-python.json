@@ -1,0 +1,22 @@
+{
+  "case": "asyncapi/social-media-frontend-python.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "LikeCommentPayload",
+      "result": "class LikeCommentPayload: \n  def __init__(self, input: Dict):\n    if 'comment_id' in input:\n      self._comment_id: str = input['comment_id']\n    if 'liked_by' in input:\n      self._liked_by: str = input['liked_by']\n\n  @property\n  def comment_id(self) -> str:\n    return self._comment_id\n  @comment_id.setter\n  def comment_id(self, comment_id: str):\n    self._comment_id = comment_id\n\n  @property\n  def liked_by(self) -> str:\n    return self._liked_by\n  @liked_by.setter\n  def liked_by(self, liked_by: str):\n    self._liked_by = liked_by\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Dict"
+      ]
+    },
+    {
+      "modelName": "UpdateCommentLikesPayload",
+      "result": "class UpdateCommentLikesPayload: \n  def __init__(self, input: Dict):\n    if 'comment_id' in input:\n      self._comment_id: str = input['comment_id']\n    if 'like_count' in input:\n      self._like_count: int = input['like_count']\n\n  @property\n  def comment_id(self) -> str:\n    return self._comment_id\n  @comment_id.setter\n  def comment_id(self, comment_id: str):\n    self._comment_id = comment_id\n\n  @property\n  def like_count(self) -> int:\n    return self._like_count\n  @like_count.setter\n  def like_count(self, like_count: int):\n    self._like_count = like_count\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Dict"
+      ]
+    }
+  ]
+}

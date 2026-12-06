@@ -1,0 +1,21 @@
+{
+  "case": "examples/generate-scala-models.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "case class Root(\n  email: Option[String],\n  cache: Option[Int],\n  website: Option[Website],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Website",
+      "result": "case class Website(\n  domain: Option[String],\n  protocol: Option[WebsiteProtocol.Value],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "WebsiteProtocol",
+      "result": "object WebsiteProtocol extends Enumeration {\n  type WebsiteProtocol = Value\n\n  val Http: WebsiteProtocol.Value = Value(\"HTTP\")\n  val Https: WebsiteProtocol.Value = Value(\"HTTPS\")\n}",
+      "dependencies": []
+    }
+  ]
+}

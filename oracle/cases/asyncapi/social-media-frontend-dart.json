@@ -1,0 +1,8 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example social-media/frontend (multi-file, relative $refs via file URI) -> dart (default options)",
+  "generator": "dart",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/social-media/frontend/asyncapi.yaml",
+  "inputUri": true
+}

@@ -6,7 +6,7 @@
   },
   "presets": [],
   "inputFile": "oracle/inputs/jsonschema/pets.json",
-  "completeModelOptions": {
+  "completeModels": {
     "exportType": "default"
   }
 }

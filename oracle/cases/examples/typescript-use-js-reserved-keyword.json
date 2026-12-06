@@ -1,0 +1,18 @@
+{
+  "description": "Upstream example typescript-use-js-reserved-keyword",
+  "generator": "typescript",
+  "generatorOptions": {
+    "useJavascriptReservedKeywords": true
+  },
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "location": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "case": "asyncapi/operation-security-kotlin.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_4",
+      "result": "data class AnonymousSchema_4(\n    val metadata: MetaData? = null,\n    val notification: Notification? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "MetaData",
+      "result": "data class MetaData(\n    val topic: String? = null,\n    val schemaVersion: String? = null,\n    val deprecated: Boolean? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Notification",
+      "result": "data class Notification(\n    val notificationId: String? = null,\n    val eventDate: String? = null,\n    val publishDate: String? = null,\n    val publishAttemptCount: Int? = null,\n    val data: AuthorizationRevocationData? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AuthorizationRevocationData",
+      "result": "data class AuthorizationRevocationData(\n    val username: String? = null,\n    val userId: String? = null,\n    val eiasToken: String? = null,\n    val revokeReason: AnonymousSchema_15? = null,\n    val revocationDate: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "enum class AnonymousSchema_15(val value: String) {\n    REVOKED_BY_APP(\"REVOKED_BY_APP\"), \n    REVOKED_BY_USER(\"REVOKED_BY_USER\"), \n    REVOKED_BY_ADMIN(\"REVOKED_BY_ADMIN\"), \n    PASSWORD_CHANGE(\"PASSWORD_CHANGE\");\n}",
+      "dependencies": []
+    }
+  ]
+}

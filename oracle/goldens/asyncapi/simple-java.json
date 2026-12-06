@@ -1,0 +1,13 @@
+{
+  "case": "asyncapi/simple-java.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_1",
+      "result": "public class AnonymousSchema_1 {\n  private String displayName;\n  private String email;\n  private Map<String, Object> additionalProperties;\n\n  public String getDisplayName() { return this.displayName; }\n  public void setDisplayName(String displayName) { this.displayName = displayName; }\n\n  public String getEmail() { return this.email; }\n  public void setEmail(String email) { this.email = email; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

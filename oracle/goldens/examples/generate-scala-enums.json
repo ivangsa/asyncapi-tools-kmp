@@ -1,0 +1,11 @@
+{
+  "case": "examples/generate-scala-enums.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Protocol",
+      "result": "object Protocol extends Enumeration {\n  type Protocol = Value\n\n  val Http: Protocol.Value = Value(\"HTTP\")\n  val Number_1: Protocol.Value = Value(1)\n  val Https: Protocol.Value = Value(\"HTTPS\")\n  val ReservedTrue: Protocol.Value = Value(\"true\")\n}",
+      "dependencies": []
+    }
+  ]
+}

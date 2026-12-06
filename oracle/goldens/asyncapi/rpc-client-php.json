@@ -1,0 +1,16 @@
+{
+  "case": "asyncapi/rpc-client-php.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_2",
+      "result": "final class AnonymousSchema_2\n{\n  private ?float $result;\n  private mixed $additionalProperties;\n\n  public function getResult(): ?float { return $this->result; }\n  public function setResult(?float $result): void { $this->result = $result; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_4",
+      "result": "final class AnonymousSchema_4\n{\n  private ?array $numbers;\n  private mixed $additionalProperties;\n\n  public function getNumbers(): ?array { return $this->numbers; }\n  public function setNumbers(?array $numbers): void { $this->numbers = $numbers; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

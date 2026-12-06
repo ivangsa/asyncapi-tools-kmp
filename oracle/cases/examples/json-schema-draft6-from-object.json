@@ -1,0 +1,17 @@
+{
+  "description": "Upstream example json-schema-draft6-from-object",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email"
+      }
+    }
+  }
+}

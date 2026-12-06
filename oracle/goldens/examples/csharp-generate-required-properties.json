@@ -1,0 +1,11 @@
+{
+  "case": "examples/csharp-generate-required-properties.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "public partial class Root\n{\n  private bool requiredBoolean;\n  private bool? notRequiredBoolean;\n  private string requiredString;\n  private string? notRequiredString;\n\n  public bool RequiredBoolean \n  {\n    get { return requiredBoolean; }\n    set { this.requiredBoolean = value; }\n  }\n\n  public bool? NotRequiredBoolean \n  {\n    get { return notRequiredBoolean; }\n    set { this.notRequiredBoolean = value; }\n  }\n\n  public string RequiredString \n  {\n    get { return requiredString; }\n    set { this.requiredString = value; }\n  }\n\n  public string? NotRequiredString \n  {\n    get { return notRequiredString; }\n    set { this.notRequiredString = value; }\n  }\n}",
+      "dependencies": []
+    }
+  ]
+}

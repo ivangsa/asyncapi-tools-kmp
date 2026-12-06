@@ -1,0 +1,746 @@
+{
+  "case": "asyncapi/slack-rtm-java.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "/**\n * Root represents a union of types: AnonymousSchema_6, AnonymousSchema_8, AnonymousSchema_13, AnonymousSchema_15, AnonymousSchema_23, AnonymousSchema_31, AnonymousSchema_35, AnonymousSchema_42, AnonymousSchema_45, AnonymousSchema_50, AnonymousSchema_57, AnonymousSchema_60, AnonymousSchema_64, AnonymousSchema_70, AnonymousSchema_74, AnonymousSchema_77, AnonymousSchema_86, AnonymousSchema_93, AnonymousSchema_97, AnonymousSchema_103, AnonymousSchema_109, AnonymousSchema_114, AnonymousSchema_120, AnonymousSchema_126, AnonymousSchema_132, AnonymousSchema_137, AnonymousSchema_141, AnonymousSchema_146, AnonymousSchema_151, AnonymousSchema_156, AnonymousSchema_158, AnonymousSchema_161, AnonymousSchema_165, AnonymousSchema_170, AnonymousSchema_177, AnonymousSchema_180, AnonymousSchema_184, AnonymousSchema_188, AnonymousSchema_194, AnonymousSchema_198, AnonymousSchema_202, AnonymousSchema_210, AnonymousSchema_214, AnonymousSchema_218, AnonymousSchema_221, AnonymousSchema_228\n */\npublic interface Root {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_1",
+      "result": "public class AnonymousSchema_1 {\n  private Double id;\n  private AnonymousSchema_3 type;\n  private String channel;\n  private String text;\n  private Map<String, Object> additionalProperties;\n\n  public Double getId() { return this.id; }\n  public void setId(Double id) { this.id = id; }\n\n  public AnonymousSchema_3 getType() { return this.type; }\n  public void setType(AnonymousSchema_3 type) { this.type = type; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public String getText() { return this.text; }\n  public void setText(String text) { this.text = text; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_3",
+      "result": "public enum AnonymousSchema_3 {\n  MESSAGE((String)\"message\");\n\n  private final String value;\n\n  AnonymousSchema_3(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_3 fromValue(String value) {\n    for (AnonymousSchema_3 e : AnonymousSchema_3.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_6",
+      "result": "public class AnonymousSchema_6 implements Root {\n  private AnonymousSchema_7 type;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_7 getType() { return this.type; }\n  public void setType(AnonymousSchema_7 type) { this.type = type; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_7",
+      "result": "public enum AnonymousSchema_7 {\n  HELLO((String)\"hello\");\n\n  private final String value;\n\n  AnonymousSchema_7(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_7 fromValue(String value) {\n    for (AnonymousSchema_7 e : AnonymousSchema_7.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "public class AnonymousSchema_8 implements Root {\n  private AnonymousSchema_9 type;\n  private AnonymousSchema_10 error;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_9 getType() { return this.type; }\n  public void setType(AnonymousSchema_9 type) { this.type = type; }\n\n  public AnonymousSchema_10 getError() { return this.error; }\n  public void setError(AnonymousSchema_10 error) { this.error = error; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_9",
+      "result": "public enum AnonymousSchema_9 {\n  ERROR((String)\"error\");\n\n  private final String value;\n\n  AnonymousSchema_9(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_9 fromValue(String value) {\n    for (AnonymousSchema_9 e : AnonymousSchema_9.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_10",
+      "result": "public class AnonymousSchema_10 {\n  private Double code;\n  private String msg;\n  private Map<String, Object> additionalProperties;\n\n  public Double getCode() { return this.code; }\n  public void setCode(Double code) { this.code = code; }\n\n  public String getMsg() { return this.msg; }\n  public void setMsg(String msg) { this.msg = msg; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_13",
+      "result": "public class AnonymousSchema_13 implements Root {\n  private AnonymousSchema_14 type;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_14 getType() { return this.type; }\n  public void setType(AnonymousSchema_14 type) { this.type = type; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_14",
+      "result": "public enum AnonymousSchema_14 {\n  ACCOUNTS_CHANGED((String)\"accounts_changed\");\n\n  private final String value;\n\n  AnonymousSchema_14(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_14 fromValue(String value) {\n    for (AnonymousSchema_14 e : AnonymousSchema_14.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "public class AnonymousSchema_15 implements Root {\n  private AnonymousSchema_16 type;\n  private AnonymousSchema_17 bot;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_16 getType() { return this.type; }\n  public void setType(AnonymousSchema_16 type) { this.type = type; }\n\n  public AnonymousSchema_17 getBot() { return this.bot; }\n  public void setBot(AnonymousSchema_17 bot) { this.bot = bot; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_16",
+      "result": "public enum AnonymousSchema_16 {\n  BOT_ADDED((String)\"bot_added\");\n\n  private final String value;\n\n  AnonymousSchema_16(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_16 fromValue(String value) {\n    for (AnonymousSchema_16 e : AnonymousSchema_16.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_17",
+      "result": "public class AnonymousSchema_17 {\n  private String id;\n  private String appId;\n  private String name;\n  private Map<String, String> icons;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public String getAppId() { return this.appId; }\n  public void setAppId(String appId) { this.appId = appId; }\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public Map<String, String> getIcons() { return this.icons; }\n  public void setIcons(Map<String, String> icons) { this.icons = icons; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_23",
+      "result": "public class AnonymousSchema_23 implements Root {\n  private AnonymousSchema_24 type;\n  private AnonymousSchema_25 bot;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_24 getType() { return this.type; }\n  public void setType(AnonymousSchema_24 type) { this.type = type; }\n\n  public AnonymousSchema_25 getBot() { return this.bot; }\n  public void setBot(AnonymousSchema_25 bot) { this.bot = bot; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_24",
+      "result": "public enum AnonymousSchema_24 {\n  BOT_ADDED((String)\"bot_added\");\n\n  private final String value;\n\n  AnonymousSchema_24(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_24 fromValue(String value) {\n    for (AnonymousSchema_24 e : AnonymousSchema_24.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_25",
+      "result": "public class AnonymousSchema_25 {\n  private String id;\n  private String appId;\n  private String name;\n  private Map<String, String> icons;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public String getAppId() { return this.appId; }\n  public void setAppId(String appId) { this.appId = appId; }\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public Map<String, String> getIcons() { return this.icons; }\n  public void setIcons(Map<String, String> icons) { this.icons = icons; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_31",
+      "result": "public class AnonymousSchema_31 implements Root {\n  private AnonymousSchema_32 type;\n  private String channel;\n  private String user;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_32 getType() { return this.type; }\n  public void setType(AnonymousSchema_32 type) { this.type = type; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public String getUser() { return this.user; }\n  public void setUser(String user) { this.user = user; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_32",
+      "result": "public enum AnonymousSchema_32 {\n  CHANNEL_ARCHIVE((String)\"channel_archive\");\n\n  private final String value;\n\n  AnonymousSchema_32(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_32 fromValue(String value) {\n    for (AnonymousSchema_32 e : AnonymousSchema_32.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_35",
+      "result": "public class AnonymousSchema_35 implements Root {\n  private AnonymousSchema_36 type;\n  private AnonymousSchema_37 channel;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_36 getType() { return this.type; }\n  public void setType(AnonymousSchema_36 type) { this.type = type; }\n\n  public AnonymousSchema_37 getChannel() { return this.channel; }\n  public void setChannel(AnonymousSchema_37 channel) { this.channel = channel; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_36",
+      "result": "public enum AnonymousSchema_36 {\n  CHANNEL_CREATED((String)\"channel_created\");\n\n  private final String value;\n\n  AnonymousSchema_36(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_36 fromValue(String value) {\n    for (AnonymousSchema_36 e : AnonymousSchema_36.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_37",
+      "result": "public class AnonymousSchema_37 {\n  private String id;\n  private String name;\n  private Double created;\n  private String creator;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public Double getCreated() { return this.created; }\n  public void setCreated(Double created) { this.created = created; }\n\n  public String getCreator() { return this.creator; }\n  public void setCreator(String creator) { this.creator = creator; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_42",
+      "result": "public class AnonymousSchema_42 implements Root {\n  private AnonymousSchema_43 type;\n  private String channel;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_43 getType() { return this.type; }\n  public void setType(AnonymousSchema_43 type) { this.type = type; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_43",
+      "result": "public enum AnonymousSchema_43 {\n  CHANNEL_DELETED((String)\"channel_deleted\");\n\n  private final String value;\n\n  AnonymousSchema_43(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_43 fromValue(String value) {\n    for (AnonymousSchema_43 e : AnonymousSchema_43.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_45",
+      "result": "public class AnonymousSchema_45 implements Root {\n  private AnonymousSchema_46 type;\n  private String latest;\n  private String ts;\n  private String eventTs;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_46 getType() { return this.type; }\n  public void setType(AnonymousSchema_46 type) { this.type = type; }\n\n  public String getLatest() { return this.latest; }\n  public void setLatest(String latest) { this.latest = latest; }\n\n  public String getTs() { return this.ts; }\n  public void setTs(String ts) { this.ts = ts; }\n\n  public String getEventTs() { return this.eventTs; }\n  public void setEventTs(String eventTs) { this.eventTs = eventTs; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_46",
+      "result": "public enum AnonymousSchema_46 {\n  CHANNEL_HISTORY_CHANGED((String)\"channel_history_changed\");\n\n  private final String value;\n\n  AnonymousSchema_46(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_46 fromValue(String value) {\n    for (AnonymousSchema_46 e : AnonymousSchema_46.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_50",
+      "result": "public class AnonymousSchema_50 implements Root {\n  private AnonymousSchema_51 type;\n  private AnonymousSchema_52 channel;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_51 getType() { return this.type; }\n  public void setType(AnonymousSchema_51 type) { this.type = type; }\n\n  public AnonymousSchema_52 getChannel() { return this.channel; }\n  public void setChannel(AnonymousSchema_52 channel) { this.channel = channel; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_51",
+      "result": "public enum AnonymousSchema_51 {\n  CHANNEL_JOINED((String)\"channel_joined\");\n\n  private final String value;\n\n  AnonymousSchema_51(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_51 fromValue(String value) {\n    for (AnonymousSchema_51 e : AnonymousSchema_51.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_52",
+      "result": "public class AnonymousSchema_52 {\n  private String id;\n  private String name;\n  private Double created;\n  private String creator;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public Double getCreated() { return this.created; }\n  public void setCreated(Double created) { this.created = created; }\n\n  public String getCreator() { return this.creator; }\n  public void setCreator(String creator) { this.creator = creator; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_57",
+      "result": "public class AnonymousSchema_57 implements Root {\n  private AnonymousSchema_58 type;\n  private String channel;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_58 getType() { return this.type; }\n  public void setType(AnonymousSchema_58 type) { this.type = type; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_58",
+      "result": "public enum AnonymousSchema_58 {\n  CHANNEL_LEFT((String)\"channel_left\");\n\n  private final String value;\n\n  AnonymousSchema_58(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_58 fromValue(String value) {\n    for (AnonymousSchema_58 e : AnonymousSchema_58.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_60",
+      "result": "public class AnonymousSchema_60 implements Root {\n  private AnonymousSchema_61 type;\n  private String channel;\n  private String ts;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_61 getType() { return this.type; }\n  public void setType(AnonymousSchema_61 type) { this.type = type; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public String getTs() { return this.ts; }\n  public void setTs(String ts) { this.ts = ts; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_61",
+      "result": "public enum AnonymousSchema_61 {\n  CHANNEL_MARKED((String)\"channel_marked\");\n\n  private final String value;\n\n  AnonymousSchema_61(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_61 fromValue(String value) {\n    for (AnonymousSchema_61 e : AnonymousSchema_61.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_64",
+      "result": "public class AnonymousSchema_64 implements Root {\n  private AnonymousSchema_65 type;\n  private AnonymousSchema_66 channel;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_65 getType() { return this.type; }\n  public void setType(AnonymousSchema_65 type) { this.type = type; }\n\n  public AnonymousSchema_66 getChannel() { return this.channel; }\n  public void setChannel(AnonymousSchema_66 channel) { this.channel = channel; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_65",
+      "result": "public enum AnonymousSchema_65 {\n  CHANNEL_RENAME((String)\"channel_rename\");\n\n  private final String value;\n\n  AnonymousSchema_65(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_65 fromValue(String value) {\n    for (AnonymousSchema_65 e : AnonymousSchema_65.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_66",
+      "result": "public class AnonymousSchema_66 {\n  private String id;\n  private String name;\n  private Double created;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public Double getCreated() { return this.created; }\n  public void setCreated(Double created) { this.created = created; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_70",
+      "result": "public class AnonymousSchema_70 implements Root {\n  private AnonymousSchema_71 type;\n  private String channel;\n  private String user;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_71 getType() { return this.type; }\n  public void setType(AnonymousSchema_71 type) { this.type = type; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public String getUser() { return this.user; }\n  public void setUser(String user) { this.user = user; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_71",
+      "result": "public enum AnonymousSchema_71 {\n  CHANNEL_UNARCHIVE((String)\"channel_unarchive\");\n\n  private final String value;\n\n  AnonymousSchema_71(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_71 fromValue(String value) {\n    for (AnonymousSchema_71 e : AnonymousSchema_71.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_74",
+      "result": "public class AnonymousSchema_74 implements Root {\n  private AnonymousSchema_75 type;\n  private String eventTs;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_75 getType() { return this.type; }\n  public void setType(AnonymousSchema_75 type) { this.type = type; }\n\n  public String getEventTs() { return this.eventTs; }\n  public void setEventTs(String eventTs) { this.eventTs = eventTs; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_75",
+      "result": "public enum AnonymousSchema_75 {\n  COMMANDS_CHANGED((String)\"commands_changed\");\n\n  private final String value;\n\n  AnonymousSchema_75(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_75 fromValue(String value) {\n    for (AnonymousSchema_75 e : AnonymousSchema_75.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_77",
+      "result": "public class AnonymousSchema_77 implements Root {\n  private AnonymousSchema_78 type;\n  private String user;\n  private AnonymousSchema_80 dndStatus;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_78 getType() { return this.type; }\n  public void setType(AnonymousSchema_78 type) { this.type = type; }\n\n  public String getUser() { return this.user; }\n  public void setUser(String user) { this.user = user; }\n\n  public AnonymousSchema_80 getDndStatus() { return this.dndStatus; }\n  public void setDndStatus(AnonymousSchema_80 dndStatus) { this.dndStatus = dndStatus; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_78",
+      "result": "public enum AnonymousSchema_78 {\n  DND_UPDATED((String)\"dnd_updated\");\n\n  private final String value;\n\n  AnonymousSchema_78(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_78 fromValue(String value) {\n    for (AnonymousSchema_78 e : AnonymousSchema_78.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_80",
+      "result": "public class AnonymousSchema_80 {\n  private Boolean dndEnabled;\n  private Double nextDndStartTs;\n  private Double nextDndEndTs;\n  private Boolean snoozeEnabled;\n  private Double snoozeEndtime;\n  private Map<String, Object> additionalProperties;\n\n  public Boolean getDndEnabled() { return this.dndEnabled; }\n  public void setDndEnabled(Boolean dndEnabled) { this.dndEnabled = dndEnabled; }\n\n  public Double getNextDndStartTs() { return this.nextDndStartTs; }\n  public void setNextDndStartTs(Double nextDndStartTs) { this.nextDndStartTs = nextDndStartTs; }\n\n  public Double getNextDndEndTs() { return this.nextDndEndTs; }\n  public void setNextDndEndTs(Double nextDndEndTs) { this.nextDndEndTs = nextDndEndTs; }\n\n  public Boolean getSnoozeEnabled() { return this.snoozeEnabled; }\n  public void setSnoozeEnabled(Boolean snoozeEnabled) { this.snoozeEnabled = snoozeEnabled; }\n\n  public Double getSnoozeEndtime() { return this.snoozeEndtime; }\n  public void setSnoozeEndtime(Double snoozeEndtime) { this.snoozeEndtime = snoozeEndtime; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_86",
+      "result": "public class AnonymousSchema_86 implements Root {\n  private AnonymousSchema_87 type;\n  private String user;\n  private AnonymousSchema_89 dndStatus;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_87 getType() { return this.type; }\n  public void setType(AnonymousSchema_87 type) { this.type = type; }\n\n  public String getUser() { return this.user; }\n  public void setUser(String user) { this.user = user; }\n\n  public AnonymousSchema_89 getDndStatus() { return this.dndStatus; }\n  public void setDndStatus(AnonymousSchema_89 dndStatus) { this.dndStatus = dndStatus; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_87",
+      "result": "public enum AnonymousSchema_87 {\n  DND_UPDATED_USER((String)\"dnd_updated_user\");\n\n  private final String value;\n\n  AnonymousSchema_87(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_87 fromValue(String value) {\n    for (AnonymousSchema_87 e : AnonymousSchema_87.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_89",
+      "result": "public class AnonymousSchema_89 {\n  private Boolean dndEnabled;\n  private Double nextDndStartTs;\n  private Double nextDndEndTs;\n  private Map<String, Object> additionalProperties;\n\n  public Boolean getDndEnabled() { return this.dndEnabled; }\n  public void setDndEnabled(Boolean dndEnabled) { this.dndEnabled = dndEnabled; }\n\n  public Double getNextDndStartTs() { return this.nextDndStartTs; }\n  public void setNextDndStartTs(Double nextDndStartTs) { this.nextDndStartTs = nextDndStartTs; }\n\n  public Double getNextDndEndTs() { return this.nextDndEndTs; }\n  public void setNextDndEndTs(Double nextDndEndTs) { this.nextDndEndTs = nextDndEndTs; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_93",
+      "result": "public class AnonymousSchema_93 implements Root {\n  private AnonymousSchema_94 type;\n  private String emailDomain;\n  private String eventTs;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_94 getType() { return this.type; }\n  public void setType(AnonymousSchema_94 type) { this.type = type; }\n\n  public String getEmailDomain() { return this.emailDomain; }\n  public void setEmailDomain(String emailDomain) { this.emailDomain = emailDomain; }\n\n  public String getEventTs() { return this.eventTs; }\n  public void setEventTs(String eventTs) { this.eventTs = eventTs; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_94",
+      "result": "public enum AnonymousSchema_94 {\n  EMAIL_DOMAIN_CHANGED((String)\"email_domain_changed\");\n\n  private final String value;\n\n  AnonymousSchema_94(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_94 fromValue(String value) {\n    for (AnonymousSchema_94 e : AnonymousSchema_94.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_97",
+      "result": "public class AnonymousSchema_97 implements Root {\n  private AnonymousSchema_98 type;\n  private AnonymousSchema_99 subtype;\n  private String[] names;\n  private String eventTs;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_98 getType() { return this.type; }\n  public void setType(AnonymousSchema_98 type) { this.type = type; }\n\n  public AnonymousSchema_99 getSubtype() { return this.subtype; }\n  public void setSubtype(AnonymousSchema_99 subtype) { this.subtype = subtype; }\n\n  public String[] getNames() { return this.names; }\n  public void setNames(String[] names) { this.names = names; }\n\n  public String getEventTs() { return this.eventTs; }\n  public void setEventTs(String eventTs) { this.eventTs = eventTs; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_98",
+      "result": "public enum AnonymousSchema_98 {\n  EMOJI_CHANGED((String)\"emoji_changed\");\n\n  private final String value;\n\n  AnonymousSchema_98(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_98 fromValue(String value) {\n    for (AnonymousSchema_98 e : AnonymousSchema_98.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_99",
+      "result": "public enum AnonymousSchema_99 {\n  REMOVE((String)\"remove\");\n\n  private final String value;\n\n  AnonymousSchema_99(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_99 fromValue(String value) {\n    for (AnonymousSchema_99 e : AnonymousSchema_99.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_103",
+      "result": "public class AnonymousSchema_103 implements Root {\n  private AnonymousSchema_104 type;\n  private AnonymousSchema_105 subtype;\n  private String name;\n  private String value;\n  private String eventTs;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_104 getType() { return this.type; }\n  public void setType(AnonymousSchema_104 type) { this.type = type; }\n\n  public AnonymousSchema_105 getSubtype() { return this.subtype; }\n  public void setSubtype(AnonymousSchema_105 subtype) { this.subtype = subtype; }\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public String getValue() { return this.value; }\n  public void setValue(String value) { this.value = value; }\n\n  public String getEventTs() { return this.eventTs; }\n  public void setEventTs(String eventTs) { this.eventTs = eventTs; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_104",
+      "result": "public enum AnonymousSchema_104 {\n  EMOJI_CHANGED((String)\"emoji_changed\");\n\n  private final String value;\n\n  AnonymousSchema_104(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_104 fromValue(String value) {\n    for (AnonymousSchema_104 e : AnonymousSchema_104.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_105",
+      "result": "public enum AnonymousSchema_105 {\n  ADD((String)\"add\");\n\n  private final String value;\n\n  AnonymousSchema_105(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_105 fromValue(String value) {\n    for (AnonymousSchema_105 e : AnonymousSchema_105.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_109",
+      "result": "public class AnonymousSchema_109 implements Root {\n  private AnonymousSchema_110 type;\n  private String fileId;\n  private AnonymousSchema_112 file;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_110 getType() { return this.type; }\n  public void setType(AnonymousSchema_110 type) { this.type = type; }\n\n  public String getFileId() { return this.fileId; }\n  public void setFileId(String fileId) { this.fileId = fileId; }\n\n  public AnonymousSchema_112 getFile() { return this.file; }\n  public void setFile(AnonymousSchema_112 file) { this.file = file; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_110",
+      "result": "public enum AnonymousSchema_110 {\n  FILE_CHANGE((String)\"file_change\");\n\n  private final String value;\n\n  AnonymousSchema_110(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_110 fromValue(String value) {\n    for (AnonymousSchema_110 e : AnonymousSchema_110.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_112",
+      "result": "public class AnonymousSchema_112 {\n  private String id;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_114",
+      "result": "public class AnonymousSchema_114 implements Root {\n  private AnonymousSchema_115 type;\n  private Object comment;\n  private String fileId;\n  private AnonymousSchema_118 file;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_115 getType() { return this.type; }\n  public void setType(AnonymousSchema_115 type) { this.type = type; }\n\n  public Object getComment() { return this.comment; }\n  public void setComment(Object comment) { this.comment = comment; }\n\n  public String getFileId() { return this.fileId; }\n  public void setFileId(String fileId) { this.fileId = fileId; }\n\n  public AnonymousSchema_118 getFile() { return this.file; }\n  public void setFile(AnonymousSchema_118 file) { this.file = file; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_115",
+      "result": "public enum AnonymousSchema_115 {\n  FILE_COMMENT_ADDED((String)\"file_comment_added\");\n\n  private final String value;\n\n  AnonymousSchema_115(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_115 fromValue(String value) {\n    for (AnonymousSchema_115 e : AnonymousSchema_115.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_118",
+      "result": "public class AnonymousSchema_118 {\n  private String id;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_120",
+      "result": "public class AnonymousSchema_120 implements Root {\n  private AnonymousSchema_121 type;\n  private String comment;\n  private String fileId;\n  private AnonymousSchema_124 file;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_121 getType() { return this.type; }\n  public void setType(AnonymousSchema_121 type) { this.type = type; }\n\n  public String getComment() { return this.comment; }\n  public void setComment(String comment) { this.comment = comment; }\n\n  public String getFileId() { return this.fileId; }\n  public void setFileId(String fileId) { this.fileId = fileId; }\n\n  public AnonymousSchema_124 getFile() { return this.file; }\n  public void setFile(AnonymousSchema_124 file) { this.file = file; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_121",
+      "result": "public enum AnonymousSchema_121 {\n  FILE_COMMENT_DELETED((String)\"file_comment_deleted\");\n\n  private final String value;\n\n  AnonymousSchema_121(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_121 fromValue(String value) {\n    for (AnonymousSchema_121 e : AnonymousSchema_121.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_124",
+      "result": "public class AnonymousSchema_124 {\n  private String id;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_126",
+      "result": "public class AnonymousSchema_126 implements Root {\n  private AnonymousSchema_127 type;\n  private Object comment;\n  private String fileId;\n  private AnonymousSchema_130 file;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_127 getType() { return this.type; }\n  public void setType(AnonymousSchema_127 type) { this.type = type; }\n\n  public Object getComment() { return this.comment; }\n  public void setComment(Object comment) { this.comment = comment; }\n\n  public String getFileId() { return this.fileId; }\n  public void setFileId(String fileId) { this.fileId = fileId; }\n\n  public AnonymousSchema_130 getFile() { return this.file; }\n  public void setFile(AnonymousSchema_130 file) { this.file = file; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_127",
+      "result": "public enum AnonymousSchema_127 {\n  FILE_COMMENT_EDITED((String)\"file_comment_edited\");\n\n  private final String value;\n\n  AnonymousSchema_127(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_127 fromValue(String value) {\n    for (AnonymousSchema_127 e : AnonymousSchema_127.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_130",
+      "result": "public class AnonymousSchema_130 {\n  private String id;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_132",
+      "result": "public class AnonymousSchema_132 implements Root {\n  private AnonymousSchema_133 type;\n  private String fileId;\n  private AnonymousSchema_135 file;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_133 getType() { return this.type; }\n  public void setType(AnonymousSchema_133 type) { this.type = type; }\n\n  public String getFileId() { return this.fileId; }\n  public void setFileId(String fileId) { this.fileId = fileId; }\n\n  public AnonymousSchema_135 getFile() { return this.file; }\n  public void setFile(AnonymousSchema_135 file) { this.file = file; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_133",
+      "result": "public enum AnonymousSchema_133 {\n  FILE_CREATED((String)\"file_created\");\n\n  private final String value;\n\n  AnonymousSchema_133(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_133 fromValue(String value) {\n    for (AnonymousSchema_133 e : AnonymousSchema_133.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_135",
+      "result": "public class AnonymousSchema_135 {\n  private String id;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_137",
+      "result": "public class AnonymousSchema_137 implements Root {\n  private AnonymousSchema_138 type;\n  private String fileId;\n  private String eventTs;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_138 getType() { return this.type; }\n  public void setType(AnonymousSchema_138 type) { this.type = type; }\n\n  public String getFileId() { return this.fileId; }\n  public void setFileId(String fileId) { this.fileId = fileId; }\n\n  public String getEventTs() { return this.eventTs; }\n  public void setEventTs(String eventTs) { this.eventTs = eventTs; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_138",
+      "result": "public enum AnonymousSchema_138 {\n  FILE_DELETED((String)\"file_deleted\");\n\n  private final String value;\n\n  AnonymousSchema_138(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_138 fromValue(String value) {\n    for (AnonymousSchema_138 e : AnonymousSchema_138.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_141",
+      "result": "public class AnonymousSchema_141 implements Root {\n  private AnonymousSchema_142 type;\n  private String fileId;\n  private AnonymousSchema_144 file;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_142 getType() { return this.type; }\n  public void setType(AnonymousSchema_142 type) { this.type = type; }\n\n  public String getFileId() { return this.fileId; }\n  public void setFileId(String fileId) { this.fileId = fileId; }\n\n  public AnonymousSchema_144 getFile() { return this.file; }\n  public void setFile(AnonymousSchema_144 file) { this.file = file; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_142",
+      "result": "public enum AnonymousSchema_142 {\n  FILE_PUBLIC((String)\"file_public\");\n\n  private final String value;\n\n  AnonymousSchema_142(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_142 fromValue(String value) {\n    for (AnonymousSchema_142 e : AnonymousSchema_142.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_144",
+      "result": "public class AnonymousSchema_144 {\n  private String id;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_146",
+      "result": "public class AnonymousSchema_146 implements Root {\n  private AnonymousSchema_147 type;\n  private String fileId;\n  private AnonymousSchema_149 file;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_147 getType() { return this.type; }\n  public void setType(AnonymousSchema_147 type) { this.type = type; }\n\n  public String getFileId() { return this.fileId; }\n  public void setFileId(String fileId) { this.fileId = fileId; }\n\n  public AnonymousSchema_149 getFile() { return this.file; }\n  public void setFile(AnonymousSchema_149 file) { this.file = file; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_147",
+      "result": "public enum AnonymousSchema_147 {\n  FILE_SHARED((String)\"file_shared\");\n\n  private final String value;\n\n  AnonymousSchema_147(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_147 fromValue(String value) {\n    for (AnonymousSchema_147 e : AnonymousSchema_147.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_149",
+      "result": "public class AnonymousSchema_149 {\n  private String id;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_151",
+      "result": "public class AnonymousSchema_151 implements Root {\n  private AnonymousSchema_152 type;\n  private String fileId;\n  private AnonymousSchema_154 file;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_152 getType() { return this.type; }\n  public void setType(AnonymousSchema_152 type) { this.type = type; }\n\n  public String getFileId() { return this.fileId; }\n  public void setFileId(String fileId) { this.fileId = fileId; }\n\n  public AnonymousSchema_154 getFile() { return this.file; }\n  public void setFile(AnonymousSchema_154 file) { this.file = file; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_152",
+      "result": "public enum AnonymousSchema_152 {\n  FILE_UNSHARED((String)\"file_unshared\");\n\n  private final String value;\n\n  AnonymousSchema_152(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_152 fromValue(String value) {\n    for (AnonymousSchema_152 e : AnonymousSchema_152.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_154",
+      "result": "public class AnonymousSchema_154 {\n  private String id;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_156",
+      "result": "public class AnonymousSchema_156 implements Root {\n  private AnonymousSchema_157 type;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_157 getType() { return this.type; }\n  public void setType(AnonymousSchema_157 type) { this.type = type; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_157",
+      "result": "public enum AnonymousSchema_157 {\n  GOODBYE((String)\"goodbye\");\n\n  private final String value;\n\n  AnonymousSchema_157(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_157 fromValue(String value) {\n    for (AnonymousSchema_157 e : AnonymousSchema_157.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_158",
+      "result": "public class AnonymousSchema_158 implements Root {\n  private AnonymousSchema_159 type;\n  private String channel;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_159 getType() { return this.type; }\n  public void setType(AnonymousSchema_159 type) { this.type = type; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_159",
+      "result": "public enum AnonymousSchema_159 {\n  GROUP_ARCHIVE((String)\"group_archive\");\n\n  private final String value;\n\n  AnonymousSchema_159(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_159 fromValue(String value) {\n    for (AnonymousSchema_159 e : AnonymousSchema_159.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_161",
+      "result": "public class AnonymousSchema_161 implements Root {\n  private AnonymousSchema_162 type;\n  private String user;\n  private String channel;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_162 getType() { return this.type; }\n  public void setType(AnonymousSchema_162 type) { this.type = type; }\n\n  public String getUser() { return this.user; }\n  public void setUser(String user) { this.user = user; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_162",
+      "result": "public enum AnonymousSchema_162 {\n  GROUP_CLOSE((String)\"group_close\");\n\n  private final String value;\n\n  AnonymousSchema_162(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_162 fromValue(String value) {\n    for (AnonymousSchema_162 e : AnonymousSchema_162.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_165",
+      "result": "public class AnonymousSchema_165 implements Root {\n  private AnonymousSchema_166 type;\n  private String latest;\n  private String ts;\n  private String eventTs;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_166 getType() { return this.type; }\n  public void setType(AnonymousSchema_166 type) { this.type = type; }\n\n  public String getLatest() { return this.latest; }\n  public void setLatest(String latest) { this.latest = latest; }\n\n  public String getTs() { return this.ts; }\n  public void setTs(String ts) { this.ts = ts; }\n\n  public String getEventTs() { return this.eventTs; }\n  public void setEventTs(String eventTs) { this.eventTs = eventTs; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_166",
+      "result": "public enum AnonymousSchema_166 {\n  GROUP_HISTORY_CHANGED((String)\"group_history_changed\");\n\n  private final String value;\n\n  AnonymousSchema_166(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_166 fromValue(String value) {\n    for (AnonymousSchema_166 e : AnonymousSchema_166.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_170",
+      "result": "public class AnonymousSchema_170 implements Root {\n  private AnonymousSchema_171 type;\n  private AnonymousSchema_172 channel;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_171 getType() { return this.type; }\n  public void setType(AnonymousSchema_171 type) { this.type = type; }\n\n  public AnonymousSchema_172 getChannel() { return this.channel; }\n  public void setChannel(AnonymousSchema_172 channel) { this.channel = channel; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_171",
+      "result": "public enum AnonymousSchema_171 {\n  GROUP_JOINED((String)\"group_joined\");\n\n  private final String value;\n\n  AnonymousSchema_171(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_171 fromValue(String value) {\n    for (AnonymousSchema_171 e : AnonymousSchema_171.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_172",
+      "result": "public class AnonymousSchema_172 {\n  private String id;\n  private String name;\n  private Double created;\n  private String creator;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public Double getCreated() { return this.created; }\n  public void setCreated(Double created) { this.created = created; }\n\n  public String getCreator() { return this.creator; }\n  public void setCreator(String creator) { this.creator = creator; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_177",
+      "result": "public class AnonymousSchema_177 implements Root {\n  private AnonymousSchema_178 type;\n  private String channel;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_178 getType() { return this.type; }\n  public void setType(AnonymousSchema_178 type) { this.type = type; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_178",
+      "result": "public enum AnonymousSchema_178 {\n  GROUP_LEFT((String)\"group_left\");\n\n  private final String value;\n\n  AnonymousSchema_178(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_178 fromValue(String value) {\n    for (AnonymousSchema_178 e : AnonymousSchema_178.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_180",
+      "result": "public class AnonymousSchema_180 implements Root {\n  private AnonymousSchema_181 type;\n  private String channel;\n  private String ts;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_181 getType() { return this.type; }\n  public void setType(AnonymousSchema_181 type) { this.type = type; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public String getTs() { return this.ts; }\n  public void setTs(String ts) { this.ts = ts; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_181",
+      "result": "public enum AnonymousSchema_181 {\n  GROUP_MARKED((String)\"group_marked\");\n\n  private final String value;\n\n  AnonymousSchema_181(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_181 fromValue(String value) {\n    for (AnonymousSchema_181 e : AnonymousSchema_181.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_184",
+      "result": "public class AnonymousSchema_184 implements Root {\n  private AnonymousSchema_185 type;\n  private String user;\n  private String channel;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_185 getType() { return this.type; }\n  public void setType(AnonymousSchema_185 type) { this.type = type; }\n\n  public String getUser() { return this.user; }\n  public void setUser(String user) { this.user = user; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_185",
+      "result": "public enum AnonymousSchema_185 {\n  GROUP_OPEN((String)\"group_open\");\n\n  private final String value;\n\n  AnonymousSchema_185(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_185 fromValue(String value) {\n    for (AnonymousSchema_185 e : AnonymousSchema_185.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_188",
+      "result": "public class AnonymousSchema_188 implements Root {\n  private AnonymousSchema_189 type;\n  private AnonymousSchema_190 channel;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_189 getType() { return this.type; }\n  public void setType(AnonymousSchema_189 type) { this.type = type; }\n\n  public AnonymousSchema_190 getChannel() { return this.channel; }\n  public void setChannel(AnonymousSchema_190 channel) { this.channel = channel; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_189",
+      "result": "public enum AnonymousSchema_189 {\n  GROUP_RENAME((String)\"group_rename\");\n\n  private final String value;\n\n  AnonymousSchema_189(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_189 fromValue(String value) {\n    for (AnonymousSchema_189 e : AnonymousSchema_189.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_190",
+      "result": "public class AnonymousSchema_190 {\n  private String id;\n  private String name;\n  private Double created;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public Double getCreated() { return this.created; }\n  public void setCreated(Double created) { this.created = created; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_194",
+      "result": "public class AnonymousSchema_194 implements Root {\n  private AnonymousSchema_195 type;\n  private String channel;\n  private String user;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_195 getType() { return this.type; }\n  public void setType(AnonymousSchema_195 type) { this.type = type; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public String getUser() { return this.user; }\n  public void setUser(String user) { this.user = user; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_195",
+      "result": "public enum AnonymousSchema_195 {\n  GROUP_UNARCHIVE((String)\"group_unarchive\");\n\n  private final String value;\n\n  AnonymousSchema_195(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_195 fromValue(String value) {\n    for (AnonymousSchema_195 e : AnonymousSchema_195.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_198",
+      "result": "public class AnonymousSchema_198 implements Root {\n  private AnonymousSchema_199 type;\n  private String channel;\n  private String user;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_199 getType() { return this.type; }\n  public void setType(AnonymousSchema_199 type) { this.type = type; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public String getUser() { return this.user; }\n  public void setUser(String user) { this.user = user; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_199",
+      "result": "public enum AnonymousSchema_199 {\n  IM_CLOSE((String)\"im_close\");\n\n  private final String value;\n\n  AnonymousSchema_199(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_199 fromValue(String value) {\n    for (AnonymousSchema_199 e : AnonymousSchema_199.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_202",
+      "result": "public class AnonymousSchema_202 implements Root {\n  private AnonymousSchema_203 type;\n  private AnonymousSchema_204 channel;\n  private String user;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_203 getType() { return this.type; }\n  public void setType(AnonymousSchema_203 type) { this.type = type; }\n\n  public AnonymousSchema_204 getChannel() { return this.channel; }\n  public void setChannel(AnonymousSchema_204 channel) { this.channel = channel; }\n\n  public String getUser() { return this.user; }\n  public void setUser(String user) { this.user = user; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_203",
+      "result": "public enum AnonymousSchema_203 {\n  IM_CREATED((String)\"im_created\");\n\n  private final String value;\n\n  AnonymousSchema_203(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_203 fromValue(String value) {\n    for (AnonymousSchema_203 e : AnonymousSchema_203.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_204",
+      "result": "public class AnonymousSchema_204 {\n  private String id;\n  private String name;\n  private Double created;\n  private String creator;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public Double getCreated() { return this.created; }\n  public void setCreated(Double created) { this.created = created; }\n\n  public String getCreator() { return this.creator; }\n  public void setCreator(String creator) { this.creator = creator; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_210",
+      "result": "public class AnonymousSchema_210 implements Root {\n  private AnonymousSchema_211 type;\n  private String channel;\n  private String ts;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_211 getType() { return this.type; }\n  public void setType(AnonymousSchema_211 type) { this.type = type; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public String getTs() { return this.ts; }\n  public void setTs(String ts) { this.ts = ts; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_211",
+      "result": "public enum AnonymousSchema_211 {\n  IM_MARKED((String)\"im_marked\");\n\n  private final String value;\n\n  AnonymousSchema_211(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_211 fromValue(String value) {\n    for (AnonymousSchema_211 e : AnonymousSchema_211.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_214",
+      "result": "public class AnonymousSchema_214 implements Root {\n  private AnonymousSchema_215 type;\n  private String channel;\n  private String user;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_215 getType() { return this.type; }\n  public void setType(AnonymousSchema_215 type) { this.type = type; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public String getUser() { return this.user; }\n  public void setUser(String user) { this.user = user; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_215",
+      "result": "public enum AnonymousSchema_215 {\n  IM_OPEN((String)\"im_open\");\n\n  private final String value;\n\n  AnonymousSchema_215(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_215 fromValue(String value) {\n    for (AnonymousSchema_215 e : AnonymousSchema_215.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_218",
+      "result": "public class AnonymousSchema_218 implements Root {\n  private AnonymousSchema_219 type;\n  private String presence;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_219 getType() { return this.type; }\n  public void setType(AnonymousSchema_219 type) { this.type = type; }\n\n  public String getPresence() { return this.presence; }\n  public void setPresence(String presence) { this.presence = presence; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_219",
+      "result": "public enum AnonymousSchema_219 {\n  MANUAL_PRESENCE_CHANGE((String)\"manual_presence_change\");\n\n  private final String value;\n\n  AnonymousSchema_219(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_219 fromValue(String value) {\n    for (AnonymousSchema_219 e : AnonymousSchema_219.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_221",
+      "result": "public class AnonymousSchema_221 implements Root {\n  private AnonymousSchema_222 type;\n  private String user;\n  private String channel;\n  private AnonymousSchema_225 channelType;\n  private String team;\n  private String inviter;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_222 getType() { return this.type; }\n  public void setType(AnonymousSchema_222 type) { this.type = type; }\n\n  public String getUser() { return this.user; }\n  public void setUser(String user) { this.user = user; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public AnonymousSchema_225 getChannelType() { return this.channelType; }\n  public void setChannelType(AnonymousSchema_225 channelType) { this.channelType = channelType; }\n\n  public String getTeam() { return this.team; }\n  public void setTeam(String team) { this.team = team; }\n\n  public String getInviter() { return this.inviter; }\n  public void setInviter(String inviter) { this.inviter = inviter; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_222",
+      "result": "public enum AnonymousSchema_222 {\n  MEMBER_JOINED_CHANNEL((String)\"member_joined_channel\");\n\n  private final String value;\n\n  AnonymousSchema_222(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_222 fromValue(String value) {\n    for (AnonymousSchema_222 e : AnonymousSchema_222.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_225",
+      "result": "public enum AnonymousSchema_225 {\n  C((String)\"C\"), G((String)\"G\");\n\n  private final String value;\n\n  AnonymousSchema_225(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_225 fromValue(String value) {\n    for (AnonymousSchema_225 e : AnonymousSchema_225.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_228",
+      "result": "public class AnonymousSchema_228 implements Root {\n  private AnonymousSchema_229 type;\n  private String user;\n  private String channel;\n  private String text;\n  private String ts;\n  private Attachment[] attachments;\n  private AnonymousSchema_254 edited;\n  private Map<String, Object> additionalProperties;\n\n  public AnonymousSchema_229 getType() { return this.type; }\n  public void setType(AnonymousSchema_229 type) { this.type = type; }\n\n  public String getUser() { return this.user; }\n  public void setUser(String user) { this.user = user; }\n\n  public String getChannel() { return this.channel; }\n  public void setChannel(String channel) { this.channel = channel; }\n\n  public String getText() { return this.text; }\n  public void setText(String text) { this.text = text; }\n\n  public String getTs() { return this.ts; }\n  public void setTs(String ts) { this.ts = ts; }\n\n  public Attachment[] getAttachments() { return this.attachments; }\n  public void setAttachments(Attachment[] attachments) { this.attachments = attachments; }\n\n  public AnonymousSchema_254 getEdited() { return this.edited; }\n  public void setEdited(AnonymousSchema_254 edited) { this.edited = edited; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_229",
+      "result": "public enum AnonymousSchema_229 {\n  MESSAGE((String)\"message\");\n\n  private final String value;\n\n  AnonymousSchema_229(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_229 fromValue(String value) {\n    for (AnonymousSchema_229 e : AnonymousSchema_229.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Attachment",
+      "result": "public class Attachment {\n  private String fallback;\n  private String color;\n  private String pretext;\n  private String authorName;\n  private String authorLink;\n  private String authorIcon;\n  private String title;\n  private String titleLink;\n  private String text;\n  private AnonymousSchema_245[] fields;\n  private String imageUrl;\n  private String thumbUrl;\n  private String footer;\n  private String footerIcon;\n  private Double ts;\n  private Map<String, Object> additionalProperties;\n\n  public String getFallback() { return this.fallback; }\n  public void setFallback(String fallback) { this.fallback = fallback; }\n\n  public String getColor() { return this.color; }\n  public void setColor(String color) { this.color = color; }\n\n  public String getPretext() { return this.pretext; }\n  public void setPretext(String pretext) { this.pretext = pretext; }\n\n  public String getAuthorName() { return this.authorName; }\n  public void setAuthorName(String authorName) { this.authorName = authorName; }\n\n  public String getAuthorLink() { return this.authorLink; }\n  public void setAuthorLink(String authorLink) { this.authorLink = authorLink; }\n\n  public String getAuthorIcon() { return this.authorIcon; }\n  public void setAuthorIcon(String authorIcon) { this.authorIcon = authorIcon; }\n\n  public String getTitle() { return this.title; }\n  public void setTitle(String title) { this.title = title; }\n\n  public String getTitleLink() { return this.titleLink; }\n  public void setTitleLink(String titleLink) { this.titleLink = titleLink; }\n\n  public String getText() { return this.text; }\n  public void setText(String text) { this.text = text; }\n\n  public AnonymousSchema_245[] getFields() { return this.fields; }\n  public void setFields(AnonymousSchema_245[] fields) { this.fields = fields; }\n\n  public String getImageUrl() { return this.imageUrl; }\n  public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }\n\n  public String getThumbUrl() { return this.thumbUrl; }\n  public void setThumbUrl(String thumbUrl) { this.thumbUrl = thumbUrl; }\n\n  public String getFooter() { return this.footer; }\n  public void setFooter(String footer) { this.footer = footer; }\n\n  public String getFooterIcon() { return this.footerIcon; }\n  public void setFooterIcon(String footerIcon) { this.footerIcon = footerIcon; }\n\n  public Double getTs() { return this.ts; }\n  public void setTs(Double ts) { this.ts = ts; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_245",
+      "result": "public class AnonymousSchema_245 {\n  private String title;\n  private String value;\n  private Boolean reservedShort;\n  private Map<String, Object> additionalProperties;\n\n  public String getTitle() { return this.title; }\n  public void setTitle(String title) { this.title = title; }\n\n  public String getValue() { return this.value; }\n  public void setValue(String value) { this.value = value; }\n\n  public Boolean getReservedShort() { return this.reservedShort; }\n  public void setReservedShort(Boolean reservedShort) { this.reservedShort = reservedShort; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_254",
+      "result": "public class AnonymousSchema_254 {\n  private String user;\n  private String ts;\n  private Map<String, Object> additionalProperties;\n\n  public String getUser() { return this.user; }\n  public void setUser(String user) { this.user = user; }\n\n  public String getTs() { return this.ts; }\n  public void setTs(String ts) { this.ts = ts; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

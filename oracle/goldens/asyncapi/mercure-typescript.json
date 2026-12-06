@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/mercure-typescript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_2",
+      "result": "class AnonymousSchema_2 {\n  private _atId?: string;\n  private _atType?: string;\n  private _reservedName?: string;\n  private _isbn?: string;\n  private _reservedAbstract?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    atId?: string,\n    atType?: string,\n    reservedName?: string,\n    isbn?: string,\n    reservedAbstract?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._atId = input.atId;\n    this._atType = input.atType;\n    this._reservedName = input.reservedName;\n    this._isbn = input.isbn;\n    this._reservedAbstract = input.reservedAbstract;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get atId(): string | undefined { return this._atId; }\n  set atId(atId: string | undefined) { this._atId = atId; }\n\n  get atType(): string | undefined { return this._atType; }\n  set atType(atType: string | undefined) { this._atType = atType; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get isbn(): string | undefined { return this._isbn; }\n  set isbn(isbn: string | undefined) { this._isbn = isbn; }\n\n  get reservedAbstract(): string | undefined { return this._reservedAbstract; }\n  set reservedAbstract(reservedAbstract: string | undefined) { this._reservedAbstract = reservedAbstract; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

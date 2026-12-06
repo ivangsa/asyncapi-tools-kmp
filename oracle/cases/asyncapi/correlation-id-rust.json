@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example correlation-id -> rust (default options)",
+  "generator": "rust",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/correlation-id.yml"
+}

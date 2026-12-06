@@ -1,0 +1,15 @@
+{
+  "case": "examples/dart-generate-json-annotation.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "class Root {\n  String? email;\n  Map<String, Object>? additionalProperties;\n\n  Root();\n\n  factory Root.fromJson(Map<String, dynamic> json) => _$RootFromJson(json);\n  Map<String, dynamic> toJson() => _$RootToJson(this);\n}",
+      "dependencies": [
+        "import 'package:json_annotation/json_annotation.dart';",
+        "part 'root.g.dart';",
+        "@JsonSerializable()"
+      ]
+    }
+  ]
+}

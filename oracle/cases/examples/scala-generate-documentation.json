@@ -1,0 +1,23 @@
+{
+  "description": "Upstream example scala-generate-documentation",
+  "generator": "scala",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "SCALA_DESCRIPTION_PRESET"
+    }
+  ],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "description": "Description for class",
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email",
+        "description": "Description for the email property"
+      }
+    }
+  }
+}

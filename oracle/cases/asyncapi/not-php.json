@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example not -> php (default options)",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/not.yml"
+}

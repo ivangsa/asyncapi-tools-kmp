@@ -1,0 +1,45 @@
+{
+  "description": "Upstream example typescript-generate-comments",
+  "generator": "typescript",
+  "generatorOptions": {
+    "modelType": "interface"
+  },
+  "presets": [
+    {
+      "name": "TS_DESCRIPTION_PRESET"
+    }
+  ],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "Test",
+    "type": "object",
+    "additionalProperties": true,
+    "required": [
+      "string prop"
+    ],
+    "description": "Main Description",
+    "properties": {
+      "string prop": {
+        "type": "string"
+      },
+      "numberProp": {
+        "type": "number",
+        "description": "Description",
+        "examples": "Example"
+      },
+      "objectProp": {
+        "type": "object",
+        "$id": "NestedTest",
+        "properties": {
+          "stringProp": {
+            "type": "string"
+          }
+        },
+        "examples": [
+          "Example 1",
+          "Example 2"
+        ]
+      }
+    }
+  }
+}

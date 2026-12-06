@@ -1,0 +1,16 @@
+{
+  "case": "asyncapi/social-media-comments-service-typescript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "CommentLikedPayload",
+      "result": "class CommentLikedPayload {\n  private _commentId?: string;\n\n  constructor(input: {\n    commentId?: string,\n  }) {\n    this._commentId = input.commentId;\n  }\n\n  get commentId(): string | undefined { return this._commentId; }\n  set commentId(commentId: string | undefined) { this._commentId = commentId; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "CommentChangedPayload",
+      "result": "class CommentChangedPayload {\n  private _commentId?: string;\n  private _likeCount?: number;\n\n  constructor(input: {\n    commentId?: string,\n    likeCount?: number,\n  }) {\n    this._commentId = input.commentId;\n    this._likeCount = input.likeCount;\n  }\n\n  get commentId(): string | undefined { return this._commentId; }\n  set commentId(commentId: string | undefined) { this._commentId = commentId; }\n\n  get likeCount(): number | undefined { return this._likeCount; }\n  set likeCount(likeCount: number | undefined) { this._likeCount = likeCount; }\n}",
+      "dependencies": []
+    }
+  ]
+}

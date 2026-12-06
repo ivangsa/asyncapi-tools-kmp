@@ -1,0 +1,13 @@
+{
+  "case": "examples/kotlin-generate-javax-constraint-annotation.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "JavaxAnnotation",
+      "result": "data class JavaxAnnotation(\n    @get:NotNull\n    @get:Min(0)\n    val minNumberProp: Double,\n    @get:NotNull\n    @get:Max(99)\n    val maxNumberProp: Double,\n    @get:Min(101)\n    val minNumberPropExclusive: Double? = null,\n    @get:Size(min=2, max=3)\n    val arrayProp: List<Any>? = null,\n    @get:Pattern(regexp=\"^I_\")\n    @get:Size(min=3)\n    val stringProp: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": [
+        "import javax.validation.constraints.*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "case": "examples/typescript-use-cjs.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "const Person = require('./Person');\nclass Root {\n  private _person?: Person;\n\n  constructor(input: {\n    person?: Person,\n  }) {\n    this._person = input.person;\n  }\n\n  get person(): Person | undefined { return this._person; }\n  set person(person: Person | undefined) { this._person = person; }\n}\nmodule.exports = Root;",
+      "dependencies": []
+    },
+    {
+      "modelName": "Person",
+      "result": "\nclass Person {\n  private _email?: string;\n\n  constructor(input: {\n    email?: string,\n  }) {\n    this._email = input.email;\n  }\n\n  get email(): string | undefined { return this._email; }\n  set email(email: string | undefined) { this._email = email; }\n}\nmodule.exports = Person;",
+      "dependencies": []
+    }
+  ]
+}

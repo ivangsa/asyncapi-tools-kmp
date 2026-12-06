@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/simple-rust.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema1",
+      "result": "// AnonymousSchema1 represents a AnonymousSchema1 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AnonymousSchema1 {\n    #[serde(rename=\"displayName\", skip_serializing_if = \"Option::is_none\")]\n    pub display_name: Option<String>,\n    #[serde(rename=\"email\", skip_serializing_if = \"Option::is_none\")]\n    pub email: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

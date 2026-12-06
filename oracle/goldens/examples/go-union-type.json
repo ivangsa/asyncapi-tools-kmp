@@ -1,0 +1,36 @@
+{
+  "case": "examples/go-union-type.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AdditionalProperty",
+      "result": "type AdditionalProperty struct {\n  AdditionalPropertyOneOf_0\n  AdditionalPropertyOneOf_1\n  string\n  float64\n  ModelinaArrType []string\n  ModelinaArrType []Union\n  AdditionalPropertyOneOf_6\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Union",
+      "result": "type Union struct {\n  string\n  float64\n  ModelinaAnyType interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AdditionalPropertyOneOf_6",
+      "result": "type AdditionalPropertyOneOf_6 struct {\n  string\n  float64\n  bool\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "AdditionalPropertyOneOf_0",
+      "result": "type AdditionalPropertyOneOf_0 struct {\n  Ref string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AdditionalPropertyOneOf_1",
+      "result": "type AdditionalPropertyOneOf_1 struct {\n  Id string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "description": "Upstream example java-change-collection-type",
+  "generator": "java",
+  "generatorOptions": {
+    "collectionType": "List"
+  },
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "array",
+        "additionalItems": false,
+        "items": {
+          "type": "string",
+          "format": "email"
+        }
+      }
+    }
+  }
+}

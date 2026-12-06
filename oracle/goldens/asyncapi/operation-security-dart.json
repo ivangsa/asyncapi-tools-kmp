@@ -1,0 +1,31 @@
+{
+  "case": "asyncapi/operation-security-dart.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_4",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_4 {\n  MetaData? metadata;\n  Notification? notification;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_4();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "MetaData",
+      "result": "class MetaData {\n  String? topic;\n  String? schemaVersion;\n  bool? deprecated;\n  Map<String, Object>? additionalProperties;\n\n  MetaData();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Notification",
+      "result": "class Notification {\n  String? notificationId;\n  String? eventDate;\n  String? publishDate;\n  int? publishAttemptCount;\n  AuthorizationRevocationData? data;\n  Map<String, Object>? additionalProperties;\n\n  Notification();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AuthorizationRevocationData",
+      "result": "class AuthorizationRevocationData {\n  String? username;\n  String? userId;\n  String? eiasToken;\n  AnonymousUnderscoreSchemaUnderscore_15? revokeReason;\n  String? revocationDate;\n  Map<String, Object>? additionalProperties;\n\n  AuthorizationRevocationData();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_15",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_15 {\n  \"REVOKED_BY_APP\", \"REVOKED_BY_USER\", \"REVOKED_BY_ADMIN\", \"PASSWORD_CHANGE\"\n}",
+      "dependencies": []
+    }
+  ]
+}

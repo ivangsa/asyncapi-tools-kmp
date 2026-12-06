@@ -34,7 +34,7 @@ Clean Kotlin implementation with feature parity (D20): upstream TS defines WHAT 
 - `SnapFile.upstream("<dir>/__snapshots__/<Spec>.spec.ts.snap")[key]` + `assertMatchesSnapshot(snap, key, value)`. Key = jest name: describe blocks + test name + ` 1`.
 - `prettyFormat(value)`: jest 27 pretty-format of strings/plain values (snapshot entries of generated code). No internal-structure snapshots (D20).
 - `TestPaths.UPSTREAM_TEST`: pinned upstream fixtures (`sh porting/tools/sync-fixtures.sh` after re-pin). `readTextFile`/`readTextFileLf`, `readJsonFile(...).toPlain()` / `parseJson(text)` → map-contract values, `listFiles(dir)`.
-- `Golden.load("<group>/<case>.json")` + `assertMatchesGolden(golden, models)`: oracle goldens. `generators/typescript/TypeScriptGoldensTest` runs every TS golden under `typescript/` + `examples/` (maps case options/presets to Kotlin; skips other generators and non-JSON-Schema inputs).
+- `Golden.load("<group>/<case>.json")` + `assertMatchesGolden(golden, models)`: oracle goldens. `generators/typescript/TypeScriptGoldensTest` runs every TS golden of every group (maps case options/presets to Kotlin; skips other generators and non-JSON-Schema inputs).
 - `MockFn` (`jest.fn()` recorder: `calls`, `assertCalledTimes`, `assertCalledWith` on plain values), `MockLogger` (`ModelLogger` with a `MockFn` per level; inject it, there is no global logger, D21).
 - `mockedTypeMapping`/`mockedConstraints` + `MockedTypeMappingCalls`/`MockedConstraintsCalls`, `clearConstrainerMocks()` (upstream `TestConstrainer`).
 - `TestGenerator`/`TestRenderer`/`TestOptions`/`TestPreset`/`TestCommonPreset` (upstream `TestUtils/TestGenerator.ts`, `TestRenderers.ts`): generic generator/renderer; `TestGenerator(constrain = ...)` plugs a constrainer.

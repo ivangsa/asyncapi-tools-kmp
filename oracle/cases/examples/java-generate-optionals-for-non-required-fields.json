@@ -1,0 +1,19 @@
+{
+  "description": "Upstream example java-generate-optionals-for-non-required-fields",
+  "generator": "java",
+  "generatorOptions": {
+    "useOptionalForNullableProperties": true
+  },
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "string",
+        "additionalItems": false
+      }
+    }
+  }
+}

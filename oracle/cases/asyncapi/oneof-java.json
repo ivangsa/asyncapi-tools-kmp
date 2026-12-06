@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example oneof -> java (default options)",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/oneof.yml"
+}

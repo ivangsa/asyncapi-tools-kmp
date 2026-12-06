@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example kraken-websocket-request-reply-multiple-channels -> go (default options)",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/kraken-websocket-request-reply-multiple-channels.yml"
+}

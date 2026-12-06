@@ -1,0 +1,13 @@
+{
+  "case": "examples/java-change-collection-type.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "public class Root {\n  private List<String> email;\n\n  public List<String> getEmail() { return this.email; }\n  public void setEmail(List<String> email) { this.email = email; }\n}",
+      "dependencies": [
+        "import java.util.List;"
+      ]
+    }
+  ]
+}

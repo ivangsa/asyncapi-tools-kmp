@@ -1,0 +1,17 @@
+{
+  "description": "Upstream example generate-cplusplus-models",
+  "generator": "cplusplus",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "case": "examples/csharp-generate-equals-and-hashcode.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "public partial class Root\n{\n  private string? email;\n\n  public string? Email \n  {\n    get { return email; }\n    set { this.email = value; }\n  }\n\n  public override bool Equals(object obj)\n  {\n    if(obj is Root model)\n    {\n      if(ReferenceEquals(this, model)) { return true; }\n      return Object.Equals(Email, model.Email);\n    }\n\n    return false;\n  }\n\n  public override int GetHashCode()\n  {\n    HashCode hash = new HashCode();\n    hash.Add(Email);\n    return hash.ToHashCode();\n  }\n}",
+      "dependencies": [
+        "using System;"
+      ]
+    }
+  ]
+}

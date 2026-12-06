@@ -1,0 +1,24 @@
+{
+  "description": "Upstream example javascript-generate-example",
+  "generator": "javascript",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JS_COMMON_PRESET",
+      "options": {
+        "example": true
+      }
+    }
+  ],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email"
+      }
+    }
+  }
+}

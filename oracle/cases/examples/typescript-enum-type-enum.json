@@ -1,0 +1,22 @@
+{
+  "description": "Upstream example typescript-enum-type (variant enum)",
+  "generator": "typescript",
+  "generatorOptions": {
+    "enumType": "enum"
+  },
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "eventType": {
+        "type": "string",
+        "enum": [
+          "ping",
+          "pong"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "description": "Upstream example asyncapi-from-object; AsyncAPI 2.2.0 input converted to 3.0.0 with @asyncapi/converter 2.0.2 (D3)",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": {
+      "title": "example",
+      "version": "0.1.0"
+    },
+    "channels": {
+      "/test": {
+        "address": "/test",
+        "messages": {
+          "subscribe.message": {
+            "payload": {
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "operations": {
+      "/test.subscribe": {
+        "action": "send",
+        "channel": {
+          "$ref": "#/channels/~1test"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/~1test/messages/subscribe.message"
+          }
+        ]
+      }
+    }
+  }
+}

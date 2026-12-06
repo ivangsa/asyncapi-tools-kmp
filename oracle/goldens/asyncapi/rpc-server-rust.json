@@ -1,0 +1,16 @@
+{
+  "case": "asyncapi/rpc-server-rust.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema2",
+      "result": "// AnonymousSchema2 represents a AnonymousSchema2 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AnonymousSchema2 {\n    #[serde(rename=\"result\", skip_serializing_if = \"Option::is_none\")]\n    pub result: Option<f64>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema4",
+      "result": "// AnonymousSchema4 represents a AnonymousSchema4 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AnonymousSchema4 {\n    #[serde(rename=\"numbers\", skip_serializing_if = \"Option::is_none\")]\n    pub numbers: Option<Vec<F64>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

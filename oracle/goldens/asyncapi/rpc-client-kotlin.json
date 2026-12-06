@@ -1,0 +1,16 @@
+{
+  "case": "asyncapi/rpc-client-kotlin.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_2",
+      "result": "data class AnonymousSchema_2(\n    val result: Double? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_4",
+      "result": "data class AnonymousSchema_4(\n    val numbers: List<Double>? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "description": "Upstream example java-generate-marshalling",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET",
+      "options": {
+        "equal": false,
+        "hashCode": false,
+        "classToString": false,
+        "marshalling": true
+      }
+    }
+  ],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email"
+      }
+    }
+  }
+}

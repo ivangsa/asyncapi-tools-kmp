@@ -1,0 +1,15 @@
+{
+  "case": "examples/java-generate-marshalling.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "public class Root {\n  private String email;\n\n  public String getEmail() { return this.email; }\n  public void setEmail(String email) { this.email = email; }\n\n  public String marshal() {\n    List<String> propList = new ArrayList();\n      if(this.email != null) {\n            propList.add(\"email:\"+this.email.toString());\n        }\n    return propList.stream().collect(Collectors.joining(\",\"));\n  }\n\n  public static Root unmarshal(String json) {\n    Root result = new Root();\n    JSONObject jsonObject = new JSONObject(json);\n      if(jsonObject.has(\"email\")) {\n            result.setEmail(jsonObject.getString(\"email\"));\n          }\n    return result;\n  }\n}",
+      "dependencies": [
+        "import java.util.stream;",
+        "import org.json.JSONObject;",
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example social-media/notification-service (multi-file, relative $refs via file URI) -> csharp (default options)",
+  "generator": "csharp",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/social-media/notification-service/asyncapi.yaml",
+  "inputUri": true
+}

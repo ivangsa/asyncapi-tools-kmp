@@ -1,0 +1,27 @@
+{
+  "case": "asyncapi/anyof-python.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey",
+      "result": "class ObjectWithKey: \n  def __init__(self, input: Dict):\n    if 'key' in input:\n      self._key: str = input['key']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def key(self) -> str:\n    return self._key\n  @key.setter\n  def key(self, key: str):\n    self._key = key\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "ObjectWithKey2",
+      "result": "class ObjectWithKey2: \n  def __init__(self, input: Dict):\n    if 'key2' in input:\n      self._key2: str = input['key2']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def key2(self) -> str:\n    return self._key2\n  @key2.setter\n  def key2(self, key2: str):\n    self._key2 = key2\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/mercure-rust.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema2",
+      "result": "// AnonymousSchema2 represents a AnonymousSchema2 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AnonymousSchema2 {\n    #[serde(rename=\"@id\", skip_serializing_if = \"Option::is_none\")]\n    pub at_id: Option<String>,\n    #[serde(rename=\"@type\", skip_serializing_if = \"Option::is_none\")]\n    pub at_type: Option<String>,\n    #[serde(rename=\"name\", skip_serializing_if = \"Option::is_none\")]\n    pub name: Option<String>,\n    #[serde(rename=\"isbn\", skip_serializing_if = \"Option::is_none\")]\n    pub isbn: Option<String>,\n    #[serde(rename=\"abstract\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_abstract: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "case": "asyncapi/social-media-comments-service-php.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "CommentLikedPayload",
+      "result": "final class CommentLikedPayload\n{\n  private ?string $commentId;\n\n  public function getCommentId(): ?string { return $this->commentId; }\n  public function setCommentId(?string $commentId): void { $this->commentId = $commentId; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "CommentChangedPayload",
+      "result": "final class CommentChangedPayload\n{\n  private ?string $commentId;\n  private ?int $likeCount;\n\n  public function getCommentId(): ?string { return $this->commentId; }\n  public function setCommentId(?string $commentId): void { $this->commentId = $commentId; }\n\n  public function getLikeCount(): ?int { return $this->likeCount; }\n  public function setLikeCount(?int $likeCount): void { $this->likeCount = $likeCount; }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/simple-dart.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_1",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_1 {\n  String? displayName;\n  String? email;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_1();\n}",
+      "dependencies": []
+    }
+  ]
+}

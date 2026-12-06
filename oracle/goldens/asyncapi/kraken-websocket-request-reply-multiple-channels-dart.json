@@ -1,0 +1,91 @@
+{
+  "case": "asyncapi/kraken-websocket-request-reply-multiple-channels-dart.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Pong",
+      "result": "class Pong {\n  String? event;\n  int? reqid;\n  Map<String, Object>? additionalProperties;\n\n  Pong();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Ping",
+      "result": "class Ping {\n  String? event;\n  int? reqid;\n  Map<String, Object>? additionalProperties;\n\n  Ping();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "class Heartbeat {\n  String? event;\n  Map<String, Object>? additionalProperties;\n\n  Heartbeat();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "SystemStatus",
+      "result": "class SystemStatus {\n  String? event;\n  int? connectionId;\n  Status? status;\n  String? version;\n  Map<String, Object>? additionalProperties;\n\n  SystemStatus();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "enum Status {\n  \"online\", \"maintenance\", \"cancel_only\", \"limit_only\", \"post_only\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "SubscriptionStatusError",
+      "result": "class SubscriptionStatusError {\n  String? errorMessage;\n  String? event;\n  int? reqid;\n  List<String>? pair;\n  Status? status;\n  AnonymousUnderscoreSchemaUnderscore_10? subscription;\n  Map<String, Object>? additionalProperties;\n\n  SubscriptionStatusError();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_10",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_10 {\n  Depth? depth;\n  Interval? interval;\n  int? maxratecount;\n  Name? name;\n  String? token;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_10();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Depth",
+      "result": "enum Depth {\n  10, 25, 100, 500, 1000\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Interval",
+      "result": "enum Interval {\n  1, 5, 15, 30, 60, 240, 1440, 10080, 21600\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Name",
+      "result": "enum Name {\n  \"book\", \"ohlc\", \"openOrders\", \"ownTrades\", \"spread\", \"ticker\", \"trade\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "SubscriptionStatusSuccess",
+      "result": "class SubscriptionStatusSuccess {\n  String? channelId;\n  String? channelName;\n  String? event;\n  int? reqid;\n  List<String>? pair;\n  Status? status;\n  AnonymousUnderscoreSchemaUnderscore_10? subscription;\n  Map<String, Object>? additionalProperties;\n\n  SubscriptionStatusSuccess();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_12",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_12 {\n  String? event;\n  int? reqid;\n  Map<String, Object>? data;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_12();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Subscribe",
+      "result": "class Subscribe {\n  String? event;\n  int? reqid;\n  List<String>? pair;\n  AnonymousUnderscoreSchemaUnderscore_16? subscription;\n  Map<String, Object>? additionalProperties;\n\n  Subscribe();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_16",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_16 {\n  Depth? depth;\n  Interval? interval;\n  Name? name;\n  bool? ratecounter;\n  bool? snapshot;\n  String? token;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_16();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Unsubscribe",
+      "result": "class Unsubscribe {\n  String? event;\n  int? reqid;\n  List<String>? pair;\n  AnonymousUnderscoreSchemaUnderscore_18? subscription;\n  Map<String, Object>? additionalProperties;\n\n  Unsubscribe();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_18",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_18 {\n  Depth? depth;\n  Interval? interval;\n  Name? name;\n  String? token;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_18();\n}",
+      "dependencies": []
+    }
+  ]
+}

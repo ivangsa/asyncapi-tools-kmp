@@ -1,0 +1,22 @@
+{
+  "case": "examples/generate-python-pydantic-models.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "class Root(BaseModel): \n  optional_field: Optional[str] = Field(description='''this field is optional''', default=None, alias='''optionalField''')\n  required_field: str = Field(description='''this field is required''', alias='''requiredField''')\n  no_description: Optional[str] = Field(default=None, alias='''noDescription''')\n  options: Optional[Options] = Field(default=None)\n  content_type: Optional[str] = Field(default=None, alias='''content-type''')\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Dict, Optional, Any",
+        "from pydantic import BaseModel, Field"
+      ]
+    },
+    {
+      "modelName": "Options",
+      "result": "class Options(Enum): \n  NUMBER_123 = 123\n  NUMBER_213 = 213\n  RESERVED_TRUE = \"true\"\n  RUN = \"Run\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    }
+  ]
+}
