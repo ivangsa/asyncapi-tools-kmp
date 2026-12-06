@@ -1,6 +1,7 @@
 package com.asyncapi.kmp.modelina.generators.typescript
 
 import com.asyncapi.kmp.modelina.generators.Indentation
+import com.asyncapi.kmp.modelina.input.AvroSchemaInputProcessor
 import com.asyncapi.kmp.modelina.metamodel.JsonSchemaOptions
 import com.asyncapi.kmp.modelina.metamodel.OpenApiOptions
 import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
@@ -23,15 +24,16 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlin.test.Test
 import kotlin.test.assertTrue
 import kotlin.test.fail
+import kotlin.time.Duration.Companion.minutes
 
 /**
  * Runs every TypeScript oracle golden under `oracle/goldens/` (all groups: typescript, examples, asyncapi, ...) (D10).
- * Skipped (counted): other generators (later phases) and non-JSON-Schema inputs (AsyncAPI/Avro,
- * phase 3). Unknown options or presets fail, so cases never pass by ignoring a setting.
+ * Skipped (counted): other generators (later phases) and AsyncAPI inputs (phase 3, M3.004). Avro input runs
+ * with the opt-in (D22). Unknown options or presets fail, so cases never pass by ignoring a setting.
  */
 class TypeScriptGoldensTest {
     @Test
-    fun `every TypeScript golden matches`() = runTest {
+    fun `every TypeScript golden matches`() = runTest(timeout = 10.minutes) {
         val skipped = mutableListOf<String>()
         val failures = mutableListOf<String>()
         var passed = 0
@@ -69,13 +71,11 @@ class TypeScriptGoldensTest {
         val generator = case["generator"]?.jsonPrimitive?.content
         if (generator != "typescript") return "generator $generator"
         val inputFile = case["inputFile"]?.jsonPrimitive?.content
-        if (inputFile != null && (!inputFile.endsWith(".json") || case["inputUri"]?.jsonPrimitive?.boolean == true)) {
+        if (inputFile != null && (!(inputFile.endsWith(".json") || inputFile.endsWith(".avsc")) || case["inputUri"]?.jsonPrimitive?.boolean == true)) {
             return "input file $inputFile"
         }
         val input = input(case) as? Map<*, *> ?: return null
         if ("asyncapi" in input) return "asyncapi input"
-        val type = input["type"]
-        if (type is String && type !in JSON_SCHEMA_TYPES) return "Avro input"
         return null
     }
 
@@ -85,8 +85,10 @@ class TypeScriptGoldensTest {
     private suspend fun generate(case: JsonObject): List<GoldenModel> {
         val options = options(case["generatorOptions"]?.jsonObject ?: JsonObject(emptyMap()))
             .copy(presets = case["presets"]?.jsonArray?.map { preset(it.jsonObject) } ?: emptyList())
-        val generator = TypeScriptGenerator(options)
         val input = input(case)
+        // upstream processes Avro by default; the port needs the opt-in (D3, D22)
+        val avro = AvroSchemaInputProcessor().shouldProcess(input)
+        val generator = TypeScriptGenerator(if (avro) options.copy(processorOptions = options.processorOptions.copy(avro = true)) else options)
         val complete = case["completeModels"]?.jsonObject
         val models = if (complete == null) {
             generator.generateResolvingRefs(input)
@@ -206,9 +208,5 @@ class TypeScriptGoldensTest {
     private fun <E> enumValue(value: JsonElement, vararg values: Pair<String, E>): E {
         val text = value.jsonPrimitive.content
         return values.firstOrNull { it.first == text }?.second ?: fail("unsupported value $text")
-    }
-
-    private companion object {
-        val JSON_SCHEMA_TYPES = setOf("string", "number", "integer", "boolean", "object", "array", "null")
     }
 }

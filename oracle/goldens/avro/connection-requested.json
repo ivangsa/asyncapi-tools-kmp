@@ -1,0 +1,21 @@
+{
+  "case": "avro/connection-requested.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q50+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "ConnectionRequested",
+      "result": "class ConnectionRequested {\n  private _metadata: EventMetadata;\n  private _authCode: EncryptedString;\n  private _refreshToken: any;\n  private _triggeredBy: string;\n\n  constructor(input: {\n    metadata: EventMetadata,\n    authCode: EncryptedString,\n    refreshToken: any,\n    triggeredBy: string,\n  }) {\n    this._metadata = input.metadata;\n    this._authCode = input.authCode;\n    this._refreshToken = input.refreshToken;\n    this._triggeredBy = input.triggeredBy;\n  }\n\n  get metadata(): EventMetadata { return this._metadata; }\n  set metadata(metadata: EventMetadata) { this._metadata = metadata; }\n\n  get authCode(): EncryptedString { return this._authCode; }\n  set authCode(authCode: EncryptedString) { this._authCode = authCode; }\n\n  get refreshToken(): any { return this._refreshToken; }\n  set refreshToken(refreshToken: any) { this._refreshToken = refreshToken; }\n\n  get triggeredBy(): string { return this._triggeredBy; }\n  set triggeredBy(triggeredBy: string) { this._triggeredBy = triggeredBy; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "EventMetadata",
+      "result": "class EventMetadata {\n  private _id: string;\n  private _timestamp: number;\n  private _correlationId: any;\n  private _publisherContext: any;\n\n  constructor(input: {\n    id: string,\n    timestamp: number,\n    correlationId: any,\n    publisherContext: any,\n  }) {\n    this._id = input.id;\n    this._timestamp = input.timestamp;\n    this._correlationId = input.correlationId;\n    this._publisherContext = input.publisherContext;\n  }\n\n  get id(): string { return this._id; }\n  set id(id: string) { this._id = id; }\n\n  get timestamp(): number { return this._timestamp; }\n  set timestamp(timestamp: number) { this._timestamp = timestamp; }\n\n  get correlationId(): any { return this._correlationId; }\n  set correlationId(correlationId: any) { this._correlationId = correlationId; }\n\n  get publisherContext(): any { return this._publisherContext; }\n  set publisherContext(publisherContext: any) { this._publisherContext = publisherContext; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "EncryptedString",
+      "result": "class EncryptedString {\n  private _value: string;\n  private _nonce: string;\n  private _key: string;\n\n  constructor(input: {\n    value: string,\n    nonce: string,\n    key: string,\n  }) {\n    this._value = input.value;\n    this._nonce = input.nonce;\n    this._key = input.key;\n  }\n\n  get value(): string { return this._value; }\n  set value(value: string) { this._value = value; }\n\n  get nonce(): string { return this._nonce; }\n  set nonce(nonce: string) { this._nonce = nonce; }\n\n  get key(): string { return this._key; }\n  set key(key: string) { this._key = key; }\n}",
+      "dependencies": []
+    }
+  ]
+}

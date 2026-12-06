@@ -1,0 +1,7 @@
+{
+  "description": "Avro (opt-in, D22): upstream AvroSchemaInputProcessor/basic.json",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/avro/basic.avsc"
+}

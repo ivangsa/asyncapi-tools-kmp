@@ -1,0 +1,107 @@
+--- a/src/helpers/AvroToMetaModel.ts
++++ b/src/helpers/AvroToMetaModel.ts
+@@ -38,6 +38,11 @@
+   return containsAllTypesButNotNull || containsAllTypes;
+ }
+ 
++// QUIRK Q50 (fixed): a string type is matched exactly, not as substring
++function typeIncludes(type: AvroSchema["type"], name: string): boolean {
++  return typeof type === 'string' ? type === name : Array.isArray(type) && type.includes(name);
++}
++
+ export function AvroToMetaModel(
+   avroSchemaModel: AvroSchema,
+   alreadySeenModels: Map<AvroSchema, MetaModel> = new Map()
+@@ -134,7 +139,7 @@
+   if (
+     (typeof avroSchemaModel.type === 'string' ||
+       Array.isArray(avroSchemaModel.type)) &&
+-    avroSchemaModel.type.includes('boolean')
++    typeIncludes(avroSchemaModel.type, 'boolean')
+   ) {
+     return new BooleanModel(
+       name,
+@@ -151,8 +156,8 @@
+   if (
+     (typeof avroSchemaModel.type === 'string' ||
+       Array.isArray(avroSchemaModel.type)) &&
+-    (avroSchemaModel.type.includes('int') ||
+-      avroSchemaModel.type.includes('long'))
++    (typeIncludes(avroSchemaModel.type, 'int') ||
++      typeIncludes(avroSchemaModel.type, 'long'))
+   ) {
+     return new IntegerModel(
+       name,
+@@ -169,8 +174,8 @@
+   if (
+     (typeof avroSchemaModel.type === 'string' ||
+       Array.isArray(avroSchemaModel.type)) &&
+-    (avroSchemaModel.type.includes('float') ||
+-      avroSchemaModel.type.includes('double'))
++    (typeIncludes(avroSchemaModel.type, 'float') ||
++      typeIncludes(avroSchemaModel.type, 'double'))
+   ) {
+     return new FloatModel(
+       name,
+@@ -187,13 +192,13 @@
+   if (
+     ((typeof avroSchemaModel.type === 'string' ||
+       Array.isArray(avroSchemaModel.type)) &&
+-      avroSchemaModel.type.includes('string')) ||
++      typeIncludes(avroSchemaModel.type, 'string')) ||
+     ((typeof avroSchemaModel.type === 'string' ||
+       Array.isArray(avroSchemaModel.type)) &&
+-      avroSchemaModel.type.includes('fixed')) ||
++      typeIncludes(avroSchemaModel.type, 'fixed')) ||
+     ((typeof avroSchemaModel.type === 'string' ||
+       Array.isArray(avroSchemaModel.type)) &&
+-      avroSchemaModel.type.includes('bytes'))
++      typeIncludes(avroSchemaModel.type, 'bytes'))
+   ) {
+     return new StringModel(
+       name,
+@@ -210,7 +215,7 @@
+   if (
+     ((typeof avroSchemaModel.type === 'string' ||
+       Array.isArray(avroSchemaModel.type)) &&
+-      avroSchemaModel.type.includes('enum')) ||
++      typeIncludes(avroSchemaModel.type, 'enum')) ||
+     Array.isArray(avroSchemaModel.symbols)
+   ) {
+     const enumValueToEnumValueModel = (enumValue: unknown): EnumValueModel => {
+@@ -249,7 +254,7 @@
+   const containsTypeWithNull =
+     Array.isArray(avroSchemaModel.type) &&
+     avroSchemaModel.type.length === 2 &&
+-    avroSchemaModel.type.includes('null');
++    typeIncludes(avroSchemaModel.type, 'null');
+ 
+   if (containsTypeWithNull) {
+     return undefined;
+@@ -316,7 +321,7 @@
+   if (
+     (typeof avroSchemaModel.type === 'string' ||
+       Array.isArray(avroSchemaModel.type)) &&
+-    avroSchemaModel.type.includes('record')
++    typeIncludes(avroSchemaModel.type, 'record')
+   ) {
+     const metaModel = new ObjectModel(
+       name,
+@@ -350,7 +355,7 @@
+   if (
+     (typeof avroSchemaModel.type === 'string' ||
+       Array.isArray(avroSchemaModel.type)) &&
+-    avroSchemaModel.type?.includes('array')
++    typeIncludes(avroSchemaModel.type, 'array')
+   ) {
+     const placeholderModel = new AnyModel(
+       '',
+@@ -383,7 +388,7 @@
+   if (
+     (typeof avroSchemaModel.type === 'string' ||
+       Array.isArray(avroSchemaModel.type)) &&
+-    avroSchemaModel.type?.includes('map')
++    typeIncludes(avroSchemaModel.type, 'map')
+   ) {
+     const keyModel = new StringModel(
+       '',

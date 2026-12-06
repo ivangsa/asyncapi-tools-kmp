@@ -1,0 +1,9 @@
+{
+  "description": "Avro (opt-in, D22): spec types with mapType map",
+  "generator": "typescript",
+  "generatorOptions": {
+    "mapType": "map"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/avro/spec-types.avsc"
+}

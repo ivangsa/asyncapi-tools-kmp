@@ -1,0 +1,15 @@
+{
+  "description": "Avro (opt-in, D22): spec types with marshalling + example",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "TS_COMMON_PRESET",
+      "options": {
+        "marshalling": true,
+        "example": true
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/avro/spec-types.avsc"
+}

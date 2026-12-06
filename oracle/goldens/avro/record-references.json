@@ -1,0 +1,16 @@
+{
+  "case": "avro/record-references.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q50+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "RecordWithReferences",
+      "result": "class RecordWithReferences {\n  private _record1: Record1;\n  private _fieldThatDefineRecordInUnion: any;\n  private _fieldThatReuseRecordDefinedInUnion: any;\n  private _fieldThatReuseRecord1: any;\n  private _simpleField: string;\n\n  constructor(input: {\n    record1: Record1,\n    fieldThatDefineRecordInUnion: any,\n    fieldThatReuseRecordDefinedInUnion: any,\n    fieldThatReuseRecord1: any,\n    simpleField: string,\n  }) {\n    this._record1 = input.record1;\n    this._fieldThatDefineRecordInUnion = input.fieldThatDefineRecordInUnion;\n    this._fieldThatReuseRecordDefinedInUnion = input.fieldThatReuseRecordDefinedInUnion;\n    this._fieldThatReuseRecord1 = input.fieldThatReuseRecord1;\n    this._simpleField = input.simpleField;\n  }\n\n  get record1(): Record1 { return this._record1; }\n  set record1(record1: Record1) { this._record1 = record1; }\n\n  get fieldThatDefineRecordInUnion(): any { return this._fieldThatDefineRecordInUnion; }\n  set fieldThatDefineRecordInUnion(fieldThatDefineRecordInUnion: any) { this._fieldThatDefineRecordInUnion = fieldThatDefineRecordInUnion; }\n\n  get fieldThatReuseRecordDefinedInUnion(): any { return this._fieldThatReuseRecordDefinedInUnion; }\n  set fieldThatReuseRecordDefinedInUnion(fieldThatReuseRecordDefinedInUnion: any) { this._fieldThatReuseRecordDefinedInUnion = fieldThatReuseRecordDefinedInUnion; }\n\n  get fieldThatReuseRecord1(): any { return this._fieldThatReuseRecord1; }\n  set fieldThatReuseRecord1(fieldThatReuseRecord1: any) { this._fieldThatReuseRecord1 = fieldThatReuseRecord1; }\n\n  get simpleField(): string { return this._simpleField; }\n  set simpleField(simpleField: string) { this._simpleField = simpleField; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Record1",
+      "result": "class Record1 {\n  private _reservedString: string;\n\n  constructor(input: {\n    reservedString: string,\n  }) {\n    this._reservedString = input.reservedString;\n  }\n\n  get reservedString(): string { return this._reservedString; }\n  set reservedString(reservedString: string) { this._reservedString = reservedString; }\n}",
+      "dependencies": []
+    }
+  ]
+}

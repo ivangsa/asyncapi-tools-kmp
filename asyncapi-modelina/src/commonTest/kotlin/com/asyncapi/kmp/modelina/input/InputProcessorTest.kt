@@ -13,7 +13,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertSame
-import kotlin.test.assertTrue
 
 // Upstream: test/processors/InputProcessor.spec.ts
 // Adapted: `setProcessor`/`getProcessors` map → constructor list + default (D20). Routing tests use recording
@@ -64,6 +63,7 @@ class InputProcessorTest {
         assertIs<JsonSchemaInputProcessor>(processor.defaultProcessor)
         assertTrue(processor.processors.any { it is SwaggerInputProcessor })
         assertTrue(processor.processors.any { it is OpenApiInputProcessor })
+        assertTrue(processor.processors.any { it is AvroSchemaInputProcessor })
     }
 
     @Test

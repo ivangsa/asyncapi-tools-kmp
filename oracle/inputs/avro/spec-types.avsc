@@ -1,0 +1,123 @@
+{
+  "name": "SpecTypes",
+  "type": "record",
+  "fields": [
+    {
+      "name": "nullableString",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    {
+      "name": "singleString",
+      "type": [
+        "string"
+      ]
+    },
+    {
+      "name": "untyped"
+    },
+    {
+      "name": "anyType",
+      "type": [
+        "string",
+        "float",
+        "int",
+        "double",
+        "enum",
+        "long",
+        "boolean",
+        "record",
+        "array",
+        "null"
+      ]
+    },
+    {
+      "name": "anyTypeWithoutNull",
+      "type": [
+        "string",
+        "float",
+        "int",
+        "double",
+        "enum",
+        "long",
+        "boolean",
+        "record",
+        "array"
+      ]
+    },
+    {
+      "name": "flag",
+      "type": "boolean"
+    },
+    {
+      "name": "text",
+      "type": "string"
+    },
+    {
+      "name": "ratio",
+      "type": "float"
+    },
+    {
+      "name": "amount",
+      "type": "double"
+    },
+    {
+      "name": "count",
+      "type": "long"
+    },
+    {
+      "name": "index",
+      "type": "int"
+    },
+    {
+      "name": "status",
+      "type": "enum",
+      "symbols": [
+        "hello",
+        "2"
+      ]
+    },
+    {
+      "name": "tags",
+      "type": "array",
+      "items": "string"
+    },
+    {
+      "name": "checksum",
+      "type": {
+        "name": "Checksum",
+        "type": "fixed"
+      }
+    },
+    {
+      "name": "payload",
+      "type": {
+        "name": "Payload",
+        "type": "bytes"
+      }
+    },
+    {
+      "name": "wrapped",
+      "type": {
+        "name": "Wrapped",
+        "type": "int"
+      }
+    },
+    {
+      "name": "counts",
+      "type": {
+        "type": "map",
+        "values": "integer"
+      }
+    },
+    {
+      "name": "labels",
+      "type": {
+        "type": "map",
+        "values": "string"
+      }
+    }
+  ]
+}
