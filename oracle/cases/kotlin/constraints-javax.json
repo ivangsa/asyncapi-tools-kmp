@@ -1,0 +1,14 @@
+{
+  "description": "Kotlin: KOTLIN_CONSTRAINTS_PRESET useJakarta false",
+  "generator": "kotlin",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "KOTLIN_CONSTRAINTS_PRESET",
+      "options": {
+        "useJakarta": false
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/constrained.json"
+}

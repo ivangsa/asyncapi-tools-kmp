@@ -1,0 +1,20 @@
+--- a/src/generators/kotlin/presets/ConstraintsPreset.ts
++++ b/src/generators/kotlin/presets/ConstraintsPreset.ts
+@@ -102,7 +102,7 @@
+     );
+   }
+ 
+-  if (originalInput['exclusiveMinimum'] !== undefined) {
++  if (typeof originalInput['exclusiveMinimum'] === 'number') {
+     annotations.push(
+       renderer.renderAnnotation(
+         'Min',
+@@ -118,7 +118,7 @@
+     );
+   }
+ 
+-  if (originalInput['exclusiveMaximum'] !== undefined) {
++  if (typeof originalInput['exclusiveMaximum'] === 'number') {
+     annotations.push(
+       renderer.renderAnnotation(
+         'Max',

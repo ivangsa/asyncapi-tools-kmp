@@ -85,7 +85,7 @@ class KotlinGoldensTest {
     }
 
     /** Built-in presets not ported yet, with their task. */
-    private val unportedPresets = mapOf("KOTLIN_CONSTRAINTS_PRESET" to "M4.015", "KOTLIN_DESCRIPTION_PRESET" to "M4.016")
+    private val unportedPresets = mapOf("KOTLIN_DESCRIPTION_PRESET" to "M4.016")
 
     private fun input(case: JsonObject): Any? = case["input"]?.toPlain()
         ?: readJsonFile("${TestPaths.REPO_DIR}/${case["inputFile"]!!.jsonPrimitive.content}").toPlain()
@@ -206,7 +206,23 @@ class KotlinGoldensTest {
     /** Built-in presets by upstream export name. */
     private fun preset(json: JsonObject): KotlinPreset {
         val name = json["name"]!!.jsonPrimitive.content
-        fail("unsupported preset $name")
+        val options = json["options"]?.jsonObject ?: JsonObject(emptyMap())
+        return when (name) {
+            "KOTLIN_CONSTRAINTS_PRESET" -> {
+                var presetOptions = KotlinConstraintsPresetOptions()
+                for ((key, value) in options) {
+                    presetOptions = when (key) {
+                        "useJakarta" -> presetOptions.copy(useJakarta = value.jsonPrimitive.boolean)
+                        // upstream example `kotlin-generate-jakarta-constraint-annotation` passes `importFrom`, which
+                        // the preset never reads (javax output)
+                        "importFrom" -> presetOptions
+                        else -> fail("unsupported $name option $key")
+                    }
+                }
+                kotlinConstraintsPreset(presetOptions)
+            }
+            else -> fail("unsupported preset $name")
+        }
     }
 
     private fun <E> enumValue(value: JsonElement, vararg values: Pair<String, E>): E {
