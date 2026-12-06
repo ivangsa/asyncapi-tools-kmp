@@ -11,6 +11,7 @@ import com.asyncapi.kmp.modelina.testing.toPlain
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import kotlin.test.assertIs
 import kotlin.test.assertSame
 
