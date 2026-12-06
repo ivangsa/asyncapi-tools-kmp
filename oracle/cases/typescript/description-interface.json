@@ -1,0 +1,14 @@
+{
+  "description": "TypeScript: TS_DESCRIPTION_PRESET on interfaces, union enums",
+  "generator": "typescript",
+  "generatorOptions": {
+    "modelType": "interface",
+    "enumType": "union"
+  },
+  "presets": [
+    {
+      "name": "TS_DESCRIPTION_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/described.json"
+}

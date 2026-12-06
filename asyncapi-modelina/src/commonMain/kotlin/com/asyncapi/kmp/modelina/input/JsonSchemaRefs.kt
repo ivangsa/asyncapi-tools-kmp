@@ -101,7 +101,8 @@ private class ExcludedValues {
     fun restore(root: Any?) {
         if (values.isEmpty()) return
         val visited = IdentitySet<Any>()
-        fun original(v: Any?): Any? = (v as? String)?.let { placeholders[it] }?.let { values[it] } ?: v
+        // a masked JSON null restores to null (not to its placeholder)
+        fun original(v: Any?): Any? = (v as? String)?.let { placeholders[it] }.let { if (it == null) v else values[it] }
         fun walk(value: Any?) {
             when (value) {
                 is MutableMap<*, *> -> {

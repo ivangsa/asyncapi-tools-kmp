@@ -116,6 +116,19 @@ class JsonSchemaInputProcessorTest {
     }
 
     @Test
+    fun `dereferencing keeps null values in examples`() = runTest {
+        val inputSchema = obj(
+            "\$id" to "Root",
+            "type" to "object",
+            "examples" to arr(null, "a"),
+            "properties" to obj("a" to obj("\$ref" to "#/definitions/A")),
+            "definitions" to obj("A" to obj("type" to "string")),
+        )
+        val model = assertIs<ObjectModel>(JsonSchemaInputProcessor().processResolvingRefs(inputSchema).models["Root"])
+        assertEquals(arr(null, "a"), (model.originalInput as Map<*, *>)["examples"])
+    }
+
+    @Test
     fun `should fail correctly when reference cannot be resolved`() = runTest {
         val e = assertFailsWith<IllegalArgumentException> {
             JsonSchemaInputProcessor().processResolvingRefs(fixture("wrong_references.json"))

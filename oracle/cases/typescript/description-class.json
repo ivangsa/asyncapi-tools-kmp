@@ -1,0 +1,11 @@
+{
+  "description": "TypeScript: TS_DESCRIPTION_PRESET on classes, edge-case descriptions/examples",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "TS_DESCRIPTION_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/described.json"
+}

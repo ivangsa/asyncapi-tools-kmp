@@ -1,0 +1,21 @@
+{
+  "case": "typescript/description-class.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Described",
+      "result": "/**\n * Root model with padded description\n * @example [object Object], 1,2, , text, 3.5\n */\nclass Described {\n  private _mode: Mode;\n  private _count?: number;\n  private _ratio?: number;\n  private _flag?: boolean;\n  private _empty?: string;\n  private _label?: string;\n  private _child?: Child;\n  private _choice?: string | number;\n  private _values?: string[];\n  private _meta?: Map<string, string>;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    mode: Mode,\n    count?: number,\n    ratio?: number,\n    flag?: boolean,\n    empty?: string,\n    label?: string,\n    child?: Child,\n    choice?: string | number,\n    values?: string[],\n    meta?: Map<string, string>,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._mode = input.mode;\n    this._count = input.count;\n    this._ratio = input.ratio;\n    this._flag = input.flag;\n    this._empty = input.empty;\n    this._label = input.label;\n    this._child = input.child;\n    this._choice = input.choice;\n    this._values = input.values;\n    this._meta = input.meta;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  /**\n   * Operating mode\n   * @example on\n   */\n  get mode(): Mode { return this._mode; }\n  set mode(mode: Mode) { this._mode = mode; }\n\n  get count(): number | undefined { return this._count; }\n  set count(count: number | undefined) { this._count = count; }\n\n  /**\n   * @example 0.5\n   */\n  get ratio(): number | undefined { return this._ratio; }\n  set ratio(ratio: number | undefined) { this._ratio = ratio; }\n\n  get flag(): boolean | undefined { return this._flag; }\n  set flag(flag: boolean | undefined) { this._flag = flag; }\n\n  get empty(): string | undefined { return this._empty; }\n  set empty(empty: string | undefined) { this._empty = empty; }\n\n  /**\n   * Multi\n   * line\n   * description\n   */\n  get label(): string | undefined { return this._label; }\n  set label(label: string | undefined) { this._label = label; }\n\n  /**\n   * A child\n   */\n  get child(): Child | undefined { return this._child; }\n  set child(child: Child | undefined) { this._child = child; }\n\n  /**\n   * A union\n   */\n  get choice(): string | number | undefined { return this._choice; }\n  set choice(choice: string | number | undefined) { this._choice = choice; }\n\n  /**\n   * Some values\n   * @example a,b\n   */\n  get values(): string[] | undefined { return this._values; }\n  set values(values: string[] | undefined) { this._values = values; }\n\n  /**\n   * Free metadata\n   */\n  get meta(): Map<string, string> | undefined { return this._meta; }\n  set meta(meta: Map<string, string> | undefined) { this._meta = meta; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Mode",
+      "result": "/**\n * Operating mode\n * @example on\n */\nenum Mode {\n  ON = \"on\",\n  OFF = \"off\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Child",
+      "result": "/**\n * A child\n */\nclass Child {\n  private _reservedName?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedName?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedName = input.reservedName;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  /**\n   * Child name\n   * @example Ann, Bob\n   */\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "description": "TypeScript: TS_DESCRIPTION_PRESET + TS_COMMON_PRESET on Order schema",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "TS_DESCRIPTION_PRESET"
+    },
+    {
+      "name": "TS_COMMON_PRESET",
+      "options": {
+        "marshalling": true,
+        "example": true
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

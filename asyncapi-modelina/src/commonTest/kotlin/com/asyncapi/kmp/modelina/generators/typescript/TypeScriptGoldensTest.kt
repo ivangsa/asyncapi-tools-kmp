@@ -179,6 +179,10 @@ class TypeScriptGoldensTest {
                 }
                 typeScriptCommonPreset(presetOptions)
             }
+            "TS_DESCRIPTION_PRESET" -> {
+                if (options.isNotEmpty()) fail("unsupported $name options")
+                typeScriptDescriptionPreset()
+            }
             else -> fail("unsupported preset $name")
         }
     }

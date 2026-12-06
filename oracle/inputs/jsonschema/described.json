@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "Described",
+  "type": "object",
+  "description": "  Root model with padded description  ",
+  "examples": [{ "a": 1 }, [1, 2], null, "text", 3.5],
+  "required": ["mode"],
+  "properties": {
+    "mode": { "title": "Mode", "type": "string", "enum": ["on", "off"], "description": "Operating mode", "examples": ["on"] },
+    "count": { "type": "integer", "description": "", "examples": 0 },
+    "ratio": { "type": "number", "examples": 0.5 },
+    "flag": { "type": "boolean", "examples": false },
+    "empty": { "type": "string", "examples": "" },
+    "label": { "type": "string", "description": "Multi\nline\ndescription" },
+    "child": {
+      "$id": "Child",
+      "type": "object",
+      "description": "A child",
+      "properties": { "name": { "type": "string", "description": "Child name", "examples": ["Ann", "Bob"] } }
+    },
+    "choice": { "$id": "Choice", "oneOf": [{ "type": "string" }, { "type": "integer" }], "description": "A union" },
+    "values": { "type": "array", "items": { "type": "string" }, "description": "Some values", "examples": [["a", "b"]] },
+    "meta": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Free metadata" }
+  }
+}

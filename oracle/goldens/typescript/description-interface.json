@@ -1,0 +1,21 @@
+{
+  "case": "typescript/description-interface.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Described",
+      "result": "/**\n * Root model with padded description\n * @example [object Object], 1,2, , text, 3.5\n */\ninterface Described {\n  /**\n   * Operating mode\n   * @example on\n   */\n  mode: Mode;\n  count?: number;\n  /**\n   * @example 0.5\n   */\n  ratio?: number;\n  flag?: boolean;\n  empty?: string;\n  /**\n   * Multi\n   * line\n   * description\n   */\n  label?: string;\n  /**\n   * A child\n   */\n  child?: Child;\n  /**\n   * A union\n   */\n  choice?: string | number;\n  /**\n   * Some values\n   * @example a,b\n   */\n  values?: string[];\n  /**\n   * Free metadata\n   */\n  meta?: Map<string, string>;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Mode",
+      "result": "/**\n * Operating mode\n * @example on\n */\ntype Mode = \"on\" | \"off\";",
+      "dependencies": []
+    },
+    {
+      "modelName": "Child",
+      "result": "/**\n * A child\n */\ninterface Child {\n  /**\n   * Child name\n   * @example Ann, Bob\n   */\n  reservedName?: string;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    }
+  ]
+}
