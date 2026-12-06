@@ -1,0 +1,21 @@
+{
+  "case": "avro/person.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q50+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Person",
+      "result": "class Person {\n  private _reservedName: string;\n  private _age: number | null;\n  private _favoriteProgrammingLanguage: ProgrammingLanguage;\n  private _address: Address;\n  private _someid: string;\n\n  constructor(input: {\n    reservedName: string,\n    age: number | null,\n    favoriteProgrammingLanguage: ProgrammingLanguage,\n    address: Address,\n    someid: string,\n  }) {\n    this._reservedName = input.reservedName;\n    this._age = input.age;\n    this._favoriteProgrammingLanguage = input.favoriteProgrammingLanguage;\n    this._address = input.address;\n    this._someid = input.someid;\n  }\n\n  get reservedName(): string { return this._reservedName; }\n  set reservedName(reservedName: string) { this._reservedName = reservedName; }\n\n  get age(): number | null { return this._age; }\n  set age(age: number | null) { this._age = age; }\n\n  get favoriteProgrammingLanguage(): ProgrammingLanguage { return this._favoriteProgrammingLanguage; }\n  set favoriteProgrammingLanguage(favoriteProgrammingLanguage: ProgrammingLanguage) { this._favoriteProgrammingLanguage = favoriteProgrammingLanguage; }\n\n  get address(): Address { return this._address; }\n  set address(address: Address) { this._address = address; }\n\n  get someid(): string { return this._someid; }\n  set someid(someid: string) { this._someid = someid; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ProgrammingLanguage",
+      "result": "enum ProgrammingLanguage {\n  JS = \"JS\",\n  RESERVED_JAVA = \"Java\",\n  GO = \"Go\",\n  RUST = \"Rust\",\n  C = \"C\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "class Address {\n  private _zipcode: number;\n\n  constructor(input: {\n    zipcode: number,\n  }) {\n    this._zipcode = input.zipcode;\n  }\n\n  get zipcode(): number { return this._zipcode; }\n  set zipcode(zipcode: number) { this._zipcode = zipcode; }\n}",
+      "dependencies": []
+    }
+  ]
+}

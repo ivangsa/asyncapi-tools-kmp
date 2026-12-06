@@ -1,0 +1,21 @@
+{
+  "case": "avro/basic-interface.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q50+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Person",
+      "result": "interface Person {\n  reservedName: string;\n  serialNo: string;\n  email: string | null;\n  age: number | null;\n  favoriteProgrammingLanguage: ProgrammingLanguage;\n  certifications: string[];\n  address: Address;\n  weight: number;\n  height: number;\n  someid: string;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ProgrammingLanguage",
+      "result": "type ProgrammingLanguage = \"JS\" | \"Java\" | \"Go\" | \"Rust\" | \"C\";",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "interface Address {\n  zipcode: number;\n  country: string | null;\n}",
+      "dependencies": []
+    }
+  ]
+}

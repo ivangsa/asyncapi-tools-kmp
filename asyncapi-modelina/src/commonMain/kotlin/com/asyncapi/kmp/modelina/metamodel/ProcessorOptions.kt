@@ -9,11 +9,14 @@ import com.asyncapi.kmp.modelina.util.ModelLogger
  * options) not needed: AsyncAPI input arrives pre-parsed (map contract); `typescript` excluded (D3).
  *
  * @property jsonSchema applies to every processor (AsyncAPI/OpenAPI/Swagger schemas are interpreted the same way)
+ * @property avro Avro opt-in (D3, D22): process standalone Avro schemas and AsyncAPI Avro payloads. Off by default:
+ * Avro input is rejected and AsyncAPI Avro payloads are skipped.
  * @property logger receives processing messages (D21: no global logger)
  */
 public data class ProcessorOptions(
     val jsonSchema: JsonSchemaOptions = JsonSchemaOptions(),
     val openapi: OpenApiOptions = OpenApiOptions(),
+    val avro: Boolean = false,
     val logger: ModelLogger = ModelLogger.NONE,
 )
 

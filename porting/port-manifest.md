@@ -96,7 +96,7 @@ See `porting/core-design.md` §9. Sequential; each = one commit, green build.
 | M3.004 | `processors/AsyncAPIInputProcessor.ts` | 453 | `test/processors/AsyncAPIInputProcessor.spec.ts` | `AsyncAPIInputProcessor.spec.ts.snap` | M3.001 | todo |
 | M3.005 | `models/AvroSchema.ts` | 27 | - | - | - | done (internal map view `input/AvroSchema.kt`, D21) |
 | M3.006 | `helpers/AvroToMetaModel.ts` | 415 | `test/helpers/AvroToMetaModel.spec.ts` | - | M3.005 | done (Q50, Q51) |
-| M3.007 | `processors/AvroSchemaInputProcessor.ts` | 60 | `test/processors/AvroSchemaInputProcessor.spec.ts` | `AvroSchemaInputProcessor.spec.ts.snap` | M3.006 | todo |
+| M3.007 | `processors/AvroSchemaInputProcessor.ts` | 60 | `test/processors/AvroSchemaInputProcessor.spec.ts` | `AvroSchemaInputProcessor.spec.ts.snap` | M3.006 | done (opt-in D22; goldens `oracle/cases/avro`) |
 | M3.008 | `processors/OpenAPIInputProcessor.ts` | 320 | `test/processors/OpenAPIInputProcessor.spec.ts` | `OpenAPIInputProcessor.spec.ts.snap` | M3.002 | todo |
 | M3.009 | `processors/SwaggerInputProcessor.ts` | 204 | `test/processors/SwaggerInputProcessor.spec.ts` | `SwaggerInputProcessor.spec.ts.snap` | M3.003 | todo |
 

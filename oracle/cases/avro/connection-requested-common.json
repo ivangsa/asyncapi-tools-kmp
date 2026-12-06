@@ -1,0 +1,15 @@
+{
+  "description": "Avro (opt-in, D22): asyncapi-avro-111-1.9.0 payload with marshalling + example",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "TS_COMMON_PRESET",
+      "options": {
+        "marshalling": true,
+        "example": true
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/avro/connection-requested.avsc"
+}

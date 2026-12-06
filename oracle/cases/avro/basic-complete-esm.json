@@ -1,0 +1,12 @@
+{
+  "description": "Avro (opt-in, D22): basic.json complete models (ESM, named)",
+  "generator": "typescript",
+  "generatorOptions": {
+    "moduleSystem": "ESM"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/avro/basic.avsc",
+  "completeModels": {
+    "exportType": "named"
+  }
+}

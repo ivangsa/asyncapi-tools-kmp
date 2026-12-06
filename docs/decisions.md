@@ -124,3 +124,8 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Decision:** core redesign per `porting/core-design.md`, executed as R.001–R.008 before M1.018. Built-in output languages only: `AbstractGenerator`, constrainers, splitter internal. Presets with options are factory functions (e.g. `tsCommonPreset(options)`), no `{preset, options}` pairs (amends D9). Logger passed in generator/processor options, no-op by default, no global mutable state (amends D18). Input schemas read as map-contract values via internal views; no Draft*/OpenAPI/Swagger/AsyncAPI schema classes.
 - **Why:** owner decisions on the design proposal; smallest stable public API, idiomatic Kotlin, no global state.
 
+
+## D22 — Avro opt-in = `ProcessorOptions(avro = true)` (closes OQ6)
+- **Decision:** one flag `ProcessorOptions.avro` (default `false`) covers both Avro paths (D3/D4). `AvroSchemaInputProcessor` is in `InputProcessor.defaultProcessors()`; without the flag it rejects `.avsc`-shaped input (`IllegalArgumentException`) instead of letting it fall through to JSON Schema. The AsyncAPI processor skips payloads whose `schemaFormat` is Avro (internal `isAvroSchemaFormat`) unless the flag is set.
+- **Alternatives:** `AvroOptions(enabled)` data class; user-registered `AvroSchemaInputProcessor` (still needs a flag for AsyncAPI payloads).
+- **Why:** one obvious switch for both paths, set where all other input options live; no option class without options.

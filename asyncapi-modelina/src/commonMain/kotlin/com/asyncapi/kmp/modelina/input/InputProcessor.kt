@@ -37,8 +37,8 @@ public class InputProcessor(
     public companion object {
         /**
          * Built-in processors besides the default (upstream order: asyncapi, swagger, openapi, typescript, avro, xsd).
-         * Empty until the phase-3 processors are ported; TypeScript/XSD are excluded (D3).
+         * TypeScript/XSD are excluded (D3). Avro is registered but processes only with `ProcessorOptions.avro` (D22).
          */
-        public fun defaultProcessors(): List<AbstractInputProcessor> = emptyList()
+        public fun defaultProcessors(): List<AbstractInputProcessor> = listOf(AvroSchemaInputProcessor())
     }
 }

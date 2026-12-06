@@ -1,0 +1,7 @@
+{
+  "description": "Avro (opt-in, D22): types of upstream AvroToMetaModel.spec as record fields",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/avro/spec-types.avsc"
+}

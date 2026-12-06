@@ -1,0 +1,7 @@
+{
+  "description": "Avro (opt-in, D22): avro-schema-parser asyncapi-avro-148-1.9.0 payload",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/avro/record-references.avsc"
+}

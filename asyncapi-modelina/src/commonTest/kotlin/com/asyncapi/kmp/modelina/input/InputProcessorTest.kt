@@ -12,7 +12,6 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertIs
 import kotlin.test.assertSame
-import kotlin.test.assertTrue
 
 // Upstream: test/processors/InputProcessor.spec.ts
 // Adapted: `setProcessor`/`getProcessors` map → constructor list + default (D20). The AsyncAPI/Swagger/OpenAPI/Avro
@@ -61,7 +60,6 @@ class InputProcessorTest {
     fun `should use JSON Schema as default processor`() {
         val processor = InputProcessor()
         assertIs<JsonSchemaInputProcessor>(processor.defaultProcessor)
-        assertTrue(processor.processors.isEmpty())
     }
 
     // process()
