@@ -1,0 +1,9 @@
+{
+  "description": "TypeScript: enums rendered as union types",
+  "generator": "typescript",
+  "generatorOptions": {
+    "enumType": "union"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

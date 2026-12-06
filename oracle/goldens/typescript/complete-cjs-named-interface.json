@@ -1,0 +1,51 @@
+{
+  "case": "typescript/complete-cjs-named-interface.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Order",
+      "result": "const {ReservedStatus} = require('./ReservedStatus');\nconst {Priority} = require('./Priority');\nconst {LineItem} = require('./LineItem');\nconst {Customer} = require('./Customer');\nconst {Address} = require('./Address');\ninterface Order {\n  id: string;\n  reservedStatus: ReservedStatus;\n  priority?: Priority;\n  items: LineItem[];\n  customer: Customer;\n  shippingAddress?: Address;\n  billingAddress?: Address | string;\n  tags?: (string | number)[];\n  coordinates?: [number, number, string];\n  metadata?: Map<string, string>;\n  notes?: string | null;\n  kind?: 'order';\n  version?: number;\n  paid?: boolean;\n  reservedClass?: string;\n  reservedLocation?: string;\n  reservedName?: string;\n  number_1stMinusChoice?: string;\n  anything?: any;\n  additionalProperties?: Map<string, LineItem | number>;\n}\nexports.Order = Order;",
+      "dependencies": []
+    },
+    {
+      "modelName": "ReservedStatus",
+      "result": "\nenum ReservedStatus {\n  RESERVED_NEW = \"new\",\n  IN_SPACE_PROGRESS = \"in progress\",\n  SHIPPED = \"shipped\",\n  DELIVERED_PLUS_RETURNED = \"delivered+returned\",\n  EMPTY = \"\",\n}\nexports.ReservedStatus = ReservedStatus;",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "\nenum Priority {\n  NUMBER_1 = 1,\n  NUMBER_2 = 2,\n  NUMBER_3 = 3,\n}\nexports.Priority = Priority;",
+      "dependencies": []
+    },
+    {
+      "modelName": "LineItem",
+      "result": "const {Discount} = require('./Discount');\ninterface LineItem {\n  sku: string;\n  quantity: number;\n  price?: number;\n  discount?: number | Discount;\n}\nexports.LineItem = LineItem;",
+      "dependencies": []
+    },
+    {
+      "modelName": "Discount",
+      "result": "const {DiscountKind} = require('./DiscountKind');\ninterface Discount {\n  code?: string;\n  kind?: DiscountKind;\n}\nexports.Discount = Discount;",
+      "dependencies": []
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "\nenum DiscountKind {\n  PERCENT = \"percent\",\n  FIXED = \"fixed\",\n  NUMBER_3 = 3,\n  RESERVED_TRUE = \"true\",\n  CURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT = '{\"custom\":\"x\"}',\n}\nexports.DiscountKind = DiscountKind;",
+      "dependencies": []
+    },
+    {
+      "modelName": "Customer",
+      "result": "const {Address} = require('./Address');\nconst {Order} = require('./Order');\ninterface Customer {\n  email: string;\n  address?: Address;\n  previousOrders?: Order[];\n  additionalProperties?: Map<string, any>;\n}\nexports.Customer = Customer;",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "const {Country} = require('./Country');\ninterface Address {\n  street: string;\n  city: string;\n  zip?: string;\n  country?: Country;\n  additionalProperties?: Map<string, any | string>;\n}\nexports.Address = Address;",
+      "dependencies": []
+    },
+    {
+      "modelName": "Country",
+      "result": "\nenum Country {\n  ES = \"ES\",\n  US = \"US\",\n  DE = \"DE\",\n}\nexports.Country = Country;",
+      "dependencies": []
+    }
+  ]
+}

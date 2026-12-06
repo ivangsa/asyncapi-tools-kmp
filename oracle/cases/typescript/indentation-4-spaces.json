@@ -1,0 +1,13 @@
+{
+  "description": "TypeScript: 4-space indentation, interfaces",
+  "generator": "typescript",
+  "generatorOptions": {
+    "indentation": {
+      "type": "spaces",
+      "size": 4
+    },
+    "modelType": "interface"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

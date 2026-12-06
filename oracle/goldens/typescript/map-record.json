@@ -1,0 +1,31 @@
+{
+  "case": "typescript/map-record.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "PetStore",
+      "result": "class PetStore {\n  private _pets?: (Cat | Dog)[];\n  private _featured?: Cat | Dog;\n  private _owner?: Person;\n\n  constructor(input: {\n    pets?: (Cat | Dog)[],\n    featured?: Cat | Dog,\n    owner?: Person,\n  }) {\n    this._pets = input.pets;\n    this._featured = input.featured;\n    this._owner = input.owner;\n  }\n\n  get pets(): (Cat | Dog)[] | undefined { return this._pets; }\n  set pets(pets: (Cat | Dog)[] | undefined) { this._pets = pets; }\n\n  get featured(): Cat | Dog | undefined { return this._featured; }\n  set featured(featured: Cat | Dog | undefined) { this._featured = featured; }\n\n  get owner(): Person | undefined { return this._owner; }\n  set owner(owner: Person | undefined) { this._owner = owner; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Cat",
+      "result": "class Cat {\n  private _reservedName: string;\n  private _age?: number;\n  private _kind?: 'cat' = 'cat';\n  private _indoor: boolean;\n  private _lives?: number;\n  private _additionalProperties?: Record<string, any>;\n\n  constructor(input: {\n    reservedName: string,\n    age?: number,\n    indoor: boolean,\n    lives?: number,\n    additionalProperties?: Record<string, any>,\n  }) {\n    this._reservedName = input.reservedName;\n    this._age = input.age;\n    this._indoor = input.indoor;\n    this._lives = input.lives;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedName(): string { return this._reservedName; }\n  set reservedName(reservedName: string) { this._reservedName = reservedName; }\n\n  get age(): number | undefined { return this._age; }\n  set age(age: number | undefined) { this._age = age; }\n\n  get kind(): 'cat' | undefined { return this._kind; }\n\n  get indoor(): boolean { return this._indoor; }\n  set indoor(indoor: boolean) { this._indoor = indoor; }\n\n  get lives(): number | undefined { return this._lives; }\n  set lives(lives: number | undefined) { this._lives = lives; }\n\n  get additionalProperties(): Record<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Record<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Dog",
+      "result": "class Dog {\n  private _reservedName: string;\n  private _age?: number;\n  private _kind?: 'dog' = 'dog';\n  private _breed?: Breed;\n  private _friends?: Dog[];\n  private _additionalProperties?: Record<string, any>;\n\n  constructor(input: {\n    reservedName: string,\n    age?: number,\n    breed?: Breed,\n    friends?: Dog[],\n    additionalProperties?: Record<string, any>,\n  }) {\n    this._reservedName = input.reservedName;\n    this._age = input.age;\n    this._breed = input.breed;\n    this._friends = input.friends;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedName(): string { return this._reservedName; }\n  set reservedName(reservedName: string) { this._reservedName = reservedName; }\n\n  get age(): number | undefined { return this._age; }\n  set age(age: number | undefined) { this._age = age; }\n\n  get kind(): 'dog' | undefined { return this._kind; }\n\n  get breed(): Breed | undefined { return this._breed; }\n  set breed(breed: Breed | undefined) { this._breed = breed; }\n\n  get friends(): Dog[] | undefined { return this._friends; }\n  set friends(friends: Dog[] | undefined) { this._friends = friends; }\n\n  get additionalProperties(): Record<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Record<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Breed",
+      "result": "enum Breed {\n  LABRADOR = \"labrador\",\n  BEAGLE = \"beagle\",\n  PUG = \"pug\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Person",
+      "result": "class Person {\n  private _firstName?: string;\n  private _pets?: Record<string, Cat | Dog>;\n  private _scores?: Record<string, number | number>;\n  private _additionalProperties?: Record<string, any>;\n\n  constructor(input: {\n    firstName?: string,\n    pets?: Record<string, Cat | Dog>,\n    scores?: Record<string, number | number>,\n    additionalProperties?: Record<string, any>,\n  }) {\n    this._firstName = input.firstName;\n    this._pets = input.pets;\n    this._scores = input.scores;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get firstName(): string | undefined { return this._firstName; }\n  set firstName(firstName: string | undefined) { this._firstName = firstName; }\n\n  get pets(): Record<string, Cat | Dog> | undefined { return this._pets; }\n  set pets(pets: Record<string, Cat | Dog> | undefined) { this._pets = pets; }\n\n  get scores(): Record<string, number | number> | undefined { return this._scores; }\n  set scores(scores: Record<string, number | number> | undefined) { this._scores = scores; }\n\n  get additionalProperties(): Record<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Record<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

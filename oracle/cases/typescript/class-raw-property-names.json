@@ -1,0 +1,9 @@
+{
+  "description": "TypeScript: rawPropertyNames has no effect on classes",
+  "generator": "typescript",
+  "generatorOptions": {
+    "rawPropertyNames": true
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

@@ -1,0 +1,13 @@
+{
+  "description": "TypeScript: complete models, CJS named exports, interfaces",
+  "generator": "typescript",
+  "generatorOptions": {
+    "moduleSystem": "CJS",
+    "modelType": "interface"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json",
+  "completeModelOptions": {
+    "exportType": "named"
+  }
+}

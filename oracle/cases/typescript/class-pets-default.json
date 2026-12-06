@@ -1,0 +1,7 @@
+{
+  "description": "TypeScript: allOf/oneOf pets schema as classes, defaults",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

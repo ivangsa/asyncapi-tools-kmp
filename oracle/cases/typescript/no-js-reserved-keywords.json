@@ -1,0 +1,9 @@
+{
+  "description": "TypeScript: JS reserved keywords allowed (useJavascriptReservedKeywords false)",
+  "generator": "typescript",
+  "generatorOptions": {
+    "useJavascriptReservedKeywords": false
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

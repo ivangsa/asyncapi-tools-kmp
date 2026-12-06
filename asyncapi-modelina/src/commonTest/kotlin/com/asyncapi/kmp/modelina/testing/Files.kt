@@ -14,6 +14,9 @@ internal expect fun readTextFile(path: String): String
 
 internal expect fun fileExists(path: String): Boolean
 
+/** Names of the entries of directory [path] (files and directories), sorted; empty if it does not exist. */
+internal expect fun listFiles(path: String): List<String>
+
 /** Text normalized like the oracle comparison (D10): CRLF/CR -> LF. */
 internal fun readTextFileLf(path: String): String = readTextFile(path).replace("\r\n", "\n").replace('\r', '\n')
 
@@ -34,3 +37,6 @@ internal fun JsonElement.toPlain(): Any? = when (this) {
         else -> content.toDouble()
     }
 }
+
+/** JSON text -> map-contract values (test inputs written as upstream's object literals). */
+internal fun parseJson(text: String): Any? = Json.parseToJsonElement(text).toPlain()

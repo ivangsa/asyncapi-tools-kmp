@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "PetStore",
+  "type": "object",
+  "properties": {
+    "pets": { "type": "array", "items": { "$ref": "#/definitions/Pet" } },
+    "featured": { "oneOf": [{ "$ref": "#/definitions/Cat" }, { "$ref": "#/definitions/Dog" }] },
+    "owner": { "$ref": "#/definitions/Person" }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "Animal": {
+      "title": "Animal",
+      "type": "object",
+      "description": "Base animal",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "description": "Animal name" },
+        "age": { "type": "integer" },
+        "kind": { "type": "string" }
+      }
+    },
+    "Cat": {
+      "title": "Cat",
+      "allOf": [
+        { "$ref": "#/definitions/Animal" },
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "cat" },
+            "indoor": { "type": "boolean" },
+            "lives": { "type": "integer", "default": 9 }
+          },
+          "required": ["indoor"]
+        }
+      ]
+    },
+    "Dog": {
+      "title": "Dog",
+      "allOf": [
+        { "$ref": "#/definitions/Animal" },
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "dog" },
+            "breed": { "type": "string", "enum": ["labrador", "beagle", "pug"], "title": "Breed" },
+            "friends": { "type": "array", "items": { "$ref": "#/definitions/Dog" } }
+          }
+        }
+      ]
+    },
+    "Pet": { "title": "Pet", "oneOf": [{ "$ref": "#/definitions/Cat" }, { "$ref": "#/definitions/Dog" }] },
+    "Person": {
+      "title": "Person",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string" },
+        "pets": { "type": "object", "additionalProperties": { "$ref": "#/definitions/Pet" } },
+        "scores": { "type": "object", "additionalProperties": { "type": "number" }, "patternProperties": { "^s_": { "type": "integer" } } }
+      }
+    }
+  }
+}

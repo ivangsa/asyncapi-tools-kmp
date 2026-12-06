@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "Order",
+  "title": "Order",
+  "description": "A customer order.\nSpans two lines.",
+  "type": "object",
+  "required": ["id", "status", "items", "customer"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid", "description": "Order id", "examples": ["9f1c"] },
+    "status": { "$ref": "#/definitions/Status" },
+    "priority": { "type": "integer", "enum": [1, 2, 3], "title": "Priority" },
+    "items": { "type": "array", "items": { "$ref": "#/definitions/LineItem" }, "description": "Ordered items" },
+    "customer": { "$ref": "#/definitions/Customer" },
+    "shipping address": { "$ref": "#/definitions/Address" },
+    "billingAddress": { "oneOf": [{ "$ref": "#/definitions/Address" }, { "type": "string" }] },
+    "tags": { "type": "array", "items": { "oneOf": [{ "type": "string" }, { "type": "number" }] } },
+    "coordinates": { "type": "array", "items": [{ "type": "number" }, { "type": "number" }, { "type": "string" }], "additionalItems": false },
+    "metadata": { "type": "object", "additionalProperties": { "type": "string" } },
+    "notes": { "type": ["string", "null"], "examples": ["leave at door", "ring twice"] },
+    "kind": { "type": "string", "const": "order" },
+    "version": { "type": "number", "default": 1 },
+    "paid": { "type": "boolean" },
+    "class": { "type": "string" },
+    "location": { "type": "string" },
+    "name": { "type": "string" },
+    "1st-choice": { "type": "string" },
+    "anything": {}
+  },
+  "additionalProperties": { "oneOf": [{ "$ref": "#/definitions/LineItem" }, { "type": "integer" }] },
+  "definitions": {
+    "Status": {
+      "title": "Status",
+      "type": "string",
+      "description": "Lifecycle status",
+      "enum": ["new", "in progress", "shipped", "delivered+returned", ""]
+    },
+    "LineItem": {
+      "title": "LineItem",
+      "type": "object",
+      "required": ["sku", "quantity"],
+      "properties": {
+        "sku": { "type": "string" },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "price": { "type": "number" },
+        "discount": { "oneOf": [{ "type": "number" }, { "$ref": "#/definitions/Discount" }] }
+      },
+      "additionalProperties": false
+    },
+    "Discount": {
+      "title": "Discount",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "kind": { "title": "DiscountKind", "enum": ["percent", "fixed", 3, true, { "custom": "x" }] }
+      },
+      "additionalProperties": false
+    },
+    "Customer": {
+      "title": "Customer",
+      "type": "object",
+      "required": ["email"],
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "address": { "$ref": "#/definitions/Address" },
+        "previousOrders": { "type": "array", "items": { "$ref": "#" } }
+      }
+    },
+    "Address": {
+      "title": "Address",
+      "type": "object",
+      "description": "Postal address",
+      "required": ["street", "city"],
+      "properties": {
+        "street": { "type": "string" },
+        "city": { "type": "string" },
+        "zip": { "type": "string", "pattern": "^[0-9]{5}$" },
+        "country": { "type": "string", "enum": ["ES", "US", "DE"], "title": "Country" }
+      },
+      "patternProperties": { "^x-": { "type": "string" } }
+    }
+  }
+}

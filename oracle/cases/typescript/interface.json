@@ -1,0 +1,9 @@
+{
+  "description": "TypeScript: Order schema as interfaces",
+  "generator": "typescript",
+  "generatorOptions": {
+    "modelType": "interface"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

@@ -11,6 +11,7 @@
 //   "generatorOptions": { ...JSON-serializable generator options... },
 //   "presets": [ { "name": "TS_COMMON_PRESET", "options": { ... } } ],   // built-in presets by export name
 //   "input": { ...inline document... }  |  "inputFile": "path relative to repo root (json/yaml)",
+//   "completeModelOptions": { ... },                                   // optional: generateCompleteModels(input, these) instead of generate(input)
 //   "rewrittenVersion": false                                          // D12: asyncapi 3.N -> 3.0.0
 // }
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
@@ -68,7 +69,9 @@ for (const casePath of listCases(casesDir).sort()) {
     return p.options ? { preset, options: p.options } : preset;
   });
   const generator = new Gen({ ...(c.generatorOptions ?? {}), presets });
-  const models = await generator.generate(loadInput(c));
+  const models = c.completeModelOptions !== undefined
+    ? await generator.generateCompleteModels(loadInput(c), c.completeModelOptions)
+    : await generator.generate(loadInput(c));
   const golden = {
     case: rel,
     modelina: PIN,

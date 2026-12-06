@@ -1,0 +1,9 @@
+{
+  "description": "TypeScript: dictionaries as Record",
+  "generator": "typescript",
+  "generatorOptions": {
+    "mapType": "record"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

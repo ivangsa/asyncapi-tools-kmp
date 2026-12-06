@@ -1,0 +1,12 @@
+{
+  "description": "TypeScript: complete models, CJS default export",
+  "generator": "typescript",
+  "generatorOptions": {
+    "moduleSystem": "CJS"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json",
+  "completeModelOptions": {
+    "exportType": "default"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "description": "TypeScript: complete models, ESM named exports",
+  "generator": "typescript",
+  "generatorOptions": {
+    "moduleSystem": "ESM"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json",
+  "completeModelOptions": {
+    "exportType": "named"
+  }
+}

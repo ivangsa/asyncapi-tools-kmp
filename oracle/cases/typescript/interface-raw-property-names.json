@@ -1,0 +1,10 @@
+{
+  "description": "TypeScript: Order schema as interfaces with raw property names",
+  "generator": "typescript",
+  "generatorOptions": {
+    "modelType": "interface",
+    "rawPropertyNames": true
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

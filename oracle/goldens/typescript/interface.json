@@ -1,0 +1,51 @@
+{
+  "case": "typescript/interface.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Order",
+      "result": "interface Order {\n  id: string;\n  reservedStatus: ReservedStatus;\n  priority?: Priority;\n  items: LineItem[];\n  customer: Customer;\n  shippingAddress?: Address;\n  billingAddress?: Address | string;\n  tags?: (string | number)[];\n  coordinates?: [number, number, string];\n  metadata?: Map<string, string>;\n  notes?: string | null;\n  kind?: 'order';\n  version?: number;\n  paid?: boolean;\n  reservedClass?: string;\n  reservedLocation?: string;\n  reservedName?: string;\n  number_1stMinusChoice?: string;\n  anything?: any;\n  additionalProperties?: Map<string, LineItem | number>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ReservedStatus",
+      "result": "enum ReservedStatus {\n  RESERVED_NEW = \"new\",\n  IN_SPACE_PROGRESS = \"in progress\",\n  SHIPPED = \"shipped\",\n  DELIVERED_PLUS_RETURNED = \"delivered+returned\",\n  EMPTY = \"\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "enum Priority {\n  NUMBER_1 = 1,\n  NUMBER_2 = 2,\n  NUMBER_3 = 3,\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LineItem",
+      "result": "interface LineItem {\n  sku: string;\n  quantity: number;\n  price?: number;\n  discount?: number | Discount;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Discount",
+      "result": "interface Discount {\n  code?: string;\n  kind?: DiscountKind;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "enum DiscountKind {\n  PERCENT = \"percent\",\n  FIXED = \"fixed\",\n  NUMBER_3 = 3,\n  RESERVED_TRUE = \"true\",\n  CURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT = '{\"custom\":\"x\"}',\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Customer",
+      "result": "interface Customer {\n  email: string;\n  address?: Address;\n  previousOrders?: Order[];\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "interface Address {\n  street: string;\n  city: string;\n  zip?: string;\n  country?: Country;\n  additionalProperties?: Map<string, any | string>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Country",
+      "result": "enum Country {\n  ES = \"ES\",\n  US = \"US\",\n  DE = \"DE\",\n}",
+      "dependencies": []
+    }
+  ]
+}

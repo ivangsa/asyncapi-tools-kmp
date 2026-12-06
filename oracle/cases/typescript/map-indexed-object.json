@@ -1,0 +1,9 @@
+{
+  "description": "TypeScript: dictionaries as indexed objects",
+  "generator": "typescript",
+  "generatorOptions": {
+    "mapType": "indexedObject"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

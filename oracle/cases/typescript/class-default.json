@@ -1,0 +1,7 @@
+{
+  "description": "TypeScript: Order schema (refs, unions, enums, tuple, dictionary, nullable, const, recursion) as classes, defaults",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

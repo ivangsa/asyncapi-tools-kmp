@@ -1,0 +1,31 @@
+{
+  "case": "typescript/indentation-4-spaces.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "PetStore",
+      "result": "interface PetStore {\n    pets?: (Cat | Dog)[];\n    featured?: Cat | Dog;\n    owner?: Person;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Cat",
+      "result": "interface Cat {\n    reservedName: string;\n    age?: number;\n    kind?: 'cat';\n    indoor: boolean;\n    lives?: number;\n    additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Dog",
+      "result": "interface Dog {\n    reservedName: string;\n    age?: number;\n    kind?: 'dog';\n    breed?: Breed;\n    friends?: Dog[];\n    additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Breed",
+      "result": "enum Breed {\n    LABRADOR = \"labrador\",\n    BEAGLE = \"beagle\",\n    PUG = \"pug\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Person",
+      "result": "interface Person {\n    firstName?: string;\n    pets?: Map<string, Cat | Dog>;\n    scores?: Map<string, number | number>;\n    additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    }
+  ]
+}
