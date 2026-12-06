@@ -35,10 +35,15 @@ kotlin {
     // Public API = what a Kotlin user needs to generate models (core-design §7, D21).
     explicitApi()
     sourceSets {
+        commonMain.dependencies {
+            // JSON Schema `$ref` dereferencing (D5); only the suspend entry point uses it (D8).
+            implementation(libs.json.schema.ref.parser.kmp)
+        }
         commonTest {
             kotlin.srcDir(generateTestPaths)
             dependencies {
                 implementation(kotlin("test"))
+                implementation(libs.kotlinx.coroutines.test)
                 // test-only: read fixtures/goldens (no serialization plugin needed, JsonElement API)
                 implementation(libs.kotlinx.serialization.json)
             }

@@ -1,0 +1,11 @@
+--- a/src/helpers/CommonModelToMetaModel.ts
++++ b/src/helpers/CommonModelToMetaModel.ts
+@@ -26,7 +26,7 @@
+ ): MetaModelOptions {
+   const options: MetaModelOptions = {};
+ 
+-  if (commonModel.const) {
++  if (commonModel.const !== undefined) {
+     options.const = {
+       originalInput: commonModel.const
+     };

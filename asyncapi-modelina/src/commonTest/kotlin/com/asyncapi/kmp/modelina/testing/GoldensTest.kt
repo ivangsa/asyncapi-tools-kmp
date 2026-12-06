@@ -8,7 +8,7 @@ class GoldensTest {
     @Test
     fun readsSmokeGolden() {
         val g = Golden.load("smoke/typescript-address.json")
-        assertEquals("f8e205b+Q2+Q3+Q6+Q7+Q8", g.modelina)
+        assertTrue(g.modelina.startsWith("f8e205b"), g.modelina) // + oracle/patches stamp
         assertEquals(listOf("Address", "ReservedStatus", "ReservedLocation"), g.models.map { it.modelName })
         assertTrue(g.models.first().result.startsWith("class Address {\n"))
         assertMatchesGolden(g, g.models)

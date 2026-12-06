@@ -1,0 +1,10 @@
+--- a/src/processors/JsonSchemaInputProcessor.ts
++++ b/src/processors/JsonSchemaInputProcessor.ts
+@@ -313,6 +313,7 @@
+         namesStack[String(name)] = 0;
+       } else {
+         occurrence++;
++        namesStack[String(name)] = occurrence;
+       }
+       const inferredName = occurrence ? `${name}_${occurrence}` : name;
+       (schema as any)[this.MODELGEN_INFFERED_NAME] = inferredName;
