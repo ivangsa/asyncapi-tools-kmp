@@ -37,6 +37,7 @@ Clean Kotlin implementation with feature parity (D20): upstream TS defines WHAT 
 - `Golden.load("<group>/<case>.json")` + `assertMatchesGolden(golden, models)`: oracle goldens.
 - `MockFn` (`jest.fn()` recorder: `calls`, `assertCalledTimes`, `assertCalledWith` on plain values), `MockLogger` (`ModelLogger` with a `MockFn` per level; inject it, there is no global logger, D21).
 - `mockedTypeMapping`/`mockedConstraints` + `MockedTypeMappingCalls`/`MockedConstraintsCalls`, `clearConstrainerMocks()` (upstream `TestConstrainer`).
+- `TestGenerator`/`TestRenderer`/`TestOptions`/`TestPreset`/`TestCommonPreset` (upstream `TestUtils/TestGenerator.ts`, `TestRenderers.ts`): generic generator/renderer; `TestGenerator(constrain = ...)` plugs a constrainer.
 - `interpreter/InterpreterTestAccess.kt`: `obj(...)`/`arr(...)` JSON literals, `interpretSchema(schema, allowInheritance=…, dialect=…, logger=…)`, `combineSchema`, read-only `CommonModel` views (`typeValue`, `property(name)`, `itemModel`, `tupleModels`, `constValue`, ...). Interpreter specs use only these.
 - Also: `IdentityMap`/`IdentitySet` (`util`), `jsonStringify`, `jsNumberToString`, `jsonValueEquals`, change-case functions (`jscompat`).
 
