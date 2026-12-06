@@ -1,0 +1,167 @@
+asyncapi: 3.0.0
+info:
+  title: Parser ids v3
+  version: 1.0.0
+channels:
+  userChannel:
+    address: 'user/{userId}/{region}'
+    parameters:
+      userId:
+        description: Id of the user.
+      region:
+        $ref: '#/components/parameters/region'
+    messages:
+      UserSignedUp:
+        $ref: '#/components/messages/UserSignedUp'
+      UserDeleted:
+        headers:
+          type: object
+          properties:
+            correlationId:
+              type: string
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+            tags:
+              type: array
+              items:
+                type: string
+            untyped:
+              properties:
+                hidden:
+                  type: string
+            meta:
+              type: object
+              additionalProperties:
+                type: integer
+            choice:
+              oneOf:
+                - type: string
+                - $ref: '#/components/schemas/Address'
+                - type: object
+                  properties:
+                    x:
+                      type: number
+            flag: true
+            tuple:
+              type: array
+              items:
+                - type: string
+                - type: integer
+              additionalItems:
+                type: boolean
+  otherChannel:
+    address: other
+    messages:
+      Named:
+        name: NamedMessage
+        payload:
+          $ref: '#/components/schemas/User'
+      MultiFormat:
+        payload:
+          schemaFormat: application/vnd.aai.asyncapi+json;version=3.0.0
+          schema:
+            type: object
+            properties:
+              value:
+                type: string
+operations:
+  onUser:
+    action: receive
+    channel:
+      $ref: '#/channels/userChannel'
+    messages:
+      - $ref: '#/channels/userChannel/messages/UserSignedUp'
+  sendOther:
+    action: send
+    channel:
+      $ref: '#/channels/otherChannel'
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        name:
+          type: string
+        address:
+          $ref: '#/components/schemas/Address'
+        nick:
+          $id: nick-id
+          type: string
+    Address:
+      $id: address-id
+      type: object
+      properties:
+        street:
+          type: string
+    WithKeywords:
+      definitions:
+        a:
+          type: string
+      allOf:
+        - type: object
+          properties:
+            p:
+              type: string
+      not:
+        type: 'null'
+      if:
+        type: string
+      then:
+        minLength: 1
+      else:
+        type: number
+      dependencies:
+        p:
+          - q
+        r:
+          type: object
+          properties:
+            deep:
+              type: string
+      anyOf:
+        - type: object
+          propertyNames:
+            pattern: '^a'
+          patternProperties:
+            '^x-':
+              type: string
+        - type: array
+          contains:
+            type: integer
+    MultiFormatComponent:
+      schemaFormat: application/schema+json;version=draft-07
+      schema:
+        type: object
+        properties:
+          inner:
+            type: string
+  parameters:
+    region:
+      enum:
+        - eu
+        - us
+    unused:
+      description: Unused parameter.
+  messages:
+    UserSignedUp:
+      payload:
+        type: object
+        properties:
+          email:
+            type: string
+            format: email
+    Orphan:
+      headers:
+        type: object
+      payload:
+        type: string
+  messageTraits:
+    common:
+      headers:
+        type: object
+        properties:
+          trace:
+            type: string

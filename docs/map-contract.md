@@ -8,7 +8,7 @@ Status: draft, built decision by decision (see decisions.md). Docs only, no modu
 ## Semantics applied by the producer
 - `$ref` resolved and inlined (D1).
 - `allOf` NOT merged (D1). Producer must not call `mergeAllOf()`.
-- Naming (AsyncAPI input): producer MUST add parser-js `x-parser-schema-id` (every schema) and `x-parser-message-name` (every message), same algorithm as parser-js `anonymousNaming` (D2). Modelina reads, never recomputes.
+- Naming (AsyncAPI input): producer MUST add parser-js `x-parser-schema-id` and `x-parser-message-name` exactly as parser-js `anonymousNaming` does (D2; KMP: `assignParserIds()`). Modelina reads, never recomputes. Coverage is parser-js's, not "every schema": every message gets a name; schemas get an id when reached by parser-js traversal (component schemas, 2.x parameter schemas, message headers/payloads and their subschemas; `properties`/`additionalProperties`/`patternProperties`/`propertyNames` only under `type` containing `object`, `items`/`additionalItems`/`contains` only under `type` containing `array`; Q15). Boolean schemas carry no id. 3.x also gets `x-parser-unique-object-id` on channels/operations/messages.
 - Node identity is meaningful: same resolved target ⇒ same instance; cycles are real cyclic references. Consumers must use identity-keyed maps, never structural `equals`/`hashCode` on nodes.
 - Message payloads are JSON Schema. Non-JSON-Schema `schemaFormat` (Avro, OpenAPI) converted by producer; original kept in `x-parser-original-schema-format` / `x-parser-original-payload` (D4).
 - AsyncAPI documents: `3.*` only (D3, D12).

@@ -69,6 +69,12 @@ class JavaAsyncApiParser private constructor(
         return this
     }
 
+    /** See [AsyncApiParser.assignParserIds]. */
+    fun assignParserIds(): JavaAsyncApiParser {
+        parser.assignParserIds()
+        return this
+    }
+
     fun getDocument(): AsyncApiDocument = parser.getDocument()
 
     companion object {

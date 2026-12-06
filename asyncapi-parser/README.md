@@ -131,7 +131,21 @@ val v2Messages = v2Document.operationMessages("publishOrder")
 val v3Messages = v3Document.operationMessages("publishOrder")
 ```
 
-Entries without a specification ID or natural declaration map key keep a null `id`; this release does not invent traversal-based anonymous IDs.
+Entries without a specification ID or natural declaration map key keep a null `id`; navigation does not invent traversal-based anonymous IDs (see `assignParserIds()` below for parser-js ids in the JSON).
+
+## parser-js ids: `assignParserIds()`
+
+`assignParserIds()` writes the ids parser-js 3.x adds at the end of parsing into the effective graph (never `source`):
+
+- `x-parser-message-name` on messages without `name`: component key, 2.x `messageId`, 3.x channel message key, else `<anonymous-message-N>`.
+- `x-parser-schema-id` on schemas: component key (or `$id`), 2.x parameter key, else `<anonymous-schema-N>` in parser-js traversal order (channels, then component messages, schemas, parameters, message traits).
+- 3.x: `x-parser-unique-object-id` on channels, operations and messages (their key).
+
+Values and counters match parser-js exactly, including its traversal limits (properties/items only under an explicit `type: object`/`array`) and counter gaps; see `porting/upstream-quirks.md` Q15–Q17. Call it last:
+
+```kotlin
+AsyncApiParser("asyncapi.yaml").dereference().applyTraits().assignParserIds()
+```
 
 ## Design specs
 

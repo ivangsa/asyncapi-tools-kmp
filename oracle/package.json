@@ -6,7 +6,8 @@
   "scripts": {
     "jscompat": "node jscompat/generate.mjs ../asyncapi-modelina/src/commonTest/resources/jscompat",
     "build-modelina": "sh build-modelina.sh",
-    "goldens": "node run.mjs"
+    "goldens": "node run.mjs",
+    "parser-goldens": "node parser/generate.mjs"
   },
   "dependencies": {
     "change-case": "4.1.2",
