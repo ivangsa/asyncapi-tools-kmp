@@ -1,0 +1,20 @@
+{
+  "description": "TypeScript: TS_COMMON_PRESET marshalling with tabs and record maps",
+  "generator": "typescript",
+  "generatorOptions": {
+    "indentation": {
+      "type": "tabs",
+      "size": 2
+    },
+    "mapType": "record"
+  },
+  "presets": [
+    {
+      "name": "TS_COMMON_PRESET",
+      "options": {
+        "marshalling": true
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

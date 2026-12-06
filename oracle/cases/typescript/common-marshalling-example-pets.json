@@ -1,0 +1,21 @@
+{
+  "description": "TypeScript: TS_COMMON_PRESET marshalling + example on pets schema, inheritance",
+  "generator": "typescript",
+  "generatorOptions": {
+    "processorOptions": {
+      "jsonSchema": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [
+    {
+      "name": "TS_COMMON_PRESET",
+      "options": {
+        "marshalling": true,
+        "example": true
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

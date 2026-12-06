@@ -166,7 +166,21 @@ class TypeScriptGoldensTest {
     /** Built-in presets by upstream export name. */
     private fun preset(json: JsonObject): TypeScriptPreset {
         val name = json["name"]!!.jsonPrimitive.content
-        fail("unsupported preset $name")
+        val options = json["options"]?.jsonObject ?: JsonObject(emptyMap())
+        return when (name) {
+            "TS_COMMON_PRESET" -> {
+                var presetOptions = TsCommonPresetOptions()
+                for ((key, value) in options) {
+                    presetOptions = when (key) {
+                        "marshalling" -> presetOptions.copy(marshalling = value.jsonPrimitive.boolean)
+                        "example" -> presetOptions.copy(example = value.jsonPrimitive.boolean)
+                        else -> fail("unsupported $name option $key")
+                    }
+                }
+                typeScriptCommonPreset(presetOptions)
+            }
+            else -> fail("unsupported preset $name")
+        }
     }
 
     private fun <E> enumValue(value: JsonElement, vararg values: Pair<String, E>): E {

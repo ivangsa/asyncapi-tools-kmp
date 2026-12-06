@@ -32,6 +32,12 @@ val generateTestPaths by tasks.registering {
 }
 
 kotlin {
+    // Golden suites (one test running every oracle case) exceed mocha's 2s default.
+    js {
+        nodejs {
+            testTask { useMocha { timeout = "120s" } }
+        }
+    }
     // Public API = what a Kotlin user needs to generate models (core-design §7, D21).
     explicitApi()
     sourceSets {

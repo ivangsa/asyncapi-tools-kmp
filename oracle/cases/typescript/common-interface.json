@@ -1,0 +1,17 @@
+{
+  "description": "TypeScript: TS_COMMON_PRESET only affects classes",
+  "generator": "typescript",
+  "generatorOptions": {
+    "modelType": "interface"
+  },
+  "presets": [
+    {
+      "name": "TS_COMMON_PRESET",
+      "options": {
+        "marshalling": true,
+        "example": true
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

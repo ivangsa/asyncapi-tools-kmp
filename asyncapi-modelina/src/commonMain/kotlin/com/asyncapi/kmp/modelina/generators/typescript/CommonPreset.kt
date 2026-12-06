@@ -1,0 +1,31 @@
+package com.asyncapi.kmp.modelina.generators.typescript
+
+import com.asyncapi.kmp.modelina.render.PresetHook
+
+// Upstream: src/generators/typescript/presets/CommonPreset.ts (`TS_COMMON_PRESET` + options -> factory, D21).
+
+/**
+ * @property marshalling add `marshal()` and static `unmarshal(json)` to classes
+ * @property example add a static `example()` factory to classes
+ */
+public data class TsCommonPresetOptions(
+    val marshalling: Boolean = false,
+    val example: Boolean = false,
+)
+
+/** Preset which adds `marshal`, `unmarshal`, `example` functions to class. */
+public fun typeScriptCommonPreset(options: TsCommonPresetOptions = TsCommonPresetOptions()): TypeScriptPreset = TypeScriptPreset(
+    classPreset = TsClassPreset(
+        additionalContent = PresetHook { args ->
+            val blocks = mutableListOf(args.content)
+            if (options.marshalling) {
+                blocks.add(renderMarshal(args.renderer, args.model))
+                blocks.add(renderUnmarshal(args.renderer, args.model))
+            }
+            if (options.example) {
+                blocks.add(renderExampleFunction(args.model))
+            }
+            args.renderer.renderBlock(blocks, 2)
+        },
+    ),
+)
