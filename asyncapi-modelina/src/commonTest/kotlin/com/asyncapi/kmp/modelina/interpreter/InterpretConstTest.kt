@@ -46,5 +46,23 @@ class InterpretConstTest {
         assertEquals("boolean", model.typeValue)
     }
 
-    // `should infer type and enum`, `should not infer unknown type` (AsyncapiV2Schema): ported with M3.001.
+    // AsyncAPI dialect (upstream AsyncapiV2Schema, M3.001); `should not infer unknown type` dropped: mock-only
+    // (inferTypeFromValue returns a type for every JSON value).
+    @Test
+    fun `should not infer type from const if schema have type (AsyncAPI, discriminator)`() {
+        val model = assertNotNull(interpretWithDiscriminator(obj("type" to "string", "const" to "test")))
+        assertEquals("string", model.typeValue)
+        assertEquals(listOf<Any?>("test"), model.enumValues)
+    }
+
+    @Test
+    fun `should infer type and enum`() {
+        val model = assertNotNull(interpretWithDiscriminator(obj("const" to "test")))
+        assertEquals(listOf<Any?>("test"), model.enumValues)
+        assertEquals("test", model.constValue)
+        assertEquals("string", model.typeValue)
+    }
+
+    private fun interpretWithDiscriminator(schema: Any?) =
+        Interpreter(SchemaDialect.ASYNCAPI).interpret(schema, InterpretContext(discriminator = "test"))
 }

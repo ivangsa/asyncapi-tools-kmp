@@ -86,5 +86,12 @@ class InterpretAllOfTest {
         )
     }
 
-    // `should set discriminator` (AsyncapiV2Schema): ported with M3.001.
+    // AsyncAPI dialect (upstream AsyncapiV2Schema, M3.001)
+    @Test
+    fun `should set discriminator`() {
+        val item1 = obj("type" to "object", "\$id" to "test", "discriminator" to "test")
+        val model = assertNotNull(interpretSchema(obj("allOf" to arr(item1)), dialect = SchemaDialect.ASYNCAPI))
+        assertEquals("test", model.discriminatorName)
+        assertNull(interpretSchema(obj("allOf" to arr(item1)))?.discriminatorName)
+    }
 }

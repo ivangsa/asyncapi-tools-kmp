@@ -198,7 +198,12 @@ class InterpreterTest {
         assertNull(model.enumValues)
     }
 
-    // describe('discriminatorProperty') (AsyncapiV2Schema, SwaggerV2Schema, OpenapiV3Schema): ported with M3.001-M3.003.
+    // describe('discriminatorProperty'): AsyncAPI here (M3.001); SwaggerV2Schema/OpenapiV3Schema with M3.002-M3.003.
+    @Test
+    fun `should interpret AsyncapiV2Schema discriminator property`() {
+        val schema = obj("discriminator" to "AsyncapiV2SchemaDiscriminatorPropertyName")
+        assertEquals("AsyncapiV2SchemaDiscriminatorPropertyName", Interpreter(SchemaDialect.ASYNCAPI).discriminatorProperty(schema))
+    }
 
     @Test
     fun `should use cache for the same schema`() {

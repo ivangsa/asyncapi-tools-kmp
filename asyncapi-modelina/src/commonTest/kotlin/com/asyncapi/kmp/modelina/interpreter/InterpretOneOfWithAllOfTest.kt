@@ -20,7 +20,32 @@ class InterpretOneOfWithAllOfTest {
         assertNull(interpretSchema(animalSchemaWithAllOf(), allowInheritance = true)?.unionModels)
     }
 
-    // Upstream variant uses AsyncapiV2Schema (discriminator => const becomes enum): ported with M3.001.
+    @Test
+    fun `should add oneOf items to CommonModel union`() {
+        val schema = obj(
+            "allOf" to arr(obj("title" to "Animal", "type" to "object", "discriminator" to "animalType", "properties" to animalProperties())),
+            "oneOf" to animalOneOf(),
+        )
+        val model = assertNotNull(interpretSchema(schema, dialect = SchemaDialect.ASYNCAPI))
+
+        assertNull(model.typeValue)
+        assertEquals(2, model.unionModels?.size)
+        assertEquals("animalType", model.discriminatorName)
+
+        val cat = assertNotNull(model.unionModels?.find { it.id == "Cat" })
+        assertEquals("Animal Type", cat.property("animalType")?.id)
+        assertEquals(listOf<Any?>("Cat"), cat.property("animalType")?.enumValues)
+        assertTrue(cat.propertyNames!!.containsAll(listOf("age", "huntingSkill")))
+        assertFalse("breed" in cat.propertyNames!!)
+
+        val dog = assertNotNull(model.unionModels?.find { it.id == "Dog" })
+        assertEquals("Animal Type", dog.property("animalType")?.id)
+        // shared allOf property model: enum values accumulate (as upstream)
+        assertEquals(listOf<Any?>("Cat", "Dog"), dog.property("animalType")?.enumValues)
+        assertTrue(dog.propertyNames!!.containsAll(listOf("age", "breed")))
+        assertFalse("huntingSkill" in dog.propertyNames!!)
+    }
+
     @Test
     fun `should add oneOf items to CommonModel union (JSON Schema, no discriminator)`() {
         val model = assertNotNull(interpretSchema(animalSchemaWithAllOf()))

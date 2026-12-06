@@ -90,7 +90,7 @@ See `porting/core-design.md` §9. Sequential; each = one commit, green build.
 
 | id | upstream src | loc | specs | snapshots | deps | status |
 |---|---|---|---|---|---|---|
-| M3.001 | `models/AsyncapiV2Schema.ts` | 169 | `test/models/AsyncapiV2Schema.spec.ts`<br>+ 18 interpreter tests deferred from M1.014 (after M3.001-003) | - | - | todo |
+| M3.001 | `models/AsyncapiV2Schema.ts` | 169 | `test/models/AsyncapiV2Schema.spec.ts`<br>+ 18 interpreter tests deferred from M1.014 (after M3.001-003) | - | - | dropped (D21: no schema class; semantics = `SchemaDialect.ASYNCAPI` + processor copies in M3.004; toSchema copy specs covered by `AsyncApiInputProcessorTest`; 10/18 deferred interpreter tests ported with ASYNCAPI dialect (AllOf 1, Const 2 (+1 mock-only dropped), Interpreter AsyncapiV2 discriminatorProperty 1, OneOf 2, OneOfWithAllOf 1, OneOfWithProperties 1, Properties 1); left for M3.002/M3.003: Swagger/OpenAPI discriminatorProperty 2, nullable 6) |
 | M3.002 | `models/OpenapiV3Schema.ts` | 197 | `test/models/OpenAPIV3Schema.spec.ts` | - | - | todo |
 | M3.003 | `models/SwaggerV2Schema.ts` | 161 | `test/models/SwaggerV2Schema.spec.ts` | - | - | todo |
 | M3.004 | `processors/AsyncAPIInputProcessor.ts` | 453 | `test/processors/AsyncAPIInputProcessor.spec.ts` | `AsyncAPIInputProcessor.spec.ts.snap` | M3.001 | todo |

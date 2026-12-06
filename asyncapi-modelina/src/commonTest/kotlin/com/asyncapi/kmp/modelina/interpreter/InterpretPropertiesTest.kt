@@ -50,5 +50,15 @@ class InterpretPropertiesTest {
         assertSame(model.property("a"), model.property("b"))
     }
 
-    // `should set discriminator when discriminator is set in interpreterOptions` (AsyncapiV2Schema): ported with M3.001.
+    // AsyncAPI dialect (upstream AsyncapiV2Schema, M3.001)
+    @Test
+    fun `should set discriminator when discriminator is set in interpreterOptions`() {
+        val schema = obj("type" to "object", "properties" to obj("discriminatorProperty" to obj("type" to "string", "const" to "a")))
+        val model = assertNotNull(
+            Interpreter(SchemaDialect.ASYNCAPI).interpret(schema, InterpretContext(discriminator = "discriminatorProperty")),
+        )
+        assertEquals("discriminatorProperty", model.discriminatorName)
+        // the property is interpreted with the discriminator: its const becomes an enum
+        assertEquals(listOf<Any?>("a"), model.property("discriminatorProperty")?.enumValues)
+    }
 }
