@@ -20,9 +20,11 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - One transient build failure after merging m118 (green on rerun, no changes); likely Gradle contention with parallel parser build.
 - Parser P.001–P.004 done (assignParserIds, Avro + OpenAPI convertSchemaFormats, map-contract test; 103 tests; parser oracle `oracle/parser/` with 6 parser-js goldens, exact). Quirk ids renumbered Q16–Q29 (collision with Q15).
 - M1.020 done (AbstractGenerator/AbstractRenderer/Preset: public types with internal constructors; presets = data classes of fun-interface hooks), M1.028 dropped. **Phase 1 complete.**
-- In progress: phase 2 TypeScript (wt/m2); oracle corpus layers 2–3 (wt/corpus) in parallel.
+- Oracle corpus done: 363 goldens (examples 86 from 72 upstream examples; asyncapi 276 = 23 spec v3.0.0 docs × 12 langs). No upstream crashes. Skips in oracle/cases/*/SKIPPED.md. spec repo pinned v3.0.0 in fetch-upstream.
+- In progress: phase 2 TypeScript (wt/m2).
 
 ## For the final report
+- Corpus gaps: cli fixtures and converted 2.x docs not yet added; examples with custom preset/typeMapping/constraint functions not expressible in JSON cases (cover via Kotlin tests); asyncapi-avro-schema golden needs Avro opt-in (D3).
 - Parser keeps 4 upstream quirks on purpose (Q16, Q17, Q24, Q25): needed for parser-js id parity (ids drive Modelina model names) or asserted by upstream spec. Exception to D19, justified by D10 output parity.
 - AsyncAPI end-to-end goldens (phase 3) hitting parser fixes Q18–Q23, Q26–Q29 need oracle patches on parser-js / schema-parsers too, not only Modelina.
 - map-contract corrected: not every schema gets x-parser-schema-id (Modelina must fall back to $id); D4 wording corrected (no x-parser-original-schema-format in parser-js 3.x).
