@@ -133,6 +133,15 @@ val v3Messages = v3Document.operationMessages("publishOrder")
 
 Entries without a specification ID or natural declaration map key keep a null `id`; navigation does not invent traversal-based anonymous IDs (see `assignParserIds()` below for parser-js ids in the JSON).
 
+## Schema formats: `convertSchemaFormats()`
+
+`convertSchemaFormats()` converts Avro (1.8.2/1.9.0) message schemas to JSON Schema in the effective graph, as parser-js with `@asyncapi/avro-schema-parser`:
+
+- 2.x: message `payload` (by the message `schemaFormat`) replaced; original in `x-parser-original-payload` on the message. Avro messages also get `bindings.kafka.key` converted (original in `x-parser-original-bindings-kafka-key`).
+- 3.x: multi-format schemas `{schemaFormat, schema}` of message payloads/headers and component schemas: `schema` replaced; original in `x-parser-original-payload` on the multi-format schema.
+
+`schemaFormat` is kept (it names the original format). AsyncAPI/JSON Schema formats are left as is; unknown formats produce a `SCHEMA_FORMAT_UNSUPPORTED` warning, failed conversions a `SCHEMA_FORMAT_CONVERSION_FAILED` error in `parserDiagnostics`. Schemas are not validated. Fixed upstream bugs: `porting/upstream-quirks.md` Q18–Q22.
+
 ## parser-js ids: `assignParserIds()`
 
 `assignParserIds()` writes the ids parser-js 3.x adds at the end of parsing into the effective graph (never `source`):
@@ -144,7 +153,7 @@ Entries without a specification ID or natural declaration map key keep a null `i
 Values and counters match parser-js exactly, including its traversal limits (properties/items only under an explicit `type: object`/`array`) and counter gaps; see `porting/upstream-quirks.md` Q15–Q17. Call it last:
 
 ```kotlin
-AsyncApiParser("asyncapi.yaml").dereference().applyTraits().assignParserIds()
+AsyncApiParser("asyncapi.yaml").dereference().applyTraits().convertSchemaFormats().assignParserIds()
 ```
 
 ## Design specs

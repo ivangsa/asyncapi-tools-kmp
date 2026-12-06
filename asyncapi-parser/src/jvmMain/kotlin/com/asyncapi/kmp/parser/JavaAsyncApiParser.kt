@@ -69,6 +69,12 @@ class JavaAsyncApiParser private constructor(
         return this
     }
 
+    /** See [AsyncApiParser.convertSchemaFormats]. */
+    fun convertSchemaFormats(): JavaAsyncApiParser {
+        parser.convertSchemaFormats()
+        return this
+    }
+
     /** See [AsyncApiParser.assignParserIds]. */
     fun assignParserIds(): JavaAsyncApiParser {
         parser.assignParserIds()

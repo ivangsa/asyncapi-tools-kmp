@@ -83,6 +83,27 @@ class AsyncApiParser private constructor(
     }
 
     /**
+     * Converts non-JSON-Schema message schemas to JSON Schema in the effective graph (D4), as parser-js
+     * `parseSchemas` with the Avro schema parser: 2.x message payloads by the message `schemaFormat`,
+     * 3.x multi-format schemas (`{schemaFormat, schema}`) of message payloads/headers and component schemas.
+     *
+     * The converted schema replaces the original, which is kept in `x-parser-original-payload` on the message (2.x)
+     * or the multi-format schema (3.x); `schemaFormat` is left unchanged. Supported formats: Avro 1.8.2/1.9.0.
+     * AsyncAPI and JSON Schema draft-07 formats are left as is; other formats are left unconverted with a
+     * `SCHEMA_FORMAT_UNSUPPORTED` warning, failed conversions with a `SCHEMA_FORMAT_CONVERSION_FAILED` error
+     * (see [AsyncApiDocument.parserDiagnostics]). Schemas are not validated.
+     *
+     * Call after [dereference] and [applyTraits], before [assignParserIds]. Idempotent; the source view is never modified.
+     */
+    fun convertSchemaFormats(): AsyncApiParser {
+        check(parsed) { "parse() or dereference() must be called before convertSchemaFormats()" }
+        val root = effectiveRoot.asMutableStringMap() ?: return this
+        if (!version.isSupported) return this
+        diagnostics += SchemaFormatConverter(root, version.major, version.raw) { sourceDocument!!.locations[it] }.convert()
+        return this
+    }
+
+    /**
      * Writes the parser-js ids into the effective graph (D2), as parser-js does at the end of parsing:
      * `x-parser-message-name` on messages, `x-parser-schema-id` on schemas (component key, 2.x parameter key,
      * `$id`, or `<anonymous-schema-N>`) and, for 3.x, `x-parser-unique-object-id` on channels, operations and messages.

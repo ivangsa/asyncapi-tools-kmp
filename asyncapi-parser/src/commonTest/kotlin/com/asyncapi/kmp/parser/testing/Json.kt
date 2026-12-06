@@ -13,16 +13,17 @@ import kotlin.test.fail
 /** Reads a UTF-8 text file by absolute path (JVM: java.io, JS: node:fs). */
 internal expect fun readTextFile(path: String): String
 
-/** JSON text → map-contract values; every number is a Double (comparison only). */
+/** JSON text → map-contract values (mutable LinkedHashMap/List, Long for integral numbers, Double). */
 internal fun parseJson(text: String): Any? = Json.parseToJsonElement(text).toPlain()
 
 private fun JsonElement.toPlain(): Any? = when (this) {
     JsonNull -> null
     is JsonObject -> LinkedHashMap<String, Any?>().also { m -> forEach { (k, v) -> m[k] = v.toPlain() } }
-    is JsonArray -> map { it.toPlain() }
+    is JsonArray -> mapTo(mutableListOf()) { it.toPlain() }
     is JsonPrimitive -> when {
         isString -> content
         booleanOrNull != null -> booleanOrNull
+        content.none { it == '.' || it == 'e' || it == 'E' } -> content.toLongOrNull() ?: content.toDouble()
         else -> content.toDouble()
     }
 }
@@ -91,5 +92,7 @@ internal fun parserGoldenLeaves(name: String): List<String> {
         }
     }
 }
+
+internal fun upstreamFile(path: String): String = readTextFile("${TestPaths.UPSTREAM_TEST}/$path")
 
 internal fun parserCase(name: String): String = readTextFile("${TestPaths.PARSER_ORACLE}/cases/$name")

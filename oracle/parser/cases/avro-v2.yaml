@@ -1,0 +1,94 @@
+asyncapi: 2.4.0
+info:
+  title: Avro v2
+  version: '1.0.0'
+channels:
+  myChannel:
+    publish:
+      message:
+        $ref: '#/components/messages/testMessage'
+    subscribe:
+      message:
+        schemaFormat: 'application/vnd.apache.avro+yaml;version=1.8.2'
+        bindings:
+          kafka:
+            key:
+              type: string
+        payload:
+          type: record
+          name: Event
+          namespace: com.example
+          doc: An event
+          fields:
+            - name: id
+              type: long
+            - name: tags
+              type:
+                type: array
+                items: string
+            - name: attributes
+              type:
+                type: map
+                values: double
+            - name: checksum
+              type:
+                type: fixed
+                name: Md5
+                size: 16
+            - name: raw
+              type: bytes
+            - name: level
+              type: float
+              minimum: 0
+            - name: state
+              type:
+                - 'null'
+                - type: enum
+                  name: State
+                  symbols: [ON, OFF]
+              default: null
+components:
+  messages:
+    testMessage:
+      schemaFormat: 'application/vnd.apache.avro;version=1.9.0'
+      payload:
+        name: Person
+        type: record
+        fields:
+        - name: name
+          type: string
+          example: Donkey
+        - name: age
+          type:
+          - 'null'
+          - int
+          default:
+          example: 123
+        - name: favoriteProgrammingLanguage
+          type:
+            name: ProgrammingLanguage
+            type: enum
+            symbols:
+            - JS
+            - Java
+            - Go
+            - Rust
+            - C
+            default: JS
+        - name: address
+          type:
+            name: Address
+            type: record
+            fields:
+            - name: zipcode
+              type: int
+              example: 53003
+        - name: someid
+          type: string
+          logicalType: uuid
+    jsonMessage:
+      payload:
+        type: object
+        properties:
+          plain:
+            type: string
