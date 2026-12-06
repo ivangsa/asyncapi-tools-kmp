@@ -1,0 +1,13 @@
+{
+  "description": "OpenAPI 3.0 petstore with allowInheritance",
+  "generator": "typescript",
+  "generatorOptions": {
+    "processorOptions": {
+      "jsonSchema": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/openapi/petstore-v3.json"
+}

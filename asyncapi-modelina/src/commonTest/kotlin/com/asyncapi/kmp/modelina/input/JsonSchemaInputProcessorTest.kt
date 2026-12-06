@@ -212,7 +212,7 @@ class JsonSchemaInputProcessorTest {
     fun `should not resolve example containing $ref keyword`() = runTest {
         val example = obj("\$ref" to "#/none/existing/reference")
         val schema = obj("examples" to arr(example), "properties" to obj("\$ref" to obj("type" to "string")))
-        val dereferencedSchema = dereferenceInputs(schema, MockLogger(), JsonSchemaInputProcessor.DEFAULT_BASE_URI)
+        val dereferencedSchema = dereferenceInputs(schema, MockLogger(), AbstractInputProcessor.DEFAULT_BASE_URI)
         val examples = (dereferencedSchema as Map<*, *>)["examples"] as List<*>
         assertEquals(obj("\$ref" to "#/none/existing/reference"), examples[0])
     }
@@ -223,7 +223,7 @@ class JsonSchemaInputProcessorTest {
             "definitions" to obj("reference" to obj("type" to "string")),
             "properties" to obj("\$ref" to obj("\$ref" to "#/definitions/reference")),
         )
-        val dereferencedSchema = dereferenceInputs(schema, MockLogger(), JsonSchemaInputProcessor.DEFAULT_BASE_URI)
+        val dereferencedSchema = dereferenceInputs(schema, MockLogger(), AbstractInputProcessor.DEFAULT_BASE_URI)
         val properties = (dereferencedSchema as Map<*, *>)["properties"] as Map<*, *>
         assertEquals(obj("type" to "string"), properties["\$ref"])
     }

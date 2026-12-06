@@ -1,0 +1,7 @@
+{
+  "description": "OpenAPI 3.0 petstore: shared/recursive $ref, allOf, oneOf+discriminator, nullable, enum, callbacks, path parameters, JS response order",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/openapi/petstore-v3.json"
+}

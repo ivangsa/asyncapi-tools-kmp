@@ -30,16 +30,8 @@ public class JsonSchemaInputProcessor : AbstractInputProcessor() {
         return toInputMetaModel(input, named, dialect, opts)
     }
 
-    /**
-     * Process [input], dereferencing every `$ref` first (json-schema-ref-parser-kmp).
-     *
-     * @param baseUri base URI of [input], used to resolve relative external references (e.g. a `file:` URI)
-     */
-    public suspend fun processResolvingRefs(
-        input: Any?,
-        options: ProcessorOptions? = null,
-        baseUri: String = DEFAULT_BASE_URI,
-    ): InputMetaModel {
+    /** Process [input], dereferencing every `$ref` first (json-schema-ref-parser-kmp). */
+    override suspend fun processResolvingRefs(input: Any?, options: ProcessorOptions?, baseUri: String): InputMetaModel {
         val opts = options ?: ProcessorOptions()
         val dialect = requireProcessable(input)
         opts.logger.debug(dialect.processingMessage())
@@ -70,9 +62,6 @@ public class JsonSchemaInputProcessor : AbstractInputProcessor() {
     }
 
     public companion object {
-        /** Base URI of in-memory input (json-schema-ref-parser-kmp default): only local and absolute refs resolve. */
-        public const val DEFAULT_BASE_URI: String = "memory://anonymous"
-
         private val SUPPORTED_SCHEMAS = setOf(
             "http://json-schema.org/draft-04/schema#",
             "http://json-schema.org/draft-04/schema",
@@ -97,14 +86,15 @@ public class JsonSchemaInputProcessor : AbstractInputProcessor() {
         /**
          * Each schema must have a name, so when later interpreted, the model have the most accurate model name.
          *
-         * Reflect name from given schema and save it to `x-modelgen-inferred-name` extension, on copies: the input
+         * Reflect name from given schema and save it to `x-modelgen-inferred-name` extension ([name] for the root,
+         * derived names below it), on copies: the input
          * is never mutated (each schema object is copied shallowly, like upstream `{ ...schema }`).
          *
          * This reflects all the common keywords that are shared between draft-4, draft-7 and Swagger 2.0 Schema.
          * Upstream runs it on raw input (before `toSchema`), so its `instanceof Draft4/6Schema` checks never match:
          * draft 6/7 keywords are always walked.
          */
-        internal fun reflectSchemaNames(schema: Any?): Any? = SchemaNamer().reflect(schema, "root", isRoot = true)
+        internal fun reflectSchemaNames(schema: Any?, name: String = "root"): Any? = SchemaNamer().reflect(schema, name, isRoot = true)
 
         /** Simplifies a JSON Schema into a common model. */
         internal fun convertSchemaToCommonModel(

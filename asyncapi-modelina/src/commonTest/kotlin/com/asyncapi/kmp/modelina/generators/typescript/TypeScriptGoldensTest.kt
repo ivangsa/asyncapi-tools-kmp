@@ -26,7 +26,7 @@ import kotlin.test.fail
 
 /**
  * Runs every TypeScript oracle golden under `oracle/goldens/` (all groups: typescript, examples, asyncapi, ...) (D10).
- * Skipped (counted): other generators (later phases) and non-JSON-Schema inputs (AsyncAPI/OpenAPI/Swagger/Avro,
+ * Skipped (counted): other generators (later phases) and non-JSON-Schema inputs (AsyncAPI/Avro,
  * phase 3). Unknown options or presets fail, so cases never pass by ignoring a setting.
  */
 class TypeScriptGoldensTest {
@@ -73,7 +73,7 @@ class TypeScriptGoldensTest {
             return "input file $inputFile"
         }
         val input = input(case) as? Map<*, *> ?: return null
-        for (key in listOf("asyncapi", "openapi", "swagger")) if (key in input) return "$key input"
+        if ("asyncapi" in input) return "asyncapi input"
         val type = input["type"]
         if (type is String && type !in JSON_SCHEMA_TYPES) return "Avro input"
         return null

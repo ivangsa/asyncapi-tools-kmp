@@ -1,0 +1,7 @@
+{
+  "description": "OpenAPI 3.0: upstream OpenAPIInputProcessor fixture basic.json (all operations, callbacks, parameters)",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "asyncapi-modelina/src/commonTest/resources/upstream/test/processors/OpenAPIInputProcessor/basic.json"
+}

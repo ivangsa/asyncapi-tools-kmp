@@ -21,15 +21,9 @@ public class InputProcessor(
     public fun process(input: Any?, options: ProcessorOptions? = null): InputMetaModel =
         processorFor(input).process(input, options)
 
-    /**
-     * Like [process], but JSON Schema input handled by a [JsonSchemaInputProcessor] gets its `$ref`s resolved first
-     * ([JsonSchemaInputProcessor.processResolvingRefs], D5/D8).
-     */
+    /** Like [process], but the input gets its `$ref`s resolved first ([AbstractInputProcessor.processResolvingRefs], D5/D8). */
     public suspend fun processResolvingRefs(input: Any?, options: ProcessorOptions? = null): InputMetaModel =
-        when (val processor = processorFor(input)) {
-            is JsonSchemaInputProcessor -> processor.processResolvingRefs(input, options)
-            else -> processor.process(input, options)
-        }
+        processorFor(input).processResolvingRefs(input, options)
 
     private fun processorFor(input: Any?): AbstractInputProcessor =
         processors.firstOrNull { it.shouldProcess(input) } ?: defaultProcessor
@@ -37,8 +31,11 @@ public class InputProcessor(
     public companion object {
         /**
          * Built-in processors besides the default (upstream order: asyncapi, swagger, openapi, typescript, avro, xsd).
-         * Empty until the phase-3 processors are ported; TypeScript/XSD are excluded (D3).
+         * TypeScript/XSD are excluded (D3).
          */
-        public fun defaultProcessors(): List<AbstractInputProcessor> = emptyList()
+        public fun defaultProcessors(): List<AbstractInputProcessor> = listOf(
+            SwaggerInputProcessor(),
+            OpenApiInputProcessor(),
+        )
     }
 }

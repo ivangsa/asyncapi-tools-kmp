@@ -1,0 +1,13 @@
+{
+  "description": "Swagger 2.0 petstore with allowInheritance",
+  "generator": "typescript",
+  "generatorOptions": {
+    "processorOptions": {
+      "jsonSchema": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/openapi/petstore-swagger2.json"
+}

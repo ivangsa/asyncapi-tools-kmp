@@ -10,13 +10,14 @@ import com.asyncapi.kmp.modelina.testing.readJsonFile
 import com.asyncapi.kmp.modelina.testing.toPlain
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 // Upstream: test/processors/InputProcessor.spec.ts
-// Adapted: `setProcessor`/`getProcessors` map → constructor list + default (D20). The AsyncAPI/Swagger/OpenAPI/Avro
-// processors are not ported yet (phase 3): their routing tests use recording processors that accept the input.
+// Adapted: `setProcessor`/`getProcessors` map → constructor list + default (D20). Routing tests use recording
+// processors that accept the input; Swagger/OpenAPI also end to end.
 // Dropped: `should throw error when no default processor found` (the default processor is non-null by type).
 class InputProcessorTest {
     /** Records `shouldProcess`/`process` calls (upstream `jest.spyOn`); delegates to [delegate] when given. */
@@ -61,7 +62,20 @@ class InputProcessorTest {
     fun `should use JSON Schema as default processor`() {
         val processor = InputProcessor()
         assertIs<JsonSchemaInputProcessor>(processor.defaultProcessor)
-        assertTrue(processor.processors.isEmpty())
+        assertTrue(processor.processors.any { it is SwaggerInputProcessor })
+        assertTrue(processor.processors.any { it is OpenApiInputProcessor })
+    }
+
+    @Test
+    fun `should be able to process Swagger and OpenAPI input`() = runTest {
+        val dir = "${TestPaths.UPSTREAM_TEST}/processors"
+        val swagger = readJsonFile("$dir/SwaggerInputProcessor/references_circular.json").toPlain()
+        assertEquals(listOf("test_get_200"), InputProcessor().processResolvingRefs(swagger).models.keys.toList())
+        val openapi = readJsonFile("$dir/OpenAPIInputProcessor/references_circular.json").toPlain()
+        assertEquals(
+            listOf("test_get_200_application_json", "test_get_application_json"),
+            InputProcessor().processResolvingRefs(openapi).models.keys.toList(),
+        )
     }
 
     // process()

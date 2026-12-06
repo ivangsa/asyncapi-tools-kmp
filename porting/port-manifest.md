@@ -91,14 +91,14 @@ See `porting/core-design.md` §9. Sequential; each = one commit, green build.
 | id | upstream src | loc | specs | snapshots | deps | status |
 |---|---|---|---|---|---|---|
 | M3.001 | `models/AsyncapiV2Schema.ts` | 169 | `test/models/AsyncapiV2Schema.spec.ts`<br>+ 18 interpreter tests deferred from M1.014 (after M3.001-003) | - | - | todo |
-| M3.002 | `models/OpenapiV3Schema.ts` | 197 | `test/models/OpenAPIV3Schema.spec.ts` | - | - | todo |
-| M3.003 | `models/SwaggerV2Schema.ts` | 161 | `test/models/SwaggerV2Schema.spec.ts` | - | - | todo |
+| M3.002 | `models/OpenapiV3Schema.ts` | 197 | `test/models/OpenAPIV3Schema.spec.ts` | - | - | dropped (D21: `SchemaDialect.OPENAPI3`; class spec dropped; Interpreter discriminator/nullable specs ported) |
+| M3.003 | `models/SwaggerV2Schema.ts` | 161 | `test/models/SwaggerV2Schema.spec.ts` | - | - | dropped (D21: `SchemaDialect.SWAGGER2`; class spec dropped; Interpreter discriminator spec ported) |
 | M3.004 | `processors/AsyncAPIInputProcessor.ts` | 453 | `test/processors/AsyncAPIInputProcessor.spec.ts` | `AsyncAPIInputProcessor.spec.ts.snap` | M3.001 | todo |
 | M3.005 | `models/AvroSchema.ts` | 27 | - | - | - | todo |
 | M3.006 | `helpers/AvroToMetaModel.ts` | 415 | `test/helpers/AvroToMetaModel.spec.ts` | - | M3.005 | todo |
 | M3.007 | `processors/AvroSchemaInputProcessor.ts` | 60 | `test/processors/AvroSchemaInputProcessor.spec.ts` | `AvroSchemaInputProcessor.spec.ts.snap` | M3.006 | todo |
-| M3.008 | `processors/OpenAPIInputProcessor.ts` | 320 | `test/processors/OpenAPIInputProcessor.spec.ts` | `OpenAPIInputProcessor.spec.ts.snap` | M3.002 | todo |
-| M3.009 | `processors/SwaggerInputProcessor.ts` | 204 | `test/processors/SwaggerInputProcessor.spec.ts` | `SwaggerInputProcessor.spec.ts.snap` | M3.003 | todo |
+| M3.008 | `processors/OpenAPIInputProcessor.ts` | 320 | `test/processors/OpenAPIInputProcessor.spec.ts` | `OpenAPIInputProcessor.spec.ts.snap` | M3.002 | done |
+| M3.009 | `processors/SwaggerInputProcessor.ts` | 204 | `test/processors/SwaggerInputProcessor.spec.ts` | `SwaggerInputProcessor.spec.ts.snap` | M3.003 | done (Q40) |
 
 ## Phase 4: Java, C#, Kotlin
 
