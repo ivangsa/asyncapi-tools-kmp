@@ -32,6 +32,12 @@ class SchemaFormatsTest {
     fun `matches parser-js on Avro multi-format schemas in AsyncAPI 3`() = runTest { assertMatchesParserJs("avro-v3") }
 
     @Test
+    fun `matches parser-js on OpenAPI payloads in AsyncAPI 2`() = runTest { assertMatchesParserJs("openapi-v2") }
+
+    @Test
+    fun `matches parser-js on OpenAPI multi-format schemas in AsyncAPI 3`() = runTest { assertMatchesParserJs("openapi-v3") }
+
+    @Test
     fun `converts AsyncAPI 3 multi-format schemas and keeps the original`() = runTest {
         val document = converted(V3_AVRO)
         val payload = document.atPointer("/channels/c/messages/m/payload") as Map<*, *>

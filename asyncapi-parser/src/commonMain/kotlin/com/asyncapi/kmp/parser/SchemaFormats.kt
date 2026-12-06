@@ -127,6 +127,7 @@ internal class SchemaFormatConverter(
     /** The converter for a schema format; null for JSON Schema formats (nothing to do) and unknown ones (warning). */
     private fun converterFor(format: String, pointer: String): ((Any?) -> Any?)? = when {
         format in AvroToJsonSchema.MIME_TYPES -> AVRO
+        format in OpenApiToJsonSchema.MIME_TYPES -> OPENAPI
         JSON_SCHEMA_FORMAT.matches(format) -> null
         else -> {
             diagnostics += diagnostic(
@@ -160,6 +161,7 @@ internal class SchemaFormatConverter(
 
     private companion object {
         val AVRO: (Any?) -> Any? = { AvroToJsonSchema.convert(it) }
+        val OPENAPI: (Any?) -> Any? = { OpenApiToJsonSchema.convert(it) }
         /** parser-js built-in AsyncAPI schema parser mime types (any AsyncAPI version, JSON Schema draft-07). */
         val JSON_SCHEMA_FORMAT = Regex("""application/(vnd\.aai\.asyncapi(\+json|\+yaml)?;version=.+|schema(\+json|\+yaml)?;version=draft-07)""")
     }

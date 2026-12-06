@@ -84,11 +84,11 @@ class AsyncApiParser private constructor(
 
     /**
      * Converts non-JSON-Schema message schemas to JSON Schema in the effective graph (D4), as parser-js
-     * `parseSchemas` with the Avro schema parser: 2.x message payloads by the message `schemaFormat`,
+     * `parseSchemas` with the Avro and OpenAPI schema parsers: 2.x message payloads by the message `schemaFormat`,
      * 3.x multi-format schemas (`{schemaFormat, schema}`) of message payloads/headers and component schemas.
      *
      * The converted schema replaces the original, which is kept in `x-parser-original-payload` on the message (2.x)
-     * or the multi-format schema (3.x); `schemaFormat` is left unchanged. Supported formats: Avro 1.8.2/1.9.0.
+     * or the multi-format schema (3.x); `schemaFormat` is left unchanged. Supported formats: Avro 1.8.2/1.9.0, OpenAPI 3.0.0 Schema Objects.
      * AsyncAPI and JSON Schema draft-07 formats are left as is; other formats are left unconverted with a
      * `SCHEMA_FORMAT_UNSUPPORTED` warning, failed conversions with a `SCHEMA_FORMAT_CONVERSION_FAILED` error
      * (see [AsyncApiDocument.parserDiagnostics]). Schemas are not validated.
