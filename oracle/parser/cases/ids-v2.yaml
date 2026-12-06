@@ -1,0 +1,85 @@
+asyncapi: 2.6.0
+info:
+  title: Parser ids v2
+  version: 1.0.0
+channels:
+  'channel/{streetlightId}/{shared}':
+    parameters:
+      streetlightId:
+        schema:
+          type: string
+      shared:
+        $ref: '#/components/parameters/someParameter'
+    subscribe:
+      message:
+        $ref: '#/components/messages/someMessage'
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            a:
+              type: string
+            b:
+              type: array
+              items:
+                $ref: '#/components/schemas/someSchema'
+  multi:
+    publish:
+      operationId: multiOp
+      message:
+        oneOf:
+          - messageId: first
+            payload:
+              type: string
+          - payload:
+              type: integer
+          - $ref: '#/components/messages/withMessageId'
+    subscribe:
+      message:
+        headers:
+          type: object
+          properties:
+            h:
+              type: string
+        payload: true
+components:
+  parameters:
+    someParameter:
+      schema:
+        type: string
+    withId:
+      schema:
+        $id: param-schema-id
+        type: string
+  messages:
+    someMessage:
+      payload:
+        $ref: '#/components/schemas/someSchema'
+    withMessageId:
+      messageId: componentMessageId
+      payload:
+        type: object
+        properties:
+          c:
+            type: boolean
+    named:
+      name: NamedOne
+      payload:
+        type: string
+  schemas:
+    someSchema:
+      $id: someSchema-id
+      type: object
+      properties:
+        nested:
+          type: object
+          properties:
+            leaf:
+              type: string
+    plain:
+      type: string
+  messageTraits:
+    trait:
+      headers:
+        type: object

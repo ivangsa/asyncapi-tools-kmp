@@ -45,6 +45,7 @@ Clean Kotlin implementation with feature parity (D20): upstream TS defines WHAT 
 - `build-modelina.sh` applies `oracle/patches/*.patch` (sorted; quirk fixes, D19) and records them in `.modelina/PINNED` (e.g. `f8e205b+Q2+Q8`), which goldens show as `modelina`.
 - Add a case `oracle/cases/<group>/<name>.json` (format in `oracle/run.mjs`), then `npm run goldens [-- <filter>]`; commit case + golden.
 - `npm run jscompat` regenerates jscompat expected values.
+- `npm run parser-goldens`: parser-js (+ avro/openapi schema parsers) on `oracle/parser/cases/*.yaml` → `oracle/parser/goldens` (asyncapi-parser parity tests, D2/D4). `MODELINA_DIR=<path>/oracle/.modelina` to reuse a build from another checkout.
 
 ## Commits
 - One task per commit: `port(M1.009): CommonModel` (task id + upstream name). Infra: `build: ...`, `docs: ...`, `test: ...`.

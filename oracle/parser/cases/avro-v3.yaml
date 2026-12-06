@@ -1,0 +1,92 @@
+asyncapi: 3.0.0
+info:
+  title: Avro v3
+  version: 1.0.0
+channels:
+  example:
+    address: example
+    messages:
+      publish.message:
+        $ref: '#/components/messages/example_message'
+      direct:
+        headers:
+          schemaFormat: application/vnd.apache.avro+json;version=1.9.0
+          schema:
+            type: record
+            name: Headers
+            fields:
+              - name: traceId
+                type: string
+        payload:
+          schemaFormat: application/vnd.apache.avro;version=1.9.0
+          schema:
+            - 'null'
+            - type: record
+              name: A
+              namespace: com.example
+              fields:
+                - name: a
+                  type: int
+                  example: '42'
+            - type: record
+              name: B
+              namespace: com.example
+              fields:
+                - name: list
+                  type:
+                    type: array
+                    items:
+                      type: record
+                      name: Item
+                      fields:
+                        - name: n
+                          type: string
+                          pattern: '^[a-z]+$'
+                          minLength: 1
+                - name: price
+                  type: double
+                  multipleOf: 0.01
+operations:
+  example.publish:
+    action: receive
+    channel:
+      $ref: '#/channels/example'
+    messages:
+      - $ref: '#/channels/example/messages/publish.message'
+components:
+  schemas:
+    AvroComponent:
+      schemaFormat: application/vnd.apache.avro;version=1.9.0
+      schema:
+        type: record
+        name: Component
+        fields:
+          - name: value
+            type: string
+  messages:
+    example_message:
+      name: example_event
+      payload:
+        schemaFormat: application/vnd.apache.avro;version=1.9.0
+        schema:
+          type: record
+          name: ParentRecord
+          fields:
+            - name: r1
+              type:
+                type: enum
+                name: MyEnum
+                symbols:
+                  - A
+                  - B
+                  - C
+            - name: r2
+              type: MyEnum
+            - name: r3
+              type: MyEnum
+            - name: r4
+              type:
+                - 'null'
+                - string
+            - name: r5
+              type: string

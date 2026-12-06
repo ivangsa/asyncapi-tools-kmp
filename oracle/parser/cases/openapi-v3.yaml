@@ -1,0 +1,62 @@
+asyncapi: 3.0.0
+info:
+  title: OpenAPI v3
+  version: 1.0.0
+channels:
+  c:
+    address: c
+    messages:
+      m:
+        payload:
+          schemaFormat: application/vnd.oai.openapi+json;version=3.0.0
+          schema:
+            type: object
+            properties:
+              id:
+                type: string
+                format: uuid
+              amount:
+                type: integer
+                format: int64
+                nullable: true
+              tags:
+                type: array
+                items:
+                  type: string
+              nested:
+                type: object
+                properties:
+                  deep:
+                    type: number
+                    format: double
+                    minimum: 0
+                    example: 1.5
+operations:
+  o:
+    action: send
+    channel:
+      $ref: '#/channels/c'
+components:
+  schemas:
+    Shape:
+      schemaFormat: application/vnd.oai.openapi;version=3.0.0
+      schema:
+        type: object
+        properties:
+          radius:
+            type: number
+            format: float
+          side:
+            type: integer
+            format: int32
+            minimum: 1
+          tags:
+            type: array
+            items:
+              type: string
+              nullable: true
+          extra:
+            type: object
+            additionalProperties:
+              type: string
+              format: byte

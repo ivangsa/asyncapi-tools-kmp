@@ -23,10 +23,10 @@ Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/g
 
 | id | task | upstream | status |
 |---|---|---|---|
-| P.001 | `assignParserIds()` (D2) | parser-js `src/custom-operations/anonymous-naming.ts` | todo |
-| P.002 | `convertSchemaFormats()` Avro (D4) | `asyncapi/avro-schema-parser` | todo |
-| P.003 | `convertSchemaFormats()` OpenAPI (D4) | `asyncapi/openapi-schema-parser` | todo |
-| P.004 | map-contract conformance test (D13) | `docs/map-contract.md` | todo |
+| P.001 | `assignParserIds()` (D2) | parser-js `src/custom-operations/anonymous-naming.ts` | done (+ `apply-unique-ids.ts`; parity goldens `oracle/parser`) |
+| P.002 | `convertSchemaFormats()` Avro (D4) | `asyncapi/avro-schema-parser` | done (+ parser-js `parse-schema.ts`) |
+| P.003 | `convertSchemaFormats()` OpenAPI (D4) | `asyncapi/openapi-schema-parser` | done (+ `@openapi-contrib/openapi-schema-to-json-schema` 3.2.0) |
+| P.004 | map-contract conformance test (D13) | `docs/map-contract.md` | done (`MapContractTest`) |
 
 ## Phase 1: core
 

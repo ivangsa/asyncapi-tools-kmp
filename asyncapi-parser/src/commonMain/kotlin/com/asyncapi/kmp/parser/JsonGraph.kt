@@ -60,4 +60,11 @@ internal class IdentitySet {
         values += value
         return true
     }
+
+    fun remove(value: Any): Boolean {
+        val index = values.indexOfFirst { it === value }
+        if (index < 0) return false
+        values.removeAt(index)
+        return true
+    }
 }
