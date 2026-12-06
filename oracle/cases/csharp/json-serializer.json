@@ -1,0 +1,7 @@
+{
+  "description": "C#: CSHARP_JSON_SERIALIZER_PRESET (unwrapped dictionaries, enums, consts)",
+  "generator": "csharp",
+  "generatorOptions": {},
+  "presets": [{ "name": "CSHARP_JSON_SERIALIZER_PRESET" }],
+  "inputFile": "oracle/inputs/jsonschema/csharp-types.json"
+}

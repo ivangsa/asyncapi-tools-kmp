@@ -1,0 +1,7 @@
+{
+  "description": "C#: records with List collections, Order schema",
+  "generator": "csharp",
+  "generatorOptions": { "modelType": "record", "collectionType": "List" },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

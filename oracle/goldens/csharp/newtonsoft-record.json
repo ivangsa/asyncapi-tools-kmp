@@ -1,0 +1,50 @@
+{
+  "case": "csharp/newtonsoft-record.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Reservation",
+      "result": "public partial record Reservation\n{\n  public required System.Guid Id { get; init; }\n  public string? ReservedReservation { get; init; }\n  public required Guest Guest { get; init; }\n  public required System.DateTime CheckIn { get; init; }\n  public System.DateTime? CheckOut { get; init; }\n  public System.DateTimeOffset? CreatedAt { get; init; }\n  public required System.TimeSpan Duration { get; init; }\n  public required int Nights { get; init; }\n  public long? BookingNumber { get; init; }\n  public required double Rate { get; init; }\n  public required bool Confirmed { get; init; }\n  public required RoomType Room { get; init; }\n  public RoomType? PreviousRoom { get; init; }\n  public const string Source = \"web\";\n  public const Channel? Channel = Channel?.PHONE;\n  public int? SchemaVersion { get; init; }\n  public bool? Test { get; init; }\n  public required string[] Tags { get; init; }\n  public Extra[]? Extras { get; init; }\n  public (double, double)? Position { get; init; }\n  public Dictionary<string, double>? Prices { get; init; }\n  public Flags? Flags { get; init; }\n  public Ratio? Ratio { get; init; }\n  public string? ReservedNamespace { get; init; }\n  public string? ReservedEvent { get; init; }\n  public dynamic? Payload { get; init; }\n  public dynamic? Note { get; init; }\n  public Dictionary<string, string>? AdditionalProperties { get; init; }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "Guest",
+      "result": "public partial record Guest\n{\n  public required string Name { get; init; }\n  public string? Email { get; init; }\n  public System.DateTime? BirthDate { get; init; }\n  public LoyaltyLevel? Loyalty { get; init; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LoyaltyLevel",
+      "result": "public enum LoyaltyLevel\n{\n  GOLD,\n  SILVER,\n  BRONZE_MINUS_PLUS,\n  NUMBER_1ST\n}\n\npublic static class LoyaltyLevelExtensions\n{\n  public static string? GetValue(this LoyaltyLevel enumValue)\n  {\n    switch (enumValue)\n    {\n      case LoyaltyLevel.GOLD: return \"gold\";\n      case LoyaltyLevel.SILVER: return \"silver\";\n      case LoyaltyLevel.BRONZE_MINUS_PLUS: return \"bronze-plus\";\n      case LoyaltyLevel.NUMBER_1ST: return \"1st\";\n    }\n    return null;\n  }\n\n  public static LoyaltyLevel? ToLoyaltyLevel(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"gold\": return LoyaltyLevel.GOLD;\n      case \"silver\": return LoyaltyLevel.SILVER;\n      case \"bronze-plus\": return LoyaltyLevel.BRONZE_MINUS_PLUS;\n      case \"1st\": return LoyaltyLevel.NUMBER_1ST;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "RoomType",
+      "result": "public enum RoomType\n{\n  SINGLE,\n  RESERVED_DOUBLE,\n  SUITE,\n  RESERVED_DEFAULT\n}\n\npublic static class RoomTypeExtensions\n{\n  public static string? GetValue(this RoomType enumValue)\n  {\n    switch (enumValue)\n    {\n      case RoomType.SINGLE: return \"single\";\n      case RoomType.RESERVED_DOUBLE: return \"double\";\n      case RoomType.SUITE: return \"suite\";\n      case RoomType.RESERVED_DEFAULT: return \"default\";\n    }\n    return null;\n  }\n\n  public static RoomType? ToRoomType(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"single\": return RoomType.SINGLE;\n      case \"double\": return RoomType.RESERVED_DOUBLE;\n      case \"suite\": return RoomType.SUITE;\n      case \"default\": return RoomType.RESERVED_DEFAULT;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Channel",
+      "result": "public enum Channel\n{\n  WEB,\n  PHONE,\n  AGENCY\n}\n\npublic static class ChannelExtensions\n{\n  public static string? GetValue(this Channel enumValue)\n  {\n    switch (enumValue)\n    {\n      case Channel.WEB: return \"web\";\n      case Channel.PHONE: return \"phone\";\n      case Channel.AGENCY: return \"agency\";\n    }\n    return null;\n  }\n\n  public static Channel? ToChannel(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"web\": return Channel.WEB;\n      case \"phone\": return Channel.PHONE;\n      case \"agency\": return Channel.AGENCY;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Extra",
+      "result": "public partial record Extra\n{\n  public string? Code { get; init; }\n  public int? Count { get; init; }\n  public Dictionary<string, string>? Attributes { get; init; }\n  public Dictionary<string, dynamic>? AdditionalProperties { get; init; }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "Flags",
+      "result": "public enum Flags\n{\n  VIP,\n  NUMBER_1,\n  NUMBER_2_DOT_5,\n  RESERVED_TRUE,\n  RESERVED_NULL,\n  CURLYLEFT_QUOTATION_K_QUOTATION_COLON_QUOTATION_V_QUOTATION_CURLYRIGHT\n}\n\npublic static class FlagsExtensions\n{\n  public static dynamic? GetValue(this Flags enumValue)\n  {\n    switch (enumValue)\n    {\n      case Flags.VIP: return \"vip\";\n      case Flags.NUMBER_1: return 1;\n      case Flags.NUMBER_2_DOT_5: return 2.5;\n      case Flags.RESERVED_TRUE: return true;\n      case Flags.RESERVED_NULL: return \"null\";\n      case Flags.CURLYLEFT_QUOTATION_K_QUOTATION_COLON_QUOTATION_V_QUOTATION_CURLYRIGHT: return \"{\\\"k\\\":\\\"v\\\"}\";\n    }\n    return null;\n  }\n\n  public static Flags? ToFlags(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"vip\": return Flags.VIP;\n      case 1: return Flags.NUMBER_1;\n      case 2.5: return Flags.NUMBER_2_DOT_5;\n      case true: return Flags.RESERVED_TRUE;\n      case \"null\": return Flags.RESERVED_NULL;\n      case \"{\\\"k\\\":\\\"v\\\"}\": return Flags.CURLYLEFT_QUOTATION_K_QUOTATION_COLON_QUOTATION_V_QUOTATION_CURLYRIGHT;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Ratio",
+      "result": "public enum Ratio\n{\n  NUMBER_0_DOT_5,\n  NUMBER_1_DOT_5\n}\n\npublic static class RatioExtensions\n{\n  public static double? GetValue(this Ratio enumValue)\n  {\n    switch (enumValue)\n    {\n      case Ratio.NUMBER_0_DOT_5: return 0.5;\n      case Ratio.NUMBER_1_DOT_5: return 1.5;\n    }\n    return null;\n  }\n\n  public static Ratio? ToRatio(dynamic? value)\n  {\n    switch (value)\n    {\n      case 0.5: return Ratio.NUMBER_0_DOT_5;\n      case 1.5: return Ratio.NUMBER_1_DOT_5;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

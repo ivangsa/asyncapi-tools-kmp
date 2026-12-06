@@ -1,0 +1,7 @@
+{
+  "description": "C#: CSHARP_NEWTONSOFT_SERIALIZER_PRESET enforceRequired, auto-implemented properties, Order schema",
+  "generator": "csharp",
+  "generatorOptions": { "autoImplementedProperties": true },
+  "presets": [{ "name": "CSHARP_NEWTONSOFT_SERIALIZER_PRESET", "options": { "enforceRequired": true } }],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

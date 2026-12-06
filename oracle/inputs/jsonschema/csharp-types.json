@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "Reservation",
+  "title": "Reservation",
+  "description": "A hotel reservation (C#-oriented: formats, consts, nullability, reserved names).",
+  "type": "object",
+  "required": ["id", "guest", "checkIn", "nights", "rate", "room", "tags", "duration", "confirmed", "source"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "reservation": { "type": "string", "description": "Same name as the enclosing type" },
+    "guest": { "$ref": "#/definitions/Guest" },
+    "checkIn": { "type": "string", "format": "date" },
+    "checkOut": { "type": "string", "format": "date" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "duration": { "type": "string", "format": "time" },
+    "nights": { "type": "integer" },
+    "bookingNumber": { "type": "integer", "format": "int64" },
+    "rate": { "type": "number" },
+    "confirmed": { "type": "boolean" },
+    "room": { "$ref": "#/definitions/RoomType" },
+    "previousRoom": { "$ref": "#/definitions/RoomType" },
+    "source": { "type": "string", "const": "web" },
+    "channel": { "type": "string", "enum": ["web", "phone", "agency"], "const": "phone" },
+    "schemaVersion": { "type": "integer", "const": 2 },
+    "test": { "type": "boolean", "const": false },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "extras": { "type": "array", "items": { "$ref": "#/definitions/Extra" } },
+    "position": { "type": "array", "items": [{ "type": "number" }, { "type": "number" }], "additionalItems": false },
+    "prices": { "type": "object", "additionalProperties": { "type": "number" } },
+    "flags": { "enum": ["vip", 1, 2.5, true, null, { "k": "v" }] },
+    "ratio": { "enum": [0.5, 1.5] },
+    "namespace": { "type": "string" },
+    "event": { "type": "string" },
+    "payload": {},
+    "note": { "oneOf": [{ "type": "string" }, { "type": "integer" }] }
+  },
+  "additionalProperties": { "type": "string" },
+  "definitions": {
+    "Guest": {
+      "title": "Guest",
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "birthDate": { "type": "string", "format": "date" },
+        "loyalty": { "title": "LoyaltyLevel", "type": "string", "enum": ["gold", "silver", "bronze-plus", "1st"] }
+      },
+      "additionalProperties": false
+    },
+    "RoomType": {
+      "title": "RoomType",
+      "type": "string",
+      "enum": ["single", "double", "suite", "default"]
+    },
+    "Extra": {
+      "title": "Extra",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "count": { "type": "integer" },
+        "attributes": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    }
+  }
+}

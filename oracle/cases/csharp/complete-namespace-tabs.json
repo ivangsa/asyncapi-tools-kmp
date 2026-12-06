@@ -1,0 +1,8 @@
+{
+  "description": "C#: complete models, custom namespace, tab indentation, records",
+  "generator": "csharp",
+  "generatorOptions": { "modelType": "record", "indentation": { "type": "tabs", "size": 1 } },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json",
+  "completeModels": { "namespace": "My.Company.Models" }
+}

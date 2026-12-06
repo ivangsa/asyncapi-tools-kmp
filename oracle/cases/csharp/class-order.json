@@ -1,0 +1,7 @@
+{
+  "description": "C#: Order schema (refs, unions, enums, tuple, dictionary, nullable, const, recursion) as classes, defaults",
+  "generator": "csharp",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

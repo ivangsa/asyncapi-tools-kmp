@@ -1,0 +1,7 @@
+{
+  "description": "C#: handleNullable with autoImplementedProperties",
+  "generator": "csharp",
+  "generatorOptions": { "handleNullable": true, "autoImplementedProperties": true },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/csharp-types.json"
+}

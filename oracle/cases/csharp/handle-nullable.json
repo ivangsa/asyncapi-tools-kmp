@@ -1,0 +1,7 @@
+{
+  "description": "C#: handleNullable with private fields and accessors",
+  "generator": "csharp",
+  "generatorOptions": { "handleNullable": true },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/csharp-types.json"
+}

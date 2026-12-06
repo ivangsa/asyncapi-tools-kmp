@@ -1,0 +1,8 @@
+{
+  "description": "C#: complete models, default namespace",
+  "generator": "csharp",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/csharp-types.json",
+  "completeModels": {}
+}

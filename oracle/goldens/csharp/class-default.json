@@ -1,0 +1,50 @@
+{
+  "case": "csharp/class-default.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Reservation",
+      "result": "public partial class Reservation\n{\n  private System.Guid id;\n  private string? reservedReservation;\n  private Guest guest;\n  private System.DateTime checkIn;\n  private System.DateTime? checkOut;\n  private System.DateTimeOffset? createdAt;\n  private System.TimeSpan duration;\n  private int nights;\n  private long? bookingNumber;\n  private double rate;\n  private bool confirmed;\n  private RoomType room;\n  private RoomType? previousRoom;\n  private const string source = \"web\";\n  private const Channel? channel = Channel?.PHONE;\n  private int? schemaVersion;\n  private bool? test;\n  private string[] tags;\n  private Extra[]? extras;\n  private (double, double)? position;\n  private Dictionary<string, double>? prices;\n  private Flags? flags;\n  private Ratio? ratio;\n  private string? reservedNamespace;\n  private string? reservedEvent;\n  private dynamic? payload;\n  private dynamic? note;\n  private Dictionary<string, string>? additionalProperties;\n\n  public System.Guid Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public string? ReservedReservation \n  {\n    get { return reservedReservation; }\n    set { this.reservedReservation = value; }\n  }\n\n  public Guest Guest \n  {\n    get { return guest; }\n    set { this.guest = value; }\n  }\n\n  public System.DateTime CheckIn \n  {\n    get { return checkIn; }\n    set { this.checkIn = value; }\n  }\n\n  public System.DateTime? CheckOut \n  {\n    get { return checkOut; }\n    set { this.checkOut = value; }\n  }\n\n  public System.DateTimeOffset? CreatedAt \n  {\n    get { return createdAt; }\n    set { this.createdAt = value; }\n  }\n\n  public System.TimeSpan Duration \n  {\n    get { return duration; }\n    set { this.duration = value; }\n  }\n\n  public int Nights \n  {\n    get { return nights; }\n    set { this.nights = value; }\n  }\n\n  public long? BookingNumber \n  {\n    get { return bookingNumber; }\n    set { this.bookingNumber = value; }\n  }\n\n  public double Rate \n  {\n    get { return rate; }\n    set { this.rate = value; }\n  }\n\n  public bool Confirmed \n  {\n    get { return confirmed; }\n    set { this.confirmed = value; }\n  }\n\n  public RoomType Room \n  {\n    get { return room; }\n    set { this.room = value; }\n  }\n\n  public RoomType? PreviousRoom \n  {\n    get { return previousRoom; }\n    set { this.previousRoom = value; }\n  }\n\n  public string Source \n  {\n    get { return source; }\n  }\n\n  public Channel? Channel \n  {\n    get { return channel; }\n  }\n\n  public int? SchemaVersion \n  {\n    get { return schemaVersion; }\n    set { this.schemaVersion = value; }\n  }\n\n  public bool? Test \n  {\n    get { return test; }\n    set { this.test = value; }\n  }\n\n  public string[] Tags \n  {\n    get { return tags; }\n    set { this.tags = value; }\n  }\n\n  public Extra[]? Extras \n  {\n    get { return extras; }\n    set { this.extras = value; }\n  }\n\n  public (double, double)? Position \n  {\n    get { return position; }\n    set { this.position = value; }\n  }\n\n  public Dictionary<string, double>? Prices \n  {\n    get { return prices; }\n    set { this.prices = value; }\n  }\n\n  public Flags? Flags \n  {\n    get { return flags; }\n    set { this.flags = value; }\n  }\n\n  public Ratio? Ratio \n  {\n    get { return ratio; }\n    set { this.ratio = value; }\n  }\n\n  public string? ReservedNamespace \n  {\n    get { return reservedNamespace; }\n    set { this.reservedNamespace = value; }\n  }\n\n  public string? ReservedEvent \n  {\n    get { return reservedEvent; }\n    set { this.reservedEvent = value; }\n  }\n\n  public dynamic? Payload \n  {\n    get { return payload; }\n    set { this.payload = value; }\n  }\n\n  public dynamic? Note \n  {\n    get { return note; }\n    set { this.note = value; }\n  }\n\n  public Dictionary<string, string>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "Guest",
+      "result": "public partial class Guest\n{\n  private string name;\n  private string? email;\n  private System.DateTime? birthDate;\n  private LoyaltyLevel? loyalty;\n\n  public string Name \n  {\n    get { return name; }\n    set { this.name = value; }\n  }\n\n  public string? Email \n  {\n    get { return email; }\n    set { this.email = value; }\n  }\n\n  public System.DateTime? BirthDate \n  {\n    get { return birthDate; }\n    set { this.birthDate = value; }\n  }\n\n  public LoyaltyLevel? Loyalty \n  {\n    get { return loyalty; }\n    set { this.loyalty = value; }\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LoyaltyLevel",
+      "result": "public enum LoyaltyLevel\n{\n  GOLD,\n  SILVER,\n  BRONZE_MINUS_PLUS,\n  NUMBER_1ST\n}\n\npublic static class LoyaltyLevelExtensions\n{\n  public static string? GetValue(this LoyaltyLevel enumValue)\n  {\n    switch (enumValue)\n    {\n      case LoyaltyLevel.GOLD: return \"gold\";\n      case LoyaltyLevel.SILVER: return \"silver\";\n      case LoyaltyLevel.BRONZE_MINUS_PLUS: return \"bronze-plus\";\n      case LoyaltyLevel.NUMBER_1ST: return \"1st\";\n    }\n    return null;\n  }\n\n  public static LoyaltyLevel? ToLoyaltyLevel(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"gold\": return LoyaltyLevel.GOLD;\n      case \"silver\": return LoyaltyLevel.SILVER;\n      case \"bronze-plus\": return LoyaltyLevel.BRONZE_MINUS_PLUS;\n      case \"1st\": return LoyaltyLevel.NUMBER_1ST;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "RoomType",
+      "result": "public enum RoomType\n{\n  SINGLE,\n  RESERVED_DOUBLE,\n  SUITE,\n  RESERVED_DEFAULT\n}\n\npublic static class RoomTypeExtensions\n{\n  public static string? GetValue(this RoomType enumValue)\n  {\n    switch (enumValue)\n    {\n      case RoomType.SINGLE: return \"single\";\n      case RoomType.RESERVED_DOUBLE: return \"double\";\n      case RoomType.SUITE: return \"suite\";\n      case RoomType.RESERVED_DEFAULT: return \"default\";\n    }\n    return null;\n  }\n\n  public static RoomType? ToRoomType(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"single\": return RoomType.SINGLE;\n      case \"double\": return RoomType.RESERVED_DOUBLE;\n      case \"suite\": return RoomType.SUITE;\n      case \"default\": return RoomType.RESERVED_DEFAULT;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Channel",
+      "result": "public enum Channel\n{\n  WEB,\n  PHONE,\n  AGENCY\n}\n\npublic static class ChannelExtensions\n{\n  public static string? GetValue(this Channel enumValue)\n  {\n    switch (enumValue)\n    {\n      case Channel.WEB: return \"web\";\n      case Channel.PHONE: return \"phone\";\n      case Channel.AGENCY: return \"agency\";\n    }\n    return null;\n  }\n\n  public static Channel? ToChannel(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"web\": return Channel.WEB;\n      case \"phone\": return Channel.PHONE;\n      case \"agency\": return Channel.AGENCY;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Extra",
+      "result": "public partial class Extra\n{\n  private string? code;\n  private int? count;\n  private Dictionary<string, string>? attributes;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Code \n  {\n    get { return code; }\n    set { this.code = value; }\n  }\n\n  public int? Count \n  {\n    get { return count; }\n    set { this.count = value; }\n  }\n\n  public Dictionary<string, string>? Attributes \n  {\n    get { return attributes; }\n    set { this.attributes = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "Flags",
+      "result": "public enum Flags\n{\n  VIP,\n  NUMBER_1,\n  NUMBER_2_DOT_5,\n  RESERVED_TRUE,\n  RESERVED_NULL,\n  CURLYLEFT_QUOTATION_K_QUOTATION_COLON_QUOTATION_V_QUOTATION_CURLYRIGHT\n}\n\npublic static class FlagsExtensions\n{\n  public static dynamic? GetValue(this Flags enumValue)\n  {\n    switch (enumValue)\n    {\n      case Flags.VIP: return \"vip\";\n      case Flags.NUMBER_1: return 1;\n      case Flags.NUMBER_2_DOT_5: return 2.5;\n      case Flags.RESERVED_TRUE: return true;\n      case Flags.RESERVED_NULL: return \"null\";\n      case Flags.CURLYLEFT_QUOTATION_K_QUOTATION_COLON_QUOTATION_V_QUOTATION_CURLYRIGHT: return \"{\\\"k\\\":\\\"v\\\"}\";\n    }\n    return null;\n  }\n\n  public static Flags? ToFlags(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"vip\": return Flags.VIP;\n      case 1: return Flags.NUMBER_1;\n      case 2.5: return Flags.NUMBER_2_DOT_5;\n      case true: return Flags.RESERVED_TRUE;\n      case \"null\": return Flags.RESERVED_NULL;\n      case \"{\\\"k\\\":\\\"v\\\"}\": return Flags.CURLYLEFT_QUOTATION_K_QUOTATION_COLON_QUOTATION_V_QUOTATION_CURLYRIGHT;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Ratio",
+      "result": "public enum Ratio\n{\n  NUMBER_0_DOT_5,\n  NUMBER_1_DOT_5\n}\n\npublic static class RatioExtensions\n{\n  public static double? GetValue(this Ratio enumValue)\n  {\n    switch (enumValue)\n    {\n      case Ratio.NUMBER_0_DOT_5: return 0.5;\n      case Ratio.NUMBER_1_DOT_5: return 1.5;\n    }\n    return null;\n  }\n\n  public static Ratio? ToRatio(dynamic? value)\n  {\n    switch (value)\n    {\n      case 0.5: return Ratio.NUMBER_0_DOT_5;\n      case 1.5: return Ratio.NUMBER_1_DOT_5;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

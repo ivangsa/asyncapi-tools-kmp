@@ -1,0 +1,7 @@
+{
+  "description": "C#: records",
+  "generator": "csharp",
+  "generatorOptions": { "modelType": "record" },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/csharp-types.json"
+}

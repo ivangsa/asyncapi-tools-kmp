@@ -1,0 +1,7 @@
+{
+  "description": "C#: autoImplementedProperties",
+  "generator": "csharp",
+  "generatorOptions": { "autoImplementedProperties": true },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/csharp-types.json"
+}

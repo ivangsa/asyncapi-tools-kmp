@@ -1,0 +1,7 @@
+{
+  "description": "C#: collectionType List (IEnumerable, System.Collections.Generic)",
+  "generator": "csharp",
+  "generatorOptions": { "collectionType": "List" },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

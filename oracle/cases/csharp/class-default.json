@@ -1,0 +1,7 @@
+{
+  "description": "C#: Reservation schema (formats, consts, enums, nullability, reserved names) as classes, defaults",
+  "generator": "csharp",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/csharp-types.json"
+}

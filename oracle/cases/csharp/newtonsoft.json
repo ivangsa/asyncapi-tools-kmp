@@ -1,0 +1,7 @@
+{
+  "description": "C#: CSHARP_NEWTONSOFT_SERIALIZER_PRESET without options",
+  "generator": "csharp",
+  "generatorOptions": {},
+  "presets": [{ "name": "CSHARP_NEWTONSOFT_SERIALIZER_PRESET" }],
+  "inputFile": "oracle/inputs/jsonschema/csharp-types.json"
+}

@@ -1,0 +1,42 @@
+{
+  "case": "csharp/common-hash-only.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8",
+  "models": [
+    {
+      "modelName": "PetStore",
+      "result": "public partial class PetStore\n{\n  private dynamic[]? pets;\n  private dynamic? featured;\n  private Person? owner;\n\n  public dynamic[]? Pets \n  {\n    get { return pets; }\n    set { this.pets = value; }\n  }\n\n  public dynamic? Featured \n  {\n    get { return featured; }\n    set { this.featured = value; }\n  }\n\n  public Person? Owner \n  {\n    get { return owner; }\n    set { this.owner = value; }\n  }\n\n  public override int GetHashCode()\n  {\n    HashCode hash = new HashCode();\n    hash.Add(Pets);\n    hash.Add(Featured);\n    hash.Add(Owner);\n    return hash.ToHashCode();\n  }\n}",
+      "dependencies": [
+        "using System;"
+      ]
+    },
+    {
+      "modelName": "Cat",
+      "result": "public partial class Cat\n{\n  private string name;\n  private int? age;\n  private const string? kind = \"cat\";\n  private bool indoor;\n  private int? lives;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string Name \n  {\n    get { return name; }\n    set { this.name = value; }\n  }\n\n  public int? Age \n  {\n    get { return age; }\n    set { this.age = value; }\n  }\n\n  public string? Kind \n  {\n    get { return kind; }\n  }\n\n  public bool Indoor \n  {\n    get { return indoor; }\n    set { this.indoor = value; }\n  }\n\n  public int? Lives \n  {\n    get { return lives; }\n    set { this.lives = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n\n  public override int GetHashCode()\n  {\n    HashCode hash = new HashCode();\n    hash.Add(Name);\n    hash.Add(Age);\n    hash.Add(Kind);\n    hash.Add(Indoor);\n    hash.Add(Lives);\n    hash.Add(AdditionalProperties);\n    return hash.ToHashCode();\n  }\n}",
+      "dependencies": [
+        "using System;",
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "Dog",
+      "result": "public partial class Dog\n{\n  private string name;\n  private int? age;\n  private const string? kind = \"dog\";\n  private Breed? breed;\n  private Dog[]? friends;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string Name \n  {\n    get { return name; }\n    set { this.name = value; }\n  }\n\n  public int? Age \n  {\n    get { return age; }\n    set { this.age = value; }\n  }\n\n  public string? Kind \n  {\n    get { return kind; }\n  }\n\n  public Breed? Breed \n  {\n    get { return breed; }\n    set { this.breed = value; }\n  }\n\n  public Dog[]? Friends \n  {\n    get { return friends; }\n    set { this.friends = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n\n  public override int GetHashCode()\n  {\n    HashCode hash = new HashCode();\n    hash.Add(Name);\n    hash.Add(Age);\n    hash.Add(Kind);\n    hash.Add(Breed);\n    hash.Add(Friends);\n    hash.Add(AdditionalProperties);\n    return hash.ToHashCode();\n  }\n}",
+      "dependencies": [
+        "using System;",
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "Breed",
+      "result": "public enum Breed\n{\n  LABRADOR,\n  BEAGLE,\n  PUG\n}\n\npublic static class BreedExtensions\n{\n  public static string? GetValue(this Breed enumValue)\n  {\n    switch (enumValue)\n    {\n      case Breed.LABRADOR: return \"labrador\";\n      case Breed.BEAGLE: return \"beagle\";\n      case Breed.PUG: return \"pug\";\n    }\n    return null;\n  }\n\n  public static Breed? ToBreed(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"labrador\": return Breed.LABRADOR;\n      case \"beagle\": return Breed.BEAGLE;\n      case \"pug\": return Breed.PUG;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Person",
+      "result": "public partial class Person\n{\n  private string? firstName;\n  private Dictionary<string, dynamic>? pets;\n  private Dictionary<string, dynamic>? scores;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? FirstName \n  {\n    get { return firstName; }\n    set { this.firstName = value; }\n  }\n\n  public Dictionary<string, dynamic>? Pets \n  {\n    get { return pets; }\n    set { this.pets = value; }\n  }\n\n  public Dictionary<string, dynamic>? Scores \n  {\n    get { return scores; }\n    set { this.scores = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n\n  public override int GetHashCode()\n  {\n    HashCode hash = new HashCode();\n    hash.Add(FirstName);\n    hash.Add(Pets);\n    hash.Add(Scores);\n    hash.Add(AdditionalProperties);\n    return hash.ToHashCode();\n  }\n}",
+      "dependencies": [
+        "using System;",
+        "using System.Collections.Generic;"
+      ]
+    }
+  ]
+}

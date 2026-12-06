@@ -1,0 +1,7 @@
+{
+  "description": "C#: CSHARP_NEWTONSOFT_SERIALIZER_PRESET with records (class hooks only: no effect)",
+  "generator": "csharp",
+  "generatorOptions": { "modelType": "record" },
+  "presets": [{ "name": "CSHARP_NEWTONSOFT_SERIALIZER_PRESET", "options": { "enforceRequired": true } }],
+  "inputFile": "oracle/inputs/jsonschema/csharp-types.json"
+}

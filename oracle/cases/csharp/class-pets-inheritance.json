@@ -1,0 +1,7 @@
+{
+  "description": "C#: Pets schema (allOf, oneOf, recursion) with allowInheritance",
+  "generator": "csharp",
+  "generatorOptions": { "processorOptions": { "jsonSchema": { "allowInheritance": true } } },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

@@ -1,0 +1,57 @@
+{
+  "case": "csharp/complete-namespace-tabs.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Order",
+      "result": "using System.Collections.Generic;\n\n\nnamespace My.Company.Models\n{\n\tpublic partial record Order\n\t{\n\t\tpublic required System.Guid Id { get; init; }\n\t\tpublic required Status Status { get; init; }\n\t\tpublic Priority? Priority { get; init; }\n\t\tpublic required LineItem[] Items { get; init; }\n\t\tpublic required Customer Customer { get; init; }\n\t\tpublic Address? ShippingAddress { get; init; }\n\t\tpublic dynamic? BillingAddress { get; init; }\n\t\tpublic dynamic[]? Tags { get; init; }\n\t\tpublic (double, double, string)? Coordinates { get; init; }\n\t\tpublic Dictionary<string, string>? Metadata { get; init; }\n\t\tpublic string? Notes { get; init; }\n\t\tpublic const string? Kind = \"order\";\n\t\tpublic double? Version { get; init; }\n\t\tpublic bool? Paid { get; init; }\n\t\tpublic string? ReservedClass { get; init; }\n\t\tpublic string? Location { get; init; }\n\t\tpublic string? Name { get; init; }\n\t\tpublic string? Number_1stMinusChoice { get; init; }\n\t\tpublic dynamic? Anything { get; init; }\n\t\tpublic Dictionary<string, dynamic>? AdditionalProperties { get; init; }\n\t}\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "Status",
+      "result": "\nnamespace My.Company.Models\n{\n\tpublic enum Status\n\t{\n\t\tRESERVED_NEW,\n\t\tIN_SPACE_PROGRESS,\n\t\tSHIPPED,\n\t\tDELIVERED_PLUS_RETURNED,\n\t\tEMPTY\n\t}\n\n\tpublic static class StatusExtensions\n\t{\n\t\tpublic static string? GetValue(this Status enumValue)\n\t\t{\n\t\t\tswitch (enumValue)\n\t\t\t{\n\t\t\t\tcase Status.RESERVED_NEW: return \"new\";\n\t\t\t\tcase Status.IN_SPACE_PROGRESS: return \"in progress\";\n\t\t\t\tcase Status.SHIPPED: return \"shipped\";\n\t\t\t\tcase Status.DELIVERED_PLUS_RETURNED: return \"delivered+returned\";\n\t\t\t\tcase Status.EMPTY: return \"\";\n\t\t\t}\n\t\t\treturn null;\n\t\t}\n\n\t\tpublic static Status? ToStatus(dynamic? value)\n\t\t{\n\t\t\tswitch (value)\n\t\t\t{\n\t\t\t\tcase \"new\": return Status.RESERVED_NEW;\n\t\t\t\tcase \"in progress\": return Status.IN_SPACE_PROGRESS;\n\t\t\t\tcase \"shipped\": return Status.SHIPPED;\n\t\t\t\tcase \"delivered+returned\": return Status.DELIVERED_PLUS_RETURNED;\n\t\t\t\tcase \"\": return Status.EMPTY;\n\t\t\t}\n\t\t\treturn null;\n\t\t}\n\t}\n\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "\nnamespace My.Company.Models\n{\n\tpublic enum Priority\n\t{\n\t\tNUMBER_1,\n\t\tNUMBER_2,\n\t\tNUMBER_3\n\t}\n\n\tpublic static class PriorityExtensions\n\t{\n\t\tpublic static int? GetValue(this Priority enumValue)\n\t\t{\n\t\t\tswitch (enumValue)\n\t\t\t{\n\t\t\t\tcase Priority.NUMBER_1: return 1;\n\t\t\t\tcase Priority.NUMBER_2: return 2;\n\t\t\t\tcase Priority.NUMBER_3: return 3;\n\t\t\t}\n\t\t\treturn null;\n\t\t}\n\n\t\tpublic static Priority? ToPriority(dynamic? value)\n\t\t{\n\t\t\tswitch (value)\n\t\t\t{\n\t\t\t\tcase 1: return Priority.NUMBER_1;\n\t\t\t\tcase 2: return Priority.NUMBER_2;\n\t\t\t\tcase 3: return Priority.NUMBER_3;\n\t\t\t}\n\t\t\treturn null;\n\t\t}\n\t}\n\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LineItem",
+      "result": "\nnamespace My.Company.Models\n{\n\tpublic partial record LineItem\n\t{\n\t\tpublic required string Sku { get; init; }\n\t\tpublic required int Quantity { get; init; }\n\t\tpublic double? Price { get; init; }\n\t\tpublic dynamic? Discount { get; init; }\n\t}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Discount",
+      "result": "\nnamespace My.Company.Models\n{\n\tpublic partial record Discount\n\t{\n\t\tpublic string? Code { get; init; }\n\t\tpublic DiscountKind? Kind { get; init; }\n\t}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "\nnamespace My.Company.Models\n{\n\tpublic enum DiscountKind\n\t{\n\t\tPERCENT,\n\t\tRESERVED_FIXED,\n\t\tNUMBER_3,\n\t\tRESERVED_TRUE,\n\t\tCURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT\n\t}\n\n\tpublic static class DiscountKindExtensions\n\t{\n\t\tpublic static dynamic? GetValue(this DiscountKind enumValue)\n\t\t{\n\t\t\tswitch (enumValue)\n\t\t\t{\n\t\t\t\tcase DiscountKind.PERCENT: return \"percent\";\n\t\t\t\tcase DiscountKind.RESERVED_FIXED: return \"fixed\";\n\t\t\t\tcase DiscountKind.NUMBER_3: return 3;\n\t\t\t\tcase DiscountKind.RESERVED_TRUE: return true;\n\t\t\t\tcase DiscountKind.CURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT: return \"{\\\"custom\\\":\\\"x\\\"}\";\n\t\t\t}\n\t\t\treturn null;\n\t\t}\n\n\t\tpublic static DiscountKind? ToDiscountKind(dynamic? value)\n\t\t{\n\t\t\tswitch (value)\n\t\t\t{\n\t\t\t\tcase \"percent\": return DiscountKind.PERCENT;\n\t\t\t\tcase \"fixed\": return DiscountKind.RESERVED_FIXED;\n\t\t\t\tcase 3: return DiscountKind.NUMBER_3;\n\t\t\t\tcase true: return DiscountKind.RESERVED_TRUE;\n\t\t\t\tcase \"{\\\"custom\\\":\\\"x\\\"}\": return DiscountKind.CURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT;\n\t\t\t}\n\t\t\treturn null;\n\t\t}\n\t}\n\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Customer",
+      "result": "using System.Collections.Generic;\n\n\nnamespace My.Company.Models\n{\n\tpublic partial record Customer\n\t{\n\t\tpublic required string Email { get; init; }\n\t\tpublic Address? Address { get; init; }\n\t\tpublic Order[]? PreviousOrders { get; init; }\n\t\tpublic Dictionary<string, dynamic>? AdditionalProperties { get; init; }\n\t}\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "Address",
+      "result": "using System.Collections.Generic;\n\n\nnamespace My.Company.Models\n{\n\tpublic partial record Address\n\t{\n\t\tpublic required string Street { get; init; }\n\t\tpublic required string City { get; init; }\n\t\tpublic string? Zip { get; init; }\n\t\tpublic Country? Country { get; init; }\n\t\tpublic Dictionary<string, dynamic>? AdditionalProperties { get; init; }\n\t}\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "Country",
+      "result": "\nnamespace My.Company.Models\n{\n\tpublic enum Country\n\t{\n\t\tES,\n\t\tUS,\n\t\tDE\n\t}\n\n\tpublic static class CountryExtensions\n\t{\n\t\tpublic static string? GetValue(this Country enumValue)\n\t\t{\n\t\t\tswitch (enumValue)\n\t\t\t{\n\t\t\t\tcase Country.ES: return \"ES\";\n\t\t\t\tcase Country.US: return \"US\";\n\t\t\t\tcase Country.DE: return \"DE\";\n\t\t\t}\n\t\t\treturn null;\n\t\t}\n\n\t\tpublic static Country? ToCountry(dynamic? value)\n\t\t{\n\t\t\tswitch (value)\n\t\t\t{\n\t\t\t\tcase \"ES\": return Country.ES;\n\t\t\t\tcase \"US\": return Country.US;\n\t\t\t\tcase \"DE\": return Country.DE;\n\t\t\t}\n\t\t\treturn null;\n\t\t}\n\t}\n\n}",
+      "dependencies": []
+    }
+  ]
+}

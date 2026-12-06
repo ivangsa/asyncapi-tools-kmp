@@ -1,0 +1,7 @@
+{
+  "description": "C#: CSHARP_COMMON_PRESET without options (Equals + GetHashCode)",
+  "generator": "csharp",
+  "generatorOptions": {},
+  "presets": [{ "name": "CSHARP_COMMON_PRESET" }],
+  "inputFile": "oracle/inputs/jsonschema/csharp-types.json"
+}

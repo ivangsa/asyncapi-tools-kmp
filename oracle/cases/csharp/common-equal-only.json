@@ -1,0 +1,7 @@
+{
+  "description": "C#: CSHARP_COMMON_PRESET equal only, auto-implemented properties",
+  "generator": "csharp",
+  "generatorOptions": { "autoImplementedProperties": true },
+  "presets": [{ "name": "CSHARP_COMMON_PRESET", "options": { "equal": true, "hash": false } }],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

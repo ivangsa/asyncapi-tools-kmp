@@ -1,0 +1,57 @@
+{
+  "case": "csharp/common-equal-only.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Order",
+      "result": "public partial class Order\n{\n  public System.Guid Id { get; set; }\n  public Status Status { get; set; }\n  public Priority? Priority { get; set; }\n  public LineItem[] Items { get; set; }\n  public Customer Customer { get; set; }\n  public Address? ShippingAddress { get; set; }\n  public dynamic? BillingAddress { get; set; }\n  public dynamic[]? Tags { get; set; }\n  public (double, double, string)? Coordinates { get; set; }\n  public Dictionary<string, string>? Metadata { get; set; }\n  public string? Notes { get; set; }\n  public const string? Kind { get; } = \"order\";\n  public double? Version { get; set; }\n  public bool? Paid { get; set; }\n  public string? ReservedClass { get; set; }\n  public string? Location { get; set; }\n  public string? Name { get; set; }\n  public string? Number_1stMinusChoice { get; set; }\n  public dynamic? Anything { get; set; }\n  public Dictionary<string, dynamic>? AdditionalProperties { get; set; }\n\n  public override bool Equals(object obj)\n  {\n    if(obj is Order model)\n    {\n      if(ReferenceEquals(this, model)) { return true; }\n      return Object.Equals(Id, model.Id) && \n      Object.Equals(Status, model.Status) && \n      Object.Equals(Priority, model.Priority) && \n      Object.Equals(Items, model.Items) && \n      Object.Equals(Customer, model.Customer) && \n      Object.Equals(ShippingAddress, model.ShippingAddress) && \n      Object.Equals(BillingAddress, model.BillingAddress) && \n      Object.Equals(Tags, model.Tags) && \n      Object.Equals(Coordinates, model.Coordinates) && \n      Object.Equals(Metadata, model.Metadata) && \n      Object.Equals(Notes, model.Notes) && \n      Object.Equals(Kind, model.Kind) && \n      Object.Equals(Version, model.Version) && \n      Object.Equals(Paid, model.Paid) && \n      Object.Equals(ReservedClass, model.ReservedClass) && \n      Object.Equals(Location, model.Location) && \n      Object.Equals(Name, model.Name) && \n      Object.Equals(Number_1stMinusChoice, model.Number_1stMinusChoice) && \n      Object.Equals(Anything, model.Anything) && \n      Object.Equals(AdditionalProperties, model.AdditionalProperties);\n    }\n\n    return false;\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "Status",
+      "result": "public enum Status\n{\n  RESERVED_NEW,\n  IN_SPACE_PROGRESS,\n  SHIPPED,\n  DELIVERED_PLUS_RETURNED,\n  EMPTY\n}\n\npublic static class StatusExtensions\n{\n  public static string? GetValue(this Status enumValue)\n  {\n    switch (enumValue)\n    {\n      case Status.RESERVED_NEW: return \"new\";\n      case Status.IN_SPACE_PROGRESS: return \"in progress\";\n      case Status.SHIPPED: return \"shipped\";\n      case Status.DELIVERED_PLUS_RETURNED: return \"delivered+returned\";\n      case Status.EMPTY: return \"\";\n    }\n    return null;\n  }\n\n  public static Status? ToStatus(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"new\": return Status.RESERVED_NEW;\n      case \"in progress\": return Status.IN_SPACE_PROGRESS;\n      case \"shipped\": return Status.SHIPPED;\n      case \"delivered+returned\": return Status.DELIVERED_PLUS_RETURNED;\n      case \"\": return Status.EMPTY;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "public enum Priority\n{\n  NUMBER_1,\n  NUMBER_2,\n  NUMBER_3\n}\n\npublic static class PriorityExtensions\n{\n  public static int? GetValue(this Priority enumValue)\n  {\n    switch (enumValue)\n    {\n      case Priority.NUMBER_1: return 1;\n      case Priority.NUMBER_2: return 2;\n      case Priority.NUMBER_3: return 3;\n    }\n    return null;\n  }\n\n  public static Priority? ToPriority(dynamic? value)\n  {\n    switch (value)\n    {\n      case 1: return Priority.NUMBER_1;\n      case 2: return Priority.NUMBER_2;\n      case 3: return Priority.NUMBER_3;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "LineItem",
+      "result": "public partial class LineItem\n{\n  public string Sku { get; set; }\n  public int Quantity { get; set; }\n  public double? Price { get; set; }\n  public dynamic? Discount { get; set; }\n\n  public override bool Equals(object obj)\n  {\n    if(obj is LineItem model)\n    {\n      if(ReferenceEquals(this, model)) { return true; }\n      return Object.Equals(Sku, model.Sku) && \n      Object.Equals(Quantity, model.Quantity) && \n      Object.Equals(Price, model.Price) && \n      Object.Equals(Discount, model.Discount);\n    }\n\n    return false;\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Discount",
+      "result": "public partial class Discount\n{\n  public string? Code { get; set; }\n  public DiscountKind? Kind { get; set; }\n\n  public override bool Equals(object obj)\n  {\n    if(obj is Discount model)\n    {\n      if(ReferenceEquals(this, model)) { return true; }\n      return Object.Equals(Code, model.Code) && \n      Object.Equals(Kind, model.Kind);\n    }\n\n    return false;\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "public enum DiscountKind\n{\n  PERCENT,\n  RESERVED_FIXED,\n  NUMBER_3,\n  RESERVED_TRUE,\n  CURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT\n}\n\npublic static class DiscountKindExtensions\n{\n  public static dynamic? GetValue(this DiscountKind enumValue)\n  {\n    switch (enumValue)\n    {\n      case DiscountKind.PERCENT: return \"percent\";\n      case DiscountKind.RESERVED_FIXED: return \"fixed\";\n      case DiscountKind.NUMBER_3: return 3;\n      case DiscountKind.RESERVED_TRUE: return true;\n      case DiscountKind.CURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT: return \"{\\\"custom\\\":\\\"x\\\"}\";\n    }\n    return null;\n  }\n\n  public static DiscountKind? ToDiscountKind(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"percent\": return DiscountKind.PERCENT;\n      case \"fixed\": return DiscountKind.RESERVED_FIXED;\n      case 3: return DiscountKind.NUMBER_3;\n      case true: return DiscountKind.RESERVED_TRUE;\n      case \"{\\\"custom\\\":\\\"x\\\"}\": return DiscountKind.CURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Customer",
+      "result": "public partial class Customer\n{\n  public string Email { get; set; }\n  public Address? Address { get; set; }\n  public Order[]? PreviousOrders { get; set; }\n  public Dictionary<string, dynamic>? AdditionalProperties { get; set; }\n\n  public override bool Equals(object obj)\n  {\n    if(obj is Customer model)\n    {\n      if(ReferenceEquals(this, model)) { return true; }\n      return Object.Equals(Email, model.Email) && \n      Object.Equals(Address, model.Address) && \n      Object.Equals(PreviousOrders, model.PreviousOrders) && \n      Object.Equals(AdditionalProperties, model.AdditionalProperties);\n    }\n\n    return false;\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "Address",
+      "result": "public partial class Address\n{\n  public string Street { get; set; }\n  public string City { get; set; }\n  public string? Zip { get; set; }\n  public Country? Country { get; set; }\n  public Dictionary<string, dynamic>? AdditionalProperties { get; set; }\n\n  public override bool Equals(object obj)\n  {\n    if(obj is Address model)\n    {\n      if(ReferenceEquals(this, model)) { return true; }\n      return Object.Equals(Street, model.Street) && \n      Object.Equals(City, model.City) && \n      Object.Equals(Zip, model.Zip) && \n      Object.Equals(Country, model.Country) && \n      Object.Equals(AdditionalProperties, model.AdditionalProperties);\n    }\n\n    return false;\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "Country",
+      "result": "public enum Country\n{\n  ES,\n  US,\n  DE\n}\n\npublic static class CountryExtensions\n{\n  public static string? GetValue(this Country enumValue)\n  {\n    switch (enumValue)\n    {\n      case Country.ES: return \"ES\";\n      case Country.US: return \"US\";\n      case Country.DE: return \"DE\";\n    }\n    return null;\n  }\n\n  public static Country? ToCountry(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"ES\": return Country.ES;\n      case \"US\": return Country.US;\n      case \"DE\": return Country.DE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

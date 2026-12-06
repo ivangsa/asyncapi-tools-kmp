@@ -1,0 +1,7 @@
+{
+  "description": "C#: CSHARP_JSON_SERIALIZER_PRESET + CSHARP_COMMON_PRESET, List collections, Order schema",
+  "generator": "csharp",
+  "generatorOptions": { "collectionType": "List" },
+  "presets": [{ "name": "CSHARP_JSON_SERIALIZER_PRESET" }, { "name": "CSHARP_COMMON_PRESET" }],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

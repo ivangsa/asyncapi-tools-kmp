@@ -1,0 +1,7 @@
+{
+  "description": "C#: CSHARP_COMMON_PRESET hash only",
+  "generator": "csharp",
+  "generatorOptions": {},
+  "presets": [{ "name": "CSHARP_COMMON_PRESET", "options": { "equal": false, "hash": true } }],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}
