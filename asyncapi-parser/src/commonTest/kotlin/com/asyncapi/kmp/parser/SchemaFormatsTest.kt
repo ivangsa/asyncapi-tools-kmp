@@ -52,7 +52,7 @@ class SchemaFormatsTest {
 
     @Test
     fun `converts headers of unreferenced component messages`() = runTest {
-        // QUIRK Q18 (fixed): upstream path `$.components.messages.*.headers.*` misses them.
+        // QUIRK Q19 (fixed): upstream path `$.components.messages.*.headers.*` misses them.
         val document = converted(V3_AVRO)
         assertEquals(mapOf("type" to "string"), document.atPointer("/components/messages/orphan/headers/schema"))
     }

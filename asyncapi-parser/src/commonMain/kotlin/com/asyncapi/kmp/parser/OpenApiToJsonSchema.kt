@@ -8,7 +8,7 @@ package com.asyncapi.kmp.parser
  * Per schema: `nullable: true` → `[type, "null"]` (and `null` added to `enum`); `format` int32/int64/float/double
  * → `minimum`/`maximum` bounds, `byte` → base64 `pattern`; `required` limited to declared properties, empty
  * `properties`/`required` removed; `nullable`, `externalDocs`, `$schema` removed; `example` → `examples`,
- * `xml` → `x-xml`. Converted schemas are fresh maps (cycles preserved); the input is not modified (Q26).
+ * `xml` → `x-xml`. Converted schemas are fresh maps (cycles preserved); the input is not modified (Q27).
  *
  * Upstream: openapi-schema-parser `src/index.ts`; `@openapi-contrib/openapi-schema-to-json-schema`
  * `lib/converters/schema.js`.
@@ -31,7 +31,7 @@ internal class OpenApiToJsonSchema private constructor() {
         if (full) {
             STRUCTS.forEach { struct ->
                 when (val value = result[struct]) {
-                    // QUIRK Q25 (fixed): upstream does not reset its index between combiners, so e.g. a `oneOf` after
+                    // QUIRK Q26 (fixed): upstream does not reset its index between combiners, so e.g. a `oneOf` after
                     // an `allOf` of the same or greater length is left unconverted.
                     is List<*> -> result[struct] = value.filterIsInstance<Map<*, *>>().map { convert(it) }
                     is Map<*, *> -> result[struct] = convert(value)
@@ -50,7 +50,7 @@ internal class OpenApiToJsonSchema private constructor() {
         return result
     }
 
-    /** Copies schemas reached only by `iterateSchema`. QUIRK Q26 (fixed): upstream aliases them in place. */
+    /** Copies schemas reached only by `iterateSchema`. QUIRK Q27 (fixed): upstream aliases them in place. */
     private fun aliasOnly(key: String, value: Any): Any = when {
         key in SCHEMA_MAPS -> (value as? Map<*, *>)?.entries?.associateTo(linkedMapOf()) { (k, v) ->
             k.toString() to if (v is Map<*, *>) convert(v, full = false) else v
@@ -114,7 +114,7 @@ internal class OpenApiToJsonSchema private constructor() {
 
     /** openapi-schema-parser `iterateSchema`/`aliasProps`: `example` → `examples`, `xml` → `x-xml`, no `$schema`. */
     private fun alias(schema: MutableMap<String, Any?>) {
-        // QUIRK Q28 (fixed): upstream renames `xml` only on child schemas, never on the root.
+        // QUIRK Q29 (fixed): upstream renames `xml` only on child schemas, never on the root.
         if ("xml" in schema) {
             schema["x-xml"] = schema["xml"]
             schema.remove("xml")
@@ -141,7 +141,7 @@ internal class OpenApiToJsonSchema private constructor() {
 
         private val STRUCTS = listOf("allOf", "anyOf", "oneOf", "not", "items", "additionalProperties")
         /**
-         * Children `iterateSchema` visits. QUIRK Q27 (fixed): upstream iterates `additionalProperties`, `items`,
+         * Children `iterateSchema` visits. QUIRK Q28 (fixed): upstream iterates `additionalProperties`, `items`,
          * `additionalItems` and `not` as maps of schemas, so their own `example`/`xml`/`$schema` are not aliased.
          */
         private val ITERATED = listOf(

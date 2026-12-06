@@ -4,7 +4,7 @@ package com.asyncapi.kmp.parser
  * Avro 1.8.2/1.9.0 schema → JSON Schema, as avro-schema-parser (D4).
  *
  * Named records get `x-parser-schema-id` = their (upstream) fully qualified name. Named types are resolved
- * by name everywhere (fields, unions, array items, map values), recursive records become cyclic graphs (Q19).
+ * by name everywhere (fields, unions, array items, map values), recursive records become cyclic graphs (Q20).
  * Converted schemas are fresh maps; the input is not modified.
  *
  * Upstream: avro-schema-parser `src/index.ts` (`avroToJsonSchema`).
@@ -51,7 +51,7 @@ internal class AvroToJsonSchema private constructor() {
 
     /**
      * A named type used by name: a string (`"com.example.Address"`) or `{"type": "com.example.Address"}`.
-     * QUIRK Q19 (fixed): upstream resolves names only as direct record field types; elsewhere they become `{}`.
+     * QUIRK Q20 (fixed): upstream resolves names only as direct record field types; elsewhere they become `{}`.
      */
     private fun reference(avro: Any?, type: Any?): MutableMap<String, Any?>? {
         if (type !is String || type in PRIMITIVE_AND_COMPLEX_TYPES) return null
@@ -66,7 +66,7 @@ internal class AvroToJsonSchema private constructor() {
     }
 
     private fun record(definition: Map<*, *>, schema: MutableMap<String, Any?>) {
-        // Registered before its fields so recursive references resolve (Q19).
+        // Registered before its fields so recursive references resolve (Q20).
         fullName(definition)?.let { namedTypes[it] = schema }
         val fields = definition["fields"] as? List<*>
             ?: throw IllegalArgumentException("Avro record ${fullName(definition) ?: ""} has no fields")
@@ -78,12 +78,12 @@ internal class AvroToJsonSchema private constructor() {
             val referenced = (fieldType as? String)?.let(namedTypes::get)
             if (referenced != null) {
                 properties[name.toString()] = referenced
-                // QUIRK Q21 (fixed): upstream reads `default` of the referenced type, not of the field.
+                // QUIRK Q22 (fixed): upstream reads `default` of the referenced type, not of the field.
                 if (isRequired(field)) addRequired(schema, name)
             } else {
                 val property = convertNamed(fieldType)
                 if (isRequired(field)) addRequired(schema, name)
-                // QUIRK Q23 (kept): field doc/default land on the (possibly shared) named type schema.
+                // QUIRK Q24 (kept): field doc/default land on the (possibly shared) named type schema.
                 commonAttributes(field, property, typeId = false)
                 additionalAttributes(fieldType, field, property)
                 properties[name.toString()] = property
@@ -114,7 +114,7 @@ internal class AvroToJsonSchema private constructor() {
         if (definition == null) return
         (definition["doc"] as? String)?.takeIf { it.isNotEmpty() }?.let { schema["description"] = it }
         if ("default" in definition) schema["default"] = definition["default"]
-        // QUIRK Q22 (fixed): upstream also derives an id from a *field* name matching a named type.
+        // QUIRK Q23 (fixed): upstream also derives an id from a *field* name matching a named type.
         if (typeId) fullName(definition)?.takeIf { it in namedTypes }?.let { schema[X_PARSER_SCHEMA_ID] = it }
     }
 
@@ -132,7 +132,7 @@ internal class AvroToJsonSchema private constructor() {
             val example = definition["example"]
             schema["examples"] = listOf(
                 when (type) {
-                    // QUIRK Q20 (fixed): upstream maps a boolean `true` example to `false` (`example === 'true'`).
+                    // QUIRK Q21 (fixed): upstream maps a boolean `true` example to `false` (`example === 'true'`).
                     "boolean" -> example == true || example == "true"
                     "int" -> parseIntExample(example)
                     else -> example

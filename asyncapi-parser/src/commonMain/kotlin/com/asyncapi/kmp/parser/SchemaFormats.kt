@@ -82,7 +82,7 @@ internal class SchemaFormatConverter(
         }
         val messages = mapTargets(components?.get("messages"), "/components/messages")
         messages.forEach { message -> child(message, "payload")?.let(::add) }
-        // QUIRK Q18 (fixed): upstream path `$.components.messages.*.headers.*` visits the properties of the headers schema.
+        // QUIRK Q19 (fixed): upstream path `$.components.messages.*.headers.*` visits the properties of the headers schema.
         messages.forEach { message -> child(message, "headers")?.let(::add) }
         addAll(mapTargets(components?.get("schemas"), "/components/schemas"))
     }
@@ -99,7 +99,7 @@ internal class SchemaFormatConverter(
         val converted = attempt(pointer, format) { converter(payload) } ?: return
 
         if (converter === AVRO) {
-            // Upstream converts a Kafka binding key along with an Avro payload (2.x only; QUIRK Q24, kept).
+            // Upstream converts a Kafka binding key along with an Avro payload (2.x only; QUIRK Q25, kept).
             val kafka = message.value["bindings"].asStringMap()?.get("kafka").asMutableStringMap()
             val key = kafka?.get("key")
             if (key != null && key != false) {

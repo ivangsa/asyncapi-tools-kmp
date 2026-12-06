@@ -66,7 +66,7 @@ class AvroToJsonSchemaTest {
 
     @Test
     fun `Issue #148 should handle records references in a top level record`() {
-        // QUIRK Q19 (fixed): upstream expects `{}` for the names referenced from unions.
+        // QUIRK Q20 (fixed): upstream expects `{}` for the names referenced from unions.
         val result = AvroToJsonSchema.convert(fixture("asyncapi-avro-148-1.9.0.json")["payload"])
         assertJsonEquals(parseJson(OUTPUT_148), result)
         val properties = result["properties"] as Map<*, *>
@@ -303,7 +303,7 @@ class AvroToJsonSchemaTest {
 
     @Test
     fun `resolves named types in arrays, maps and unions`() {
-        // QUIRK Q19 (fixed)
+        // QUIRK Q20 (fixed)
         val result = convert(
             """{"type": "record", "name": "Root", "fields": [
                  {"name": "address", "type": {"type": "record", "name": "Address", "fields": [{"name": "zip", "type": "string"}]}},
@@ -320,7 +320,7 @@ class AvroToJsonSchemaTest {
 
     @Test
     fun `recursive records become cyclic schemas`() {
-        // QUIRK Q19 (fixed)
+        // QUIRK Q20 (fixed)
         val result = convert(
             """{"type": "record", "name": "Node", "fields": [
                  {"name": "value", "type": "string"}, {"name": "next", "type": ["null", "Node"]}]}""",
@@ -332,7 +332,7 @@ class AvroToJsonSchemaTest {
 
     @Test
     fun `boolean examples keep their value`() {
-        // QUIRK Q20 (fixed): upstream maps `true` to `[false]`.
+        // QUIRK Q21 (fixed): upstream maps `true` to `[false]`.
         assertEquals(listOf(true), convert("""{"type": "boolean", "example": true}""")["examples"])
         assertEquals(listOf(true), convert("""{"type": "boolean", "example": "true"}""")["examples"])
         assertEquals(listOf(false), convert("""{"type": "boolean", "example": "no"}""")["examples"])
@@ -346,7 +346,7 @@ class AvroToJsonSchemaTest {
 
     @Test
     fun `referenced types are required unless the field has a default`() {
-        // QUIRK Q21 (fixed): upstream checks the default of the referenced enum.
+        // QUIRK Q22 (fixed): upstream checks the default of the referenced enum.
         val result = convert(
             """{"type": "record", "name": "R", "fields": [
                  {"name": "a", "type": {"type": "enum", "name": "E", "symbols": ["X", "Y"], "default": "X"}},
@@ -358,7 +358,7 @@ class AvroToJsonSchemaTest {
 
     @Test
     fun `field names never become schema ids`() {
-        // QUIRK Q22 (fixed): upstream tags the `Other` field with `x-parser-schema-id: Other`.
+        // QUIRK Q23 (fixed): upstream tags the `Other` field with `x-parser-schema-id: Other`.
         val result = convert(
             """{"type": "record", "name": "R", "fields": [
                  {"name": "x", "type": {"type": "record", "name": "Other", "fields": []}},
@@ -383,7 +383,7 @@ class AvroToJsonSchemaTest {
         const val OUTPUT_ADDITIONAL_ATTRIBUTES = """{"type":"object","required":["name","serialNo","favoriteProgrammingLanguage","certifications","address","weight","height","someid"],"properties":{"name":{"type":"string","examples":["Donkey"],"minLength":0},"serialNo":{"type":"string","minLength":0,"maxLength":50},"email":{"oneOf":[{"type":"string","examples":["donkey@asyncapi.com"],"pattern":"^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}${'$'}"},{"type":"null"}]},"age":{"oneOf":[{"type":"integer","minimum":-2147483648,"maximum":2147483647,"examples":[123],"exclusiveMinimum":0,"exclusiveMaximum":200},{"type":"null"}],"default":null},"favoriteProgrammingLanguage":{"type":"string","enum":["JS","Java","Go","Rust","C"],"default":"JS"},"certifications":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":500,"uniqueItems":true},"address":{"type":"object","x-parser-schema-id":"Address","required":["zipcode"],"properties":{"zipcode":{"type":"integer","minimum":-2147483648,"maximum":2147483647,"examples":[53003]},"country":{"oneOf":[{"type":"string"},{"type":"null"}]}}},"weight":{"type":"number","format":"float","examples":[65.1],"minimum":0,"maximum":500},"height":{"type":"number","format":"double","examples":[1.85],"minimum":0,"maximum":3},"someid":{"type":"string","format":"uuid"}},"x-parser-schema-id":"com.company.Person"}"""
         const val OUTPUT_111 = """{"type":"object","required":["metadata","auth_code","refresh_token","triggered_by"],"properties":{"metadata":{"type":"object","x-parser-schema-id":"com.foo.EventMetadata","required":["id","timestamp"],"properties":{"id":{"type":"string","format":"uuid","description":"Unique identifier for this specific event"},"timestamp":{"type":"integer","minimum":-9223372036854776000,"maximum":9223372036854776000,"description":"Instant the event took place (not necessary when it was published)"},"correlation_id":{"oneOf":[{"type":"string","format":"uuid"},{"type":"null"}],"description":"id of the event that resulted in this\nevent being published (optional)","default":null},"publisher_context":{"oneOf":[{"type":"object","additionalProperties":{"type":"string"}},{"type":"null"}],"description":"optional set of key-value pairs of context to be echoed back\nin any resulting message (like a richer\ncorrelationId.\n\nThese values are likely only meaningful to the publisher\nof the correlated event","default":null}},"description":"Metadata to be associated with every published event"},"auth_code":{"type":"object","x-parser-schema-id":"com.foo.EncryptedString","required":["value","nonce","key"],"properties":{"value":{"type":"string","description":"A sequence of bytes that has been AES encrypted in CTR mode."},"nonce":{"type":"string","description":"A nonce, used by the CTR encryption mode for our encrypted value. Not encrypted, not a secret."},"key":{"type":"string","description":"An AES key, used to encrypt the value field, that has itself been encrypted using RSA."}},"description":"Encrypted auth_code received when user authorizes the app."},"refresh_token":{"type":"object","required":["value","nonce","key"],"properties":{"value":{"type":"string","description":"A sequence of bytes that has been AES encrypted in CTR mode."},"nonce":{"type":"string","description":"A nonce, used by the CTR encryption mode for our encrypted value. Not encrypted, not a secret."},"key":{"type":"string","description":"An AES key, used to encrypt the value field, that has itself been encrypted using RSA."}},"description":"Encrypted auth_code received when user authorizes the app.","x-parser-schema-id":"com.foo.EncryptedString"},"triggered_by":{"type":"string","format":"uuid","description":"ID of the user who triggered this event."}},"description":"An example schema to illustrate the issue","x-parser-schema-id":"com.foo.connections.ConnectionRequested"}"""
         const val OUTPUT_113 = """{"oneOf":[{"type":"object","required":["streetaddress","city"],"properties":{"streetaddress":{"type":"string"},"city":{"type":"string"}},"x-parser-schema-id":"com.example.Address"},{"type":"object","required":["firstname","lastname","address"],"properties":{"firstname":{"type":"string"},"lastname":{"type":"string"},"address":{"type":"object","required":["streetaddress","city"],"properties":{"streetaddress":{"type":"string"},"city":{"type":"string"}},"x-parser-schema-id":"com.example.Address"}},"x-parser-schema-id":"com.example.Person"}]}"""
-        // Upstream expects `{}` for FieldThatReuseRecordDefinedInUnion/FieldThatReuseRecord1 first branches (Q19).
+        // Upstream expects `{}` for FieldThatReuseRecordDefinedInUnion/FieldThatReuseRecord1 first branches (Q20).
         const val RECORD1 = """{"type":"object","required":["string"],"properties":{"string":{"type":"string","description":"field in Record1"}},"description":"Reused in other fields","x-parser-schema-id":"Record1"}"""
         const val IN_UNION = """{"type":"object","required":["number"],"properties":{"number":{"type":"integer","minimum":0,"maximum":2,"description":"field in RecordDefinedInUnion"}},"x-parser-schema-id":"com.example.model.RecordDefinedInUnion"}"""
         const val OUTPUT_148 = """{"type":"object","required":["Record1","simpleField"],"properties":{"Record1":$RECORD1,"FieldThatDefineRecordInUnion":{"oneOf":[$IN_UNION,{"type":"null"}],"default":null},"FieldThatReuseRecordDefinedInUnion":{"oneOf":[$IN_UNION,{"type":"null"}],"default":null},"FieldThatReuseRecord1":{"oneOf":[$RECORD1,{"type":"null"}],"default":null},"simpleField":{"type":"string"}},"x-parser-schema-id":"com.example.RecordWithReferences"}"""

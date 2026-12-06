@@ -10,7 +10,7 @@ internal const val X_PARSER_UNIQUE_OBJECT_ID = "x-parser-unique-object-id"
  *
  * Walks parser-js model views over the plain graph: the same collections, order and identity checks.
  * In 3.x a parameter is not a schema: parser-js synthesizes a throwaway schema per parameter, so no id is written,
- * but each one still consumes an anonymous counter value (kept for id parity, Q16).
+ * but each one still consumes an anonymous counter value (kept for id parity, Q17).
  *
  * Upstream: parser-js `src/custom-operations/anonymous-naming.ts`, `src/custom-operations/apply-unique-ids.ts`,
  * `src/iterator.ts` (`traverseAsyncApiDocument`), `src/models/v2`, `src/models/v3` (`id()`, collections).
@@ -151,7 +151,7 @@ internal class ParserIdAssigner(
         private fun parameterSchemas(parameters: Any?) {
             mapEntries(parameters).forEach { (_, parameter) ->
                 if (v3) {
-                    // QUIRK Q16 (kept): synthesized `{type: string, ...}` schema, id written into a throwaway copy.
+                    // QUIRK Q17 (kept): synthesized `{type: string, ...}` schema, id written into a throwaway copy.
                     counter++
                 } else {
                     parameter["schema"]?.takeUnless { it == false }?.let { schema(it, null) }
@@ -172,7 +172,7 @@ internal class ParserIdAssigner(
             nameIfAnonymous(node, obj, metaId)
             if (obj != null) children(obj, types)
             // parser-js runs the naming callback again at END_SCHEMA: schemas that cannot hold an id
-            // (booleans) consume a second counter value (QUIRK Q16, kept).
+            // (booleans) consume a second counter value (QUIRK Q17, kept).
             nameIfAnonymous(node, obj, metaId)
             if (node is Map<*, *>) ancestors.remove(node)
         }
@@ -180,12 +180,12 @@ internal class ParserIdAssigner(
         private fun nameIfAnonymous(node: Any, obj: Map<String, Any?>?, metaId: String?) {
             if (schemaId(node, metaId) != null) return
             counter++
-            // QUIRK Q17 (fixed): parser-js writes into `node.schema` whenever that key exists (also 2.x and non-object values).
+            // QUIRK Q18 (fixed): parser-js writes into `node.schema` whenever that key exists (also 2.x and non-object values).
             obj.asMutableStringMap()?.set(X_PARSER_SCHEMA_ID, "<anonymous-schema-$counter>")
         }
 
         private fun children(obj: Map<String, Any?>, types: List<*>) {
-            // QUIRK Q15 (kept): object/array keywords only under a matching explicit `type`.
+            // QUIRK Q16 (kept): object/array keywords only under a matching explicit `type`.
             if ("object" in types) {
                 mapValues(obj["properties"]).forEach { schema(it.second, null) }
                 (obj["additionalProperties"] as? Map<*, *>)?.let { schema(it, null) }

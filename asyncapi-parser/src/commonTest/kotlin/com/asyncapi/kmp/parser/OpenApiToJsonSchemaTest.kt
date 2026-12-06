@@ -134,7 +134,7 @@ class OpenApiToJsonSchemaTest {
 
     @Test
     fun `every combiner is converted`() {
-        // QUIRK Q25 (fixed): upstream leaves `oneOf[0..1]` unconverted after a 2-element `allOf`.
+        // QUIRK Q26 (fixed): upstream leaves `oneOf[0..1]` unconverted after a 2-element `allOf`.
         val result = convert(
             """{"allOf": [{"type": "string"}, {"type": "string"}], "oneOf": [{"type": "string", "nullable": true}, {"type": "integer", "nullable": true}, {"type": "boolean", "nullable": true}]}""",
         )
@@ -146,7 +146,7 @@ class OpenApiToJsonSchemaTest {
 
     @Test
     fun `the input is not modified`() {
-        // QUIRK Q26 (fixed): upstream writes converted schemas into the input's combiner arrays and appends examples
+        // QUIRK Q27 (fixed): upstream writes converted schemas into the input's combiner arrays and appends examples
         // to the input's `examples` list.
         val input = parseJson(
             """{"oneOf": [{"type": "string", "nullable": true}], "properties": {"a": {"examples": [1], "example": 2}},
@@ -159,7 +159,7 @@ class OpenApiToJsonSchemaTest {
 
     @Test
     fun `items, additionalProperties and not are aliased as schemas`() {
-        // QUIRK Q27 (fixed): upstream iterates their keys as if they were maps of schemas.
+        // QUIRK Q28 (fixed): upstream iterates their keys as if they were maps of schemas.
         assertConverts(
             """{"type": "array", "items": {"type": "object", "properties": {"a": {"type": "string", "examples": ["x"]}}, "examples": [{}]}}""",
             """{"type": "array", "items": {"type": "object", "example": {}, "properties": {"a": {"type": "string", "example": "x"}}}}""",
@@ -172,7 +172,7 @@ class OpenApiToJsonSchemaTest {
 
     @Test
     fun `xml is renamed on the root schema too`() {
-        // QUIRK Q28 (fixed)
+        // QUIRK Q29 (fixed)
         assertConverts("""{"type": "string", "x-xml": {"name": "root"}}""", """{"type": "string", "xml": {"name": "root"}}""")
     }
 
