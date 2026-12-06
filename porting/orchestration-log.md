@@ -19,7 +19,8 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - 2026-12-05: 5-hour usage limit hit mid-batch; agents resumed after reset.
 - One transient build failure after merging m118 (green on rerun, no changes); likely Gradle contention with parallel parser build.
 - Parser P.001–P.004 done (assignParserIds, Avro + OpenAPI convertSchemaFormats, map-contract test; 103 tests; parser oracle `oracle/parser/` with 6 parser-js goldens, exact). Quirk ids renumbered Q16–Q29 (collision with Q15).
-- In progress: M1.020+M1.028 (wt/m120).
+- M1.020 done (AbstractGenerator/AbstractRenderer/Preset: public types with internal constructors; presets = data classes of fun-interface hooks), M1.028 dropped. **Phase 1 complete.**
+- In progress: phase 2 TypeScript (wt/m2); oracle corpus layers 2–3 (wt/corpus) in parallel.
 
 ## For the final report
 - Parser keeps 4 upstream quirks on purpose (Q16, Q17, Q24, Q25): needed for parser-js id parity (ids drive Modelina model names) or asserted by upstream spec. Exception to D19, justified by D10 output parity.
