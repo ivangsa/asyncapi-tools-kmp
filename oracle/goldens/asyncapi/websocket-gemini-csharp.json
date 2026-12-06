@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/websocket-gemini-csharp.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "",
@@ -16,7 +16,7 @@
     },
     {
       "modelName": "Update",
-      "result": "public partial class Update\n{\n  private const string type = \"heartbeat\";\n  private const string eventId = \"heartbeat\";\n  private AnonymousSchema_5[] events;\n  private const string timestamp = \"heartbeat\";\n  private const string timestampms = \"heartbeat\";\n  private int socketSequence;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string Type \n  {\n    get { return type; }\n  }\n\n  public string EventId \n  {\n    get { return eventId; }\n  }\n\n  public AnonymousSchema_5[] Events \n  {\n    get { return events; }\n    set { this.events = value; }\n  }\n\n  public string Timestamp \n  {\n    get { return timestamp; }\n  }\n\n  public string Timestampms \n  {\n    get { return timestampms; }\n  }\n\n  public int SocketSequence \n  {\n    get { return socketSequence; }\n    set { this.socketSequence = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "result": "public partial class Update\n{\n  private const string type = \"update\";\n  private int eventId;\n  private AnonymousSchema_5[] events;\n  private double timestamp;\n  private double timestampms;\n  private int socketSequence;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string Type \n  {\n    get { return type; }\n  }\n\n  public int EventId \n  {\n    get { return eventId; }\n    set { this.eventId = value; }\n  }\n\n  public AnonymousSchema_5[] Events \n  {\n    get { return events; }\n    set { this.events = value; }\n  }\n\n  public double Timestamp \n  {\n    get { return timestamp; }\n    set { this.timestamp = value; }\n  }\n\n  public double Timestampms \n  {\n    get { return timestampms; }\n    set { this.timestampms = value; }\n  }\n\n  public int SocketSequence \n  {\n    get { return socketSequence; }\n    set { this.socketSequence = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
       "dependencies": [
         "using System.Collections.Generic;"
       ]

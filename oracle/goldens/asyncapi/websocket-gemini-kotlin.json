@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/websocket-gemini-kotlin.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "",
@@ -14,7 +14,7 @@
     },
     {
       "modelName": "Update",
-      "result": "data class Update(\n    val type: String,\n    val eventId: String,\n    val events: List<AnonymousSchema_5>,\n    val timestamp: String,\n    val timestampms: String,\n    val socketSequence: Int,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "result": "data class Update(\n    val type: String,\n    val eventId: Int,\n    val events: List<AnonymousSchema_5>,\n    val timestamp: Double,\n    val timestampms: Double,\n    val socketSequence: Int,\n    val additionalProperties: Map<String, Any>? = null,\n)",
       "dependencies": []
     },
     {

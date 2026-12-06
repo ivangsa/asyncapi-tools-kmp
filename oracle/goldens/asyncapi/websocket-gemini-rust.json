@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/websocket-gemini-rust.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "Market",
@@ -14,7 +14,7 @@
     },
     {
       "modelName": "Update",
-      "result": "// Update represents a Update model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Update {\n    #[serde(rename=\"type\")]\n    pub reserved_type: String,\n    #[serde(rename=\"eventId\")]\n    pub event_id: String,\n    #[serde(rename=\"events\")]\n    pub events: Vec<crate::AnonymousSchema5>,\n    #[serde(rename=\"timestamp\")]\n    pub timestamp: String,\n    #[serde(rename=\"timestampms\")]\n    pub timestampms: String,\n    #[serde(rename=\"socket_sequence\")]\n    pub socket_sequence: i32,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "result": "// Update represents a Update model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Update {\n    #[serde(rename=\"type\")]\n    pub reserved_type: String,\n    #[serde(rename=\"eventId\")]\n    pub event_id: i32,\n    #[serde(rename=\"events\")]\n    pub events: Vec<crate::AnonymousSchema5>,\n    #[serde(rename=\"timestamp\")]\n    pub timestamp: f64,\n    #[serde(rename=\"timestampms\")]\n    pub timestampms: f64,\n    #[serde(rename=\"socket_sequence\")]\n    pub socket_sequence: i32,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
       "dependencies": []
     },
     {

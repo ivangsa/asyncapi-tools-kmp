@@ -1,4 +1,4 @@
-// Does NOT depend on asyncapi-parser: consumes the resolved map-of-maps contract (docs/map-contract.md).
+// Does NOT depend on asyncapi-parser (main; tests do, for end-to-end goldens): consumes the resolved map-of-maps contract (docs/map-contract.md).
 plugins {
     id("asyncapi.kmp-library")
 }
@@ -52,6 +52,8 @@ kotlin {
                 implementation(libs.kotlinx.coroutines.test)
                 // test-only: read fixtures/goldens (no serialization plugin needed, JsonElement API)
                 implementation(libs.kotlinx.serialization.json)
+                // test-only: AsyncAPI end-to-end goldens (yaml -> parser -> Modelina, D10); commonMain stays parser-free (D1)
+                implementation(project(":asyncapi-parser"))
             }
         }
     }

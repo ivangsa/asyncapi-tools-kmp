@@ -1,15 +1,15 @@
 {
   "case": "asyncapi/gitter-streaming-rust.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "Rooms",
-      "result": "// Rooms represents a union of types: serde_json::Value, serde_json::Value\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\n#[serde(untagged)]\npub enum Rooms {\n    #[serde(rename=\"AnonymSchema1\")]\n    AnonymSchema1(serde_json::Value),\n    #[serde(rename=\"AnonymSchema1\")]\n    AnonymSchema1(serde_json::Value),\n}\n\n",
+      "result": "// Rooms represents a union of types: AnonymousSchema3, AnonymousSchema35\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum Rooms {\n    #[serde(rename=\"AnonymousSchema3\")]\n    AnonymousSchema3(crate::AnonymousSchema3),\n    #[serde(rename=\"AnonymousSchema35\")]\n    AnonymousSchema35(crate::AnonymousSchema35),\n}\n\n",
       "dependencies": []
     },
     {
       "modelName": "AnonymousSchema3",
-      "result": "// AnonymousSchema3 represents a AnonymousSchema3 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AnonymousSchema3 {\n    #[serde(rename=\"id\", skip_serializing_if = \"Option::is_none\")]\n    pub id: Option<String>,\n    #[serde(rename=\"text\", skip_serializing_if = \"Option::is_none\")]\n    pub text: Option<String>,\n    #[serde(rename=\"html\", skip_serializing_if = \"Option::is_none\")]\n    pub html: Option<String>,\n    #[serde(rename=\"sent\", skip_serializing_if = \"Option::is_none\")]\n    pub sent: Option<String>,\n    #[serde(rename=\"fromUser\", skip_serializing_if = \"Option::is_none\")]\n    pub from_user: Option<Box<crate::AnonymousSchema8>>,\n    #[serde(rename=\"unread\", skip_serializing_if = \"Option::is_none\")]\n    pub unread: Option<bool>,\n    #[serde(rename=\"readBy\", skip_serializing_if = \"Option::is_none\")]\n    pub read_by: Option<f64>,\n    #[serde(rename=\"urls\", skip_serializing_if = \"Option::is_none\")]\n    pub urls: Option<Vec<String>>,\n    #[serde(rename=\"mentions\", skip_serializing_if = \"Option::is_none\")]\n    pub mentions: Option<Vec<crate::AnonymousSchema23>>,\n    #[serde(rename=\"issues\", skip_serializing_if = \"Option::is_none\")]\n    pub issues: Option<Vec<crate::AnonymousSchema29>>,\n    #[serde(rename=\"meta\", skip_serializing_if = \"Option::is_none\")]\n    pub meta: Option<Vec<Serde_json::Value>>,\n    #[serde(rename=\"v\", skip_serializing_if = \"Option::is_none\")]\n    pub v: Option<f64>,\n    #[serde(rename=\"gv\", skip_serializing_if = \"Option::is_none\")]\n    pub gv: Option<String>,\n}\n",
+      "result": "// AnonymousSchema3 represents a AnonymousSchema3 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AnonymousSchema3 {\n    #[serde(rename=\"id\", skip_serializing_if = \"Option::is_none\")]\n    pub id: Option<String>,\n    #[serde(rename=\"text\", skip_serializing_if = \"Option::is_none\")]\n    pub text: Option<String>,\n    #[serde(rename=\"html\", skip_serializing_if = \"Option::is_none\")]\n    pub html: Option<String>,\n    #[serde(rename=\"sent\", skip_serializing_if = \"Option::is_none\")]\n    pub sent: Option<String>,\n    #[serde(rename=\"fromUser\", skip_serializing_if = \"Option::is_none\")]\n    pub from_user: Option<Box<crate::AnonymousSchema8>>,\n    #[serde(rename=\"unread\", skip_serializing_if = \"Option::is_none\")]\n    pub unread: Option<bool>,\n    #[serde(rename=\"readBy\", skip_serializing_if = \"Option::is_none\")]\n    pub read_by: Option<f64>,\n    #[serde(rename=\"urls\", skip_serializing_if = \"Option::is_none\")]\n    pub urls: Option<Vec<String>>,\n    #[serde(rename=\"mentions\", skip_serializing_if = \"Option::is_none\")]\n    pub mentions: Option<Vec<crate::AnonymousSchema23>>,\n    #[serde(rename=\"issues\", skip_serializing_if = \"Option::is_none\")]\n    pub issues: Option<Vec<crate::AnonymousSchema29>>,\n    #[serde(rename=\"meta\", skip_serializing_if = \"Option::is_none\")]\n    pub meta: Option<Vec<Serde_json::Value>>,\n    #[serde(rename=\"v\", skip_serializing_if = \"Option::is_none\")]\n    pub v: Option<f64>,\n    #[serde(rename=\"gv\", skip_serializing_if = \"Option::is_none\")]\n    pub gv: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
       "dependencies": []
     },
     {
@@ -28,8 +28,8 @@
       "dependencies": []
     },
     {
-      "modelName": "",
-      "result": "",
+      "modelName": "AnonymousSchema35",
+      "result": "// AnonymousSchema35 represents a AnonymousSchema35 model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum AnonymousSchema35 {\n    #[serde(rename=\"\n    \")]\n    ,\n}\n",
       "dependencies": []
     }
   ]

@@ -12,6 +12,7 @@ Node harness running pinned upstream Modelina (+ D19 patches) to produce committ
 | `asyncapi/` | 276 | D11 layer 3: `asyncapi/spec` v3.0.0 examples (18 single-file + 5 `social-media` multi-file via `inputUri`) × 12 generators, default options. Inputs: `inputs/asyncapi/`. Skipped: `cases/asyncapi/SKIPPED.md` |
 
 Notes:
+- Patches touching `node_modules/...` (parser-js, schema parsers; e.g. `Q33.patch`) are applied by `build-modelina.sh` after `npm ci`; others to Modelina sources before it.
 - Example inputs in AsyncAPI 2.x were converted once to 3.0.0 with `@asyncapi/converter` 2.0.2 (D3); the case `description` says so.
 - Multi-call examples get one case per call: `<example>-<variant>.json`.
 - `examples/asyncapi-avro-schema`: upstream generates Avro payload models by default; KMP needs the Avro opt-in (D3).

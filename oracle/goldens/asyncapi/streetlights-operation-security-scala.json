@@ -1,25 +1,25 @@
 {
   "case": "asyncapi/streetlights-operation-security-scala.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q6+Q7+Q8",
   "models": [
     {
-      "modelName": "AnonymousSchema_4",
-      "result": "case class AnonymousSchema_4(\n  lumens: Option[Int],\n  sentAt: Option[java.time.OffsetDateTime],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "modelName": "LightMeasuredPayload",
+      "result": "case class LightMeasuredPayload(\n  lumens: Option[Int],\n  sentAt: Option[java.time.OffsetDateTime],\n  additionalProperties: Option[Map[String, Any]],\n)",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousSchema_10",
-      "result": "case class AnonymousSchema_10(\n  command: Option[AnonymousSchema_11.Value],\n  sentAt: Option[java.time.OffsetDateTime],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "modelName": "TurnOnOffPayload",
+      "result": "case class TurnOnOffPayload(\n  command: Option[AnonymousSchema_8.Value],\n  sentAt: Option[java.time.OffsetDateTime],\n  additionalProperties: Option[Map[String, Any]],\n)",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousSchema_11",
-      "result": "object AnonymousSchema_11 extends Enumeration {\n  type AnonymousSchema_11 = Value\n\n  val On: AnonymousSchema_11.Value = Value(\"on\")\n  val Off: AnonymousSchema_11.Value = Value(\"off\")\n}",
+      "modelName": "AnonymousSchema_8",
+      "result": "object AnonymousSchema_8 extends Enumeration {\n  type AnonymousSchema_8 = Value\n\n  val On: AnonymousSchema_8.Value = Value(\"on\")\n  val Off: AnonymousSchema_8.Value = Value(\"off\")\n}",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousSchema_17",
-      "result": "case class AnonymousSchema_17(\n  percentage: Option[Int],\n  sentAt: Option[java.time.OffsetDateTime],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "modelName": "DimLightPayload",
+      "result": "case class DimLightPayload(\n  percentage: Option[Int],\n  sentAt: Option[java.time.OffsetDateTime],\n  additionalProperties: Option[Map[String, Any]],\n)",
       "dependencies": []
     }
   ]

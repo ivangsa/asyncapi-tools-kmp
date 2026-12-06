@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/kraken-websocket-request-reply-message-filter-in-reply-dart.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "",
@@ -64,7 +64,7 @@
     },
     {
       "modelName": "SubscriptionStatusSuccess",
-      "result": "class SubscriptionStatusSuccess {\n  String? channelId;\n  String? channelName;\n  String? event;\n  int? reqid;\n  List<String>? pair;\n  Status? status;\n  AnonymousUnderscoreSchemaUnderscore_10? subscription;\n  Map<String, Object>? additionalProperties;\n\n  SubscriptionStatusSuccess();\n}",
+      "result": "class SubscriptionStatusSuccess {\n  int? channelId;\n  String? channelName;\n  String? event;\n  int? reqid;\n  List<String>? pair;\n  Status? status;\n  AnonymousUnderscoreSchemaUnderscore_10? subscription;\n  Map<String, Object>? additionalProperties;\n\n  SubscriptionStatusSuccess();\n}",
       "dependencies": []
     },
     {

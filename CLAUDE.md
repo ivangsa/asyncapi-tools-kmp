@@ -34,7 +34,8 @@ Clean Kotlin implementation with feature parity (D20): upstream TS defines WHAT 
 - `SnapFile.upstream("<dir>/__snapshots__/<Spec>.spec.ts.snap")[key]` + `assertMatchesSnapshot(snap, key, value)`. Key = jest name: describe blocks + test name + ` 1`.
 - `prettyFormat(value)`: jest 27 pretty-format of strings/plain values (snapshot entries of generated code). No internal-structure snapshots (D20).
 - `TestPaths.UPSTREAM_TEST`: pinned upstream fixtures (`sh porting/tools/sync-fixtures.sh` after re-pin). `readTextFile`/`readTextFileLf`, `readJsonFile(...).toPlain()` / `parseJson(text)` → map-contract values, `listFiles(dir)`.
-- `Golden.load("<group>/<case>.json")` + `assertMatchesGolden(golden, models)`: oracle goldens. `generators/typescript/TypeScriptGoldensTest` runs every TS golden of every group (maps case options/presets to Kotlin; skips other generators and non-JSON-Schema inputs).
+- `Golden.load("<group>/<case>.json")` + `assertMatchesGolden(golden, models)`: oracle goldens. `generators/typescript/TypeScriptGoldensTest` runs every TS golden of every group (maps case options/presets to Kotlin; AsyncAPI inputs via the KMP parser; skips other generators and OpenAPI/Swagger/Avro inputs).
+- `parseAsyncApi(text)`/`parseAsyncApiFile(path)` (`testing/AsyncApiInputs.kt`): AsyncAPI text → map contract via the KMP parser (test-only dependency, D1).
 - `MockFn` (`jest.fn()` recorder: `calls`, `assertCalledTimes`, `assertCalledWith` on plain values), `MockLogger` (`ModelLogger` with a `MockFn` per level; inject it, there is no global logger, D21).
 - `mockedTypeMapping`/`mockedConstraints` + `MockedTypeMappingCalls`/`MockedConstraintsCalls`, `clearConstrainerMocks()` (upstream `TestConstrainer`).
 - `TestGenerator`/`TestRenderer`/`TestOptions`/`TestPreset`/`TestCommonPreset` (upstream `TestUtils/TestGenerator.ts`, `TestRenderers.ts`): generic generator/renderer; `TestGenerator(constrain = ...)` plugs a constrainer.
@@ -43,7 +44,7 @@ Clean Kotlin implementation with feature parity (D20): upstream TS defines WHAT 
 
 ## Oracle (`oracle/`, Node 18+)
 - `npm ci && npm run build-modelina` once (builds pinned Modelina into `oracle/.modelina`).
-- `build-modelina.sh` applies `oracle/patches/*.patch` (sorted; quirk fixes, D19) and records them in `.modelina/PINNED` (e.g. `f8e205b+Q2+Q8`), which goldens show as `modelina`.
+- `build-modelina.sh` applies `oracle/patches/*.patch` (sorted; quirk fixes, D19) and records them in `.modelina/PINNED` (e.g. `f8e205b+Q2+Q8`), which goldens show as `modelina`. Patches with `node_modules/` paths (parser-js, schema parsers) apply after `npm ci`.
 - Add a case `oracle/cases/<group>/<name>.json` (format in `oracle/run.mjs`), then `npm run goldens [-- <filter>]`; commit case + golden.
 - `npm run jscompat` regenerates jscompat expected values.
 - `npm run parser-goldens`: parser-js (+ avro/openapi schema parsers) on `oracle/parser/cases/*.yaml` → `oracle/parser/goldens` (asyncapi-parser parity tests, D2/D4). `MODELINA_DIR=<path>/oracle/.modelina` to reuse a build from another checkout.

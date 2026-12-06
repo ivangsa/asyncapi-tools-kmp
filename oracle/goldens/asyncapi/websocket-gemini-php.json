@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/websocket-gemini-php.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "",
@@ -14,7 +14,7 @@
     },
     {
       "modelName": "Update",
-      "result": "final class Update\n{\n  private string $type;\n  private string $eventId;\n  private array $events;\n  private string $timestamp;\n  private string $timestampms;\n  private int $socketSequence;\n  private mixed $additionalProperties;\n\n  public function getType(): string { return $this->type; }\n  public function setType(string $type): void { $this->type = $type; }\n\n  public function getEventId(): string { return $this->eventId; }\n  public function setEventId(string $eventId): void { $this->eventId = $eventId; }\n\n  public function getEvents(): array { return $this->events; }\n  public function setEvents(array $events): void { $this->events = $events; }\n\n  public function getTimestamp(): string { return $this->timestamp; }\n  public function setTimestamp(string $timestamp): void { $this->timestamp = $timestamp; }\n\n  public function getTimestampms(): string { return $this->timestampms; }\n  public function setTimestampms(string $timestampms): void { $this->timestampms = $timestampms; }\n\n  public function getSocketSequence(): int { return $this->socketSequence; }\n  public function setSocketSequence(int $socketSequence): void { $this->socketSequence = $socketSequence; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "result": "final class Update\n{\n  private string $type;\n  private int $eventId;\n  private array $events;\n  private float $timestamp;\n  private float $timestampms;\n  private int $socketSequence;\n  private mixed $additionalProperties;\n\n  public function getType(): string { return $this->type; }\n  public function setType(string $type): void { $this->type = $type; }\n\n  public function getEventId(): int { return $this->eventId; }\n  public function setEventId(int $eventId): void { $this->eventId = $eventId; }\n\n  public function getEvents(): array { return $this->events; }\n  public function setEvents(array $events): void { $this->events = $events; }\n\n  public function getTimestamp(): float { return $this->timestamp; }\n  public function setTimestamp(float $timestamp): void { $this->timestamp = $timestamp; }\n\n  public function getTimestampms(): float { return $this->timestampms; }\n  public function setTimestampms(float $timestampms): void { $this->timestampms = $timestampms; }\n\n  public function getSocketSequence(): int { return $this->socketSequence; }\n  public function setSocketSequence(int $socketSequence): void { $this->socketSequence = $socketSequence; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
       "dependencies": []
     },
     {

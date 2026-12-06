@@ -1,12 +1,14 @@
 package com.asyncapi.kmp.modelina.metamodel
 
+import com.asyncapi.kmp.modelina.input.AsyncApiOptions
 import com.asyncapi.kmp.modelina.util.ModelLogger
 
 /**
  * Options for the input processors (closes OQ14).
  *
- * Upstream: src/models/ProcessorOptions.ts. Deprecated `interpreter` field dropped (D20); `asyncapi` (parser-js
- * options) not needed: AsyncAPI input arrives pre-parsed (map contract); `typescript` excluded (D3).
+ * Upstream: src/models/ProcessorOptions.ts. Deprecated `interpreter` field dropped (D20); `asyncapi` = our own
+ * [AsyncApiOptions] (upstream: parser-js options, not needed: AsyncAPI input arrives pre-parsed, map contract);
+ * `typescript` excluded (D3).
  *
  * @property jsonSchema applies to every processor (AsyncAPI/OpenAPI/Swagger schemas are interpreted the same way)
  * @property logger receives processing messages (D21: no global logger)
@@ -14,6 +16,7 @@ import com.asyncapi.kmp.modelina.util.ModelLogger
 public data class ProcessorOptions(
     val jsonSchema: JsonSchemaOptions = JsonSchemaOptions(),
     val openapi: OpenApiOptions = OpenApiOptions(),
+    val asyncapi: AsyncApiOptions = AsyncApiOptions(),
     val logger: ModelLogger = ModelLogger.NONE,
 )
 

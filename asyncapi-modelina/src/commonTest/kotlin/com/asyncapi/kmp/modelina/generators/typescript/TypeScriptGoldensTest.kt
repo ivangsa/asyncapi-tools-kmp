@@ -1,6 +1,7 @@
 package com.asyncapi.kmp.modelina.generators.typescript
 
 import com.asyncapi.kmp.modelina.generators.Indentation
+import com.asyncapi.kmp.modelina.input.AsyncApiOptions
 import com.asyncapi.kmp.modelina.metamodel.JsonSchemaOptions
 import com.asyncapi.kmp.modelina.metamodel.OpenApiOptions
 import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
@@ -9,6 +10,9 @@ import com.asyncapi.kmp.modelina.testing.GoldenModel
 import com.asyncapi.kmp.modelina.testing.TestPaths
 import com.asyncapi.kmp.modelina.testing.assertMatchesGolden
 import com.asyncapi.kmp.modelina.testing.listFiles
+import com.asyncapi.kmp.modelina.testing.parseAsyncApi
+import com.asyncapi.kmp.modelina.testing.parseAsyncApiFile
+import com.asyncapi.kmp.modelina.testing.readTextFileLf
 import com.asyncapi.kmp.modelina.testing.readJsonFile
 import com.asyncapi.kmp.modelina.testing.toPlain
 import com.asyncapi.kmp.modelina.util.IndentationTypes
@@ -26,8 +30,9 @@ import kotlin.test.fail
 
 /**
  * Runs every TypeScript oracle golden under `oracle/goldens/` (all groups: typescript, examples, asyncapi, ...) (D10).
- * Skipped (counted): other generators (later phases) and non-JSON-Schema inputs (AsyncAPI/OpenAPI/Swagger/Avro,
- * phase 3). Unknown options or presets fail, so cases never pass by ignoring a setting.
+ * Skipped (counted): other generators (later phases) and non-JSON-Schema inputs not ported yet (OpenAPI/Swagger/Avro,
+ * phase 3). AsyncAPI inputs run end-to-end through the KMP parser ([parseAsyncApi], D10).
+ * Unknown options or presets fail, so cases never pass by ignoring a setting.
  */
 class TypeScriptGoldensTest {
     @Test
@@ -68,12 +73,13 @@ class TypeScriptGoldensTest {
     private fun skipReason(case: JsonObject): String? {
         val generator = case["generator"]?.jsonPrimitive?.content
         if (generator != "typescript") return "generator $generator"
+        if (isAsyncApi(case)) return null
         val inputFile = case["inputFile"]?.jsonPrimitive?.content
         if (inputFile != null && (!inputFile.endsWith(".json") || case["inputUri"]?.jsonPrimitive?.boolean == true)) {
             return "input file $inputFile"
         }
         val input = input(case) as? Map<*, *> ?: return null
-        for (key in listOf("asyncapi", "openapi", "swagger")) if (key in input) return "$key input"
+        for (key in listOf("openapi", "swagger")) if (key in input) return "$key input"
         val type = input["type"]
         if (type is String && type !in JSON_SCHEMA_TYPES) return "Avro input"
         return null
@@ -82,11 +88,33 @@ class TypeScriptGoldensTest {
     private fun input(case: JsonObject): Any? = case["input"]?.toPlain()
         ?: readJsonFile("${TestPaths.REPO_DIR}/${case["inputFile"]!!.jsonPrimitive.content}").toPlain()
 
+    /** AsyncAPI document: inline with an `asyncapi` key, or a YAML input file (the corpus has no JSON ones). */
+    private fun isAsyncApi(case: JsonObject): Boolean {
+        val inputFile = case["inputFile"]?.jsonPrimitive?.content
+        if (inputFile != null) return inputFile.endsWith(".yml") || inputFile.endsWith(".yaml")
+        return (case["input"] as? JsonObject)?.containsKey("asyncapi") == true
+    }
+
+    /** The case input through the KMP parser (map contract); `rewrittenVersion` as in `oracle/run.mjs` (D12). */
+    private suspend fun asyncApiInput(case: JsonObject): Any? {
+        val inputFile = case["inputFile"]?.jsonPrimitive?.content ?: return parseAsyncApi(case["input"].toString())
+        val path = "${TestPaths.REPO_DIR}/$inputFile"
+        var text = readTextFileLf(path)
+        if (case["rewrittenVersion"]?.jsonPrimitive?.boolean == true) {
+            text = text.replaceFirst(Regex("""(?m)^asyncapi:\s*['"]?3\.\d+\.\d+['"]?"""), "asyncapi: '3.0.0'")
+        }
+        return parseAsyncApiFile(path, text)
+    }
+
     private suspend fun generate(case: JsonObject): List<GoldenModel> {
         val options = options(case["generatorOptions"]?.jsonObject ?: JsonObject(emptyMap()))
             .copy(presets = case["presets"]?.jsonArray?.map { preset(it.jsonObject) } ?: emptyList())
-        val generator = TypeScriptGenerator(options)
-        val input = input(case)
+        val asyncApi = isAsyncApi(case)
+        // upstream always generates Avro payload models; KMP only on opt-in (D3)
+        val generator = TypeScriptGenerator(
+            if (asyncApi) options.copy(processorOptions = options.processorOptions.copy(asyncapi = AsyncApiOptions(includeAvroPayloads = true))) else options,
+        )
+        val input = if (asyncApi) asyncApiInput(case) else input(case)
         val complete = case["completeModels"]?.jsonObject
         val models = if (complete == null) {
             generator.generateResolvingRefs(input)

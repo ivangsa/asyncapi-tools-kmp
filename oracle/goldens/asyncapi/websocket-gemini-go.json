@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/websocket-gemini-go.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "Market",
@@ -14,7 +14,7 @@
     },
     {
       "modelName": "Update",
-      "result": "type Update struct {\n  ReservedType string\n  EventId string\n  Events []AnonymousSchema_5\n  Timestamp string\n  Timestampms string\n  SocketSequence int\n  AdditionalProperties map[string]interface{}\n}",
+      "result": "type Update struct {\n  ReservedType string\n  EventId int\n  Events []AnonymousSchema_5\n  Timestamp float64\n  Timestampms float64\n  SocketSequence int\n  AdditionalProperties map[string]interface{}\n}",
       "dependencies": []
     },
     {

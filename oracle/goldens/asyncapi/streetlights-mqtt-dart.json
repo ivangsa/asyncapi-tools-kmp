@@ -1,25 +1,25 @@
 {
   "case": "asyncapi/streetlights-mqtt-dart.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q6+Q7+Q8",
   "models": [
     {
-      "modelName": "AnonymousUnderscoreSchemaUnderscore_4",
-      "result": "class AnonymousUnderscoreSchemaUnderscore_4 {\n  int? lumens;\n  DateTime? sentAt;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_4();\n}",
+      "modelName": "LightMeasuredPayload",
+      "result": "class LightMeasuredPayload {\n  int? lumens;\n  DateTime? sentAt;\n  Map<String, Object>? additionalProperties;\n\n  LightMeasuredPayload();\n}",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousUnderscoreSchemaUnderscore_10",
-      "result": "class AnonymousUnderscoreSchemaUnderscore_10 {\n  AnonymousUnderscoreSchemaUnderscore_11? command;\n  DateTime? sentAt;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_10();\n}",
+      "modelName": "TurnOnOffPayload",
+      "result": "class TurnOnOffPayload {\n  AnonymousUnderscoreSchemaUnderscore_8? command;\n  DateTime? sentAt;\n  Map<String, Object>? additionalProperties;\n\n  TurnOnOffPayload();\n}",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousUnderscoreSchemaUnderscore_11",
-      "result": "enum AnonymousUnderscoreSchemaUnderscore_11 {\n  \"on\", \"off\"\n}",
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_8",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_8 {\n  \"on\", \"off\"\n}",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousUnderscoreSchemaUnderscore_17",
-      "result": "class AnonymousUnderscoreSchemaUnderscore_17 {\n  int? percentage;\n  DateTime? sentAt;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_17();\n}",
+      "modelName": "DimLightPayload",
+      "result": "class DimLightPayload {\n  int? percentage;\n  DateTime? sentAt;\n  Map<String, Object>? additionalProperties;\n\n  DimLightPayload();\n}",
       "dependencies": []
     }
   ]

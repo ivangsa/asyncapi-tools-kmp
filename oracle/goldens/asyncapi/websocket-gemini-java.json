@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/websocket-gemini-java.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "Market",
@@ -18,7 +18,7 @@
     },
     {
       "modelName": "Update",
-      "result": "public class Update implements Market {\n  private final String type = \"heartbeat\";\n  private final String eventId = \"heartbeat\";\n  private AnonymousSchema_5[] events;\n  private final String timestamp = \"heartbeat\";\n  private final String timestampms = \"heartbeat\";\n  private int socketSequence;\n  private Map<String, Object> additionalProperties;\n\n  public String getType() { return this.type; }\n\n  public String getEventId() { return this.eventId; }\n\n  public AnonymousSchema_5[] getEvents() { return this.events; }\n  public void setEvents(AnonymousSchema_5[] events) { this.events = events; }\n\n  public String getTimestamp() { return this.timestamp; }\n\n  public String getTimestampms() { return this.timestampms; }\n\n  public int getSocketSequence() { return this.socketSequence; }\n  public void setSocketSequence(int socketSequence) { this.socketSequence = socketSequence; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "result": "public class Update implements Market {\n  private final String type = \"update\";\n  private int eventId;\n  private AnonymousSchema_5[] events;\n  private double timestamp;\n  private double timestampms;\n  private int socketSequence;\n  private Map<String, Object> additionalProperties;\n\n  public String getType() { return this.type; }\n\n  public int getEventId() { return this.eventId; }\n  public void setEventId(int eventId) { this.eventId = eventId; }\n\n  public AnonymousSchema_5[] getEvents() { return this.events; }\n  public void setEvents(AnonymousSchema_5[] events) { this.events = events; }\n\n  public double getTimestamp() { return this.timestamp; }\n  public void setTimestamp(double timestamp) { this.timestamp = timestamp; }\n\n  public double getTimestampms() { return this.timestampms; }\n  public void setTimestampms(double timestampms) { this.timestampms = timestampms; }\n\n  public int getSocketSequence() { return this.socketSequence; }\n  public void setSocketSequence(int socketSequence) { this.socketSequence = socketSequence; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
       "dependencies": [
         "import java.util.Map;"
       ]

@@ -39,6 +39,6 @@ public class InputProcessor(
          * Built-in processors besides the default (upstream order: asyncapi, swagger, openapi, typescript, avro, xsd).
          * Empty until the phase-3 processors are ported; TypeScript/XSD are excluded (D3).
          */
-        public fun defaultProcessors(): List<AbstractInputProcessor> = emptyList()
+        public fun defaultProcessors(): List<AbstractInputProcessor> = listOf(AsyncApiInputProcessor())
     }
 }

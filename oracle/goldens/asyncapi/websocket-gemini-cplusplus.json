@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/websocket-gemini-cplusplus.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "",
@@ -19,7 +19,7 @@
     },
     {
       "modelName": "update",
-      "result": "struct update {\n  std::string type;\n  std::string event_id;\n  std::vector<AsyncapiModels::anonymous_schema_5> events;\n  std::string timestamp;\n  std::string timestampms;\n  int socket_sequence;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "result": "struct update {\n  std::string type;\n  int event_id;\n  std::vector<AsyncapiModels::anonymous_schema_5> events;\n  double timestamp;\n  double timestampms;\n  int socket_sequence;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
       "dependencies": [
         "#include <string>",
         "#include <optional>",

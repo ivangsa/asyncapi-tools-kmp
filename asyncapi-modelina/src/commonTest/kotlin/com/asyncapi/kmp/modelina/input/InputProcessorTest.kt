@@ -61,7 +61,7 @@ class InputProcessorTest {
     fun `should use JSON Schema as default processor`() {
         val processor = InputProcessor()
         assertIs<JsonSchemaInputProcessor>(processor.defaultProcessor)
-        assertTrue(processor.processors.isEmpty())
+        assertTrue(processor.processors.any { it is AsyncApiInputProcessor })
     }
 
     // process()

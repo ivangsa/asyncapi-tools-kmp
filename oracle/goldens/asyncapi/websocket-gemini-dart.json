@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/websocket-gemini-dart.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "",
@@ -14,7 +14,7 @@
     },
     {
       "modelName": "Update",
-      "result": "class Update {\n  String? type;\n  String? eventId;\n  List<AnonymousUnderscoreSchemaUnderscore_5>? events;\n  String? timestamp;\n  String? timestampms;\n  int? socketSequence;\n  Map<String, Object>? additionalProperties;\n\n  Update();\n}",
+      "result": "class Update {\n  String? type;\n  int? eventId;\n  List<AnonymousUnderscoreSchemaUnderscore_5>? events;\n  double? timestamp;\n  double? timestampms;\n  int? socketSequence;\n  Map<String, Object>? additionalProperties;\n\n  Update();\n}",
       "dependencies": []
     },
     {
