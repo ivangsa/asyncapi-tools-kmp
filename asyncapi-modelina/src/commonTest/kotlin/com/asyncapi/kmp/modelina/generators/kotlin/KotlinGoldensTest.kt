@@ -74,8 +74,6 @@ class KotlinGoldensTest {
     private fun skipReason(case: JsonObject): String? {
         val generator = case["generator"]?.jsonPrimitive?.content
         if (generator != "kotlin") return "generator $generator"
-        val unported = case["presets"]?.jsonArray?.map { it.jsonObject["name"]!!.jsonPrimitive.content }?.firstOrNull { it in unportedPresets }
-        if (unported != null) return "preset $unported not ported yet (${unportedPresets[unported]})"
         if (isAsyncApi(case)) return null
         val inputFile = case["inputFile"]?.jsonPrimitive?.content
         if (inputFile != null && (!(inputFile.endsWith(".json") || inputFile.endsWith(".avsc")) || case["inputUri"]?.jsonPrimitive?.boolean == true)) {
@@ -83,9 +81,6 @@ class KotlinGoldensTest {
         }
         return null
     }
-
-    /** Built-in presets not ported yet, with their task. */
-    private val unportedPresets = mapOf("KOTLIN_DESCRIPTION_PRESET" to "M4.016")
 
     private fun input(case: JsonObject): Any? = case["input"]?.toPlain()
         ?: readJsonFile("${TestPaths.REPO_DIR}/${case["inputFile"]!!.jsonPrimitive.content}").toPlain()
@@ -220,6 +215,10 @@ class KotlinGoldensTest {
                     }
                 }
                 kotlinConstraintsPreset(presetOptions)
+            }
+            "KOTLIN_DESCRIPTION_PRESET" -> {
+                if (options.isNotEmpty()) fail("unsupported $name options")
+                kotlinDescriptionPreset()
             }
             else -> fail("unsupported preset $name")
         }

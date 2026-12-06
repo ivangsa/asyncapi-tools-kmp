@@ -1,0 +1,11 @@
+{
+  "description": "Kotlin: KOTLIN_DESCRIPTION_PRESET (descriptions, examples of every JSON kind)",
+  "generator": "kotlin",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "KOTLIN_DESCRIPTION_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/described.json"
+}

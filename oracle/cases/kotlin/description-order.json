@@ -1,0 +1,11 @@
+{
+  "description": "Kotlin: KOTLIN_DESCRIPTION_PRESET on the order schema",
+  "generator": "kotlin",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "KOTLIN_DESCRIPTION_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}
