@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/gitter-streaming-php.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "",
@@ -9,7 +9,7 @@
     },
     {
       "modelName": "AnonymousSchema_3",
-      "result": "final class AnonymousSchema_3\n{\n  private ?string $id;\n  private ?string $text;\n  private ?string $html;\n  private ?string $sent;\n  private ?AnonymousSchema_8 $fromUser;\n  private ?bool $unread;\n  private ?float $readBy;\n  private ?array $urls;\n  private ?array $mentions;\n  private ?array $issues;\n  private ?array $meta;\n  private ?float $v;\n  private ?string $gv;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getText(): ?string { return $this->text; }\n  public function setText(?string $text): void { $this->text = $text; }\n\n  public function getHtml(): ?string { return $this->html; }\n  public function setHtml(?string $html): void { $this->html = $html; }\n\n  public function getSent(): ?string { return $this->sent; }\n  public function setSent(?string $sent): void { $this->sent = $sent; }\n\n  public function getFromUser(): ?AnonymousSchema_8 { return $this->fromUser; }\n  public function setFromUser(?AnonymousSchema_8 $fromUser): void { $this->fromUser = $fromUser; }\n\n  public function getUnread(): ?bool { return $this->unread; }\n  public function setUnread(?bool $unread): void { $this->unread = $unread; }\n\n  public function getReadBy(): ?float { return $this->readBy; }\n  public function setReadBy(?float $readBy): void { $this->readBy = $readBy; }\n\n  public function getUrls(): ?array { return $this->urls; }\n  public function setUrls(?array $urls): void { $this->urls = $urls; }\n\n  public function getMentions(): ?array { return $this->mentions; }\n  public function setMentions(?array $mentions): void { $this->mentions = $mentions; }\n\n  public function getIssues(): ?array { return $this->issues; }\n  public function setIssues(?array $issues): void { $this->issues = $issues; }\n\n  public function getMeta(): ?array { return $this->meta; }\n  public function setMeta(?array $meta): void { $this->meta = $meta; }\n\n  public function getV(): ?float { return $this->v; }\n  public function setV(?float $v): void { $this->v = $v; }\n\n  public function getGv(): ?string { return $this->gv; }\n  public function setGv(?string $gv): void { $this->gv = $gv; }\n}\n",
+      "result": "final class AnonymousSchema_3\n{\n  private ?string $id;\n  private ?string $text;\n  private ?string $html;\n  private ?string $sent;\n  private ?AnonymousSchema_8 $fromUser;\n  private ?bool $unread;\n  private ?float $readBy;\n  private ?array $urls;\n  private ?array $mentions;\n  private ?array $issues;\n  private ?array $meta;\n  private ?float $v;\n  private ?string $gv;\n  private mixed $additionalProperties;\n\n  public function getId(): ?string { return $this->id; }\n  public function setId(?string $id): void { $this->id = $id; }\n\n  public function getText(): ?string { return $this->text; }\n  public function setText(?string $text): void { $this->text = $text; }\n\n  public function getHtml(): ?string { return $this->html; }\n  public function setHtml(?string $html): void { $this->html = $html; }\n\n  public function getSent(): ?string { return $this->sent; }\n  public function setSent(?string $sent): void { $this->sent = $sent; }\n\n  public function getFromUser(): ?AnonymousSchema_8 { return $this->fromUser; }\n  public function setFromUser(?AnonymousSchema_8 $fromUser): void { $this->fromUser = $fromUser; }\n\n  public function getUnread(): ?bool { return $this->unread; }\n  public function setUnread(?bool $unread): void { $this->unread = $unread; }\n\n  public function getReadBy(): ?float { return $this->readBy; }\n  public function setReadBy(?float $readBy): void { $this->readBy = $readBy; }\n\n  public function getUrls(): ?array { return $this->urls; }\n  public function setUrls(?array $urls): void { $this->urls = $urls; }\n\n  public function getMentions(): ?array { return $this->mentions; }\n  public function setMentions(?array $mentions): void { $this->mentions = $mentions; }\n\n  public function getIssues(): ?array { return $this->issues; }\n  public function setIssues(?array $issues): void { $this->issues = $issues; }\n\n  public function getMeta(): ?array { return $this->meta; }\n  public function setMeta(?array $meta): void { $this->meta = $meta; }\n\n  public function getV(): ?float { return $this->v; }\n  public function setV(?float $v): void { $this->v = $v; }\n\n  public function getGv(): ?string { return $this->gv; }\n  public function setGv(?string $gv): void { $this->gv = $gv; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
       "dependencies": []
     },
     {
@@ -28,8 +28,8 @@
       "dependencies": []
     },
     {
-      "modelName": "",
-      "result": "",
+      "modelName": "AnonymousSchema_35",
+      "result": "enum AnonymousSchema_35\n{\n  case ;\n}\n",
       "dependencies": []
     }
   ]

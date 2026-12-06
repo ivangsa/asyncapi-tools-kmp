@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/kraken-websocket-request-reply-message-filter-in-reply-rust.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "SubscriptionStatus",
@@ -64,7 +64,7 @@
     },
     {
       "modelName": "SubscriptionStatusSuccess",
-      "result": "// SubscriptionStatusSuccess represents a SubscriptionStatusSuccess model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct SubscriptionStatusSuccess {\n    #[serde(rename=\"channelID\")]\n    pub channel_id: String,\n    #[serde(rename=\"channelName\")]\n    pub channel_name: String,\n    #[serde(rename=\"event\")]\n    pub event: String,\n    #[serde(rename=\"reqid\", skip_serializing_if = \"Option::is_none\")]\n    pub reqid: Option<i32>,\n    #[serde(rename=\"pair\", skip_serializing_if = \"Option::is_none\")]\n    pub pair: Option<Vec<String>>,\n    #[serde(rename=\"status\", skip_serializing_if = \"Option::is_none\")]\n    pub status: Option<Box<crate::Status>>,\n    #[serde(rename=\"subscription\", skip_serializing_if = \"Option::is_none\")]\n    pub subscription: Option<Box<crate::AnonymousSchema10>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "result": "// SubscriptionStatusSuccess represents a SubscriptionStatusSuccess model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct SubscriptionStatusSuccess {\n    #[serde(rename=\"channelID\")]\n    pub channel_id: i32,\n    #[serde(rename=\"channelName\")]\n    pub channel_name: String,\n    #[serde(rename=\"event\")]\n    pub event: String,\n    #[serde(rename=\"reqid\", skip_serializing_if = \"Option::is_none\")]\n    pub reqid: Option<i32>,\n    #[serde(rename=\"pair\", skip_serializing_if = \"Option::is_none\")]\n    pub pair: Option<Vec<String>>,\n    #[serde(rename=\"status\", skip_serializing_if = \"Option::is_none\")]\n    pub status: Option<Box<crate::Status>>,\n    #[serde(rename=\"subscription\", skip_serializing_if = \"Option::is_none\")]\n    pub subscription: Option<Box<crate::AnonymousSchema10>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
       "dependencies": []
     },
     {

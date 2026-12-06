@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/websocket-gemini-scala.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "",
@@ -14,7 +14,7 @@
     },
     {
       "modelName": "Update",
-      "result": "case class Update(\n  reservedType: String,\n  eventId: String,\n  events: List[AnonymousSchema_5],\n  timestamp: String,\n  timestampms: String,\n  socketSequence: Int,\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "result": "case class Update(\n  reservedType: String,\n  eventId: Int,\n  events: List[AnonymousSchema_5],\n  timestamp: Double,\n  timestampms: Double,\n  socketSequence: Int,\n  additionalProperties: Option[Map[String, Any]],\n)",
       "dependencies": []
     },
     {

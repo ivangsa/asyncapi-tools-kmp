@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/gitter-streaming-dart.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "",
@@ -9,7 +9,7 @@
     },
     {
       "modelName": "AnonymousUnderscoreSchemaUnderscore_3",
-      "result": "class AnonymousUnderscoreSchemaUnderscore_3 {\n  String? id;\n  String? text;\n  String? html;\n  DateTime? sent;\n  AnonymousUnderscoreSchemaUnderscore_8? fromUser;\n  bool? unread;\n  double? readBy;\n  List<String>? urls;\n  List<AnonymousUnderscoreSchemaUnderscore_23>? mentions;\n  List<AnonymousUnderscoreSchemaUnderscore_29>? issues;\n  List<Object>? meta;\n  double? v;\n  String? gv;\n\n  AnonymousUnderscoreSchemaUnderscore_3();\n}",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_3 {\n  String? id;\n  String? text;\n  String? html;\n  DateTime? sent;\n  AnonymousUnderscoreSchemaUnderscore_8? fromUser;\n  bool? unread;\n  double? readBy;\n  List<String>? urls;\n  List<AnonymousUnderscoreSchemaUnderscore_23>? mentions;\n  List<AnonymousUnderscoreSchemaUnderscore_29>? issues;\n  List<Object>? meta;\n  double? v;\n  String? gv;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_3();\n}",
       "dependencies": []
     },
     {
@@ -28,8 +28,8 @@
       "dependencies": []
     },
     {
-      "modelName": "",
-      "result": "",
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_35",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_35 {\n  \"\n  \"\n}",
       "dependencies": []
     }
   ]

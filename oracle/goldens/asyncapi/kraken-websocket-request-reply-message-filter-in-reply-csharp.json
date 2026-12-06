@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/kraken-websocket-request-reply-message-filter-in-reply-csharp.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "",
@@ -76,7 +76,7 @@
     },
     {
       "modelName": "SubscriptionStatusSuccess",
-      "result": "public partial class SubscriptionStatusSuccess\n{\n  private string channelId;\n  private string channelName;\n  private const string reservedEvent = \"subscriptionStatus\";\n  private int? reqid;\n  private string[]? pair;\n  private Status? status;\n  private AnonymousSchema_10? subscription;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string ChannelId \n  {\n    get { return channelId; }\n    set { this.channelId = value; }\n  }\n\n  public string ChannelName \n  {\n    get { return channelName; }\n    set { this.channelName = value; }\n  }\n\n  public string ReservedEvent \n  {\n    get { return reservedEvent; }\n  }\n\n  public int? Reqid \n  {\n    get { return reqid; }\n    set { this.reqid = value; }\n  }\n\n  public string[]? Pair \n  {\n    get { return pair; }\n    set { this.pair = value; }\n  }\n\n  public Status? Status \n  {\n    get { return status; }\n    set { this.status = value; }\n  }\n\n  public AnonymousSchema_10? Subscription \n  {\n    get { return subscription; }\n    set { this.subscription = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "result": "public partial class SubscriptionStatusSuccess\n{\n  private int channelId;\n  private string channelName;\n  private const string reservedEvent = \"subscriptionStatus\";\n  private int? reqid;\n  private string[]? pair;\n  private Status? status;\n  private AnonymousSchema_10? subscription;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public int ChannelId \n  {\n    get { return channelId; }\n    set { this.channelId = value; }\n  }\n\n  public string ChannelName \n  {\n    get { return channelName; }\n    set { this.channelName = value; }\n  }\n\n  public string ReservedEvent \n  {\n    get { return reservedEvent; }\n  }\n\n  public int? Reqid \n  {\n    get { return reqid; }\n    set { this.reqid = value; }\n  }\n\n  public string[]? Pair \n  {\n    get { return pair; }\n    set { this.pair = value; }\n  }\n\n  public Status? Status \n  {\n    get { return status; }\n    set { this.status = value; }\n  }\n\n  public AnonymousSchema_10? Subscription \n  {\n    get { return subscription; }\n    set { this.subscription = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
       "dependencies": [
         "using System.Collections.Generic;"
       ]

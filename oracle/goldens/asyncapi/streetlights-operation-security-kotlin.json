@@ -1,25 +1,25 @@
 {
   "case": "asyncapi/streetlights-operation-security-kotlin.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8",
   "models": [
     {
-      "modelName": "AnonymousSchema_4",
-      "result": "data class AnonymousSchema_4(\n    val lumens: Int? = null,\n    val sentAt: java.time.OffsetDateTime? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "modelName": "LightMeasuredPayload",
+      "result": "data class LightMeasuredPayload(\n    val lumens: Int? = null,\n    val sentAt: java.time.OffsetDateTime? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousSchema_10",
-      "result": "data class AnonymousSchema_10(\n    val command: AnonymousSchema_11? = null,\n    val sentAt: java.time.OffsetDateTime? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "modelName": "TurnOnOffPayload",
+      "result": "data class TurnOnOffPayload(\n    val command: AnonymousSchema_8? = null,\n    val sentAt: java.time.OffsetDateTime? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousSchema_11",
-      "result": "enum class AnonymousSchema_11(val value: String) {\n    ON(\"on\"), \n    OFF(\"off\");\n}",
+      "modelName": "AnonymousSchema_8",
+      "result": "enum class AnonymousSchema_8(val value: String) {\n    ON(\"on\"), \n    OFF(\"off\");\n}",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousSchema_17",
-      "result": "data class AnonymousSchema_17(\n    val percentage: Int? = null,\n    val sentAt: java.time.OffsetDateTime? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "modelName": "DimLightPayload",
+      "result": "data class DimLightPayload(\n    val percentage: Int? = null,\n    val sentAt: java.time.OffsetDateTime? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
       "dependencies": []
     }
   ]

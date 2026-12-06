@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/gitter-streaming-java.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "",
@@ -9,7 +9,7 @@
     },
     {
       "modelName": "AnonymousSchema_3",
-      "result": "public class AnonymousSchema_3 {\n  private String id;\n  private String text;\n  private String html;\n  private java.time.OffsetDateTime sent;\n  private AnonymousSchema_8 fromUser;\n  private Boolean unread;\n  private Double readBy;\n  private String[] urls;\n  private AnonymousSchema_23[] mentions;\n  private AnonymousSchema_29[] issues;\n  private Object[] meta;\n  private Double v;\n  private String gv;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public String getText() { return this.text; }\n  public void setText(String text) { this.text = text; }\n\n  public String getHtml() { return this.html; }\n  public void setHtml(String html) { this.html = html; }\n\n  public java.time.OffsetDateTime getSent() { return this.sent; }\n  public void setSent(java.time.OffsetDateTime sent) { this.sent = sent; }\n\n  public AnonymousSchema_8 getFromUser() { return this.fromUser; }\n  public void setFromUser(AnonymousSchema_8 fromUser) { this.fromUser = fromUser; }\n\n  public Boolean getUnread() { return this.unread; }\n  public void setUnread(Boolean unread) { this.unread = unread; }\n\n  public Double getReadBy() { return this.readBy; }\n  public void setReadBy(Double readBy) { this.readBy = readBy; }\n\n  public String[] getUrls() { return this.urls; }\n  public void setUrls(String[] urls) { this.urls = urls; }\n\n  public AnonymousSchema_23[] getMentions() { return this.mentions; }\n  public void setMentions(AnonymousSchema_23[] mentions) { this.mentions = mentions; }\n\n  public AnonymousSchema_29[] getIssues() { return this.issues; }\n  public void setIssues(AnonymousSchema_29[] issues) { this.issues = issues; }\n\n  public Object[] getMeta() { return this.meta; }\n  public void setMeta(Object[] meta) { this.meta = meta; }\n\n  public Double getV() { return this.v; }\n  public void setV(Double v) { this.v = v; }\n\n  public String getGv() { return this.gv; }\n  public void setGv(String gv) { this.gv = gv; }\n}",
+      "result": "public class AnonymousSchema_3 {\n  private String id;\n  private String text;\n  private String html;\n  private java.time.OffsetDateTime sent;\n  private AnonymousSchema_8 fromUser;\n  private Boolean unread;\n  private Double readBy;\n  private String[] urls;\n  private AnonymousSchema_23[] mentions;\n  private AnonymousSchema_29[] issues;\n  private Object[] meta;\n  private Double v;\n  private String gv;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public String getText() { return this.text; }\n  public void setText(String text) { this.text = text; }\n\n  public String getHtml() { return this.html; }\n  public void setHtml(String html) { this.html = html; }\n\n  public java.time.OffsetDateTime getSent() { return this.sent; }\n  public void setSent(java.time.OffsetDateTime sent) { this.sent = sent; }\n\n  public AnonymousSchema_8 getFromUser() { return this.fromUser; }\n  public void setFromUser(AnonymousSchema_8 fromUser) { this.fromUser = fromUser; }\n\n  public Boolean getUnread() { return this.unread; }\n  public void setUnread(Boolean unread) { this.unread = unread; }\n\n  public Double getReadBy() { return this.readBy; }\n  public void setReadBy(Double readBy) { this.readBy = readBy; }\n\n  public String[] getUrls() { return this.urls; }\n  public void setUrls(String[] urls) { this.urls = urls; }\n\n  public AnonymousSchema_23[] getMentions() { return this.mentions; }\n  public void setMentions(AnonymousSchema_23[] mentions) { this.mentions = mentions; }\n\n  public AnonymousSchema_29[] getIssues() { return this.issues; }\n  public void setIssues(AnonymousSchema_29[] issues) { this.issues = issues; }\n\n  public Object[] getMeta() { return this.meta; }\n  public void setMeta(Object[] meta) { this.meta = meta; }\n\n  public Double getV() { return this.v; }\n  public void setV(Double v) { this.v = v; }\n\n  public String getGv() { return this.gv; }\n  public void setGv(String gv) { this.gv = gv; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
       "dependencies": [
         "import java.util.Map;"
       ]
@@ -36,8 +36,8 @@
       ]
     },
     {
-      "modelName": "",
-      "result": "",
+      "modelName": "AnonymousSchema_35",
+      "result": "public enum AnonymousSchema_35 {\n  ((String)\"\n  \");\n\n  private final String value;\n\n  AnonymousSchema_35(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_35 fromValue(String value) {\n    for (AnonymousSchema_35 e : AnonymousSchema_35.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
       "dependencies": []
     }
   ]

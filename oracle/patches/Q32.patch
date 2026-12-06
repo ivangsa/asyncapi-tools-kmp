@@ -1,0 +1,13 @@
+--- a/src/processors/AsyncAPIInputProcessor.ts
++++ b/src/processors/AsyncAPIInputProcessor.ts
+@@ -317,8 +317,8 @@
+         convertedSchema.items = (
+           schema.items() as AsyncAPISchemaInterface[]
+         ).map(
+-          (item) => this.convertToInternalSchema(item),
+-          alreadyIteratedSchemas
++          // QUIRK Q32 (fixed): pass the cache (was given as `thisArg` of map)
++          (item) => this.convertToInternalSchema(item, alreadyIteratedSchemas)
+         );
+       } else {
+         convertedSchema.items = this.convertToInternalSchema(

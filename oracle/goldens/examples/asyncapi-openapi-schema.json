@@ -1,10 +1,10 @@
 {
   "case": "examples/asyncapi-openapi-schema.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "AnonymousSchema_1",
-      "result": "class AnonymousSchema_1 {\n  private _title?: string | null;\n  private _author?: string;\n\n  constructor(input: {\n    title?: string | null,\n    author?: string,\n  }) {\n    this._title = input.title;\n    this._author = input.author;\n  }\n\n  get title(): string | null | undefined { return this._title; }\n  set title(title: string | null | undefined) { this._title = title; }\n\n  get author(): string | undefined { return this._author; }\n  set author(author: string | undefined) { this._author = author; }\n}",
+      "result": "class AnonymousSchema_1 {\n  private _title?: string | null;\n  private _author?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    title?: string | null,\n    author?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._title = input.title;\n    this._author = input.author;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get title(): string | null | undefined { return this._title; }\n  set title(title: string | null | undefined) { this._title = title; }\n\n  get author(): string | undefined { return this._author; }\n  set author(author: string | undefined) { this._author = author; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
       "dependencies": []
     }
   ]

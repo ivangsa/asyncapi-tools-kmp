@@ -1,0 +1,32 @@
+--- a/src/processors/AsyncAPIInputProcessor.ts
++++ b/src/processors/AsyncAPIInputProcessor.ts
+@@ -8,7 +8,8 @@
+   SchemaV2 as AsyncAPISchema,
+   fromFile,
+   createAsyncAPIDocument,
+-  MessagesInterface
++  MessagesInterface,
++  SchemaV3
+ } from '@asyncapi/parser';
+ import yaml from 'js-yaml';
+ import { AbstractInputProcessor } from './AbstractInputProcessor';
+@@ -200,6 +201,19 @@
+     if (typeof schema === 'boolean') {
+       return schema;
+     }
++    // QUIRK Q30 (fixed): convert the inner schema of a multi-format schema, not its {schemaFormat, schema} wrapper.
++    const multiFormatJson: any = schema.json();
++    if (
++      multiFormatJson !== null &&
++      typeof multiFormatJson === 'object' &&
++      multiFormatJson.schema !== null &&
++      typeof multiFormatJson.schema === 'object'
++    ) {
++      return this.convertToInternalSchema(
++        new SchemaV3(multiFormatJson.schema) as any,
++        alreadyIteratedSchemas
++      );
++    }
+ 
+     let schemaUid = schema.id();
+     //Because the constraint functionality of generators cannot handle -, <, >, we remove them from the id if it's an anonymous schema.

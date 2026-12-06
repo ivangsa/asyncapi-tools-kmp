@@ -34,6 +34,7 @@ public class InputProcessor(
          * TypeScript/XSD are excluded (D3). Avro is registered but processes only with `ProcessorOptions.avro` (D22).
          */
         public fun defaultProcessors(): List<AbstractInputProcessor> = listOf(
+            AsyncApiInputProcessor(),
             SwaggerInputProcessor(),
             OpenApiInputProcessor(),
             AvroSchemaInputProcessor(),

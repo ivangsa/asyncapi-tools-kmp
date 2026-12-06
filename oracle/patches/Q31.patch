@@ -1,0 +1,21 @@
+--- a/src/processors/AsyncAPIInputProcessor.ts
++++ b/src/processors/AsyncAPIInputProcessor.ts
+@@ -227,13 +227,15 @@
+         .replace('>', '');
+     }
+ 
+-    if (alreadyIteratedSchemas.has(schemaUid)) {
+-      return alreadyIteratedSchemas.get(schemaUid) as AsyncapiV2Schema;
++    // QUIRK Q31 (fixed): schemas without id are cached by identity, not all under `undefined`.
++    const cacheKey: any = schemaUid !== undefined ? schemaUid : schema.json();
++    if (alreadyIteratedSchemas.has(cacheKey)) {
++      return alreadyIteratedSchemas.get(cacheKey) as AsyncapiV2Schema;
+     }
+ 
+     const convertedSchema = AsyncapiV2Schema.toSchema(schema.json());
+     convertedSchema[this.MODELGEN_INFFERED_NAME] = schemaUid;
+-    alreadyIteratedSchemas.set(schemaUid, convertedSchema);
++    alreadyIteratedSchemas.set(cacheKey, convertedSchema);
+ 
+     if (schema.allOf()) {
+       convertedSchema.allOf = schema

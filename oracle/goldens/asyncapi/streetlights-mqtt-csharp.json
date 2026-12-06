@@ -1,29 +1,29 @@
 {
   "case": "asyncapi/streetlights-mqtt-csharp.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8",
   "models": [
     {
-      "modelName": "AnonymousSchema_4",
-      "result": "public partial class AnonymousSchema_4\n{\n  private int? lumens;\n  private System.DateTimeOffset? sentAt;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public int? Lumens \n  {\n    get { return lumens; }\n    set { this.lumens = value; }\n  }\n\n  public System.DateTimeOffset? SentAt \n  {\n    get { return sentAt; }\n    set { this.sentAt = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "modelName": "LightMeasuredPayload",
+      "result": "public partial class LightMeasuredPayload\n{\n  private int? lumens;\n  private System.DateTimeOffset? sentAt;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public int? Lumens \n  {\n    get { return lumens; }\n    set { this.lumens = value; }\n  }\n\n  public System.DateTimeOffset? SentAt \n  {\n    get { return sentAt; }\n    set { this.sentAt = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
       "dependencies": [
         "using System.Collections.Generic;"
       ]
     },
     {
-      "modelName": "AnonymousSchema_10",
-      "result": "public partial class AnonymousSchema_10\n{\n  private AnonymousSchema_11? command;\n  private System.DateTimeOffset? sentAt;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_11? Command \n  {\n    get { return command; }\n    set { this.command = value; }\n  }\n\n  public System.DateTimeOffset? SentAt \n  {\n    get { return sentAt; }\n    set { this.sentAt = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "modelName": "TurnOnOffPayload",
+      "result": "public partial class TurnOnOffPayload\n{\n  private AnonymousSchema_8? command;\n  private System.DateTimeOffset? sentAt;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_8? Command \n  {\n    get { return command; }\n    set { this.command = value; }\n  }\n\n  public System.DateTimeOffset? SentAt \n  {\n    get { return sentAt; }\n    set { this.sentAt = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
       "dependencies": [
         "using System.Collections.Generic;"
       ]
     },
     {
-      "modelName": "AnonymousSchema_11",
-      "result": "public enum AnonymousSchema_11\n{\n  ON,\n  OFF\n}\n\npublic static class AnonymousSchema_11Extensions\n{\n  public static string? GetValue(this AnonymousSchema_11 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_11.ON: return \"on\";\n      case AnonymousSchema_11.OFF: return \"off\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_11? ToAnonymousSchema_11(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"on\": return AnonymousSchema_11.ON;\n      case \"off\": return AnonymousSchema_11.OFF;\n    }\n    return null;\n  }\n}\n",
+      "modelName": "AnonymousSchema_8",
+      "result": "public enum AnonymousSchema_8\n{\n  ON,\n  OFF\n}\n\npublic static class AnonymousSchema_8Extensions\n{\n  public static string? GetValue(this AnonymousSchema_8 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_8.ON: return \"on\";\n      case AnonymousSchema_8.OFF: return \"off\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_8? ToAnonymousSchema_8(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"on\": return AnonymousSchema_8.ON;\n      case \"off\": return AnonymousSchema_8.OFF;\n    }\n    return null;\n  }\n}\n",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousSchema_17",
-      "result": "public partial class AnonymousSchema_17\n{\n  private int? percentage;\n  private System.DateTimeOffset? sentAt;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public int? Percentage \n  {\n    get { return percentage; }\n    set { this.percentage = value; }\n  }\n\n  public System.DateTimeOffset? SentAt \n  {\n    get { return sentAt; }\n    set { this.sentAt = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "modelName": "DimLightPayload",
+      "result": "public partial class DimLightPayload\n{\n  private int? percentage;\n  private System.DateTimeOffset? sentAt;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public int? Percentage \n  {\n    get { return percentage; }\n    set { this.percentage = value; }\n  }\n\n  public System.DateTimeOffset? SentAt \n  {\n    get { return sentAt; }\n    set { this.sentAt = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
       "dependencies": [
         "using System.Collections.Generic;"
       ]

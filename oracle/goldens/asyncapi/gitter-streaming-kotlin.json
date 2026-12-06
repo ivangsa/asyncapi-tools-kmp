@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/gitter-streaming-kotlin.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8",
   "models": [
     {
       "modelName": "",
@@ -9,7 +9,7 @@
     },
     {
       "modelName": "AnonymousSchema_3",
-      "result": "data class AnonymousSchema_3(\n    val id: String? = null,\n    val text: String? = null,\n    val html: String? = null,\n    val sent: java.time.OffsetDateTime? = null,\n    val fromUser: AnonymousSchema_8? = null,\n    val unread: Boolean? = null,\n    val readBy: Double? = null,\n    val urls: List<String>? = null,\n    val mentions: List<AnonymousSchema_23>? = null,\n    val issues: List<AnonymousSchema_29>? = null,\n    val meta: List<Any>? = null,\n    val v: Double? = null,\n    val gv: String? = null,\n)",
+      "result": "data class AnonymousSchema_3(\n    val id: String? = null,\n    val text: String? = null,\n    val html: String? = null,\n    val sent: java.time.OffsetDateTime? = null,\n    val fromUser: AnonymousSchema_8? = null,\n    val unread: Boolean? = null,\n    val readBy: Double? = null,\n    val urls: List<String>? = null,\n    val mentions: List<AnonymousSchema_23>? = null,\n    val issues: List<AnonymousSchema_29>? = null,\n    val meta: List<Any>? = null,\n    val v: Double? = null,\n    val gv: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
       "dependencies": []
     },
     {
@@ -28,8 +28,8 @@
       "dependencies": []
     },
     {
-      "modelName": "",
-      "result": "",
+      "modelName": "AnonymousSchema_35",
+      "result": "enum class AnonymousSchema_35(val value: String) {\n    (\"\n    \");\n}",
       "dependencies": []
     }
   ]

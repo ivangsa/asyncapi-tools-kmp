@@ -1,25 +1,25 @@
 {
   "case": "asyncapi/streetlights-kafka-rust.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8",
   "models": [
     {
-      "modelName": "AnonymousSchema4",
-      "result": "// AnonymousSchema4 represents a AnonymousSchema4 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AnonymousSchema4 {\n    #[serde(rename=\"lumens\", skip_serializing_if = \"Option::is_none\")]\n    pub lumens: Option<i32>,\n    #[serde(rename=\"sentAt\", skip_serializing_if = \"Option::is_none\")]\n    pub sent_at: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "modelName": "LightMeasuredPayload",
+      "result": "// LightMeasuredPayload represents a LightMeasuredPayload model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct LightMeasuredPayload {\n    #[serde(rename=\"lumens\", skip_serializing_if = \"Option::is_none\")]\n    pub lumens: Option<i32>,\n    #[serde(rename=\"sentAt\", skip_serializing_if = \"Option::is_none\")]\n    pub sent_at: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousSchema10",
-      "result": "// AnonymousSchema10 represents a AnonymousSchema10 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AnonymousSchema10 {\n    #[serde(rename=\"command\", skip_serializing_if = \"Option::is_none\")]\n    pub command: Option<Box<crate::AnonymousSchema11>>,\n    #[serde(rename=\"sentAt\", skip_serializing_if = \"Option::is_none\")]\n    pub sent_at: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "modelName": "TurnOnOffPayload",
+      "result": "// TurnOnOffPayload represents a TurnOnOffPayload model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct TurnOnOffPayload {\n    #[serde(rename=\"command\", skip_serializing_if = \"Option::is_none\")]\n    pub command: Option<Box<crate::AnonymousSchema8>>,\n    #[serde(rename=\"sentAt\", skip_serializing_if = \"Option::is_none\")]\n    pub sent_at: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousSchema11",
-      "result": "// AnonymousSchema11 represents a AnonymousSchema11 model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum AnonymousSchema11 {\n    #[serde(rename=\"on\")]\n    On,\n    #[serde(rename=\"off\")]\n    Off,\n}\n",
+      "modelName": "AnonymousSchema8",
+      "result": "// AnonymousSchema8 represents a AnonymousSchema8 model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum AnonymousSchema8 {\n    #[serde(rename=\"on\")]\n    On,\n    #[serde(rename=\"off\")]\n    Off,\n}\n",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousSchema17",
-      "result": "// AnonymousSchema17 represents a AnonymousSchema17 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AnonymousSchema17 {\n    #[serde(rename=\"percentage\", skip_serializing_if = \"Option::is_none\")]\n    pub percentage: Option<i32>,\n    #[serde(rename=\"sentAt\", skip_serializing_if = \"Option::is_none\")]\n    pub sent_at: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "modelName": "DimLightPayload",
+      "result": "// DimLightPayload represents a DimLightPayload model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct DimLightPayload {\n    #[serde(rename=\"percentage\", skip_serializing_if = \"Option::is_none\")]\n    pub percentage: Option<i32>,\n    #[serde(rename=\"sentAt\", skip_serializing_if = \"Option::is_none\")]\n    pub sent_at: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
       "dependencies": []
     }
   ]

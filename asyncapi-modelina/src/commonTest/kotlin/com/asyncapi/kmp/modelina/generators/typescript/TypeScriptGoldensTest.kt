@@ -10,6 +10,9 @@ import com.asyncapi.kmp.modelina.testing.GoldenModel
 import com.asyncapi.kmp.modelina.testing.TestPaths
 import com.asyncapi.kmp.modelina.testing.assertMatchesGolden
 import com.asyncapi.kmp.modelina.testing.listFiles
+import com.asyncapi.kmp.modelina.testing.parseAsyncApi
+import com.asyncapi.kmp.modelina.testing.parseAsyncApiFile
+import com.asyncapi.kmp.modelina.testing.readTextFileLf
 import com.asyncapi.kmp.modelina.testing.readJsonFile
 import com.asyncapi.kmp.modelina.testing.toPlain
 import com.asyncapi.kmp.modelina.util.IndentationTypes
@@ -28,8 +31,9 @@ import kotlin.time.Duration.Companion.minutes
 
 /**
  * Runs every TypeScript oracle golden under `oracle/goldens/` (all groups: typescript, examples, asyncapi, ...) (D10).
- * Skipped (counted): other generators (later phases) and AsyncAPI inputs (phase 3, M3.004). Avro input runs
- * with the opt-in (D22). Unknown options or presets fail, so cases never pass by ignoring a setting.
+ * Skipped (counted): other generators (later phases). AsyncAPI inputs run end-to-end through the KMP parser
+ * ([parseAsyncApi], D10); Avro input and AsyncAPI documents run with the Avro opt-in (D3, D22: upstream default).
+ * Unknown options or presets fail, so cases never pass by ignoring a setting.
  */
 class TypeScriptGoldensTest {
     @Test
@@ -70,24 +74,43 @@ class TypeScriptGoldensTest {
     private fun skipReason(case: JsonObject): String? {
         val generator = case["generator"]?.jsonPrimitive?.content
         if (generator != "typescript") return "generator $generator"
+        if (isAsyncApi(case)) return null
         val inputFile = case["inputFile"]?.jsonPrimitive?.content
         if (inputFile != null && (!(inputFile.endsWith(".json") || inputFile.endsWith(".avsc")) || case["inputUri"]?.jsonPrimitive?.boolean == true)) {
             return "input file $inputFile"
         }
         val input = input(case) as? Map<*, *> ?: return null
-        if ("asyncapi" in input) return "asyncapi input"
         return null
     }
 
     private fun input(case: JsonObject): Any? = case["input"]?.toPlain()
         ?: readJsonFile("${TestPaths.REPO_DIR}/${case["inputFile"]!!.jsonPrimitive.content}").toPlain()
 
+    /** AsyncAPI document: inline with an `asyncapi` key, or a YAML input file (the corpus has no JSON ones). */
+    private fun isAsyncApi(case: JsonObject): Boolean {
+        val inputFile = case["inputFile"]?.jsonPrimitive?.content
+        if (inputFile != null) return inputFile.endsWith(".yml") || inputFile.endsWith(".yaml")
+        return (case["input"] as? JsonObject)?.containsKey("asyncapi") == true
+    }
+
+    /** The case input through the KMP parser (map contract); `rewrittenVersion` as in `oracle/run.mjs` (D12). */
+    private suspend fun asyncApiInput(case: JsonObject): Any? {
+        val inputFile = case["inputFile"]?.jsonPrimitive?.content ?: return parseAsyncApi(case["input"].toString())
+        val path = "${TestPaths.REPO_DIR}/$inputFile"
+        var text = readTextFileLf(path)
+        if (case["rewrittenVersion"]?.jsonPrimitive?.boolean == true) {
+            text = text.replaceFirst(Regex("""(?m)^asyncapi:\s*['"]?3\.\d+\.\d+['"]?"""), "asyncapi: '3.0.0'")
+        }
+        return parseAsyncApiFile(path, text)
+    }
+
     private suspend fun generate(case: JsonObject): List<GoldenModel> {
         val options = options(case["generatorOptions"]?.jsonObject ?: JsonObject(emptyMap()))
             .copy(presets = case["presets"]?.jsonArray?.map { preset(it.jsonObject) } ?: emptyList())
-        val input = input(case)
-        // upstream processes Avro by default; the port needs the opt-in (D3, D22)
-        val avro = AvroSchemaInputProcessor().shouldProcess(input)
+        val asyncApi = isAsyncApi(case)
+        val input = if (asyncApi) asyncApiInput(case) else input(case)
+        // upstream processes Avro (standalone and AsyncAPI payloads) by default; the port needs the opt-in (D3, D22)
+        val avro = asyncApi || AvroSchemaInputProcessor().shouldProcess(input)
         val generator = TypeScriptGenerator(if (avro) options.copy(processorOptions = options.processorOptions.copy(avro = true)) else options)
         val complete = case["completeModels"]?.jsonObject
         val models = if (complete == null) {

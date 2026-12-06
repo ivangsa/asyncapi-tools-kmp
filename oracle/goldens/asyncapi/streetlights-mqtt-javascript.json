@@ -1,20 +1,20 @@
 {
   "case": "asyncapi/streetlights-mqtt-javascript.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8",
   "models": [
     {
-      "modelName": "AnonymousSchema_4",
-      "result": "class AnonymousSchema_4 {\n  lumens;\n  sentAt;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('lumens')) {\n      this.lumens = input.lumens;\n    }\n    if (input.hasOwnProperty('sentAt')) {\n      this.sentAt = input.sentAt;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get lumens() { return this.lumens; }\n  set lumens(lumens) { this.lumens = lumens; }\n\n  get sentAt() { return this.sentAt; }\n  set sentAt(sentAt) { this.sentAt = sentAt; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "modelName": "LightMeasuredPayload",
+      "result": "class LightMeasuredPayload {\n  lumens;\n  sentAt;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('lumens')) {\n      this.lumens = input.lumens;\n    }\n    if (input.hasOwnProperty('sentAt')) {\n      this.sentAt = input.sentAt;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get lumens() { return this.lumens; }\n  set lumens(lumens) { this.lumens = lumens; }\n\n  get sentAt() { return this.sentAt; }\n  set sentAt(sentAt) { this.sentAt = sentAt; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousSchema_10",
-      "result": "class AnonymousSchema_10 {\n  command;\n  sentAt;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('command')) {\n      this.command = input.command;\n    }\n    if (input.hasOwnProperty('sentAt')) {\n      this.sentAt = input.sentAt;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get command() { return this.command; }\n  set command(command) { this.command = command; }\n\n  get sentAt() { return this.sentAt; }\n  set sentAt(sentAt) { this.sentAt = sentAt; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "modelName": "TurnOnOffPayload",
+      "result": "class TurnOnOffPayload {\n  command;\n  sentAt;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('command')) {\n      this.command = input.command;\n    }\n    if (input.hasOwnProperty('sentAt')) {\n      this.sentAt = input.sentAt;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get command() { return this.command; }\n  set command(command) { this.command = command; }\n\n  get sentAt() { return this.sentAt; }\n  set sentAt(sentAt) { this.sentAt = sentAt; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
       "dependencies": []
     },
     {
-      "modelName": "AnonymousSchema_17",
-      "result": "class AnonymousSchema_17 {\n  percentage;\n  sentAt;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('percentage')) {\n      this.percentage = input.percentage;\n    }\n    if (input.hasOwnProperty('sentAt')) {\n      this.sentAt = input.sentAt;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get percentage() { return this.percentage; }\n  set percentage(percentage) { this.percentage = percentage; }\n\n  get sentAt() { return this.sentAt; }\n  set sentAt(sentAt) { this.sentAt = sentAt; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "modelName": "DimLightPayload",
+      "result": "class DimLightPayload {\n  percentage;\n  sentAt;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('percentage')) {\n      this.percentage = input.percentage;\n    }\n    if (input.hasOwnProperty('sentAt')) {\n      this.sentAt = input.sentAt;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get percentage() { return this.percentage; }\n  set percentage(percentage) { this.percentage = percentage; }\n\n  get sentAt() { return this.sentAt; }\n  set sentAt(sentAt) { this.sentAt = sentAt; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
       "dependencies": []
     }
   ]

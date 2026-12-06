@@ -1,0 +1,14 @@
+--- a/node_modules/@asyncapi/parser/cjs/custom-operations/apply-traits.js
++++ b/node_modules/@asyncapi/parser/cjs/custom-operations/apply-traits.js
+@@ -92,7 +92,10 @@
+     // merge root object at the end
+     for (const trait of [...copy.traits, copy]) {
+         for (const key in trait) {
+-            value[String(key)] = (0, utils_1.mergePatch)(value[String(key)], trait[String(key)]);
++            // QUIRK Q33 (fixed): keep the object's own values (e.g. a $ref'd payload) when no trait set the key
++            value[String(key)] = trait === copy && value[String(key)] === undefined
++                ? trait[String(key)]
++                : (0, utils_1.mergePatch)(value[String(key)], trait[String(key)]);
+         }
+     }
+ }
