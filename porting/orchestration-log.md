@@ -22,9 +22,14 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - M1.020 done (AbstractGenerator/AbstractRenderer/Preset: public types with internal constructors; presets = data classes of fun-interface hooks), M1.028 dropped. **Phase 1 complete.**
 - Oracle corpus done: 363 goldens (examples 86 from 72 upstream examples; asyncapi 276 = 23 spec v3.0.0 docs × 12 langs). No upstream crashes. Skips in oracle/cases/*/SKIPPED.md. spec repo pinned v3.0.0 in fetch-upstream.
 - Phase 2 TypeScript done (M2.001–M2.004): all TS generator snapshots byte-identical; golden runner 47/47 runnable (24 typescript + 22 examples + smoke), 340 skipped (other langs / non-JSON-Schema input). Found+fixed M1.018 bug (null in `examples` placeholder). M5.010 pulled forward.
-- In progress: phase 3 (3 agents: asyncapi, openapi+swagger, avro).
+- Phase 3 OpenAPI+Swagger done (Q40 fixed; jsObjectEntries for JS integer-key order; 10 openapi goldens). Avro done (D22 `ProcessorOptions.avro`, Q50/Q51 fixed, Q52 logged; 12 avro goldens). TS goldens 60+ passing.
+- 2026-12-06: second 5-hour limit hit; resumed.
+- Merge of m3v needed manual conflict resolution + a missing import fix (f1a84bb).
+- In progress: phase 3 AsyncAPI (wt/m3a).
 
 ## For the final report
+- Swagger path-level `parameters` ignored, as upstream (not logged as quirk) — candidate fix.
+- Goldens carry mixed oracle stamps (only regenerated per group); regenerate all once phase 3 lands.
 - Corpus gaps: cli fixtures and converted 2.x docs not yet added; examples with custom preset/typeMapping/constraint functions not expressible in JSON cases (cover via Kotlin tests); asyncapi-avro-schema golden needs Avro opt-in (D3).
 - Parser keeps 4 upstream quirks on purpose (Q16, Q17, Q24, Q25): needed for parser-js id parity (ids drive Modelina model names) or asserted by upstream spec. Exception to D19, justified by D10 output parity.
 - AsyncAPI end-to-end goldens (phase 3) hitting parser fixes Q18–Q23, Q26–Q29 need oracle patches on parser-js / schema-parsers too, not only Modelina.
