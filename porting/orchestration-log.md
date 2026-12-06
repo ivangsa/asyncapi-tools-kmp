@@ -21,7 +21,8 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - Parser P.001–P.004 done (assignParserIds, Avro + OpenAPI convertSchemaFormats, map-contract test; 103 tests; parser oracle `oracle/parser/` with 6 parser-js goldens, exact). Quirk ids renumbered Q16–Q29 (collision with Q15).
 - M1.020 done (AbstractGenerator/AbstractRenderer/Preset: public types with internal constructors; presets = data classes of fun-interface hooks), M1.028 dropped. **Phase 1 complete.**
 - Oracle corpus done: 363 goldens (examples 86 from 72 upstream examples; asyncapi 276 = 23 spec v3.0.0 docs × 12 langs). No upstream crashes. Skips in oracle/cases/*/SKIPPED.md. spec repo pinned v3.0.0 in fetch-upstream.
-- In progress: phase 2 TypeScript (wt/m2).
+- Phase 2 TypeScript done (M2.001–M2.004): all TS generator snapshots byte-identical; golden runner 47/47 runnable (24 typescript + 22 examples + smoke), 340 skipped (other langs / non-JSON-Schema input). Found+fixed M1.018 bug (null in `examples` placeholder). M5.010 pulled forward.
+- In progress: phase 3 (3 agents: asyncapi, openapi+swagger, avro).
 
 ## For the final report
 - Corpus gaps: cli fixtures and converted 2.x docs not yet added; examples with custom preset/typeMapping/constraint functions not expressible in JSON cases (cover via Kotlin tests); asyncapi-avro-schema golden needs Avro opt-in (D3).
