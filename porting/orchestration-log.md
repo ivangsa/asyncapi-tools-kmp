@@ -15,9 +15,13 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - Phase 1 (M1.001–M1.017, M1.021–M1.027, M1.029) ported JS-shaped, then D20.
 - Phase 1b R.001–R.005 done (sealed MetaModel, typed CommonModel, interpreter on map-contract, Partials/Draft*/JsPropsObject deleted). Q14 (sparse tuple crash) fixed.
 - R.006–R.008 done: jscompat trimmed, ProcessorOptions/ModelLogger (no global Logger), explicitApi. 352 tests.
-- In progress: M1.018–M1.019 (wt/m118), parser P.001–P.004 (wt/parser), in parallel.
+- M1.018–M1.019 done: CommonModelToMetaModel, JsonSchemaInputProcessor (sync + suspend $ref via json-schema-ref-parser-kmp), InputProcessor. Q1, Q15 fixed; oracle patches Q1/Q12/Q13/Q15.
+- 2026-12-05: 5-hour usage limit hit mid-batch; agents resumed after reset.
+- One transient build failure after merging m118 (green on rerun, no changes); likely Gradle contention with parallel parser build.
+- In progress: M1.020+M1.028 (wt/m120), parser P.001–P.004 (wt/parser).
 
 ## For the final report
+- json-schema-ref-parser-kmp gaps (fix in library): OQ2 ($ref sibling precedence: upstream siblings win, JSRP target wins), OQ16 (circular $ref left unresolved with OnCircular.RESOLVE in 0.9.24; no map-input API → JSON text round-trip), OQ17 (default baseUri memory://anonymous vs cwd).
 - OQ10 (jsTrim) open; OQ1–3, OQ5–7 open (non-blocking).
 - Q3 fix changes JS MarshallingPreset / C# Newtonsoft snapshots (fixed expectation when ported).
 - 18 interpreter discriminator/nullable/const specs deferred to M3.001–003.
