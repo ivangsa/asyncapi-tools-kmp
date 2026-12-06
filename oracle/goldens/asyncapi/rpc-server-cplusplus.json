@@ -1,0 +1,27 @@
+{
+  "case": "asyncapi/rpc-server-cplusplus.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "anonymous_schema_2",
+      "result": "struct anonymous_schema_2 {\n  std::optional<double> result;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_4",
+      "result": "struct anonymous_schema_4 {\n  std::optional<std::vector<double>> numbers;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <vector>",
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    }
+  ]
+}

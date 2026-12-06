@@ -1,0 +1,606 @@
+{
+  "case": "asyncapi/slack-rtm-dart.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_1",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_1 {\n  double? id;\n  AnonymousUnderscoreSchemaUnderscore_3? type;\n  String? channel;\n  String? text;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_1();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_3",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_3 {\n  \"message\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_6",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_6 {\n  AnonymousUnderscoreSchemaUnderscore_7? type;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_6();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_7",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_7 {\n  \"hello\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_8",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_8 {\n  AnonymousUnderscoreSchemaUnderscore_9? type;\n  AnonymousUnderscoreSchemaUnderscore_10? error;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_8();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_9",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_9 {\n  \"error\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_10",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_10 {\n  double? code;\n  String? msg;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_10();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_13",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_13 {\n  AnonymousUnderscoreSchemaUnderscore_14? type;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_13();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_14",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_14 {\n  \"accounts_changed\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_15",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_15 {\n  AnonymousUnderscoreSchemaUnderscore_16? type;\n  AnonymousUnderscoreSchemaUnderscore_17? bot;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_15();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_16",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_16 {\n  \"bot_added\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_17",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_17 {\n  String? id;\n  String? appId;\n  String? name;\n  Map<String, String>? icons;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_17();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_23",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_23 {\n  AnonymousUnderscoreSchemaUnderscore_24? type;\n  AnonymousUnderscoreSchemaUnderscore_25? bot;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_23();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_24",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_24 {\n  \"bot_added\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_25",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_25 {\n  String? id;\n  String? appId;\n  String? name;\n  Map<String, String>? icons;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_25();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_31",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_31 {\n  AnonymousUnderscoreSchemaUnderscore_32? type;\n  String? channel;\n  String? user;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_31();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_32",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_32 {\n  \"channel_archive\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_35",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_35 {\n  AnonymousUnderscoreSchemaUnderscore_36? type;\n  AnonymousUnderscoreSchemaUnderscore_37? channel;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_35();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_36",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_36 {\n  \"channel_created\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_37",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_37 {\n  String? id;\n  String? name;\n  double? created;\n  String? creator;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_37();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_42",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_42 {\n  AnonymousUnderscoreSchemaUnderscore_43? type;\n  String? channel;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_42();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_43",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_43 {\n  \"channel_deleted\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_45",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_45 {\n  AnonymousUnderscoreSchemaUnderscore_46? type;\n  String? latest;\n  String? ts;\n  String? eventTs;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_45();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_46",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_46 {\n  \"channel_history_changed\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_50",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_50 {\n  AnonymousUnderscoreSchemaUnderscore_51? type;\n  AnonymousUnderscoreSchemaUnderscore_52? channel;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_50();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_51",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_51 {\n  \"channel_joined\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_52",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_52 {\n  String? id;\n  String? name;\n  double? created;\n  String? creator;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_52();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_57",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_57 {\n  AnonymousUnderscoreSchemaUnderscore_58? type;\n  String? channel;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_57();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_58",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_58 {\n  \"channel_left\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_60",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_60 {\n  AnonymousUnderscoreSchemaUnderscore_61? type;\n  String? channel;\n  String? ts;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_60();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_61",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_61 {\n  \"channel_marked\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_64",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_64 {\n  AnonymousUnderscoreSchemaUnderscore_65? type;\n  AnonymousUnderscoreSchemaUnderscore_66? channel;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_64();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_65",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_65 {\n  \"channel_rename\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_66",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_66 {\n  String? id;\n  String? name;\n  double? created;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_66();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_70",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_70 {\n  AnonymousUnderscoreSchemaUnderscore_71? type;\n  String? channel;\n  String? user;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_70();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_71",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_71 {\n  \"channel_unarchive\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_74",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_74 {\n  AnonymousUnderscoreSchemaUnderscore_75? type;\n  String? eventTs;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_74();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_75",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_75 {\n  \"commands_changed\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_77",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_77 {\n  AnonymousUnderscoreSchemaUnderscore_78? type;\n  String? user;\n  AnonymousUnderscoreSchemaUnderscore_80? dndStatus;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_77();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_78",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_78 {\n  \"dnd_updated\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_80",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_80 {\n  bool? dndEnabled;\n  double? nextDndStartTs;\n  double? nextDndEndTs;\n  bool? snoozeEnabled;\n  double? snoozeEndtime;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_80();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_86",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_86 {\n  AnonymousUnderscoreSchemaUnderscore_87? type;\n  String? user;\n  AnonymousUnderscoreSchemaUnderscore_89? dndStatus;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_86();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_87",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_87 {\n  \"dnd_updated_user\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_89",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_89 {\n  bool? dndEnabled;\n  double? nextDndStartTs;\n  double? nextDndEndTs;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_89();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_93",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_93 {\n  AnonymousUnderscoreSchemaUnderscore_94? type;\n  String? emailDomain;\n  String? eventTs;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_93();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_94",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_94 {\n  \"email_domain_changed\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_97",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_97 {\n  AnonymousUnderscoreSchemaUnderscore_98? type;\n  AnonymousUnderscoreSchemaUnderscore_99? subtype;\n  List<String>? names;\n  String? eventTs;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_97();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_98",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_98 {\n  \"emoji_changed\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_99",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_99 {\n  \"remove\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_103",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_103 {\n  AnonymousUnderscoreSchemaUnderscore_104? type;\n  AnonymousUnderscoreSchemaUnderscore_105? subtype;\n  String? name;\n  String? value;\n  String? eventTs;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_103();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_104",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_104 {\n  \"emoji_changed\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_105",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_105 {\n  \"add\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_109",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_109 {\n  AnonymousUnderscoreSchemaUnderscore_110? type;\n  String? fileId;\n  AnonymousUnderscoreSchemaUnderscore_112? file;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_109();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_110",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_110 {\n  \"file_change\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_112",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_112 {\n  String? id;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_112();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_114",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_114 {\n  AnonymousUnderscoreSchemaUnderscore_115? type;\n  Object? comment;\n  String? fileId;\n  AnonymousUnderscoreSchemaUnderscore_118? file;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_114();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_115",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_115 {\n  \"file_comment_added\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_118",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_118 {\n  String? id;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_118();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_120",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_120 {\n  AnonymousUnderscoreSchemaUnderscore_121? type;\n  String? comment;\n  String? fileId;\n  AnonymousUnderscoreSchemaUnderscore_124? file;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_120();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_121",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_121 {\n  \"file_comment_deleted\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_124",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_124 {\n  String? id;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_124();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_126",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_126 {\n  AnonymousUnderscoreSchemaUnderscore_127? type;\n  Object? comment;\n  String? fileId;\n  AnonymousUnderscoreSchemaUnderscore_130? file;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_126();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_127",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_127 {\n  \"file_comment_edited\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_130",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_130 {\n  String? id;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_130();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_132",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_132 {\n  AnonymousUnderscoreSchemaUnderscore_133? type;\n  String? fileId;\n  AnonymousUnderscoreSchemaUnderscore_135? file;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_132();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_133",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_133 {\n  \"file_created\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_135",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_135 {\n  String? id;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_135();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_137",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_137 {\n  AnonymousUnderscoreSchemaUnderscore_138? type;\n  String? fileId;\n  String? eventTs;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_137();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_138",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_138 {\n  \"file_deleted\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_141",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_141 {\n  AnonymousUnderscoreSchemaUnderscore_142? type;\n  String? fileId;\n  AnonymousUnderscoreSchemaUnderscore_144? file;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_141();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_142",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_142 {\n  \"file_public\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_144",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_144 {\n  String? id;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_144();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_146",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_146 {\n  AnonymousUnderscoreSchemaUnderscore_147? type;\n  String? fileId;\n  AnonymousUnderscoreSchemaUnderscore_149? file;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_146();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_147",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_147 {\n  \"file_shared\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_149",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_149 {\n  String? id;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_149();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_151",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_151 {\n  AnonymousUnderscoreSchemaUnderscore_152? type;\n  String? fileId;\n  AnonymousUnderscoreSchemaUnderscore_154? file;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_151();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_152",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_152 {\n  \"file_unshared\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_154",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_154 {\n  String? id;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_154();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_156",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_156 {\n  AnonymousUnderscoreSchemaUnderscore_157? type;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_156();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_157",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_157 {\n  \"goodbye\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_158",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_158 {\n  AnonymousUnderscoreSchemaUnderscore_159? type;\n  String? channel;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_158();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_159",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_159 {\n  \"group_archive\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_161",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_161 {\n  AnonymousUnderscoreSchemaUnderscore_162? type;\n  String? user;\n  String? channel;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_161();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_162",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_162 {\n  \"group_close\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_165",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_165 {\n  AnonymousUnderscoreSchemaUnderscore_166? type;\n  String? latest;\n  String? ts;\n  String? eventTs;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_165();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_166",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_166 {\n  \"group_history_changed\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_170",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_170 {\n  AnonymousUnderscoreSchemaUnderscore_171? type;\n  AnonymousUnderscoreSchemaUnderscore_172? channel;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_170();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_171",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_171 {\n  \"group_joined\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_172",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_172 {\n  String? id;\n  String? name;\n  double? created;\n  String? creator;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_172();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_177",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_177 {\n  AnonymousUnderscoreSchemaUnderscore_178? type;\n  String? channel;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_177();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_178",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_178 {\n  \"group_left\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_180",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_180 {\n  AnonymousUnderscoreSchemaUnderscore_181? type;\n  String? channel;\n  String? ts;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_180();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_181",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_181 {\n  \"group_marked\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_184",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_184 {\n  AnonymousUnderscoreSchemaUnderscore_185? type;\n  String? user;\n  String? channel;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_184();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_185",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_185 {\n  \"group_open\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_188",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_188 {\n  AnonymousUnderscoreSchemaUnderscore_189? type;\n  AnonymousUnderscoreSchemaUnderscore_190? channel;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_188();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_189",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_189 {\n  \"group_rename\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_190",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_190 {\n  String? id;\n  String? name;\n  double? created;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_190();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_194",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_194 {\n  AnonymousUnderscoreSchemaUnderscore_195? type;\n  String? channel;\n  String? user;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_194();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_195",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_195 {\n  \"group_unarchive\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_198",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_198 {\n  AnonymousUnderscoreSchemaUnderscore_199? type;\n  String? channel;\n  String? user;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_198();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_199",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_199 {\n  \"im_close\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_202",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_202 {\n  AnonymousUnderscoreSchemaUnderscore_203? type;\n  AnonymousUnderscoreSchemaUnderscore_204? channel;\n  String? user;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_202();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_203",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_203 {\n  \"im_created\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_204",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_204 {\n  String? id;\n  String? name;\n  double? created;\n  String? creator;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_204();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_210",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_210 {\n  AnonymousUnderscoreSchemaUnderscore_211? type;\n  String? channel;\n  String? ts;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_210();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_211",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_211 {\n  \"im_marked\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_214",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_214 {\n  AnonymousUnderscoreSchemaUnderscore_215? type;\n  String? channel;\n  String? user;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_214();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_215",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_215 {\n  \"im_open\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_218",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_218 {\n  AnonymousUnderscoreSchemaUnderscore_219? type;\n  String? presence;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_218();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_219",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_219 {\n  \"manual_presence_change\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_221",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_221 {\n  AnonymousUnderscoreSchemaUnderscore_222? type;\n  String? user;\n  String? channel;\n  AnonymousUnderscoreSchemaUnderscore_225? channelType;\n  String? team;\n  String? inviter;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_221();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_222",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_222 {\n  \"member_joined_channel\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_225",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_225 {\n  \"C\", \"G\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_228",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_228 {\n  AnonymousUnderscoreSchemaUnderscore_229? type;\n  String? user;\n  String? channel;\n  String? text;\n  String? ts;\n  List<Attachment>? attachments;\n  AnonymousUnderscoreSchemaUnderscore_254? edited;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_228();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_229",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_229 {\n  \"message\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Attachment",
+      "result": "class Attachment {\n  String? fallback;\n  String? color;\n  String? pretext;\n  String? authorName;\n  String? authorLink;\n  String? authorIcon;\n  String? title;\n  String? titleLink;\n  String? text;\n  List<AnonymousUnderscoreSchemaUnderscore_245>? fields;\n  String? imageUrl;\n  String? thumbUrl;\n  String? footer;\n  String? footerIcon;\n  double? ts;\n  Map<String, Object>? additionalProperties;\n\n  Attachment();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_245",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_245 {\n  String? title;\n  String? value;\n  bool? short;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_245();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_254",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_254 {\n  String? user;\n  String? ts;\n  Map<String, Object>? additionalProperties;\n\n  AnonymousUnderscoreSchemaUnderscore_254();\n}",
+      "dependencies": []
+    }
+  ]
+}

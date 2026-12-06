@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example slack-rtm -> dart (default options)",
+  "generator": "dart",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/slack-rtm.yml"
+}

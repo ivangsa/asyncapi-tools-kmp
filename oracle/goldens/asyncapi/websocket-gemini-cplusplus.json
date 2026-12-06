@@ -1,0 +1,54 @@
+{
+  "case": "asyncapi/websocket-gemini-cplusplus.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "heartbeat",
+      "result": "struct heartbeat {\n  std::string type;\n  int socket_sequence;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <any>",
+        "#include <map>",
+        "#include <optional>"
+      ]
+    },
+    {
+      "modelName": "update",
+      "result": "struct update {\n  std::string type;\n  std::string event_id;\n  std::vector<AsyncapiModels::anonymous_schema_5> events;\n  std::string timestamp;\n  std::string timestampms;\n  int socket_sequence;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <vector>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_5",
+      "result": "struct anonymous_schema_5 {\n  std::optional<AsyncapiModels::anonymous_schema_6> type;\n  std::optional<double> price;\n  std::optional<AsyncapiModels::anonymous_schema_8> side;\n  std::optional<AsyncapiModels::anonymous_schema_9> reason;\n  std::optional<double> remaining;\n  std::optional<double> delta;\n};",
+      "dependencies": [
+        "#include <optional>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_6",
+      "result": "enum class anonymous_schema_6 {\n  trade, change, auction_comma_space_block_trade\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_8",
+      "result": "enum class anonymous_schema_8 {\n  bid, side\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_9",
+      "result": "enum class anonymous_schema_9 {\n  place, trade, cancel, initial\n};",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/simple-javascript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_1",
+      "result": "class AnonymousSchema_1 {\n  displayName;\n  email;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('displayName')) {\n      this.displayName = input.displayName;\n    }\n    if (input.hasOwnProperty('email')) {\n      this.email = input.email;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get displayName() { return this.displayName; }\n  set displayName(displayName) { this.displayName = displayName; }\n\n  get email() { return this.email; }\n  set email(email) { this.email = email; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example streetlights-mqtt -> csharp (default options)",
+  "generator": "csharp",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/streetlights-mqtt.yml"
+}

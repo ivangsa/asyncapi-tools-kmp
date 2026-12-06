@@ -1,0 +1,11 @@
+{
+  "case": "examples/generate-csharp-models.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "public partial class Root\n{\n  private string? email;\n  private System.DateTimeOffset? today;\n  private System.TimeSpan? duration;\n  private System.Guid? userId;\n\n  public string? Email \n  {\n    get { return email; }\n    set { this.email = value; }\n  }\n\n  public System.DateTimeOffset? Today \n  {\n    get { return today; }\n    set { this.today = value; }\n  }\n\n  public System.TimeSpan? Duration \n  {\n    get { return duration; }\n    set { this.duration = value; }\n  }\n\n  public System.Guid? UserId \n  {\n    get { return userId; }\n    set { this.userId = value; }\n  }\n}",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "case": "examples/csharp-change-collection-type.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "public partial class Root\n{\n  private IEnumerable<string>? email;\n\n  public IEnumerable<string>? Email \n  {\n    get { return email; }\n    set { this.email = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    }
+  ]
+}

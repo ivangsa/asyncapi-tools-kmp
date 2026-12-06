@@ -1,0 +1,20 @@
+{
+  "description": "Upstream example generate-all-models-within-the-same-file; upstream uses JavaFileGenerator.generate (same in-memory output)",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "string",
+        "enum": [
+          "example1@test.com",
+          "example2@test.com"
+        ]
+      }
+    }
+  }
+}

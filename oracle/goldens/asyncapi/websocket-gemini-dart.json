@@ -1,0 +1,41 @@
+{
+  "case": "asyncapi/websocket-gemini-dart.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "class Heartbeat {\n  String? type;\n  int? socketSequence;\n  Map<String, Object>? additionalProperties;\n\n  Heartbeat();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Update",
+      "result": "class Update {\n  String? type;\n  String? eventId;\n  List<AnonymousUnderscoreSchemaUnderscore_5>? events;\n  String? timestamp;\n  String? timestampms;\n  int? socketSequence;\n  Map<String, Object>? additionalProperties;\n\n  Update();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_5",
+      "result": "class AnonymousUnderscoreSchemaUnderscore_5 {\n  AnonymousUnderscoreSchemaUnderscore_6? type;\n  double? price;\n  AnonymousUnderscoreSchemaUnderscore_8? side;\n  AnonymousUnderscoreSchemaUnderscore_9? reason;\n  double? remaining;\n  double? delta;\n\n  AnonymousUnderscoreSchemaUnderscore_5();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_6",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_6 {\n  \"trade\", \"change\", \"auction, block_trade\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_8",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_8 {\n  \"bid\", \"side\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_9",
+      "result": "enum AnonymousUnderscoreSchemaUnderscore_9 {\n  \"place\", \"trade\", \"cancel\", \"initial\"\n}",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/application-headers-kotlin.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "LightMeasuredPayload",
+      "result": "data class LightMeasuredPayload(\n    val lumens: Int? = null,\n    val sentAt: java.time.OffsetDateTime? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    }
+  ]
+}

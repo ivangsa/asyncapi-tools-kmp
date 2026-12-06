@@ -1,0 +1,11 @@
+{
+  "case": "examples/json-schema-additional-properties-representation.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "class Root {\n  private _email?: string;\n  private _extensions?: Map<string, any>;\n\n  constructor(input: {\n    email?: string,\n    extensions?: Map<string, any>,\n  }) {\n    this._email = input.email;\n    this._extensions = input.extensions;\n  }\n\n  get email(): string | undefined { return this._email; }\n  set email(email: string | undefined) { this._email = email; }\n\n  get extensions(): Map<string, any> | undefined { return this._extensions; }\n  set extensions(extensions: Map<string, any> | undefined) { this._extensions = extensions; }\n}",
+      "dependencies": []
+    }
+  ]
+}

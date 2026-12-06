@@ -1,0 +1,26 @@
+{
+  "case": "asyncapi/social-media-backend-java.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "CommentLikedPayload",
+      "result": "public class CommentLikedPayload {\n  private String commentId;\n\n  public String getCommentId() { return this.commentId; }\n  public void setCommentId(String commentId) { this.commentId = commentId; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LikeCommentPayload",
+      "result": "public class LikeCommentPayload {\n  private String commentId;\n  private String likedBy;\n\n  public String getCommentId() { return this.commentId; }\n  public void setCommentId(String commentId) { this.commentId = commentId; }\n\n  public String getLikedBy() { return this.likedBy; }\n  public void setLikedBy(String likedBy) { this.likedBy = likedBy; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "CommentChangedPayload",
+      "result": "public class CommentChangedPayload {\n  private String commentId;\n  private Integer likeCount;\n\n  public String getCommentId() { return this.commentId; }\n  public void setCommentId(String commentId) { this.commentId = commentId; }\n\n  public Integer getLikeCount() { return this.likeCount; }\n  public void setLikeCount(Integer likeCount) { this.likeCount = likeCount; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "UpdateCommentLikesPayload",
+      "result": "public class UpdateCommentLikesPayload {\n  private String commentId;\n  private Integer likeCount;\n\n  public String getCommentId() { return this.commentId; }\n  public void setCommentId(String commentId) { this.commentId = commentId; }\n\n  public Integer getLikeCount() { return this.likeCount; }\n  public void setLikeCount(Integer likeCount) { this.likeCount = likeCount; }\n}",
+      "dependencies": []
+    }
+  ]
+}

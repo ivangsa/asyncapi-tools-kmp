@@ -1,0 +1,22 @@
+{
+  "description": "Upstream example json-schema-additional-properties-representation",
+  "generator": "typescript",
+  "generatorOptions": {
+    "processorOptions": {
+      "jsonSchema": {
+        "propertyNameForAdditionalProperties": "extensions"
+      }
+    }
+  },
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "email": {
+        "type": "string"
+      }
+    }
+  }
+}

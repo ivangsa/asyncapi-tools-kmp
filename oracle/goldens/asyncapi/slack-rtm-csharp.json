@@ -1,0 +1,744 @@
+{
+  "case": "asyncapi/slack-rtm-csharp.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_1",
+      "result": "public partial class AnonymousSchema_1\n{\n  private double? id;\n  private AnonymousSchema_3? type;\n  private string? channel;\n  private string? text;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public double? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public AnonymousSchema_3? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public string? Text \n  {\n    get { return text; }\n    set { this.text = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_3",
+      "result": "public enum AnonymousSchema_3\n{\n  MESSAGE\n}\n\npublic static class AnonymousSchema_3Extensions\n{\n  public static string? GetValue(this AnonymousSchema_3 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_3.MESSAGE: return \"message\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_3? ToAnonymousSchema_3(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"message\": return AnonymousSchema_3.MESSAGE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_6",
+      "result": "public partial class AnonymousSchema_6\n{\n  private AnonymousSchema_7? type;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_7? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_7",
+      "result": "public enum AnonymousSchema_7\n{\n  HELLO\n}\n\npublic static class AnonymousSchema_7Extensions\n{\n  public static string? GetValue(this AnonymousSchema_7 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_7.HELLO: return \"hello\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_7? ToAnonymousSchema_7(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"hello\": return AnonymousSchema_7.HELLO;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "public partial class AnonymousSchema_8\n{\n  private AnonymousSchema_9? type;\n  private AnonymousSchema_10? error;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_9? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public AnonymousSchema_10? Error \n  {\n    get { return error; }\n    set { this.error = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_9",
+      "result": "public enum AnonymousSchema_9\n{\n  ERROR\n}\n\npublic static class AnonymousSchema_9Extensions\n{\n  public static string? GetValue(this AnonymousSchema_9 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_9.ERROR: return \"error\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_9? ToAnonymousSchema_9(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"error\": return AnonymousSchema_9.ERROR;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_10",
+      "result": "public partial class AnonymousSchema_10\n{\n  private double? code;\n  private string? msg;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public double? Code \n  {\n    get { return code; }\n    set { this.code = value; }\n  }\n\n  public string? Msg \n  {\n    get { return msg; }\n    set { this.msg = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_13",
+      "result": "public partial class AnonymousSchema_13\n{\n  private AnonymousSchema_14? type;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_14? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_14",
+      "result": "public enum AnonymousSchema_14\n{\n  ACCOUNTS_CHANGED\n}\n\npublic static class AnonymousSchema_14Extensions\n{\n  public static string? GetValue(this AnonymousSchema_14 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_14.ACCOUNTS_CHANGED: return \"accounts_changed\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_14? ToAnonymousSchema_14(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"accounts_changed\": return AnonymousSchema_14.ACCOUNTS_CHANGED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "public partial class AnonymousSchema_15\n{\n  private AnonymousSchema_16? type;\n  private AnonymousSchema_17? bot;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_16? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public AnonymousSchema_17? Bot \n  {\n    get { return bot; }\n    set { this.bot = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_16",
+      "result": "public enum AnonymousSchema_16\n{\n  BOT_ADDED\n}\n\npublic static class AnonymousSchema_16Extensions\n{\n  public static string? GetValue(this AnonymousSchema_16 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_16.BOT_ADDED: return \"bot_added\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_16? ToAnonymousSchema_16(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"bot_added\": return AnonymousSchema_16.BOT_ADDED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_17",
+      "result": "public partial class AnonymousSchema_17\n{\n  private string? id;\n  private string? appId;\n  private string? name;\n  private Dictionary<string, string>? icons;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public string? AppId \n  {\n    get { return appId; }\n    set { this.appId = value; }\n  }\n\n  public string? Name \n  {\n    get { return name; }\n    set { this.name = value; }\n  }\n\n  public Dictionary<string, string>? Icons \n  {\n    get { return icons; }\n    set { this.icons = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_23",
+      "result": "public partial class AnonymousSchema_23\n{\n  private AnonymousSchema_24? type;\n  private AnonymousSchema_25? bot;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_24? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public AnonymousSchema_25? Bot \n  {\n    get { return bot; }\n    set { this.bot = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_24",
+      "result": "public enum AnonymousSchema_24\n{\n  BOT_ADDED\n}\n\npublic static class AnonymousSchema_24Extensions\n{\n  public static string? GetValue(this AnonymousSchema_24 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_24.BOT_ADDED: return \"bot_added\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_24? ToAnonymousSchema_24(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"bot_added\": return AnonymousSchema_24.BOT_ADDED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_25",
+      "result": "public partial class AnonymousSchema_25\n{\n  private string? id;\n  private string? appId;\n  private string? name;\n  private Dictionary<string, string>? icons;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public string? AppId \n  {\n    get { return appId; }\n    set { this.appId = value; }\n  }\n\n  public string? Name \n  {\n    get { return name; }\n    set { this.name = value; }\n  }\n\n  public Dictionary<string, string>? Icons \n  {\n    get { return icons; }\n    set { this.icons = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_31",
+      "result": "public partial class AnonymousSchema_31\n{\n  private AnonymousSchema_32? type;\n  private string? channel;\n  private string? user;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_32? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public string? User \n  {\n    get { return user; }\n    set { this.user = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_32",
+      "result": "public enum AnonymousSchema_32\n{\n  CHANNEL_ARCHIVE\n}\n\npublic static class AnonymousSchema_32Extensions\n{\n  public static string? GetValue(this AnonymousSchema_32 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_32.CHANNEL_ARCHIVE: return \"channel_archive\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_32? ToAnonymousSchema_32(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"channel_archive\": return AnonymousSchema_32.CHANNEL_ARCHIVE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_35",
+      "result": "public partial class AnonymousSchema_35\n{\n  private AnonymousSchema_36? type;\n  private AnonymousSchema_37? channel;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_36? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public AnonymousSchema_37? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_36",
+      "result": "public enum AnonymousSchema_36\n{\n  CHANNEL_CREATED\n}\n\npublic static class AnonymousSchema_36Extensions\n{\n  public static string? GetValue(this AnonymousSchema_36 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_36.CHANNEL_CREATED: return \"channel_created\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_36? ToAnonymousSchema_36(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"channel_created\": return AnonymousSchema_36.CHANNEL_CREATED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_37",
+      "result": "public partial class AnonymousSchema_37\n{\n  private string? id;\n  private string? name;\n  private double? created;\n  private string? creator;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public string? Name \n  {\n    get { return name; }\n    set { this.name = value; }\n  }\n\n  public double? Created \n  {\n    get { return created; }\n    set { this.created = value; }\n  }\n\n  public string? Creator \n  {\n    get { return creator; }\n    set { this.creator = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_42",
+      "result": "public partial class AnonymousSchema_42\n{\n  private AnonymousSchema_43? type;\n  private string? channel;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_43? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_43",
+      "result": "public enum AnonymousSchema_43\n{\n  CHANNEL_DELETED\n}\n\npublic static class AnonymousSchema_43Extensions\n{\n  public static string? GetValue(this AnonymousSchema_43 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_43.CHANNEL_DELETED: return \"channel_deleted\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_43? ToAnonymousSchema_43(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"channel_deleted\": return AnonymousSchema_43.CHANNEL_DELETED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_45",
+      "result": "public partial class AnonymousSchema_45\n{\n  private AnonymousSchema_46? type;\n  private string? latest;\n  private string? ts;\n  private string? eventTs;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_46? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Latest \n  {\n    get { return latest; }\n    set { this.latest = value; }\n  }\n\n  public string? Ts \n  {\n    get { return ts; }\n    set { this.ts = value; }\n  }\n\n  public string? EventTs \n  {\n    get { return eventTs; }\n    set { this.eventTs = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_46",
+      "result": "public enum AnonymousSchema_46\n{\n  CHANNEL_HISTORY_CHANGED\n}\n\npublic static class AnonymousSchema_46Extensions\n{\n  public static string? GetValue(this AnonymousSchema_46 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_46.CHANNEL_HISTORY_CHANGED: return \"channel_history_changed\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_46? ToAnonymousSchema_46(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"channel_history_changed\": return AnonymousSchema_46.CHANNEL_HISTORY_CHANGED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_50",
+      "result": "public partial class AnonymousSchema_50\n{\n  private AnonymousSchema_51? type;\n  private AnonymousSchema_52? channel;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_51? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public AnonymousSchema_52? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_51",
+      "result": "public enum AnonymousSchema_51\n{\n  CHANNEL_JOINED\n}\n\npublic static class AnonymousSchema_51Extensions\n{\n  public static string? GetValue(this AnonymousSchema_51 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_51.CHANNEL_JOINED: return \"channel_joined\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_51? ToAnonymousSchema_51(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"channel_joined\": return AnonymousSchema_51.CHANNEL_JOINED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_52",
+      "result": "public partial class AnonymousSchema_52\n{\n  private string? id;\n  private string? name;\n  private double? created;\n  private string? creator;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public string? Name \n  {\n    get { return name; }\n    set { this.name = value; }\n  }\n\n  public double? Created \n  {\n    get { return created; }\n    set { this.created = value; }\n  }\n\n  public string? Creator \n  {\n    get { return creator; }\n    set { this.creator = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_57",
+      "result": "public partial class AnonymousSchema_57\n{\n  private AnonymousSchema_58? type;\n  private string? channel;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_58? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_58",
+      "result": "public enum AnonymousSchema_58\n{\n  CHANNEL_LEFT\n}\n\npublic static class AnonymousSchema_58Extensions\n{\n  public static string? GetValue(this AnonymousSchema_58 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_58.CHANNEL_LEFT: return \"channel_left\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_58? ToAnonymousSchema_58(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"channel_left\": return AnonymousSchema_58.CHANNEL_LEFT;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_60",
+      "result": "public partial class AnonymousSchema_60\n{\n  private AnonymousSchema_61? type;\n  private string? channel;\n  private string? ts;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_61? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public string? Ts \n  {\n    get { return ts; }\n    set { this.ts = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_61",
+      "result": "public enum AnonymousSchema_61\n{\n  CHANNEL_MARKED\n}\n\npublic static class AnonymousSchema_61Extensions\n{\n  public static string? GetValue(this AnonymousSchema_61 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_61.CHANNEL_MARKED: return \"channel_marked\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_61? ToAnonymousSchema_61(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"channel_marked\": return AnonymousSchema_61.CHANNEL_MARKED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_64",
+      "result": "public partial class AnonymousSchema_64\n{\n  private AnonymousSchema_65? type;\n  private AnonymousSchema_66? channel;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_65? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public AnonymousSchema_66? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_65",
+      "result": "public enum AnonymousSchema_65\n{\n  CHANNEL_RENAME\n}\n\npublic static class AnonymousSchema_65Extensions\n{\n  public static string? GetValue(this AnonymousSchema_65 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_65.CHANNEL_RENAME: return \"channel_rename\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_65? ToAnonymousSchema_65(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"channel_rename\": return AnonymousSchema_65.CHANNEL_RENAME;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_66",
+      "result": "public partial class AnonymousSchema_66\n{\n  private string? id;\n  private string? name;\n  private double? created;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public string? Name \n  {\n    get { return name; }\n    set { this.name = value; }\n  }\n\n  public double? Created \n  {\n    get { return created; }\n    set { this.created = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_70",
+      "result": "public partial class AnonymousSchema_70\n{\n  private AnonymousSchema_71? type;\n  private string? channel;\n  private string? user;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_71? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public string? User \n  {\n    get { return user; }\n    set { this.user = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_71",
+      "result": "public enum AnonymousSchema_71\n{\n  CHANNEL_UNARCHIVE\n}\n\npublic static class AnonymousSchema_71Extensions\n{\n  public static string? GetValue(this AnonymousSchema_71 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_71.CHANNEL_UNARCHIVE: return \"channel_unarchive\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_71? ToAnonymousSchema_71(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"channel_unarchive\": return AnonymousSchema_71.CHANNEL_UNARCHIVE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_74",
+      "result": "public partial class AnonymousSchema_74\n{\n  private AnonymousSchema_75? type;\n  private string? eventTs;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_75? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? EventTs \n  {\n    get { return eventTs; }\n    set { this.eventTs = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_75",
+      "result": "public enum AnonymousSchema_75\n{\n  COMMANDS_CHANGED\n}\n\npublic static class AnonymousSchema_75Extensions\n{\n  public static string? GetValue(this AnonymousSchema_75 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_75.COMMANDS_CHANGED: return \"commands_changed\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_75? ToAnonymousSchema_75(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"commands_changed\": return AnonymousSchema_75.COMMANDS_CHANGED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_77",
+      "result": "public partial class AnonymousSchema_77\n{\n  private AnonymousSchema_78? type;\n  private string? user;\n  private AnonymousSchema_80? dndStatus;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_78? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? User \n  {\n    get { return user; }\n    set { this.user = value; }\n  }\n\n  public AnonymousSchema_80? DndStatus \n  {\n    get { return dndStatus; }\n    set { this.dndStatus = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_78",
+      "result": "public enum AnonymousSchema_78\n{\n  DND_UPDATED\n}\n\npublic static class AnonymousSchema_78Extensions\n{\n  public static string? GetValue(this AnonymousSchema_78 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_78.DND_UPDATED: return \"dnd_updated\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_78? ToAnonymousSchema_78(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"dnd_updated\": return AnonymousSchema_78.DND_UPDATED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_80",
+      "result": "public partial class AnonymousSchema_80\n{\n  private bool? dndEnabled;\n  private double? nextDndStartTs;\n  private double? nextDndEndTs;\n  private bool? snoozeEnabled;\n  private double? snoozeEndtime;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public bool? DndEnabled \n  {\n    get { return dndEnabled; }\n    set { this.dndEnabled = value; }\n  }\n\n  public double? NextDndStartTs \n  {\n    get { return nextDndStartTs; }\n    set { this.nextDndStartTs = value; }\n  }\n\n  public double? NextDndEndTs \n  {\n    get { return nextDndEndTs; }\n    set { this.nextDndEndTs = value; }\n  }\n\n  public bool? SnoozeEnabled \n  {\n    get { return snoozeEnabled; }\n    set { this.snoozeEnabled = value; }\n  }\n\n  public double? SnoozeEndtime \n  {\n    get { return snoozeEndtime; }\n    set { this.snoozeEndtime = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_86",
+      "result": "public partial class AnonymousSchema_86\n{\n  private AnonymousSchema_87? type;\n  private string? user;\n  private AnonymousSchema_89? dndStatus;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_87? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? User \n  {\n    get { return user; }\n    set { this.user = value; }\n  }\n\n  public AnonymousSchema_89? DndStatus \n  {\n    get { return dndStatus; }\n    set { this.dndStatus = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_87",
+      "result": "public enum AnonymousSchema_87\n{\n  DND_UPDATED_USER\n}\n\npublic static class AnonymousSchema_87Extensions\n{\n  public static string? GetValue(this AnonymousSchema_87 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_87.DND_UPDATED_USER: return \"dnd_updated_user\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_87? ToAnonymousSchema_87(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"dnd_updated_user\": return AnonymousSchema_87.DND_UPDATED_USER;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_89",
+      "result": "public partial class AnonymousSchema_89\n{\n  private bool? dndEnabled;\n  private double? nextDndStartTs;\n  private double? nextDndEndTs;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public bool? DndEnabled \n  {\n    get { return dndEnabled; }\n    set { this.dndEnabled = value; }\n  }\n\n  public double? NextDndStartTs \n  {\n    get { return nextDndStartTs; }\n    set { this.nextDndStartTs = value; }\n  }\n\n  public double? NextDndEndTs \n  {\n    get { return nextDndEndTs; }\n    set { this.nextDndEndTs = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_93",
+      "result": "public partial class AnonymousSchema_93\n{\n  private AnonymousSchema_94? type;\n  private string? emailDomain;\n  private string? eventTs;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_94? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? EmailDomain \n  {\n    get { return emailDomain; }\n    set { this.emailDomain = value; }\n  }\n\n  public string? EventTs \n  {\n    get { return eventTs; }\n    set { this.eventTs = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_94",
+      "result": "public enum AnonymousSchema_94\n{\n  EMAIL_DOMAIN_CHANGED\n}\n\npublic static class AnonymousSchema_94Extensions\n{\n  public static string? GetValue(this AnonymousSchema_94 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_94.EMAIL_DOMAIN_CHANGED: return \"email_domain_changed\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_94? ToAnonymousSchema_94(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"email_domain_changed\": return AnonymousSchema_94.EMAIL_DOMAIN_CHANGED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_97",
+      "result": "public partial class AnonymousSchema_97\n{\n  private AnonymousSchema_98? type;\n  private AnonymousSchema_99? subtype;\n  private string[]? names;\n  private string? eventTs;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_98? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public AnonymousSchema_99? Subtype \n  {\n    get { return subtype; }\n    set { this.subtype = value; }\n  }\n\n  public string[]? Names \n  {\n    get { return names; }\n    set { this.names = value; }\n  }\n\n  public string? EventTs \n  {\n    get { return eventTs; }\n    set { this.eventTs = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_98",
+      "result": "public enum AnonymousSchema_98\n{\n  EMOJI_CHANGED\n}\n\npublic static class AnonymousSchema_98Extensions\n{\n  public static string? GetValue(this AnonymousSchema_98 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_98.EMOJI_CHANGED: return \"emoji_changed\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_98? ToAnonymousSchema_98(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"emoji_changed\": return AnonymousSchema_98.EMOJI_CHANGED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_99",
+      "result": "public enum AnonymousSchema_99\n{\n  REMOVE\n}\n\npublic static class AnonymousSchema_99Extensions\n{\n  public static string? GetValue(this AnonymousSchema_99 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_99.REMOVE: return \"remove\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_99? ToAnonymousSchema_99(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"remove\": return AnonymousSchema_99.REMOVE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_103",
+      "result": "public partial class AnonymousSchema_103\n{\n  private AnonymousSchema_104? type;\n  private AnonymousSchema_105? subtype;\n  private string? name;\n  private string? value;\n  private string? eventTs;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_104? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public AnonymousSchema_105? Subtype \n  {\n    get { return subtype; }\n    set { this.subtype = value; }\n  }\n\n  public string? Name \n  {\n    get { return name; }\n    set { this.name = value; }\n  }\n\n  public string? Value \n  {\n    get { return value; }\n    set { this.value = value; }\n  }\n\n  public string? EventTs \n  {\n    get { return eventTs; }\n    set { this.eventTs = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_104",
+      "result": "public enum AnonymousSchema_104\n{\n  EMOJI_CHANGED\n}\n\npublic static class AnonymousSchema_104Extensions\n{\n  public static string? GetValue(this AnonymousSchema_104 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_104.EMOJI_CHANGED: return \"emoji_changed\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_104? ToAnonymousSchema_104(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"emoji_changed\": return AnonymousSchema_104.EMOJI_CHANGED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_105",
+      "result": "public enum AnonymousSchema_105\n{\n  ADD\n}\n\npublic static class AnonymousSchema_105Extensions\n{\n  public static string? GetValue(this AnonymousSchema_105 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_105.ADD: return \"add\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_105? ToAnonymousSchema_105(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"add\": return AnonymousSchema_105.ADD;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_109",
+      "result": "public partial class AnonymousSchema_109\n{\n  private AnonymousSchema_110? type;\n  private string? fileId;\n  private AnonymousSchema_112? file;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_110? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? FileId \n  {\n    get { return fileId; }\n    set { this.fileId = value; }\n  }\n\n  public AnonymousSchema_112? File \n  {\n    get { return file; }\n    set { this.file = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_110",
+      "result": "public enum AnonymousSchema_110\n{\n  FILE_CHANGE\n}\n\npublic static class AnonymousSchema_110Extensions\n{\n  public static string? GetValue(this AnonymousSchema_110 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_110.FILE_CHANGE: return \"file_change\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_110? ToAnonymousSchema_110(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"file_change\": return AnonymousSchema_110.FILE_CHANGE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_112",
+      "result": "public partial class AnonymousSchema_112\n{\n  private string? id;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_114",
+      "result": "public partial class AnonymousSchema_114\n{\n  private AnonymousSchema_115? type;\n  private dynamic? comment;\n  private string? fileId;\n  private AnonymousSchema_118? file;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_115? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public dynamic? Comment \n  {\n    get { return comment; }\n    set { this.comment = value; }\n  }\n\n  public string? FileId \n  {\n    get { return fileId; }\n    set { this.fileId = value; }\n  }\n\n  public AnonymousSchema_118? File \n  {\n    get { return file; }\n    set { this.file = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_115",
+      "result": "public enum AnonymousSchema_115\n{\n  FILE_COMMENT_ADDED\n}\n\npublic static class AnonymousSchema_115Extensions\n{\n  public static string? GetValue(this AnonymousSchema_115 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_115.FILE_COMMENT_ADDED: return \"file_comment_added\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_115? ToAnonymousSchema_115(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"file_comment_added\": return AnonymousSchema_115.FILE_COMMENT_ADDED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_118",
+      "result": "public partial class AnonymousSchema_118\n{\n  private string? id;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_120",
+      "result": "public partial class AnonymousSchema_120\n{\n  private AnonymousSchema_121? type;\n  private string? comment;\n  private string? fileId;\n  private AnonymousSchema_124? file;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_121? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Comment \n  {\n    get { return comment; }\n    set { this.comment = value; }\n  }\n\n  public string? FileId \n  {\n    get { return fileId; }\n    set { this.fileId = value; }\n  }\n\n  public AnonymousSchema_124? File \n  {\n    get { return file; }\n    set { this.file = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_121",
+      "result": "public enum AnonymousSchema_121\n{\n  FILE_COMMENT_DELETED\n}\n\npublic static class AnonymousSchema_121Extensions\n{\n  public static string? GetValue(this AnonymousSchema_121 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_121.FILE_COMMENT_DELETED: return \"file_comment_deleted\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_121? ToAnonymousSchema_121(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"file_comment_deleted\": return AnonymousSchema_121.FILE_COMMENT_DELETED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_124",
+      "result": "public partial class AnonymousSchema_124\n{\n  private string? id;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_126",
+      "result": "public partial class AnonymousSchema_126\n{\n  private AnonymousSchema_127? type;\n  private dynamic? comment;\n  private string? fileId;\n  private AnonymousSchema_130? file;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_127? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public dynamic? Comment \n  {\n    get { return comment; }\n    set { this.comment = value; }\n  }\n\n  public string? FileId \n  {\n    get { return fileId; }\n    set { this.fileId = value; }\n  }\n\n  public AnonymousSchema_130? File \n  {\n    get { return file; }\n    set { this.file = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_127",
+      "result": "public enum AnonymousSchema_127\n{\n  FILE_COMMENT_EDITED\n}\n\npublic static class AnonymousSchema_127Extensions\n{\n  public static string? GetValue(this AnonymousSchema_127 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_127.FILE_COMMENT_EDITED: return \"file_comment_edited\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_127? ToAnonymousSchema_127(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"file_comment_edited\": return AnonymousSchema_127.FILE_COMMENT_EDITED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_130",
+      "result": "public partial class AnonymousSchema_130\n{\n  private string? id;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_132",
+      "result": "public partial class AnonymousSchema_132\n{\n  private AnonymousSchema_133? type;\n  private string? fileId;\n  private AnonymousSchema_135? file;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_133? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? FileId \n  {\n    get { return fileId; }\n    set { this.fileId = value; }\n  }\n\n  public AnonymousSchema_135? File \n  {\n    get { return file; }\n    set { this.file = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_133",
+      "result": "public enum AnonymousSchema_133\n{\n  FILE_CREATED\n}\n\npublic static class AnonymousSchema_133Extensions\n{\n  public static string? GetValue(this AnonymousSchema_133 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_133.FILE_CREATED: return \"file_created\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_133? ToAnonymousSchema_133(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"file_created\": return AnonymousSchema_133.FILE_CREATED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_135",
+      "result": "public partial class AnonymousSchema_135\n{\n  private string? id;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_137",
+      "result": "public partial class AnonymousSchema_137\n{\n  private AnonymousSchema_138? type;\n  private string? fileId;\n  private string? eventTs;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_138? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? FileId \n  {\n    get { return fileId; }\n    set { this.fileId = value; }\n  }\n\n  public string? EventTs \n  {\n    get { return eventTs; }\n    set { this.eventTs = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_138",
+      "result": "public enum AnonymousSchema_138\n{\n  FILE_DELETED\n}\n\npublic static class AnonymousSchema_138Extensions\n{\n  public static string? GetValue(this AnonymousSchema_138 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_138.FILE_DELETED: return \"file_deleted\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_138? ToAnonymousSchema_138(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"file_deleted\": return AnonymousSchema_138.FILE_DELETED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_141",
+      "result": "public partial class AnonymousSchema_141\n{\n  private AnonymousSchema_142? type;\n  private string? fileId;\n  private AnonymousSchema_144? file;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_142? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? FileId \n  {\n    get { return fileId; }\n    set { this.fileId = value; }\n  }\n\n  public AnonymousSchema_144? File \n  {\n    get { return file; }\n    set { this.file = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_142",
+      "result": "public enum AnonymousSchema_142\n{\n  FILE_PUBLIC\n}\n\npublic static class AnonymousSchema_142Extensions\n{\n  public static string? GetValue(this AnonymousSchema_142 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_142.FILE_PUBLIC: return \"file_public\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_142? ToAnonymousSchema_142(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"file_public\": return AnonymousSchema_142.FILE_PUBLIC;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_144",
+      "result": "public partial class AnonymousSchema_144\n{\n  private string? id;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_146",
+      "result": "public partial class AnonymousSchema_146\n{\n  private AnonymousSchema_147? type;\n  private string? fileId;\n  private AnonymousSchema_149? file;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_147? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? FileId \n  {\n    get { return fileId; }\n    set { this.fileId = value; }\n  }\n\n  public AnonymousSchema_149? File \n  {\n    get { return file; }\n    set { this.file = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_147",
+      "result": "public enum AnonymousSchema_147\n{\n  FILE_SHARED\n}\n\npublic static class AnonymousSchema_147Extensions\n{\n  public static string? GetValue(this AnonymousSchema_147 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_147.FILE_SHARED: return \"file_shared\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_147? ToAnonymousSchema_147(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"file_shared\": return AnonymousSchema_147.FILE_SHARED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_149",
+      "result": "public partial class AnonymousSchema_149\n{\n  private string? id;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_151",
+      "result": "public partial class AnonymousSchema_151\n{\n  private AnonymousSchema_152? type;\n  private string? fileId;\n  private AnonymousSchema_154? file;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_152? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? FileId \n  {\n    get { return fileId; }\n    set { this.fileId = value; }\n  }\n\n  public AnonymousSchema_154? File \n  {\n    get { return file; }\n    set { this.file = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_152",
+      "result": "public enum AnonymousSchema_152\n{\n  FILE_UNSHARED\n}\n\npublic static class AnonymousSchema_152Extensions\n{\n  public static string? GetValue(this AnonymousSchema_152 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_152.FILE_UNSHARED: return \"file_unshared\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_152? ToAnonymousSchema_152(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"file_unshared\": return AnonymousSchema_152.FILE_UNSHARED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_154",
+      "result": "public partial class AnonymousSchema_154\n{\n  private string? id;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_156",
+      "result": "public partial class AnonymousSchema_156\n{\n  private AnonymousSchema_157? type;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_157? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_157",
+      "result": "public enum AnonymousSchema_157\n{\n  GOODBYE\n}\n\npublic static class AnonymousSchema_157Extensions\n{\n  public static string? GetValue(this AnonymousSchema_157 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_157.GOODBYE: return \"goodbye\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_157? ToAnonymousSchema_157(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"goodbye\": return AnonymousSchema_157.GOODBYE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_158",
+      "result": "public partial class AnonymousSchema_158\n{\n  private AnonymousSchema_159? type;\n  private string? channel;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_159? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_159",
+      "result": "public enum AnonymousSchema_159\n{\n  GROUP_ARCHIVE\n}\n\npublic static class AnonymousSchema_159Extensions\n{\n  public static string? GetValue(this AnonymousSchema_159 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_159.GROUP_ARCHIVE: return \"group_archive\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_159? ToAnonymousSchema_159(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"group_archive\": return AnonymousSchema_159.GROUP_ARCHIVE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_161",
+      "result": "public partial class AnonymousSchema_161\n{\n  private AnonymousSchema_162? type;\n  private string? user;\n  private string? channel;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_162? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? User \n  {\n    get { return user; }\n    set { this.user = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_162",
+      "result": "public enum AnonymousSchema_162\n{\n  GROUP_CLOSE\n}\n\npublic static class AnonymousSchema_162Extensions\n{\n  public static string? GetValue(this AnonymousSchema_162 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_162.GROUP_CLOSE: return \"group_close\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_162? ToAnonymousSchema_162(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"group_close\": return AnonymousSchema_162.GROUP_CLOSE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_165",
+      "result": "public partial class AnonymousSchema_165\n{\n  private AnonymousSchema_166? type;\n  private string? latest;\n  private string? ts;\n  private string? eventTs;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_166? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Latest \n  {\n    get { return latest; }\n    set { this.latest = value; }\n  }\n\n  public string? Ts \n  {\n    get { return ts; }\n    set { this.ts = value; }\n  }\n\n  public string? EventTs \n  {\n    get { return eventTs; }\n    set { this.eventTs = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_166",
+      "result": "public enum AnonymousSchema_166\n{\n  GROUP_HISTORY_CHANGED\n}\n\npublic static class AnonymousSchema_166Extensions\n{\n  public static string? GetValue(this AnonymousSchema_166 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_166.GROUP_HISTORY_CHANGED: return \"group_history_changed\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_166? ToAnonymousSchema_166(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"group_history_changed\": return AnonymousSchema_166.GROUP_HISTORY_CHANGED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_170",
+      "result": "public partial class AnonymousSchema_170\n{\n  private AnonymousSchema_171? type;\n  private AnonymousSchema_172? channel;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_171? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public AnonymousSchema_172? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_171",
+      "result": "public enum AnonymousSchema_171\n{\n  GROUP_JOINED\n}\n\npublic static class AnonymousSchema_171Extensions\n{\n  public static string? GetValue(this AnonymousSchema_171 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_171.GROUP_JOINED: return \"group_joined\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_171? ToAnonymousSchema_171(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"group_joined\": return AnonymousSchema_171.GROUP_JOINED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_172",
+      "result": "public partial class AnonymousSchema_172\n{\n  private string? id;\n  private string? name;\n  private double? created;\n  private string? creator;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public string? Name \n  {\n    get { return name; }\n    set { this.name = value; }\n  }\n\n  public double? Created \n  {\n    get { return created; }\n    set { this.created = value; }\n  }\n\n  public string? Creator \n  {\n    get { return creator; }\n    set { this.creator = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_177",
+      "result": "public partial class AnonymousSchema_177\n{\n  private AnonymousSchema_178? type;\n  private string? channel;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_178? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_178",
+      "result": "public enum AnonymousSchema_178\n{\n  GROUP_LEFT\n}\n\npublic static class AnonymousSchema_178Extensions\n{\n  public static string? GetValue(this AnonymousSchema_178 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_178.GROUP_LEFT: return \"group_left\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_178? ToAnonymousSchema_178(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"group_left\": return AnonymousSchema_178.GROUP_LEFT;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_180",
+      "result": "public partial class AnonymousSchema_180\n{\n  private AnonymousSchema_181? type;\n  private string? channel;\n  private string? ts;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_181? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public string? Ts \n  {\n    get { return ts; }\n    set { this.ts = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_181",
+      "result": "public enum AnonymousSchema_181\n{\n  GROUP_MARKED\n}\n\npublic static class AnonymousSchema_181Extensions\n{\n  public static string? GetValue(this AnonymousSchema_181 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_181.GROUP_MARKED: return \"group_marked\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_181? ToAnonymousSchema_181(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"group_marked\": return AnonymousSchema_181.GROUP_MARKED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_184",
+      "result": "public partial class AnonymousSchema_184\n{\n  private AnonymousSchema_185? type;\n  private string? user;\n  private string? channel;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_185? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? User \n  {\n    get { return user; }\n    set { this.user = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_185",
+      "result": "public enum AnonymousSchema_185\n{\n  GROUP_OPEN\n}\n\npublic static class AnonymousSchema_185Extensions\n{\n  public static string? GetValue(this AnonymousSchema_185 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_185.GROUP_OPEN: return \"group_open\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_185? ToAnonymousSchema_185(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"group_open\": return AnonymousSchema_185.GROUP_OPEN;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_188",
+      "result": "public partial class AnonymousSchema_188\n{\n  private AnonymousSchema_189? type;\n  private AnonymousSchema_190? channel;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_189? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public AnonymousSchema_190? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_189",
+      "result": "public enum AnonymousSchema_189\n{\n  GROUP_RENAME\n}\n\npublic static class AnonymousSchema_189Extensions\n{\n  public static string? GetValue(this AnonymousSchema_189 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_189.GROUP_RENAME: return \"group_rename\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_189? ToAnonymousSchema_189(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"group_rename\": return AnonymousSchema_189.GROUP_RENAME;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_190",
+      "result": "public partial class AnonymousSchema_190\n{\n  private string? id;\n  private string? name;\n  private double? created;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public string? Name \n  {\n    get { return name; }\n    set { this.name = value; }\n  }\n\n  public double? Created \n  {\n    get { return created; }\n    set { this.created = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_194",
+      "result": "public partial class AnonymousSchema_194\n{\n  private AnonymousSchema_195? type;\n  private string? channel;\n  private string? user;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_195? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public string? User \n  {\n    get { return user; }\n    set { this.user = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_195",
+      "result": "public enum AnonymousSchema_195\n{\n  GROUP_UNARCHIVE\n}\n\npublic static class AnonymousSchema_195Extensions\n{\n  public static string? GetValue(this AnonymousSchema_195 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_195.GROUP_UNARCHIVE: return \"group_unarchive\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_195? ToAnonymousSchema_195(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"group_unarchive\": return AnonymousSchema_195.GROUP_UNARCHIVE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_198",
+      "result": "public partial class AnonymousSchema_198\n{\n  private AnonymousSchema_199? type;\n  private string? channel;\n  private string? user;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_199? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public string? User \n  {\n    get { return user; }\n    set { this.user = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_199",
+      "result": "public enum AnonymousSchema_199\n{\n  IM_CLOSE\n}\n\npublic static class AnonymousSchema_199Extensions\n{\n  public static string? GetValue(this AnonymousSchema_199 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_199.IM_CLOSE: return \"im_close\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_199? ToAnonymousSchema_199(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"im_close\": return AnonymousSchema_199.IM_CLOSE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_202",
+      "result": "public partial class AnonymousSchema_202\n{\n  private AnonymousSchema_203? type;\n  private AnonymousSchema_204? channel;\n  private string? user;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_203? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public AnonymousSchema_204? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public string? User \n  {\n    get { return user; }\n    set { this.user = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_203",
+      "result": "public enum AnonymousSchema_203\n{\n  IM_CREATED\n}\n\npublic static class AnonymousSchema_203Extensions\n{\n  public static string? GetValue(this AnonymousSchema_203 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_203.IM_CREATED: return \"im_created\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_203? ToAnonymousSchema_203(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"im_created\": return AnonymousSchema_203.IM_CREATED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_204",
+      "result": "public partial class AnonymousSchema_204\n{\n  private string? id;\n  private string? name;\n  private double? created;\n  private string? creator;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public string? Name \n  {\n    get { return name; }\n    set { this.name = value; }\n  }\n\n  public double? Created \n  {\n    get { return created; }\n    set { this.created = value; }\n  }\n\n  public string? Creator \n  {\n    get { return creator; }\n    set { this.creator = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_210",
+      "result": "public partial class AnonymousSchema_210\n{\n  private AnonymousSchema_211? type;\n  private string? channel;\n  private string? ts;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_211? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public string? Ts \n  {\n    get { return ts; }\n    set { this.ts = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_211",
+      "result": "public enum AnonymousSchema_211\n{\n  IM_MARKED\n}\n\npublic static class AnonymousSchema_211Extensions\n{\n  public static string? GetValue(this AnonymousSchema_211 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_211.IM_MARKED: return \"im_marked\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_211? ToAnonymousSchema_211(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"im_marked\": return AnonymousSchema_211.IM_MARKED;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_214",
+      "result": "public partial class AnonymousSchema_214\n{\n  private AnonymousSchema_215? type;\n  private string? channel;\n  private string? user;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_215? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public string? User \n  {\n    get { return user; }\n    set { this.user = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_215",
+      "result": "public enum AnonymousSchema_215\n{\n  IM_OPEN\n}\n\npublic static class AnonymousSchema_215Extensions\n{\n  public static string? GetValue(this AnonymousSchema_215 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_215.IM_OPEN: return \"im_open\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_215? ToAnonymousSchema_215(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"im_open\": return AnonymousSchema_215.IM_OPEN;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_218",
+      "result": "public partial class AnonymousSchema_218\n{\n  private AnonymousSchema_219? type;\n  private string? presence;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_219? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? Presence \n  {\n    get { return presence; }\n    set { this.presence = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_219",
+      "result": "public enum AnonymousSchema_219\n{\n  MANUAL_PRESENCE_CHANGE\n}\n\npublic static class AnonymousSchema_219Extensions\n{\n  public static string? GetValue(this AnonymousSchema_219 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_219.MANUAL_PRESENCE_CHANGE: return \"manual_presence_change\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_219? ToAnonymousSchema_219(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"manual_presence_change\": return AnonymousSchema_219.MANUAL_PRESENCE_CHANGE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_221",
+      "result": "public partial class AnonymousSchema_221\n{\n  private AnonymousSchema_222? type;\n  private string? user;\n  private string? channel;\n  private AnonymousSchema_225? channelType;\n  private string? team;\n  private string? inviter;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_222? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? User \n  {\n    get { return user; }\n    set { this.user = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public AnonymousSchema_225? ChannelType \n  {\n    get { return channelType; }\n    set { this.channelType = value; }\n  }\n\n  public string? Team \n  {\n    get { return team; }\n    set { this.team = value; }\n  }\n\n  public string? Inviter \n  {\n    get { return inviter; }\n    set { this.inviter = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_222",
+      "result": "public enum AnonymousSchema_222\n{\n  MEMBER_JOINED_CHANNEL\n}\n\npublic static class AnonymousSchema_222Extensions\n{\n  public static string? GetValue(this AnonymousSchema_222 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_222.MEMBER_JOINED_CHANNEL: return \"member_joined_channel\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_222? ToAnonymousSchema_222(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"member_joined_channel\": return AnonymousSchema_222.MEMBER_JOINED_CHANNEL;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_225",
+      "result": "public enum AnonymousSchema_225\n{\n  C,\n  G\n}\n\npublic static class AnonymousSchema_225Extensions\n{\n  public static string? GetValue(this AnonymousSchema_225 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_225.C: return \"C\";\n      case AnonymousSchema_225.G: return \"G\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_225? ToAnonymousSchema_225(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"C\": return AnonymousSchema_225.C;\n      case \"G\": return AnonymousSchema_225.G;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_228",
+      "result": "public partial class AnonymousSchema_228\n{\n  private AnonymousSchema_229? type;\n  private string? user;\n  private string? channel;\n  private string? text;\n  private string? ts;\n  private Attachment[]? attachments;\n  private AnonymousSchema_254? edited;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public AnonymousSchema_229? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public string? User \n  {\n    get { return user; }\n    set { this.user = value; }\n  }\n\n  public string? Channel \n  {\n    get { return channel; }\n    set { this.channel = value; }\n  }\n\n  public string? Text \n  {\n    get { return text; }\n    set { this.text = value; }\n  }\n\n  public string? Ts \n  {\n    get { return ts; }\n    set { this.ts = value; }\n  }\n\n  public Attachment[]? Attachments \n  {\n    get { return attachments; }\n    set { this.attachments = value; }\n  }\n\n  public AnonymousSchema_254? Edited \n  {\n    get { return edited; }\n    set { this.edited = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_229",
+      "result": "public enum AnonymousSchema_229\n{\n  MESSAGE\n}\n\npublic static class AnonymousSchema_229Extensions\n{\n  public static string? GetValue(this AnonymousSchema_229 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_229.MESSAGE: return \"message\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_229? ToAnonymousSchema_229(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"message\": return AnonymousSchema_229.MESSAGE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Attachment",
+      "result": "public partial class Attachment\n{\n  private string? fallback;\n  private string? color;\n  private string? pretext;\n  private string? authorName;\n  private string? authorLink;\n  private string? authorIcon;\n  private string? title;\n  private string? titleLink;\n  private string? text;\n  private AnonymousSchema_245[]? fields;\n  private string? imageUrl;\n  private string? thumbUrl;\n  private string? footer;\n  private string? footerIcon;\n  private double? ts;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Fallback \n  {\n    get { return fallback; }\n    set { this.fallback = value; }\n  }\n\n  public string? Color \n  {\n    get { return color; }\n    set { this.color = value; }\n  }\n\n  public string? Pretext \n  {\n    get { return pretext; }\n    set { this.pretext = value; }\n  }\n\n  public string? AuthorName \n  {\n    get { return authorName; }\n    set { this.authorName = value; }\n  }\n\n  public string? AuthorLink \n  {\n    get { return authorLink; }\n    set { this.authorLink = value; }\n  }\n\n  public string? AuthorIcon \n  {\n    get { return authorIcon; }\n    set { this.authorIcon = value; }\n  }\n\n  public string? Title \n  {\n    get { return title; }\n    set { this.title = value; }\n  }\n\n  public string? TitleLink \n  {\n    get { return titleLink; }\n    set { this.titleLink = value; }\n  }\n\n  public string? Text \n  {\n    get { return text; }\n    set { this.text = value; }\n  }\n\n  public AnonymousSchema_245[]? Fields \n  {\n    get { return fields; }\n    set { this.fields = value; }\n  }\n\n  public string? ImageUrl \n  {\n    get { return imageUrl; }\n    set { this.imageUrl = value; }\n  }\n\n  public string? ThumbUrl \n  {\n    get { return thumbUrl; }\n    set { this.thumbUrl = value; }\n  }\n\n  public string? Footer \n  {\n    get { return footer; }\n    set { this.footer = value; }\n  }\n\n  public string? FooterIcon \n  {\n    get { return footerIcon; }\n    set { this.footerIcon = value; }\n  }\n\n  public double? Ts \n  {\n    get { return ts; }\n    set { this.ts = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_245",
+      "result": "public partial class AnonymousSchema_245\n{\n  private string? title;\n  private string? value;\n  private bool? reservedShort;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Title \n  {\n    get { return title; }\n    set { this.title = value; }\n  }\n\n  public string? Value \n  {\n    get { return value; }\n    set { this.value = value; }\n  }\n\n  public bool? ReservedShort \n  {\n    get { return reservedShort; }\n    set { this.reservedShort = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_254",
+      "result": "public partial class AnonymousSchema_254\n{\n  private string? user;\n  private string? ts;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? User \n  {\n    get { return user; }\n    set { this.user = value; }\n  }\n\n  public string? Ts \n  {\n    get { return ts; }\n    set { this.ts = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    }
+  ]
+}

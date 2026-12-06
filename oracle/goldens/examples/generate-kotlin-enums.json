@@ -1,0 +1,11 @@
+{
+  "case": "examples/generate-kotlin-enums.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Protocol",
+      "result": "enum class Protocol(val value: Any) {\n    HTTP(\"HTTP\"), \n    NUMBER_1(1), \n    HTTPS(\"HTTPS\"), \n    TRUE(true);\n}",
+      "dependencies": []
+    }
+  ]
+}

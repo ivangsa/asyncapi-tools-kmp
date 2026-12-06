@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/social-media-notification-service-rust.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "CommentLikedPayload",
+      "result": "// CommentLikedPayload represents a CommentLikedPayload model.\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct CommentLikedPayload {\n    #[serde(rename=\"commentId\", skip_serializing_if = \"Option::is_none\")]\n    pub comment_id: Option<String>,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

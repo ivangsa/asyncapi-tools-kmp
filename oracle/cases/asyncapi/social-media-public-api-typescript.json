@@ -1,0 +1,8 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example social-media/public-api (multi-file, relative $refs via file URI) -> typescript (default options)",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/social-media/public-api/asyncapi.yaml",
+  "inputUri": true
+}

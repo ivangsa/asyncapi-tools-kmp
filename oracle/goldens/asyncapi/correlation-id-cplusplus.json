@@ -1,0 +1,26 @@
+{
+  "case": "asyncapi/correlation-id-cplusplus.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "light_measured_payload",
+      "result": "struct light_measured_payload {\n  std::optional<int> lumens;\n  std::optional<std::string> sent_at;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "dim_light_payload",
+      "result": "struct dim_light_payload {\n  std::optional<int> percentage;\n  std::optional<std::string> sent_at;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    }
+  ]
+}

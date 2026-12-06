@@ -1,0 +1,26 @@
+{
+  "case": "asyncapi/streetlights-operation-security-php.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_4",
+      "result": "final class AnonymousSchema_4\n{\n  private ?int $lumens;\n  private ?string $sentAt;\n  private mixed $additionalProperties;\n\n  public function getLumens(): ?int { return $this->lumens; }\n  public function setLumens(?int $lumens): void { $this->lumens = $lumens; }\n\n  public function getSentAt(): ?string { return $this->sentAt; }\n  public function setSentAt(?string $sentAt): void { $this->sentAt = $sentAt; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_10",
+      "result": "final class AnonymousSchema_10\n{\n  private ?AnonymousSchema_11 $command;\n  private ?string $sentAt;\n  private mixed $additionalProperties;\n\n  public function getCommand(): ?AnonymousSchema_11 { return $this->command; }\n  public function setCommand(?AnonymousSchema_11 $command): void { $this->command = $command; }\n\n  public function getSentAt(): ?string { return $this->sentAt; }\n  public function setSentAt(?string $sentAt): void { $this->sentAt = $sentAt; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_11",
+      "result": "enum AnonymousSchema_11\n{\n  case ON;\n  case OFF;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_17",
+      "result": "final class AnonymousSchema_17\n{\n  private ?int $percentage;\n  private ?string $sentAt;\n  private mixed $additionalProperties;\n\n  public function getPercentage(): ?int { return $this->percentage; }\n  public function setPercentage(?int $percentage): void { $this->percentage = $percentage; }\n\n  public function getSentAt(): ?string { return $this->sentAt; }\n  public function setSentAt(?string $sentAt): void { $this->sentAt = $sentAt; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case": "asyncapi/operation-security-rust.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema4",
+      "result": "// AnonymousSchema4 represents a AnonymousSchema4 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AnonymousSchema4 {\n    #[serde(rename=\"metadata\", skip_serializing_if = \"Option::is_none\")]\n    pub metadata: Option<Box<crate::MetaData>>,\n    #[serde(rename=\"notification\", skip_serializing_if = \"Option::is_none\")]\n    pub notification: Option<Box<crate::Notification>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "MetaData",
+      "result": "// MetaData represents a MetaData model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct MetaData {\n    #[serde(rename=\"topic\", skip_serializing_if = \"Option::is_none\")]\n    pub topic: Option<String>,\n    #[serde(rename=\"schemaVersion\", skip_serializing_if = \"Option::is_none\")]\n    pub schema_version: Option<String>,\n    #[serde(rename=\"deprecated\", skip_serializing_if = \"Option::is_none\")]\n    pub deprecated: Option<bool>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Notification",
+      "result": "// Notification represents a Notification model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Notification {\n    #[serde(rename=\"notificationId\", skip_serializing_if = \"Option::is_none\")]\n    pub notification_id: Option<String>,\n    #[serde(rename=\"eventDate\", skip_serializing_if = \"Option::is_none\")]\n    pub event_date: Option<String>,\n    #[serde(rename=\"publishDate\", skip_serializing_if = \"Option::is_none\")]\n    pub publish_date: Option<String>,\n    #[serde(rename=\"publishAttemptCount\", skip_serializing_if = \"Option::is_none\")]\n    pub publish_attempt_count: Option<i32>,\n    #[serde(rename=\"data\", skip_serializing_if = \"Option::is_none\")]\n    pub data: Option<Box<crate::AuthorizationRevocationData>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AuthorizationRevocationData",
+      "result": "// AuthorizationRevocationData represents a AuthorizationRevocationData model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AuthorizationRevocationData {\n    #[serde(rename=\"username\", skip_serializing_if = \"Option::is_none\")]\n    pub username: Option<String>,\n    #[serde(rename=\"userId\", skip_serializing_if = \"Option::is_none\")]\n    pub user_id: Option<String>,\n    #[serde(rename=\"eiasToken\", skip_serializing_if = \"Option::is_none\")]\n    pub eias_token: Option<String>,\n    #[serde(rename=\"revokeReason\", skip_serializing_if = \"Option::is_none\")]\n    pub revoke_reason: Option<Box<crate::AnonymousSchema15>>,\n    #[serde(rename=\"revocationDate\", skip_serializing_if = \"Option::is_none\")]\n    pub revocation_date: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema15",
+      "result": "// AnonymousSchema15 represents a AnonymousSchema15 model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum AnonymousSchema15 {\n    #[serde(rename=\"REVOKED_BY_APP\")]\n    RevokedByApp,\n    #[serde(rename=\"REVOKED_BY_USER\")]\n    RevokedByUser,\n    #[serde(rename=\"REVOKED_BY_ADMIN\")]\n    RevokedByAdmin,\n    #[serde(rename=\"PASSWORD_CHANGE\")]\n    PasswordChange,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

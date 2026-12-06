@@ -1,0 +1,31 @@
+{
+  "case": "asyncapi/operation-security-go.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_4",
+      "result": "type AnonymousSchema_4 struct {\n  Metadata *MetaData\n  Notification *Notification\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "MetaData",
+      "result": "type MetaData struct {\n  Topic string\n  SchemaVersion string\n  Deprecated bool\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Notification",
+      "result": "type Notification struct {\n  NotificationId string\n  EventDate string\n  PublishDate string\n  PublishAttemptCount int\n  Data *AuthorizationRevocationData\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AuthorizationRevocationData",
+      "result": "type AuthorizationRevocationData struct {\n  Username string\n  UserId string\n  EiasToken string\n  RevokeReason *AnonymousSchema_15\n  RevocationDate string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "type AnonymousSchema_15 uint\n\nconst (\n  AnonymousSchema_15RevokedByApp AnonymousSchema_15 = iota\n  AnonymousSchema_15RevokedByUser\n  AnonymousSchema_15RevokedByAdmin\n  AnonymousSchema_15PasswordChange\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_15) Value() any {\n\tif op >= AnonymousSchema_15(len(AnonymousSchema_15Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_15Values[op]\n}\n\nvar AnonymousSchema_15Values = []any{\"REVOKED_BY_APP\",\"REVOKED_BY_USER\",\"REVOKED_BY_ADMIN\",\"PASSWORD_CHANGE\"}\nvar ValuesToAnonymousSchema_15 = map[any]AnonymousSchema_15{\n  AnonymousSchema_15Values[AnonymousSchema_15RevokedByApp]: AnonymousSchema_15RevokedByApp,\n  AnonymousSchema_15Values[AnonymousSchema_15RevokedByUser]: AnonymousSchema_15RevokedByUser,\n  AnonymousSchema_15Values[AnonymousSchema_15RevokedByAdmin]: AnonymousSchema_15RevokedByAdmin,\n  AnonymousSchema_15Values[AnonymousSchema_15PasswordChange]: AnonymousSchema_15PasswordChange,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "case": "examples/kotlin-generate-kdoc.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "KDoc",
+      "result": "/**\n * Description for class\n * \n * @property prop Description for prop\n * @property enum Description for enum\n * @property nodesc\n * @property additionalProperties\n * \n * Examples: \n * {\"prop\":\"value\"}, {\"prop\":\"test\"}\n */\ndata class KDoc(\n    val prop: String? = null,\n    val enum: Enum? = null,\n    val nodesc: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Enum",
+      "result": "/**\n * Description for enum\n */\nenum class Enum(val value: String) {\n    A(\"A\"), \n    B(\"B\"), \n    C(\"C\");\n}",
+      "dependencies": []
+    }
+  ]
+}

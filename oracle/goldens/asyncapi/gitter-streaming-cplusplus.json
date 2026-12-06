@@ -1,0 +1,58 @@
+{
+  "case": "asyncapi/gitter-streaming-cplusplus.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_3",
+      "result": "struct anonymous_schema_3 {\n  std::optional<std::string> id;\n  std::optional<std::string> text;\n  std::optional<std::string> html;\n  std::optional<std::string> sent;\n  std::optional<AsyncapiModels::anonymous_schema_8> from_user;\n  std::optional<bool> unread;\n  std::optional<double> read_by;\n  std::optional<std::vector<std::string>> urls;\n  std::optional<std::vector<AsyncapiModels::anonymous_schema_23>> mentions;\n  std::optional<std::vector<AsyncapiModels::anonymous_schema_29>> issues;\n  std::optional<std::vector<std::any>> meta;\n  std::optional<double> v;\n  std::optional<std::string> gv;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>",
+        "#include <vector>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_8",
+      "result": "struct anonymous_schema_8 {\n  std::optional<std::string> id;\n  std::optional<std::string> username;\n  std::optional<std::string> display_name;\n  std::optional<std::string> url;\n  std::optional<std::string> avatar_url;\n  std::optional<std::string> avatar_url_small;\n  std::optional<std::string> avatar_url_medium;\n  std::optional<double> v;\n  std::optional<std::string> gv;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_23",
+      "result": "struct anonymous_schema_23 {\n  std::optional<std::string> screen_name;\n  std::optional<std::string> user_id;\n  std::optional<std::vector<std::string>> user_ids;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <vector>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_29",
+      "result": "struct anonymous_schema_29 {\n  std::optional<std::string> number;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "case": "asyncapi/operation-security-java.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_4",
+      "result": "public class AnonymousSchema_4 {\n  private MetaData metadata;\n  private Notification notification;\n  private Map<String, Object> additionalProperties;\n\n  public MetaData getMetadata() { return this.metadata; }\n  public void setMetadata(MetaData metadata) { this.metadata = metadata; }\n\n  public Notification getNotification() { return this.notification; }\n  public void setNotification(Notification notification) { this.notification = notification; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "MetaData",
+      "result": "public class MetaData {\n  private String topic;\n  private String schemaVersion;\n  private Boolean deprecated = false;\n  private Map<String, Object> additionalProperties;\n\n  public String getTopic() { return this.topic; }\n  public void setTopic(String topic) { this.topic = topic; }\n\n  public String getSchemaVersion() { return this.schemaVersion; }\n  public void setSchemaVersion(String schemaVersion) { this.schemaVersion = schemaVersion; }\n\n  public Boolean getDeprecated() { return this.deprecated; }\n  public void setDeprecated(Boolean deprecated) { this.deprecated = deprecated; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Notification",
+      "result": "public class Notification {\n  private String notificationId;\n  private String eventDate;\n  private String publishDate;\n  private Integer publishAttemptCount;\n  private AuthorizationRevocationData data;\n  private Map<String, Object> additionalProperties;\n\n  public String getNotificationId() { return this.notificationId; }\n  public void setNotificationId(String notificationId) { this.notificationId = notificationId; }\n\n  public String getEventDate() { return this.eventDate; }\n  public void setEventDate(String eventDate) { this.eventDate = eventDate; }\n\n  public String getPublishDate() { return this.publishDate; }\n  public void setPublishDate(String publishDate) { this.publishDate = publishDate; }\n\n  public Integer getPublishAttemptCount() { return this.publishAttemptCount; }\n  public void setPublishAttemptCount(Integer publishAttemptCount) { this.publishAttemptCount = publishAttemptCount; }\n\n  public AuthorizationRevocationData getData() { return this.data; }\n  public void setData(AuthorizationRevocationData data) { this.data = data; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AuthorizationRevocationData",
+      "result": "public class AuthorizationRevocationData {\n  private String username;\n  private String userId;\n  private String eiasToken;\n  private AnonymousSchema_15 revokeReason;\n  private String revocationDate;\n  private Map<String, Object> additionalProperties;\n\n  public String getUsername() { return this.username; }\n  public void setUsername(String username) { this.username = username; }\n\n  public String getUserId() { return this.userId; }\n  public void setUserId(String userId) { this.userId = userId; }\n\n  public String getEiasToken() { return this.eiasToken; }\n  public void setEiasToken(String eiasToken) { this.eiasToken = eiasToken; }\n\n  public AnonymousSchema_15 getRevokeReason() { return this.revokeReason; }\n  public void setRevokeReason(AnonymousSchema_15 revokeReason) { this.revokeReason = revokeReason; }\n\n  public String getRevocationDate() { return this.revocationDate; }\n  public void setRevocationDate(String revocationDate) { this.revocationDate = revocationDate; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "public enum AnonymousSchema_15 {\n  REVOKED_BY_APP((String)\"REVOKED_BY_APP\"), REVOKED_BY_USER((String)\"REVOKED_BY_USER\"), REVOKED_BY_ADMIN((String)\"REVOKED_BY_ADMIN\"), PASSWORD_CHANGE((String)\"PASSWORD_CHANGE\");\n\n  private final String value;\n\n  AnonymousSchema_15(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static AnonymousSchema_15 fromValue(String value) {\n    for (AnonymousSchema_15 e : AnonymousSchema_15.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    }
+  ]
+}

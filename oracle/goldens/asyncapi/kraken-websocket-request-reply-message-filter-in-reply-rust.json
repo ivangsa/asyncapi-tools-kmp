@@ -1,0 +1,96 @@
+{
+  "case": "asyncapi/kraken-websocket-request-reply-message-filter-in-reply-rust.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "SubscriptionStatus",
+      "result": "// SubscriptionStatus represents a union of types: SubscriptionStatusError, SubscriptionStatusSuccess\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum SubscriptionStatus {\n    #[serde(rename=\"SubscriptionStatusError\")]\n    SubscriptionStatusError(crate::SubscriptionStatusError),\n    #[serde(rename=\"SubscriptionStatusSuccess\")]\n    SubscriptionStatusSuccess(crate::SubscriptionStatusSuccess),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "CurrencyExchange",
+      "result": "// CurrencyExchange represents a union of types: SubscriptionStatus, AnonymousSchema16\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum CurrencyExchange {\n    #[serde(rename=\"SubscriptionStatus\")]\n    SubscriptionStatus(crate::SubscriptionStatus),\n    #[serde(rename=\"AnonymousSchema16\")]\n    AnonymousSchema16(crate::AnonymousSchema16),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Pong",
+      "result": "// Pong represents a Pong model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Pong {\n    #[serde(rename=\"event\", skip_serializing_if = \"Option::is_none\")]\n    pub event: Option<String>,\n    #[serde(rename=\"reqid\", skip_serializing_if = \"Option::is_none\")]\n    pub reqid: Option<i32>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Ping",
+      "result": "// Ping represents a Ping model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Ping {\n    #[serde(rename=\"event\")]\n    pub event: String,\n    #[serde(rename=\"reqid\", skip_serializing_if = \"Option::is_none\")]\n    pub reqid: Option<i32>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "// Heartbeat represents a Heartbeat model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Heartbeat {\n    #[serde(rename=\"event\", skip_serializing_if = \"Option::is_none\")]\n    pub event: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "SystemStatus",
+      "result": "// SystemStatus represents a SystemStatus model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct SystemStatus {\n    #[serde(rename=\"event\", skip_serializing_if = \"Option::is_none\")]\n    pub event: Option<String>,\n    #[serde(rename=\"connectionID\", skip_serializing_if = \"Option::is_none\")]\n    pub connection_id: Option<i32>,\n    #[serde(rename=\"status\", skip_serializing_if = \"Option::is_none\")]\n    pub status: Option<Box<crate::Status>>,\n    #[serde(rename=\"version\", skip_serializing_if = \"Option::is_none\")]\n    pub version: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "// Status represents a Status model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum Status {\n    #[serde(rename=\"online\")]\n    Online,\n    #[serde(rename=\"maintenance\")]\n    Maintenance,\n    #[serde(rename=\"cancel_only\")]\n    CancelOnly,\n    #[serde(rename=\"limit_only\")]\n    LimitOnly,\n    #[serde(rename=\"post_only\")]\n    PostOnly,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "SubscriptionStatusError",
+      "result": "// SubscriptionStatusError represents a SubscriptionStatusError model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct SubscriptionStatusError {\n    #[serde(rename=\"errorMessage\")]\n    pub error_message: String,\n    #[serde(rename=\"event\")]\n    pub event: String,\n    #[serde(rename=\"reqid\", skip_serializing_if = \"Option::is_none\")]\n    pub reqid: Option<i32>,\n    #[serde(rename=\"pair\", skip_serializing_if = \"Option::is_none\")]\n    pub pair: Option<Vec<String>>,\n    #[serde(rename=\"status\", skip_serializing_if = \"Option::is_none\")]\n    pub status: Option<Box<crate::Status>>,\n    #[serde(rename=\"subscription\", skip_serializing_if = \"Option::is_none\")]\n    pub subscription: Option<Box<crate::AnonymousSchema10>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema10",
+      "result": "// AnonymousSchema10 represents a AnonymousSchema10 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AnonymousSchema10 {\n    #[serde(rename=\"depth\", skip_serializing_if = \"Option::is_none\")]\n    pub depth: Option<Box<crate::Depth>>,\n    #[serde(rename=\"interval\", skip_serializing_if = \"Option::is_none\")]\n    pub interval: Option<Box<crate::Interval>>,\n    #[serde(rename=\"maxratecount\", skip_serializing_if = \"Option::is_none\")]\n    pub maxratecount: Option<i32>,\n    #[serde(rename=\"name\")]\n    pub name: Box<crate::Name>,\n    #[serde(rename=\"token\", skip_serializing_if = \"Option::is_none\")]\n    pub token: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Depth",
+      "result": "// Depth represents a Depth model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum Depth {\n    #[serde(rename=\"10\")]\n    Number_10,\n    #[serde(rename=\"25\")]\n    Number_25,\n    #[serde(rename=\"100\")]\n    Number_100,\n    #[serde(rename=\"500\")]\n    Number_500,\n    #[serde(rename=\"1000\")]\n    Number_1000,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Interval",
+      "result": "// Interval represents a Interval model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum Interval {\n    #[serde(rename=\"1\")]\n    Number_1,\n    #[serde(rename=\"5\")]\n    Number_5,\n    #[serde(rename=\"15\")]\n    Number_15,\n    #[serde(rename=\"30\")]\n    Number_30,\n    #[serde(rename=\"60\")]\n    Number_60,\n    #[serde(rename=\"240\")]\n    Number_240,\n    #[serde(rename=\"1440\")]\n    Number_1440,\n    #[serde(rename=\"10080\")]\n    Number_10080,\n    #[serde(rename=\"21600\")]\n    Number_21600,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Name",
+      "result": "// Name represents a Name model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum Name {\n    #[serde(rename=\"book\")]\n    Book,\n    #[serde(rename=\"ohlc\")]\n    Ohlc,\n    #[serde(rename=\"openOrders\")]\n    OpenOrders,\n    #[serde(rename=\"ownTrades\")]\n    OwnTrades,\n    #[serde(rename=\"spread\")]\n    Spread,\n    #[serde(rename=\"ticker\")]\n    Ticker,\n    #[serde(rename=\"trade\")]\n    Trade,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "SubscriptionStatusSuccess",
+      "result": "// SubscriptionStatusSuccess represents a SubscriptionStatusSuccess model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct SubscriptionStatusSuccess {\n    #[serde(rename=\"channelID\")]\n    pub channel_id: String,\n    #[serde(rename=\"channelName\")]\n    pub channel_name: String,\n    #[serde(rename=\"event\")]\n    pub event: String,\n    #[serde(rename=\"reqid\", skip_serializing_if = \"Option::is_none\")]\n    pub reqid: Option<i32>,\n    #[serde(rename=\"pair\", skip_serializing_if = \"Option::is_none\")]\n    pub pair: Option<Vec<String>>,\n    #[serde(rename=\"status\", skip_serializing_if = \"Option::is_none\")]\n    pub status: Option<Box<crate::Status>>,\n    #[serde(rename=\"subscription\", skip_serializing_if = \"Option::is_none\")]\n    pub subscription: Option<Box<crate::AnonymousSchema10>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema16",
+      "result": "// AnonymousSchema16 represents a AnonymousSchema16 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AnonymousSchema16 {\n    #[serde(rename=\"event\")]\n    pub event: String,\n    #[serde(rename=\"reqid\", skip_serializing_if = \"Option::is_none\")]\n    pub reqid: Option<i32>,\n    #[serde(rename=\"data\", skip_serializing_if = \"Option::is_none\")]\n    pub data: Option<std::collections::HashMap<String, serde_json::Value>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Subscribe",
+      "result": "// Subscribe represents a Subscribe model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Subscribe {\n    #[serde(rename=\"event\")]\n    pub event: String,\n    #[serde(rename=\"reqid\", skip_serializing_if = \"Option::is_none\")]\n    pub reqid: Option<i32>,\n    #[serde(rename=\"pair\", skip_serializing_if = \"Option::is_none\")]\n    pub pair: Option<Vec<String>>,\n    #[serde(rename=\"subscription\", skip_serializing_if = \"Option::is_none\")]\n    pub subscription: Option<Box<crate::AnonymousSchema13>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema13",
+      "result": "// AnonymousSchema13 represents a AnonymousSchema13 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AnonymousSchema13 {\n    #[serde(rename=\"depth\", skip_serializing_if = \"Option::is_none\")]\n    pub depth: Option<Box<crate::Depth>>,\n    #[serde(rename=\"interval\", skip_serializing_if = \"Option::is_none\")]\n    pub interval: Option<Box<crate::Interval>>,\n    #[serde(rename=\"name\")]\n    pub name: Box<crate::Name>,\n    #[serde(rename=\"ratecounter\", skip_serializing_if = \"Option::is_none\")]\n    pub ratecounter: Option<bool>,\n    #[serde(rename=\"snapshot\", skip_serializing_if = \"Option::is_none\")]\n    pub snapshot: Option<bool>,\n    #[serde(rename=\"token\", skip_serializing_if = \"Option::is_none\")]\n    pub token: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Unsubscribe",
+      "result": "// Unsubscribe represents a Unsubscribe model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Unsubscribe {\n    #[serde(rename=\"event\")]\n    pub event: String,\n    #[serde(rename=\"reqid\", skip_serializing_if = \"Option::is_none\")]\n    pub reqid: Option<i32>,\n    #[serde(rename=\"pair\", skip_serializing_if = \"Option::is_none\")]\n    pub pair: Option<Vec<String>>,\n    #[serde(rename=\"subscription\", skip_serializing_if = \"Option::is_none\")]\n    pub subscription: Option<Box<crate::AnonymousSchema15>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema15",
+      "result": "// AnonymousSchema15 represents a AnonymousSchema15 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct AnonymousSchema15 {\n    #[serde(rename=\"depth\", skip_serializing_if = \"Option::is_none\")]\n    pub depth: Option<Box<crate::Depth>>,\n    #[serde(rename=\"interval\", skip_serializing_if = \"Option::is_none\")]\n    pub interval: Option<Box<crate::Interval>>,\n    #[serde(rename=\"name\")]\n    pub name: Box<crate::Name>,\n    #[serde(rename=\"token\", skip_serializing_if = \"Option::is_none\")]\n    pub token: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

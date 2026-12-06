@@ -1,0 +1,56 @@
+{
+  "case": "asyncapi/websocket-gemini-python.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "class Heartbeat: \n  def __init__(self, input: Dict):\n    self._type: str = 'heartbeat'\n    self._socket_sequence: int = input['socket_sequence']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> str:\n    return self._type\n\n  @property\n  def socket_sequence(self) -> int:\n    return self._socket_sequence\n  @socket_sequence.setter\n  def socket_sequence(self, socket_sequence: int):\n    self._socket_sequence = socket_sequence\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "Update",
+      "result": "class Update: \n  def __init__(self, input: Dict):\n    self._type: str = 'heartbeat'\n    self._event_id: str = 'heartbeat'\n    self._events: List[AnonymousSchema5] = input['events']\n    self._timestamp: str = 'heartbeat'\n    self._timestampms: str = 'heartbeat'\n    self._socket_sequence: int = input['socket_sequence']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> str:\n    return self._type\n\n  @property\n  def event_id(self) -> str:\n    return self._event_id\n\n  @property\n  def events(self) -> List[AnonymousSchema5]:\n    return self._events\n  @events.setter\n  def events(self, events: List[AnonymousSchema5]):\n    self._events = events\n\n  @property\n  def timestamp(self) -> str:\n    return self._timestamp\n\n  @property\n  def timestampms(self) -> str:\n    return self._timestampms\n\n  @property\n  def socket_sequence(self) -> int:\n    return self._socket_sequence\n  @socket_sequence.setter\n  def socket_sequence(self, socket_sequence: int):\n    self._socket_sequence = socket_sequence\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import List, Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema5",
+      "result": "class AnonymousSchema5: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema6 = AnonymousSchema6(input['type'])\n    if 'price' in input:\n      self._price: float = input['price']\n    if 'side' in input:\n      self._side: AnonymousSchema8 = AnonymousSchema8(input['side'])\n    if 'reason' in input:\n      self._reason: AnonymousSchema9 = AnonymousSchema9(input['reason'])\n    if 'remaining' in input:\n      self._remaining: float = input['remaining']\n    if 'delta' in input:\n      self._delta: float = input['delta']\n\n  @property\n  def type(self) -> AnonymousSchema6:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema6):\n    self._type = type\n\n  @property\n  def price(self) -> float:\n    return self._price\n  @price.setter\n  def price(self, price: float):\n    self._price = price\n\n  @property\n  def side(self) -> AnonymousSchema8:\n    return self._side\n  @side.setter\n  def side(self, side: AnonymousSchema8):\n    self._side = side\n\n  @property\n  def reason(self) -> AnonymousSchema9:\n    return self._reason\n  @reason.setter\n  def reason(self, reason: AnonymousSchema9):\n    self._reason = reason\n\n  @property\n  def remaining(self) -> float:\n    return self._remaining\n  @remaining.setter\n  def remaining(self, remaining: float):\n    self._remaining = remaining\n\n  @property\n  def delta(self) -> float:\n    return self._delta\n  @delta.setter\n  def delta(self, delta: float):\n    self._delta = delta\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema6",
+      "result": "class AnonymousSchema6(Enum): \n  TRADE = \"trade\"\n  CHANGE = \"change\"\n  AUCTION_COMMA_BLOCK_TRADE = \"auction, block_trade\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema8",
+      "result": "class AnonymousSchema8(Enum): \n  BID = \"bid\"\n  SIDE = \"side\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema9",
+      "result": "class AnonymousSchema9(Enum): \n  PLACE = \"place\"\n  TRADE = \"trade\"\n  CANCEL = \"cancel\"\n  INITIAL = \"initial\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    }
+  ]
+}

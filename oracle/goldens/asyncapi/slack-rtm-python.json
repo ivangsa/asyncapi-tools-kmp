@@ -1,0 +1,913 @@
+{
+  "case": "asyncapi/slack-rtm-python.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema1",
+      "result": "class AnonymousSchema1: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: float = input['id']\n    if 'type' in input:\n      self._type: AnonymousSchema3 = AnonymousSchema3(input['type'])\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'text' in input:\n      self._text: str = input['text']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> float:\n    return self._id\n  @id.setter\n  def id(self, id: float):\n    self._id = id\n\n  @property\n  def type(self) -> AnonymousSchema3:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema3):\n    self._type = type\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def text(self) -> str:\n    return self._text\n  @text.setter\n  def text(self, text: str):\n    self._text = text\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema3",
+      "result": "class AnonymousSchema3(Enum): \n  MESSAGE = \"message\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema6",
+      "result": "class AnonymousSchema6: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema7 = AnonymousSchema7(input['type'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema7:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema7):\n    self._type = type\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema7",
+      "result": "class AnonymousSchema7(Enum): \n  HELLO = \"hello\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema8",
+      "result": "class AnonymousSchema8: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema9 = AnonymousSchema9(input['type'])\n    if 'error' in input:\n      self._error: AnonymousSchema10 = AnonymousSchema10(input['error'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema9:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema9):\n    self._type = type\n\n  @property\n  def error(self) -> AnonymousSchema10:\n    return self._error\n  @error.setter\n  def error(self, error: AnonymousSchema10):\n    self._error = error\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema9",
+      "result": "class AnonymousSchema9(Enum): \n  ERROR = \"error\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema10",
+      "result": "class AnonymousSchema10: \n  def __init__(self, input: Dict):\n    if 'code' in input:\n      self._code: float = input['code']\n    if 'msg' in input:\n      self._msg: str = input['msg']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def code(self) -> float:\n    return self._code\n  @code.setter\n  def code(self, code: float):\n    self._code = code\n\n  @property\n  def msg(self) -> str:\n    return self._msg\n  @msg.setter\n  def msg(self, msg: str):\n    self._msg = msg\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema13",
+      "result": "class AnonymousSchema13: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema14 = AnonymousSchema14(input['type'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema14:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema14):\n    self._type = type\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema14",
+      "result": "class AnonymousSchema14(Enum): \n  ACCOUNTS_CHANGED = \"accounts_changed\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema15",
+      "result": "class AnonymousSchema15: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema16 = AnonymousSchema16(input['type'])\n    if 'bot' in input:\n      self._bot: AnonymousSchema17 = AnonymousSchema17(input['bot'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema16:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema16):\n    self._type = type\n\n  @property\n  def bot(self) -> AnonymousSchema17:\n    return self._bot\n  @bot.setter\n  def bot(self, bot: AnonymousSchema17):\n    self._bot = bot\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema16",
+      "result": "class AnonymousSchema16(Enum): \n  BOT_ADDED = \"bot_added\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema17",
+      "result": "class AnonymousSchema17: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'app_id' in input:\n      self._app_id: str = input['app_id']\n    if 'name' in input:\n      self._name: str = input['name']\n    if 'icons' in input:\n      self._icons: dict[str, str] = input['icons']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def app_id(self) -> str:\n    return self._app_id\n  @app_id.setter\n  def app_id(self, app_id: str):\n    self._app_id = app_id\n\n  @property\n  def name(self) -> str:\n    return self._name\n  @name.setter\n  def name(self, name: str):\n    self._name = name\n\n  @property\n  def icons(self) -> dict[str, str]:\n    return self._icons\n  @icons.setter\n  def icons(self, icons: dict[str, str]):\n    self._icons = icons\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema23",
+      "result": "class AnonymousSchema23: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema24 = AnonymousSchema24(input['type'])\n    if 'bot' in input:\n      self._bot: AnonymousSchema25 = AnonymousSchema25(input['bot'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema24:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema24):\n    self._type = type\n\n  @property\n  def bot(self) -> AnonymousSchema25:\n    return self._bot\n  @bot.setter\n  def bot(self, bot: AnonymousSchema25):\n    self._bot = bot\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema24",
+      "result": "class AnonymousSchema24(Enum): \n  BOT_ADDED = \"bot_added\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema25",
+      "result": "class AnonymousSchema25: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'app_id' in input:\n      self._app_id: str = input['app_id']\n    if 'name' in input:\n      self._name: str = input['name']\n    if 'icons' in input:\n      self._icons: dict[str, str] = input['icons']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def app_id(self) -> str:\n    return self._app_id\n  @app_id.setter\n  def app_id(self, app_id: str):\n    self._app_id = app_id\n\n  @property\n  def name(self) -> str:\n    return self._name\n  @name.setter\n  def name(self, name: str):\n    self._name = name\n\n  @property\n  def icons(self) -> dict[str, str]:\n    return self._icons\n  @icons.setter\n  def icons(self, icons: dict[str, str]):\n    self._icons = icons\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema31",
+      "result": "class AnonymousSchema31: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema32 = AnonymousSchema32(input['type'])\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'user' in input:\n      self._user: str = input['user']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema32:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema32):\n    self._type = type\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def user(self) -> str:\n    return self._user\n  @user.setter\n  def user(self, user: str):\n    self._user = user\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema32",
+      "result": "class AnonymousSchema32(Enum): \n  CHANNEL_ARCHIVE = \"channel_archive\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema35",
+      "result": "class AnonymousSchema35: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema36 = AnonymousSchema36(input['type'])\n    if 'channel' in input:\n      self._channel: AnonymousSchema37 = AnonymousSchema37(input['channel'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema36:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema36):\n    self._type = type\n\n  @property\n  def channel(self) -> AnonymousSchema37:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: AnonymousSchema37):\n    self._channel = channel\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema36",
+      "result": "class AnonymousSchema36(Enum): \n  CHANNEL_CREATED = \"channel_created\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema37",
+      "result": "class AnonymousSchema37: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'name' in input:\n      self._name: str = input['name']\n    if 'created' in input:\n      self._created: float = input['created']\n    if 'creator' in input:\n      self._creator: str = input['creator']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def name(self) -> str:\n    return self._name\n  @name.setter\n  def name(self, name: str):\n    self._name = name\n\n  @property\n  def created(self) -> float:\n    return self._created\n  @created.setter\n  def created(self, created: float):\n    self._created = created\n\n  @property\n  def creator(self) -> str:\n    return self._creator\n  @creator.setter\n  def creator(self, creator: str):\n    self._creator = creator\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema42",
+      "result": "class AnonymousSchema42: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema43 = AnonymousSchema43(input['type'])\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema43:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema43):\n    self._type = type\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema43",
+      "result": "class AnonymousSchema43(Enum): \n  CHANNEL_DELETED = \"channel_deleted\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema45",
+      "result": "class AnonymousSchema45: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema46 = AnonymousSchema46(input['type'])\n    if 'latest' in input:\n      self._latest: str = input['latest']\n    if 'ts' in input:\n      self._ts: str = input['ts']\n    if 'event_ts' in input:\n      self._event_ts: str = input['event_ts']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema46:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema46):\n    self._type = type\n\n  @property\n  def latest(self) -> str:\n    return self._latest\n  @latest.setter\n  def latest(self, latest: str):\n    self._latest = latest\n\n  @property\n  def ts(self) -> str:\n    return self._ts\n  @ts.setter\n  def ts(self, ts: str):\n    self._ts = ts\n\n  @property\n  def event_ts(self) -> str:\n    return self._event_ts\n  @event_ts.setter\n  def event_ts(self, event_ts: str):\n    self._event_ts = event_ts\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema46",
+      "result": "class AnonymousSchema46(Enum): \n  CHANNEL_HISTORY_CHANGED = \"channel_history_changed\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema50",
+      "result": "class AnonymousSchema50: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema51 = AnonymousSchema51(input['type'])\n    if 'channel' in input:\n      self._channel: AnonymousSchema52 = AnonymousSchema52(input['channel'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema51:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema51):\n    self._type = type\n\n  @property\n  def channel(self) -> AnonymousSchema52:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: AnonymousSchema52):\n    self._channel = channel\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema51",
+      "result": "class AnonymousSchema51(Enum): \n  CHANNEL_JOINED = \"channel_joined\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema52",
+      "result": "class AnonymousSchema52: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'name' in input:\n      self._name: str = input['name']\n    if 'created' in input:\n      self._created: float = input['created']\n    if 'creator' in input:\n      self._creator: str = input['creator']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def name(self) -> str:\n    return self._name\n  @name.setter\n  def name(self, name: str):\n    self._name = name\n\n  @property\n  def created(self) -> float:\n    return self._created\n  @created.setter\n  def created(self, created: float):\n    self._created = created\n\n  @property\n  def creator(self) -> str:\n    return self._creator\n  @creator.setter\n  def creator(self, creator: str):\n    self._creator = creator\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema57",
+      "result": "class AnonymousSchema57: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema58 = AnonymousSchema58(input['type'])\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema58:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema58):\n    self._type = type\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema58",
+      "result": "class AnonymousSchema58(Enum): \n  CHANNEL_LEFT = \"channel_left\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema60",
+      "result": "class AnonymousSchema60: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema61 = AnonymousSchema61(input['type'])\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'ts' in input:\n      self._ts: str = input['ts']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema61:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema61):\n    self._type = type\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def ts(self) -> str:\n    return self._ts\n  @ts.setter\n  def ts(self, ts: str):\n    self._ts = ts\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema61",
+      "result": "class AnonymousSchema61(Enum): \n  CHANNEL_MARKED = \"channel_marked\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema64",
+      "result": "class AnonymousSchema64: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema65 = AnonymousSchema65(input['type'])\n    if 'channel' in input:\n      self._channel: AnonymousSchema66 = AnonymousSchema66(input['channel'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema65:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema65):\n    self._type = type\n\n  @property\n  def channel(self) -> AnonymousSchema66:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: AnonymousSchema66):\n    self._channel = channel\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema65",
+      "result": "class AnonymousSchema65(Enum): \n  CHANNEL_RENAME = \"channel_rename\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema66",
+      "result": "class AnonymousSchema66: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'name' in input:\n      self._name: str = input['name']\n    if 'created' in input:\n      self._created: float = input['created']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def name(self) -> str:\n    return self._name\n  @name.setter\n  def name(self, name: str):\n    self._name = name\n\n  @property\n  def created(self) -> float:\n    return self._created\n  @created.setter\n  def created(self, created: float):\n    self._created = created\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema70",
+      "result": "class AnonymousSchema70: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema71 = AnonymousSchema71(input['type'])\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'user' in input:\n      self._user: str = input['user']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema71:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema71):\n    self._type = type\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def user(self) -> str:\n    return self._user\n  @user.setter\n  def user(self, user: str):\n    self._user = user\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema71",
+      "result": "class AnonymousSchema71(Enum): \n  CHANNEL_UNARCHIVE = \"channel_unarchive\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema74",
+      "result": "class AnonymousSchema74: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema75 = AnonymousSchema75(input['type'])\n    if 'event_ts' in input:\n      self._event_ts: str = input['event_ts']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema75:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema75):\n    self._type = type\n\n  @property\n  def event_ts(self) -> str:\n    return self._event_ts\n  @event_ts.setter\n  def event_ts(self, event_ts: str):\n    self._event_ts = event_ts\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema75",
+      "result": "class AnonymousSchema75(Enum): \n  COMMANDS_CHANGED = \"commands_changed\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema77",
+      "result": "class AnonymousSchema77: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema78 = AnonymousSchema78(input['type'])\n    if 'user' in input:\n      self._user: str = input['user']\n    if 'dnd_status' in input:\n      self._dnd_status: AnonymousSchema80 = AnonymousSchema80(input['dnd_status'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema78:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema78):\n    self._type = type\n\n  @property\n  def user(self) -> str:\n    return self._user\n  @user.setter\n  def user(self, user: str):\n    self._user = user\n\n  @property\n  def dnd_status(self) -> AnonymousSchema80:\n    return self._dnd_status\n  @dnd_status.setter\n  def dnd_status(self, dnd_status: AnonymousSchema80):\n    self._dnd_status = dnd_status\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema78",
+      "result": "class AnonymousSchema78(Enum): \n  DND_UPDATED = \"dnd_updated\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema80",
+      "result": "class AnonymousSchema80: \n  def __init__(self, input: Dict):\n    if 'dnd_enabled' in input:\n      self._dnd_enabled: bool = input['dnd_enabled']\n    if 'next_dnd_start_ts' in input:\n      self._next_dnd_start_ts: float = input['next_dnd_start_ts']\n    if 'next_dnd_end_ts' in input:\n      self._next_dnd_end_ts: float = input['next_dnd_end_ts']\n    if 'snooze_enabled' in input:\n      self._snooze_enabled: bool = input['snooze_enabled']\n    if 'snooze_endtime' in input:\n      self._snooze_endtime: float = input['snooze_endtime']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def dnd_enabled(self) -> bool:\n    return self._dnd_enabled\n  @dnd_enabled.setter\n  def dnd_enabled(self, dnd_enabled: bool):\n    self._dnd_enabled = dnd_enabled\n\n  @property\n  def next_dnd_start_ts(self) -> float:\n    return self._next_dnd_start_ts\n  @next_dnd_start_ts.setter\n  def next_dnd_start_ts(self, next_dnd_start_ts: float):\n    self._next_dnd_start_ts = next_dnd_start_ts\n\n  @property\n  def next_dnd_end_ts(self) -> float:\n    return self._next_dnd_end_ts\n  @next_dnd_end_ts.setter\n  def next_dnd_end_ts(self, next_dnd_end_ts: float):\n    self._next_dnd_end_ts = next_dnd_end_ts\n\n  @property\n  def snooze_enabled(self) -> bool:\n    return self._snooze_enabled\n  @snooze_enabled.setter\n  def snooze_enabled(self, snooze_enabled: bool):\n    self._snooze_enabled = snooze_enabled\n\n  @property\n  def snooze_endtime(self) -> float:\n    return self._snooze_endtime\n  @snooze_endtime.setter\n  def snooze_endtime(self, snooze_endtime: float):\n    self._snooze_endtime = snooze_endtime\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema86",
+      "result": "class AnonymousSchema86: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema87 = AnonymousSchema87(input['type'])\n    if 'user' in input:\n      self._user: str = input['user']\n    if 'dnd_status' in input:\n      self._dnd_status: AnonymousSchema89 = AnonymousSchema89(input['dnd_status'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema87:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema87):\n    self._type = type\n\n  @property\n  def user(self) -> str:\n    return self._user\n  @user.setter\n  def user(self, user: str):\n    self._user = user\n\n  @property\n  def dnd_status(self) -> AnonymousSchema89:\n    return self._dnd_status\n  @dnd_status.setter\n  def dnd_status(self, dnd_status: AnonymousSchema89):\n    self._dnd_status = dnd_status\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema87",
+      "result": "class AnonymousSchema87(Enum): \n  DND_UPDATED_USER = \"dnd_updated_user\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema89",
+      "result": "class AnonymousSchema89: \n  def __init__(self, input: Dict):\n    if 'dnd_enabled' in input:\n      self._dnd_enabled: bool = input['dnd_enabled']\n    if 'next_dnd_start_ts' in input:\n      self._next_dnd_start_ts: float = input['next_dnd_start_ts']\n    if 'next_dnd_end_ts' in input:\n      self._next_dnd_end_ts: float = input['next_dnd_end_ts']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def dnd_enabled(self) -> bool:\n    return self._dnd_enabled\n  @dnd_enabled.setter\n  def dnd_enabled(self, dnd_enabled: bool):\n    self._dnd_enabled = dnd_enabled\n\n  @property\n  def next_dnd_start_ts(self) -> float:\n    return self._next_dnd_start_ts\n  @next_dnd_start_ts.setter\n  def next_dnd_start_ts(self, next_dnd_start_ts: float):\n    self._next_dnd_start_ts = next_dnd_start_ts\n\n  @property\n  def next_dnd_end_ts(self) -> float:\n    return self._next_dnd_end_ts\n  @next_dnd_end_ts.setter\n  def next_dnd_end_ts(self, next_dnd_end_ts: float):\n    self._next_dnd_end_ts = next_dnd_end_ts\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema93",
+      "result": "class AnonymousSchema93: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema94 = AnonymousSchema94(input['type'])\n    if 'email_domain' in input:\n      self._email_domain: str = input['email_domain']\n    if 'event_ts' in input:\n      self._event_ts: str = input['event_ts']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema94:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema94):\n    self._type = type\n\n  @property\n  def email_domain(self) -> str:\n    return self._email_domain\n  @email_domain.setter\n  def email_domain(self, email_domain: str):\n    self._email_domain = email_domain\n\n  @property\n  def event_ts(self) -> str:\n    return self._event_ts\n  @event_ts.setter\n  def event_ts(self, event_ts: str):\n    self._event_ts = event_ts\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema94",
+      "result": "class AnonymousSchema94(Enum): \n  EMAIL_DOMAIN_CHANGED = \"email_domain_changed\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema97",
+      "result": "class AnonymousSchema97: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema98 = AnonymousSchema98(input['type'])\n    if 'subtype' in input:\n      self._subtype: AnonymousSchema99 = AnonymousSchema99(input['subtype'])\n    if 'names' in input:\n      self._names: List[str] = input['names']\n    if 'event_ts' in input:\n      self._event_ts: str = input['event_ts']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema98:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema98):\n    self._type = type\n\n  @property\n  def subtype(self) -> AnonymousSchema99:\n    return self._subtype\n  @subtype.setter\n  def subtype(self, subtype: AnonymousSchema99):\n    self._subtype = subtype\n\n  @property\n  def names(self) -> List[str]:\n    return self._names\n  @names.setter\n  def names(self, names: List[str]):\n    self._names = names\n\n  @property\n  def event_ts(self) -> str:\n    return self._event_ts\n  @event_ts.setter\n  def event_ts(self, event_ts: str):\n    self._event_ts = event_ts\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import List, Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema98",
+      "result": "class AnonymousSchema98(Enum): \n  EMOJI_CHANGED = \"emoji_changed\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema99",
+      "result": "class AnonymousSchema99(Enum): \n  REMOVE = \"remove\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema103",
+      "result": "class AnonymousSchema103: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema104 = AnonymousSchema104(input['type'])\n    if 'subtype' in input:\n      self._subtype: AnonymousSchema105 = AnonymousSchema105(input['subtype'])\n    if 'name' in input:\n      self._name: str = input['name']\n    if 'value' in input:\n      self._value: str = input['value']\n    if 'event_ts' in input:\n      self._event_ts: str = input['event_ts']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema104:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema104):\n    self._type = type\n\n  @property\n  def subtype(self) -> AnonymousSchema105:\n    return self._subtype\n  @subtype.setter\n  def subtype(self, subtype: AnonymousSchema105):\n    self._subtype = subtype\n\n  @property\n  def name(self) -> str:\n    return self._name\n  @name.setter\n  def name(self, name: str):\n    self._name = name\n\n  @property\n  def value(self) -> str:\n    return self._value\n  @value.setter\n  def value(self, value: str):\n    self._value = value\n\n  @property\n  def event_ts(self) -> str:\n    return self._event_ts\n  @event_ts.setter\n  def event_ts(self, event_ts: str):\n    self._event_ts = event_ts\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema104",
+      "result": "class AnonymousSchema104(Enum): \n  EMOJI_CHANGED = \"emoji_changed\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema105",
+      "result": "class AnonymousSchema105(Enum): \n  ADD = \"add\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema109",
+      "result": "class AnonymousSchema109: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema110 = AnonymousSchema110(input['type'])\n    if 'file_id' in input:\n      self._file_id: str = input['file_id']\n    if 'file' in input:\n      self._file: AnonymousSchema112 = AnonymousSchema112(input['file'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema110:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema110):\n    self._type = type\n\n  @property\n  def file_id(self) -> str:\n    return self._file_id\n  @file_id.setter\n  def file_id(self, file_id: str):\n    self._file_id = file_id\n\n  @property\n  def file(self) -> AnonymousSchema112:\n    return self._file\n  @file.setter\n  def file(self, file: AnonymousSchema112):\n    self._file = file\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema110",
+      "result": "class AnonymousSchema110(Enum): \n  FILE_CHANGE = \"file_change\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema112",
+      "result": "class AnonymousSchema112: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema114",
+      "result": "class AnonymousSchema114: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema115 = AnonymousSchema115(input['type'])\n    if 'comment' in input:\n      self._comment: Any = input['comment']\n    if 'file_id' in input:\n      self._file_id: str = input['file_id']\n    if 'file' in input:\n      self._file: AnonymousSchema118 = AnonymousSchema118(input['file'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema115:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema115):\n    self._type = type\n\n  @property\n  def comment(self) -> Any:\n    return self._comment\n  @comment.setter\n  def comment(self, comment: Any):\n    self._comment = comment\n\n  @property\n  def file_id(self) -> str:\n    return self._file_id\n  @file_id.setter\n  def file_id(self, file_id: str):\n    self._file_id = file_id\n\n  @property\n  def file(self) -> AnonymousSchema118:\n    return self._file\n  @file.setter\n  def file(self, file: AnonymousSchema118):\n    self._file = file\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema115",
+      "result": "class AnonymousSchema115(Enum): \n  FILE_COMMENT_ADDED = \"file_comment_added\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema118",
+      "result": "class AnonymousSchema118: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema120",
+      "result": "class AnonymousSchema120: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema121 = AnonymousSchema121(input['type'])\n    if 'comment' in input:\n      self._comment: str = input['comment']\n    if 'file_id' in input:\n      self._file_id: str = input['file_id']\n    if 'file' in input:\n      self._file: AnonymousSchema124 = AnonymousSchema124(input['file'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema121:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema121):\n    self._type = type\n\n  @property\n  def comment(self) -> str:\n    return self._comment\n  @comment.setter\n  def comment(self, comment: str):\n    self._comment = comment\n\n  @property\n  def file_id(self) -> str:\n    return self._file_id\n  @file_id.setter\n  def file_id(self, file_id: str):\n    self._file_id = file_id\n\n  @property\n  def file(self) -> AnonymousSchema124:\n    return self._file\n  @file.setter\n  def file(self, file: AnonymousSchema124):\n    self._file = file\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema121",
+      "result": "class AnonymousSchema121(Enum): \n  FILE_COMMENT_DELETED = \"file_comment_deleted\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema124",
+      "result": "class AnonymousSchema124: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema126",
+      "result": "class AnonymousSchema126: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema127 = AnonymousSchema127(input['type'])\n    if 'comment' in input:\n      self._comment: Any = input['comment']\n    if 'file_id' in input:\n      self._file_id: str = input['file_id']\n    if 'file' in input:\n      self._file: AnonymousSchema130 = AnonymousSchema130(input['file'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema127:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema127):\n    self._type = type\n\n  @property\n  def comment(self) -> Any:\n    return self._comment\n  @comment.setter\n  def comment(self, comment: Any):\n    self._comment = comment\n\n  @property\n  def file_id(self) -> str:\n    return self._file_id\n  @file_id.setter\n  def file_id(self, file_id: str):\n    self._file_id = file_id\n\n  @property\n  def file(self) -> AnonymousSchema130:\n    return self._file\n  @file.setter\n  def file(self, file: AnonymousSchema130):\n    self._file = file\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema127",
+      "result": "class AnonymousSchema127(Enum): \n  FILE_COMMENT_EDITED = \"file_comment_edited\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema130",
+      "result": "class AnonymousSchema130: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema132",
+      "result": "class AnonymousSchema132: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema133 = AnonymousSchema133(input['type'])\n    if 'file_id' in input:\n      self._file_id: str = input['file_id']\n    if 'file' in input:\n      self._file: AnonymousSchema135 = AnonymousSchema135(input['file'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema133:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema133):\n    self._type = type\n\n  @property\n  def file_id(self) -> str:\n    return self._file_id\n  @file_id.setter\n  def file_id(self, file_id: str):\n    self._file_id = file_id\n\n  @property\n  def file(self) -> AnonymousSchema135:\n    return self._file\n  @file.setter\n  def file(self, file: AnonymousSchema135):\n    self._file = file\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema133",
+      "result": "class AnonymousSchema133(Enum): \n  FILE_CREATED = \"file_created\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema135",
+      "result": "class AnonymousSchema135: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema137",
+      "result": "class AnonymousSchema137: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema138 = AnonymousSchema138(input['type'])\n    if 'file_id' in input:\n      self._file_id: str = input['file_id']\n    if 'event_ts' in input:\n      self._event_ts: str = input['event_ts']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema138:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema138):\n    self._type = type\n\n  @property\n  def file_id(self) -> str:\n    return self._file_id\n  @file_id.setter\n  def file_id(self, file_id: str):\n    self._file_id = file_id\n\n  @property\n  def event_ts(self) -> str:\n    return self._event_ts\n  @event_ts.setter\n  def event_ts(self, event_ts: str):\n    self._event_ts = event_ts\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema138",
+      "result": "class AnonymousSchema138(Enum): \n  FILE_DELETED = \"file_deleted\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema141",
+      "result": "class AnonymousSchema141: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema142 = AnonymousSchema142(input['type'])\n    if 'file_id' in input:\n      self._file_id: str = input['file_id']\n    if 'file' in input:\n      self._file: AnonymousSchema144 = AnonymousSchema144(input['file'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema142:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema142):\n    self._type = type\n\n  @property\n  def file_id(self) -> str:\n    return self._file_id\n  @file_id.setter\n  def file_id(self, file_id: str):\n    self._file_id = file_id\n\n  @property\n  def file(self) -> AnonymousSchema144:\n    return self._file\n  @file.setter\n  def file(self, file: AnonymousSchema144):\n    self._file = file\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema142",
+      "result": "class AnonymousSchema142(Enum): \n  FILE_PUBLIC = \"file_public\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema144",
+      "result": "class AnonymousSchema144: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema146",
+      "result": "class AnonymousSchema146: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema147 = AnonymousSchema147(input['type'])\n    if 'file_id' in input:\n      self._file_id: str = input['file_id']\n    if 'file' in input:\n      self._file: AnonymousSchema149 = AnonymousSchema149(input['file'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema147:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema147):\n    self._type = type\n\n  @property\n  def file_id(self) -> str:\n    return self._file_id\n  @file_id.setter\n  def file_id(self, file_id: str):\n    self._file_id = file_id\n\n  @property\n  def file(self) -> AnonymousSchema149:\n    return self._file\n  @file.setter\n  def file(self, file: AnonymousSchema149):\n    self._file = file\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema147",
+      "result": "class AnonymousSchema147(Enum): \n  FILE_SHARED = \"file_shared\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema149",
+      "result": "class AnonymousSchema149: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema151",
+      "result": "class AnonymousSchema151: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema152 = AnonymousSchema152(input['type'])\n    if 'file_id' in input:\n      self._file_id: str = input['file_id']\n    if 'file' in input:\n      self._file: AnonymousSchema154 = AnonymousSchema154(input['file'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema152:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema152):\n    self._type = type\n\n  @property\n  def file_id(self) -> str:\n    return self._file_id\n  @file_id.setter\n  def file_id(self, file_id: str):\n    self._file_id = file_id\n\n  @property\n  def file(self) -> AnonymousSchema154:\n    return self._file\n  @file.setter\n  def file(self, file: AnonymousSchema154):\n    self._file = file\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema152",
+      "result": "class AnonymousSchema152(Enum): \n  FILE_UNSHARED = \"file_unshared\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema154",
+      "result": "class AnonymousSchema154: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema156",
+      "result": "class AnonymousSchema156: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema157 = AnonymousSchema157(input['type'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema157:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema157):\n    self._type = type\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema157",
+      "result": "class AnonymousSchema157(Enum): \n  GOODBYE = \"goodbye\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema158",
+      "result": "class AnonymousSchema158: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema159 = AnonymousSchema159(input['type'])\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema159:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema159):\n    self._type = type\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema159",
+      "result": "class AnonymousSchema159(Enum): \n  GROUP_ARCHIVE = \"group_archive\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema161",
+      "result": "class AnonymousSchema161: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema162 = AnonymousSchema162(input['type'])\n    if 'user' in input:\n      self._user: str = input['user']\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema162:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema162):\n    self._type = type\n\n  @property\n  def user(self) -> str:\n    return self._user\n  @user.setter\n  def user(self, user: str):\n    self._user = user\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema162",
+      "result": "class AnonymousSchema162(Enum): \n  GROUP_CLOSE = \"group_close\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema165",
+      "result": "class AnonymousSchema165: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema166 = AnonymousSchema166(input['type'])\n    if 'latest' in input:\n      self._latest: str = input['latest']\n    if 'ts' in input:\n      self._ts: str = input['ts']\n    if 'event_ts' in input:\n      self._event_ts: str = input['event_ts']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema166:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema166):\n    self._type = type\n\n  @property\n  def latest(self) -> str:\n    return self._latest\n  @latest.setter\n  def latest(self, latest: str):\n    self._latest = latest\n\n  @property\n  def ts(self) -> str:\n    return self._ts\n  @ts.setter\n  def ts(self, ts: str):\n    self._ts = ts\n\n  @property\n  def event_ts(self) -> str:\n    return self._event_ts\n  @event_ts.setter\n  def event_ts(self, event_ts: str):\n    self._event_ts = event_ts\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema166",
+      "result": "class AnonymousSchema166(Enum): \n  GROUP_HISTORY_CHANGED = \"group_history_changed\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema170",
+      "result": "class AnonymousSchema170: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema171 = AnonymousSchema171(input['type'])\n    if 'channel' in input:\n      self._channel: AnonymousSchema172 = AnonymousSchema172(input['channel'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema171:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema171):\n    self._type = type\n\n  @property\n  def channel(self) -> AnonymousSchema172:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: AnonymousSchema172):\n    self._channel = channel\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema171",
+      "result": "class AnonymousSchema171(Enum): \n  GROUP_JOINED = \"group_joined\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema172",
+      "result": "class AnonymousSchema172: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'name' in input:\n      self._name: str = input['name']\n    if 'created' in input:\n      self._created: float = input['created']\n    if 'creator' in input:\n      self._creator: str = input['creator']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def name(self) -> str:\n    return self._name\n  @name.setter\n  def name(self, name: str):\n    self._name = name\n\n  @property\n  def created(self) -> float:\n    return self._created\n  @created.setter\n  def created(self, created: float):\n    self._created = created\n\n  @property\n  def creator(self) -> str:\n    return self._creator\n  @creator.setter\n  def creator(self, creator: str):\n    self._creator = creator\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema177",
+      "result": "class AnonymousSchema177: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema178 = AnonymousSchema178(input['type'])\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema178:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema178):\n    self._type = type\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema178",
+      "result": "class AnonymousSchema178(Enum): \n  GROUP_LEFT = \"group_left\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema180",
+      "result": "class AnonymousSchema180: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema181 = AnonymousSchema181(input['type'])\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'ts' in input:\n      self._ts: str = input['ts']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema181:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema181):\n    self._type = type\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def ts(self) -> str:\n    return self._ts\n  @ts.setter\n  def ts(self, ts: str):\n    self._ts = ts\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema181",
+      "result": "class AnonymousSchema181(Enum): \n  GROUP_MARKED = \"group_marked\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema184",
+      "result": "class AnonymousSchema184: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema185 = AnonymousSchema185(input['type'])\n    if 'user' in input:\n      self._user: str = input['user']\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema185:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema185):\n    self._type = type\n\n  @property\n  def user(self) -> str:\n    return self._user\n  @user.setter\n  def user(self, user: str):\n    self._user = user\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema185",
+      "result": "class AnonymousSchema185(Enum): \n  GROUP_OPEN = \"group_open\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema188",
+      "result": "class AnonymousSchema188: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema189 = AnonymousSchema189(input['type'])\n    if 'channel' in input:\n      self._channel: AnonymousSchema190 = AnonymousSchema190(input['channel'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema189:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema189):\n    self._type = type\n\n  @property\n  def channel(self) -> AnonymousSchema190:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: AnonymousSchema190):\n    self._channel = channel\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema189",
+      "result": "class AnonymousSchema189(Enum): \n  GROUP_RENAME = \"group_rename\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema190",
+      "result": "class AnonymousSchema190: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'name' in input:\n      self._name: str = input['name']\n    if 'created' in input:\n      self._created: float = input['created']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def name(self) -> str:\n    return self._name\n  @name.setter\n  def name(self, name: str):\n    self._name = name\n\n  @property\n  def created(self) -> float:\n    return self._created\n  @created.setter\n  def created(self, created: float):\n    self._created = created\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema194",
+      "result": "class AnonymousSchema194: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema195 = AnonymousSchema195(input['type'])\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'user' in input:\n      self._user: str = input['user']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema195:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema195):\n    self._type = type\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def user(self) -> str:\n    return self._user\n  @user.setter\n  def user(self, user: str):\n    self._user = user\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema195",
+      "result": "class AnonymousSchema195(Enum): \n  GROUP_UNARCHIVE = \"group_unarchive\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema198",
+      "result": "class AnonymousSchema198: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema199 = AnonymousSchema199(input['type'])\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'user' in input:\n      self._user: str = input['user']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema199:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema199):\n    self._type = type\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def user(self) -> str:\n    return self._user\n  @user.setter\n  def user(self, user: str):\n    self._user = user\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema199",
+      "result": "class AnonymousSchema199(Enum): \n  IM_CLOSE = \"im_close\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema202",
+      "result": "class AnonymousSchema202: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema203 = AnonymousSchema203(input['type'])\n    if 'channel' in input:\n      self._channel: AnonymousSchema204 = AnonymousSchema204(input['channel'])\n    if 'user' in input:\n      self._user: str = input['user']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema203:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema203):\n    self._type = type\n\n  @property\n  def channel(self) -> AnonymousSchema204:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: AnonymousSchema204):\n    self._channel = channel\n\n  @property\n  def user(self) -> str:\n    return self._user\n  @user.setter\n  def user(self, user: str):\n    self._user = user\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema203",
+      "result": "class AnonymousSchema203(Enum): \n  IM_CREATED = \"im_created\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema204",
+      "result": "class AnonymousSchema204: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'name' in input:\n      self._name: str = input['name']\n    if 'created' in input:\n      self._created: float = input['created']\n    if 'creator' in input:\n      self._creator: str = input['creator']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def name(self) -> str:\n    return self._name\n  @name.setter\n  def name(self, name: str):\n    self._name = name\n\n  @property\n  def created(self) -> float:\n    return self._created\n  @created.setter\n  def created(self, created: float):\n    self._created = created\n\n  @property\n  def creator(self) -> str:\n    return self._creator\n  @creator.setter\n  def creator(self, creator: str):\n    self._creator = creator\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema210",
+      "result": "class AnonymousSchema210: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema211 = AnonymousSchema211(input['type'])\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'ts' in input:\n      self._ts: str = input['ts']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema211:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema211):\n    self._type = type\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def ts(self) -> str:\n    return self._ts\n  @ts.setter\n  def ts(self, ts: str):\n    self._ts = ts\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema211",
+      "result": "class AnonymousSchema211(Enum): \n  IM_MARKED = \"im_marked\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema214",
+      "result": "class AnonymousSchema214: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema215 = AnonymousSchema215(input['type'])\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'user' in input:\n      self._user: str = input['user']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema215:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema215):\n    self._type = type\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def user(self) -> str:\n    return self._user\n  @user.setter\n  def user(self, user: str):\n    self._user = user\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema215",
+      "result": "class AnonymousSchema215(Enum): \n  IM_OPEN = \"im_open\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema218",
+      "result": "class AnonymousSchema218: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema219 = AnonymousSchema219(input['type'])\n    if 'presence' in input:\n      self._presence: str = input['presence']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema219:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema219):\n    self._type = type\n\n  @property\n  def presence(self) -> str:\n    return self._presence\n  @presence.setter\n  def presence(self, presence: str):\n    self._presence = presence\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema219",
+      "result": "class AnonymousSchema219(Enum): \n  MANUAL_PRESENCE_CHANGE = \"manual_presence_change\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema221",
+      "result": "class AnonymousSchema221: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema222 = AnonymousSchema222(input['type'])\n    if 'user' in input:\n      self._user: str = input['user']\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'channel_type' in input:\n      self._channel_type: AnonymousSchema225 = AnonymousSchema225(input['channel_type'])\n    if 'team' in input:\n      self._team: str = input['team']\n    if 'inviter' in input:\n      self._inviter: str = input['inviter']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema222:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema222):\n    self._type = type\n\n  @property\n  def user(self) -> str:\n    return self._user\n  @user.setter\n  def user(self, user: str):\n    self._user = user\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def channel_type(self) -> AnonymousSchema225:\n    return self._channel_type\n  @channel_type.setter\n  def channel_type(self, channel_type: AnonymousSchema225):\n    self._channel_type = channel_type\n\n  @property\n  def team(self) -> str:\n    return self._team\n  @team.setter\n  def team(self, team: str):\n    self._team = team\n\n  @property\n  def inviter(self) -> str:\n    return self._inviter\n  @inviter.setter\n  def inviter(self, inviter: str):\n    self._inviter = inviter\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema222",
+      "result": "class AnonymousSchema222(Enum): \n  MEMBER_JOINED_CHANNEL = \"member_joined_channel\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema225",
+      "result": "class AnonymousSchema225(Enum): \n  C = \"C\"\n  G = \"G\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema228",
+      "result": "class AnonymousSchema228: \n  def __init__(self, input: Dict):\n    if 'type' in input:\n      self._type: AnonymousSchema229 = AnonymousSchema229(input['type'])\n    if 'user' in input:\n      self._user: str = input['user']\n    if 'channel' in input:\n      self._channel: str = input['channel']\n    if 'text' in input:\n      self._text: str = input['text']\n    if 'ts' in input:\n      self._ts: str = input['ts']\n    if 'attachments' in input:\n      self._attachments: List[Attachment] = input['attachments']\n    if 'edited' in input:\n      self._edited: AnonymousSchema254 = AnonymousSchema254(input['edited'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def type(self) -> AnonymousSchema229:\n    return self._type\n  @type.setter\n  def type(self, type: AnonymousSchema229):\n    self._type = type\n\n  @property\n  def user(self) -> str:\n    return self._user\n  @user.setter\n  def user(self, user: str):\n    self._user = user\n\n  @property\n  def channel(self) -> str:\n    return self._channel\n  @channel.setter\n  def channel(self, channel: str):\n    self._channel = channel\n\n  @property\n  def text(self) -> str:\n    return self._text\n  @text.setter\n  def text(self, text: str):\n    self._text = text\n\n  @property\n  def ts(self) -> str:\n    return self._ts\n  @ts.setter\n  def ts(self, ts: str):\n    self._ts = ts\n\n  @property\n  def attachments(self) -> List[Attachment]:\n    return self._attachments\n  @attachments.setter\n  def attachments(self, attachments: List[Attachment]):\n    self._attachments = attachments\n\n  @property\n  def edited(self) -> AnonymousSchema254:\n    return self._edited\n  @edited.setter\n  def edited(self, edited: AnonymousSchema254):\n    self._edited = edited\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, List, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema229",
+      "result": "class AnonymousSchema229(Enum): \n  MESSAGE = \"message\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Attachment",
+      "result": "class Attachment: \n  def __init__(self, input: Dict):\n    if 'fallback' in input:\n      self._fallback: str = input['fallback']\n    if 'color' in input:\n      self._color: str = input['color']\n    if 'pretext' in input:\n      self._pretext: str = input['pretext']\n    if 'author_name' in input:\n      self._author_name: str = input['author_name']\n    if 'author_link' in input:\n      self._author_link: str = input['author_link']\n    if 'author_icon' in input:\n      self._author_icon: str = input['author_icon']\n    if 'title' in input:\n      self._title: str = input['title']\n    if 'title_link' in input:\n      self._title_link: str = input['title_link']\n    if 'text' in input:\n      self._text: str = input['text']\n    if 'fields' in input:\n      self._fields: List[AnonymousSchema245] = input['fields']\n    if 'image_url' in input:\n      self._image_url: str = input['image_url']\n    if 'thumb_url' in input:\n      self._thumb_url: str = input['thumb_url']\n    if 'footer' in input:\n      self._footer: str = input['footer']\n    if 'footer_icon' in input:\n      self._footer_icon: str = input['footer_icon']\n    if 'ts' in input:\n      self._ts: float = input['ts']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def fallback(self) -> str:\n    return self._fallback\n  @fallback.setter\n  def fallback(self, fallback: str):\n    self._fallback = fallback\n\n  @property\n  def color(self) -> str:\n    return self._color\n  @color.setter\n  def color(self, color: str):\n    self._color = color\n\n  @property\n  def pretext(self) -> str:\n    return self._pretext\n  @pretext.setter\n  def pretext(self, pretext: str):\n    self._pretext = pretext\n\n  @property\n  def author_name(self) -> str:\n    return self._author_name\n  @author_name.setter\n  def author_name(self, author_name: str):\n    self._author_name = author_name\n\n  @property\n  def author_link(self) -> str:\n    return self._author_link\n  @author_link.setter\n  def author_link(self, author_link: str):\n    self._author_link = author_link\n\n  @property\n  def author_icon(self) -> str:\n    return self._author_icon\n  @author_icon.setter\n  def author_icon(self, author_icon: str):\n    self._author_icon = author_icon\n\n  @property\n  def title(self) -> str:\n    return self._title\n  @title.setter\n  def title(self, title: str):\n    self._title = title\n\n  @property\n  def title_link(self) -> str:\n    return self._title_link\n  @title_link.setter\n  def title_link(self, title_link: str):\n    self._title_link = title_link\n\n  @property\n  def text(self) -> str:\n    return self._text\n  @text.setter\n  def text(self, text: str):\n    self._text = text\n\n  @property\n  def fields(self) -> List[AnonymousSchema245]:\n    return self._fields\n  @fields.setter\n  def fields(self, fields: List[AnonymousSchema245]):\n    self._fields = fields\n\n  @property\n  def image_url(self) -> str:\n    return self._image_url\n  @image_url.setter\n  def image_url(self, image_url: str):\n    self._image_url = image_url\n\n  @property\n  def thumb_url(self) -> str:\n    return self._thumb_url\n  @thumb_url.setter\n  def thumb_url(self, thumb_url: str):\n    self._thumb_url = thumb_url\n\n  @property\n  def footer(self) -> str:\n    return self._footer\n  @footer.setter\n  def footer(self, footer: str):\n    self._footer = footer\n\n  @property\n  def footer_icon(self) -> str:\n    return self._footer_icon\n  @footer_icon.setter\n  def footer_icon(self, footer_icon: str):\n    self._footer_icon = footer_icon\n\n  @property\n  def ts(self) -> float:\n    return self._ts\n  @ts.setter\n  def ts(self, ts: float):\n    self._ts = ts\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, List, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema245",
+      "result": "class AnonymousSchema245: \n  def __init__(self, input: Dict):\n    if 'title' in input:\n      self._title: str = input['title']\n    if 'value' in input:\n      self._value: str = input['value']\n    if 'short' in input:\n      self._short: bool = input['short']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def title(self) -> str:\n    return self._title\n  @title.setter\n  def title(self, title: str):\n    self._title = title\n\n  @property\n  def value(self) -> str:\n    return self._value\n  @value.setter\n  def value(self, value: str):\n    self._value = value\n\n  @property\n  def short(self) -> bool:\n    return self._short\n  @short.setter\n  def short(self, short: bool):\n    self._short = short\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema254",
+      "result": "class AnonymousSchema254: \n  def __init__(self, input: Dict):\n    if 'user' in input:\n      self._user: str = input['user']\n    if 'ts' in input:\n      self._ts: str = input['ts']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def user(self) -> str:\n    return self._user\n  @user.setter\n  def user(self, user: str):\n    self._user = user\n\n  @property\n  def ts(self) -> str:\n    return self._ts\n  @ts.setter\n  def ts(self, ts: str):\n    self._ts = ts\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    }
+  ]
+}

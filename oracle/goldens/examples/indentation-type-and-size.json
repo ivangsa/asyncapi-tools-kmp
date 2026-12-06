@@ -1,0 +1,11 @@
+{
+  "case": "examples/indentation-type-and-size.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "class Root {\n\t\t\t\tprivate _email?: string;\n\n\t\t\t\tconstructor(input: {\n\t\t\t\t\t\t\t\temail?: string,\n\t\t\t\t}) {\n\t\t\t\t\t\t\t\tthis._email = input.email;\n\t\t\t\t}\n\n\t\t\t\tget email(): string | undefined { return this._email; }\n\t\t\t\tset email(email: string | undefined) { this._email = email; }\n}",
+      "dependencies": []
+    }
+  ]
+}

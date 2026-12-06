@@ -1,0 +1,16 @@
+{
+  "case": "asyncapi/correlation-id-rust.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "LightMeasuredPayload",
+      "result": "// LightMeasuredPayload represents a LightMeasuredPayload model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct LightMeasuredPayload {\n    #[serde(rename=\"lumens\", skip_serializing_if = \"Option::is_none\")]\n    pub lumens: Option<i32>,\n    #[serde(rename=\"sentAt\", skip_serializing_if = \"Option::is_none\")]\n    pub sent_at: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "DimLightPayload",
+      "result": "// DimLightPayload represents a DimLightPayload model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct DimLightPayload {\n    #[serde(rename=\"percentage\", skip_serializing_if = \"Option::is_none\")]\n    pub percentage: Option<i32>,\n    #[serde(rename=\"sentAt\", skip_serializing_if = \"Option::is_none\")]\n    pub sent_at: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

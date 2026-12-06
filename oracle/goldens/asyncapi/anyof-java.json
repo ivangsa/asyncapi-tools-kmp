@@ -1,0 +1,27 @@
+{
+  "case": "asyncapi/anyof-java.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_1",
+      "result": "/**\n * AnonymousSchema_1 represents a union of types: ObjectWithKey, ObjectWithKey2\n */\npublic interface AnonymousSchema_1 {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "ObjectWithKey",
+      "result": "public class ObjectWithKey implements AnonymousSchema_1 {\n  private String key;\n  private Map<String, Object> additionalProperties;\n\n  public String getKey() { return this.key; }\n  public void setKey(String key) { this.key = key; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "ObjectWithKey2",
+      "result": "public class ObjectWithKey2 implements AnonymousSchema_1 {\n  private String key2;\n  private Map<String, Object> additionalProperties;\n\n  public String getKey2() { return this.key2; }\n  public void setKey2(String key2) { this.key2 = key2; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

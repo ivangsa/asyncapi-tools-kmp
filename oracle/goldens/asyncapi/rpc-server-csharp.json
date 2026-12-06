@@ -1,0 +1,20 @@
+{
+  "case": "asyncapi/rpc-server-csharp.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_2",
+      "result": "public partial class AnonymousSchema_2\n{\n  private double? result;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public double? Result \n  {\n    get { return result; }\n    set { this.result = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_4",
+      "result": "public partial class AnonymousSchema_4\n{\n  private double[]? numbers;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public double[]? Numbers \n  {\n    get { return numbers; }\n    set { this.numbers = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    }
+  ]
+}

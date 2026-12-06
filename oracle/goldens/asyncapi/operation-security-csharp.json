@@ -1,0 +1,39 @@
+{
+  "case": "asyncapi/operation-security-csharp.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_4",
+      "result": "public partial class AnonymousSchema_4\n{\n  private MetaData? metadata;\n  private Notification? notification;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public MetaData? Metadata \n  {\n    get { return metadata; }\n    set { this.metadata = value; }\n  }\n\n  public Notification? Notification \n  {\n    get { return notification; }\n    set { this.notification = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "MetaData",
+      "result": "public partial class MetaData\n{\n  private string? topic;\n  private string? schemaVersion;\n  private bool? deprecated;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Topic \n  {\n    get { return topic; }\n    set { this.topic = value; }\n  }\n\n  public string? SchemaVersion \n  {\n    get { return schemaVersion; }\n    set { this.schemaVersion = value; }\n  }\n\n  public bool? Deprecated \n  {\n    get { return deprecated; }\n    set { this.deprecated = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "Notification",
+      "result": "public partial class Notification\n{\n  private string? notificationId;\n  private string? eventDate;\n  private string? publishDate;\n  private int? publishAttemptCount;\n  private AuthorizationRevocationData? data;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? NotificationId \n  {\n    get { return notificationId; }\n    set { this.notificationId = value; }\n  }\n\n  public string? EventDate \n  {\n    get { return eventDate; }\n    set { this.eventDate = value; }\n  }\n\n  public string? PublishDate \n  {\n    get { return publishDate; }\n    set { this.publishDate = value; }\n  }\n\n  public int? PublishAttemptCount \n  {\n    get { return publishAttemptCount; }\n    set { this.publishAttemptCount = value; }\n  }\n\n  public AuthorizationRevocationData? Data \n  {\n    get { return data; }\n    set { this.data = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AuthorizationRevocationData",
+      "result": "public partial class AuthorizationRevocationData\n{\n  private string? username;\n  private string? userId;\n  private string? eiasToken;\n  private AnonymousSchema_15? revokeReason;\n  private string? revocationDate;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Username \n  {\n    get { return username; }\n    set { this.username = value; }\n  }\n\n  public string? UserId \n  {\n    get { return userId; }\n    set { this.userId = value; }\n  }\n\n  public string? EiasToken \n  {\n    get { return eiasToken; }\n    set { this.eiasToken = value; }\n  }\n\n  public AnonymousSchema_15? RevokeReason \n  {\n    get { return revokeReason; }\n    set { this.revokeReason = value; }\n  }\n\n  public string? RevocationDate \n  {\n    get { return revocationDate; }\n    set { this.revocationDate = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "public enum AnonymousSchema_15\n{\n  REVOKED_BY_APP,\n  REVOKED_BY_USER,\n  REVOKED_BY_ADMIN,\n  PASSWORD_CHANGE\n}\n\npublic static class AnonymousSchema_15Extensions\n{\n  public static string? GetValue(this AnonymousSchema_15 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_15.REVOKED_BY_APP: return \"REVOKED_BY_APP\";\n      case AnonymousSchema_15.REVOKED_BY_USER: return \"REVOKED_BY_USER\";\n      case AnonymousSchema_15.REVOKED_BY_ADMIN: return \"REVOKED_BY_ADMIN\";\n      case AnonymousSchema_15.PASSWORD_CHANGE: return \"PASSWORD_CHANGE\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_15? ToAnonymousSchema_15(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"REVOKED_BY_APP\": return AnonymousSchema_15.REVOKED_BY_APP;\n      case \"REVOKED_BY_USER\": return AnonymousSchema_15.REVOKED_BY_USER;\n      case \"REVOKED_BY_ADMIN\": return AnonymousSchema_15.REVOKED_BY_ADMIN;\n      case \"PASSWORD_CHANGE\": return AnonymousSchema_15.PASSWORD_CHANGE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

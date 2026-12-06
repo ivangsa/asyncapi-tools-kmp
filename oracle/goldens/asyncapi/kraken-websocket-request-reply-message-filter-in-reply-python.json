@@ -1,0 +1,140 @@
+{
+  "case": "asyncapi/kraken-websocket-request-reply-message-filter-in-reply-python.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Pong",
+      "result": "class Pong: \n  def __init__(self, input: Dict):\n    self._event: str = 'pong'\n    if 'reqid' in input:\n      self._reqid: int = input['reqid']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def event(self) -> str:\n    return self._event\n\n  @property\n  def reqid(self) -> int:\n    return self._reqid\n  @reqid.setter\n  def reqid(self, reqid: int):\n    self._reqid = reqid\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "Ping",
+      "result": "class Ping: \n  def __init__(self, input: Dict):\n    self._event: str = 'ping'\n    if 'reqid' in input:\n      self._reqid: int = input['reqid']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def event(self) -> str:\n    return self._event\n\n  @property\n  def reqid(self) -> int:\n    return self._reqid\n  @reqid.setter\n  def reqid(self, reqid: int):\n    self._reqid = reqid\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "class Heartbeat: \n  def __init__(self, input: Dict):\n    self._event: str = 'heartbeat'\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def event(self) -> str:\n    return self._event\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "SystemStatus",
+      "result": "class SystemStatus: \n  def __init__(self, input: Dict):\n    self._event: str = 'systemStatus'\n    if 'connection_id' in input:\n      self._connection_id: int = input['connection_id']\n    if 'status' in input:\n      self._status: Status = Status(input['status'])\n    if 'version' in input:\n      self._version: str = input['version']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def event(self) -> str:\n    return self._event\n\n  @property\n  def connection_id(self) -> int:\n    return self._connection_id\n  @connection_id.setter\n  def connection_id(self, connection_id: int):\n    self._connection_id = connection_id\n\n  @property\n  def status(self) -> Status:\n    return self._status\n  @status.setter\n  def status(self, status: Status):\n    self._status = status\n\n  @property\n  def version(self) -> str:\n    return self._version\n  @version.setter\n  def version(self, version: str):\n    self._version = version\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "Status",
+      "result": "class Status(Enum): \n  ONLINE = \"online\"\n  MAINTENANCE = \"maintenance\"\n  CANCEL_ONLY = \"cancel_only\"\n  LIMIT_ONLY = \"limit_only\"\n  POST_ONLY = \"post_only\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "SubscriptionStatusError",
+      "result": "class SubscriptionStatusError: \n  def __init__(self, input: Dict):\n    self._error_message: str = input['error_message']\n    self._event: str = 'subscriptionStatus'\n    if 'reqid' in input:\n      self._reqid: int = input['reqid']\n    if 'pair' in input:\n      self._pair: List[str] = input['pair']\n    if 'status' in input:\n      self._status: Status = Status(input['status'])\n    if 'subscription' in input:\n      self._subscription: AnonymousSchema10 = AnonymousSchema10(input['subscription'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def error_message(self) -> str:\n    return self._error_message\n  @error_message.setter\n  def error_message(self, error_message: str):\n    self._error_message = error_message\n\n  @property\n  def event(self) -> str:\n    return self._event\n\n  @property\n  def reqid(self) -> int:\n    return self._reqid\n  @reqid.setter\n  def reqid(self, reqid: int):\n    self._reqid = reqid\n\n  @property\n  def pair(self) -> List[str]:\n    return self._pair\n  @pair.setter\n  def pair(self, pair: List[str]):\n    self._pair = pair\n\n  @property\n  def status(self) -> Status:\n    return self._status\n  @status.setter\n  def status(self, status: Status):\n    self._status = status\n\n  @property\n  def subscription(self) -> AnonymousSchema10:\n    return self._subscription\n  @subscription.setter\n  def subscription(self, subscription: AnonymousSchema10):\n    self._subscription = subscription\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import List, Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema10",
+      "result": "class AnonymousSchema10: \n  def __init__(self, input: Dict):\n    if 'depth' in input:\n      self._depth: Depth = Depth(input['depth'])\n    if 'interval' in input:\n      self._interval: Interval = Interval(input['interval'])\n    if 'maxratecount' in input:\n      self._maxratecount: int = input['maxratecount']\n    self._name: Name = Name(input['name'])\n    if 'token' in input:\n      self._token: str = input['token']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def depth(self) -> Depth:\n    return self._depth\n  @depth.setter\n  def depth(self, depth: Depth):\n    self._depth = depth\n\n  @property\n  def interval(self) -> Interval:\n    return self._interval\n  @interval.setter\n  def interval(self, interval: Interval):\n    self._interval = interval\n\n  @property\n  def maxratecount(self) -> int:\n    return self._maxratecount\n  @maxratecount.setter\n  def maxratecount(self, maxratecount: int):\n    self._maxratecount = maxratecount\n\n  @property\n  def name(self) -> Name:\n    return self._name\n  @name.setter\n  def name(self, name: Name):\n    self._name = name\n\n  @property\n  def token(self) -> str:\n    return self._token\n  @token.setter\n  def token(self, token: str):\n    self._token = token\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "Depth",
+      "result": "class Depth(Enum): \n  NUMBER_10 = 10\n  NUMBER_25 = 25\n  NUMBER_100 = 100\n  NUMBER_500 = 500\n  NUMBER_1000 = 1000",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Interval",
+      "result": "class Interval(Enum): \n  NUMBER_1 = 1\n  NUMBER_5 = 5\n  NUMBER_15 = 15\n  NUMBER_30 = 30\n  NUMBER_60 = 60\n  NUMBER_240 = 240\n  NUMBER_1440 = 1440\n  NUMBER_10080 = 10080\n  NUMBER_21600 = 21600",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Name",
+      "result": "class Name(Enum): \n  BOOK = \"book\"\n  OHLC = \"ohlc\"\n  OPEN_ORDERS = \"openOrders\"\n  OWN_TRADES = \"ownTrades\"\n  SPREAD = \"spread\"\n  TICKER = \"ticker\"\n  TRADE = \"trade\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "SubscriptionStatusSuccess",
+      "result": "class SubscriptionStatusSuccess: \n  def __init__(self, input: Dict):\n    self._channel_id: str = input['channel_id']\n    self._channel_name: str = input['channel_name']\n    self._event: str = 'subscriptionStatus'\n    if 'reqid' in input:\n      self._reqid: int = input['reqid']\n    if 'pair' in input:\n      self._pair: List[str] = input['pair']\n    if 'status' in input:\n      self._status: Status = Status(input['status'])\n    if 'subscription' in input:\n      self._subscription: AnonymousSchema10 = AnonymousSchema10(input['subscription'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def channel_id(self) -> str:\n    return self._channel_id\n  @channel_id.setter\n  def channel_id(self, channel_id: str):\n    self._channel_id = channel_id\n\n  @property\n  def channel_name(self) -> str:\n    return self._channel_name\n  @channel_name.setter\n  def channel_name(self, channel_name: str):\n    self._channel_name = channel_name\n\n  @property\n  def event(self) -> str:\n    return self._event\n\n  @property\n  def reqid(self) -> int:\n    return self._reqid\n  @reqid.setter\n  def reqid(self, reqid: int):\n    self._reqid = reqid\n\n  @property\n  def pair(self) -> List[str]:\n    return self._pair\n  @pair.setter\n  def pair(self, pair: List[str]):\n    self._pair = pair\n\n  @property\n  def status(self) -> Status:\n    return self._status\n  @status.setter\n  def status(self, status: Status):\n    self._status = status\n\n  @property\n  def subscription(self) -> AnonymousSchema10:\n    return self._subscription\n  @subscription.setter\n  def subscription(self, subscription: AnonymousSchema10):\n    self._subscription = subscription\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import List, Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema16",
+      "result": "class AnonymousSchema16: \n  def __init__(self, input: Dict):\n    self._event: str = 'currencyInfo'\n    if 'reqid' in input:\n      self._reqid: int = input['reqid']\n    if 'data' in input:\n      self._data: dict[str, Any] = input['data']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def event(self) -> str:\n    return self._event\n\n  @property\n  def reqid(self) -> int:\n    return self._reqid\n  @reqid.setter\n  def reqid(self, reqid: int):\n    self._reqid = reqid\n\n  @property\n  def data(self) -> dict[str, Any]:\n    return self._data\n  @data.setter\n  def data(self, data: dict[str, Any]):\n    self._data = data\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "Subscribe",
+      "result": "class Subscribe: \n  def __init__(self, input: Dict):\n    self._event: str = 'subscribe'\n    if 'reqid' in input:\n      self._reqid: int = input['reqid']\n    if 'pair' in input:\n      self._pair: List[str] = input['pair']\n    if 'subscription' in input:\n      self._subscription: AnonymousSchema13 = AnonymousSchema13(input['subscription'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def event(self) -> str:\n    return self._event\n\n  @property\n  def reqid(self) -> int:\n    return self._reqid\n  @reqid.setter\n  def reqid(self, reqid: int):\n    self._reqid = reqid\n\n  @property\n  def pair(self) -> List[str]:\n    return self._pair\n  @pair.setter\n  def pair(self, pair: List[str]):\n    self._pair = pair\n\n  @property\n  def subscription(self) -> AnonymousSchema13:\n    return self._subscription\n  @subscription.setter\n  def subscription(self, subscription: AnonymousSchema13):\n    self._subscription = subscription\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import List, Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema13",
+      "result": "class AnonymousSchema13: \n  def __init__(self, input: Dict):\n    if 'depth' in input:\n      self._depth: Depth = Depth(input['depth'])\n    if 'interval' in input:\n      self._interval: Interval = Interval(input['interval'])\n    self._name: Name = Name(input['name'])\n    if 'ratecounter' in input:\n      self._ratecounter: bool = input['ratecounter']\n    if 'snapshot' in input:\n      self._snapshot: bool = input['snapshot']\n    if 'token' in input:\n      self._token: str = input['token']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def depth(self) -> Depth:\n    return self._depth\n  @depth.setter\n  def depth(self, depth: Depth):\n    self._depth = depth\n\n  @property\n  def interval(self) -> Interval:\n    return self._interval\n  @interval.setter\n  def interval(self, interval: Interval):\n    self._interval = interval\n\n  @property\n  def name(self) -> Name:\n    return self._name\n  @name.setter\n  def name(self, name: Name):\n    self._name = name\n\n  @property\n  def ratecounter(self) -> bool:\n    return self._ratecounter\n  @ratecounter.setter\n  def ratecounter(self, ratecounter: bool):\n    self._ratecounter = ratecounter\n\n  @property\n  def snapshot(self) -> bool:\n    return self._snapshot\n  @snapshot.setter\n  def snapshot(self, snapshot: bool):\n    self._snapshot = snapshot\n\n  @property\n  def token(self) -> str:\n    return self._token\n  @token.setter\n  def token(self, token: str):\n    self._token = token\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "Unsubscribe",
+      "result": "class Unsubscribe: \n  def __init__(self, input: Dict):\n    self._event: str = 'unsubscribe'\n    if 'reqid' in input:\n      self._reqid: int = input['reqid']\n    if 'pair' in input:\n      self._pair: List[str] = input['pair']\n    if 'subscription' in input:\n      self._subscription: AnonymousSchema15 = AnonymousSchema15(input['subscription'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def event(self) -> str:\n    return self._event\n\n  @property\n  def reqid(self) -> int:\n    return self._reqid\n  @reqid.setter\n  def reqid(self, reqid: int):\n    self._reqid = reqid\n\n  @property\n  def pair(self) -> List[str]:\n    return self._pair\n  @pair.setter\n  def pair(self, pair: List[str]):\n    self._pair = pair\n\n  @property\n  def subscription(self) -> AnonymousSchema15:\n    return self._subscription\n  @subscription.setter\n  def subscription(self, subscription: AnonymousSchema15):\n    self._subscription = subscription\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import List, Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema15",
+      "result": "class AnonymousSchema15: \n  def __init__(self, input: Dict):\n    if 'depth' in input:\n      self._depth: Depth = Depth(input['depth'])\n    if 'interval' in input:\n      self._interval: Interval = Interval(input['interval'])\n    self._name: Name = Name(input['name'])\n    if 'token' in input:\n      self._token: str = input['token']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def depth(self) -> Depth:\n    return self._depth\n  @depth.setter\n  def depth(self, depth: Depth):\n    self._depth = depth\n\n  @property\n  def interval(self) -> Interval:\n    return self._interval\n  @interval.setter\n  def interval(self, interval: Interval):\n    self._interval = interval\n\n  @property\n  def name(self) -> Name:\n    return self._name\n  @name.setter\n  def name(self, name: Name):\n    self._name = name\n\n  @property\n  def token(self) -> str:\n    return self._token\n  @token.setter\n  def token(self, token: str):\n    self._token = token\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    }
+  ]
+}

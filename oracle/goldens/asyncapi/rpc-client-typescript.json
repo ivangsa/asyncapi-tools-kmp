@@ -1,0 +1,16 @@
+{
+  "case": "asyncapi/rpc-client-typescript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_2",
+      "result": "class AnonymousSchema_2 {\n  private _result?: number;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    result?: number,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._result = input.result;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get result(): number | undefined { return this._result; }\n  set result(result: number | undefined) { this._result = result; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_4",
+      "result": "class AnonymousSchema_4 {\n  private _numbers?: number[];\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    numbers?: number[],\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._numbers = input.numbers;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get numbers(): number[] | undefined { return this._numbers; }\n  set numbers(numbers: number[] | undefined) { this._numbers = numbers; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

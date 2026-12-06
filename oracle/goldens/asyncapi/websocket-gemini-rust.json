@@ -1,0 +1,41 @@
+{
+  "case": "asyncapi/websocket-gemini-rust.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Market",
+      "result": "// Market represents a union of types: Heartbeat, Update\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum Market {\n    #[serde(rename=\"Heartbeat\")]\n    Heartbeat(crate::Heartbeat),\n    #[serde(rename=\"Update\")]\n    Update(crate::Update),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "// Heartbeat represents a Heartbeat model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Heartbeat {\n    #[serde(rename=\"type\")]\n    pub reserved_type: String,\n    #[serde(rename=\"socket_sequence\")]\n    pub socket_sequence: i32,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Update",
+      "result": "// Update represents a Update model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Update {\n    #[serde(rename=\"type\")]\n    pub reserved_type: String,\n    #[serde(rename=\"eventId\")]\n    pub event_id: String,\n    #[serde(rename=\"events\")]\n    pub events: Vec<crate::AnonymousSchema5>,\n    #[serde(rename=\"timestamp\")]\n    pub timestamp: String,\n    #[serde(rename=\"timestampms\")]\n    pub timestampms: String,\n    #[serde(rename=\"socket_sequence\")]\n    pub socket_sequence: i32,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema5",
+      "result": "// AnonymousSchema5 represents a AnonymousSchema5 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, PartialOrd, Serialize)]\npub struct AnonymousSchema5 {\n    #[serde(rename=\"type\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_type: Option<Box<crate::AnonymousSchema6>>,\n    #[serde(rename=\"price\", skip_serializing_if = \"Option::is_none\")]\n    pub price: Option<f64>,\n    #[serde(rename=\"side\", skip_serializing_if = \"Option::is_none\")]\n    pub side: Option<Box<crate::AnonymousSchema8>>,\n    #[serde(rename=\"reason\", skip_serializing_if = \"Option::is_none\")]\n    pub reason: Option<Box<crate::AnonymousSchema9>>,\n    #[serde(rename=\"remaining\", skip_serializing_if = \"Option::is_none\")]\n    pub remaining: Option<f64>,\n    #[serde(rename=\"delta\", skip_serializing_if = \"Option::is_none\")]\n    pub delta: Option<f64>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema6",
+      "result": "// AnonymousSchema6 represents a AnonymousSchema6 model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum AnonymousSchema6 {\n    #[serde(rename=\"trade\")]\n    Trade,\n    #[serde(rename=\"change\")]\n    Change,\n    #[serde(rename=\"auction, block_trade\")]\n    AuctionCommaBlockTrade,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema8",
+      "result": "// AnonymousSchema8 represents a AnonymousSchema8 model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum AnonymousSchema8 {\n    #[serde(rename=\"bid\")]\n    Bid,\n    #[serde(rename=\"side\")]\n    Side,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema9",
+      "result": "// AnonymousSchema9 represents a AnonymousSchema9 model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum AnonymousSchema9 {\n    #[serde(rename=\"place\")]\n    Place,\n    #[serde(rename=\"trade\")]\n    Trade,\n    #[serde(rename=\"cancel\")]\n    Cancel,\n    #[serde(rename=\"initial\")]\n    Initial,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

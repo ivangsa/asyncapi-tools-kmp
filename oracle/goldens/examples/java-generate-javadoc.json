@@ -1,0 +1,13 @@
+{
+  "case": "examples/java-generate-javadoc.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "JavaDoc",
+      "result": "/**\n * Description for class\n * Examples: {\"prop\":\"value\"}\n */\npublic class JavaDoc {\n  private String prop;\n  private Map<String, Object> additionalProperties;\n\n  /**\n   * Description for prop\n   * Examples: exampleValue\n   */\n  public String getProp() { return this.prop; }\n  public void setProp(String prop) { this.prop = prop; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

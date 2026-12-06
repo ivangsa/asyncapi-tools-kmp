@@ -1,0 +1,21 @@
+{
+  "case": "asyncapi/anyof-php.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey",
+      "result": "final class ObjectWithKey\n{\n  private ?string $key;\n  private mixed $additionalProperties;\n\n  public function getKey(): ?string { return $this->key; }\n  public function setKey(?string $key): void { $this->key = $key; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey2",
+      "result": "final class ObjectWithKey2\n{\n  private ?string $key2;\n  private mixed $additionalProperties;\n\n  public function getKey2(): ?string { return $this->key2; }\n  public function setKey2(?string $key2): void { $this->key2 = $key2; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "case": "examples/generate-go-asyncapi-comments.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "StockUpdatePayload",
+      "result": "// Payload for updating stock information\ntype StockUpdatePayload struct {\n  ProductId string `json:\"productId\" binding:\"required\"`\n  // The updated quantity of the product\n  Quantity int `json:\"quantity,omitempty\"`\n  // Warehouse location of the product\n  Location string `json:\"location,omitempty\"`\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LowStockPayload",
+      "result": "// Payload for low stock alerts\ntype LowStockPayload struct {\n  ProductId string `json:\"productId\" binding:\"required\"`\n  // The stock level threshold\n  Threshold int `json:\"threshold\" binding:\"required\"`\n  // The current stock level\n  CurrentStock int `json:\"currentStock,omitempty\"`\n}",
+      "dependencies": []
+    }
+  ]
+}

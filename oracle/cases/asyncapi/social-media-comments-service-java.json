@@ -1,0 +1,8 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example social-media/comments-service (multi-file, relative $refs via file URI) -> java (default options)",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/social-media/comments-service/asyncapi.yaml",
+  "inputUri": true
+}

@@ -1,0 +1,41 @@
+{
+  "case": "asyncapi/websocket-gemini-kotlin.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "data class Heartbeat(\n    val type: String,\n    val socketSequence: Int,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Update",
+      "result": "data class Update(\n    val type: String,\n    val eventId: String,\n    val events: List<AnonymousSchema_5>,\n    val timestamp: String,\n    val timestampms: String,\n    val socketSequence: Int,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_5",
+      "result": "data class AnonymousSchema_5(\n    val type: AnonymousSchema_6? = null,\n    val price: Double? = null,\n    val side: AnonymousSchema_8? = null,\n    val reason: AnonymousSchema_9? = null,\n    val remaining: Double? = null,\n    val delta: Double? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_6",
+      "result": "enum class AnonymousSchema_6(val value: String) {\n    TRADE(\"trade\"), \n    CHANGE(\"change\"), \n    AUCTION_COMMA_BLOCK_TRADE(\"auction, block_trade\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "enum class AnonymousSchema_8(val value: String) {\n    BID(\"bid\"), \n    SIDE(\"side\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_9",
+      "result": "enum class AnonymousSchema_9(val value: String) {\n    PLACE(\"place\"), \n    TRADE(\"trade\"), \n    CANCEL(\"cancel\"), \n    INITIAL(\"initial\");\n}",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "case": "examples/scala-generate-documentation.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "/**\n * Description for class\n * \n * @property email Description for the email property\n */\ncase class Root(\n  email: Option[String],\n)",
+      "dependencies": []
+    }
+  ]
+}

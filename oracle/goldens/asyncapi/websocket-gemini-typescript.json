@@ -1,0 +1,41 @@
+{
+  "case": "asyncapi/websocket-gemini-typescript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Market",
+      "result": "type Market = Heartbeat | Update;",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "class Heartbeat {\n  private _reservedType: 'heartbeat' = 'heartbeat';\n  private _socketSequence: number;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    socketSequence: number,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._socketSequence = input.socketSequence;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): 'heartbeat' { return this._reservedType; }\n\n  get socketSequence(): number { return this._socketSequence; }\n  set socketSequence(socketSequence: number) { this._socketSequence = socketSequence; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Update",
+      "result": "class Update {\n  private _reservedType: 'heartbeat' = 'heartbeat';\n  private _eventId: 'heartbeat' = 'heartbeat';\n  private _events: AnonymousSchema_5[];\n  private _timestamp: 'heartbeat' = 'heartbeat';\n  private _timestampms: 'heartbeat' = 'heartbeat';\n  private _socketSequence: number;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    events: AnonymousSchema_5[],\n    socketSequence: number,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._events = input.events;\n    this._socketSequence = input.socketSequence;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): 'heartbeat' { return this._reservedType; }\n\n  get eventId(): 'heartbeat' { return this._eventId; }\n\n  get events(): AnonymousSchema_5[] { return this._events; }\n  set events(events: AnonymousSchema_5[]) { this._events = events; }\n\n  get timestamp(): 'heartbeat' { return this._timestamp; }\n\n  get timestampms(): 'heartbeat' { return this._timestampms; }\n\n  get socketSequence(): number { return this._socketSequence; }\n  set socketSequence(socketSequence: number) { this._socketSequence = socketSequence; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_5",
+      "result": "class AnonymousSchema_5 {\n  private _reservedType?: AnonymousSchema_6;\n  private _price?: number;\n  private _side?: AnonymousSchema_8;\n  private _reason?: AnonymousSchema_9;\n  private _remaining?: number;\n  private _delta?: number;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_6,\n    price?: number,\n    side?: AnonymousSchema_8,\n    reason?: AnonymousSchema_9,\n    remaining?: number,\n    delta?: number,\n  }) {\n    this._reservedType = input.reservedType;\n    this._price = input.price;\n    this._side = input.side;\n    this._reason = input.reason;\n    this._remaining = input.remaining;\n    this._delta = input.delta;\n  }\n\n  get reservedType(): AnonymousSchema_6 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_6 | undefined) { this._reservedType = reservedType; }\n\n  get price(): number | undefined { return this._price; }\n  set price(price: number | undefined) { this._price = price; }\n\n  get side(): AnonymousSchema_8 | undefined { return this._side; }\n  set side(side: AnonymousSchema_8 | undefined) { this._side = side; }\n\n  get reason(): AnonymousSchema_9 | undefined { return this._reason; }\n  set reason(reason: AnonymousSchema_9 | undefined) { this._reason = reason; }\n\n  get remaining(): number | undefined { return this._remaining; }\n  set remaining(remaining: number | undefined) { this._remaining = remaining; }\n\n  get delta(): number | undefined { return this._delta; }\n  set delta(delta: number | undefined) { this._delta = delta; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_6",
+      "result": "enum AnonymousSchema_6 {\n  TRADE = \"trade\",\n  CHANGE = \"change\",\n  AUCTION_COMMA_SPACE_BLOCK_TRADE = \"auction, block_trade\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "enum AnonymousSchema_8 {\n  BID = \"bid\",\n  SIDE = \"side\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_9",
+      "result": "enum AnonymousSchema_9 {\n  PLACE = \"place\",\n  TRADE = \"trade\",\n  CANCEL = \"cancel\",\n  INITIAL = \"initial\",\n}",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/application-headers-typescript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "LightMeasuredPayload",
+      "result": "class LightMeasuredPayload {\n  private _lumens?: number;\n  private _sentAt?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    lumens?: number,\n    sentAt?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._lumens = input.lumens;\n    this._sentAt = input.sentAt;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get lumens(): number | undefined { return this._lumens; }\n  set lumens(lumens: number | undefined) { this._lumens = lumens; }\n\n  get sentAt(): string | undefined { return this._sentAt; }\n  set sentAt(sentAt: string | undefined) { this._sentAt = sentAt; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

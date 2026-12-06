@@ -1,0 +1,21 @@
+{
+  "description": "Upstream example python-generate-json-serializer-and-deserializer; upstream uses PythonFileGenerator.generate (same in-memory output)",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "PYTHON_JSON_SERIALIZER_PRESET"
+    }
+  ],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email"
+      }
+    }
+  }
+}

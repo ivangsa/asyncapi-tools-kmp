@@ -1,0 +1,27 @@
+{
+  "description": "Upstream example java-generate-hashcode",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET",
+      "options": {
+        "equal": false,
+        "hashCode": true,
+        "classToString": false,
+        "marshalling": false
+      }
+    }
+  ],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email"
+      }
+    }
+  }
+}

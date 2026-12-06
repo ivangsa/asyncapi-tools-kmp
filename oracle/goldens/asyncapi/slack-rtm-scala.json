@@ -1,0 +1,606 @@
+{
+  "case": "asyncapi/slack-rtm-scala.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_1",
+      "result": "case class AnonymousSchema_1(\n  id: Option[Double],\n  reservedType: Option[AnonymousSchema_3.Value],\n  channel: Option[String],\n  text: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_3",
+      "result": "object AnonymousSchema_3 extends Enumeration {\n  type AnonymousSchema_3 = Value\n\n  val Message: AnonymousSchema_3.Value = Value(\"message\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_6",
+      "result": "case class AnonymousSchema_6(\n  reservedType: Option[AnonymousSchema_7.Value],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_7",
+      "result": "object AnonymousSchema_7 extends Enumeration {\n  type AnonymousSchema_7 = Value\n\n  val Hello: AnonymousSchema_7.Value = Value(\"hello\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "case class AnonymousSchema_8(\n  reservedType: Option[AnonymousSchema_9.Value],\n  error: Option[AnonymousSchema_10],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_9",
+      "result": "object AnonymousSchema_9 extends Enumeration {\n  type AnonymousSchema_9 = Value\n\n  val Error: AnonymousSchema_9.Value = Value(\"error\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_10",
+      "result": "case class AnonymousSchema_10(\n  code: Option[Double],\n  msg: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_13",
+      "result": "case class AnonymousSchema_13(\n  reservedType: Option[AnonymousSchema_14.Value],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_14",
+      "result": "object AnonymousSchema_14 extends Enumeration {\n  type AnonymousSchema_14 = Value\n\n  val AccountsChanged: AnonymousSchema_14.Value = Value(\"accounts_changed\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "case class AnonymousSchema_15(\n  reservedType: Option[AnonymousSchema_16.Value],\n  bot: Option[AnonymousSchema_17],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_16",
+      "result": "object AnonymousSchema_16 extends Enumeration {\n  type AnonymousSchema_16 = Value\n\n  val BotAdded: AnonymousSchema_16.Value = Value(\"bot_added\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_17",
+      "result": "case class AnonymousSchema_17(\n  id: Option[String],\n  appId: Option[String],\n  name: Option[String],\n  icons: Option[Map[String, String]],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_23",
+      "result": "case class AnonymousSchema_23(\n  reservedType: Option[AnonymousSchema_24.Value],\n  bot: Option[AnonymousSchema_25],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_24",
+      "result": "object AnonymousSchema_24 extends Enumeration {\n  type AnonymousSchema_24 = Value\n\n  val BotAdded: AnonymousSchema_24.Value = Value(\"bot_added\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_25",
+      "result": "case class AnonymousSchema_25(\n  id: Option[String],\n  appId: Option[String],\n  name: Option[String],\n  icons: Option[Map[String, String]],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_31",
+      "result": "case class AnonymousSchema_31(\n  reservedType: Option[AnonymousSchema_32.Value],\n  channel: Option[String],\n  user: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_32",
+      "result": "object AnonymousSchema_32 extends Enumeration {\n  type AnonymousSchema_32 = Value\n\n  val ChannelArchive: AnonymousSchema_32.Value = Value(\"channel_archive\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_35",
+      "result": "case class AnonymousSchema_35(\n  reservedType: Option[AnonymousSchema_36.Value],\n  channel: Option[AnonymousSchema_37],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_36",
+      "result": "object AnonymousSchema_36 extends Enumeration {\n  type AnonymousSchema_36 = Value\n\n  val ChannelCreated: AnonymousSchema_36.Value = Value(\"channel_created\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_37",
+      "result": "case class AnonymousSchema_37(\n  id: Option[String],\n  name: Option[String],\n  created: Option[Double],\n  creator: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_42",
+      "result": "case class AnonymousSchema_42(\n  reservedType: Option[AnonymousSchema_43.Value],\n  channel: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_43",
+      "result": "object AnonymousSchema_43 extends Enumeration {\n  type AnonymousSchema_43 = Value\n\n  val ChannelDeleted: AnonymousSchema_43.Value = Value(\"channel_deleted\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_45",
+      "result": "case class AnonymousSchema_45(\n  reservedType: Option[AnonymousSchema_46.Value],\n  latest: Option[String],\n  ts: Option[String],\n  eventTs: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_46",
+      "result": "object AnonymousSchema_46 extends Enumeration {\n  type AnonymousSchema_46 = Value\n\n  val ChannelHistoryChanged: AnonymousSchema_46.Value = Value(\"channel_history_changed\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_50",
+      "result": "case class AnonymousSchema_50(\n  reservedType: Option[AnonymousSchema_51.Value],\n  channel: Option[AnonymousSchema_52],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_51",
+      "result": "object AnonymousSchema_51 extends Enumeration {\n  type AnonymousSchema_51 = Value\n\n  val ChannelJoined: AnonymousSchema_51.Value = Value(\"channel_joined\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_52",
+      "result": "case class AnonymousSchema_52(\n  id: Option[String],\n  name: Option[String],\n  created: Option[Double],\n  creator: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_57",
+      "result": "case class AnonymousSchema_57(\n  reservedType: Option[AnonymousSchema_58.Value],\n  channel: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_58",
+      "result": "object AnonymousSchema_58 extends Enumeration {\n  type AnonymousSchema_58 = Value\n\n  val ChannelLeft: AnonymousSchema_58.Value = Value(\"channel_left\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_60",
+      "result": "case class AnonymousSchema_60(\n  reservedType: Option[AnonymousSchema_61.Value],\n  channel: Option[String],\n  ts: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_61",
+      "result": "object AnonymousSchema_61 extends Enumeration {\n  type AnonymousSchema_61 = Value\n\n  val ChannelMarked: AnonymousSchema_61.Value = Value(\"channel_marked\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_64",
+      "result": "case class AnonymousSchema_64(\n  reservedType: Option[AnonymousSchema_65.Value],\n  channel: Option[AnonymousSchema_66],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_65",
+      "result": "object AnonymousSchema_65 extends Enumeration {\n  type AnonymousSchema_65 = Value\n\n  val ChannelRename: AnonymousSchema_65.Value = Value(\"channel_rename\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_66",
+      "result": "case class AnonymousSchema_66(\n  id: Option[String],\n  name: Option[String],\n  created: Option[Double],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_70",
+      "result": "case class AnonymousSchema_70(\n  reservedType: Option[AnonymousSchema_71.Value],\n  channel: Option[String],\n  user: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_71",
+      "result": "object AnonymousSchema_71 extends Enumeration {\n  type AnonymousSchema_71 = Value\n\n  val ChannelUnarchive: AnonymousSchema_71.Value = Value(\"channel_unarchive\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_74",
+      "result": "case class AnonymousSchema_74(\n  reservedType: Option[AnonymousSchema_75.Value],\n  eventTs: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_75",
+      "result": "object AnonymousSchema_75 extends Enumeration {\n  type AnonymousSchema_75 = Value\n\n  val CommandsChanged: AnonymousSchema_75.Value = Value(\"commands_changed\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_77",
+      "result": "case class AnonymousSchema_77(\n  reservedType: Option[AnonymousSchema_78.Value],\n  user: Option[String],\n  dndStatus: Option[AnonymousSchema_80],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_78",
+      "result": "object AnonymousSchema_78 extends Enumeration {\n  type AnonymousSchema_78 = Value\n\n  val DndUpdated: AnonymousSchema_78.Value = Value(\"dnd_updated\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_80",
+      "result": "case class AnonymousSchema_80(\n  dndEnabled: Option[Boolean],\n  nextDndStartTs: Option[Double],\n  nextDndEndTs: Option[Double],\n  snoozeEnabled: Option[Boolean],\n  snoozeEndtime: Option[Double],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_86",
+      "result": "case class AnonymousSchema_86(\n  reservedType: Option[AnonymousSchema_87.Value],\n  user: Option[String],\n  dndStatus: Option[AnonymousSchema_89],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_87",
+      "result": "object AnonymousSchema_87 extends Enumeration {\n  type AnonymousSchema_87 = Value\n\n  val DndUpdatedUser: AnonymousSchema_87.Value = Value(\"dnd_updated_user\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_89",
+      "result": "case class AnonymousSchema_89(\n  dndEnabled: Option[Boolean],\n  nextDndStartTs: Option[Double],\n  nextDndEndTs: Option[Double],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_93",
+      "result": "case class AnonymousSchema_93(\n  reservedType: Option[AnonymousSchema_94.Value],\n  emailDomain: Option[String],\n  eventTs: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_94",
+      "result": "object AnonymousSchema_94 extends Enumeration {\n  type AnonymousSchema_94 = Value\n\n  val EmailDomainChanged: AnonymousSchema_94.Value = Value(\"email_domain_changed\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_97",
+      "result": "case class AnonymousSchema_97(\n  reservedType: Option[AnonymousSchema_98.Value],\n  subtype: Option[AnonymousSchema_99.Value],\n  names: Option[List[String]],\n  eventTs: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_98",
+      "result": "object AnonymousSchema_98 extends Enumeration {\n  type AnonymousSchema_98 = Value\n\n  val EmojiChanged: AnonymousSchema_98.Value = Value(\"emoji_changed\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_99",
+      "result": "object AnonymousSchema_99 extends Enumeration {\n  type AnonymousSchema_99 = Value\n\n  val Remove: AnonymousSchema_99.Value = Value(\"remove\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_103",
+      "result": "case class AnonymousSchema_103(\n  reservedType: Option[AnonymousSchema_104.Value],\n  subtype: Option[AnonymousSchema_105.Value],\n  name: Option[String],\n  value: Option[String],\n  eventTs: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_104",
+      "result": "object AnonymousSchema_104 extends Enumeration {\n  type AnonymousSchema_104 = Value\n\n  val EmojiChanged: AnonymousSchema_104.Value = Value(\"emoji_changed\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_105",
+      "result": "object AnonymousSchema_105 extends Enumeration {\n  type AnonymousSchema_105 = Value\n\n  val Add: AnonymousSchema_105.Value = Value(\"add\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_109",
+      "result": "case class AnonymousSchema_109(\n  reservedType: Option[AnonymousSchema_110.Value],\n  fileId: Option[String],\n  file: Option[AnonymousSchema_112],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_110",
+      "result": "object AnonymousSchema_110 extends Enumeration {\n  type AnonymousSchema_110 = Value\n\n  val FileChange: AnonymousSchema_110.Value = Value(\"file_change\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_112",
+      "result": "case class AnonymousSchema_112(\n  id: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_114",
+      "result": "case class AnonymousSchema_114(\n  reservedType: Option[AnonymousSchema_115.Value],\n  comment: Option[Any],\n  fileId: Option[String],\n  file: Option[AnonymousSchema_118],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_115",
+      "result": "object AnonymousSchema_115 extends Enumeration {\n  type AnonymousSchema_115 = Value\n\n  val FileCommentAdded: AnonymousSchema_115.Value = Value(\"file_comment_added\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_118",
+      "result": "case class AnonymousSchema_118(\n  id: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_120",
+      "result": "case class AnonymousSchema_120(\n  reservedType: Option[AnonymousSchema_121.Value],\n  comment: Option[String],\n  fileId: Option[String],\n  file: Option[AnonymousSchema_124],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_121",
+      "result": "object AnonymousSchema_121 extends Enumeration {\n  type AnonymousSchema_121 = Value\n\n  val FileCommentDeleted: AnonymousSchema_121.Value = Value(\"file_comment_deleted\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_124",
+      "result": "case class AnonymousSchema_124(\n  id: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_126",
+      "result": "case class AnonymousSchema_126(\n  reservedType: Option[AnonymousSchema_127.Value],\n  comment: Option[Any],\n  fileId: Option[String],\n  file: Option[AnonymousSchema_130],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_127",
+      "result": "object AnonymousSchema_127 extends Enumeration {\n  type AnonymousSchema_127 = Value\n\n  val FileCommentEdited: AnonymousSchema_127.Value = Value(\"file_comment_edited\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_130",
+      "result": "case class AnonymousSchema_130(\n  id: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_132",
+      "result": "case class AnonymousSchema_132(\n  reservedType: Option[AnonymousSchema_133.Value],\n  fileId: Option[String],\n  file: Option[AnonymousSchema_135],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_133",
+      "result": "object AnonymousSchema_133 extends Enumeration {\n  type AnonymousSchema_133 = Value\n\n  val FileCreated: AnonymousSchema_133.Value = Value(\"file_created\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_135",
+      "result": "case class AnonymousSchema_135(\n  id: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_137",
+      "result": "case class AnonymousSchema_137(\n  reservedType: Option[AnonymousSchema_138.Value],\n  fileId: Option[String],\n  eventTs: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_138",
+      "result": "object AnonymousSchema_138 extends Enumeration {\n  type AnonymousSchema_138 = Value\n\n  val FileDeleted: AnonymousSchema_138.Value = Value(\"file_deleted\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_141",
+      "result": "case class AnonymousSchema_141(\n  reservedType: Option[AnonymousSchema_142.Value],\n  fileId: Option[String],\n  file: Option[AnonymousSchema_144],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_142",
+      "result": "object AnonymousSchema_142 extends Enumeration {\n  type AnonymousSchema_142 = Value\n\n  val FilePublic: AnonymousSchema_142.Value = Value(\"file_public\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_144",
+      "result": "case class AnonymousSchema_144(\n  id: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_146",
+      "result": "case class AnonymousSchema_146(\n  reservedType: Option[AnonymousSchema_147.Value],\n  fileId: Option[String],\n  file: Option[AnonymousSchema_149],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_147",
+      "result": "object AnonymousSchema_147 extends Enumeration {\n  type AnonymousSchema_147 = Value\n\n  val FileShared: AnonymousSchema_147.Value = Value(\"file_shared\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_149",
+      "result": "case class AnonymousSchema_149(\n  id: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_151",
+      "result": "case class AnonymousSchema_151(\n  reservedType: Option[AnonymousSchema_152.Value],\n  fileId: Option[String],\n  file: Option[AnonymousSchema_154],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_152",
+      "result": "object AnonymousSchema_152 extends Enumeration {\n  type AnonymousSchema_152 = Value\n\n  val FileUnshared: AnonymousSchema_152.Value = Value(\"file_unshared\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_154",
+      "result": "case class AnonymousSchema_154(\n  id: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_156",
+      "result": "case class AnonymousSchema_156(\n  reservedType: Option[AnonymousSchema_157.Value],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_157",
+      "result": "object AnonymousSchema_157 extends Enumeration {\n  type AnonymousSchema_157 = Value\n\n  val Goodbye: AnonymousSchema_157.Value = Value(\"goodbye\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_158",
+      "result": "case class AnonymousSchema_158(\n  reservedType: Option[AnonymousSchema_159.Value],\n  channel: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_159",
+      "result": "object AnonymousSchema_159 extends Enumeration {\n  type AnonymousSchema_159 = Value\n\n  val GroupArchive: AnonymousSchema_159.Value = Value(\"group_archive\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_161",
+      "result": "case class AnonymousSchema_161(\n  reservedType: Option[AnonymousSchema_162.Value],\n  user: Option[String],\n  channel: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_162",
+      "result": "object AnonymousSchema_162 extends Enumeration {\n  type AnonymousSchema_162 = Value\n\n  val GroupClose: AnonymousSchema_162.Value = Value(\"group_close\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_165",
+      "result": "case class AnonymousSchema_165(\n  reservedType: Option[AnonymousSchema_166.Value],\n  latest: Option[String],\n  ts: Option[String],\n  eventTs: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_166",
+      "result": "object AnonymousSchema_166 extends Enumeration {\n  type AnonymousSchema_166 = Value\n\n  val GroupHistoryChanged: AnonymousSchema_166.Value = Value(\"group_history_changed\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_170",
+      "result": "case class AnonymousSchema_170(\n  reservedType: Option[AnonymousSchema_171.Value],\n  channel: Option[AnonymousSchema_172],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_171",
+      "result": "object AnonymousSchema_171 extends Enumeration {\n  type AnonymousSchema_171 = Value\n\n  val GroupJoined: AnonymousSchema_171.Value = Value(\"group_joined\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_172",
+      "result": "case class AnonymousSchema_172(\n  id: Option[String],\n  name: Option[String],\n  created: Option[Double],\n  creator: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_177",
+      "result": "case class AnonymousSchema_177(\n  reservedType: Option[AnonymousSchema_178.Value],\n  channel: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_178",
+      "result": "object AnonymousSchema_178 extends Enumeration {\n  type AnonymousSchema_178 = Value\n\n  val GroupLeft: AnonymousSchema_178.Value = Value(\"group_left\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_180",
+      "result": "case class AnonymousSchema_180(\n  reservedType: Option[AnonymousSchema_181.Value],\n  channel: Option[String],\n  ts: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_181",
+      "result": "object AnonymousSchema_181 extends Enumeration {\n  type AnonymousSchema_181 = Value\n\n  val GroupMarked: AnonymousSchema_181.Value = Value(\"group_marked\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_184",
+      "result": "case class AnonymousSchema_184(\n  reservedType: Option[AnonymousSchema_185.Value],\n  user: Option[String],\n  channel: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_185",
+      "result": "object AnonymousSchema_185 extends Enumeration {\n  type AnonymousSchema_185 = Value\n\n  val GroupOpen: AnonymousSchema_185.Value = Value(\"group_open\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_188",
+      "result": "case class AnonymousSchema_188(\n  reservedType: Option[AnonymousSchema_189.Value],\n  channel: Option[AnonymousSchema_190],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_189",
+      "result": "object AnonymousSchema_189 extends Enumeration {\n  type AnonymousSchema_189 = Value\n\n  val GroupRename: AnonymousSchema_189.Value = Value(\"group_rename\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_190",
+      "result": "case class AnonymousSchema_190(\n  id: Option[String],\n  name: Option[String],\n  created: Option[Double],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_194",
+      "result": "case class AnonymousSchema_194(\n  reservedType: Option[AnonymousSchema_195.Value],\n  channel: Option[String],\n  user: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_195",
+      "result": "object AnonymousSchema_195 extends Enumeration {\n  type AnonymousSchema_195 = Value\n\n  val GroupUnarchive: AnonymousSchema_195.Value = Value(\"group_unarchive\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_198",
+      "result": "case class AnonymousSchema_198(\n  reservedType: Option[AnonymousSchema_199.Value],\n  channel: Option[String],\n  user: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_199",
+      "result": "object AnonymousSchema_199 extends Enumeration {\n  type AnonymousSchema_199 = Value\n\n  val ImClose: AnonymousSchema_199.Value = Value(\"im_close\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_202",
+      "result": "case class AnonymousSchema_202(\n  reservedType: Option[AnonymousSchema_203.Value],\n  channel: Option[AnonymousSchema_204],\n  user: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_203",
+      "result": "object AnonymousSchema_203 extends Enumeration {\n  type AnonymousSchema_203 = Value\n\n  val ImCreated: AnonymousSchema_203.Value = Value(\"im_created\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_204",
+      "result": "case class AnonymousSchema_204(\n  id: Option[String],\n  name: Option[String],\n  created: Option[Double],\n  creator: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_210",
+      "result": "case class AnonymousSchema_210(\n  reservedType: Option[AnonymousSchema_211.Value],\n  channel: Option[String],\n  ts: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_211",
+      "result": "object AnonymousSchema_211 extends Enumeration {\n  type AnonymousSchema_211 = Value\n\n  val ImMarked: AnonymousSchema_211.Value = Value(\"im_marked\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_214",
+      "result": "case class AnonymousSchema_214(\n  reservedType: Option[AnonymousSchema_215.Value],\n  channel: Option[String],\n  user: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_215",
+      "result": "object AnonymousSchema_215 extends Enumeration {\n  type AnonymousSchema_215 = Value\n\n  val ImOpen: AnonymousSchema_215.Value = Value(\"im_open\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_218",
+      "result": "case class AnonymousSchema_218(\n  reservedType: Option[AnonymousSchema_219.Value],\n  presence: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_219",
+      "result": "object AnonymousSchema_219 extends Enumeration {\n  type AnonymousSchema_219 = Value\n\n  val ManualPresenceChange: AnonymousSchema_219.Value = Value(\"manual_presence_change\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_221",
+      "result": "case class AnonymousSchema_221(\n  reservedType: Option[AnonymousSchema_222.Value],\n  user: Option[String],\n  channel: Option[String],\n  channelType: Option[AnonymousSchema_225.Value],\n  team: Option[String],\n  inviter: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_222",
+      "result": "object AnonymousSchema_222 extends Enumeration {\n  type AnonymousSchema_222 = Value\n\n  val MemberJoinedChannel: AnonymousSchema_222.Value = Value(\"member_joined_channel\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_225",
+      "result": "object AnonymousSchema_225 extends Enumeration {\n  type AnonymousSchema_225 = Value\n\n  val C: AnonymousSchema_225.Value = Value(\"C\")\n  val G: AnonymousSchema_225.Value = Value(\"G\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_228",
+      "result": "case class AnonymousSchema_228(\n  reservedType: Option[AnonymousSchema_229.Value],\n  user: Option[String],\n  channel: Option[String],\n  text: Option[String],\n  ts: Option[String],\n  attachments: Option[List[Attachment]],\n  edited: Option[AnonymousSchema_254],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_229",
+      "result": "object AnonymousSchema_229 extends Enumeration {\n  type AnonymousSchema_229 = Value\n\n  val Message: AnonymousSchema_229.Value = Value(\"message\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Attachment",
+      "result": "case class Attachment(\n  fallback: Option[String],\n  color: Option[String],\n  pretext: Option[String],\n  authorName: Option[String],\n  authorLink: Option[String],\n  authorIcon: Option[String],\n  title: Option[String],\n  titleLink: Option[String],\n  text: Option[String],\n  fields: Option[List[AnonymousSchema_245]],\n  imageUrl: Option[String],\n  thumbUrl: Option[String],\n  footer: Option[String],\n  footerIcon: Option[String],\n  ts: Option[Double],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_245",
+      "result": "case class AnonymousSchema_245(\n  title: Option[String],\n  value: Option[String],\n  short: Option[Boolean],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_254",
+      "result": "case class AnonymousSchema_254(\n  user: Option[String],\n  ts: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    }
+  ]
+}

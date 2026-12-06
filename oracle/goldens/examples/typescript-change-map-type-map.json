@@ -1,0 +1,11 @@
+{
+  "case": "examples/typescript-change-map-type-map.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "class Root {\n  private _person?: Map<string, any>;\n\n  constructor(input: {\n    person?: Map<string, any>,\n  }) {\n    this._person = input.person;\n  }\n\n  get person(): Map<string, any> | undefined { return this._person; }\n  set person(person: Map<string, any> | undefined) { this._person = person; }\n}",
+      "dependencies": []
+    }
+  ]
+}

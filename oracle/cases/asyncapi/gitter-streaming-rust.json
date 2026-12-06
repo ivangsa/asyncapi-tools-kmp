@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example gitter-streaming -> rust (default options)",
+  "generator": "rust",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/gitter-streaming.yml"
+}

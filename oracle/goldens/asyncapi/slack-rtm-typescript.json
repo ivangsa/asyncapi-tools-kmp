@@ -1,0 +1,606 @@
+{
+  "case": "asyncapi/slack-rtm-typescript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "type Root = AnonymousSchema_6 | AnonymousSchema_8 | AnonymousSchema_13 | AnonymousSchema_15 | AnonymousSchema_23 | AnonymousSchema_31 | AnonymousSchema_35 | AnonymousSchema_42 | AnonymousSchema_45 | AnonymousSchema_50 | AnonymousSchema_57 | AnonymousSchema_60 | AnonymousSchema_64 | AnonymousSchema_70 | AnonymousSchema_74 | AnonymousSchema_77 | AnonymousSchema_86 | AnonymousSchema_93 | AnonymousSchema_97 | AnonymousSchema_103 | AnonymousSchema_109 | AnonymousSchema_114 | AnonymousSchema_120 | AnonymousSchema_126 | AnonymousSchema_132 | AnonymousSchema_137 | AnonymousSchema_141 | AnonymousSchema_146 | AnonymousSchema_151 | AnonymousSchema_156 | AnonymousSchema_158 | AnonymousSchema_161 | AnonymousSchema_165 | AnonymousSchema_170 | AnonymousSchema_177 | AnonymousSchema_180 | AnonymousSchema_184 | AnonymousSchema_188 | AnonymousSchema_194 | AnonymousSchema_198 | AnonymousSchema_202 | AnonymousSchema_210 | AnonymousSchema_214 | AnonymousSchema_218 | AnonymousSchema_221 | AnonymousSchema_228;",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_1",
+      "result": "class AnonymousSchema_1 {\n  private _id?: number;\n  private _reservedType?: AnonymousSchema_3;\n  private _channel?: string;\n  private _reservedText?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: number,\n    reservedType?: AnonymousSchema_3,\n    channel?: string,\n    reservedText?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._reservedText = input.reservedText;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): number | undefined { return this._id; }\n  set id(id: number | undefined) { this._id = id; }\n\n  get reservedType(): AnonymousSchema_3 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_3 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get reservedText(): string | undefined { return this._reservedText; }\n  set reservedText(reservedText: string | undefined) { this._reservedText = reservedText; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_3",
+      "result": "enum AnonymousSchema_3 {\n  MESSAGE = \"message\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_6",
+      "result": "class AnonymousSchema_6 {\n  private _reservedType?: AnonymousSchema_7;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_7,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_7 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_7 | undefined) { this._reservedType = reservedType; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_7",
+      "result": "enum AnonymousSchema_7 {\n  HELLO = \"hello\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "class AnonymousSchema_8 {\n  private _reservedType?: AnonymousSchema_9;\n  private _error?: AnonymousSchema_10;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_9,\n    error?: AnonymousSchema_10,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._error = input.error;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_9 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_9 | undefined) { this._reservedType = reservedType; }\n\n  get error(): AnonymousSchema_10 | undefined { return this._error; }\n  set error(error: AnonymousSchema_10 | undefined) { this._error = error; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_9",
+      "result": "enum AnonymousSchema_9 {\n  ERROR = \"error\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_10",
+      "result": "class AnonymousSchema_10 {\n  private _code?: number;\n  private _msg?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    code?: number,\n    msg?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._code = input.code;\n    this._msg = input.msg;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get code(): number | undefined { return this._code; }\n  set code(code: number | undefined) { this._code = code; }\n\n  get msg(): string | undefined { return this._msg; }\n  set msg(msg: string | undefined) { this._msg = msg; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_13",
+      "result": "class AnonymousSchema_13 {\n  private _reservedType?: AnonymousSchema_14;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_14,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_14 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_14 | undefined) { this._reservedType = reservedType; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_14",
+      "result": "enum AnonymousSchema_14 {\n  ACCOUNTS_CHANGED = \"accounts_changed\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "class AnonymousSchema_15 {\n  private _reservedType?: AnonymousSchema_16;\n  private _bot?: AnonymousSchema_17;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_16,\n    bot?: AnonymousSchema_17,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._bot = input.bot;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_16 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_16 | undefined) { this._reservedType = reservedType; }\n\n  get bot(): AnonymousSchema_17 | undefined { return this._bot; }\n  set bot(bot: AnonymousSchema_17 | undefined) { this._bot = bot; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_16",
+      "result": "enum AnonymousSchema_16 {\n  BOT_ADDED = \"bot_added\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_17",
+      "result": "class AnonymousSchema_17 {\n  private _id?: string;\n  private _appId?: string;\n  private _reservedName?: string;\n  private _icons?: Map<string, string>;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    appId?: string,\n    reservedName?: string,\n    icons?: Map<string, string>,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._appId = input.appId;\n    this._reservedName = input.reservedName;\n    this._icons = input.icons;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get appId(): string | undefined { return this._appId; }\n  set appId(appId: string | undefined) { this._appId = appId; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get icons(): Map<string, string> | undefined { return this._icons; }\n  set icons(icons: Map<string, string> | undefined) { this._icons = icons; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_23",
+      "result": "class AnonymousSchema_23 {\n  private _reservedType?: AnonymousSchema_24;\n  private _bot?: AnonymousSchema_25;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_24,\n    bot?: AnonymousSchema_25,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._bot = input.bot;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_24 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_24 | undefined) { this._reservedType = reservedType; }\n\n  get bot(): AnonymousSchema_25 | undefined { return this._bot; }\n  set bot(bot: AnonymousSchema_25 | undefined) { this._bot = bot; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_24",
+      "result": "enum AnonymousSchema_24 {\n  BOT_ADDED = \"bot_added\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_25",
+      "result": "class AnonymousSchema_25 {\n  private _id?: string;\n  private _appId?: string;\n  private _reservedName?: string;\n  private _icons?: Map<string, string>;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    appId?: string,\n    reservedName?: string,\n    icons?: Map<string, string>,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._appId = input.appId;\n    this._reservedName = input.reservedName;\n    this._icons = input.icons;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get appId(): string | undefined { return this._appId; }\n  set appId(appId: string | undefined) { this._appId = appId; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get icons(): Map<string, string> | undefined { return this._icons; }\n  set icons(icons: Map<string, string> | undefined) { this._icons = icons; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_31",
+      "result": "class AnonymousSchema_31 {\n  private _reservedType?: AnonymousSchema_32;\n  private _channel?: string;\n  private _user?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_32,\n    channel?: string,\n    user?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._user = input.user;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_32 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_32 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get user(): string | undefined { return this._user; }\n  set user(user: string | undefined) { this._user = user; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_32",
+      "result": "enum AnonymousSchema_32 {\n  CHANNEL_ARCHIVE = \"channel_archive\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_35",
+      "result": "class AnonymousSchema_35 {\n  private _reservedType?: AnonymousSchema_36;\n  private _channel?: AnonymousSchema_37;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_36,\n    channel?: AnonymousSchema_37,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_36 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_36 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): AnonymousSchema_37 | undefined { return this._channel; }\n  set channel(channel: AnonymousSchema_37 | undefined) { this._channel = channel; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_36",
+      "result": "enum AnonymousSchema_36 {\n  CHANNEL_CREATED = \"channel_created\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_37",
+      "result": "class AnonymousSchema_37 {\n  private _id?: string;\n  private _reservedName?: string;\n  private _created?: number;\n  private _creator?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    reservedName?: string,\n    created?: number,\n    creator?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._reservedName = input.reservedName;\n    this._created = input.created;\n    this._creator = input.creator;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get created(): number | undefined { return this._created; }\n  set created(created: number | undefined) { this._created = created; }\n\n  get creator(): string | undefined { return this._creator; }\n  set creator(creator: string | undefined) { this._creator = creator; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_42",
+      "result": "class AnonymousSchema_42 {\n  private _reservedType?: AnonymousSchema_43;\n  private _channel?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_43,\n    channel?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_43 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_43 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_43",
+      "result": "enum AnonymousSchema_43 {\n  CHANNEL_DELETED = \"channel_deleted\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_45",
+      "result": "class AnonymousSchema_45 {\n  private _reservedType?: AnonymousSchema_46;\n  private _latest?: string;\n  private _ts?: string;\n  private _eventTs?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_46,\n    latest?: string,\n    ts?: string,\n    eventTs?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._latest = input.latest;\n    this._ts = input.ts;\n    this._eventTs = input.eventTs;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_46 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_46 | undefined) { this._reservedType = reservedType; }\n\n  get latest(): string | undefined { return this._latest; }\n  set latest(latest: string | undefined) { this._latest = latest; }\n\n  get ts(): string | undefined { return this._ts; }\n  set ts(ts: string | undefined) { this._ts = ts; }\n\n  get eventTs(): string | undefined { return this._eventTs; }\n  set eventTs(eventTs: string | undefined) { this._eventTs = eventTs; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_46",
+      "result": "enum AnonymousSchema_46 {\n  CHANNEL_HISTORY_CHANGED = \"channel_history_changed\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_50",
+      "result": "class AnonymousSchema_50 {\n  private _reservedType?: AnonymousSchema_51;\n  private _channel?: AnonymousSchema_52;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_51,\n    channel?: AnonymousSchema_52,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_51 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_51 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): AnonymousSchema_52 | undefined { return this._channel; }\n  set channel(channel: AnonymousSchema_52 | undefined) { this._channel = channel; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_51",
+      "result": "enum AnonymousSchema_51 {\n  CHANNEL_JOINED = \"channel_joined\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_52",
+      "result": "class AnonymousSchema_52 {\n  private _id?: string;\n  private _reservedName?: string;\n  private _created?: number;\n  private _creator?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    reservedName?: string,\n    created?: number,\n    creator?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._reservedName = input.reservedName;\n    this._created = input.created;\n    this._creator = input.creator;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get created(): number | undefined { return this._created; }\n  set created(created: number | undefined) { this._created = created; }\n\n  get creator(): string | undefined { return this._creator; }\n  set creator(creator: string | undefined) { this._creator = creator; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_57",
+      "result": "class AnonymousSchema_57 {\n  private _reservedType?: AnonymousSchema_58;\n  private _channel?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_58,\n    channel?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_58 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_58 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_58",
+      "result": "enum AnonymousSchema_58 {\n  CHANNEL_LEFT = \"channel_left\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_60",
+      "result": "class AnonymousSchema_60 {\n  private _reservedType?: AnonymousSchema_61;\n  private _channel?: string;\n  private _ts?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_61,\n    channel?: string,\n    ts?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._ts = input.ts;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_61 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_61 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get ts(): string | undefined { return this._ts; }\n  set ts(ts: string | undefined) { this._ts = ts; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_61",
+      "result": "enum AnonymousSchema_61 {\n  CHANNEL_MARKED = \"channel_marked\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_64",
+      "result": "class AnonymousSchema_64 {\n  private _reservedType?: AnonymousSchema_65;\n  private _channel?: AnonymousSchema_66;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_65,\n    channel?: AnonymousSchema_66,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_65 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_65 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): AnonymousSchema_66 | undefined { return this._channel; }\n  set channel(channel: AnonymousSchema_66 | undefined) { this._channel = channel; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_65",
+      "result": "enum AnonymousSchema_65 {\n  CHANNEL_RENAME = \"channel_rename\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_66",
+      "result": "class AnonymousSchema_66 {\n  private _id?: string;\n  private _reservedName?: string;\n  private _created?: number;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    reservedName?: string,\n    created?: number,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._reservedName = input.reservedName;\n    this._created = input.created;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get created(): number | undefined { return this._created; }\n  set created(created: number | undefined) { this._created = created; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_70",
+      "result": "class AnonymousSchema_70 {\n  private _reservedType?: AnonymousSchema_71;\n  private _channel?: string;\n  private _user?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_71,\n    channel?: string,\n    user?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._user = input.user;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_71 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_71 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get user(): string | undefined { return this._user; }\n  set user(user: string | undefined) { this._user = user; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_71",
+      "result": "enum AnonymousSchema_71 {\n  CHANNEL_UNARCHIVE = \"channel_unarchive\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_74",
+      "result": "class AnonymousSchema_74 {\n  private _reservedType?: AnonymousSchema_75;\n  private _eventTs?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_75,\n    eventTs?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._eventTs = input.eventTs;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_75 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_75 | undefined) { this._reservedType = reservedType; }\n\n  get eventTs(): string | undefined { return this._eventTs; }\n  set eventTs(eventTs: string | undefined) { this._eventTs = eventTs; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_75",
+      "result": "enum AnonymousSchema_75 {\n  COMMANDS_CHANGED = \"commands_changed\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_77",
+      "result": "class AnonymousSchema_77 {\n  private _reservedType?: AnonymousSchema_78;\n  private _user?: string;\n  private _dndStatus?: AnonymousSchema_80;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_78,\n    user?: string,\n    dndStatus?: AnonymousSchema_80,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._user = input.user;\n    this._dndStatus = input.dndStatus;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_78 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_78 | undefined) { this._reservedType = reservedType; }\n\n  get user(): string | undefined { return this._user; }\n  set user(user: string | undefined) { this._user = user; }\n\n  get dndStatus(): AnonymousSchema_80 | undefined { return this._dndStatus; }\n  set dndStatus(dndStatus: AnonymousSchema_80 | undefined) { this._dndStatus = dndStatus; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_78",
+      "result": "enum AnonymousSchema_78 {\n  DND_UPDATED = \"dnd_updated\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_80",
+      "result": "class AnonymousSchema_80 {\n  private _dndEnabled?: boolean;\n  private _nextDndStartTs?: number;\n  private _nextDndEndTs?: number;\n  private _snoozeEnabled?: boolean;\n  private _snoozeEndtime?: number;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    dndEnabled?: boolean,\n    nextDndStartTs?: number,\n    nextDndEndTs?: number,\n    snoozeEnabled?: boolean,\n    snoozeEndtime?: number,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._dndEnabled = input.dndEnabled;\n    this._nextDndStartTs = input.nextDndStartTs;\n    this._nextDndEndTs = input.nextDndEndTs;\n    this._snoozeEnabled = input.snoozeEnabled;\n    this._snoozeEndtime = input.snoozeEndtime;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get dndEnabled(): boolean | undefined { return this._dndEnabled; }\n  set dndEnabled(dndEnabled: boolean | undefined) { this._dndEnabled = dndEnabled; }\n\n  get nextDndStartTs(): number | undefined { return this._nextDndStartTs; }\n  set nextDndStartTs(nextDndStartTs: number | undefined) { this._nextDndStartTs = nextDndStartTs; }\n\n  get nextDndEndTs(): number | undefined { return this._nextDndEndTs; }\n  set nextDndEndTs(nextDndEndTs: number | undefined) { this._nextDndEndTs = nextDndEndTs; }\n\n  get snoozeEnabled(): boolean | undefined { return this._snoozeEnabled; }\n  set snoozeEnabled(snoozeEnabled: boolean | undefined) { this._snoozeEnabled = snoozeEnabled; }\n\n  get snoozeEndtime(): number | undefined { return this._snoozeEndtime; }\n  set snoozeEndtime(snoozeEndtime: number | undefined) { this._snoozeEndtime = snoozeEndtime; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_86",
+      "result": "class AnonymousSchema_86 {\n  private _reservedType?: AnonymousSchema_87;\n  private _user?: string;\n  private _dndStatus?: AnonymousSchema_89;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_87,\n    user?: string,\n    dndStatus?: AnonymousSchema_89,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._user = input.user;\n    this._dndStatus = input.dndStatus;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_87 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_87 | undefined) { this._reservedType = reservedType; }\n\n  get user(): string | undefined { return this._user; }\n  set user(user: string | undefined) { this._user = user; }\n\n  get dndStatus(): AnonymousSchema_89 | undefined { return this._dndStatus; }\n  set dndStatus(dndStatus: AnonymousSchema_89 | undefined) { this._dndStatus = dndStatus; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_87",
+      "result": "enum AnonymousSchema_87 {\n  DND_UPDATED_USER = \"dnd_updated_user\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_89",
+      "result": "class AnonymousSchema_89 {\n  private _dndEnabled?: boolean;\n  private _nextDndStartTs?: number;\n  private _nextDndEndTs?: number;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    dndEnabled?: boolean,\n    nextDndStartTs?: number,\n    nextDndEndTs?: number,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._dndEnabled = input.dndEnabled;\n    this._nextDndStartTs = input.nextDndStartTs;\n    this._nextDndEndTs = input.nextDndEndTs;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get dndEnabled(): boolean | undefined { return this._dndEnabled; }\n  set dndEnabled(dndEnabled: boolean | undefined) { this._dndEnabled = dndEnabled; }\n\n  get nextDndStartTs(): number | undefined { return this._nextDndStartTs; }\n  set nextDndStartTs(nextDndStartTs: number | undefined) { this._nextDndStartTs = nextDndStartTs; }\n\n  get nextDndEndTs(): number | undefined { return this._nextDndEndTs; }\n  set nextDndEndTs(nextDndEndTs: number | undefined) { this._nextDndEndTs = nextDndEndTs; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_93",
+      "result": "class AnonymousSchema_93 {\n  private _reservedType?: AnonymousSchema_94;\n  private _emailDomain?: string;\n  private _eventTs?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_94,\n    emailDomain?: string,\n    eventTs?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._emailDomain = input.emailDomain;\n    this._eventTs = input.eventTs;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_94 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_94 | undefined) { this._reservedType = reservedType; }\n\n  get emailDomain(): string | undefined { return this._emailDomain; }\n  set emailDomain(emailDomain: string | undefined) { this._emailDomain = emailDomain; }\n\n  get eventTs(): string | undefined { return this._eventTs; }\n  set eventTs(eventTs: string | undefined) { this._eventTs = eventTs; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_94",
+      "result": "enum AnonymousSchema_94 {\n  EMAIL_DOMAIN_CHANGED = \"email_domain_changed\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_97",
+      "result": "class AnonymousSchema_97 {\n  private _reservedType?: AnonymousSchema_98;\n  private _subtype?: AnonymousSchema_99;\n  private _names?: string[];\n  private _eventTs?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_98,\n    subtype?: AnonymousSchema_99,\n    names?: string[],\n    eventTs?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._subtype = input.subtype;\n    this._names = input.names;\n    this._eventTs = input.eventTs;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_98 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_98 | undefined) { this._reservedType = reservedType; }\n\n  get subtype(): AnonymousSchema_99 | undefined { return this._subtype; }\n  set subtype(subtype: AnonymousSchema_99 | undefined) { this._subtype = subtype; }\n\n  get names(): string[] | undefined { return this._names; }\n  set names(names: string[] | undefined) { this._names = names; }\n\n  get eventTs(): string | undefined { return this._eventTs; }\n  set eventTs(eventTs: string | undefined) { this._eventTs = eventTs; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_98",
+      "result": "enum AnonymousSchema_98 {\n  EMOJI_CHANGED = \"emoji_changed\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_99",
+      "result": "enum AnonymousSchema_99 {\n  REMOVE = \"remove\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_103",
+      "result": "class AnonymousSchema_103 {\n  private _reservedType?: AnonymousSchema_104;\n  private _subtype?: AnonymousSchema_105;\n  private _reservedName?: string;\n  private _value?: string;\n  private _eventTs?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_104,\n    subtype?: AnonymousSchema_105,\n    reservedName?: string,\n    value?: string,\n    eventTs?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._subtype = input.subtype;\n    this._reservedName = input.reservedName;\n    this._value = input.value;\n    this._eventTs = input.eventTs;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_104 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_104 | undefined) { this._reservedType = reservedType; }\n\n  get subtype(): AnonymousSchema_105 | undefined { return this._subtype; }\n  set subtype(subtype: AnonymousSchema_105 | undefined) { this._subtype = subtype; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get value(): string | undefined { return this._value; }\n  set value(value: string | undefined) { this._value = value; }\n\n  get eventTs(): string | undefined { return this._eventTs; }\n  set eventTs(eventTs: string | undefined) { this._eventTs = eventTs; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_104",
+      "result": "enum AnonymousSchema_104 {\n  EMOJI_CHANGED = \"emoji_changed\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_105",
+      "result": "enum AnonymousSchema_105 {\n  ADD = \"add\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_109",
+      "result": "class AnonymousSchema_109 {\n  private _reservedType?: AnonymousSchema_110;\n  private _fileId?: string;\n  private _file?: AnonymousSchema_112;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_110,\n    fileId?: string,\n    file?: AnonymousSchema_112,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._fileId = input.fileId;\n    this._file = input.file;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_110 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_110 | undefined) { this._reservedType = reservedType; }\n\n  get fileId(): string | undefined { return this._fileId; }\n  set fileId(fileId: string | undefined) { this._fileId = fileId; }\n\n  get file(): AnonymousSchema_112 | undefined { return this._file; }\n  set file(file: AnonymousSchema_112 | undefined) { this._file = file; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_110",
+      "result": "enum AnonymousSchema_110 {\n  FILE_CHANGE = \"file_change\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_112",
+      "result": "class AnonymousSchema_112 {\n  private _id?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_114",
+      "result": "class AnonymousSchema_114 {\n  private _reservedType?: AnonymousSchema_115;\n  private _comment?: any;\n  private _fileId?: string;\n  private _file?: AnonymousSchema_118;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_115,\n    comment?: any,\n    fileId?: string,\n    file?: AnonymousSchema_118,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._comment = input.comment;\n    this._fileId = input.fileId;\n    this._file = input.file;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_115 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_115 | undefined) { this._reservedType = reservedType; }\n\n  get comment(): any | undefined { return this._comment; }\n  set comment(comment: any | undefined) { this._comment = comment; }\n\n  get fileId(): string | undefined { return this._fileId; }\n  set fileId(fileId: string | undefined) { this._fileId = fileId; }\n\n  get file(): AnonymousSchema_118 | undefined { return this._file; }\n  set file(file: AnonymousSchema_118 | undefined) { this._file = file; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_115",
+      "result": "enum AnonymousSchema_115 {\n  FILE_COMMENT_ADDED = \"file_comment_added\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_118",
+      "result": "class AnonymousSchema_118 {\n  private _id?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_120",
+      "result": "class AnonymousSchema_120 {\n  private _reservedType?: AnonymousSchema_121;\n  private _comment?: string;\n  private _fileId?: string;\n  private _file?: AnonymousSchema_124;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_121,\n    comment?: string,\n    fileId?: string,\n    file?: AnonymousSchema_124,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._comment = input.comment;\n    this._fileId = input.fileId;\n    this._file = input.file;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_121 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_121 | undefined) { this._reservedType = reservedType; }\n\n  get comment(): string | undefined { return this._comment; }\n  set comment(comment: string | undefined) { this._comment = comment; }\n\n  get fileId(): string | undefined { return this._fileId; }\n  set fileId(fileId: string | undefined) { this._fileId = fileId; }\n\n  get file(): AnonymousSchema_124 | undefined { return this._file; }\n  set file(file: AnonymousSchema_124 | undefined) { this._file = file; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_121",
+      "result": "enum AnonymousSchema_121 {\n  FILE_COMMENT_DELETED = \"file_comment_deleted\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_124",
+      "result": "class AnonymousSchema_124 {\n  private _id?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_126",
+      "result": "class AnonymousSchema_126 {\n  private _reservedType?: AnonymousSchema_127;\n  private _comment?: any;\n  private _fileId?: string;\n  private _file?: AnonymousSchema_130;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_127,\n    comment?: any,\n    fileId?: string,\n    file?: AnonymousSchema_130,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._comment = input.comment;\n    this._fileId = input.fileId;\n    this._file = input.file;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_127 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_127 | undefined) { this._reservedType = reservedType; }\n\n  get comment(): any | undefined { return this._comment; }\n  set comment(comment: any | undefined) { this._comment = comment; }\n\n  get fileId(): string | undefined { return this._fileId; }\n  set fileId(fileId: string | undefined) { this._fileId = fileId; }\n\n  get file(): AnonymousSchema_130 | undefined { return this._file; }\n  set file(file: AnonymousSchema_130 | undefined) { this._file = file; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_127",
+      "result": "enum AnonymousSchema_127 {\n  FILE_COMMENT_EDITED = \"file_comment_edited\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_130",
+      "result": "class AnonymousSchema_130 {\n  private _id?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_132",
+      "result": "class AnonymousSchema_132 {\n  private _reservedType?: AnonymousSchema_133;\n  private _fileId?: string;\n  private _file?: AnonymousSchema_135;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_133,\n    fileId?: string,\n    file?: AnonymousSchema_135,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._fileId = input.fileId;\n    this._file = input.file;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_133 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_133 | undefined) { this._reservedType = reservedType; }\n\n  get fileId(): string | undefined { return this._fileId; }\n  set fileId(fileId: string | undefined) { this._fileId = fileId; }\n\n  get file(): AnonymousSchema_135 | undefined { return this._file; }\n  set file(file: AnonymousSchema_135 | undefined) { this._file = file; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_133",
+      "result": "enum AnonymousSchema_133 {\n  FILE_CREATED = \"file_created\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_135",
+      "result": "class AnonymousSchema_135 {\n  private _id?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_137",
+      "result": "class AnonymousSchema_137 {\n  private _reservedType?: AnonymousSchema_138;\n  private _fileId?: string;\n  private _eventTs?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_138,\n    fileId?: string,\n    eventTs?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._fileId = input.fileId;\n    this._eventTs = input.eventTs;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_138 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_138 | undefined) { this._reservedType = reservedType; }\n\n  get fileId(): string | undefined { return this._fileId; }\n  set fileId(fileId: string | undefined) { this._fileId = fileId; }\n\n  get eventTs(): string | undefined { return this._eventTs; }\n  set eventTs(eventTs: string | undefined) { this._eventTs = eventTs; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_138",
+      "result": "enum AnonymousSchema_138 {\n  FILE_DELETED = \"file_deleted\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_141",
+      "result": "class AnonymousSchema_141 {\n  private _reservedType?: AnonymousSchema_142;\n  private _fileId?: string;\n  private _file?: AnonymousSchema_144;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_142,\n    fileId?: string,\n    file?: AnonymousSchema_144,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._fileId = input.fileId;\n    this._file = input.file;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_142 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_142 | undefined) { this._reservedType = reservedType; }\n\n  get fileId(): string | undefined { return this._fileId; }\n  set fileId(fileId: string | undefined) { this._fileId = fileId; }\n\n  get file(): AnonymousSchema_144 | undefined { return this._file; }\n  set file(file: AnonymousSchema_144 | undefined) { this._file = file; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_142",
+      "result": "enum AnonymousSchema_142 {\n  FILE_PUBLIC = \"file_public\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_144",
+      "result": "class AnonymousSchema_144 {\n  private _id?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_146",
+      "result": "class AnonymousSchema_146 {\n  private _reservedType?: AnonymousSchema_147;\n  private _fileId?: string;\n  private _file?: AnonymousSchema_149;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_147,\n    fileId?: string,\n    file?: AnonymousSchema_149,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._fileId = input.fileId;\n    this._file = input.file;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_147 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_147 | undefined) { this._reservedType = reservedType; }\n\n  get fileId(): string | undefined { return this._fileId; }\n  set fileId(fileId: string | undefined) { this._fileId = fileId; }\n\n  get file(): AnonymousSchema_149 | undefined { return this._file; }\n  set file(file: AnonymousSchema_149 | undefined) { this._file = file; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_147",
+      "result": "enum AnonymousSchema_147 {\n  FILE_SHARED = \"file_shared\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_149",
+      "result": "class AnonymousSchema_149 {\n  private _id?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_151",
+      "result": "class AnonymousSchema_151 {\n  private _reservedType?: AnonymousSchema_152;\n  private _fileId?: string;\n  private _file?: AnonymousSchema_154;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_152,\n    fileId?: string,\n    file?: AnonymousSchema_154,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._fileId = input.fileId;\n    this._file = input.file;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_152 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_152 | undefined) { this._reservedType = reservedType; }\n\n  get fileId(): string | undefined { return this._fileId; }\n  set fileId(fileId: string | undefined) { this._fileId = fileId; }\n\n  get file(): AnonymousSchema_154 | undefined { return this._file; }\n  set file(file: AnonymousSchema_154 | undefined) { this._file = file; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_152",
+      "result": "enum AnonymousSchema_152 {\n  FILE_UNSHARED = \"file_unshared\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_154",
+      "result": "class AnonymousSchema_154 {\n  private _id?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_156",
+      "result": "class AnonymousSchema_156 {\n  private _reservedType?: AnonymousSchema_157;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_157,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_157 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_157 | undefined) { this._reservedType = reservedType; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_157",
+      "result": "enum AnonymousSchema_157 {\n  GOODBYE = \"goodbye\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_158",
+      "result": "class AnonymousSchema_158 {\n  private _reservedType?: AnonymousSchema_159;\n  private _channel?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_159,\n    channel?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_159 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_159 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_159",
+      "result": "enum AnonymousSchema_159 {\n  GROUP_ARCHIVE = \"group_archive\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_161",
+      "result": "class AnonymousSchema_161 {\n  private _reservedType?: AnonymousSchema_162;\n  private _user?: string;\n  private _channel?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_162,\n    user?: string,\n    channel?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._user = input.user;\n    this._channel = input.channel;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_162 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_162 | undefined) { this._reservedType = reservedType; }\n\n  get user(): string | undefined { return this._user; }\n  set user(user: string | undefined) { this._user = user; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_162",
+      "result": "enum AnonymousSchema_162 {\n  GROUP_CLOSE = \"group_close\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_165",
+      "result": "class AnonymousSchema_165 {\n  private _reservedType?: AnonymousSchema_166;\n  private _latest?: string;\n  private _ts?: string;\n  private _eventTs?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_166,\n    latest?: string,\n    ts?: string,\n    eventTs?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._latest = input.latest;\n    this._ts = input.ts;\n    this._eventTs = input.eventTs;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_166 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_166 | undefined) { this._reservedType = reservedType; }\n\n  get latest(): string | undefined { return this._latest; }\n  set latest(latest: string | undefined) { this._latest = latest; }\n\n  get ts(): string | undefined { return this._ts; }\n  set ts(ts: string | undefined) { this._ts = ts; }\n\n  get eventTs(): string | undefined { return this._eventTs; }\n  set eventTs(eventTs: string | undefined) { this._eventTs = eventTs; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_166",
+      "result": "enum AnonymousSchema_166 {\n  GROUP_HISTORY_CHANGED = \"group_history_changed\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_170",
+      "result": "class AnonymousSchema_170 {\n  private _reservedType?: AnonymousSchema_171;\n  private _channel?: AnonymousSchema_172;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_171,\n    channel?: AnonymousSchema_172,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_171 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_171 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): AnonymousSchema_172 | undefined { return this._channel; }\n  set channel(channel: AnonymousSchema_172 | undefined) { this._channel = channel; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_171",
+      "result": "enum AnonymousSchema_171 {\n  GROUP_JOINED = \"group_joined\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_172",
+      "result": "class AnonymousSchema_172 {\n  private _id?: string;\n  private _reservedName?: string;\n  private _created?: number;\n  private _creator?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    reservedName?: string,\n    created?: number,\n    creator?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._reservedName = input.reservedName;\n    this._created = input.created;\n    this._creator = input.creator;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get created(): number | undefined { return this._created; }\n  set created(created: number | undefined) { this._created = created; }\n\n  get creator(): string | undefined { return this._creator; }\n  set creator(creator: string | undefined) { this._creator = creator; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_177",
+      "result": "class AnonymousSchema_177 {\n  private _reservedType?: AnonymousSchema_178;\n  private _channel?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_178,\n    channel?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_178 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_178 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_178",
+      "result": "enum AnonymousSchema_178 {\n  GROUP_LEFT = \"group_left\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_180",
+      "result": "class AnonymousSchema_180 {\n  private _reservedType?: AnonymousSchema_181;\n  private _channel?: string;\n  private _ts?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_181,\n    channel?: string,\n    ts?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._ts = input.ts;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_181 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_181 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get ts(): string | undefined { return this._ts; }\n  set ts(ts: string | undefined) { this._ts = ts; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_181",
+      "result": "enum AnonymousSchema_181 {\n  GROUP_MARKED = \"group_marked\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_184",
+      "result": "class AnonymousSchema_184 {\n  private _reservedType?: AnonymousSchema_185;\n  private _user?: string;\n  private _channel?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_185,\n    user?: string,\n    channel?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._user = input.user;\n    this._channel = input.channel;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_185 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_185 | undefined) { this._reservedType = reservedType; }\n\n  get user(): string | undefined { return this._user; }\n  set user(user: string | undefined) { this._user = user; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_185",
+      "result": "enum AnonymousSchema_185 {\n  GROUP_OPEN = \"group_open\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_188",
+      "result": "class AnonymousSchema_188 {\n  private _reservedType?: AnonymousSchema_189;\n  private _channel?: AnonymousSchema_190;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_189,\n    channel?: AnonymousSchema_190,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_189 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_189 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): AnonymousSchema_190 | undefined { return this._channel; }\n  set channel(channel: AnonymousSchema_190 | undefined) { this._channel = channel; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_189",
+      "result": "enum AnonymousSchema_189 {\n  GROUP_RENAME = \"group_rename\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_190",
+      "result": "class AnonymousSchema_190 {\n  private _id?: string;\n  private _reservedName?: string;\n  private _created?: number;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    reservedName?: string,\n    created?: number,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._reservedName = input.reservedName;\n    this._created = input.created;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get created(): number | undefined { return this._created; }\n  set created(created: number | undefined) { this._created = created; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_194",
+      "result": "class AnonymousSchema_194 {\n  private _reservedType?: AnonymousSchema_195;\n  private _channel?: string;\n  private _user?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_195,\n    channel?: string,\n    user?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._user = input.user;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_195 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_195 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get user(): string | undefined { return this._user; }\n  set user(user: string | undefined) { this._user = user; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_195",
+      "result": "enum AnonymousSchema_195 {\n  GROUP_UNARCHIVE = \"group_unarchive\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_198",
+      "result": "class AnonymousSchema_198 {\n  private _reservedType?: AnonymousSchema_199;\n  private _channel?: string;\n  private _user?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_199,\n    channel?: string,\n    user?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._user = input.user;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_199 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_199 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get user(): string | undefined { return this._user; }\n  set user(user: string | undefined) { this._user = user; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_199",
+      "result": "enum AnonymousSchema_199 {\n  IM_CLOSE = \"im_close\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_202",
+      "result": "class AnonymousSchema_202 {\n  private _reservedType?: AnonymousSchema_203;\n  private _channel?: AnonymousSchema_204;\n  private _user?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_203,\n    channel?: AnonymousSchema_204,\n    user?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._user = input.user;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_203 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_203 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): AnonymousSchema_204 | undefined { return this._channel; }\n  set channel(channel: AnonymousSchema_204 | undefined) { this._channel = channel; }\n\n  get user(): string | undefined { return this._user; }\n  set user(user: string | undefined) { this._user = user; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_203",
+      "result": "enum AnonymousSchema_203 {\n  IM_CREATED = \"im_created\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_204",
+      "result": "class AnonymousSchema_204 {\n  private _id?: string;\n  private _reservedName?: string;\n  private _created?: number;\n  private _creator?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: string,\n    reservedName?: string,\n    created?: number,\n    creator?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._reservedName = input.reservedName;\n    this._created = input.created;\n    this._creator = input.creator;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): string | undefined { return this._id; }\n  set id(id: string | undefined) { this._id = id; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get created(): number | undefined { return this._created; }\n  set created(created: number | undefined) { this._created = created; }\n\n  get creator(): string | undefined { return this._creator; }\n  set creator(creator: string | undefined) { this._creator = creator; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_210",
+      "result": "class AnonymousSchema_210 {\n  private _reservedType?: AnonymousSchema_211;\n  private _channel?: string;\n  private _ts?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_211,\n    channel?: string,\n    ts?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._ts = input.ts;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_211 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_211 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get ts(): string | undefined { return this._ts; }\n  set ts(ts: string | undefined) { this._ts = ts; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_211",
+      "result": "enum AnonymousSchema_211 {\n  IM_MARKED = \"im_marked\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_214",
+      "result": "class AnonymousSchema_214 {\n  private _reservedType?: AnonymousSchema_215;\n  private _channel?: string;\n  private _user?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_215,\n    channel?: string,\n    user?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._channel = input.channel;\n    this._user = input.user;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_215 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_215 | undefined) { this._reservedType = reservedType; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get user(): string | undefined { return this._user; }\n  set user(user: string | undefined) { this._user = user; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_215",
+      "result": "enum AnonymousSchema_215 {\n  IM_OPEN = \"im_open\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_218",
+      "result": "class AnonymousSchema_218 {\n  private _reservedType?: AnonymousSchema_219;\n  private _presence?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_219,\n    presence?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._presence = input.presence;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_219 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_219 | undefined) { this._reservedType = reservedType; }\n\n  get presence(): string | undefined { return this._presence; }\n  set presence(presence: string | undefined) { this._presence = presence; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_219",
+      "result": "enum AnonymousSchema_219 {\n  MANUAL_PRESENCE_CHANGE = \"manual_presence_change\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_221",
+      "result": "class AnonymousSchema_221 {\n  private _reservedType?: AnonymousSchema_222;\n  private _user?: string;\n  private _channel?: string;\n  private _channelType?: AnonymousSchema_225;\n  private _team?: string;\n  private _inviter?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_222,\n    user?: string,\n    channel?: string,\n    channelType?: AnonymousSchema_225,\n    team?: string,\n    inviter?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._user = input.user;\n    this._channel = input.channel;\n    this._channelType = input.channelType;\n    this._team = input.team;\n    this._inviter = input.inviter;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_222 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_222 | undefined) { this._reservedType = reservedType; }\n\n  get user(): string | undefined { return this._user; }\n  set user(user: string | undefined) { this._user = user; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get channelType(): AnonymousSchema_225 | undefined { return this._channelType; }\n  set channelType(channelType: AnonymousSchema_225 | undefined) { this._channelType = channelType; }\n\n  get team(): string | undefined { return this._team; }\n  set team(team: string | undefined) { this._team = team; }\n\n  get inviter(): string | undefined { return this._inviter; }\n  set inviter(inviter: string | undefined) { this._inviter = inviter; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_222",
+      "result": "enum AnonymousSchema_222 {\n  MEMBER_JOINED_CHANNEL = \"member_joined_channel\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_225",
+      "result": "enum AnonymousSchema_225 {\n  C = \"C\",\n  G = \"G\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_228",
+      "result": "class AnonymousSchema_228 {\n  private _reservedType?: AnonymousSchema_229;\n  private _user?: string;\n  private _channel?: string;\n  private _reservedText?: string;\n  private _ts?: string;\n  private _attachments?: Attachment[];\n  private _edited?: AnonymousSchema_254;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedType?: AnonymousSchema_229,\n    user?: string,\n    channel?: string,\n    reservedText?: string,\n    ts?: string,\n    attachments?: Attachment[],\n    edited?: AnonymousSchema_254,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedType = input.reservedType;\n    this._user = input.user;\n    this._channel = input.channel;\n    this._reservedText = input.reservedText;\n    this._ts = input.ts;\n    this._attachments = input.attachments;\n    this._edited = input.edited;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedType(): AnonymousSchema_229 | undefined { return this._reservedType; }\n  set reservedType(reservedType: AnonymousSchema_229 | undefined) { this._reservedType = reservedType; }\n\n  get user(): string | undefined { return this._user; }\n  set user(user: string | undefined) { this._user = user; }\n\n  get channel(): string | undefined { return this._channel; }\n  set channel(channel: string | undefined) { this._channel = channel; }\n\n  get reservedText(): string | undefined { return this._reservedText; }\n  set reservedText(reservedText: string | undefined) { this._reservedText = reservedText; }\n\n  get ts(): string | undefined { return this._ts; }\n  set ts(ts: string | undefined) { this._ts = ts; }\n\n  get attachments(): Attachment[] | undefined { return this._attachments; }\n  set attachments(attachments: Attachment[] | undefined) { this._attachments = attachments; }\n\n  get edited(): AnonymousSchema_254 | undefined { return this._edited; }\n  set edited(edited: AnonymousSchema_254 | undefined) { this._edited = edited; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_229",
+      "result": "enum AnonymousSchema_229 {\n  MESSAGE = \"message\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Attachment",
+      "result": "class Attachment {\n  private _fallback?: string;\n  private _color?: string;\n  private _pretext?: string;\n  private _authorName?: string;\n  private _authorLink?: string;\n  private _authorIcon?: string;\n  private _title?: string;\n  private _titleLink?: string;\n  private _reservedText?: string;\n  private _fields?: AnonymousSchema_245[];\n  private _imageUrl?: string;\n  private _thumbUrl?: string;\n  private _footer?: string;\n  private _footerIcon?: string;\n  private _ts?: number;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    fallback?: string,\n    color?: string,\n    pretext?: string,\n    authorName?: string,\n    authorLink?: string,\n    authorIcon?: string,\n    title?: string,\n    titleLink?: string,\n    reservedText?: string,\n    fields?: AnonymousSchema_245[],\n    imageUrl?: string,\n    thumbUrl?: string,\n    footer?: string,\n    footerIcon?: string,\n    ts?: number,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._fallback = input.fallback;\n    this._color = input.color;\n    this._pretext = input.pretext;\n    this._authorName = input.authorName;\n    this._authorLink = input.authorLink;\n    this._authorIcon = input.authorIcon;\n    this._title = input.title;\n    this._titleLink = input.titleLink;\n    this._reservedText = input.reservedText;\n    this._fields = input.fields;\n    this._imageUrl = input.imageUrl;\n    this._thumbUrl = input.thumbUrl;\n    this._footer = input.footer;\n    this._footerIcon = input.footerIcon;\n    this._ts = input.ts;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get fallback(): string | undefined { return this._fallback; }\n  set fallback(fallback: string | undefined) { this._fallback = fallback; }\n\n  get color(): string | undefined { return this._color; }\n  set color(color: string | undefined) { this._color = color; }\n\n  get pretext(): string | undefined { return this._pretext; }\n  set pretext(pretext: string | undefined) { this._pretext = pretext; }\n\n  get authorName(): string | undefined { return this._authorName; }\n  set authorName(authorName: string | undefined) { this._authorName = authorName; }\n\n  get authorLink(): string | undefined { return this._authorLink; }\n  set authorLink(authorLink: string | undefined) { this._authorLink = authorLink; }\n\n  get authorIcon(): string | undefined { return this._authorIcon; }\n  set authorIcon(authorIcon: string | undefined) { this._authorIcon = authorIcon; }\n\n  get title(): string | undefined { return this._title; }\n  set title(title: string | undefined) { this._title = title; }\n\n  get titleLink(): string | undefined { return this._titleLink; }\n  set titleLink(titleLink: string | undefined) { this._titleLink = titleLink; }\n\n  get reservedText(): string | undefined { return this._reservedText; }\n  set reservedText(reservedText: string | undefined) { this._reservedText = reservedText; }\n\n  get fields(): AnonymousSchema_245[] | undefined { return this._fields; }\n  set fields(fields: AnonymousSchema_245[] | undefined) { this._fields = fields; }\n\n  get imageUrl(): string | undefined { return this._imageUrl; }\n  set imageUrl(imageUrl: string | undefined) { this._imageUrl = imageUrl; }\n\n  get thumbUrl(): string | undefined { return this._thumbUrl; }\n  set thumbUrl(thumbUrl: string | undefined) { this._thumbUrl = thumbUrl; }\n\n  get footer(): string | undefined { return this._footer; }\n  set footer(footer: string | undefined) { this._footer = footer; }\n\n  get footerIcon(): string | undefined { return this._footerIcon; }\n  set footerIcon(footerIcon: string | undefined) { this._footerIcon = footerIcon; }\n\n  get ts(): number | undefined { return this._ts; }\n  set ts(ts: number | undefined) { this._ts = ts; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_245",
+      "result": "class AnonymousSchema_245 {\n  private _title?: string;\n  private _value?: string;\n  private _reservedShort?: boolean;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    title?: string,\n    value?: string,\n    reservedShort?: boolean,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._title = input.title;\n    this._value = input.value;\n    this._reservedShort = input.reservedShort;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get title(): string | undefined { return this._title; }\n  set title(title: string | undefined) { this._title = title; }\n\n  get value(): string | undefined { return this._value; }\n  set value(value: string | undefined) { this._value = value; }\n\n  get reservedShort(): boolean | undefined { return this._reservedShort; }\n  set reservedShort(reservedShort: boolean | undefined) { this._reservedShort = reservedShort; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_254",
+      "result": "class AnonymousSchema_254 {\n  private _user?: string;\n  private _ts?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    user?: string,\n    ts?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._user = input.user;\n    this._ts = input.ts;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get user(): string | undefined { return this._user; }\n  set user(user: string | undefined) { this._user = user; }\n\n  get ts(): string | undefined { return this._ts; }\n  set ts(ts: string | undefined) { this._ts = ts; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

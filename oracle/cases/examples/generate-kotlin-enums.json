@@ -1,0 +1,22 @@
+{
+  "description": "Upstream example generate-kotlin-enums",
+  "generator": "kotlin",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "$id": "protocol",
+    "type": [
+      "string",
+      "int",
+      "boolean"
+    ],
+    "enum": [
+      "HTTP",
+      1,
+      "HTTPS",
+      true
+    ]
+  }
+}

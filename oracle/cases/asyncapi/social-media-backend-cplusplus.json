@@ -1,0 +1,8 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example social-media/backend (multi-file, relative $refs via file URI) -> cplusplus (default options)",
+  "generator": "cplusplus",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/social-media/backend/asyncapi.yaml",
+  "inputUri": true
+}

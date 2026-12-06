@@ -1,0 +1,22 @@
+{
+  "description": "Upstream example php-generate-json-serializable-preset",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "PHP_JSON_SERIALIZABLE_PRESET"
+    }
+  ],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email"
+      }
+    }
+  },
+  "completeModels": {}
+}

@@ -1,0 +1,954 @@
+{
+  "case": "asyncapi/slack-rtm-cplusplus.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_1",
+      "result": "struct anonymous_schema_1 {\n  std::optional<double> id;\n  std::optional<AsyncapiModels::anonymous_schema_3> type;\n  std::optional<std::string> channel;\n  std::optional<std::string> text;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_3",
+      "result": "enum class anonymous_schema_3 {\n  message\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_6",
+      "result": "struct anonymous_schema_6 {\n  std::optional<AsyncapiModels::anonymous_schema_7> type;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_7",
+      "result": "enum class anonymous_schema_7 {\n  hello\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_8",
+      "result": "struct anonymous_schema_8 {\n  std::optional<AsyncapiModels::anonymous_schema_9> type;\n  std::optional<AsyncapiModels::anonymous_schema_10> error;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_9",
+      "result": "enum class anonymous_schema_9 {\n  error\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_10",
+      "result": "struct anonymous_schema_10 {\n  std::optional<double> code;\n  std::optional<std::string> msg;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_13",
+      "result": "struct anonymous_schema_13 {\n  std::optional<AsyncapiModels::anonymous_schema_14> type;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_14",
+      "result": "enum class anonymous_schema_14 {\n  accounts_changed\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_15",
+      "result": "struct anonymous_schema_15 {\n  std::optional<AsyncapiModels::anonymous_schema_16> type;\n  std::optional<AsyncapiModels::anonymous_schema_17> bot;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <map>",
+        "#include <any>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_16",
+      "result": "enum class anonymous_schema_16 {\n  bot_added\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_17",
+      "result": "struct anonymous_schema_17 {\n  std::optional<std::string> id;\n  std::optional<std::string> app_id;\n  std::optional<std::string> name;\n  std::optional<std::map<std::string, std::string>> icons;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <map>",
+        "#include <any>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_23",
+      "result": "struct anonymous_schema_23 {\n  std::optional<AsyncapiModels::anonymous_schema_24> type;\n  std::optional<AsyncapiModels::anonymous_schema_25> bot;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <map>",
+        "#include <any>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_24",
+      "result": "enum class anonymous_schema_24 {\n  bot_added\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_25",
+      "result": "struct anonymous_schema_25 {\n  std::optional<std::string> id;\n  std::optional<std::string> app_id;\n  std::optional<std::string> name;\n  std::optional<std::map<std::string, std::string>> icons;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <map>",
+        "#include <any>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_31",
+      "result": "struct anonymous_schema_31 {\n  std::optional<AsyncapiModels::anonymous_schema_32> type;\n  std::optional<std::string> channel;\n  std::optional<std::string> user;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_32",
+      "result": "enum class anonymous_schema_32 {\n  channel_archive\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_35",
+      "result": "struct anonymous_schema_35 {\n  std::optional<AsyncapiModels::anonymous_schema_36> type;\n  std::optional<AsyncapiModels::anonymous_schema_37> channel;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_36",
+      "result": "enum class anonymous_schema_36 {\n  channel_created\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_37",
+      "result": "struct anonymous_schema_37 {\n  std::optional<std::string> id;\n  std::optional<std::string> name;\n  std::optional<double> created;\n  std::optional<std::string> creator;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_42",
+      "result": "struct anonymous_schema_42 {\n  std::optional<AsyncapiModels::anonymous_schema_43> type;\n  std::optional<std::string> channel;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_43",
+      "result": "enum class anonymous_schema_43 {\n  channel_deleted\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_45",
+      "result": "struct anonymous_schema_45 {\n  std::optional<AsyncapiModels::anonymous_schema_46> type;\n  std::optional<std::string> latest;\n  std::optional<std::string> ts;\n  std::optional<std::string> event_ts;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_46",
+      "result": "enum class anonymous_schema_46 {\n  channel_history_changed\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_50",
+      "result": "struct anonymous_schema_50 {\n  std::optional<AsyncapiModels::anonymous_schema_51> type;\n  std::optional<AsyncapiModels::anonymous_schema_52> channel;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_51",
+      "result": "enum class anonymous_schema_51 {\n  channel_joined\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_52",
+      "result": "struct anonymous_schema_52 {\n  std::optional<std::string> id;\n  std::optional<std::string> name;\n  std::optional<double> created;\n  std::optional<std::string> creator;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_57",
+      "result": "struct anonymous_schema_57 {\n  std::optional<AsyncapiModels::anonymous_schema_58> type;\n  std::optional<std::string> channel;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_58",
+      "result": "enum class anonymous_schema_58 {\n  channel_left\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_60",
+      "result": "struct anonymous_schema_60 {\n  std::optional<AsyncapiModels::anonymous_schema_61> type;\n  std::optional<std::string> channel;\n  std::optional<std::string> ts;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_61",
+      "result": "enum class anonymous_schema_61 {\n  channel_marked\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_64",
+      "result": "struct anonymous_schema_64 {\n  std::optional<AsyncapiModels::anonymous_schema_65> type;\n  std::optional<AsyncapiModels::anonymous_schema_66> channel;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_65",
+      "result": "enum class anonymous_schema_65 {\n  channel_rename\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_66",
+      "result": "struct anonymous_schema_66 {\n  std::optional<std::string> id;\n  std::optional<std::string> name;\n  std::optional<double> created;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_70",
+      "result": "struct anonymous_schema_70 {\n  std::optional<AsyncapiModels::anonymous_schema_71> type;\n  std::optional<std::string> channel;\n  std::optional<std::string> user;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_71",
+      "result": "enum class anonymous_schema_71 {\n  channel_unarchive\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_74",
+      "result": "struct anonymous_schema_74 {\n  std::optional<AsyncapiModels::anonymous_schema_75> type;\n  std::optional<std::string> event_ts;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_75",
+      "result": "enum class anonymous_schema_75 {\n  commands_changed\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_77",
+      "result": "struct anonymous_schema_77 {\n  std::optional<AsyncapiModels::anonymous_schema_78> type;\n  std::optional<std::string> user;\n  std::optional<AsyncapiModels::anonymous_schema_80> dnd_status;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_78",
+      "result": "enum class anonymous_schema_78 {\n  dnd_updated\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_80",
+      "result": "struct anonymous_schema_80 {\n  std::optional<bool> dnd_enabled;\n  std::optional<double> next_dnd_start_ts;\n  std::optional<double> next_dnd_end_ts;\n  std::optional<bool> snooze_enabled;\n  std::optional<double> snooze_endtime;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_86",
+      "result": "struct anonymous_schema_86 {\n  std::optional<AsyncapiModels::anonymous_schema_87> type;\n  std::optional<std::string> user;\n  std::optional<AsyncapiModels::anonymous_schema_89> dnd_status;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_87",
+      "result": "enum class anonymous_schema_87 {\n  dnd_updated_user\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_89",
+      "result": "struct anonymous_schema_89 {\n  std::optional<bool> dnd_enabled;\n  std::optional<double> next_dnd_start_ts;\n  std::optional<double> next_dnd_end_ts;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_93",
+      "result": "struct anonymous_schema_93 {\n  std::optional<AsyncapiModels::anonymous_schema_94> type;\n  std::optional<std::string> email_domain;\n  std::optional<std::string> event_ts;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_94",
+      "result": "enum class anonymous_schema_94 {\n  email_domain_changed\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_97",
+      "result": "struct anonymous_schema_97 {\n  std::optional<AsyncapiModels::anonymous_schema_98> type;\n  std::optional<AsyncapiModels::anonymous_schema_99> subtype;\n  std::optional<std::vector<std::string>> names;\n  std::optional<std::string> event_ts;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <vector>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_98",
+      "result": "enum class anonymous_schema_98 {\n  emoji_changed\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_99",
+      "result": "enum class anonymous_schema_99 {\n  remove\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_103",
+      "result": "struct anonymous_schema_103 {\n  std::optional<AsyncapiModels::anonymous_schema_104> type;\n  std::optional<AsyncapiModels::anonymous_schema_105> subtype;\n  std::optional<std::string> name;\n  std::optional<std::string> value;\n  std::optional<std::string> event_ts;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_104",
+      "result": "enum class anonymous_schema_104 {\n  emoji_changed\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_105",
+      "result": "enum class anonymous_schema_105 {\n  add\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_109",
+      "result": "struct anonymous_schema_109 {\n  std::optional<AsyncapiModels::anonymous_schema_110> type;\n  std::optional<std::string> file_id;\n  std::optional<AsyncapiModels::anonymous_schema_112> file;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_110",
+      "result": "enum class anonymous_schema_110 {\n  file_change\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_112",
+      "result": "struct anonymous_schema_112 {\n  std::optional<std::string> id;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_114",
+      "result": "struct anonymous_schema_114 {\n  std::optional<AsyncapiModels::anonymous_schema_115> type;\n  std::optional<std::any> comment;\n  std::optional<std::string> file_id;\n  std::optional<AsyncapiModels::anonymous_schema_118> file;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <any>",
+        "#include <string>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_115",
+      "result": "enum class anonymous_schema_115 {\n  file_comment_added\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_118",
+      "result": "struct anonymous_schema_118 {\n  std::optional<std::string> id;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_120",
+      "result": "struct anonymous_schema_120 {\n  std::optional<AsyncapiModels::anonymous_schema_121> type;\n  std::optional<std::string> comment;\n  std::optional<std::string> file_id;\n  std::optional<AsyncapiModels::anonymous_schema_124> file;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_121",
+      "result": "enum class anonymous_schema_121 {\n  file_comment_deleted\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_124",
+      "result": "struct anonymous_schema_124 {\n  std::optional<std::string> id;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_126",
+      "result": "struct anonymous_schema_126 {\n  std::optional<AsyncapiModels::anonymous_schema_127> type;\n  std::optional<std::any> comment;\n  std::optional<std::string> file_id;\n  std::optional<AsyncapiModels::anonymous_schema_130> file;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <any>",
+        "#include <string>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_127",
+      "result": "enum class anonymous_schema_127 {\n  file_comment_edited\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_130",
+      "result": "struct anonymous_schema_130 {\n  std::optional<std::string> id;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_132",
+      "result": "struct anonymous_schema_132 {\n  std::optional<AsyncapiModels::anonymous_schema_133> type;\n  std::optional<std::string> file_id;\n  std::optional<AsyncapiModels::anonymous_schema_135> file;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_133",
+      "result": "enum class anonymous_schema_133 {\n  file_created\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_135",
+      "result": "struct anonymous_schema_135 {\n  std::optional<std::string> id;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_137",
+      "result": "struct anonymous_schema_137 {\n  std::optional<AsyncapiModels::anonymous_schema_138> type;\n  std::optional<std::string> file_id;\n  std::optional<std::string> event_ts;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_138",
+      "result": "enum class anonymous_schema_138 {\n  file_deleted\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_141",
+      "result": "struct anonymous_schema_141 {\n  std::optional<AsyncapiModels::anonymous_schema_142> type;\n  std::optional<std::string> file_id;\n  std::optional<AsyncapiModels::anonymous_schema_144> file;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_142",
+      "result": "enum class anonymous_schema_142 {\n  file_public\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_144",
+      "result": "struct anonymous_schema_144 {\n  std::optional<std::string> id;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_146",
+      "result": "struct anonymous_schema_146 {\n  std::optional<AsyncapiModels::anonymous_schema_147> type;\n  std::optional<std::string> file_id;\n  std::optional<AsyncapiModels::anonymous_schema_149> file;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_147",
+      "result": "enum class anonymous_schema_147 {\n  file_shared\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_149",
+      "result": "struct anonymous_schema_149 {\n  std::optional<std::string> id;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_151",
+      "result": "struct anonymous_schema_151 {\n  std::optional<AsyncapiModels::anonymous_schema_152> type;\n  std::optional<std::string> file_id;\n  std::optional<AsyncapiModels::anonymous_schema_154> file;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_152",
+      "result": "enum class anonymous_schema_152 {\n  file_unshared\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_154",
+      "result": "struct anonymous_schema_154 {\n  std::optional<std::string> id;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_156",
+      "result": "struct anonymous_schema_156 {\n  std::optional<AsyncapiModels::anonymous_schema_157> type;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_157",
+      "result": "enum class anonymous_schema_157 {\n  goodbye\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_158",
+      "result": "struct anonymous_schema_158 {\n  std::optional<AsyncapiModels::anonymous_schema_159> type;\n  std::optional<std::string> channel;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_159",
+      "result": "enum class anonymous_schema_159 {\n  group_archive\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_161",
+      "result": "struct anonymous_schema_161 {\n  std::optional<AsyncapiModels::anonymous_schema_162> type;\n  std::optional<std::string> user;\n  std::optional<std::string> channel;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_162",
+      "result": "enum class anonymous_schema_162 {\n  group_close\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_165",
+      "result": "struct anonymous_schema_165 {\n  std::optional<AsyncapiModels::anonymous_schema_166> type;\n  std::optional<std::string> latest;\n  std::optional<std::string> ts;\n  std::optional<std::string> event_ts;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_166",
+      "result": "enum class anonymous_schema_166 {\n  group_history_changed\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_170",
+      "result": "struct anonymous_schema_170 {\n  std::optional<AsyncapiModels::anonymous_schema_171> type;\n  std::optional<AsyncapiModels::anonymous_schema_172> channel;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_171",
+      "result": "enum class anonymous_schema_171 {\n  group_joined\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_172",
+      "result": "struct anonymous_schema_172 {\n  std::optional<std::string> id;\n  std::optional<std::string> name;\n  std::optional<double> created;\n  std::optional<std::string> creator;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_177",
+      "result": "struct anonymous_schema_177 {\n  std::optional<AsyncapiModels::anonymous_schema_178> type;\n  std::optional<std::string> channel;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_178",
+      "result": "enum class anonymous_schema_178 {\n  group_left\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_180",
+      "result": "struct anonymous_schema_180 {\n  std::optional<AsyncapiModels::anonymous_schema_181> type;\n  std::optional<std::string> channel;\n  std::optional<std::string> ts;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_181",
+      "result": "enum class anonymous_schema_181 {\n  group_marked\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_184",
+      "result": "struct anonymous_schema_184 {\n  std::optional<AsyncapiModels::anonymous_schema_185> type;\n  std::optional<std::string> user;\n  std::optional<std::string> channel;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_185",
+      "result": "enum class anonymous_schema_185 {\n  group_open\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_188",
+      "result": "struct anonymous_schema_188 {\n  std::optional<AsyncapiModels::anonymous_schema_189> type;\n  std::optional<AsyncapiModels::anonymous_schema_190> channel;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_189",
+      "result": "enum class anonymous_schema_189 {\n  group_rename\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_190",
+      "result": "struct anonymous_schema_190 {\n  std::optional<std::string> id;\n  std::optional<std::string> name;\n  std::optional<double> created;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_194",
+      "result": "struct anonymous_schema_194 {\n  std::optional<AsyncapiModels::anonymous_schema_195> type;\n  std::optional<std::string> channel;\n  std::optional<std::string> user;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_195",
+      "result": "enum class anonymous_schema_195 {\n  group_unarchive\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_198",
+      "result": "struct anonymous_schema_198 {\n  std::optional<AsyncapiModels::anonymous_schema_199> type;\n  std::optional<std::string> channel;\n  std::optional<std::string> user;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_199",
+      "result": "enum class anonymous_schema_199 {\n  im_close\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_202",
+      "result": "struct anonymous_schema_202 {\n  std::optional<AsyncapiModels::anonymous_schema_203> type;\n  std::optional<AsyncapiModels::anonymous_schema_204> channel;\n  std::optional<std::string> user;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_203",
+      "result": "enum class anonymous_schema_203 {\n  im_created\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_204",
+      "result": "struct anonymous_schema_204 {\n  std::optional<std::string> id;\n  std::optional<std::string> name;\n  std::optional<double> created;\n  std::optional<std::string> creator;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_210",
+      "result": "struct anonymous_schema_210 {\n  std::optional<AsyncapiModels::anonymous_schema_211> type;\n  std::optional<std::string> channel;\n  std::optional<std::string> ts;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_211",
+      "result": "enum class anonymous_schema_211 {\n  im_marked\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_214",
+      "result": "struct anonymous_schema_214 {\n  std::optional<AsyncapiModels::anonymous_schema_215> type;\n  std::optional<std::string> channel;\n  std::optional<std::string> user;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_215",
+      "result": "enum class anonymous_schema_215 {\n  im_open\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_218",
+      "result": "struct anonymous_schema_218 {\n  std::optional<AsyncapiModels::anonymous_schema_219> type;\n  std::optional<std::string> presence;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_219",
+      "result": "enum class anonymous_schema_219 {\n  manual_presence_change\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_221",
+      "result": "struct anonymous_schema_221 {\n  std::optional<AsyncapiModels::anonymous_schema_222> type;\n  std::optional<std::string> user;\n  std::optional<std::string> channel;\n  std::optional<AsyncapiModels::anonymous_schema_225> channel_type;\n  std::optional<std::string> team;\n  std::optional<std::string> inviter;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_222",
+      "result": "enum class anonymous_schema_222 {\n  member_joined_channel\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_225",
+      "result": "enum class anonymous_schema_225 {\n  c, g\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "anonymous_schema_228",
+      "result": "struct anonymous_schema_228 {\n  std::optional<AsyncapiModels::anonymous_schema_229> type;\n  std::optional<std::string> user;\n  std::optional<std::string> channel;\n  std::optional<std::string> text;\n  std::optional<std::string> ts;\n  std::optional<std::vector<AsyncapiModels::attachment>> attachments;\n  std::optional<AsyncapiModels::anonymous_schema_254> edited;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>",
+        "#include <vector>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_229",
+      "result": "enum class anonymous_schema_229 {\n  message\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "attachment",
+      "result": "struct attachment {\n  std::optional<std::string> fallback;\n  std::optional<std::string> color;\n  std::optional<std::string> pretext;\n  std::optional<std::string> author_name;\n  std::optional<std::string> author_link;\n  std::optional<std::string> author_icon;\n  std::optional<std::string> title;\n  std::optional<std::string> title_link;\n  std::optional<std::string> text;\n  std::optional<std::vector<AsyncapiModels::anonymous_schema_245>> fields;\n  std::optional<std::string> image_url;\n  std::optional<std::string> thumb_url;\n  std::optional<std::string> footer;\n  std::optional<std::string> footer_icon;\n  std::optional<double> ts;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>",
+        "#include <vector>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_245",
+      "result": "struct anonymous_schema_245 {\n  std::optional<std::string> title;\n  std::optional<std::string> value;\n  std::optional<bool> reserved_short;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_254",
+      "result": "struct anonymous_schema_254 {\n  std::optional<std::string> user;\n  std::optional<std::string> ts;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    }
+  ]
+}

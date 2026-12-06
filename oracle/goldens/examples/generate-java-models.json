@@ -1,0 +1,11 @@
+{
+  "case": "examples/generate-java-models.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "public class Root {\n  private String email;\n\n  public String getEmail() { return this.email; }\n  public void setEmail(String email) { this.email = email; }\n}",
+      "dependencies": []
+    }
+  ]
+}

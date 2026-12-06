@@ -1,0 +1,11 @@
+{
+  "case": "examples/csharp-generate-handle-nullable.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "public partial class Root\n{\n  public string? Email { get; set; }\n  public string Name { get; set; } = null!;\n  public int Age { get; set; }\n  public System.DateTime ApplicationDate { get; set; }\n  public System.DateTimeOffset Timestamp { get; set; }\n  public System.DateTime? ApplicationDate2 { get; set; }\n  public System.DateTimeOffset? Timestamp2 { get; set; }\n  public Dictionary<string, dynamic>[]? NullableFoos { get; set; }\n  public Dictionary<string, dynamic>[] MandatoryFoos { get; set; } = null!;\n}",
+      "dependencies": []
+    }
+  ]
+}

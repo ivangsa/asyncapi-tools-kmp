@@ -1,0 +1,11 @@
+{
+  "case": "examples/csharp-auto-implemented-properties.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "public partial class Root\n{\n  public string[]? Emails { get; set; }\n  public string? StringProp { get; set; }\n  public double? NumberProp { get; set; }\n}",
+      "dependencies": []
+    }
+  ]
+}

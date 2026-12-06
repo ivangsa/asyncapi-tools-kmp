@@ -1,0 +1,48 @@
+{
+  "case": "asyncapi/gitter-streaming-python.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema3",
+      "result": "class AnonymousSchema3: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'text' in input:\n      self._text: str = input['text']\n    if 'html' in input:\n      self._html: str = input['html']\n    if 'sent' in input:\n      self._sent: str = input['sent']\n    if 'from_user' in input:\n      self._from_user: AnonymousSchema8 = AnonymousSchema8(input['from_user'])\n    if 'unread' in input:\n      self._unread: bool = input['unread']\n    if 'read_by' in input:\n      self._read_by: float = input['read_by']\n    if 'urls' in input:\n      self._urls: List[str] = input['urls']\n    if 'mentions' in input:\n      self._mentions: List[AnonymousSchema23] = input['mentions']\n    if 'issues' in input:\n      self._issues: List[AnonymousSchema29] = input['issues']\n    if 'meta' in input:\n      self._meta: List[Any] = input['meta']\n    if 'v' in input:\n      self._v: float = input['v']\n    if 'gv' in input:\n      self._gv: str = input['gv']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def text(self) -> str:\n    return self._text\n  @text.setter\n  def text(self, text: str):\n    self._text = text\n\n  @property\n  def html(self) -> str:\n    return self._html\n  @html.setter\n  def html(self, html: str):\n    self._html = html\n\n  @property\n  def sent(self) -> str:\n    return self._sent\n  @sent.setter\n  def sent(self, sent: str):\n    self._sent = sent\n\n  @property\n  def from_user(self) -> AnonymousSchema8:\n    return self._from_user\n  @from_user.setter\n  def from_user(self, from_user: AnonymousSchema8):\n    self._from_user = from_user\n\n  @property\n  def unread(self) -> bool:\n    return self._unread\n  @unread.setter\n  def unread(self, unread: bool):\n    self._unread = unread\n\n  @property\n  def read_by(self) -> float:\n    return self._read_by\n  @read_by.setter\n  def read_by(self, read_by: float):\n    self._read_by = read_by\n\n  @property\n  def urls(self) -> List[str]:\n    return self._urls\n  @urls.setter\n  def urls(self, urls: List[str]):\n    self._urls = urls\n\n  @property\n  def mentions(self) -> List[AnonymousSchema23]:\n    return self._mentions\n  @mentions.setter\n  def mentions(self, mentions: List[AnonymousSchema23]):\n    self._mentions = mentions\n\n  @property\n  def issues(self) -> List[AnonymousSchema29]:\n    return self._issues\n  @issues.setter\n  def issues(self, issues: List[AnonymousSchema29]):\n    self._issues = issues\n\n  @property\n  def meta(self) -> List[Any]:\n    return self._meta\n  @meta.setter\n  def meta(self, meta: List[Any]):\n    self._meta = meta\n\n  @property\n  def v(self) -> float:\n    return self._v\n  @v.setter\n  def v(self, v: float):\n    self._v = v\n\n  @property\n  def gv(self) -> str:\n    return self._gv\n  @gv.setter\n  def gv(self, gv: str):\n    self._gv = gv\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, List, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema8",
+      "result": "class AnonymousSchema8: \n  def __init__(self, input: Dict):\n    if 'id' in input:\n      self._id: str = input['id']\n    if 'username' in input:\n      self._username: str = input['username']\n    if 'display_name' in input:\n      self._display_name: str = input['display_name']\n    if 'url' in input:\n      self._url: str = input['url']\n    if 'avatar_url' in input:\n      self._avatar_url: str = input['avatar_url']\n    if 'avatar_url_small' in input:\n      self._avatar_url_small: str = input['avatar_url_small']\n    if 'avatar_url_medium' in input:\n      self._avatar_url_medium: str = input['avatar_url_medium']\n    if 'v' in input:\n      self._v: float = input['v']\n    if 'gv' in input:\n      self._gv: str = input['gv']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def username(self) -> str:\n    return self._username\n  @username.setter\n  def username(self, username: str):\n    self._username = username\n\n  @property\n  def display_name(self) -> str:\n    return self._display_name\n  @display_name.setter\n  def display_name(self, display_name: str):\n    self._display_name = display_name\n\n  @property\n  def url(self) -> str:\n    return self._url\n  @url.setter\n  def url(self, url: str):\n    self._url = url\n\n  @property\n  def avatar_url(self) -> str:\n    return self._avatar_url\n  @avatar_url.setter\n  def avatar_url(self, avatar_url: str):\n    self._avatar_url = avatar_url\n\n  @property\n  def avatar_url_small(self) -> str:\n    return self._avatar_url_small\n  @avatar_url_small.setter\n  def avatar_url_small(self, avatar_url_small: str):\n    self._avatar_url_small = avatar_url_small\n\n  @property\n  def avatar_url_medium(self) -> str:\n    return self._avatar_url_medium\n  @avatar_url_medium.setter\n  def avatar_url_medium(self, avatar_url_medium: str):\n    self._avatar_url_medium = avatar_url_medium\n\n  @property\n  def v(self) -> float:\n    return self._v\n  @v.setter\n  def v(self, v: float):\n    self._v = v\n\n  @property\n  def gv(self) -> str:\n    return self._gv\n  @gv.setter\n  def gv(self, gv: str):\n    self._gv = gv\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema23",
+      "result": "class AnonymousSchema23: \n  def __init__(self, input: Dict):\n    if 'screen_name' in input:\n      self._screen_name: str = input['screen_name']\n    if 'user_id' in input:\n      self._user_id: str = input['user_id']\n    if 'user_ids' in input:\n      self._user_ids: List[str] = input['user_ids']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def screen_name(self) -> str:\n    return self._screen_name\n  @screen_name.setter\n  def screen_name(self, screen_name: str):\n    self._screen_name = screen_name\n\n  @property\n  def user_id(self) -> str:\n    return self._user_id\n  @user_id.setter\n  def user_id(self, user_id: str):\n    self._user_id = user_id\n\n  @property\n  def user_ids(self) -> List[str]:\n    return self._user_ids\n  @user_ids.setter\n  def user_ids(self, user_ids: List[str]):\n    self._user_ids = user_ids\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import List, Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema29",
+      "result": "class AnonymousSchema29: \n  def __init__(self, input: Dict):\n    if 'number' in input:\n      self._number: str = input['number']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def number(self) -> str:\n    return self._number\n  @number.setter\n  def number(self, number: str):\n    self._number = number\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    }
+  ]
+}

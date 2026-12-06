@@ -1,0 +1,42 @@
+{
+  "case": "asyncapi/gitter-streaming-csharp.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_3",
+      "result": "public partial class AnonymousSchema_3\n{\n  private string? id;\n  private string? text;\n  private string? html;\n  private System.DateTimeOffset? sent;\n  private AnonymousSchema_8? fromUser;\n  private bool? unread;\n  private double? readBy;\n  private string[]? urls;\n  private AnonymousSchema_23[]? mentions;\n  private AnonymousSchema_29[]? issues;\n  private dynamic[]? meta;\n  private double? v;\n  private string? gv;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public string? Text \n  {\n    get { return text; }\n    set { this.text = value; }\n  }\n\n  public string? Html \n  {\n    get { return html; }\n    set { this.html = value; }\n  }\n\n  public System.DateTimeOffset? Sent \n  {\n    get { return sent; }\n    set { this.sent = value; }\n  }\n\n  public AnonymousSchema_8? FromUser \n  {\n    get { return fromUser; }\n    set { this.fromUser = value; }\n  }\n\n  public bool? Unread \n  {\n    get { return unread; }\n    set { this.unread = value; }\n  }\n\n  public double? ReadBy \n  {\n    get { return readBy; }\n    set { this.readBy = value; }\n  }\n\n  public string[]? Urls \n  {\n    get { return urls; }\n    set { this.urls = value; }\n  }\n\n  public AnonymousSchema_23[]? Mentions \n  {\n    get { return mentions; }\n    set { this.mentions = value; }\n  }\n\n  public AnonymousSchema_29[]? Issues \n  {\n    get { return issues; }\n    set { this.issues = value; }\n  }\n\n  public dynamic[]? Meta \n  {\n    get { return meta; }\n    set { this.meta = value; }\n  }\n\n  public double? V \n  {\n    get { return v; }\n    set { this.v = value; }\n  }\n\n  public string? Gv \n  {\n    get { return gv; }\n    set { this.gv = value; }\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "public partial class AnonymousSchema_8\n{\n  private string? id;\n  private string? username;\n  private string? displayName;\n  private string? url;\n  private string? avatarUrl;\n  private string? avatarUrlSmall;\n  private string? avatarUrlMedium;\n  private double? v;\n  private string? gv;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Id \n  {\n    get { return id; }\n    set { this.id = value; }\n  }\n\n  public string? Username \n  {\n    get { return username; }\n    set { this.username = value; }\n  }\n\n  public string? DisplayName \n  {\n    get { return displayName; }\n    set { this.displayName = value; }\n  }\n\n  public string? Url \n  {\n    get { return url; }\n    set { this.url = value; }\n  }\n\n  public string? AvatarUrl \n  {\n    get { return avatarUrl; }\n    set { this.avatarUrl = value; }\n  }\n\n  public string? AvatarUrlSmall \n  {\n    get { return avatarUrlSmall; }\n    set { this.avatarUrlSmall = value; }\n  }\n\n  public string? AvatarUrlMedium \n  {\n    get { return avatarUrlMedium; }\n    set { this.avatarUrlMedium = value; }\n  }\n\n  public double? V \n  {\n    get { return v; }\n    set { this.v = value; }\n  }\n\n  public string? Gv \n  {\n    get { return gv; }\n    set { this.gv = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_23",
+      "result": "public partial class AnonymousSchema_23\n{\n  private string? screenName;\n  private string? userId;\n  private string[]? userIds;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? ScreenName \n  {\n    get { return screenName; }\n    set { this.screenName = value; }\n  }\n\n  public string? UserId \n  {\n    get { return userId; }\n    set { this.userId = value; }\n  }\n\n  public string[]? UserIds \n  {\n    get { return userIds; }\n    set { this.userIds = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_29",
+      "result": "public partial class AnonymousSchema_29\n{\n  private string? number;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? Number \n  {\n    get { return number; }\n    set { this.number = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    }
+  ]
+}

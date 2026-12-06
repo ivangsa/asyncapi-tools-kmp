@@ -1,0 +1,11 @@
+{
+  "case": "examples/javascript-generate-marshalling.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Test",
+      "result": "class Test {\n  email;\n\n  constructor(input) {\n    if (input.hasOwnProperty('email')) {\n      this.email = input.email;\n    }\n  }\n\n  get email() { return this.email; }\n  set email(email) { this.email = email; }\n\n  marshal(){\n    let json = '{'\n    if(this.email !== undefined) {\n      json += `\"email\": ${typeof this.email === 'number' || typeof this.email === 'boolean' ? this.email : JSON.stringify(this.email)},`; \n    }\n\n    //Remove potential last comma \n    return `${json.charAt(json.length-1) === ',' ? json.slice(0, json.length-1) : json}}`;\n  }\n\n  unmarshal(json){\n    const obj = typeof json === \"object\" ? json : JSON.parse(json);\n    const instance = new Test({});\n\n\n    if (obj[\"email\"] !== undefined) {\n      instance.email = obj[\"email\"];\n    }\n\n\n\n\n    //Not part of core properties\n\n    //Only go over remaining. properties \n    for (const [key, value] of Object.entries(obj).filter((([key,]) => {return ![\"email\"].includes(key);}))) {\n  \n    }\n\n    return instance;\n  }\n}",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example operation-security -> cplusplus (default options)",
+  "generator": "cplusplus",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/operation-security.yml"
+}

@@ -1,0 +1,16 @@
+{
+  "case": "examples/typescript-enum-type-enum.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "class Root {\n  private _eventType?: EventType;\n\n  constructor(input: {\n    eventType?: EventType,\n  }) {\n    this._eventType = input.eventType;\n  }\n\n  get eventType(): EventType | undefined { return this._eventType; }\n  set eventType(eventType: EventType | undefined) { this._eventType = eventType; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "EventType",
+      "result": "enum EventType {\n  PING = \"ping\",\n  PONG = \"pong\",\n}",
+      "dependencies": []
+    }
+  ]
+}

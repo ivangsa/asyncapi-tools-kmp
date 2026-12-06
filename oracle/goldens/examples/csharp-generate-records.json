@@ -1,0 +1,13 @@
+{
+  "case": "examples/csharp-generate-records.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "public partial record Root\n{\n  public IEnumerable<string>? Email { get; init; }\n  public required string Name { get; init; }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    }
+  ]
+}

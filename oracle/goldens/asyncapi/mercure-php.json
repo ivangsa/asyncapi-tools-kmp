@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/mercure-php.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_2",
+      "result": "final class AnonymousSchema_2\n{\n  private ?string $atId;\n  private ?string $atType;\n  private ?string $name;\n  private ?string $isbn;\n  private ?string $reservedAbstract;\n  private mixed $additionalProperties;\n\n  public function getAtId(): ?string { return $this->atId; }\n  public function setAtId(?string $atId): void { $this->atId = $atId; }\n\n  public function getAtType(): ?string { return $this->atType; }\n  public function setAtType(?string $atType): void { $this->atType = $atType; }\n\n  public function getName(): ?string { return $this->name; }\n  public function setName(?string $name): void { $this->name = $name; }\n\n  public function getIsbn(): ?string { return $this->isbn; }\n  public function setIsbn(?string $isbn): void { $this->isbn = $isbn; }\n\n  public function getReservedAbstract(): ?string { return $this->reservedAbstract; }\n  public function setReservedAbstract(?string $reservedAbstract): void { $this->reservedAbstract = $reservedAbstract; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

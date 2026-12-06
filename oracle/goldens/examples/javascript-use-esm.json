@@ -1,0 +1,16 @@
+{
+  "case": "examples/javascript-use-esm.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "import Person from './Person';\n\nclass Root {\n  person;\n\n  constructor(input) {\n    if (input.hasOwnProperty('person')) {\n      this.person = input.person;\n    }\n  }\n\n  get person() { return this.person; }\n  set person(person) { this.person = person; }\n}\nexport default Root;\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Person",
+      "result": "\n\nclass Person {\n  email;\n\n  constructor(input) {\n    if (input.hasOwnProperty('email')) {\n      this.email = input.email;\n    }\n  }\n\n  get email() { return this.email; }\n  set email(email) { this.email = email; }\n}\nexport default Person;\n",
+      "dependencies": []
+    }
+  ]
+}

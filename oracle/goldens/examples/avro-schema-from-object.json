@@ -1,0 +1,11 @@
+{
+  "case": "examples/avro-schema-from-object.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Person",
+      "result": "class Person {\n  private _reservedName: string;\n\n  constructor(input: {\n    reservedName: string,\n  }) {\n    this._reservedName = input.reservedName;\n  }\n\n  get reservedName(): string { return this._reservedName; }\n  set reservedName(reservedName: string) { this._reservedName = reservedName; }\n}",
+      "dependencies": []
+    }
+  ]
+}

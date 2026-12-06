@@ -1,0 +1,14 @@
+{
+  "case": "asyncapi/mercure-python.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema2",
+      "result": "class AnonymousSchema2: \n  def __init__(self, input: Dict):\n    if 'at_id' in input:\n      self._at_id: str = input['at_id']\n    if 'at_type' in input:\n      self._at_type: str = input['at_type']\n    if 'name' in input:\n      self._name: str = input['name']\n    if 'isbn' in input:\n      self._isbn: str = input['isbn']\n    if 'abstract' in input:\n      self._abstract: str = input['abstract']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def at_id(self) -> str:\n    return self._at_id\n  @at_id.setter\n  def at_id(self, at_id: str):\n    self._at_id = at_id\n\n  @property\n  def at_type(self) -> str:\n    return self._at_type\n  @at_type.setter\n  def at_type(self, at_type: str):\n    self._at_type = at_type\n\n  @property\n  def name(self) -> str:\n    return self._name\n  @name.setter\n  def name(self, name: str):\n    self._name = name\n\n  @property\n  def isbn(self) -> str:\n    return self._isbn\n  @isbn.setter\n  def isbn(self, isbn: str):\n    self._isbn = isbn\n\n  @property\n  def abstract(self) -> str:\n    return self._abstract\n  @abstract.setter\n  def abstract(self, abstract: str):\n    self._abstract = abstract\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    }
+  ]
+}

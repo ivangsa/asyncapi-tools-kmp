@@ -1,0 +1,29 @@
+{
+  "description": "Upstream example generate-python-complete-models (variant implicit)",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email"
+      },
+      "objProperty": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "completeModels": {
+    "importsStyle": "implicit",
+    "packageName": "modelina"
+  }
+}
