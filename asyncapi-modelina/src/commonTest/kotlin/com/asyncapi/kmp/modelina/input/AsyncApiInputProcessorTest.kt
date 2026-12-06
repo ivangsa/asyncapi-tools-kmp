@@ -207,7 +207,7 @@ class AsyncApiInputProcessorTest {
         """.trimIndent()
         val input = parseAsyncApi(doc)
         assertTrue(processor.process(input).models.isEmpty())
-        val included = processor.process(input, ProcessorOptions(asyncapi = AsyncApiOptions(includeAvroPayloads = true)))
+        val included = processor.process(input, ProcessorOptions(avro = true))
         assertEquals(listOf("com.example.User"), included.models.keys.toList())
     }
 

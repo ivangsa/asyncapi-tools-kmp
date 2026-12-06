@@ -1,6 +1,7 @@
 package com.asyncapi.kmp.modelina.input
 
 import com.asyncapi.kmp.modelina.interpreter.SchemaDialect
+import com.asyncapi.kmp.modelina.jscompat.jsObjectEntries
 import com.asyncapi.kmp.modelina.metamodel.InputMetaModel
 import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import com.asyncapi.kmp.modelina.util.IdentityMap
@@ -14,7 +15,7 @@ import com.asyncapi.kmp.modelina.util.IdentitySet
  * parser-js schema ids (`$id`, else `x-parser-schema-id`; `<anonymous-schema-N>` becomes `anonymous_schema_N`); a
  * channel whose operation has several messages also gets a `oneOf` model named by the channel id.
  *
- * Payloads converted from Avro are skipped unless [AsyncApiOptions.includeAvroPayloads] (D3, D4).
+ * Payloads converted from Avro are skipped unless [ProcessorOptions.avro] (D3, D4, D22).
  *
  * Upstream: src/processors/AsyncAPIInputProcessor.ts (raw-input path: parser-js 3.x API over a 3.x document),
  * src/models/AsyncapiV2Schema.ts (no schema class, D21: [SchemaDialect.ASYNCAPI]). Not ported: parser-js document
@@ -147,18 +148,18 @@ public class AsyncApiInputProcessor : AbstractInputProcessor() {
 
         /** A payload converted from Avro by the parser (multi-format schema with an Avro `schemaFormat`, D4). */
         private fun isSkippedAvro(payload: Any, options: ProcessorOptions): Boolean {
-            if (options.asyncapi.includeAvroPayloads) return false
+            if (options.avro) return false
             val wrapper = payload.asObject() ?: return false
-            val format = wrapper["schemaFormat"] as? String ?: return false
-            return wrapper["schema"] is Map<*, *> && format.startsWith("application/vnd.apache.avro")
+            return wrapper["schema"] is Map<*, *> && isAvroSchemaFormat(wrapper["schemaFormat"] as? String)
         }
 
+        /** Object-valued entries in JS `Object.entries` order (integer-like keys first). */
         private fun entries(value: Any?): List<Pair<String, Map<String, Any?>>> =
-            value.asObject()?.mapNotNull { (key, child) -> child.asObject()?.let { key to it } }.orEmpty()
+            value.asObject()?.let { jsObjectEntries(it) }?.mapNotNull { (key, child) -> child.asObject()?.let { key to it } }.orEmpty()
 
         /** Object values of a map or list (`Object.values`). */
         private fun values(value: Any?): List<Map<String, Any?>> = when (value) {
-            is Map<*, *> -> value.values.mapNotNull { it.asObject() }
+            is Map<*, *> -> entries(value).map { it.second }
             is List<*> -> value.mapNotNull { it.asObject() }
             else -> emptyList()
         }
@@ -211,13 +212,15 @@ private class InternalSchemaConverter {
             is Map<*, *> -> converted["items"] = convert(items)
         }
         for (key in listOf("properties", "patternProperties", "definitions")) {
-            val map = schema[key] as? Map<*, *> ?: continue
+            @Suppress("UNCHECKED_CAST")
+            val map = schema[key] as? Map<String, Any?> ?: continue
             if (map.isEmpty()) continue
-            converted[key] = map.entries.associateTo(LinkedHashMap()) { (k, v) -> k as String to v?.let(::convert) }
+            converted[key] = jsObjectEntries(map).associateTo(LinkedHashMap()) { (k, v) -> k to v?.let(::convert) }
         }
-        (schema["dependencies"] as? Map<*, *>)?.takeIf { it.isNotEmpty() }?.let { dependencies ->
-            converted["dependencies"] = dependencies.entries.associateTo(LinkedHashMap()) { (k, v) ->
-                k as String to if (v is Map<*, *>) convert(v) else v
+        @Suppress("UNCHECKED_CAST")
+        (schema["dependencies"] as? Map<String, Any?>)?.takeIf { it.isNotEmpty() }?.let { dependencies ->
+            converted["dependencies"] = jsObjectEntries(dependencies).associateTo(LinkedHashMap()) { (k, v) ->
+                k to if (v is Map<*, *>) convert(v) else v
             }
         }
         return converted
@@ -232,12 +235,3 @@ private class InternalSchemaConverter {
         if ("<anonymous-schema" in id) id.replaceFirst("<", "").replace("-", "_").replaceFirst(">", "") else id
 }
 
-/**
- * AsyncAPI processor options.
- *
- * @property includeAvroPayloads also generate models for payloads converted from Avro (off by default, D3;
- * upstream always generates them)
- */
-public data class AsyncApiOptions(
-    val includeAvroPayloads: Boolean = false,
-)

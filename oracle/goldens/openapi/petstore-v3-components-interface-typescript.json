@@ -1,0 +1,221 @@
+{
+  "case": "openapi/petstore-v3-components-interface-typescript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q40+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "PetsGet_200ApplicationJson",
+      "result": "type PetsGet_200ApplicationJson = Item[];",
+      "dependencies": []
+    },
+    {
+      "modelName": "Item",
+      "result": "interface Item {\n  reservedName: string;\n  tag?: string | null;\n  reservedStatus?: ItemAllOf_0Status;\n  category?: ItemAllOf_0Category;\n  previousCategory?: AnonymSchema3;\n  kind?: ItemAllOf_0KindOneOf_0 | ItemAllOf_0KindOneOf_1;\n  id: number;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ItemAllOf_0Status",
+      "result": "enum ItemAllOf_0Status {\n  AVAILABLE = \"available\",\n  PENDING = \"pending\",\n  SOLD = \"sold\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ItemAllOf_0Category",
+      "result": "interface ItemAllOf_0Category {\n  id?: number;\n  reservedName?: string;\n  reservedParent?: AnonymSchema3;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymSchema3",
+      "result": "interface AnonymSchema3 {\n  id?: number;\n  reservedName?: string;\n  reservedParent?: AnonymSchema3;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ItemAllOf_0KindOneOf_0",
+      "result": "interface ItemAllOf_0KindOneOf_0 {\n  petType: ItemAllOf_0KindOneOf_0PetType.CAT;\n  huntingSkill?: ItemAllOf_0KindOneOf_0HuntingSkill;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ItemAllOf_0KindOneOf_0PetType",
+      "result": "enum ItemAllOf_0KindOneOf_0PetType {\n  CAT = \"Cat\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ItemAllOf_0KindOneOf_0HuntingSkill",
+      "result": "enum ItemAllOf_0KindOneOf_0HuntingSkill {\n  CLUELESS = \"clueless\",\n  LAZY = \"lazy\",\n  ADVENTUROUS = \"adventurous\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ItemAllOf_0KindOneOf_1",
+      "result": "interface ItemAllOf_0KindOneOf_1 {\n  petType: ItemAllOf_0KindOneOf_1PetType.DOG;\n  packSize?: number;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ItemAllOf_0KindOneOf_1PetType",
+      "result": "enum ItemAllOf_0KindOneOf_1PetType {\n  DOG = \"Dog\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetsGetDefaultApplicationJson",
+      "result": "interface PetsGetDefaultApplicationJson {\n  code: number;\n  message: string;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetsGetParametersQueryTags",
+      "result": "type PetsGetParametersQueryTags = string[];",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetsGetParametersQueryLimit",
+      "result": "type PetsGetParametersQueryLimit = number | null;",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetsPost_200ApplicationJson",
+      "result": "interface PetsPost_200ApplicationJson {\n  id?: number;\n  existing?: boolean;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetsPost_201ApplicationVndDotApiPlusJson",
+      "result": "interface PetsPost_201ApplicationVndDotApiPlusJson {\n  reservedName: string;\n  tag?: string | null;\n  reservedStatus?: AllOf_0Status;\n  category?: AllOf_0Category;\n  previousCategory?: AnonymSchema3;\n  kind?: AllOf_0KindOneOf_0 | AllOf_0KindOneOf_1;\n  id: number;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AllOf_0Status",
+      "result": "enum AllOf_0Status {\n  AVAILABLE = \"available\",\n  PENDING = \"pending\",\n  SOLD = \"sold\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AllOf_0Category",
+      "result": "interface AllOf_0Category {\n  id?: number;\n  reservedName?: string;\n  reservedParent?: AnonymSchema3;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AllOf_0KindOneOf_0",
+      "result": "interface AllOf_0KindOneOf_0 {\n  petType: AllOf_0KindOneOf_0PetType.CAT;\n  huntingSkill?: AllOf_0KindOneOf_0HuntingSkill;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AllOf_0KindOneOf_0PetType",
+      "result": "enum AllOf_0KindOneOf_0PetType {\n  CAT = \"Cat\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AllOf_0KindOneOf_0HuntingSkill",
+      "result": "enum AllOf_0KindOneOf_0HuntingSkill {\n  CLUELESS = \"clueless\",\n  LAZY = \"lazy\",\n  ADVENTUROUS = \"adventurous\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AllOf_0KindOneOf_1",
+      "result": "interface AllOf_0KindOneOf_1 {\n  petType: AllOf_0KindOneOf_1PetType.DOG;\n  packSize?: number;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AllOf_0KindOneOf_1PetType",
+      "result": "enum AllOf_0KindOneOf_1PetType {\n  DOG = \"Dog\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetsPostDefaultApplicationJson",
+      "result": "interface PetsPostDefaultApplicationJson {\n  code: number;\n  message: string;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetsPostApplicationJson",
+      "result": "interface PetsPostApplicationJson {\n  reservedName: string;\n  tag?: string | null;\n  reservedStatus?: ReservedStatus;\n  category?: Category;\n  previousCategory?: AnonymSchema3;\n  kind?: KindOneOf_0 | KindOneOf_1;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ReservedStatus",
+      "result": "enum ReservedStatus {\n  AVAILABLE = \"available\",\n  PENDING = \"pending\",\n  SOLD = \"sold\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Category",
+      "result": "interface Category {\n  id?: number;\n  reservedName?: string;\n  reservedParent?: AnonymSchema3;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindOneOf_0",
+      "result": "interface KindOneOf_0 {\n  petType: KindOneOf_0PetType.CAT;\n  huntingSkill?: KindOneOf_0HuntingSkill;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindOneOf_0PetType",
+      "result": "enum KindOneOf_0PetType {\n  CAT = \"Cat\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindOneOf_0HuntingSkill",
+      "result": "enum KindOneOf_0HuntingSkill {\n  CLUELESS = \"clueless\",\n  LAZY = \"lazy\",\n  ADVENTUROUS = \"adventurous\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindOneOf_1",
+      "result": "interface KindOneOf_1 {\n  petType: KindOneOf_1PetType.DOG;\n  packSize?: number;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindOneOf_1PetType",
+      "result": "enum KindOneOf_1PetType {\n  DOG = \"Dog\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetsPostCallbackOnAdoptedRequestbodycallbackUrladoptedPostApplicationJson",
+      "result": "interface PetsPostCallbackOnAdoptedRequestbodycallbackUrladoptedPostApplicationJson {\n  petId: number;\n  adoptedAt?: string;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetsParametersHeaderXMinusRequestMinusId",
+      "result": "type PetsParametersHeaderXMinusRequestMinusId = string;",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetspetIdGet_200ApplicationJson",
+      "result": "interface PetspetIdGet_200ApplicationJson {\n  reservedName: string;\n  tag?: string | null;\n  reservedStatus?: AllOf_0Status;\n  category?: AllOf_0Category;\n  previousCategory?: AnonymSchema3;\n  kind?: AllOf_0KindOneOf_0 | AllOf_0KindOneOf_1;\n  id: number;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetspetIdGetParametersPathPetId",
+      "result": "type PetspetIdGetParametersPathPetId = number;",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetspetIdDelete_404ApplicationProblemPlusJson",
+      "result": "interface PetspetIdDelete_404ApplicationProblemPlusJson {\n  code: number;\n  message: string;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Pet",
+      "result": "interface Pet {\n  reservedName: string;\n  tag?: string | null;\n  reservedStatus?: AllOf_0Status;\n  category?: AllOf_0Category;\n  previousCategory?: AnonymSchema3;\n  kind?: AllOf_0KindOneOf_0 | AllOf_0KindOneOf_1;\n  id: number;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "NewPet",
+      "result": "interface NewPet {\n  reservedName: string;\n  tag?: string | null;\n  reservedStatus?: ReservedStatus;\n  category?: Category;\n  previousCategory?: AnonymSchema3;\n  kind?: KindOneOf_0 | KindOneOf_1;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Category",
+      "result": "interface Category {\n  id?: number;\n  reservedName?: string;\n  reservedParent?: AnonymSchema3;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Cat",
+      "result": "interface Cat {\n  petType: 'Cat';\n  huntingSkill?: HuntingSkill;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "HuntingSkill",
+      "result": "enum HuntingSkill {\n  CLUELESS = \"clueless\",\n  LAZY = \"lazy\",\n  ADVENTUROUS = \"adventurous\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Dog",
+      "result": "interface Dog {\n  petType: 'Dog';\n  packSize?: number;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Error",
+      "result": "interface Error {\n  code: number;\n  message: string;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    }
+  ]
+}

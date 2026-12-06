@@ -1,0 +1,21 @@
+{
+  "case": "avro/basic-complete-esm.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q50+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Person",
+      "result": "import {ProgrammingLanguage} from './ProgrammingLanguage';\nimport {Address} from './Address';\nclass Person {\n  private _reservedName: string;\n  private _serialNo: string;\n  private _email: string | null;\n  private _age: number | null;\n  private _favoriteProgrammingLanguage: ProgrammingLanguage;\n  private _certifications: string[];\n  private _address: Address;\n  private _weight: number;\n  private _height: number;\n  private _someid: string;\n\n  constructor(input: {\n    reservedName: string,\n    serialNo: string,\n    email: string | null,\n    age: number | null,\n    favoriteProgrammingLanguage: ProgrammingLanguage,\n    certifications: string[],\n    address: Address,\n    weight: number,\n    height: number,\n    someid: string,\n  }) {\n    this._reservedName = input.reservedName;\n    this._serialNo = input.serialNo;\n    this._email = input.email;\n    this._age = input.age;\n    this._favoriteProgrammingLanguage = input.favoriteProgrammingLanguage;\n    this._certifications = input.certifications;\n    this._address = input.address;\n    this._weight = input.weight;\n    this._height = input.height;\n    this._someid = input.someid;\n  }\n\n  get reservedName(): string { return this._reservedName; }\n  set reservedName(reservedName: string) { this._reservedName = reservedName; }\n\n  get serialNo(): string { return this._serialNo; }\n  set serialNo(serialNo: string) { this._serialNo = serialNo; }\n\n  get email(): string | null { return this._email; }\n  set email(email: string | null) { this._email = email; }\n\n  get age(): number | null { return this._age; }\n  set age(age: number | null) { this._age = age; }\n\n  get favoriteProgrammingLanguage(): ProgrammingLanguage { return this._favoriteProgrammingLanguage; }\n  set favoriteProgrammingLanguage(favoriteProgrammingLanguage: ProgrammingLanguage) { this._favoriteProgrammingLanguage = favoriteProgrammingLanguage; }\n\n  get certifications(): string[] { return this._certifications; }\n  set certifications(certifications: string[]) { this._certifications = certifications; }\n\n  get address(): Address { return this._address; }\n  set address(address: Address) { this._address = address; }\n\n  get weight(): number { return this._weight; }\n  set weight(weight: number) { this._weight = weight; }\n\n  get height(): number { return this._height; }\n  set height(height: number) { this._height = height; }\n\n  get someid(): string { return this._someid; }\n  set someid(someid: string) { this._someid = someid; }\n}\nexport { Person };",
+      "dependencies": []
+    },
+    {
+      "modelName": "ProgrammingLanguage",
+      "result": "\nenum ProgrammingLanguage {\n  JS = \"JS\",\n  RESERVED_JAVA = \"Java\",\n  GO = \"Go\",\n  RUST = \"Rust\",\n  C = \"C\",\n}\nexport { ProgrammingLanguage };",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "\nclass Address {\n  private _zipcode: number;\n  private _country: string | null;\n\n  constructor(input: {\n    zipcode: number,\n    country: string | null,\n  }) {\n    this._zipcode = input.zipcode;\n    this._country = input.country;\n  }\n\n  get zipcode(): number { return this._zipcode; }\n  set zipcode(zipcode: number) { this._zipcode = zipcode; }\n\n  get country(): string | null { return this._country; }\n  set country(country: string | null) { this._country = country; }\n}\nexport { Address };",
+      "dependencies": []
+    }
+  ]
+}

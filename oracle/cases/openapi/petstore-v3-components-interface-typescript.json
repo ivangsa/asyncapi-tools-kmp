@@ -1,0 +1,14 @@
+{
+  "description": "OpenAPI 3.0 petstore with includeComponentSchemas, interfaces",
+  "generator": "typescript",
+  "generatorOptions": {
+    "modelType": "interface",
+    "processorOptions": {
+      "openapi": {
+        "includeComponentSchemas": true
+      }
+    }
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/openapi/petstore-v3.json"
+}

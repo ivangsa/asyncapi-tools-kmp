@@ -221,7 +221,58 @@ class InterpreterTest {
         assertNotSame(model1, model2)
     }
 
-    // describe('nullable') (OpenapiV3Schema): ported with M3.002.
+    // describe('discriminatorProperty'): SwaggerV2Schema / OpenapiV3Schema (M3.002, M3.003) = the dialect of the run.
+    @Test
+    fun `should interpret SwaggerV2Schema discriminator property`() {
+        val schema = obj("discriminator" to "SwaggerV2SchemaDiscriminatorPropertyName", "type" to "object", "\$id" to "test")
+        assertEquals("SwaggerV2SchemaDiscriminatorPropertyName", Interpreter(SchemaDialect.SWAGGER2).discriminatorProperty(schema))
+    }
+
+    @Test
+    fun `should interpret OpenapiV3Schema discriminator property`() {
+        val schema = obj(
+            "discriminator" to obj("propertyName" to "OpenapiV3SchemaDiscriminatorPropertyName"),
+            "type" to "object",
+            "\$id" to "test",
+        )
+        assertEquals("OpenapiV3SchemaDiscriminatorPropertyName", Interpreter(SchemaDialect.OPENAPI3).discriminatorProperty(schema))
+    }
+
+    // describe('nullable') (OpenapiV3Schema, M3.002)
+    @Test
+    fun `should add null type for OpenAPI 3_0 schema with nullable true`() {
+        val model = interpretSchema(obj("type" to "string", "nullable" to true), dialect = SchemaDialect.OPENAPI3)
+        assertEquals(listOf("string", "null"), model?.typeValue)
+    }
+
+    @Test
+    fun `should not add null type when nullable is false`() {
+        val model = interpretSchema(obj("type" to "string", "nullable" to false), dialect = SchemaDialect.OPENAPI3)
+        assertEquals("string", model?.typeValue)
+    }
+
+    @Test
+    fun `should not add null type when nullable is not present`() {
+        assertEquals("string", interpretSchema(obj("type" to "string"), dialect = SchemaDialect.OPENAPI3)?.typeValue)
+    }
+
+    @Test
+    fun `should not duplicate null type if already present`() {
+        val model = interpretSchema(obj("type" to arr("string", "null"), "nullable" to true), dialect = SchemaDialect.OPENAPI3)
+        assertEquals(listOf("string", "null"), model?.typeValue)
+    }
+
+    @Test
+    fun `should handle nullable on object type`() {
+        val model = interpretSchema(obj("type" to "object", "nullable" to true), dialect = SchemaDialect.OPENAPI3)
+        assertEquals(listOf("object", "null"), model?.typeValue)
+    }
+
+    @Test
+    fun `should handle nullable on integer type`() {
+        val model = interpretSchema(obj("type" to "integer", "nullable" to true), dialect = SchemaDialect.OPENAPI3)
+        assertEquals(listOf("integer", "null"), model?.typeValue)
+    }
 
     // test/interpreter/Intepreter.spec.ts (snapshot of the CommonModel, D20: explicit asserts instead)
     @Test

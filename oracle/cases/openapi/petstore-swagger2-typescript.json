@@ -1,0 +1,7 @@
+{
+  "description": "Swagger 2.0 petstore: shared/recursive $ref, allOf, discriminator + oneOf const, body parameters, delete (Q40), JS response order",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/openapi/petstore-swagger2.json"
+}

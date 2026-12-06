@@ -1,0 +1,11 @@
+{
+  "case": "openapi/no-paths-components-typescript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q40+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "ApiResponse",
+      "result": "class ApiResponse {\n  private _code?: number;\n  private _reservedType?: string;\n  private _message?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    code?: number,\n    reservedType?: string,\n    message?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._code = input.code;\n    this._reservedType = input.reservedType;\n    this._message = input.message;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get code(): number | undefined { return this._code; }\n  set code(code: number | undefined) { this._code = code; }\n\n  get reservedType(): string | undefined { return this._reservedType; }\n  set reservedType(reservedType: string | undefined) { this._reservedType = reservedType; }\n\n  get message(): string | undefined { return this._message; }\n  set message(message: string | undefined) { this._message = message; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

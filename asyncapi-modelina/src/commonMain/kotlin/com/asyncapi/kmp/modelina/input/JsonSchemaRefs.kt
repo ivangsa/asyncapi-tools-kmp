@@ -9,18 +9,18 @@ import io.zenwave360.jsonrefparser.model.RefParserOptions
 import kotlin.coroutines.cancellation.CancellationException
 
 // Upstream: src/processors/JsonSchemaInputProcessor.ts `dereferenceInputs` (@apidevtools/json-schema-ref-parser,
-// `circular: true`, `excludedPathMatcher`). Here: json-schema-ref-parser-kmp (D5) + the same exclusion rule.
+// `circular: true`, `excludedPathMatcher`), src/processors/OpenAPIInputProcessor.ts / SwaggerInputProcessor.ts
+// (`SwaggerParser.dereference`, no exclusion). Here: json-schema-ref-parser-kmp (D5).
 
 /**
- * A JSON Schema given to the synchronous [JsonSchemaInputProcessor.process] still contains a `$ref` (D8).
- * Use the suspend [JsonSchemaInputProcessor.processResolvingRefs] for such input.
+ * Input given to a synchronous [AbstractInputProcessor.process] still contains a `$ref` (D8).
+ * Use the suspend [AbstractInputProcessor.processResolvingRefs] for such input.
  *
  * @property ref the `$ref` value
  * @property pointer JSON pointer of the schema holding it
  */
 public class UnresolvedRefException(public val ref: String, public val pointer: String) : IllegalArgumentException(
-    "Unresolved \$ref '$ref' at '$pointer': JSON Schema input with \$ref must be processed with the suspend " +
-        "JsonSchemaInputProcessor.processResolvingRefs",
+    "Unresolved \$ref '$ref' at '$pointer': input with \$ref must be processed with the suspend processResolvingRefs",
 )
 
 /** References inside examples should not be de-referenced, unless they are a property. */
@@ -59,9 +59,25 @@ internal suspend fun dereferenceInputs(input: Any?, logger: ModelLogger, baseUri
     val rooted = JsonSchemaInputProcessor.handleRootReference(input, logger)
     logger.debug("Dereferencing all \$ref instances")
     logger.debug("Trying to dereference all \$ref instances from input, using option $DEREF_OPTIONS_JSON.")
-    val excluded = ExcludedValues()
     val resolved = try {
-        val parser = RefParser.fromText(jsonStringify(excluded.mask(rooted, "#")), baseUri, RefParserOptions(onCircular = OnCircular.RESOLVE))
+        dereferenceDocument(rooted, baseUri, excludeExamples = true)
+    } catch (e: IllegalArgumentException) {
+        logger.error(e.message ?: "", e.cause)
+        throw e
+    }
+    logger.debug("Successfully dereferenced all \$ref instances from input.", resolved)
+    return resolved
+}
+
+/**
+ * Dereference all `$ref` instances of [input]; circular references become cyclic references (same instance).
+ * With [excludeExamples], values at excluded paths (examples) are kept as they are.
+ * Throws [IllegalArgumentException] if a reference cannot be resolved.
+ */
+internal suspend fun dereferenceDocument(input: Any?, baseUri: String, excludeExamples: Boolean = false): Any? {
+    val excluded = ExcludedValues(excludeExamples)
+    val resolved = try {
+        val parser = RefParser.fromText(jsonStringify(excluded.mask(input, "#")), baseUri, RefParserOptions(onCircular = OnCircular.RESOLVE))
         parser.parse()
         parser.dereference()
         val root = parser.getParsedDocument().root
@@ -70,22 +86,19 @@ internal suspend fun dereferenceInputs(input: Any?, logger: ModelLogger, baseUri
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
-        val errorMessage = "Could not dereference \$ref in input, is all the references correct? ${e.message}"
-        logger.error(errorMessage, e)
-        throw IllegalArgumentException(errorMessage, e)
+        throw IllegalArgumentException("Could not dereference \$ref in input, is all the references correct? ${e.message}", e)
     }
     excluded.restore(resolved)
-    logger.debug("Successfully dereferenced all \$ref instances from input.", resolved)
     return resolved
 }
 
-/** Values at excluded paths, swapped for placeholder strings while dereferencing. */
-private class ExcludedValues {
+/** Values at excluded paths (if [enabled]), swapped for placeholder strings while dereferencing. */
+private class ExcludedValues(private val enabled: Boolean) {
     private val values = mutableListOf<Any?>()
     private val placeholders = HashMap<String, Int>()
 
     fun mask(value: Any?, path: String): Any? {
-        if (path != "#" && isExcludedPath(path)) {
+        if (enabled && path != "#" && isExcludedPath(path)) {
             val placeholder = "\u0000modelina-excluded-${values.size}"
             placeholders[placeholder] = values.size
             values.add(value)

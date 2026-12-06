@@ -1,0 +1,101 @@
+{
+  "case": "openapi/petstore-swagger2-typescript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q40+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "PetspetIdPatchBody",
+      "result": "type PetspetIdPatchBody = OneOf_0 | OneOf_1;",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetsGet_200",
+      "result": "type PetsGet_200 = Item[];",
+      "dependencies": []
+    },
+    {
+      "modelName": "Item",
+      "result": "class Item {\n  private _reservedName: string;\n  private _tag?: string;\n  private _reservedStatus?: ItemAllOf_0Status;\n  private _category?: ItemAllOf_0Category;\n  private _previousCategory?: AnonymSchema3;\n  private _id: number;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedName: string,\n    tag?: string,\n    reservedStatus?: ItemAllOf_0Status,\n    category?: ItemAllOf_0Category,\n    previousCategory?: AnonymSchema3,\n    id: number,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedName = input.reservedName;\n    this._tag = input.tag;\n    this._reservedStatus = input.reservedStatus;\n    this._category = input.category;\n    this._previousCategory = input.previousCategory;\n    this._id = input.id;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedName(): string { return this._reservedName; }\n  set reservedName(reservedName: string) { this._reservedName = reservedName; }\n\n  get tag(): string | undefined { return this._tag; }\n  set tag(tag: string | undefined) { this._tag = tag; }\n\n  get reservedStatus(): ItemAllOf_0Status | undefined { return this._reservedStatus; }\n  set reservedStatus(reservedStatus: ItemAllOf_0Status | undefined) { this._reservedStatus = reservedStatus; }\n\n  get category(): ItemAllOf_0Category | undefined { return this._category; }\n  set category(category: ItemAllOf_0Category | undefined) { this._category = category; }\n\n  get previousCategory(): AnonymSchema3 | undefined { return this._previousCategory; }\n  set previousCategory(previousCategory: AnonymSchema3 | undefined) { this._previousCategory = previousCategory; }\n\n  get id(): number { return this._id; }\n  set id(id: number) { this._id = id; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ItemAllOf_0Status",
+      "result": "enum ItemAllOf_0Status {\n  AVAILABLE = \"available\",\n  PENDING = \"pending\",\n  SOLD = \"sold\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ItemAllOf_0Category",
+      "result": "class ItemAllOf_0Category {\n  private _id?: number;\n  private _reservedName?: string;\n  private _reservedParent?: AnonymSchema3;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: number,\n    reservedName?: string,\n    reservedParent?: AnonymSchema3,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._reservedName = input.reservedName;\n    this._reservedParent = input.reservedParent;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): number | undefined { return this._id; }\n  set id(id: number | undefined) { this._id = id; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get reservedParent(): AnonymSchema3 | undefined { return this._reservedParent; }\n  set reservedParent(reservedParent: AnonymSchema3 | undefined) { this._reservedParent = reservedParent; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymSchema3",
+      "result": "class AnonymSchema3 {\n  private _id?: number;\n  private _reservedName?: string;\n  private _reservedParent?: AnonymSchema3;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: number,\n    reservedName?: string,\n    reservedParent?: AnonymSchema3,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._reservedName = input.reservedName;\n    this._reservedParent = input.reservedParent;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): number | undefined { return this._id; }\n  set id(id: number | undefined) { this._id = id; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get reservedParent(): AnonymSchema3 | undefined { return this._reservedParent; }\n  set reservedParent(reservedParent: AnonymSchema3 | undefined) { this._reservedParent = reservedParent; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetsGetDefault",
+      "result": "class PetsGetDefault {\n  private _code: number;\n  private _message: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    code: number,\n    message: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._code = input.code;\n    this._message = input.message;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get code(): number { return this._code; }\n  set code(code: number) { this._code = code; }\n\n  get message(): string { return this._message; }\n  set message(message: string) { this._message = message; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetsPost_200",
+      "result": "class PetsPost_200 {\n  private _id?: number;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: number,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): number | undefined { return this._id; }\n  set id(id: number | undefined) { this._id = id; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetsPost_201",
+      "result": "class PetsPost_201 {\n  private _reservedName: string;\n  private _tag?: string;\n  private _reservedStatus?: AllOf_0Status;\n  private _category?: AllOf_0Category;\n  private _previousCategory?: AnonymSchema3;\n  private _id: number;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedName: string,\n    tag?: string,\n    reservedStatus?: AllOf_0Status,\n    category?: AllOf_0Category,\n    previousCategory?: AnonymSchema3,\n    id: number,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedName = input.reservedName;\n    this._tag = input.tag;\n    this._reservedStatus = input.reservedStatus;\n    this._category = input.category;\n    this._previousCategory = input.previousCategory;\n    this._id = input.id;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedName(): string { return this._reservedName; }\n  set reservedName(reservedName: string) { this._reservedName = reservedName; }\n\n  get tag(): string | undefined { return this._tag; }\n  set tag(tag: string | undefined) { this._tag = tag; }\n\n  get reservedStatus(): AllOf_0Status | undefined { return this._reservedStatus; }\n  set reservedStatus(reservedStatus: AllOf_0Status | undefined) { this._reservedStatus = reservedStatus; }\n\n  get category(): AllOf_0Category | undefined { return this._category; }\n  set category(category: AllOf_0Category | undefined) { this._category = category; }\n\n  get previousCategory(): AnonymSchema3 | undefined { return this._previousCategory; }\n  set previousCategory(previousCategory: AnonymSchema3 | undefined) { this._previousCategory = previousCategory; }\n\n  get id(): number { return this._id; }\n  set id(id: number) { this._id = id; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AllOf_0Status",
+      "result": "enum AllOf_0Status {\n  AVAILABLE = \"available\",\n  PENDING = \"pending\",\n  SOLD = \"sold\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AllOf_0Category",
+      "result": "class AllOf_0Category {\n  private _id?: number;\n  private _reservedName?: string;\n  private _reservedParent?: AnonymSchema3;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: number,\n    reservedName?: string,\n    reservedParent?: AnonymSchema3,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._reservedName = input.reservedName;\n    this._reservedParent = input.reservedParent;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): number | undefined { return this._id; }\n  set id(id: number | undefined) { this._id = id; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get reservedParent(): AnonymSchema3 | undefined { return this._reservedParent; }\n  set reservedParent(reservedParent: AnonymSchema3 | undefined) { this._reservedParent = reservedParent; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetsPostBody",
+      "result": "class PetsPostBody {\n  private _reservedName: string;\n  private _tag?: string;\n  private _reservedStatus?: ReservedStatus;\n  private _category?: Category;\n  private _previousCategory?: AnonymSchema3;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedName: string,\n    tag?: string,\n    reservedStatus?: ReservedStatus,\n    category?: Category,\n    previousCategory?: AnonymSchema3,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedName = input.reservedName;\n    this._tag = input.tag;\n    this._reservedStatus = input.reservedStatus;\n    this._category = input.category;\n    this._previousCategory = input.previousCategory;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedName(): string { return this._reservedName; }\n  set reservedName(reservedName: string) { this._reservedName = reservedName; }\n\n  get tag(): string | undefined { return this._tag; }\n  set tag(tag: string | undefined) { this._tag = tag; }\n\n  get reservedStatus(): ReservedStatus | undefined { return this._reservedStatus; }\n  set reservedStatus(reservedStatus: ReservedStatus | undefined) { this._reservedStatus = reservedStatus; }\n\n  get category(): Category | undefined { return this._category; }\n  set category(category: Category | undefined) { this._category = category; }\n\n  get previousCategory(): AnonymSchema3 | undefined { return this._previousCategory; }\n  set previousCategory(previousCategory: AnonymSchema3 | undefined) { this._previousCategory = previousCategory; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ReservedStatus",
+      "result": "enum ReservedStatus {\n  AVAILABLE = \"available\",\n  PENDING = \"pending\",\n  SOLD = \"sold\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Category",
+      "result": "class Category {\n  private _id?: number;\n  private _reservedName?: string;\n  private _reservedParent?: AnonymSchema3;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    id?: number,\n    reservedName?: string,\n    reservedParent?: AnonymSchema3,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._id = input.id;\n    this._reservedName = input.reservedName;\n    this._reservedParent = input.reservedParent;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get id(): number | undefined { return this._id; }\n  set id(id: number | undefined) { this._id = id; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get reservedParent(): AnonymSchema3 | undefined { return this._reservedParent; }\n  set reservedParent(reservedParent: AnonymSchema3 | undefined) { this._reservedParent = reservedParent; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetspetIdGet_200",
+      "result": "class PetspetIdGet_200 {\n  private _reservedName: string;\n  private _tag?: string;\n  private _reservedStatus?: AllOf_0Status;\n  private _category?: AllOf_0Category;\n  private _previousCategory?: AnonymSchema3;\n  private _id: number;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedName: string,\n    tag?: string,\n    reservedStatus?: AllOf_0Status,\n    category?: AllOf_0Category,\n    previousCategory?: AnonymSchema3,\n    id: number,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedName = input.reservedName;\n    this._tag = input.tag;\n    this._reservedStatus = input.reservedStatus;\n    this._category = input.category;\n    this._previousCategory = input.previousCategory;\n    this._id = input.id;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get reservedName(): string { return this._reservedName; }\n  set reservedName(reservedName: string) { this._reservedName = reservedName; }\n\n  get tag(): string | undefined { return this._tag; }\n  set tag(tag: string | undefined) { this._tag = tag; }\n\n  get reservedStatus(): AllOf_0Status | undefined { return this._reservedStatus; }\n  set reservedStatus(reservedStatus: AllOf_0Status | undefined) { this._reservedStatus = reservedStatus; }\n\n  get category(): AllOf_0Category | undefined { return this._category; }\n  set category(category: AllOf_0Category | undefined) { this._category = category; }\n\n  get previousCategory(): AnonymSchema3 | undefined { return this._previousCategory; }\n  set previousCategory(previousCategory: AnonymSchema3 | undefined) { this._previousCategory = previousCategory; }\n\n  get id(): number { return this._id; }\n  set id(id: number) { this._id = id; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetspetIdDelete_404",
+      "result": "class PetspetIdDelete_404 {\n  private _code: number;\n  private _message: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    code: number,\n    message: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._code = input.code;\n    this._message = input.message;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get code(): number { return this._code; }\n  set code(code: number) { this._code = code; }\n\n  get message(): string { return this._message; }\n  set message(message: string) { this._message = message; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "OneOf_0",
+      "result": "class OneOf_0 {\n  private _animalType: AnimalType.CAT = AnimalType.CAT;\n  private _reservedName?: string;\n  private _lives?: number;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedName?: string,\n    lives?: number,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedName = input.reservedName;\n    this._lives = input.lives;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get animalType(): AnimalType.CAT { return this._animalType; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get lives(): number | undefined { return this._lives; }\n  set lives(lives: number | undefined) { this._lives = lives; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnimalType",
+      "result": "enum AnimalType {\n  CAT = \"Cat\",\n  DOG = \"Dog\",\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "OneOf_1",
+      "result": "class OneOf_1 {\n  private _animalType: AnimalType.DOG = AnimalType.DOG;\n  private _reservedName?: string;\n  private _barks?: boolean;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    reservedName?: string,\n    barks?: boolean,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._reservedName = input.reservedName;\n    this._barks = input.barks;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get animalType(): AnimalType.DOG { return this._animalType; }\n\n  get reservedName(): string | undefined { return this._reservedName; }\n  set reservedName(reservedName: string | undefined) { this._reservedName = reservedName; }\n\n  get barks(): boolean | undefined { return this._barks; }\n  set barks(barks: boolean | undefined) { this._barks = barks; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

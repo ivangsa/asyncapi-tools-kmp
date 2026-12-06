@@ -1,0 +1,10 @@
+{
+  "description": "Avro (opt-in, D22): basic.json as interfaces, enum union",
+  "generator": "typescript",
+  "generatorOptions": {
+    "modelType": "interface",
+    "enumType": "union"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/avro/basic.avsc"
+}
