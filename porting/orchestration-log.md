@@ -25,7 +25,7 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - Phase 3 OpenAPI+Swagger done (Q40 fixed; jsObjectEntries for JS integer-key order; 10 openapi goldens). Avro done (D22 `ProcessorOptions.avro`, Q50/Q51 fixed, Q52 logged; 12 avro goldens). TS goldens 60+ passing.
 - 2026-12-06: second 5-hour limit hit; resumed.
 - Merge of m3v needed manual conflict resolution + a missing import fix (f1a84bb).
-- In progress: phase 3 AsyncAPI (wt/m3a).
+- Phase 3 AsyncAPI done: AsyncApiInputProcessor on parser map contract; asyncapi TS goldens 23/23 + examples 4/4; TS runner 101 pass. Q30–Q33 fixed (Q33 patches parser-js in oracle node_modules). OQ7 closed (parity of order/naming confirmed). **Phase 3 complete.**
 
 ## For the final report
 - Swagger path-level `parameters` ignored, as upstream (not logged as quirk) — candidate fix.
