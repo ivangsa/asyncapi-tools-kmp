@@ -1,0 +1,20 @@
+{
+  "description": "Upstream example typescript-generate-raw-properties",
+  "generator": "typescript",
+  "generatorOptions": {
+    "rawPropertyNames": true,
+    "modelType": "interface"
+  },
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "weird name": {
+        "type": "string",
+        "format": "email"
+      }
+    }
+  }
+}

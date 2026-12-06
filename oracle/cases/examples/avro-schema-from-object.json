@@ -1,0 +1,20 @@
+{
+  "description": "Upstream example avro-schema-from-object",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "name": "Person",
+    "namespace": "com.company",
+    "type": "record",
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "example": "Donkey",
+        "minLength": 0,
+        "maxLenght": 20
+      }
+    ]
+  }
+}

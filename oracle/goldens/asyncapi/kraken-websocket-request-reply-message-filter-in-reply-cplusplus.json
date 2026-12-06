@@ -1,0 +1,160 @@
+{
+  "case": "asyncapi/kraken-websocket-request-reply-message-filter-in-reply-cplusplus.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "pong",
+      "result": "struct pong {\n  std::optional<std::string> event;\n  std::optional<int> reqid;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "ping",
+      "result": "struct ping {\n  std::string event;\n  std::optional<int> reqid;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "heartbeat",
+      "result": "struct heartbeat {\n  std::optional<std::string> event;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "system_status",
+      "result": "struct system_status {\n  std::optional<std::string> event;\n  std::optional<int> connection_id;\n  std::optional<AsyncapiModels::status> status;\n  std::optional<std::string> version;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "status",
+      "result": "enum class status {\n  online, maintenance, cancel_only, limit_only, post_only\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "subscription_status_error",
+      "result": "struct subscription_status_error {\n  std::string error_message;\n  std::string event;\n  std::optional<int> reqid;\n  std::optional<std::vector<std::string>> pair;\n  std::optional<AsyncapiModels::status> status;\n  std::optional<AsyncapiModels::anonymous_schema_10> subscription;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <vector>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_10",
+      "result": "struct anonymous_schema_10 {\n  std::optional<AsyncapiModels::depth> depth;\n  std::optional<AsyncapiModels::interval> interval;\n  std::optional<int> maxratecount;\n  AsyncapiModels::name name;\n  std::optional<std::string> token;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "depth",
+      "result": "enum class depth {\n  number_10, number_25, number_100, number_500, number_1000\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "interval",
+      "result": "enum class interval {\n  number_1, number_5, number_15, number_30, number_60, number_240, number_1440, number_10080, number_21600\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "name",
+      "result": "enum class name {\n  book, ohlc, open_orders, own_trades, spread, ticker, trade\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "subscription_status_success",
+      "result": "struct subscription_status_success {\n  std::string channel_id;\n  std::string channel_name;\n  std::string event;\n  std::optional<int> reqid;\n  std::optional<std::vector<std::string>> pair;\n  std::optional<AsyncapiModels::status> status;\n  std::optional<AsyncapiModels::anonymous_schema_10> subscription;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <vector>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_16",
+      "result": "struct anonymous_schema_16 {\n  std::string event;\n  std::optional<int> reqid;\n  std::optional<std::map<std::string, std::any>> data;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "subscribe",
+      "result": "struct subscribe {\n  std::string event;\n  std::optional<int> reqid;\n  std::optional<std::vector<std::string>> pair;\n  std::optional<AsyncapiModels::anonymous_schema_13> subscription;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <vector>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_13",
+      "result": "struct anonymous_schema_13 {\n  std::optional<AsyncapiModels::depth> depth;\n  std::optional<AsyncapiModels::interval> interval;\n  AsyncapiModels::name name;\n  std::optional<bool> ratecounter;\n  std::optional<bool> snapshot;\n  std::optional<std::string> token;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "unsubscribe",
+      "result": "struct unsubscribe {\n  std::string event;\n  std::optional<int> reqid;\n  std::optional<std::vector<std::string>> pair;\n  std::optional<AsyncapiModels::anonymous_schema_15> subscription;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <vector>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_15",
+      "result": "struct anonymous_schema_15 {\n  std::optional<AsyncapiModels::depth> depth;\n  std::optional<AsyncapiModels::interval> interval;\n  AsyncapiModels::name name;\n  std::optional<std::string> token;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    }
+  ]
+}

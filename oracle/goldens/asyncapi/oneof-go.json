@@ -1,0 +1,26 @@
+{
+  "case": "asyncapi/oneof-go.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_1",
+      "result": "type AnonymousSchema_1 struct {\n  ObjectWithKey\n  ObjectWithKey2\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Test2",
+      "result": "type Test2 struct {\n  ObjectWithKey\n  ObjectWithKey2\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey",
+      "result": "type ObjectWithKey struct {\n  Key string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey2",
+      "result": "type ObjectWithKey2 struct {\n  Key2 string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "description": "Upstream example asyncapi-openapi-schema; AsyncAPI 2.0.0 input converted to 3.0.0 with @asyncapi/converter 2.0.2 (D3)",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": {
+      "title": "Example with OpenAPI",
+      "version": "0.1.0"
+    },
+    "channels": {
+      "example": {
+        "address": "example",
+        "messages": {
+          "publish.message": {
+            "payload": {
+              "schemaFormat": "application/vnd.oai.openapi;version=3.0.0",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "author": {
+                    "type": "string",
+                    "example": "Jack Johnson"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "operations": {
+      "example.publish": {
+        "action": "receive",
+        "channel": {
+          "$ref": "#/channels/example"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/example/messages/publish.message"
+          }
+        ]
+      }
+    }
+  }
+}

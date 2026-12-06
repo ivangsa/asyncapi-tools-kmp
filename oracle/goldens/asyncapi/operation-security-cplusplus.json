@@ -1,0 +1,51 @@
+{
+  "case": "asyncapi/operation-security-cplusplus.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "anonymous_schema_4",
+      "result": "struct anonymous_schema_4 {\n  std::optional<AsyncapiModels::meta_data> metadata;\n  std::optional<AsyncapiModels::notification> notification;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "meta_data",
+      "result": "struct meta_data {\n  std::optional<std::string> topic;\n  std::optional<std::string> schema_version;\n  std::optional<bool> deprecated;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "notification",
+      "result": "struct notification {\n  std::optional<std::string> notification_id;\n  std::optional<std::string> event_date;\n  std::optional<std::string> publish_date;\n  std::optional<int> publish_attempt_count;\n  std::optional<AsyncapiModels::authorization_revocation_data> data;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "authorization_revocation_data",
+      "result": "struct authorization_revocation_data {\n  std::optional<std::string> username;\n  std::optional<std::string> user_id;\n  std::optional<std::string> eias_token;\n  std::optional<AsyncapiModels::anonymous_schema_15> revoke_reason;\n  std::optional<std::string> revocation_date;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "anonymous_schema_15",
+      "result": "enum class anonymous_schema_15 {\n  revoked_by_app, revoked_by_user, revoked_by_admin, password_change\n};",
+      "dependencies": []
+    }
+  ]
+}

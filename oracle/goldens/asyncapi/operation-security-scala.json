@@ -1,0 +1,31 @@
+{
+  "case": "asyncapi/operation-security-scala.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_4",
+      "result": "case class AnonymousSchema_4(\n  metadata: Option[MetaData],\n  notification: Option[Notification],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "MetaData",
+      "result": "case class MetaData(\n  topic: Option[String],\n  schemaVersion: Option[String],\n  deprecated: Option[Boolean],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Notification",
+      "result": "case class Notification(\n  notificationId: Option[String],\n  eventDate: Option[String],\n  publishDate: Option[String],\n  publishAttemptCount: Option[Int],\n  data: Option[AuthorizationRevocationData],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AuthorizationRevocationData",
+      "result": "case class AuthorizationRevocationData(\n  username: Option[String],\n  userId: Option[String],\n  eiasToken: Option[String],\n  revokeReason: Option[AnonymousSchema_15.Value],\n  revocationDate: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "object AnonymousSchema_15 extends Enumeration {\n  type AnonymousSchema_15 = Value\n\n  val RevokedByApp: AnonymousSchema_15.Value = Value(\"REVOKED_BY_APP\")\n  val RevokedByUser: AnonymousSchema_15.Value = Value(\"REVOKED_BY_USER\")\n  val RevokedByAdmin: AnonymousSchema_15.Value = Value(\"REVOKED_BY_ADMIN\")\n  val PasswordChange: AnonymousSchema_15.Value = Value(\"PASSWORD_CHANGE\")\n}",
+      "dependencies": []
+    }
+  ]
+}

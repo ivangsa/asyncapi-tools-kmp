@@ -1,0 +1,20 @@
+{
+  "case": "asyncapi/correlation-id-java.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "LightMeasuredPayload",
+      "result": "public class LightMeasuredPayload {\n  private Integer lumens;\n  private java.time.OffsetDateTime sentAt;\n  private Map<String, Object> additionalProperties;\n\n  public Integer getLumens() { return this.lumens; }\n  public void setLumens(Integer lumens) { this.lumens = lumens; }\n\n  public java.time.OffsetDateTime getSentAt() { return this.sentAt; }\n  public void setSentAt(java.time.OffsetDateTime sentAt) { this.sentAt = sentAt; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "DimLightPayload",
+      "result": "public class DimLightPayload {\n  private Integer percentage;\n  private java.time.OffsetDateTime sentAt;\n  private Map<String, Object> additionalProperties;\n\n  public Integer getPercentage() { return this.percentage; }\n  public void setPercentage(Integer percentage) { this.percentage = percentage; }\n\n  public java.time.OffsetDateTime getSentAt() { return this.sentAt; }\n  public void setSentAt(java.time.OffsetDateTime sentAt) { this.sentAt = sentAt; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

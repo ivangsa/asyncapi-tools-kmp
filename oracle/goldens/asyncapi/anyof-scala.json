@@ -1,0 +1,21 @@
+{
+  "case": "asyncapi/anyof-scala.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey",
+      "result": "case class ObjectWithKey(\n  key: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey2",
+      "result": "case class ObjectWithKey2(\n  key2: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    }
+  ]
+}

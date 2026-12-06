@@ -1,0 +1,36 @@
+{
+  "case": "asyncapi/gitter-streaming-scala.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_3",
+      "result": "case class AnonymousSchema_3(\n  id: Option[String],\n  text: Option[String],\n  html: Option[String],\n  sent: Option[java.time.OffsetDateTime],\n  fromUser: Option[AnonymousSchema_8],\n  unread: Option[Boolean],\n  readBy: Option[Double],\n  urls: Option[List[String]],\n  mentions: Option[List[AnonymousSchema_23]],\n  issues: Option[List[AnonymousSchema_29]],\n  meta: Option[List[Any]],\n  v: Option[Double],\n  gv: Option[String],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "case class AnonymousSchema_8(\n  id: Option[String],\n  username: Option[String],\n  displayName: Option[String],\n  url: Option[String],\n  avatarUrl: Option[String],\n  avatarUrlSmall: Option[String],\n  avatarUrlMedium: Option[String],\n  v: Option[Double],\n  gv: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_23",
+      "result": "case class AnonymousSchema_23(\n  screenName: Option[String],\n  userId: Option[String],\n  userIds: Option[List[String]],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_29",
+      "result": "case class AnonymousSchema_29(\n  number: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example websocket-gemini -> cplusplus (default options)",
+  "generator": "cplusplus",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/websocket-gemini.yml"
+}

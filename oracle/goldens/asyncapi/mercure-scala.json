@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/mercure-scala.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_2",
+      "result": "case class AnonymousSchema_2(\n  atId: Option[String],\n  atType: Option[String],\n  name: Option[String],\n  isbn: Option[String],\n  reservedAbstract: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    }
+  ]
+}

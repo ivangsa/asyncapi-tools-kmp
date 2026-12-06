@@ -1,0 +1,16 @@
+{
+  "case": "asyncapi/rpc-client-javascript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_2",
+      "result": "class AnonymousSchema_2 {\n  result;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('result')) {\n      this.result = input.result;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get result() { return this.result; }\n  set result(result) { this.result = result; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_4",
+      "result": "class AnonymousSchema_4 {\n  numbers;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('numbers')) {\n      this.numbers = input.numbers;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get numbers() { return this.numbers; }\n  set numbers(numbers) { this.numbers = numbers; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

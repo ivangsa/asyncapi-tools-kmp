@@ -1,0 +1,13 @@
+{
+  "case": "asyncapi/mercure-csharp.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_2",
+      "result": "public partial class AnonymousSchema_2\n{\n  private string? atId;\n  private string? atType;\n  private string? name;\n  private string? isbn;\n  private string? reservedAbstract;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string? AtId \n  {\n    get { return atId; }\n    set { this.atId = value; }\n  }\n\n  public string? AtType \n  {\n    get { return atType; }\n    set { this.atType = value; }\n  }\n\n  public string? Name \n  {\n    get { return name; }\n    set { this.name = value; }\n  }\n\n  public string? Isbn \n  {\n    get { return isbn; }\n    set { this.isbn = value; }\n  }\n\n  public string? ReservedAbstract \n  {\n    get { return reservedAbstract; }\n    set { this.reservedAbstract = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "case": "asyncapi/rpc-client-python.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema2",
+      "result": "class AnonymousSchema2: \n  def __init__(self, input: Dict):\n    if 'result' in input:\n      self._result: float = input['result']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def result(self) -> float:\n    return self._result\n  @result.setter\n  def result(self, result: float):\n    self._result = result\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema4",
+      "result": "class AnonymousSchema4: \n  def __init__(self, input: Dict):\n    if 'numbers' in input:\n      self._numbers: List[float] = input['numbers']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def numbers(self) -> List[float]:\n    return self._numbers\n  @numbers.setter\n  def numbers(self, numbers: List[float]):\n    self._numbers = numbers\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import List, Any, Dict"
+      ]
+    }
+  ]
+}

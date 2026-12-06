@@ -1,0 +1,44 @@
+{
+  "case": "asyncapi/gitter-streaming-java.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_3",
+      "result": "public class AnonymousSchema_3 {\n  private String id;\n  private String text;\n  private String html;\n  private java.time.OffsetDateTime sent;\n  private AnonymousSchema_8 fromUser;\n  private Boolean unread;\n  private Double readBy;\n  private String[] urls;\n  private AnonymousSchema_23[] mentions;\n  private AnonymousSchema_29[] issues;\n  private Object[] meta;\n  private Double v;\n  private String gv;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public String getText() { return this.text; }\n  public void setText(String text) { this.text = text; }\n\n  public String getHtml() { return this.html; }\n  public void setHtml(String html) { this.html = html; }\n\n  public java.time.OffsetDateTime getSent() { return this.sent; }\n  public void setSent(java.time.OffsetDateTime sent) { this.sent = sent; }\n\n  public AnonymousSchema_8 getFromUser() { return this.fromUser; }\n  public void setFromUser(AnonymousSchema_8 fromUser) { this.fromUser = fromUser; }\n\n  public Boolean getUnread() { return this.unread; }\n  public void setUnread(Boolean unread) { this.unread = unread; }\n\n  public Double getReadBy() { return this.readBy; }\n  public void setReadBy(Double readBy) { this.readBy = readBy; }\n\n  public String[] getUrls() { return this.urls; }\n  public void setUrls(String[] urls) { this.urls = urls; }\n\n  public AnonymousSchema_23[] getMentions() { return this.mentions; }\n  public void setMentions(AnonymousSchema_23[] mentions) { this.mentions = mentions; }\n\n  public AnonymousSchema_29[] getIssues() { return this.issues; }\n  public void setIssues(AnonymousSchema_29[] issues) { this.issues = issues; }\n\n  public Object[] getMeta() { return this.meta; }\n  public void setMeta(Object[] meta) { this.meta = meta; }\n\n  public Double getV() { return this.v; }\n  public void setV(Double v) { this.v = v; }\n\n  public String getGv() { return this.gv; }\n  public void setGv(String gv) { this.gv = gv; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "public class AnonymousSchema_8 {\n  private String id;\n  private String username;\n  private String displayName;\n  private String url;\n  private String avatarUrl;\n  private String avatarUrlSmall;\n  private String avatarUrlMedium;\n  private Double v;\n  private String gv;\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public String getUsername() { return this.username; }\n  public void setUsername(String username) { this.username = username; }\n\n  public String getDisplayName() { return this.displayName; }\n  public void setDisplayName(String displayName) { this.displayName = displayName; }\n\n  public String getUrl() { return this.url; }\n  public void setUrl(String url) { this.url = url; }\n\n  public String getAvatarUrl() { return this.avatarUrl; }\n  public void setAvatarUrl(String avatarUrl) { this.avatarUrl = avatarUrl; }\n\n  public String getAvatarUrlSmall() { return this.avatarUrlSmall; }\n  public void setAvatarUrlSmall(String avatarUrlSmall) { this.avatarUrlSmall = avatarUrlSmall; }\n\n  public String getAvatarUrlMedium() { return this.avatarUrlMedium; }\n  public void setAvatarUrlMedium(String avatarUrlMedium) { this.avatarUrlMedium = avatarUrlMedium; }\n\n  public Double getV() { return this.v; }\n  public void setV(Double v) { this.v = v; }\n\n  public String getGv() { return this.gv; }\n  public void setGv(String gv) { this.gv = gv; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_23",
+      "result": "public class AnonymousSchema_23 {\n  private String screenName;\n  private String userId;\n  private String[] userIds;\n  private Map<String, Object> additionalProperties;\n\n  public String getScreenName() { return this.screenName; }\n  public void setScreenName(String screenName) { this.screenName = screenName; }\n\n  public String getUserId() { return this.userId; }\n  public void setUserId(String userId) { this.userId = userId; }\n\n  public String[] getUserIds() { return this.userIds; }\n  public void setUserIds(String[] userIds) { this.userIds = userIds; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_29",
+      "result": "public class AnonymousSchema_29 {\n  private String number;\n  private Map<String, Object> additionalProperties;\n\n  public String getNumber() { return this.number; }\n  public void setNumber(String number) { this.number = number; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    }
+  ]
+}

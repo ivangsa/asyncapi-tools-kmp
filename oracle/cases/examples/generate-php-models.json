@@ -1,0 +1,17 @@
+{
+  "description": "Upstream example generate-php-models",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email"
+      }
+    }
+  }
+}

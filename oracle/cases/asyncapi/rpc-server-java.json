@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example rpc-server -> java (default options)",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/rpc-server.yml"
+}

@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example streetlights-operation-security -> go (default options)",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/streetlights-operation-security.yml"
+}

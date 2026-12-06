@@ -1,0 +1,22 @@
+{
+  "case": "asyncapi/social-media-comments-service-cplusplus.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "comment_liked_payload",
+      "result": "struct comment_liked_payload {\n  std::optional<std::string> comment_id;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>"
+      ]
+    },
+    {
+      "modelName": "comment_changed_payload",
+      "result": "struct comment_changed_payload {\n  std::optional<std::string> comment_id;\n  std::optional<int> like_count;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>"
+      ]
+    }
+  ]
+}

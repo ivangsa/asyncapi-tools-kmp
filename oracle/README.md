@@ -1,0 +1,17 @@
+# oracle
+
+Node harness running pinned upstream Modelina (+ D19 patches) to produce committed goldens (D10, D17). Case format: header of `run.mjs`. Usage: `CLAUDE.md` § Oracle.
+
+## Case groups
+
+| group | cases | source |
+|---|---|---|
+| `smoke/` | 1 | harness smoke test |
+| `examples/` | 86 | D11 layer 2: upstream `examples/*` (generator, options, built-in presets, input). typescript 31, java 15, csharp 9, kotlin 6, go 5, javascript 5, python 5, php 4, scala 3, dart 2, cplusplus 1. Skipped: `cases/examples/SKIPPED.md` |
+| `asyncapi/` | 276 | D11 layer 3: `asyncapi/spec` v3.0.0 examples (18 single-file + 5 `social-media` multi-file via `inputUri`) × 12 generators, default options. Inputs: `inputs/asyncapi/`. Skipped: `cases/asyncapi/SKIPPED.md` |
+
+Notes:
+- Example inputs in AsyncAPI 2.x were converted once to 3.0.0 with `@asyncapi/converter` 2.0.2 (D3); the case `description` says so.
+- Multi-call examples get one case per call: `<example>-<variant>.json`.
+- `examples/asyncapi-avro-schema`: upstream generates Avro payload models by default; KMP needs the Avro opt-in (D3).
+- `FileGenerator.generate` examples (dart/java/python) use the plain generator: same in-memory output.

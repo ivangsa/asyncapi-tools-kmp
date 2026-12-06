@@ -1,0 +1,22 @@
+{
+  "description": "Upstream example java-generate-jackson-annotation",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    }
+  ],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "min_number_prop": {
+        "type": "number"
+      },
+      "max_number_prop": {
+        "type": "number"
+      }
+    }
+  }
+}

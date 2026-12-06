@@ -1,0 +1,96 @@
+{
+  "case": "asyncapi/kraken-websocket-request-reply-message-filter-in-reply-go.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "SubscriptionStatus",
+      "result": "type SubscriptionStatus struct {\n  SubscriptionStatusError\n  SubscriptionStatusSuccess\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "CurrencyExchange",
+      "result": "type CurrencyExchange struct {\n  SubscriptionStatus\n  AnonymousSchema_16\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Pong",
+      "result": "type Pong struct {\n  Event string\n  Reqid int\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Ping",
+      "result": "type Ping struct {\n  Event string\n  Reqid int\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "type Heartbeat struct {\n  Event string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "SystemStatus",
+      "result": "type SystemStatus struct {\n  Event string\n  ConnectionId int\n  Status *Status\n  Version string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "type Status uint\n\nconst (\n  StatusOnline Status = iota\n  StatusMaintenance\n  StatusCancelOnly\n  StatusLimitOnly\n  StatusPostOnly\n)\n\n// Value returns the value of the enum.\nfunc (op Status) Value() any {\n\tif op >= Status(len(StatusValues)) {\n\t\treturn nil\n\t}\n\treturn StatusValues[op]\n}\n\nvar StatusValues = []any{\"online\",\"maintenance\",\"cancel_only\",\"limit_only\",\"post_only\"}\nvar ValuesToStatus = map[any]Status{\n  StatusValues[StatusOnline]: StatusOnline,\n  StatusValues[StatusMaintenance]: StatusMaintenance,\n  StatusValues[StatusCancelOnly]: StatusCancelOnly,\n  StatusValues[StatusLimitOnly]: StatusLimitOnly,\n  StatusValues[StatusPostOnly]: StatusPostOnly,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "SubscriptionStatusError",
+      "result": "type SubscriptionStatusError struct {\n  ErrorMessage string\n  Event string\n  Reqid int\n  Pair []string\n  Status *Status\n  Subscription *AnonymousSchema_10\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_10",
+      "result": "type AnonymousSchema_10 struct {\n  Depth *Depth\n  Interval *Interval\n  Maxratecount int\n  Name *Name\n  Token string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Depth",
+      "result": "type Depth uint\n\nconst (\n  DepthNumber_10 Depth = iota\n  DepthNumber_25\n  DepthNumber_100\n  DepthNumber_500\n  DepthNumber_1000\n)\n\n// Value returns the value of the enum.\nfunc (op Depth) Value() any {\n\tif op >= Depth(len(DepthValues)) {\n\t\treturn nil\n\t}\n\treturn DepthValues[op]\n}\n\nvar DepthValues = []any{10,25,100,500,1000}\nvar ValuesToDepth = map[any]Depth{\n  DepthValues[DepthNumber_10]: DepthNumber_10,\n  DepthValues[DepthNumber_25]: DepthNumber_25,\n  DepthValues[DepthNumber_100]: DepthNumber_100,\n  DepthValues[DepthNumber_500]: DepthNumber_500,\n  DepthValues[DepthNumber_1000]: DepthNumber_1000,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Interval",
+      "result": "type Interval uint\n\nconst (\n  IntervalNumber_1 Interval = iota\n  IntervalNumber_5\n  IntervalNumber_15\n  IntervalNumber_30\n  IntervalNumber_60\n  IntervalNumber_240\n  IntervalNumber_1440\n  IntervalNumber_10080\n  IntervalNumber_21600\n)\n\n// Value returns the value of the enum.\nfunc (op Interval) Value() any {\n\tif op >= Interval(len(IntervalValues)) {\n\t\treturn nil\n\t}\n\treturn IntervalValues[op]\n}\n\nvar IntervalValues = []any{1,5,15,30,60,240,1440,10080,21600}\nvar ValuesToInterval = map[any]Interval{\n  IntervalValues[IntervalNumber_1]: IntervalNumber_1,\n  IntervalValues[IntervalNumber_5]: IntervalNumber_5,\n  IntervalValues[IntervalNumber_15]: IntervalNumber_15,\n  IntervalValues[IntervalNumber_30]: IntervalNumber_30,\n  IntervalValues[IntervalNumber_60]: IntervalNumber_60,\n  IntervalValues[IntervalNumber_240]: IntervalNumber_240,\n  IntervalValues[IntervalNumber_1440]: IntervalNumber_1440,\n  IntervalValues[IntervalNumber_10080]: IntervalNumber_10080,\n  IntervalValues[IntervalNumber_21600]: IntervalNumber_21600,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Name",
+      "result": "type Name uint\n\nconst (\n  NameBook Name = iota\n  NameOhlc\n  NameOpenOrders\n  NameOwnTrades\n  NameSpread\n  NameTicker\n  NameTrade\n)\n\n// Value returns the value of the enum.\nfunc (op Name) Value() any {\n\tif op >= Name(len(NameValues)) {\n\t\treturn nil\n\t}\n\treturn NameValues[op]\n}\n\nvar NameValues = []any{\"book\",\"ohlc\",\"openOrders\",\"ownTrades\",\"spread\",\"ticker\",\"trade\"}\nvar ValuesToName = map[any]Name{\n  NameValues[NameBook]: NameBook,\n  NameValues[NameOhlc]: NameOhlc,\n  NameValues[NameOpenOrders]: NameOpenOrders,\n  NameValues[NameOwnTrades]: NameOwnTrades,\n  NameValues[NameSpread]: NameSpread,\n  NameValues[NameTicker]: NameTicker,\n  NameValues[NameTrade]: NameTrade,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "SubscriptionStatusSuccess",
+      "result": "type SubscriptionStatusSuccess struct {\n  ChannelId string\n  ChannelName string\n  Event string\n  Reqid int\n  Pair []string\n  Status *Status\n  Subscription *AnonymousSchema_10\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_16",
+      "result": "type AnonymousSchema_16 struct {\n  Event string\n  Reqid int\n  Data map[string]interface{}\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Subscribe",
+      "result": "type Subscribe struct {\n  Event string\n  Reqid int\n  Pair []string\n  Subscription *AnonymousSchema_13\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_13",
+      "result": "type AnonymousSchema_13 struct {\n  Depth *Depth\n  Interval *Interval\n  Name *Name\n  Ratecounter bool\n  Snapshot bool\n  Token string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Unsubscribe",
+      "result": "type Unsubscribe struct {\n  Event string\n  Reqid int\n  Pair []string\n  Subscription *AnonymousSchema_15\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "type AnonymousSchema_15 struct {\n  Depth *Depth\n  Interval *Interval\n  Name *Name\n  Token string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    }
+  ]
+}

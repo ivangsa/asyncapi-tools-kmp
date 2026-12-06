@@ -1,0 +1,16 @@
+{
+  "case": "asyncapi/social-media-comments-service-javascript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "CommentLikedPayload",
+      "result": "class CommentLikedPayload {\n  commentId;\n\n  constructor(input) {\n    if (input.hasOwnProperty('commentId')) {\n      this.commentId = input.commentId;\n    }\n  }\n\n  get commentId() { return this.commentId; }\n  set commentId(commentId) { this.commentId = commentId; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "CommentChangedPayload",
+      "result": "class CommentChangedPayload {\n  commentId;\n  likeCount;\n\n  constructor(input) {\n    if (input.hasOwnProperty('commentId')) {\n      this.commentId = input.commentId;\n    }\n    if (input.hasOwnProperty('likeCount')) {\n      this.likeCount = input.likeCount;\n    }\n  }\n\n  get commentId() { return this.commentId; }\n  set commentId(commentId) { this.commentId = commentId; }\n\n  get likeCount() { return this.likeCount; }\n  set likeCount(likeCount) { this.likeCount = likeCount; }\n}",
+      "dependencies": []
+    }
+  ]
+}

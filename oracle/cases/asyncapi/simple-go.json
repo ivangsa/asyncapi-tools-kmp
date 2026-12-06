@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example simple -> go (default options)",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/simple.yml"
+}

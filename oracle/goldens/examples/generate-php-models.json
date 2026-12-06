@@ -1,0 +1,11 @@
+{
+  "case": "examples/generate-php-models.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "final class Root\n{\n  private ?string $email;\n\n  public function getEmail(): ?string { return $this->email; }\n  public function setEmail(?string $email): void { $this->email = $email; }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "description": "Upstream example json-schema-single-enum-as-const",
+  "generator": "typescript",
+  "generatorOptions": {
+    "processorOptions": {
+      "jsonSchema": {
+        "interpretSingleEnumAsConst": true
+      }
+    }
+  },
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "string",
+        "enum": [
+          "test"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "description": "Upstream example csharp-change-collection-type",
+  "generator": "csharp",
+  "generatorOptions": {
+    "collectionType": "List"
+  },
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "email"
+        }
+      }
+    }
+  }
+}

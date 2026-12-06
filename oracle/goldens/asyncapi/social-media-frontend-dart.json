@@ -1,0 +1,16 @@
+{
+  "case": "asyncapi/social-media-frontend-dart.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "LikeCommentPayload",
+      "result": "class LikeCommentPayload {\n  String? commentId;\n  String? likedBy;\n\n  LikeCommentPayload();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "UpdateCommentLikesPayload",
+      "result": "class UpdateCommentLikesPayload {\n  String? commentId;\n  int? likeCount;\n\n  UpdateCommentLikesPayload();\n}",
+      "dependencies": []
+    }
+  ]
+}

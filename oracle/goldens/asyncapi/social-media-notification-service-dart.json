@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/social-media-notification-service-dart.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "CommentLikedPayload",
+      "result": "class CommentLikedPayload {\n  String? commentId;\n\n  CommentLikedPayload();\n}",
+      "dependencies": []
+    }
+  ]
+}

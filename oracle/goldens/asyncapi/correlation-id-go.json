@@ -1,0 +1,16 @@
+{
+  "case": "asyncapi/correlation-id-go.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "LightMeasuredPayload",
+      "result": "type LightMeasuredPayload struct {\n  Lumens int\n  SentAt string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "DimLightPayload",
+      "result": "type DimLightPayload struct {\n  Percentage int\n  SentAt string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    }
+  ]
+}

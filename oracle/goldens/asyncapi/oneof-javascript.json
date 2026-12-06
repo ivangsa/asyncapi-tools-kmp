@@ -1,0 +1,26 @@
+{
+  "case": "asyncapi/oneof-javascript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey",
+      "result": "class ObjectWithKey {\n  key;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('key')) {\n      this.key = input.key;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get key() { return this.key; }\n  set key(key) { this.key = key; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey2",
+      "result": "class ObjectWithKey2 {\n  key2;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('key2')) {\n      this.key2 = input.key2;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get key2() { return this.key2; }\n  set key2(key2) { this.key2 = key2; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

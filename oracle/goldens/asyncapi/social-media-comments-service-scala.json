@@ -1,0 +1,16 @@
+{
+  "case": "asyncapi/social-media-comments-service-scala.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "CommentLikedPayload",
+      "result": "case class CommentLikedPayload(\n  commentId: Option[String],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "CommentChangedPayload",
+      "result": "case class CommentChangedPayload(\n  commentId: Option[String],\n  likeCount: Option[Int],\n)",
+      "dependencies": []
+    }
+  ]
+}

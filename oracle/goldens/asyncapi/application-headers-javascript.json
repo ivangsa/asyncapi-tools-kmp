@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/application-headers-javascript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "LightMeasuredPayload",
+      "result": "class LightMeasuredPayload {\n  lumens;\n  sentAt;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('lumens')) {\n      this.lumens = input.lumens;\n    }\n    if (input.hasOwnProperty('sentAt')) {\n      this.sentAt = input.sentAt;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get lumens() { return this.lumens; }\n  set lumens(lumens) { this.lumens = lumens; }\n\n  get sentAt() { return this.sentAt; }\n  set sentAt(sentAt) { this.sentAt = sentAt; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

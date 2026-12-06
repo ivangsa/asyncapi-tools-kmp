@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/not-php.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "TestSchema",
+      "result": "final class TestSchema\n{\n  private mixed $key;\n  private mixed $additionalProperties;\n\n  public function getKey(): mixed { return $this->key; }\n  public function setKey(mixed $key): void { $this->key = $key; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

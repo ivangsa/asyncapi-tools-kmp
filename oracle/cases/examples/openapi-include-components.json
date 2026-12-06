@@ -1,0 +1,35 @@
+{
+  "description": "Upstream example openapi-include-components",
+  "generator": "typescript",
+  "generatorOptions": {
+    "processorOptions": {
+      "openapi": {
+        "includeComponentSchemas": true
+      }
+    }
+  },
+  "presets": [],
+  "input": {
+    "openapi": "3.0.3",
+    "info": {
+      "version": "0.1",
+      "title": "Simple basic api"
+    },
+    "paths": {},
+    "components": {
+      "schemas": {
+        "TestSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "type": "string",
+              "format": "email"
+            }
+          }
+        }
+      }
+    }
+  }
+}

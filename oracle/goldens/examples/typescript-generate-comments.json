@@ -1,0 +1,16 @@
+{
+  "case": "examples/typescript-generate-comments.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Test",
+      "result": "/**\n * Main Description\n */\ninterface Test {\n  stringProp: string;\n  /**\n   * Description\n   * @example Example\n   */\n  numberProp?: number;\n  /**\n   * @example Example 1, Example 2\n   */\n  objectProp?: NestedTest;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "NestedTest",
+      "result": "/**\n * @example Example 1, Example 2\n */\ninterface NestedTest {\n  stringProp?: string;\n  additionalProperties?: Map<string, any>;\n}",
+      "dependencies": []
+    }
+  ]
+}

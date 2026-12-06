@@ -1,0 +1,20 @@
+{
+  "case": "asyncapi/rpc-server-java.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_2",
+      "result": "public class AnonymousSchema_2 {\n  private Double result;\n  private Map<String, Object> additionalProperties;\n\n  public Double getResult() { return this.result; }\n  public void setResult(Double result) { this.result = result; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_4",
+      "result": "public class AnonymousSchema_4 {\n  private Double[] numbers;\n  private Map<String, Object> additionalProperties;\n\n  public Double[] getNumbers() { return this.numbers; }\n  public void setNumbers(Double[] numbers) { this.numbers = numbers; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

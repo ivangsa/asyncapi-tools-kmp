@@ -1,0 +1,25 @@
+{
+  "description": "Upstream example csharp-generate-equals-and-hashcode",
+  "generator": "csharp",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "CSHARP_COMMON_PRESET",
+      "options": {
+        "equal": true,
+        "hashCode": true
+      }
+    }
+  ],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email"
+      }
+    }
+  }
+}

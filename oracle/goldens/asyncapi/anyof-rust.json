@@ -1,0 +1,21 @@
+{
+  "case": "asyncapi/anyof-rust.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema1",
+      "result": "// AnonymousSchema1 represents a union of types: ObjectWithKey, ObjectWithKey2\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum AnonymousSchema1 {\n    #[serde(rename=\"ObjectWithKey\")]\n    ObjectWithKey(crate::ObjectWithKey),\n    #[serde(rename=\"ObjectWithKey2\")]\n    ObjectWithKey2(crate::ObjectWithKey2),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey",
+      "result": "// ObjectWithKey represents a ObjectWithKey model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct ObjectWithKey {\n    #[serde(rename=\"key\", skip_serializing_if = \"Option::is_none\")]\n    pub key: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey2",
+      "result": "// ObjectWithKey2 represents a ObjectWithKey2 model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct ObjectWithKey2 {\n    #[serde(rename=\"key2\", skip_serializing_if = \"Option::is_none\")]\n    pub key2: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

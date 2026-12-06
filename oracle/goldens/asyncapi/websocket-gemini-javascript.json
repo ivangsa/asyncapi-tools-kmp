@@ -1,0 +1,26 @@
+{
+  "case": "asyncapi/websocket-gemini-javascript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "class Heartbeat {\n  type;\n  socketSequence;\n  additionalProperties;\n\n  constructor(input) {\n    this.type = input.type;\n    this.socketSequence = input.socketSequence;\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get type() { return this.type; }\n  set type(type) { this.type = type; }\n\n  get socketSequence() { return this.socketSequence; }\n  set socketSequence(socketSequence) { this.socketSequence = socketSequence; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Update",
+      "result": "class Update {\n  type;\n  eventId;\n  events;\n  timestamp;\n  timestampms;\n  socketSequence;\n  additionalProperties;\n\n  constructor(input) {\n    this.type = input.type;\n    this.eventId = input.eventId;\n    this.events = input.events;\n    this.timestamp = input.timestamp;\n    this.timestampms = input.timestampms;\n    this.socketSequence = input.socketSequence;\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get type() { return this.type; }\n  set type(type) { this.type = type; }\n\n  get eventId() { return this.eventId; }\n  set eventId(eventId) { this.eventId = eventId; }\n\n  get events() { return this.events; }\n  set events(events) { this.events = events; }\n\n  get timestamp() { return this.timestamp; }\n  set timestamp(timestamp) { this.timestamp = timestamp; }\n\n  get timestampms() { return this.timestampms; }\n  set timestampms(timestampms) { this.timestampms = timestampms; }\n\n  get socketSequence() { return this.socketSequence; }\n  set socketSequence(socketSequence) { this.socketSequence = socketSequence; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_5",
+      "result": "class AnonymousSchema_5 {\n  type;\n  price;\n  side;\n  reason;\n  remaining;\n  delta;\n\n  constructor(input) {\n    if (input.hasOwnProperty('type')) {\n      this.type = input.type;\n    }\n    if (input.hasOwnProperty('price')) {\n      this.price = input.price;\n    }\n    if (input.hasOwnProperty('side')) {\n      this.side = input.side;\n    }\n    if (input.hasOwnProperty('reason')) {\n      this.reason = input.reason;\n    }\n    if (input.hasOwnProperty('remaining')) {\n      this.remaining = input.remaining;\n    }\n    if (input.hasOwnProperty('delta')) {\n      this.delta = input.delta;\n    }\n  }\n\n  get type() { return this.type; }\n  set type(type) { this.type = type; }\n\n  get price() { return this.price; }\n  set price(price) { this.price = price; }\n\n  get side() { return this.side; }\n  set side(side) { this.side = side; }\n\n  get reason() { return this.reason; }\n  set reason(reason) { this.reason = reason; }\n\n  get remaining() { return this.remaining; }\n  set remaining(remaining) { this.remaining = remaining; }\n\n  get delta() { return this.delta; }\n  set delta(delta) { this.delta = delta; }\n}",
+      "dependencies": []
+    }
+  ]
+}

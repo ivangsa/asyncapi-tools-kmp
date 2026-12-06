@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example streetlights-kafka -> python (default options)",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/streetlights-kafka.yml"
+}

@@ -1,0 +1,14 @@
+{
+  "case": "examples/generate-python-models.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "class Root: \n  def __init__(self, input: Dict):\n    if 'email' in input:\n      self._email: str = input['email']\n\n  @property\n  def email(self) -> str:\n    return self._email\n  @email.setter\n  def email(self, email: str):\n    self._email = email\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Dict"
+      ]
+    }
+  ]
+}

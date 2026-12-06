@@ -1,0 +1,45 @@
+{
+  "case": "asyncapi/websocket-gemini-csharp.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "public partial class Heartbeat\n{\n  private const string type = \"heartbeat\";\n  private int socketSequence;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string Type \n  {\n    get { return type; }\n  }\n\n  public int SocketSequence \n  {\n    get { return socketSequence; }\n    set { this.socketSequence = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "Update",
+      "result": "public partial class Update\n{\n  private const string type = \"heartbeat\";\n  private const string eventId = \"heartbeat\";\n  private AnonymousSchema_5[] events;\n  private const string timestamp = \"heartbeat\";\n  private const string timestampms = \"heartbeat\";\n  private int socketSequence;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string Type \n  {\n    get { return type; }\n  }\n\n  public string EventId \n  {\n    get { return eventId; }\n  }\n\n  public AnonymousSchema_5[] Events \n  {\n    get { return events; }\n    set { this.events = value; }\n  }\n\n  public string Timestamp \n  {\n    get { return timestamp; }\n  }\n\n  public string Timestampms \n  {\n    get { return timestampms; }\n  }\n\n  public int SocketSequence \n  {\n    get { return socketSequence; }\n    set { this.socketSequence = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema_5",
+      "result": "public partial class AnonymousSchema_5\n{\n  private AnonymousSchema_6? type;\n  private double? price;\n  private AnonymousSchema_8? side;\n  private AnonymousSchema_9? reason;\n  private double? remaining;\n  private double? delta;\n\n  public AnonymousSchema_6? Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public double? Price \n  {\n    get { return price; }\n    set { this.price = value; }\n  }\n\n  public AnonymousSchema_8? Side \n  {\n    get { return side; }\n    set { this.side = value; }\n  }\n\n  public AnonymousSchema_9? Reason \n  {\n    get { return reason; }\n    set { this.reason = value; }\n  }\n\n  public double? Remaining \n  {\n    get { return remaining; }\n    set { this.remaining = value; }\n  }\n\n  public double? Delta \n  {\n    get { return delta; }\n    set { this.delta = value; }\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_6",
+      "result": "public enum AnonymousSchema_6\n{\n  TRADE,\n  CHANGE,\n  AUCTION_COMMA_SPACE_BLOCK_TRADE\n}\n\npublic static class AnonymousSchema_6Extensions\n{\n  public static string? GetValue(this AnonymousSchema_6 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_6.TRADE: return \"trade\";\n      case AnonymousSchema_6.CHANGE: return \"change\";\n      case AnonymousSchema_6.AUCTION_COMMA_SPACE_BLOCK_TRADE: return \"auction, block_trade\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_6? ToAnonymousSchema_6(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"trade\": return AnonymousSchema_6.TRADE;\n      case \"change\": return AnonymousSchema_6.CHANGE;\n      case \"auction, block_trade\": return AnonymousSchema_6.AUCTION_COMMA_SPACE_BLOCK_TRADE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "public enum AnonymousSchema_8\n{\n  BID,\n  SIDE\n}\n\npublic static class AnonymousSchema_8Extensions\n{\n  public static string? GetValue(this AnonymousSchema_8 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_8.BID: return \"bid\";\n      case AnonymousSchema_8.SIDE: return \"side\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_8? ToAnonymousSchema_8(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"bid\": return AnonymousSchema_8.BID;\n      case \"side\": return AnonymousSchema_8.SIDE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_9",
+      "result": "public enum AnonymousSchema_9\n{\n  PLACE,\n  TRADE,\n  CANCEL,\n  INITIAL\n}\n\npublic static class AnonymousSchema_9Extensions\n{\n  public static string? GetValue(this AnonymousSchema_9 enumValue)\n  {\n    switch (enumValue)\n    {\n      case AnonymousSchema_9.PLACE: return \"place\";\n      case AnonymousSchema_9.TRADE: return \"trade\";\n      case AnonymousSchema_9.CANCEL: return \"cancel\";\n      case AnonymousSchema_9.INITIAL: return \"initial\";\n    }\n    return null;\n  }\n\n  public static AnonymousSchema_9? ToAnonymousSchema_9(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"place\": return AnonymousSchema_9.PLACE;\n      case \"trade\": return AnonymousSchema_9.TRADE;\n      case \"cancel\": return AnonymousSchema_9.CANCEL;\n      case \"initial\": return AnonymousSchema_9.INITIAL;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "case": "examples/asyncapi-avro-schema.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "ComDotCompanyDotUser",
+      "result": "class ComDotCompanyDotUser {\n  private _displayName?: string;\n  private _email?: string;\n  private _age?: number;\n\n  constructor(input: {\n    displayName?: string,\n    email?: string,\n    age?: number,\n  }) {\n    this._displayName = input.displayName;\n    this._email = input.email;\n    this._age = input.age;\n  }\n\n  get displayName(): string | undefined { return this._displayName; }\n  set displayName(displayName: string | undefined) { this._displayName = displayName; }\n\n  get email(): string | undefined { return this._email; }\n  set email(email: string | undefined) { this._email = email; }\n\n  get age(): number | undefined { return this._age; }\n  set age(age: number | undefined) { this._age = age; }\n}",
+      "dependencies": []
+    }
+  ]
+}

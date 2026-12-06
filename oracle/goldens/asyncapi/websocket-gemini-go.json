@@ -1,0 +1,41 @@
+{
+  "case": "asyncapi/websocket-gemini-go.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Market",
+      "result": "type Market struct {\n  Heartbeat\n  Update\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "type Heartbeat struct {\n  ReservedType string\n  SocketSequence int\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Update",
+      "result": "type Update struct {\n  ReservedType string\n  EventId string\n  Events []AnonymousSchema_5\n  Timestamp string\n  Timestampms string\n  SocketSequence int\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_5",
+      "result": "type AnonymousSchema_5 struct {\n  ReservedType *AnonymousSchema_6\n  Price float64\n  Side *AnonymousSchema_8\n  Reason *AnonymousSchema_9\n  Remaining float64\n  Delta float64\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_6",
+      "result": "type AnonymousSchema_6 uint\n\nconst (\n  AnonymousSchema_6Trade AnonymousSchema_6 = iota\n  AnonymousSchema_6Change\n  AnonymousSchema_6AuctionCommaSpaceBlockTrade\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_6) Value() any {\n\tif op >= AnonymousSchema_6(len(AnonymousSchema_6Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_6Values[op]\n}\n\nvar AnonymousSchema_6Values = []any{\"trade\",\"change\",\"auction, block_trade\"}\nvar ValuesToAnonymousSchema_6 = map[any]AnonymousSchema_6{\n  AnonymousSchema_6Values[AnonymousSchema_6Trade]: AnonymousSchema_6Trade,\n  AnonymousSchema_6Values[AnonymousSchema_6Change]: AnonymousSchema_6Change,\n  AnonymousSchema_6Values[AnonymousSchema_6AuctionCommaSpaceBlockTrade]: AnonymousSchema_6AuctionCommaSpaceBlockTrade,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "type AnonymousSchema_8 uint\n\nconst (\n  AnonymousSchema_8Bid AnonymousSchema_8 = iota\n  AnonymousSchema_8Side\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_8) Value() any {\n\tif op >= AnonymousSchema_8(len(AnonymousSchema_8Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_8Values[op]\n}\n\nvar AnonymousSchema_8Values = []any{\"bid\",\"side\"}\nvar ValuesToAnonymousSchema_8 = map[any]AnonymousSchema_8{\n  AnonymousSchema_8Values[AnonymousSchema_8Bid]: AnonymousSchema_8Bid,\n  AnonymousSchema_8Values[AnonymousSchema_8Side]: AnonymousSchema_8Side,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_9",
+      "result": "type AnonymousSchema_9 uint\n\nconst (\n  AnonymousSchema_9Place AnonymousSchema_9 = iota\n  AnonymousSchema_9Trade\n  AnonymousSchema_9Cancel\n  AnonymousSchema_9Initial\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_9) Value() any {\n\tif op >= AnonymousSchema_9(len(AnonymousSchema_9Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_9Values[op]\n}\n\nvar AnonymousSchema_9Values = []any{\"place\",\"trade\",\"cancel\",\"initial\"}\nvar ValuesToAnonymousSchema_9 = map[any]AnonymousSchema_9{\n  AnonymousSchema_9Values[AnonymousSchema_9Place]: AnonymousSchema_9Place,\n  AnonymousSchema_9Values[AnonymousSchema_9Trade]: AnonymousSchema_9Trade,\n  AnonymousSchema_9Values[AnonymousSchema_9Cancel]: AnonymousSchema_9Cancel,\n  AnonymousSchema_9Values[AnonymousSchema_9Initial]: AnonymousSchema_9Initial,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

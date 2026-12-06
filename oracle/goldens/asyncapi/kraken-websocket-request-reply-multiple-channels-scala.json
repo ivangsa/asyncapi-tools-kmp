@@ -1,0 +1,91 @@
+{
+  "case": "asyncapi/kraken-websocket-request-reply-multiple-channels-scala.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Pong",
+      "result": "case class Pong(\n  event: Option[String],\n  reqid: Option[Int],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Ping",
+      "result": "case class Ping(\n  event: String,\n  reqid: Option[Int],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "case class Heartbeat(\n  event: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "SystemStatus",
+      "result": "case class SystemStatus(\n  event: Option[String],\n  connectionId: Option[Int],\n  status: Option[Status.Value],\n  version: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "object Status extends Enumeration {\n  type Status = Value\n\n  val Online: Status.Value = Value(\"online\")\n  val Maintenance: Status.Value = Value(\"maintenance\")\n  val CancelOnly: Status.Value = Value(\"cancel_only\")\n  val LimitOnly: Status.Value = Value(\"limit_only\")\n  val PostOnly: Status.Value = Value(\"post_only\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "SubscriptionStatusError",
+      "result": "case class SubscriptionStatusError(\n  errorMessage: String,\n  event: String,\n  reqid: Option[Int],\n  pair: Option[List[String]],\n  status: Option[Status.Value],\n  subscription: Option[AnonymousSchema_10],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_10",
+      "result": "case class AnonymousSchema_10(\n  depth: Option[Depth.Value],\n  interval: Option[Interval.Value],\n  maxratecount: Option[Int],\n  name: Name.Value,\n  token: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Depth",
+      "result": "object Depth extends Enumeration {\n  type Depth = Value\n\n  val Number_10: Depth.Value = Value(10)\n  val Number_25: Depth.Value = Value(25)\n  val Number_100: Depth.Value = Value(100)\n  val Number_500: Depth.Value = Value(500)\n  val Number_1000: Depth.Value = Value(1000)\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Interval",
+      "result": "object Interval extends Enumeration {\n  type Interval = Value\n\n  val Number_1: Interval.Value = Value(1)\n  val Number_5: Interval.Value = Value(5)\n  val Number_15: Interval.Value = Value(15)\n  val Number_30: Interval.Value = Value(30)\n  val Number_60: Interval.Value = Value(60)\n  val Number_240: Interval.Value = Value(240)\n  val Number_1440: Interval.Value = Value(1440)\n  val Number_10080: Interval.Value = Value(10080)\n  val Number_21600: Interval.Value = Value(21600)\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Name",
+      "result": "object Name extends Enumeration {\n  type Name = Value\n\n  val Book: Name.Value = Value(\"book\")\n  val Ohlc: Name.Value = Value(\"ohlc\")\n  val OpenOrders: Name.Value = Value(\"openOrders\")\n  val OwnTrades: Name.Value = Value(\"ownTrades\")\n  val Spread: Name.Value = Value(\"spread\")\n  val Ticker: Name.Value = Value(\"ticker\")\n  val Trade: Name.Value = Value(\"trade\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "SubscriptionStatusSuccess",
+      "result": "case class SubscriptionStatusSuccess(\n  channelId: String,\n  channelName: String,\n  event: String,\n  reqid: Option[Int],\n  pair: Option[List[String]],\n  status: Option[Status.Value],\n  subscription: Option[AnonymousSchema_10],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_12",
+      "result": "case class AnonymousSchema_12(\n  event: String,\n  reqid: Option[Int],\n  data: Option[Map[String, Any]],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Subscribe",
+      "result": "case class Subscribe(\n  event: String,\n  reqid: Option[Int],\n  pair: Option[List[String]],\n  subscription: Option[AnonymousSchema_16],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_16",
+      "result": "case class AnonymousSchema_16(\n  depth: Option[Depth.Value],\n  interval: Option[Interval.Value],\n  name: Name.Value,\n  ratecounter: Option[Boolean],\n  snapshot: Option[Boolean],\n  token: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Unsubscribe",
+      "result": "case class Unsubscribe(\n  event: String,\n  reqid: Option[Int],\n  pair: Option[List[String]],\n  subscription: Option[AnonymousSchema_18],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_18",
+      "result": "case class AnonymousSchema_18(\n  depth: Option[Depth.Value],\n  interval: Option[Interval.Value],\n  name: Name.Value,\n  token: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    }
+  ]
+}

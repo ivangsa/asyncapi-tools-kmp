@@ -1,0 +1,21 @@
+{
+  "case": "examples/generate-kotlin-models.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "data class Root(\n    val email: String? = null,\n    val cache: Int? = null,\n    val website: Website? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Website",
+      "result": "data class Website(\n    val domain: String? = null,\n    val protocol: WebsiteProtocol? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "WebsiteProtocol",
+      "result": "enum class WebsiteProtocol(val value: String) {\n    HTTP(\"HTTP\"), \n    HTTPS(\"HTTPS\");\n}",
+      "dependencies": []
+    }
+  ]
+}

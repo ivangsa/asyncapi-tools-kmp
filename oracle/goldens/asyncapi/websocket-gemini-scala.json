@@ -1,0 +1,41 @@
+{
+  "case": "asyncapi/websocket-gemini-scala.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Heartbeat",
+      "result": "case class Heartbeat(\n  reservedType: String,\n  socketSequence: Int,\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Update",
+      "result": "case class Update(\n  reservedType: String,\n  eventId: String,\n  events: List[AnonymousSchema_5],\n  timestamp: String,\n  timestampms: String,\n  socketSequence: Int,\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_5",
+      "result": "case class AnonymousSchema_5(\n  reservedType: Option[AnonymousSchema_6.Value],\n  price: Option[Double],\n  side: Option[AnonymousSchema_8.Value],\n  reason: Option[AnonymousSchema_9.Value],\n  remaining: Option[Double],\n  delta: Option[Double],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_6",
+      "result": "object AnonymousSchema_6 extends Enumeration {\n  type AnonymousSchema_6 = Value\n\n  val Trade: AnonymousSchema_6.Value = Value(\"trade\")\n  val Change: AnonymousSchema_6.Value = Value(\"change\")\n  val AuctionCommaBlockTrade: AnonymousSchema_6.Value = Value(\"auction, block_trade\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "object AnonymousSchema_8 extends Enumeration {\n  type AnonymousSchema_8 = Value\n\n  val Bid: AnonymousSchema_8.Value = Value(\"bid\")\n  val Side: AnonymousSchema_8.Value = Value(\"side\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_9",
+      "result": "object AnonymousSchema_9 extends Enumeration {\n  type AnonymousSchema_9 = Value\n\n  val Place: AnonymousSchema_9.Value = Value(\"place\")\n  val Trade: AnonymousSchema_9.Value = Value(\"trade\")\n  val Cancel: AnonymousSchema_9.Value = Value(\"cancel\")\n  val Initial: AnonymousSchema_9.Value = Value(\"initial\")\n}",
+      "dependencies": []
+    }
+  ]
+}

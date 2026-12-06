@@ -1,0 +1,45 @@
+{
+  "description": "Upstream example kotlin-generate-kdoc",
+  "generator": "kotlin",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "KOTLIN_DESCRIPTION_PRESET"
+    }
+  ],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "KDoc",
+    "type": "object",
+    "description": "Description for class",
+    "examples": [
+      {
+        "prop": "value"
+      },
+      {
+        "prop": "test"
+      }
+    ],
+    "properties": {
+      "prop": {
+        "type": "string",
+        "description": "Description for prop",
+        "examples": [
+          "exampleValue"
+        ]
+      },
+      "enum": {
+        "type": "string",
+        "description": "Description for enum",
+        "enum": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "nodesc": {
+        "type": "string"
+      }
+    }
+  }
+}

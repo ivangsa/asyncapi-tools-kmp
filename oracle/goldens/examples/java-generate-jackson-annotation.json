@@ -1,0 +1,14 @@
+{
+  "case": "examples/java-generate-jackson-annotation.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "public class Root {\n  @JsonProperty(\"min_number_prop\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Double minNumberProp;\n  @JsonProperty(\"max_number_prop\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Double maxNumberProp;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public Double getMinNumberProp() { return this.minNumberProp; }\n  public void setMinNumberProp(Double minNumberProp) { this.minNumberProp = minNumberProp; }\n\n  public Double getMaxNumberProp() { return this.maxNumberProp; }\n  public void setMaxNumberProp(Double maxNumberProp) { this.maxNumberProp = maxNumberProp; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    }
+  ]
+}

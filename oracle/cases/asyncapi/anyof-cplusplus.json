@@ -1,0 +1,7 @@
+{
+  "description": "AsyncAPI spec v3.0.0 example anyof -> cplusplus (default options)",
+  "generator": "cplusplus",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/anyof.yml"
+}

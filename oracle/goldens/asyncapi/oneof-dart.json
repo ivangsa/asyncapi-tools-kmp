@@ -1,0 +1,26 @@
+{
+  "case": "asyncapi/oneof-dart.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey",
+      "result": "class ObjectWithKey {\n  String? key;\n  Map<String, Object>? additionalProperties;\n\n  ObjectWithKey();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ObjectWithKey2",
+      "result": "class ObjectWithKey2 {\n  String? key2;\n  Map<String, Object>? additionalProperties;\n\n  ObjectWithKey2();\n}",
+      "dependencies": []
+    }
+  ]
+}

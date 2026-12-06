@@ -1,0 +1,16 @@
+{
+  "case": "examples/generate-all-models-within-the-same-file.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "public class Root {\n  private Email email;\n\n  public Email getEmail() { return this.email; }\n  public void setEmail(Email email) { this.email = email; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Email",
+      "result": "public enum Email {\n  EXAMPLE1_AT_TEST_DOT_COM((String)\"example1@test.com\"), EXAMPLE2_AT_TEST_DOT_COM((String)\"example2@test.com\");\n\n  private final String value;\n\n  Email(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static Email fromValue(String value) {\n    for (Email e : Email.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    }
+  ]
+}

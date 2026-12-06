@@ -1,0 +1,18 @@
+{
+  "description": "Upstream example php-generate-complete-models",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email"
+      }
+    }
+  },
+  "completeModels": {}
+}

@@ -1,0 +1,36 @@
+{
+  "case": "asyncapi/gitter-streaming-go.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Rooms",
+      "result": "type Rooms struct {\n  ModelinaAnyType interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_3",
+      "result": "type AnonymousSchema_3 struct {\n  Id string\n  Text string\n  Html string\n  Sent string\n  FromUser *AnonymousSchema_8\n  Unread bool\n  ReadBy float64\n  Urls []string\n  Mentions []AnonymousSchema_23\n  Issues []AnonymousSchema_29\n  Meta []interface{}\n  V float64\n  Gv string\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "type AnonymousSchema_8 struct {\n  Id string\n  Username string\n  DisplayName string\n  Url string\n  AvatarUrl string\n  AvatarUrlSmall string\n  AvatarUrlMedium string\n  V float64\n  Gv string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_23",
+      "result": "type AnonymousSchema_23 struct {\n  ScreenName string\n  UserId string\n  UserIds []string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_29",
+      "result": "type AnonymousSchema_29 struct {\n  Number string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    }
+  ]
+}

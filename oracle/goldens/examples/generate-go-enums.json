@@ -1,0 +1,21 @@
+{
+  "case": "examples/generate-go-enums.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "type Root struct {\n  Cities *Cities\n  Options *Options\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Cities",
+      "result": "type Cities uint\n\nconst (\n  CitiesLondon Cities = iota\n  CitiesRome\n  CitiesBrussels\n)\n\n// Value returns the value of the enum.\nfunc (op Cities) Value() any {\n\tif op >= Cities(len(CitiesValues)) {\n\t\treturn nil\n\t}\n\treturn CitiesValues[op]\n}\n\nvar CitiesValues = []any{\"London\",\"Rome\",\"Brussels\"}\nvar ValuesToCities = map[any]Cities{\n  CitiesValues[CitiesLondon]: CitiesLondon,\n  CitiesValues[CitiesRome]: CitiesRome,\n  CitiesValues[CitiesBrussels]: CitiesBrussels,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Options",
+      "result": "type Options uint\n\nconst (\n  OptionsNumber_123 Options = iota\n  OptionsNumber_213\n  OptionsTrue\n  OptionsRun\n)\n\n// Value returns the value of the enum.\nfunc (op Options) Value() any {\n\tif op >= Options(len(OptionsValues)) {\n\t\treturn nil\n\t}\n\treturn OptionsValues[op]\n}\n\nvar OptionsValues = []any{123,213,true,\"Run\"}\nvar ValuesToOptions = map[any]Options{\n  OptionsValues[OptionsNumber_123]: OptionsNumber_123,\n  OptionsValues[OptionsNumber_213]: OptionsNumber_213,\n  OptionsValues[OptionsTrue]: OptionsTrue,\n  OptionsValues[OptionsRun]: OptionsRun,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

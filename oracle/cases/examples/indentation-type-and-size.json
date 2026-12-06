@@ -1,0 +1,22 @@
+{
+  "description": "Upstream example indentation-type-and-size",
+  "generator": "typescript",
+  "generatorOptions": {
+    "indentation": {
+      "type": "tabs",
+      "size": 4
+    }
+  },
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email"
+      }
+    }
+  }
+}

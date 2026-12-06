@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/social-media-public-api-csharp.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "CommentLikedPayload",
+      "result": "public partial class CommentLikedPayload\n{\n  private string? commentId;\n\n  public string? CommentId \n  {\n    get { return commentId; }\n    set { this.commentId = value; }\n  }\n}",
+      "dependencies": []
+    }
+  ]
+}

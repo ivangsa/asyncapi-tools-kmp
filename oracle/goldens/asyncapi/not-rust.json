@@ -1,0 +1,11 @@
+{
+  "case": "asyncapi/not-rust.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "TestSchema",
+      "result": "// TestSchema represents a TestSchema model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct TestSchema {\n    #[serde(rename=\"key\", skip_serializing_if = \"Option::is_none\")]\n    pub key: Option<serde_json::Value>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

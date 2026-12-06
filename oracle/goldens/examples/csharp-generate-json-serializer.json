@@ -1,0 +1,15 @@
+{
+  "case": "examples/csharp-generate-json-serializer.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "[JsonConverter(typeof(RootConverter))]\npublic partial class Root\n{\n  private string? email;\n\n  public string? Email \n  {\n    get { return email; }\n    set { this.email = value; }\n  }\n\n\n    public string Serialize()\n    {\n      return this.Serialize(null);\n    }\n    public string Serialize(JsonSerializerOptions options = null) \n    {\n      return JsonSerializer.Serialize(this, options);\n    }\n    public static Root Deserialize(string json)\n    {\n      var deserializeOptions = new JsonSerializerOptions();\n      deserializeOptions.Converters.Add(new RootConverter());\n      return JsonSerializer.Deserialize<Root>(json, deserializeOptions);\n    }\n}\n\ninternal class RootConverter : JsonConverter<Root>\n{\n  public override Root Read(ref Utf8JsonReader reader, System.Type typeToConvert, JsonSerializerOptions options)\n  {\n    if (reader.TokenType != JsonTokenType.StartObject)\n    {\n      throw new JsonException(\"Unexpected start of JSON\");\n    }\n\n    var instance = new Root();\n  \n    while (reader.Read())\n    {\n      if (reader.TokenType == JsonTokenType.EndObject)\n      {\n        return instance;\n      }\n\n      // Get the key.\n      if (reader.TokenType != JsonTokenType.PropertyName)\n      {\n        throw new JsonException(\"Unexpected property name token in JSON\");\n      }\n\n      string propertyName = reader.GetString();\n      if (propertyName == \"email\")\n        {\n          var value = JsonSerializer.Deserialize<string?>(ref reader, options);\n          instance.Email = value;\n          continue;\n        }\n      // Gracefully handle/ignore unknown fields\n      JsonSerializer.Deserialize<JsonElement>(ref reader, options);\n    }\n  \n    throw new JsonException(\"Unexpected end of JSON\");\n  }\n  public override void Write(Utf8JsonWriter writer, Root value, JsonSerializerOptions options)\n  {\n    if (value == null)\n    {\n      JsonSerializer.Serialize(writer, null, options);\n      return;\n    }\n    var properties = value.GetType().GetProperties();\n  \n    writer.WriteStartObject();\n\n    if(value.Email != null) {\n      // write property name and let the serializer serialize the value itself\n      writer.WritePropertyName(\"email\");\n      JsonSerializer.Serialize(writer, value.Email, options);\n    }\n\n\n    writer.WriteEndObject();\n  }\n\n}\n",
+      "dependencies": [
+        "using System.Text.Json;",
+        "using System.Text.Json.Serialization;",
+        "using System.Text.RegularExpressions;"
+      ]
+    }
+  ]
+}

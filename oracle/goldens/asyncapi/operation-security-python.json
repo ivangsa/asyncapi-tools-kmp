@@ -1,0 +1,45 @@
+{
+  "case": "asyncapi/operation-security-python.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema4",
+      "result": "class AnonymousSchema4: \n  def __init__(self, input: Dict):\n    if 'metadata' in input:\n      self._metadata: MetaData = MetaData(input['metadata'])\n    if 'notification' in input:\n      self._notification: Notification = Notification(input['notification'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def metadata(self) -> MetaData:\n    return self._metadata\n  @metadata.setter\n  def metadata(self, metadata: MetaData):\n    self._metadata = metadata\n\n  @property\n  def notification(self) -> Notification:\n    return self._notification\n  @notification.setter\n  def notification(self, notification: Notification):\n    self._notification = notification\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "MetaData",
+      "result": "class MetaData: \n  def __init__(self, input: Dict):\n    if 'topic' in input:\n      self._topic: str = input['topic']\n    if 'schema_version' in input:\n      self._schema_version: str = input['schema_version']\n    if 'deprecated' in input:\n      self._deprecated: bool = input['deprecated']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def topic(self) -> str:\n    return self._topic\n  @topic.setter\n  def topic(self, topic: str):\n    self._topic = topic\n\n  @property\n  def schema_version(self) -> str:\n    return self._schema_version\n  @schema_version.setter\n  def schema_version(self, schema_version: str):\n    self._schema_version = schema_version\n\n  @property\n  def deprecated(self) -> bool:\n    return self._deprecated\n  @deprecated.setter\n  def deprecated(self, deprecated: bool):\n    self._deprecated = deprecated\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "Notification",
+      "result": "class Notification: \n  def __init__(self, input: Dict):\n    if 'notification_id' in input:\n      self._notification_id: str = input['notification_id']\n    if 'event_date' in input:\n      self._event_date: str = input['event_date']\n    if 'publish_date' in input:\n      self._publish_date: str = input['publish_date']\n    if 'publish_attempt_count' in input:\n      self._publish_attempt_count: int = input['publish_attempt_count']\n    if 'data' in input:\n      self._data: AuthorizationRevocationData = AuthorizationRevocationData(input['data'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def notification_id(self) -> str:\n    return self._notification_id\n  @notification_id.setter\n  def notification_id(self, notification_id: str):\n    self._notification_id = notification_id\n\n  @property\n  def event_date(self) -> str:\n    return self._event_date\n  @event_date.setter\n  def event_date(self, event_date: str):\n    self._event_date = event_date\n\n  @property\n  def publish_date(self) -> str:\n    return self._publish_date\n  @publish_date.setter\n  def publish_date(self, publish_date: str):\n    self._publish_date = publish_date\n\n  @property\n  def publish_attempt_count(self) -> int:\n    return self._publish_attempt_count\n  @publish_attempt_count.setter\n  def publish_attempt_count(self, publish_attempt_count: int):\n    self._publish_attempt_count = publish_attempt_count\n\n  @property\n  def data(self) -> AuthorizationRevocationData:\n    return self._data\n  @data.setter\n  def data(self, data: AuthorizationRevocationData):\n    self._data = data\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AuthorizationRevocationData",
+      "result": "class AuthorizationRevocationData: \n  def __init__(self, input: Dict):\n    if 'username' in input:\n      self._username: str = input['username']\n    if 'user_id' in input:\n      self._user_id: str = input['user_id']\n    if 'eias_token' in input:\n      self._eias_token: str = input['eias_token']\n    if 'revoke_reason' in input:\n      self._revoke_reason: AnonymousSchema15 = AnonymousSchema15(input['revoke_reason'])\n    if 'revocation_date' in input:\n      self._revocation_date: str = input['revocation_date']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def username(self) -> str:\n    return self._username\n  @username.setter\n  def username(self, username: str):\n    self._username = username\n\n  @property\n  def user_id(self) -> str:\n    return self._user_id\n  @user_id.setter\n  def user_id(self, user_id: str):\n    self._user_id = user_id\n\n  @property\n  def eias_token(self) -> str:\n    return self._eias_token\n  @eias_token.setter\n  def eias_token(self, eias_token: str):\n    self._eias_token = eias_token\n\n  @property\n  def revoke_reason(self) -> AnonymousSchema15:\n    return self._revoke_reason\n  @revoke_reason.setter\n  def revoke_reason(self, revoke_reason: AnonymousSchema15):\n    self._revoke_reason = revoke_reason\n\n  @property\n  def revocation_date(self) -> str:\n    return self._revocation_date\n  @revocation_date.setter\n  def revocation_date(self, revocation_date: str):\n    self._revocation_date = revocation_date\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "AnonymousSchema15",
+      "result": "class AnonymousSchema15(Enum): \n  REVOKED_BY_APP = \"REVOKED_BY_APP\"\n  REVOKED_BY_USER = \"REVOKED_BY_USER\"\n  REVOKED_BY_ADMIN = \"REVOKED_BY_ADMIN\"\n  PASSWORD_CHANGE = \"PASSWORD_CHANGE\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    }
+  ]
+}

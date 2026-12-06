@@ -1,0 +1,36 @@
+{
+  "case": "asyncapi/gitter-streaming-javascript.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_3",
+      "result": "class AnonymousSchema_3 {\n  id;\n  reservedText;\n  html;\n  sent;\n  fromUser;\n  unread;\n  readBy;\n  urls;\n  mentions;\n  issues;\n  meta;\n  v;\n  gv;\n\n  constructor(input) {\n    if (input.hasOwnProperty('id')) {\n      this.id = input.id;\n    }\n    if (input.hasOwnProperty('reservedText')) {\n      this.reservedText = input.reservedText;\n    }\n    if (input.hasOwnProperty('html')) {\n      this.html = input.html;\n    }\n    if (input.hasOwnProperty('sent')) {\n      this.sent = input.sent;\n    }\n    if (input.hasOwnProperty('fromUser')) {\n      this.fromUser = input.fromUser;\n    }\n    if (input.hasOwnProperty('unread')) {\n      this.unread = input.unread;\n    }\n    if (input.hasOwnProperty('readBy')) {\n      this.readBy = input.readBy;\n    }\n    if (input.hasOwnProperty('urls')) {\n      this.urls = input.urls;\n    }\n    if (input.hasOwnProperty('mentions')) {\n      this.mentions = input.mentions;\n    }\n    if (input.hasOwnProperty('issues')) {\n      this.issues = input.issues;\n    }\n    if (input.hasOwnProperty('meta')) {\n      this.meta = input.meta;\n    }\n    if (input.hasOwnProperty('v')) {\n      this.v = input.v;\n    }\n    if (input.hasOwnProperty('gv')) {\n      this.gv = input.gv;\n    }\n  }\n\n  get id() { return this.id; }\n  set id(id) { this.id = id; }\n\n  get reservedText() { return this.reservedText; }\n  set reservedText(reservedText) { this.reservedText = reservedText; }\n\n  get html() { return this.html; }\n  set html(html) { this.html = html; }\n\n  get sent() { return this.sent; }\n  set sent(sent) { this.sent = sent; }\n\n  get fromUser() { return this.fromUser; }\n  set fromUser(fromUser) { this.fromUser = fromUser; }\n\n  get unread() { return this.unread; }\n  set unread(unread) { this.unread = unread; }\n\n  get readBy() { return this.readBy; }\n  set readBy(readBy) { this.readBy = readBy; }\n\n  get urls() { return this.urls; }\n  set urls(urls) { this.urls = urls; }\n\n  get mentions() { return this.mentions; }\n  set mentions(mentions) { this.mentions = mentions; }\n\n  get issues() { return this.issues; }\n  set issues(issues) { this.issues = issues; }\n\n  get meta() { return this.meta; }\n  set meta(meta) { this.meta = meta; }\n\n  get v() { return this.v; }\n  set v(v) { this.v = v; }\n\n  get gv() { return this.gv; }\n  set gv(gv) { this.gv = gv; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_8",
+      "result": "class AnonymousSchema_8 {\n  id;\n  username;\n  displayName;\n  url;\n  avatarUrl;\n  avatarUrlSmall;\n  avatarUrlMedium;\n  v;\n  gv;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('id')) {\n      this.id = input.id;\n    }\n    if (input.hasOwnProperty('username')) {\n      this.username = input.username;\n    }\n    if (input.hasOwnProperty('displayName')) {\n      this.displayName = input.displayName;\n    }\n    if (input.hasOwnProperty('url')) {\n      this.url = input.url;\n    }\n    if (input.hasOwnProperty('avatarUrl')) {\n      this.avatarUrl = input.avatarUrl;\n    }\n    if (input.hasOwnProperty('avatarUrlSmall')) {\n      this.avatarUrlSmall = input.avatarUrlSmall;\n    }\n    if (input.hasOwnProperty('avatarUrlMedium')) {\n      this.avatarUrlMedium = input.avatarUrlMedium;\n    }\n    if (input.hasOwnProperty('v')) {\n      this.v = input.v;\n    }\n    if (input.hasOwnProperty('gv')) {\n      this.gv = input.gv;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get id() { return this.id; }\n  set id(id) { this.id = id; }\n\n  get username() { return this.username; }\n  set username(username) { this.username = username; }\n\n  get displayName() { return this.displayName; }\n  set displayName(displayName) { this.displayName = displayName; }\n\n  get url() { return this.url; }\n  set url(url) { this.url = url; }\n\n  get avatarUrl() { return this.avatarUrl; }\n  set avatarUrl(avatarUrl) { this.avatarUrl = avatarUrl; }\n\n  get avatarUrlSmall() { return this.avatarUrlSmall; }\n  set avatarUrlSmall(avatarUrlSmall) { this.avatarUrlSmall = avatarUrlSmall; }\n\n  get avatarUrlMedium() { return this.avatarUrlMedium; }\n  set avatarUrlMedium(avatarUrlMedium) { this.avatarUrlMedium = avatarUrlMedium; }\n\n  get v() { return this.v; }\n  set v(v) { this.v = v; }\n\n  get gv() { return this.gv; }\n  set gv(gv) { this.gv = gv; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_23",
+      "result": "class AnonymousSchema_23 {\n  screenName;\n  userId;\n  userIds;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('screenName')) {\n      this.screenName = input.screenName;\n    }\n    if (input.hasOwnProperty('userId')) {\n      this.userId = input.userId;\n    }\n    if (input.hasOwnProperty('userIds')) {\n      this.userIds = input.userIds;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get screenName() { return this.screenName; }\n  set screenName(screenName) { this.screenName = screenName; }\n\n  get userId() { return this.userId; }\n  set userId(userId) { this.userId = userId; }\n\n  get userIds() { return this.userIds; }\n  set userIds(userIds) { this.userIds = userIds; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_29",
+      "result": "class AnonymousSchema_29 {\n  reservedNumber;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('reservedNumber')) {\n      this.reservedNumber = input.reservedNumber;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get reservedNumber() { return this.reservedNumber; }\n  set reservedNumber(reservedNumber) { this.reservedNumber = reservedNumber; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    }
+  ]
+}

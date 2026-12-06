@@ -1,0 +1,26 @@
+{
+  "case": "asyncapi/social-media-backend-kotlin.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "CommentLikedPayload",
+      "result": "data class CommentLikedPayload(\n    val commentId: String? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "LikeCommentPayload",
+      "result": "data class LikeCommentPayload(\n    val commentId: String? = null,\n    val likedBy: String? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "CommentChangedPayload",
+      "result": "data class CommentChangedPayload(\n    val commentId: String? = null,\n    val likeCount: Int? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "UpdateCommentLikesPayload",
+      "result": "data class UpdateCommentLikesPayload(\n    val commentId: String? = null,\n    val likeCount: Int? = null,\n)",
+      "dependencies": []
+    }
+  ]
+}

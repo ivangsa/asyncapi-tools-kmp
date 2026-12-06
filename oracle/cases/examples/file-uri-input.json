@@ -1,0 +1,8 @@
+{
+  "description": "Upstream example file-uri-input; AsyncAPI 2.6.0 input converted to 3.0.0 with @asyncapi/converter 2.0.2 (D3)",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/examples/file-uri-input/testasyncapi.yml",
+  "inputUri": true
+}

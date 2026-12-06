@@ -1,0 +1,31 @@
+{
+  "case": "asyncapi/operation-security-php.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_4",
+      "result": "final class AnonymousSchema_4\n{\n  private ?MetaData $metadata;\n  private ?Notification $notification;\n  private mixed $additionalProperties;\n\n  public function getMetadata(): ?MetaData { return $this->metadata; }\n  public function setMetadata(?MetaData $metadata): void { $this->metadata = $metadata; }\n\n  public function getNotification(): ?Notification { return $this->notification; }\n  public function setNotification(?Notification $notification): void { $this->notification = $notification; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "MetaData",
+      "result": "final class MetaData\n{\n  private ?string $topic;\n  private ?string $schemaVersion;\n  private ?bool $deprecated;\n  private mixed $additionalProperties;\n\n  public function getTopic(): ?string { return $this->topic; }\n  public function setTopic(?string $topic): void { $this->topic = $topic; }\n\n  public function getSchemaVersion(): ?string { return $this->schemaVersion; }\n  public function setSchemaVersion(?string $schemaVersion): void { $this->schemaVersion = $schemaVersion; }\n\n  public function getDeprecated(): ?bool { return $this->deprecated; }\n  public function setDeprecated(?bool $deprecated): void { $this->deprecated = $deprecated; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Notification",
+      "result": "final class Notification\n{\n  private ?string $notificationId;\n  private ?string $eventDate;\n  private ?string $publishDate;\n  private ?int $publishAttemptCount;\n  private ?AuthorizationRevocationData $data;\n  private mixed $additionalProperties;\n\n  public function getNotificationId(): ?string { return $this->notificationId; }\n  public function setNotificationId(?string $notificationId): void { $this->notificationId = $notificationId; }\n\n  public function getEventDate(): ?string { return $this->eventDate; }\n  public function setEventDate(?string $eventDate): void { $this->eventDate = $eventDate; }\n\n  public function getPublishDate(): ?string { return $this->publishDate; }\n  public function setPublishDate(?string $publishDate): void { $this->publishDate = $publishDate; }\n\n  public function getPublishAttemptCount(): ?int { return $this->publishAttemptCount; }\n  public function setPublishAttemptCount(?int $publishAttemptCount): void { $this->publishAttemptCount = $publishAttemptCount; }\n\n  public function getData(): ?AuthorizationRevocationData { return $this->data; }\n  public function setData(?AuthorizationRevocationData $data): void { $this->data = $data; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AuthorizationRevocationData",
+      "result": "final class AuthorizationRevocationData\n{\n  private ?string $username;\n  private ?string $userId;\n  private ?string $eiasToken;\n  private ?AnonymousSchema_15 $revokeReason;\n  private ?string $revocationDate;\n  private mixed $additionalProperties;\n\n  public function getUsername(): ?string { return $this->username; }\n  public function setUsername(?string $username): void { $this->username = $username; }\n\n  public function getUserId(): ?string { return $this->userId; }\n  public function setUserId(?string $userId): void { $this->userId = $userId; }\n\n  public function getEiasToken(): ?string { return $this->eiasToken; }\n  public function setEiasToken(?string $eiasToken): void { $this->eiasToken = $eiasToken; }\n\n  public function getRevokeReason(): ?AnonymousSchema_15 { return $this->revokeReason; }\n  public function setRevokeReason(?AnonymousSchema_15 $revokeReason): void { $this->revokeReason = $revokeReason; }\n\n  public function getRevocationDate(): ?string { return $this->revocationDate; }\n  public function setRevocationDate(?string $revocationDate): void { $this->revocationDate = $revocationDate; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_15",
+      "result": "enum AnonymousSchema_15\n{\n  case REVOKED_BY_APP;\n  case REVOKED_BY_USER;\n  case REVOKED_BY_ADMIN;\n  case PASSWORD_CHANGE;\n}\n",
+      "dependencies": []
+    }
+  ]
+}

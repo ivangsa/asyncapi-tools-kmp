@@ -1,0 +1,41 @@
+{
+  "case": "examples/java-create-const-for-discriminator-properties.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "Pet",
+      "result": "/**\n * Pet represents a union of types: Fish, Bird, FlyingFish\n */\npublic interface Pet {\n  String getPetType();\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Owner",
+      "result": "public class Owner {\n  private String name;\n  private Pet[] pets;\n  private Map<String, Object> additionalProperties;\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public Pet[] getPets() { return this.pets; }\n  public void setPets(Pet[] pets) { this.pets = pets; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Fish",
+      "result": "public class Fish implements Pet {\n  private final String petType = \"Fish\";\n  private Map<String, Object> additionalProperties;\n\n  public String getPetType() { return this.petType; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Bird",
+      "result": "public class Bird implements Pet {\n  private final String petType = \"Bird\";\n  private String breed;\n  private Map<String, Object> additionalProperties;\n\n  public String getPetType() { return this.petType; }\n\n  public String getBreed() { return this.breed; }\n  public void setBreed(String breed) { this.breed = breed; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "FlyingFish",
+      "result": "public class FlyingFish implements Pet, Fish {\n  private final String petType = \"FlyingFish\";\n  private Boolean hasWings;\n  private Map<String, Object> additionalProperties;\n\n  public String getPetType() { return this.petType; }\n\n  public Boolean getHasWings() { return this.hasWings; }\n  public void setHasWings(Boolean hasWings) { this.hasWings = hasWings; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

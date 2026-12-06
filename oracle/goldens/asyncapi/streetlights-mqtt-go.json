@@ -1,0 +1,26 @@
+{
+  "case": "asyncapi/streetlights-mqtt-go.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q6+Q7+Q8",
+  "models": [
+    {
+      "modelName": "AnonymousSchema_4",
+      "result": "type AnonymousSchema_4 struct {\n  Lumens int\n  SentAt string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_10",
+      "result": "type AnonymousSchema_10 struct {\n  Command *AnonymousSchema_11\n  SentAt string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_11",
+      "result": "type AnonymousSchema_11 uint\n\nconst (\n  AnonymousSchema_11On AnonymousSchema_11 = iota\n  AnonymousSchema_11Off\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_11) Value() any {\n\tif op >= AnonymousSchema_11(len(AnonymousSchema_11Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_11Values[op]\n}\n\nvar AnonymousSchema_11Values = []any{\"on\",\"off\"}\nvar ValuesToAnonymousSchema_11 = map[any]AnonymousSchema_11{\n  AnonymousSchema_11Values[AnonymousSchema_11On]: AnonymousSchema_11On,\n  AnonymousSchema_11Values[AnonymousSchema_11Off]: AnonymousSchema_11Off,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_17",
+      "result": "type AnonymousSchema_17 struct {\n  Percentage int\n  SentAt string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    }
+  ]
+}
