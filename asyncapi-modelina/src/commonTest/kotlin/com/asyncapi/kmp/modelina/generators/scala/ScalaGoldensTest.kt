@@ -198,7 +198,7 @@ class ScalaGoldensTest {
     }
 
     /** Built-in presets by upstream export name. */
-    private val portedPresets = emptySet<String>()
+    private val portedPresets = setOf("SCALA_DESCRIPTION_PRESET")
 
     private fun unportedPreset(case: JsonObject): String? = case["presets"]?.jsonArray
         ?.map { it.jsonObject["name"]!!.jsonPrimitive.content }
@@ -206,7 +206,14 @@ class ScalaGoldensTest {
 
     private fun preset(json: JsonObject): ScalaPreset {
         val name = json["name"]!!.jsonPrimitive.content
-        fail("unsupported preset $name")
+        val options = json["options"]?.jsonObject ?: JsonObject(emptyMap())
+        return when (name) {
+            "SCALA_DESCRIPTION_PRESET" -> {
+                if (options.isNotEmpty()) fail("unsupported $name options")
+                scalaDescriptionPreset()
+            }
+            else -> fail("unsupported preset $name")
+        }
     }
 
     private fun <E> enumValue(value: JsonElement, vararg values: Pair<String, E>): E {

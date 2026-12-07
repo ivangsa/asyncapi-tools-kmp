@@ -150,7 +150,7 @@ See `porting/core-design.md` §9. Sequential; each = one commit, green build.
 | M5.023 | `generators/rust/presets/CommonPreset.ts` | 168 | `test/generators/rust/presets/CommonPreset.spec.ts` | `CommonPreset.spec.ts.snap` | M5.022 | todo |
 | M5.024 | `generators/scala/Constants.ts` | 51 | `test/generators/scala/Constants.spec.ts` | - | - | done |
 | M5.025 | `generators/scala/ScalaConstrainer.ts`<br>`generators/scala/ScalaDependencyManager.ts`<br>`generators/scala/ScalaGenerator.ts`<br>`generators/scala/ScalaPreset.ts`<br>`generators/scala/ScalaRenderer.ts`<br>`generators/scala/constrainer/ConstantConstrainer.ts`<br>`generators/scala/constrainer/EnumConstrainer.ts`<br>`generators/scala/constrainer/ModelNameConstrainer.ts`<br>`generators/scala/constrainer/PropertyKeyConstrainer.ts`<br>`generators/scala/renderers/ClassRenderer.ts`<br>`generators/scala/renderers/EnumRenderer.ts` | 951 | `test/generators/scala/ScalaConstrainer.spec.ts`<br>`test/generators/scala/ScalaGenerator.spec.ts`<br>`test/generators/scala/ScalaRenderer.spec.ts` | `ScalaGenerator.spec.ts.snap` | M5.024 | done |
-| M5.026 | `generators/scala/presets/DescriptionPreset.ts` | 64 | `test/generators/scala/presets/DescriptionPreset.spec.ts` | `DescriptionPreset.spec.ts.snap` | M5.025 | todo |
+| M5.026 | `generators/scala/presets/DescriptionPreset.ts` | 64 | `test/generators/scala/presets/DescriptionPreset.spec.ts` | `DescriptionPreset.spec.ts.snap` | M5.025 | done |
 
 ## Phase 6: file output (expect/actual)
 
