@@ -26,7 +26,8 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - 2026-12-06: second 5-hour limit hit; resumed.
 - Merge of m3v needed manual conflict resolution + a missing import fix (f1a84bb).
 - Phase 3 AsyncAPI done: AsyncApiInputProcessor on parser map contract; asyncapi TS goldens 23/23 + examples 4/4; TS runner 101 pass. Q30–Q33 fixed (Q33 patches parser-js in oracle node_modules). OQ7 closed (parity of order/naming confirmed). **Phase 3 complete.**
-- Phase 4 Kotlin done (45/45 kotlin goldens incl. 23 asyncapi; Q80 fixed, Q81 logged). C# (wt/m4c), Java (wt/m4j) in progress; phase 5 Go started early (wt/m5go).
+- Phase 4 Kotlin done (45/45 kotlin goldens incl. 23 asyncapi; Q80 fixed, Q81 logged). C# done (52/52 csharp goldens; Q60 fixed, Q61; Q3 fixed expectation in Newtonsoft snapshots). Java (wt/m4j) in progress. Phase 5: Go (wt/m5go), Python (wt/m5py), Rust (wt/m5rs) in progress.
+- 2026-12-06/07: third 5-hour limit hit; resumed.
 
 ## For the final report
 - Swagger path-level `parameters` ignored, as upstream (not logged as quirk) — candidate fix.
