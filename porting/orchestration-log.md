@@ -47,3 +47,4 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - Q3 fix changes JS MarshallingPreset / C# Newtonsoft snapshots (fixed expectation when ported).
 - 18 interpreter discriminator/nullable/const specs deferred to M3.001–003.
 - Java done (M4.006–012): 110/110 java goldens (72 java incl. 54 spec-* converted to 3.0, 15 examples, 23 asyncapi). Q70–Q73 fixed. **Phase 4 complete.** Rust (43), Scala (41), Python (47), Go (43) done earlier.
+- Dart done (M5.003–005). Upstream renders Dart enum items as values (`enum States { "Texas" }`), which is invalid Dart. Kept for parity; a fix needs a new output design (owner decision).
