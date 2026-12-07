@@ -48,3 +48,5 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - 18 interpreter discriminator/nullable/const specs deferred to M3.001–003.
 - Java done (M4.006–012): 110/110 java goldens (72 java incl. 54 spec-* converted to 3.0, 15 examples, 23 asyncapi). Q70–Q73 fixed. **Phase 4 complete.** Rust (43), Scala (41), Python (47), Go (43) done earlier.
 - Dart done (M5.003–005). Upstream renders Dart enum items as values (`enum States { "Texas" }`), which is invalid Dart. Kept for parity; a fix needs a new output design (owner decision).
+- JS done (M5.011–013): Q140 fixed; Q141 kept (additionalProperties marshalled as nested key; fixing changes JSON format).
+- C++ done (M5.001–002): Q160/Q161 fixed; Q162 kept (enum `key = value` branch dead). Core: renamed property key can collide with another property's formatted name and overwrite it (e.g. `enum` vs `reservedEnum`) — same family as reserved_type collision.
