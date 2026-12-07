@@ -4,9 +4,10 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedReferenceModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedUnionModel
 import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
+import kotlin.jvm.JvmOverloads
 
 /** Upstream: src/generators/java/JavaDependencyManager.ts */
-public class JavaDependencyManager(
+public class JavaDependencyManager @JvmOverloads constructor(
     public val options: JavaOptions,
     dependencies: MutableList<String> = mutableListOf(),
 ) : AbstractDependencyManager(dependencies) {

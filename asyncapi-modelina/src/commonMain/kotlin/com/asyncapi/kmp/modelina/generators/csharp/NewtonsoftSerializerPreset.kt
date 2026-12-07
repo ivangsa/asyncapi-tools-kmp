@@ -1,9 +1,15 @@
+@file:JvmName("CSharpPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.csharp
 
 import com.asyncapi.kmp.modelina.jscompat.pascalCase
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedDictionaryModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.render.PresetHook
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/csharp/presets/NewtonsoftSerializerPreset.ts (`CSHARP_NEWTONSOFT_SERIALIZER_PRESET` +
 // options -> factory, D21). Upstream types the preset options as `CSharpOptions` but reads only `enforceRequired`.
@@ -11,7 +17,7 @@ import com.asyncapi.kmp.modelina.render.PresetHook
 /**
  * @property enforceRequired deserialization throws `JsonSerializationException` when a required property is missing
  */
-public data class CSharpNewtonsoftSerializerPresetOptions(
+public data class CSharpNewtonsoftSerializerPresetOptions @JvmOverloads constructor(
     val enforceRequired: Boolean = false,
 )
 
@@ -113,6 +119,7 @@ private fun renderDeserialize(model: ConstrainedObjectModel, options: CSharpNewt
 }
 
 /** Preset which adds Newtonsoft/JSON.net converters for serializing and deserializing the data models. */
+@JvmOverloads
 public fun csharpNewtonsoftSerializerPreset(
     options: CSharpNewtonsoftSerializerPresetOptions = CSharpNewtonsoftSerializerPresetOptions(),
 ): CSharpPreset = CSharpPreset(

@@ -1,3 +1,6 @@
+@file:JvmName("PythonConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.python
 
 import com.asyncapi.kmp.modelina.constrain.PropertyKeyConstraint
@@ -9,12 +12,15 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.metamodel.ObjectModel
 import com.asyncapi.kmp.modelina.util.FormatHelpers
 import com.asyncapi.kmp.modelina.util.ReplaceSpecialCharactersOptions
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/python/constrainer/PropertyKeyConstrainer.ts (`PropertyKeyConstraintOptions` +
 // `DefaultPropertyKeyConstraints` -> data class with defaults).
 
 /** Steps of the Python property key constraint. */
-public data class PythonPropertyKeyConstraints(
+public data class PythonPropertyKeyConstraints @JvmOverloads constructor(
     //Exclude ` ` and `-` because they gets formatted by NAMING_FORMATTER
     //Exclude '_' because they are allowed
     val noSpecialChar: (String) -> String = {
@@ -31,6 +37,7 @@ public data class PythonPropertyKeyConstraints(
 )
 
 /** Python property key constraint built from [constraints]. Upstream: `defaultPropertyKeyConstraints`. */
+@JvmOverloads
 public fun pythonPropertyKeyConstraint(
     constraints: PythonPropertyKeyConstraints = PythonPropertyKeyConstraints(),
 ): PropertyKeyConstraint<PythonOptions> = { context ->

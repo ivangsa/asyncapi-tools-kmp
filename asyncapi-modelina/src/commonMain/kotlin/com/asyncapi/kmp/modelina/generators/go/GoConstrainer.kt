@@ -1,3 +1,6 @@
+@file:JvmName("GoConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.go
 
 import com.asyncapi.kmp.modelina.constrain.ConstantConstraint
@@ -5,6 +8,8 @@ import com.asyncapi.kmp.modelina.constrain.Constraints
 import com.asyncapi.kmp.modelina.constrain.TypeContext
 import com.asyncapi.kmp.modelina.constrain.TypeMapping
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/go/GoConstrainer.ts, src/generators/go/constrainer/ConstantConstrainer.ts
 

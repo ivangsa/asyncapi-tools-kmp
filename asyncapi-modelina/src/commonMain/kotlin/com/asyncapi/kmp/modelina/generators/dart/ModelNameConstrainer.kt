@@ -1,3 +1,6 @@
+@file:JvmName("DartConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.dart
 
 import com.asyncapi.kmp.modelina.constrain.ModelNameConstraint
@@ -6,12 +9,15 @@ import com.asyncapi.kmp.modelina.constrain.noNumberStartChar as constrainNoNumbe
 import com.asyncapi.kmp.modelina.constrain.noReservedKeywords as constrainNoReservedKeywords
 import com.asyncapi.kmp.modelina.util.FormatHelpers
 import com.asyncapi.kmp.modelina.util.ReplaceSpecialCharactersOptions
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/dart/constrainer/ModelNameConstrainer.ts (`ModelNameConstraints` +
 // `DefaultModelNameConstraints` -> data class with defaults; partial override = named args).
 
 /** Steps of the Dart model name constraint (reserved keywords checked before the formatter). */
-public data class DartModelNameConstraints(
+public data class DartModelNameConstraints @JvmOverloads constructor(
     val noSpecialChar: (String) -> String = {
         FormatHelpers.replaceSpecialCharacters(it, ReplaceSpecialCharactersOptions(exclude = emptyList(), separator = "_"))
     },
@@ -22,6 +28,7 @@ public data class DartModelNameConstraints(
 )
 
 /** Dart model name constraint built from [constraints]. Upstream: `defaultModelNameConstraints`. */
+@JvmOverloads
 public fun dartModelNameConstraint(
     constraints: DartModelNameConstraints = DartModelNameConstraints(),
 ): ModelNameConstraint<DartOptions> = { context ->

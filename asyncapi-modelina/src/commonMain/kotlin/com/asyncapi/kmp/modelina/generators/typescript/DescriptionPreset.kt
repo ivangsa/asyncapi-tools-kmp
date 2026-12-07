@@ -1,8 +1,13 @@
+@file:JvmName("TypeScriptPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.typescript
 
 import com.asyncapi.kmp.modelina.jscompat.jsToString
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
 import com.asyncapi.kmp.modelina.render.PresetHook
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/typescript/presets/DescriptionPreset.ts (`TS_DESCRIPTION_PRESET` -> factory).
 

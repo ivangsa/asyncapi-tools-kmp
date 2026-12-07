@@ -4,8 +4,9 @@ import io.zenwave360.jsonrefparser.JsonPointer
 import io.zenwave360.jsonrefparser.model.ParsedDocument
 import io.zenwave360.jsonrefparser.model.RefParserOptions
 import io.zenwave360.jsonrefparser.model.SourceLocation
+import kotlin.jvm.JvmOverloads
 
-data class AsyncApiParserOptions(
+data class AsyncApiParserOptions @JvmOverloads constructor(
     val refParserOptions: RefParserOptions = RefParserOptions(),
     val invalidTraitHandling: InvalidTraitHandling = InvalidTraitHandling.FAIL,
 )
@@ -15,7 +16,7 @@ enum class InvalidTraitHandling {
     COLLECT_AND_SKIP,
 }
 
-data class AsyncApiVersion(
+data class AsyncApiVersion @JvmOverloads constructor(
     val raw: String,
     val major: Int,
     val minor: Int,
@@ -31,7 +32,7 @@ data class AsyncApiVersion(
 
 enum class AsyncApiDiagnosticSeverity { ERROR, WARNING }
 
-data class AsyncApiDiagnostic(
+data class AsyncApiDiagnostic @JvmOverloads constructor(
     val code: String,
     val severity: AsyncApiDiagnosticSeverity,
     val message: String,
@@ -49,7 +50,7 @@ enum class AsyncApiDeclarationKind {
     MESSAGE,
 }
 
-data class AsyncApiEntry(
+data class AsyncApiEntry @JvmOverloads constructor(
     val id: String?,
     val kind: AsyncApiDeclarationKind,
     val pointer: String,
@@ -60,7 +61,7 @@ data class AsyncApiEntry(
     val action: String? = null,
 )
 
-data class AsyncApiDocument(
+data class AsyncApiDocument @JvmOverloads constructor(
     val version: AsyncApiVersion,
     val source: ParsedDocument,
     val effective: ParsedDocument,

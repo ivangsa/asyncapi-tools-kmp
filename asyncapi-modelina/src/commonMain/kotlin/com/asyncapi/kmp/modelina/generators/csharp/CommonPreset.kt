@@ -1,8 +1,14 @@
+@file:JvmName("CSharpPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.csharp
 
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.render.PresetHook
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/csharp/presets/CommonPreset.ts (`CSHARP_COMMON_PRESET` + options -> factory, D21).
 
@@ -10,7 +16,7 @@ import com.asyncapi.kmp.modelina.util.FormatHelpers
  * @property equal add `Equals(object)` to classes
  * @property hash add `GetHashCode()` to classes (adds `using System;`)
  */
-public data class CSharpCommonPresetOptions(
+public data class CSharpCommonPresetOptions @JvmOverloads constructor(
     val equal: Boolean = true,
     val hash: Boolean = true,
 )
@@ -35,6 +41,7 @@ private fun renderHashCode(renderer: CSharpClassRenderer, model: ConstrainedObje
 }
 
 /** Preset which adds `Equals`, `GetHashCode` functions to classes. */
+@JvmOverloads
 public fun csharpCommonPreset(options: CSharpCommonPresetOptions = CSharpCommonPresetOptions()): CSharpPreset = CSharpPreset(
     classPreset = CSharpClassPreset(
         additionalContent = PresetHook { args ->

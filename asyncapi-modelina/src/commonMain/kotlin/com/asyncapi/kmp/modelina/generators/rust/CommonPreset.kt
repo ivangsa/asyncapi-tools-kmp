@@ -1,3 +1,6 @@
+@file:JvmName("RustPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.rust
 
 import com.asyncapi.kmp.modelina.jscompat.jsToString
@@ -9,6 +12,9 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedReferenceModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedUnionModel
 import com.asyncapi.kmp.modelina.render.PresetHook
 import com.asyncapi.kmp.modelina.util.ModelLogger
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/rust/presets/CommonPreset.ts (`RUST_COMMON_PRESET` + options -> factory, D21).
 
@@ -18,7 +24,7 @@ import com.asyncapi.kmp.modelina.util.ModelLogger
  * @property implementDefault add `impl Default` to enums (the schema `default` value, else the first value)
  * @property implementNew add a `new` constructor to structs and tuples
  */
-public data class RustCommonPresetOptions(
+public data class RustCommonPresetOptions @JvmOverloads constructor(
     val implementDefault: Boolean = true,
     val implementNew: Boolean = true,
 )
@@ -77,6 +83,7 @@ private fun renderImplementNew(renderer: RustStructRenderer, model: ConstrainedO
 }
 
 /** Preset which adds `impl Default` to enums and `new` constructors to structs and tuples. Upstream: `RUST_COMMON_PRESET`. */
+@JvmOverloads
 public fun rustCommonPreset(options: RustCommonPresetOptions = RustCommonPresetOptions()): RustPreset = RustPreset(
     enumPreset = RustEnumPreset(
         additionalContent = PresetHook { args ->

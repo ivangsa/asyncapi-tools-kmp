@@ -19,6 +19,7 @@ import com.asyncapi.kmp.modelina.metamodel.OutputModel
 import com.asyncapi.kmp.modelina.metamodel.RenderOutput
 import com.asyncapi.kmp.modelina.split.SplitOptions
 import com.asyncapi.kmp.modelina.split.split
+import kotlin.jvm.JvmOverloads
 
 /**
  * All the constrained models that do not depend on others to determine the type.
@@ -34,7 +35,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * Upstream: src/generators/typescript/TypeScriptGenerator.ts. `getOptions`/`mergePartialAndDefault` -> data class
  * defaults; the per-call dependency manager is an explicit parameter (D21).
  */
-public class TypeScriptGenerator(
+public class TypeScriptGenerator @JvmOverloads constructor(
     options: TypeScriptOptions = TypeScriptOptions(),
     inputProcessor: InputProcessor = InputProcessor(),
 ) : AbstractGenerator<TypeScriptOptions, TypeScriptPreset, TypeScriptDependencyManager, TypeScriptCompleteModelOptions>(

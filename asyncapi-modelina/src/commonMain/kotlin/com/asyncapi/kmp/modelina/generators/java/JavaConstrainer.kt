@@ -1,3 +1,6 @@
+@file:JvmName("JavaConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.java
 
 import com.asyncapi.kmp.modelina.constrain.Constraints
@@ -8,6 +11,8 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectPropertyModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedReferenceModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedUnionModel
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/java/JavaConstrainer.ts
 

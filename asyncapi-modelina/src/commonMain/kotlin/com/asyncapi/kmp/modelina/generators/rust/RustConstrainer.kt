@@ -1,3 +1,6 @@
+@file:JvmName("RustConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.rust
 
 import com.asyncapi.kmp.modelina.constrain.ConstantConstraint
@@ -14,6 +17,8 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedReferenceModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedStringModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedTupleModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedUnionModel
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/rust/RustConstrainer.ts, src/generators/rust/constrainer/ConstantConstrainer.ts.
 // `derive*`/`all*` (which Rust traits a model can derive): one `when` per trait over the contents ([allContents]).

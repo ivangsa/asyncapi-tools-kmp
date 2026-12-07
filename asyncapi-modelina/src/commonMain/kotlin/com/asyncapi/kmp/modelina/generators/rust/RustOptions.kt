@@ -6,6 +6,7 @@ import com.asyncapi.kmp.modelina.generators.CommonGeneratorOptions
 import com.asyncapi.kmp.modelina.generators.Indentation
 import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import com.asyncapi.kmp.modelina.util.ModelLogger
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/rust/RustGenerator.ts (`RustOptions`, `RustPackageFeatures`, `RustPackageOptions`,
 // `RustRenderCompleteModelOptions`, `defaultRustRenderCompleteModelOptions`, `RustGenerator.defaultOptions`).
@@ -14,7 +15,7 @@ public typealias RustTypeMapping = TypeMapping<RustOptions, RustDependencyManage
 public typealias RustConstraints = Constraints<RustOptions>
 
 /** Rust generator options; indentation defaults to 4 spaces. */
-public data class RustOptions(
+public data class RustOptions @JvmOverloads constructor(
     override val indentation: Indentation = Indentation(size = 4),
     override val presets: List<RustPreset> = emptyList(),
     override val processorOptions: ProcessorOptions = ProcessorOptions(),
@@ -33,7 +34,7 @@ public enum class RustPackageFeatures { JSON }
  *
  * @property packageFeatures not rendered upstream (the manifest always declares the `json` feature)
  */
-public data class RustPackageOptions(
+public data class RustPackageOptions @JvmOverloads constructor(
     val packageName: String = "asyncapi-rs-models",
     val packageVersion: String = "0.0.0",
     val authors: List<String> = listOf("AsyncAPI Rust Champions"),
@@ -51,7 +52,7 @@ public data class RustPackageOptions(
  *
  * @property supportFiles whether a crate gets `Cargo.toml` and `src/lib.rs` (read by the file generator)
  */
-public data class RustCompleteModelOptions(
+public data class RustCompleteModelOptions @JvmOverloads constructor(
     val supportFiles: Boolean = true,
     val packageOptions: RustPackageOptions = RustPackageOptions(),
 )

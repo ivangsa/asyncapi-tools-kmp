@@ -2,7 +2,7 @@
 
 - **OQ1 (D5):** Modelina owns JSON Schema `$ref` resolution to keep upstream naming. Revisit after parity: drive naming from JSRP `resolvedRefs` so Modelina only consumes resolved maps?
 - **OQ2 (D5):** `$ref` + sibling keys precedence. Verified (M1.018): @apidevtools `$Ref.dereference` (checked v14.2.1 source; Modelina pins 11.7.3) = siblings first, siblings win; json-schema-ref-parser-kmp 0.9.24 `mergeSiblings` = siblings first, target wins. Same key order, different value on overlapping keys (e.g. `description` next to `$ref`). Proposal: JSRP option for sibling precedence; add an oracle case once a JSON Schema generator exists.
-- **OQ3 (D7):** native boundary (phase 7): C ABI surface, JSON in/out schema, built-in preset registry, .NET/Python wrapper ownership.
+- **OQ3 (D7, deferred by D23):** native boundary (phase 7): C ABI surface, JSON in/out schema, built-in preset registry, .NET/Python wrapper ownership.
 - **OQ5:** following upstream after the port: re-pin cadence, how to diff upstream releases into port tasks.
 - ~~**OQ7:**~~ upstream AsyncAPI processor walks v3 docs through parser-js v2-API downgrade (`ConvertDocumentParserAPIVersion`); confirm model order/naming parity on the corpus early in phase 3. **Closed (M3.004):** the downgrade only applies to parser-js *document* input; raw/text/file input (all oracle cases) is parsed with multi-parser `NewParser(3)` = parser-js 3.6.0 and walked with its v3 API. KMP input is the map (= raw path), so the port walks like parser-js v3 models (`channels()` → `channel.operations()` by `x-parser-unique-object-id` → reply messages / reply channel messages → operation messages; no channels → `allMessages()`); corpus order/naming identical (asyncapi TS goldens pass).
 

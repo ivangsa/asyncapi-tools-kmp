@@ -1,3 +1,6 @@
+@file:JvmName("RustPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.rust
 
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumModel
@@ -12,6 +15,9 @@ import com.asyncapi.kmp.modelina.metamodel.InputMetaModel
 import com.asyncapi.kmp.modelina.render.CommonPreset
 import com.asyncapi.kmp.modelina.render.PresetArgs
 import com.asyncapi.kmp.modelina.render.PresetHook
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/rust/RustPreset.ts. Hook groups = data classes with `null` defaults (D20); groups are
 // named `structPreset`, ... (`package` is a Kotlin keyword). Hook args: `StructFieldArgs`, `TupleFieldArgs`,
@@ -64,7 +70,7 @@ public class RustPackagePresetArgs(
 ) : PresetArgs<RustPackageRenderer, ConstrainedMetaModel>(model, inputModel, renderer, content)
 
 /** Hooks of `struct` rendering (object models). */
-public data class RustStructPreset(
+public data class RustStructPreset @JvmOverloads constructor(
     override val self: PresetHook<PresetArgs<RustStructRenderer, ConstrainedObjectModel>>? = null,
     override val additionalContent: PresetHook<PresetArgs<RustStructRenderer, ConstrainedObjectModel>>? = null,
     val field: PresetHook<RustStructFieldPresetArgs>? = null,
@@ -73,7 +79,7 @@ public data class RustStructPreset(
 ) : CommonPreset<RustStructRenderer, ConstrainedObjectModel>
 
 /** Hooks of tuple `struct` rendering. */
-public data class RustTuplePreset(
+public data class RustTuplePreset @JvmOverloads constructor(
     override val self: PresetHook<PresetArgs<RustTupleRenderer, ConstrainedTupleModel>>? = null,
     override val additionalContent: PresetHook<PresetArgs<RustTupleRenderer, ConstrainedTupleModel>>? = null,
     val field: PresetHook<RustTupleFieldPresetArgs>? = null,
@@ -81,7 +87,7 @@ public data class RustTuplePreset(
 ) : CommonPreset<RustTupleRenderer, ConstrainedTupleModel>
 
 /** Hooks of `enum` rendering (enum models). */
-public data class RustEnumPreset(
+public data class RustEnumPreset @JvmOverloads constructor(
     override val self: PresetHook<PresetArgs<RustEnumRenderer, ConstrainedEnumModel>>? = null,
     override val additionalContent: PresetHook<PresetArgs<RustEnumRenderer, ConstrainedEnumModel>>? = null,
     val item: PresetHook<RustEnumItemPresetArgs>? = null,
@@ -90,7 +96,7 @@ public data class RustEnumPreset(
 ) : CommonPreset<RustEnumRenderer, ConstrainedEnumModel>
 
 /** Hooks of union `enum` rendering. */
-public data class RustUnionPreset(
+public data class RustUnionPreset @JvmOverloads constructor(
     override val self: PresetHook<PresetArgs<RustUnionRenderer, ConstrainedUnionModel>>? = null,
     override val additionalContent: PresetHook<PresetArgs<RustUnionRenderer, ConstrainedUnionModel>>? = null,
     val item: PresetHook<RustUnionItemPresetArgs>? = null,
@@ -99,7 +105,7 @@ public data class RustUnionPreset(
 ) : CommonPreset<RustUnionRenderer, ConstrainedUnionModel>
 
 /** Hooks of the crate support files (`Cargo.toml` = [manifest], `src/lib.rs` = [lib]). */
-public data class RustPackagePreset(
+public data class RustPackagePreset @JvmOverloads constructor(
     override val self: PresetHook<PresetArgs<RustPackageRenderer, ConstrainedMetaModel>>? = null,
     override val additionalContent: PresetHook<PresetArgs<RustPackageRenderer, ConstrainedMetaModel>>? = null,
     val manifest: PresetHook<RustPackagePresetArgs>? = null,
@@ -107,7 +113,7 @@ public data class RustPackagePreset(
 ) : CommonPreset<RustPackageRenderer, ConstrainedMetaModel>
 
 /** A Rust preset: hooks per renderer; `null` groups are skipped. */
-public data class RustPreset(
+public data class RustPreset @JvmOverloads constructor(
     val structPreset: RustStructPreset? = null,
     val enumPreset: RustEnumPreset? = null,
     val tuplePreset: RustTuplePreset? = null,

@@ -6,6 +6,7 @@ import com.asyncapi.kmp.modelina.generators.CommonGeneratorOptions
 import com.asyncapi.kmp.modelina.generators.Indentation
 import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import com.asyncapi.kmp.modelina.util.ModelLogger
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/typescript/TypeScriptGenerator.ts (`TypeScriptOptions`, `TypeScriptRenderCompleteModelOptions`,
 // `TypeScriptGenerator.defaultOptions`). String unions -> enums (D20). Unused `renderTypes` option dropped.
@@ -34,7 +35,7 @@ public typealias TypeScriptConstraints = Constraints<TypeScriptOptions>
  * @property useJavascriptReservedKeywords also avoid JS reserved keywords, so the output can be transpiled to JS
  * @property rawPropertyNames interfaces use the raw (quoted) property names instead of constrained ones
  */
-public data class TypeScriptOptions(
+public data class TypeScriptOptions @JvmOverloads constructor(
     override val indentation: Indentation = Indentation(),
     override val presets: List<TypeScriptPreset> = emptyList(),
     override val processorOptions: ProcessorOptions = ProcessorOptions(),
@@ -52,6 +53,6 @@ public data class TypeScriptOptions(
 ) : CommonGeneratorOptions<TypeScriptPreset, TypeScriptDependencyManager>
 
 /** Options of [TypeScriptGenerator.generateCompleteModels]. Upstream: `TypeScriptRenderCompleteModelOptions`. */
-public data class TypeScriptCompleteModelOptions(
+public data class TypeScriptCompleteModelOptions @JvmOverloads constructor(
     val exportType: TsExportType = TsExportType.DEFAULT,
 )

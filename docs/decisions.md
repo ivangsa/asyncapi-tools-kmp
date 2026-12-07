@@ -53,6 +53,7 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Decision:**
   - Kotlin common: typed port of upstream API. Options = `data class` with defaults; presets = interfaces with optional `fun interface` hooks (same hooks/args/chaining as upstream `models/Preset.ts`, `AbstractRenderer.runPreset`); output `List<OutputModel>`.
   - Java: same API + `@JvmOverloads`/builders; hooks as lambdas.
+    Applied (M6.015): `@JvmOverloads` on public ctors/functions with defaults; top-level factories in `<Lang>Presets`/`<Lang>Constrainers` facades (`@file:JvmName` + `@JvmMultifileClass`); `@JvmStatic`/`@JvmField` on companions/objects. These `kotlin.jvm` annotations are optional expectations, allowed in commonMain (no-op on JS). Blocking `*ResolvingRefsBlocking` extensions in jvmMain (`ModelinaBlocking`, stdlib `startCoroutine`, no kotlinx-coroutines). No builders: data classes + `@JvmOverloads` suffice.
   - JS: hand-written facade in `jsMain` accepting/returning plain JS objects shaped like upstream `@asyncapi/modelina` options/presets/outputs (near drop-in). Internal classes not `@JsExport`ed.
   - Native (later): data-driven only. JSON in (options + built-in preset names + preset options), JSON out. No custom callbacks across the C ABI.
 - **Alternatives:** data-driven hooks everywhere; `@JsExport` the Kotlin API directly.
@@ -129,3 +130,7 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Decision:** one flag `ProcessorOptions.avro` (default `false`) covers both Avro paths (D3/D4). `AvroSchemaInputProcessor` is in `InputProcessor.defaultProcessors()`; without the flag it rejects `.avsc`-shaped input (`IllegalArgumentException`) instead of letting it fall through to JSON Schema. The AsyncAPI processor skips payloads whose `schemaFormat` is Avro (internal `isAvroSchemaFormat`) unless the flag is set.
 - **Alternatives:** `AvroOptions(enabled)` data class; user-registered `AvroSchemaInputProcessor` (still needs a flag for AsyncAPI payloads).
 - **Why:** one obvious switch for both paths, set where all other input options live; no option class without options.
+
+## D23 — Native, .NET and Python out of first delivery (amends D6, D9; defers OQ3)
+- **Decision:** first delivery = JVM + Node only (parser, Modelina, CLI). Phase 7 (C ABI, .NET/Python wrappers) postponed until everything is delivered and tested; OQ3 deferred with it.
+- **Why:** owner decision; ship and validate the JVM/JS tooling first.

@@ -1,6 +1,7 @@
 package com.asyncapi.kmp.modelina.metamodel
 
 import com.asyncapi.kmp.modelina.util.ModelLogger
+import kotlin.jvm.JvmOverloads
 
 /**
  * Options for the input processors (closes OQ14).
@@ -13,7 +14,7 @@ import com.asyncapi.kmp.modelina.util.ModelLogger
  * Avro input is rejected and AsyncAPI Avro payloads are skipped.
  * @property logger receives processing messages (D21: no global logger)
  */
-public data class ProcessorOptions(
+public data class ProcessorOptions @JvmOverloads constructor(
     val jsonSchema: JsonSchemaOptions = JsonSchemaOptions(),
     val openapi: OpenApiOptions = OpenApiOptions(),
     val avro: Boolean = false,
@@ -36,7 +37,7 @@ public data class ProcessorOptions(
  * `{const: 'test'}`, reducing the number of enums being created.
  * @property propertyNameForAdditionalProperties property name used to represent `additionalProperties`
  */
-public data class JsonSchemaOptions(
+public data class JsonSchemaOptions @JvmOverloads constructor(
     val allowInheritance: Boolean = false,
     val ignoreAdditionalProperties: Boolean = false,
     val ignoreAdditionalItems: Boolean = false,
@@ -51,6 +52,6 @@ public data class JsonSchemaOptions(
  *
  * @property includeComponentSchemas also generate models for all `components.schemas`
  */
-public data class OpenApiOptions(
+public data class OpenApiOptions @JvmOverloads constructor(
     val includeComponentSchemas: Boolean = false,
 )

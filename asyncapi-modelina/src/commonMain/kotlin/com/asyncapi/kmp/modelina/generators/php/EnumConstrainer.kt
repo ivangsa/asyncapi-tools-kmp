@@ -1,3 +1,6 @@
+@file:JvmName("PhpConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.php
 
 import com.asyncapi.kmp.modelina.constrain.EnumKeyConstraint
@@ -11,12 +14,15 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumModel
 import com.asyncapi.kmp.modelina.metamodel.EnumModel
 import com.asyncapi.kmp.modelina.util.FormatHelpers
 import com.asyncapi.kmp.modelina.util.ReplaceSpecialCharactersOptions
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/php/constrainer/EnumConstrainer.ts (`ModelEnumKeyConstraints` +
 // `DefaultEnumKeyConstraints` -> data class with defaults).
 
 /** Steps of the PHP enum key constraint. */
-public data class PhpEnumKeyConstraints(
+public data class PhpEnumKeyConstraints @JvmOverloads constructor(
     //Exclude ` ` because it gets formatted by NAMING_FORMATTER
     //Exclude '_' because they are allowed as enum keys
     val noSpecialChar: (String) -> String = {
@@ -33,6 +39,7 @@ public data class PhpEnumKeyConstraints(
 )
 
 /** PHP enum key constraint built from [constraints]. Upstream: `defaultEnumKeyConstraints`. */
+@JvmOverloads
 public fun phpEnumKeyConstraint(
     constraints: PhpEnumKeyConstraints = PhpEnumKeyConstraints(),
 ): EnumKeyConstraint<PhpOptions> = { context ->

@@ -14,6 +14,23 @@ Rules:
 - `asyncapi-modelina` does not depend on `asyncapi-parser`. Both share the resolved map-of-maps contract.
 - `asyncapi-cli` orchestrates parser + modelina.
 
+## Usage from Java
+
+Same API as Kotlin (D9): `@JvmOverloads` constructors and factories, hooks as lambdas. Preset/constraint factories live in `<Lang>Presets`/`<Lang>Constrainers`; the suspend `$ref` entry points have blocking variants in `ModelinaBlocking`. Parser: `JavaAsyncApiParser` ([asyncapi-parser](asyncapi-parser/README.md)).
+
+```java
+JavaOptions options = new JavaOptions(new Indentation(), List.of(
+    JavaPresets.javaCommonPreset(new JavaCommonPresetOptions()),
+    new JavaPreset(new JavaClassPreset(null, args -> args.getContent() + "\n// custom"))));
+JavaGenerator generator = new JavaGenerator(options);
+List<OutputModel> models = generator.generateCompleteModels(schema, new JavaCompleteModelOptions("com.example"));
+generator.generateToFiles(schema, "out", new JavaCompleteModelOptions("com.example"));
+// JSON Schema with $refs
+ModelinaBlocking.generateCompleteModelsResolvingRefsBlocking(generator, schema, new JavaCompleteModelOptions("com.example"));
+```
+
+`schema` is a map-contract value (`Map`/`List`/scalars), e.g. an AsyncAPI document: `JavaAsyncApiParser.fromText(yaml).dereference().applyTraits().convertSchemaFormats().assignParserIds().getDocument().getEffectiveRoot()`.
+
 ## Layout
 
 ```

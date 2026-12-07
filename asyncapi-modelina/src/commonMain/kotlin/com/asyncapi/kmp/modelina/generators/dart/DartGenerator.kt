@@ -15,6 +15,7 @@ import com.asyncapi.kmp.modelina.metamodel.OutputModel
 import com.asyncapi.kmp.modelina.metamodel.RenderOutput
 import com.asyncapi.kmp.modelina.split.SplitOptions
 import com.asyncapi.kmp.modelina.split.split
+import kotlin.jvm.JvmOverloads
 
 /**
  * All the constrained models that do not depend on others to determine the type (every kind but array and
@@ -31,7 +32,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * defaults; the per-call dependency manager is an explicit parameter (D21); `renderClass`/`renderEnum` folded into
  * [render]. File output: [generateToFiles] (upstream `DartFileGenerator`).
  */
-public class DartGenerator(
+public class DartGenerator @JvmOverloads constructor(
     options: DartOptions = DartOptions(),
     inputProcessor: InputProcessor = InputProcessor(),
 ) : AbstractGenerator<DartOptions, DartPreset, DartDependencyManager, DartCompleteModelOptions>(

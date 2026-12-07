@@ -2,9 +2,10 @@ package com.asyncapi.kmp.modelina.generators.javascript
 
 import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
 import com.asyncapi.kmp.modelina.render.renderJavaScriptDependency
+import kotlin.jvm.JvmOverloads
 
 /** Upstream: src/generators/javascript/JavaScriptDependencyManager.ts */
-public class JavaScriptDependencyManager(
+public class JavaScriptDependencyManager @JvmOverloads constructor(
     public val options: JavaScriptOptions,
     dependencies: MutableList<String> = mutableListOf(),
 ) : AbstractDependencyManager(dependencies) {

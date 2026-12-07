@@ -6,6 +6,7 @@ import com.asyncapi.kmp.modelina.metamodel.InputMetaModel
 import com.asyncapi.kmp.modelina.render.AbstractRenderer
 import com.asyncapi.kmp.modelina.render.CommonPreset
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmOverloads
 
 private const val BACKSLASH = '\\'
 
@@ -55,6 +56,7 @@ public abstract class JavaRenderer<R : JavaRenderer<R, P, M>, P : CommonPreset<R
      * `@Name`, `@Name(value)` or, for a map, `@Name(key=value, ...)` (entries with `null` values skipped; an entry with an
      * empty key renders its value only). Values render as JS `${'$'}{value}`.
      */
+    @JvmOverloads
     public fun renderAnnotation(annotationName: String, value: Any? = null): String {
         val name = "@${FormatHelpers.upperFirst(annotationName)}"
         val values = when (value) {

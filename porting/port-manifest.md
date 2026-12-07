@@ -170,10 +170,11 @@ See `porting/core-design.md` §9. Sequential; each = one commit, green build.
 | M6.012 | `generators/rust/RustFileGenerator.ts` | 82 | - | - | M6.001, M6.002 | done |
 | M6.013 | `generators/scala/ScalaFileGenerator.ts` | 44 | - | - | M6.001, M6.002 | done |
 | M6.014 | `generators/typescript/TypeScriptFileGenerator.ts` | 43 | - | - | M6.002 | done |
+| M6.015 | - (Java API, D9: `@JvmOverloads`, `<Lang>Presets`/`<Lang>Constrainers` facades, `ModelinaBlocking`) | - | - | - | M6.001..M6.014 | done |
 
 ## Phase 7: native
 
-TBD (OQ3).
+Deferred (D23): not in first delivery.
 
 ## Excluded src
 

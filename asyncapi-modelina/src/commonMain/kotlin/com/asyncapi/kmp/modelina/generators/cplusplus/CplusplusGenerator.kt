@@ -18,6 +18,7 @@ import com.asyncapi.kmp.modelina.metamodel.RenderOutput
 import com.asyncapi.kmp.modelina.split.SplitOptions
 import com.asyncapi.kmp.modelina.split.split
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmOverloads
 
 /** All the constrained models that do not depend on others to determine the type (all but tuple, array, union, dictionary). */
 private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
@@ -33,7 +34,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * `CplusplusRenderCompleteModelOptions` -> `Unit`. `renderClass`/`renderEnum` folded into [render].
  * File output: [generateToFiles] (upstream `CplusplusFileGenerator`).
  */
-public class CplusplusGenerator(
+public class CplusplusGenerator @JvmOverloads constructor(
     options: CplusplusOptions = CplusplusOptions(),
     inputProcessor: InputProcessor = InputProcessor(),
 ) : AbstractGenerator<CplusplusOptions, CplusplusPreset, CplusplusDependencyManager, Unit>("Cplusplus", options, inputProcessor) {

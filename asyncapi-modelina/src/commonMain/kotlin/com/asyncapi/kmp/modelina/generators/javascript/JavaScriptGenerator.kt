@@ -12,6 +12,7 @@ import com.asyncapi.kmp.modelina.metamodel.OutputModel
 import com.asyncapi.kmp.modelina.metamodel.RenderOutput
 import com.asyncapi.kmp.modelina.split.SplitOptions
 import com.asyncapi.kmp.modelina.split.split
+import kotlin.jvm.JvmOverloads
 
 /**
  * Generator for JavaScript: objects become `class`es; other root models are not rendered (warning, empty output).
@@ -20,7 +21,7 @@ import com.asyncapi.kmp.modelina.split.split
  * data class defaults; the per-call dependency manager is an explicit parameter (D21). All constrained model types
  * are safe (upstream `SAFE_MODEL_TYPES`: types are `""`). File output: [generateToFiles] (upstream `JavaScriptFileGenerator`).
  */
-public class JavaScriptGenerator(
+public class JavaScriptGenerator @JvmOverloads constructor(
     options: JavaScriptOptions = JavaScriptOptions(),
     inputProcessor: InputProcessor = InputProcessor(),
 ) : AbstractGenerator<JavaScriptOptions, JavaScriptPreset, JavaScriptDependencyManager, JavaScriptCompleteModelOptions>(

@@ -6,6 +6,7 @@ import com.asyncapi.kmp.modelina.generators.CommonGeneratorOptions
 import com.asyncapi.kmp.modelina.generators.Indentation
 import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import com.asyncapi.kmp.modelina.util.ModelLogger
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/php/PhpGenerator.ts (`PhpOptions`, `PhpRenderCompleteModelOptions`,
 // `PhpGenerator.defaultOptions`).
@@ -14,7 +15,7 @@ public typealias PhpTypeMapping = TypeMapping<PhpOptions, PhpDependencyManager>
 public typealias PhpConstraints = Constraints<PhpOptions>
 
 /** PHP generator options; indentation defaults to 2 spaces. */
-public data class PhpOptions(
+public data class PhpOptions @JvmOverloads constructor(
     override val indentation: Indentation = Indentation(),
     override val presets: List<PhpPreset> = emptyList(),
     override val processorOptions: ProcessorOptions = ProcessorOptions(),
@@ -31,7 +32,7 @@ public data class PhpOptions(
  * @property namespace namespace of the generated files; must not be a reserved PHP keyword
  * @property declareStrictTypes whether files start with `declare(strict_types=1);`
  */
-public data class PhpCompleteModelOptions(
+public data class PhpCompleteModelOptions @JvmOverloads constructor(
     val namespace: String = "Asyncapi",
     val declareStrictTypes: Boolean = true,
 )

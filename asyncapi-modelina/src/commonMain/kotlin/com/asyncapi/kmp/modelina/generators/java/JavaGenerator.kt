@@ -21,6 +21,7 @@ import com.asyncapi.kmp.modelina.metamodel.OutputModel
 import com.asyncapi.kmp.modelina.metamodel.RenderOutput
 import com.asyncapi.kmp.modelina.split.SplitOptions
 import com.asyncapi.kmp.modelina.split.split
+import kotlin.jvm.JvmOverloads
 
 /**
  * All the constrained models that do not depend on others to determine the type.
@@ -37,7 +38,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * Upstream: src/generators/java/JavaGenerator.ts. `getJavaOptions`/`mergePartialAndDefault` -> data class defaults;
  * the per-call dependency manager is an explicit parameter (D21). File output: [generateToFiles] (upstream `JavaFileGenerator`).
  */
-public class JavaGenerator(
+public class JavaGenerator @JvmOverloads constructor(
     options: JavaOptions = JavaOptions(),
     inputProcessor: InputProcessor = InputProcessor(),
 ) : AbstractGenerator<JavaOptions, JavaPreset, JavaDependencyManager, JavaCompleteModelOptions>("Java", options, inputProcessor) {

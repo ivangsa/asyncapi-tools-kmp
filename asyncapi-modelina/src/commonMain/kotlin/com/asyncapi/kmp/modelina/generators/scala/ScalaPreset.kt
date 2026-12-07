@@ -1,3 +1,6 @@
+@file:JvmName("ScalaPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.scala
 
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumModel
@@ -8,12 +11,15 @@ import com.asyncapi.kmp.modelina.render.EnumPreset
 import com.asyncapi.kmp.modelina.render.PresetArgs
 import com.asyncapi.kmp.modelina.render.PresetHook
 import com.asyncapi.kmp.modelina.render.PropertyPresetArgs
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/scala/ScalaPreset.ts. Hook groups = data classes with `null` defaults (D20);
 // `class` is a Kotlin keyword: groups are named `classPreset`, `enumPreset`.
 
 /** Hooks of `case class` rendering (the Scala renderer has no ctor/getter/setter hooks). */
-public data class ScalaClassPreset(
+public data class ScalaClassPreset @JvmOverloads constructor(
     override val self: PresetHook<PresetArgs<ScalaClassRenderer, ConstrainedObjectModel>>? = null,
     override val additionalContent: PresetHook<PresetArgs<ScalaClassRenderer, ConstrainedObjectModel>>? = null,
     val property: PresetHook<PropertyPresetArgs<ScalaClassRenderer>>? = null,
@@ -24,7 +30,7 @@ public data class ScalaClassPreset(
  *
  * @property fromValue content after the items (upstream: run by the renderer, no built-in preset sets it)
  */
-public data class ScalaEnumPreset(
+public data class ScalaEnumPreset @JvmOverloads constructor(
     override val self: PresetHook<PresetArgs<ScalaEnumRenderer, ConstrainedEnumModel>>? = null,
     override val additionalContent: PresetHook<PresetArgs<ScalaEnumRenderer, ConstrainedEnumModel>>? = null,
     override val item: PresetHook<EnumItemPresetArgs<ScalaEnumRenderer>>? = null,
@@ -32,7 +38,7 @@ public data class ScalaEnumPreset(
 ) : EnumPreset<ScalaEnumRenderer>
 
 /** A Scala preset: hooks per renderer; `null` groups are skipped. */
-public data class ScalaPreset(
+public data class ScalaPreset @JvmOverloads constructor(
     val classPreset: ScalaClassPreset? = null,
     val enumPreset: ScalaEnumPreset? = null,
 )

@@ -13,6 +13,7 @@ import com.asyncapi.kmp.modelina.metamodel.OutputModel
 import com.asyncapi.kmp.modelina.metamodel.RenderOutput
 import com.asyncapi.kmp.modelina.split.SplitOptions
 import com.asyncapi.kmp.modelina.split.split
+import kotlin.jvm.JvmOverloads
 
 /**
  * Generator for PHP: objects become `final class`es, enums `enum`s; other root models are not rendered (warning,
@@ -22,7 +23,7 @@ import com.asyncapi.kmp.modelina.split.split
  * per-call dependency manager is an explicit parameter (D21); `renderClass`/`renderEnum` folded into [render].
  * File output: [generateToFiles] (upstream `PhpFileGenerator`).
  */
-public class PhpGenerator(
+public class PhpGenerator @JvmOverloads constructor(
     options: PhpOptions = PhpOptions(),
     inputProcessor: InputProcessor = InputProcessor(),
 ) : AbstractGenerator<PhpOptions, PhpPreset, PhpDependencyManager, PhpCompleteModelOptions>(

@@ -21,6 +21,7 @@ import com.asyncapi.kmp.modelina.split.SplitOptions
 import com.asyncapi.kmp.modelina.split.split
 import com.asyncapi.kmp.modelina.util.FileWriter
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmOverloads
 
 /**
  * All the constrained models that do not depend on others to determine the type (every kind but array and
@@ -37,7 +38,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * Upstream: src/generators/rust/RustGenerator.ts. `getRustOptions`/`mergePartialAndDefault` -> data class defaults;
  * the per-call dependency manager is an explicit parameter (D21). File output: [generateToFiles] (upstream `RustFileGenerator`).
  */
-public class RustGenerator(
+public class RustGenerator @JvmOverloads constructor(
     options: RustOptions = RustOptions(),
     inputProcessor: InputProcessor = InputProcessor(),
 ) : AbstractGenerator<RustOptions, RustPreset, RustDependencyManager, RustCompleteModelOptions>(
@@ -119,6 +120,7 @@ public class RustGenerator(
      *
      * @param input see [generate]
      */
+    @JvmOverloads
     public fun generateCompleteSupport(
         input: Any?,
         completeOptions: RustCompleteModelOptions = RustCompleteModelOptions(),
@@ -144,6 +146,7 @@ public class RustGenerator(
      * @param input see [generate]
      * @return the written models, then the support files
      */
+    @JvmOverloads
     public fun generateToPackage(
         input: Any?,
         outputDirectory: String,

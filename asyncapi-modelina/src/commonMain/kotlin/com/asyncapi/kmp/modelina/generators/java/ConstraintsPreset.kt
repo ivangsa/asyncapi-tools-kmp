@@ -1,3 +1,6 @@
+@file:JvmName("JavaPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.java
 
 import com.asyncapi.kmp.modelina.jscompat.jsNumberToString
@@ -8,11 +11,14 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedReferenceModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedStringModel
 import com.asyncapi.kmp.modelina.render.PresetHook
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/java/presets/ConstraintsPreset.ts (`JAVA_CONSTRAINTS_PRESET` + options -> factory, D21).
 
 /** @property useJakarta import `jakarta.validation` instead of `javax.validation` */
-public data class JavaConstraintsPresetOptions(
+public data class JavaConstraintsPresetOptions @JvmOverloads constructor(
     val useJakarta: Boolean = false,
 )
 
@@ -21,6 +27,7 @@ public data class JavaConstraintsPresetOptions(
 private fun offset(value: Any?, delta: Int): String? = (value as? Number)?.let { jsNumberToString(it.toDouble() + delta) }
 
 /** Preset which adds `javax.validation.constraints` (or Jakarta) annotations to class properties. */
+@JvmOverloads
 public fun javaConstraintsPreset(options: JavaConstraintsPresetOptions = JavaConstraintsPresetOptions()): JavaPreset = JavaPreset(
     classPreset = JavaClassPreset(
         self = PresetHook { args ->

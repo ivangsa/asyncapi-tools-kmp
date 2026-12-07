@@ -1,3 +1,6 @@
+@file:JvmName("JavaPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.java
 
 import com.asyncapi.kmp.modelina.jscompat.jsToString
@@ -9,6 +12,8 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedReferenceModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedUnionModel
 import com.asyncapi.kmp.modelina.metamodel.DictionarySerialization
 import com.asyncapi.kmp.modelina.render.PresetHook
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/java/presets/JacksonPreset.ts (`JAVA_JACKSON_PRESET` -> factory).
 

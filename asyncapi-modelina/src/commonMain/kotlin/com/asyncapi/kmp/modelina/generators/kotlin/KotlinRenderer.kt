@@ -6,6 +6,7 @@ import com.asyncapi.kmp.modelina.metamodel.InputMetaModel
 import com.asyncapi.kmp.modelina.render.AbstractRenderer
 import com.asyncapi.kmp.modelina.render.CommonPreset
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmOverloads
 
 /** Use-site target of an annotation. Upstream: `prefix?: 'field:' | 'get:' | 'param:'`. */
 public enum class KotlinAnnotationTarget(public val prefix: String) {
@@ -39,6 +40,7 @@ public abstract class KotlinRenderer<R : KotlinRenderer<R, P, M>, P : CommonPres
      * @param value `null` = no arguments; a map = named arguments `name=value` (an empty name renders the value
      * only); anything else = one positional argument
      */
+    @JvmOverloads
     public fun renderAnnotation(annotationName: String, value: Any? = null, target: KotlinAnnotationTarget? = null): String {
         val name = "@${target?.prefix ?: ""}${FormatHelpers.upperFirst(annotationName)}"
         val entries = when (value) {

@@ -3,11 +3,12 @@ package com.asyncapi.kmp.modelina.generators.python
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
 import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmOverloads
 
 private val FROM_IMPORT = Regex("""from ([A-Za-z0-9._]+) import ([A-Za-z0-9_\-,\s]+)""")
 
 /** Upstream: src/generators/python/PythonDependencyManager.ts */
-public class PythonDependencyManager(
+public class PythonDependencyManager @JvmOverloads constructor(
     public val options: PythonOptions,
     dependencies: MutableList<String> = mutableListOf(),
 ) : AbstractDependencyManager(dependencies) {

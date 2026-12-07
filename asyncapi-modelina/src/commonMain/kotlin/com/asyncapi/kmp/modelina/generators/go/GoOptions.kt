@@ -6,6 +6,7 @@ import com.asyncapi.kmp.modelina.generators.CommonGeneratorOptions
 import com.asyncapi.kmp.modelina.generators.Indentation
 import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import com.asyncapi.kmp.modelina.util.ModelLogger
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/go/GoGenerator.ts (`GoOptions`, `GoRenderCompleteModelOptions`,
 // `GoGenerator.defaultOptions`, `defaultCompleteModelOptions`).
@@ -20,7 +21,7 @@ public typealias GoConstraints = Constraints<GoOptions>
  * @property unionDictModelName field name of a map member in a union struct
  * @property unionArrModelName field name of a slice member in a union struct
  */
-public data class GoOptions(
+public data class GoOptions @JvmOverloads constructor(
     override val indentation: Indentation = Indentation(),
     override val presets: List<GoPreset> = emptyList(),
     override val processorOptions: ProcessorOptions = ProcessorOptions(),
@@ -39,6 +40,6 @@ public data class GoOptions(
  *
  * @property packageName package of the generated files (rendered as is)
  */
-public data class GoCompleteModelOptions(
+public data class GoCompleteModelOptions @JvmOverloads constructor(
     val packageName: String = "AsyncapiModels",
 )

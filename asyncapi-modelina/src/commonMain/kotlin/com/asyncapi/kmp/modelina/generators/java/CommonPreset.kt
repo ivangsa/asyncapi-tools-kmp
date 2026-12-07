@@ -1,9 +1,15 @@
+@file:JvmName("JavaPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.java
 
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedArrayModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.render.PresetHook
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/java/presets/CommonPreset.ts (`JAVA_COMMON_PRESET` + options -> factory, D21).
 
@@ -13,7 +19,7 @@ import com.asyncapi.kmp.modelina.util.FormatHelpers
  * @property classToString add `toString()`
  * @property marshalling add `marshal()` and static `unmarshal(String)` (org.json)
  */
-public data class JavaCommonPresetOptions(
+public data class JavaCommonPresetOptions @JvmOverloads constructor(
     val equal: Boolean = true,
     val hashCode: Boolean = true,
     val classToString: Boolean = true,
@@ -116,6 +122,7 @@ private fun renderUnmarshalling(renderer: JavaClassRenderer, model: ConstrainedO
 }"""
 
 /** Preset which adds `equals`, `hashCode`, `toString` (and optionally `marshal`/`unmarshal`) functions to classes. */
+@JvmOverloads
 public fun javaCommonPreset(options: JavaCommonPresetOptions = JavaCommonPresetOptions()): JavaPreset = JavaPreset(
     classPreset = JavaClassPreset(
         additionalContent = PresetHook { args ->

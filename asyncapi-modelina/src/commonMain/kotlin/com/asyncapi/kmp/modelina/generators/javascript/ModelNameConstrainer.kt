@@ -1,3 +1,6 @@
+@file:JvmName("JavaScriptConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.javascript
 
 import com.asyncapi.kmp.modelina.constrain.ModelNameConstraint
@@ -6,12 +9,15 @@ import com.asyncapi.kmp.modelina.constrain.noNumberStartChar as constrainNoNumbe
 import com.asyncapi.kmp.modelina.constrain.noReservedKeywords as constrainNoReservedKeywords
 import com.asyncapi.kmp.modelina.util.FormatHelpers
 import com.asyncapi.kmp.modelina.util.ReplaceSpecialCharactersOptions
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/javascript/constrainer/ModelNameConstrainer.ts (`ModelNameConstraints` +
 // `DefaultModelNameConstraints` -> data class with defaults; partial override = named args).
 
 /** Steps of the JavaScript model name constraint, applied in declaration order (formatter last). */
-public data class JsModelNameConstraints(
+public data class JsModelNameConstraints @JvmOverloads constructor(
     //Exclude ` ` because it gets formatted by NAMING_FORMATTER
     //Exclude '_', '$' because they are allowed
     val noSpecialChar: (String) -> String = {
@@ -24,6 +30,7 @@ public data class JsModelNameConstraints(
 )
 
 /** JavaScript model name constraint built from [constraints]. Upstream: `defaultModelNameConstraints`. */
+@JvmOverloads
 public fun javaScriptModelNameConstraint(
     constraints: JsModelNameConstraints = JsModelNameConstraints(),
 ): ModelNameConstraint<JavaScriptOptions> = { context ->

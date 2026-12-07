@@ -1,7 +1,12 @@
+@file:JvmName("GoPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.go
 
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
 import com.asyncapi.kmp.modelina.render.PresetHook
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/go/presets/DescriptionPreset.ts (`GO_DESCRIPTION_PRESET` -> factory).
 

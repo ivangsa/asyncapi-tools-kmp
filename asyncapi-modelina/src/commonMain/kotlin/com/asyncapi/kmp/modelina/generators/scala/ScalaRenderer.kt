@@ -6,6 +6,7 @@ import com.asyncapi.kmp.modelina.metamodel.InputMetaModel
 import com.asyncapi.kmp.modelina.render.AbstractRenderer
 import com.asyncapi.kmp.modelina.render.CommonPreset
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmOverloads
 
 /**
  * Common renderer for Scala.
@@ -32,6 +33,7 @@ public abstract class ScalaRenderer<R : ScalaRenderer<R, P, M>, P : CommonPreset
      * @param value `null` = no arguments; a map = named arguments `name=value` (an empty name renders the value
      * only); a list = arguments named by index (upstream `Object.entries`); anything else = one positional argument
      */
+    @JvmOverloads
     public fun renderAnnotation(annotationName: String, value: Any? = null): String {
         val name = "@$annotationName"
         val entries = when (value) {

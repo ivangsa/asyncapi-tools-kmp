@@ -1,3 +1,6 @@
+@file:JvmName("ScalaConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.scala
 
 import com.asyncapi.kmp.modelina.constrain.ConstantConstraint
@@ -5,6 +8,8 @@ import com.asyncapi.kmp.modelina.constrain.Constraints
 import com.asyncapi.kmp.modelina.constrain.TypeMapping
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumValueModel
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 import kotlin.math.floor
 
 // Upstream: src/generators/scala/ScalaConstrainer.ts, src/generators/scala/constrainer/ConstantConstrainer.ts

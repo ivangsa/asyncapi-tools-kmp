@@ -1,5 +1,7 @@
 package com.asyncapi.kmp.modelina.metamodel
 
+import kotlin.jvm.JvmOverloads
+
 // Upstream: src/models/MetaModel.ts
 // Sealed hierarchy (D20): exhaustive `when` in constrain/split/type mapping. Graph nodes: identity only (rule 7).
 
@@ -14,7 +16,7 @@ public class DiscriminatorOption(
 )
 
 /** Plain mutable class, not a data class: holds graph references. */
-public class MetaModelOptions(
+public class MetaModelOptions @JvmOverloads constructor(
     public var const: ConstOption? = null,
     public var discriminator: DiscriminatorOption? = null,
     public var isNullable: Boolean = false,
@@ -105,7 +107,7 @@ public class EnumModel(
     public var values: MutableList<EnumValueModel>,
 ) : MetaModel(name, originalInput, options)
 
-public class DictionaryModel(
+public class DictionaryModel @JvmOverloads constructor(
     name: String,
     originalInput: Any?,
     options: MetaModelOptions,

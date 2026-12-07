@@ -1,8 +1,13 @@
+@file:JvmName("PhpConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.php
 
 import com.asyncapi.kmp.modelina.constrain.ConstantConstraint
 import com.asyncapi.kmp.modelina.constrain.Constraints
 import com.asyncapi.kmp.modelina.constrain.TypeMapping
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/php/PhpConstrainer.ts, src/generators/php/constrainer/ConstantConstrainer.ts
 

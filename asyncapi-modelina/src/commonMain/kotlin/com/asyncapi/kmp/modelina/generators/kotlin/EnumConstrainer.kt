@@ -1,3 +1,6 @@
+@file:JvmName("KotlinConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.kotlin
 
 import com.asyncapi.kmp.modelina.constrain.EnumKeyConstraint
@@ -12,12 +15,15 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumModel
 import com.asyncapi.kmp.modelina.metamodel.EnumModel
 import com.asyncapi.kmp.modelina.util.FormatHelpers
 import com.asyncapi.kmp.modelina.util.ReplaceSpecialCharactersOptions
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/kotlin/constrainer/EnumConstrainer.ts (`ModelEnumKeyConstraints` +
 // `DefaultEnumKeyConstraints` -> data class with defaults).
 
 /** Steps of the Kotlin enum key constraint. */
-public data class KotlinEnumKeyConstraints(
+public data class KotlinEnumKeyConstraints @JvmOverloads constructor(
     //Exclude '_' because they are allowed as enum keys
     val noSpecialChar: (String) -> String = {
         FormatHelpers.replaceSpecialCharacters(it, ReplaceSpecialCharactersOptions(exclude = listOf(" ", "_"), separator = "_"))
@@ -33,6 +39,7 @@ public data class KotlinEnumKeyConstraints(
 )
 
 /** Kotlin enum key constraint built from [constraints]. Upstream: `defaultEnumKeyConstraints`. */
+@JvmOverloads
 public fun kotlinEnumKeyConstraint(
     constraints: KotlinEnumKeyConstraints = KotlinEnumKeyConstraints(),
 ): EnumKeyConstraint<KotlinOptions> = { context ->

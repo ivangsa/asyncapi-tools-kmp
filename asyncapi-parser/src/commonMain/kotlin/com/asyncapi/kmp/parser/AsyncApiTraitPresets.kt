@@ -1,5 +1,6 @@
 package com.asyncapi.kmp.parser
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 
 /**
@@ -16,7 +17,7 @@ import kotlin.jvm.JvmStatic
  * @param mode [TraitMode.COMPOSE] to merge traits, or [TraitMode.REJECT] to report the mere presence of
  *   a selector as a diagnostic (e.g. AsyncAPI v2 channels do not support traits at all).
  */
-data class TraitRule(
+data class TraitRule @JvmOverloads constructor(
     val paths: List<String>,
     val kind: String,
     val selectors: List<String> = listOf("traits"),

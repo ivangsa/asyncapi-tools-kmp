@@ -13,6 +13,8 @@ import com.asyncapi.kmp.modelina.jscompat.paramCase
 import com.asyncapi.kmp.modelina.jscompat.pascalCase
 import com.asyncapi.kmp.modelina.jscompat.pascalCaseTransformMerge
 import com.asyncapi.kmp.modelina.jscompat.snakeCase as changeCaseSnakeCase
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 
 public enum class IndentationTypes(public val value: String) {
     TABS("tabs"),
@@ -56,7 +58,7 @@ private val specialCharacterReplacements: Map<String, String> = linkedMapOf(
 )
 
 /** Upstream `ReplaceSpecialCharactersOptions` (not exported upstream; public here because the method is). */
-public data class ReplaceSpecialCharactersOptions(
+public data class ReplaceSpecialCharactersOptions @JvmOverloads constructor(
     val separator: String? = null,
     val exclude: List<String>? = null,
 )
@@ -70,12 +72,15 @@ private val SNAKE_SPLIT = Regex(" |\\B(?=[A-Z])")
 
 public object FormatHelpers {
     /** Upper first char in given string value. */
+    @JvmStatic
     public fun upperFirst(value: String): String = jsCharAt0(value).uppercase() + jsSlice1(value)
 
     /** Lower first char in given string value. */
+    @JvmStatic
     public fun lowerFirst(value: String): String = jsCharAt0(value).lowercase() + jsSlice1(value)
 
     /** Transform into a string with the separator denoted by the next word capitalized. */
+    @JvmStatic
     public fun toCamelCase(renderName: String): String {
         val splt = jsSplit(renderName, CAMEL_SPLIT)
         if (splt.size > 1) {
@@ -89,22 +94,29 @@ public object FormatHelpers {
     }
 
     /** Transform into a string of capitalized words without separators. */
+    @JvmStatic
     public fun toPascalCase(value: String): String = pascalCase(value)
 
     /** Transform into a string of capitalized words without separators merging numbers. */
+    @JvmStatic
     public fun toPascalCaseMergingNumbers(value: String): String =
         pascalCase(value, CaseOptions(transform = CaseTransform { s, _ -> pascalCaseTransformMerge(s) }))
 
     /** Transform into a lower cased string with dashes between words. */
+    @JvmStatic
     public fun toParamCase(value: String): String = paramCase(value)
 
     /** Transform into upper case string with an underscore between words. */
+    @JvmStatic
     public fun toConstantCase(value: String): String = constantCase(value)
 
     /** Transform into lower case string with an underscore between words. */
+    @JvmStatic
     public fun toSnakeCase(value: String): String = changeCaseSnakeCase(value)
 
     /** Replace special characters (Not 0-9,a-z,A-Z) with character names. */
+    @JvmStatic
+    @JvmOverloads
     public fun replaceSpecialCharacters(
         string: String,
         options: ReplaceSpecialCharactersOptions? = null,
@@ -132,12 +144,16 @@ public object FormatHelpers {
     }
 
     /** Ensures breaking text into new lines according to newline char (`\n`) in text. */
+    @JvmStatic
     public fun breakLines(lines: String): List<String> = breakLines(listOf(lines))
 
     /** Ensures breaking text into new lines according to newline char (`\n`) in text. */
+    @JvmStatic
     public fun breakLines(lines: List<String>): List<String> = lines.flatMap { it.split("\n") }
 
     /** Ensures indentations are prepended to content. */
+    @JvmStatic
+    @JvmOverloads
     public fun indent(
         content: String = "",
         size: Int = 1,
@@ -170,6 +186,7 @@ public object FormatHelpers {
      * Render given JSON Schema example to string.
      * Non-list input renders "" (`Array.isArray` check).
      */
+    @JvmStatic
     public fun renderJSONExamples(examples: Any?): String {
         var renderedExamples = ""
         if (examples is List<*>) {
@@ -192,6 +209,7 @@ public object FormatHelpers {
         return renderedExamples
     }
 
+    @JvmStatic
     public fun snakeCase(renderName: String): String =
         jsSplit(NON_WORD.replace(renderName, " "), SNAKE_SPLIT)
             .joinToString("_") { word -> word!!.lowercase() }

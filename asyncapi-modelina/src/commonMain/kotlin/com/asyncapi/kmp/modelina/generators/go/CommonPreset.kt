@@ -1,3 +1,6 @@
+@file:JvmName("GoPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.go
 
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedDictionaryModel
@@ -5,11 +8,14 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectPropertyModel
 import com.asyncapi.kmp.modelina.metamodel.DictionarySerialization
 import com.asyncapi.kmp.modelina.render.PresetHook
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/go/presets/CommonPreset.ts (`GO_COMMON_PRESET` + options -> factory, D21).
 
 /** @property addJsonTag add `json` struct tags to fields and JSON (un)marshalling functions to enums */
-public data class GoCommonPresetOptions(
+public data class GoCommonPresetOptions @JvmOverloads constructor(
     val addJsonTag: Boolean = false,
 )
 
@@ -47,6 +53,7 @@ func (op $name) MarshalJSON() ([]byte, error) {
  * Preset which adds struct tags to fields (`json:"name,omitempty"`, `binding:"required"`, empty tag without
  * [GoCommonPresetOptions.addJsonTag]), JSON tags to union fields and JSON (un)marshalling functions to enums.
  */
+@JvmOverloads
 public fun goCommonPreset(options: GoCommonPresetOptions = GoCommonPresetOptions()): GoPreset = GoPreset(
     struct = GoStructPreset(
         field = PresetHook { args ->
