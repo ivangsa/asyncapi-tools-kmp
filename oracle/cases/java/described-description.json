@@ -1,0 +1,11 @@
+{
+  "description": "Java: description preset on described schema",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_DESCRIPTION_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/described.json"
+}

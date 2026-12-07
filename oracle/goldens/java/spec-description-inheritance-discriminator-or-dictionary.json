@@ -1,0 +1,25 @@
+{
+  "case": "java/spec-description-inheritance-discriminator-or-dictionary.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "ExtendDoc",
+      "result": "public class ExtendDoc implements Extend {\n  private final DiscriminatorTest type = DiscriminatorTest.EXTEND_DOC;\n  private String test3;\n  private String test2;\n  private Map<String, Object> additionalProperties;\n\n  @Override\n  public DiscriminatorTest getType() { return this.type; }\n\n  @Override\n  public String getTest3() { return this.test3; }\n  @Override\n  public void setTest3(String test3) { this.test3 = test3; }\n\n  /**\n   * test\n   * Examples: test\n   */\n  public String getTest2() { return this.test2; }\n  public void setTest2(String test2) { this.test2 = test2; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "DiscriminatorTest",
+      "result": "public enum DiscriminatorTest {\n  EXTEND_DOC((String)\"ExtendDoc\");\n\n  private final String value;\n\n  DiscriminatorTest(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static DiscriminatorTest fromValue(String value) {\n    for (DiscriminatorTest e : DiscriminatorTest.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Extend",
+      "result": "public interface Extend {\n  String getTest3();\n  void setTest3(String test3);\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

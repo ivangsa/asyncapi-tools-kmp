@@ -234,6 +234,10 @@ class JavaGoldensTest {
                 }
                 javaConstraintsPreset(presetOptions)
             }
+            "JAVA_DESCRIPTION_PRESET" -> {
+                if (options.isNotEmpty()) fail("unsupported $name options")
+                javaDescriptionPreset()
+            }
             else -> fail("unsupported preset $name")
         }
     }
@@ -246,7 +250,6 @@ class JavaGoldensTest {
     private companion object {
         /** Presets of later tasks. */
         val UNPORTED_PRESETS = mapOf(
-            "JAVA_DESCRIPTION_PRESET" to "M4.011",
             "JAVA_JACKSON_PRESET" to "M4.012",
         )
     }
