@@ -94,4 +94,15 @@ Complete per-command table: task C.002.
 J ∥ C1. Tasks: `porting/port-manifest.md` (J.xxx, H.xxx, C.xxx, G.xxx, D.xxx). CLI is user-tested only after D.
 
 ## Upstream sources to pin (`porting/tools/fetch-upstream.sh`)
-cli v6.3.1, generator 3.5.2 (done); karate-v2 `karate-js`, handlebars.js 4.x, test262, mustache spec, markdown-template 2.0.0, html-template 3.5.6, openapi-sampler, `@asyncapi/specs`, bundler, optimizer, diff (pins in their first task).
+cli v6.3.1, generator 3.5.2 (done); karate-v2 `karate-js`, handlebars.js 4.x, test262, mustache spec, markdown-template 2.0.0, html-template 3.5.6, openapi-sampler (pins in their first task).
+
+Versions used by `@asyncapi/cli` 6.3.1 (its `package-lock.json`; C.001), = `oracle/cli` (npm `overrides`):
+
+| Package | Version | Source (`.upstream/`) |
+|---|---|---|
+| `@asyncapi/bundler` | 1.1.1 | `cli/packages/bundler` (cli monorepo; npm gitHead 4348318 = v6.3.1 sources, only a lodash range differs) |
+| `@asyncapi/optimizer` | 2.0.1 | `cli/packages/optimizer` (idem) |
+| `@asyncapi/diff` | 0.6.1 | `cli/packages/diff` (idem) |
+| `@asyncapi/specs` | 6.11.1 | `spec-json-schemas` @ v6.11.1 (e609fc2); also what parser-js 3.6.x locks (D28) |
+| `@asyncapi/parser` | 3.6.4 | not fetched: `parser-js` stays at 3.6.0 (Modelina pin); 3.6.x patch diffs irrelevant until C.010 |
+| `@asyncapi/modelina` (via modelina-cli) | 5.10.1 | not fetched: `modelina` f8e205b (5.10.1 sources, D10). `oracle/cli` runs npm 5.10.1 unpatched: goldens touched by Modelina quirks (D19) need an `oracle/cli` patch when C.006 consumes them |
