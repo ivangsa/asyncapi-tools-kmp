@@ -1,0 +1,23 @@
+{
+  "case": "java/spec-common-with-option-should-not-render-anything-when-isextended-is-true.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "ExtendDoc",
+      "result": "public class ExtendDoc implements Extend {\n  private String extendProp;\n  private Map<String, Object> additionalProperties;\n\n  @Override\n  public String getExtendProp() { return this.extendProp; }\n  @Override\n  public void setExtendProp(String extendProp) { this.extendProp = extendProp; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    ExtendDoc self = (ExtendDoc) o;\n      return \n        Objects.equals(this.extendProp, self.extendProp) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)extendProp, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class ExtendDoc {\\n\" +   \n      \"    extendProp: \" + toIndentedString(extendProp) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n\n  public String marshal() {\n    List<String> propList = new ArrayList();\n      if(this.extendProp != null) {\n            propList.add(\"extendProp:\"+this.extendProp.toString());\n        }\n    if(this.additionalProperties != null) {\n            propList.add(\"additionalProperties:\"+this.additionalProperties.toString());\n        }\n    return propList.stream().collect(Collectors.joining(\",\"));\n  }\n\n  public static ExtendDoc unmarshal(String json) {\n    ExtendDoc result = new ExtendDoc();\n    JSONObject jsonObject = new JSONObject(json);\n      if(jsonObject.has(\"extendProp\")) {\n            result.setExtendProp(jsonObject.getString(\"extendProp\"));\n          }\n    if(jsonObject.has(\"additionalProperties\")) {\n            result.setAdditionalProperties(jsonObject.getMap<String, Object>(\"additionalProperties\"));\n          }\n    return result;\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.Objects;",
+        "import java.util.stream;",
+        "import org.json.JSONObject;"
+      ]
+    },
+    {
+      "modelName": "Extend",
+      "result": "public interface Extend {\n  String getExtendProp();\n  void setExtendProp(String extendProp);\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

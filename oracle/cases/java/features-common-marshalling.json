@@ -1,0 +1,17 @@
+{
+  "description": "Java: common preset with all functions and marshalling",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET",
+      "options": {
+        "equal": true,
+        "hashCode": true,
+        "classToString": true,
+        "marshalling": true
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/java-features.json"
+}

@@ -1,0 +1,43 @@
+{
+  "description": "Upstream test/generators/java/presets/CommonPreset.spec.ts \"JAVA_COMMON_PRESET with option should render hashCode\"",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET",
+      "options": {
+        "equal": false,
+        "hashCode": true,
+        "classToString": false,
+        "marshalling": false
+      }
+    }
+  ],
+  "input": {
+    "$id": "Clazz",
+    "type": "object",
+    "required": [
+      "requiredProp"
+    ],
+    "properties": {
+      "requiredProp": {
+        "type": "boolean"
+      },
+      "stringProp": {
+        "type": "string"
+      },
+      "numberProp": {
+        "type": "number"
+      },
+      "booleanProp": {
+        "type": "boolean"
+      },
+      "arrayProp": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

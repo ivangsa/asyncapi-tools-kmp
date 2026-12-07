@@ -211,6 +211,19 @@ class JavaGoldensTest {
         val name = json["name"]!!.jsonPrimitive.content
         val options = json["options"]?.jsonObject ?: JsonObject(emptyMap())
         return when (name) {
+            "JAVA_COMMON_PRESET" -> {
+                var presetOptions = JavaCommonPresetOptions()
+                for ((key, value) in options) {
+                    presetOptions = when (key) {
+                        "equal" -> presetOptions.copy(equal = value.jsonPrimitive.boolean)
+                        "hashCode" -> presetOptions.copy(hashCode = value.jsonPrimitive.boolean)
+                        "classToString" -> presetOptions.copy(classToString = value.jsonPrimitive.boolean)
+                        "marshalling" -> presetOptions.copy(marshalling = value.jsonPrimitive.boolean)
+                        else -> fail("unsupported $name option $key")
+                    }
+                }
+                javaCommonPreset(presetOptions)
+            }
             else -> fail("unsupported preset $name")
         }
     }
@@ -223,7 +236,6 @@ class JavaGoldensTest {
     private companion object {
         /** Presets of later tasks. */
         val UNPORTED_PRESETS = mapOf(
-            "JAVA_COMMON_PRESET" to "M4.009",
             "JAVA_CONSTRAINTS_PRESET" to "M4.010",
             "JAVA_DESCRIPTION_PRESET" to "M4.011",
             "JAVA_JACKSON_PRESET" to "M4.012",

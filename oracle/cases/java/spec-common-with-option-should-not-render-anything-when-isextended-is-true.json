@@ -1,0 +1,36 @@
+{
+  "description": "Upstream test/generators/java/presets/CommonPreset.spec.ts \"JAVA_COMMON_PRESET with option should not render anything when isExtended is true\"",
+  "generator": "java",
+  "generatorOptions": {
+    "processorOptions": {
+      "interpreter": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET",
+      "options": {
+        "equal": true,
+        "hashCode": true,
+        "classToString": true,
+        "marshalling": true
+      }
+    }
+  ],
+  "input": {
+    "$id": "extendDoc",
+    "allOf": [
+      {
+        "$id": "extend",
+        "type": "object",
+        "properties": {
+          "extendProp": {
+            "type": "string"
+          }
+        }
+      }
+    ]
+  }
+}
