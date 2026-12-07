@@ -1,0 +1,11 @@
+{
+  "description": "PHP: PHP_JSON_SERIALIZABLE_PRESET on an Avro input (opt-in, D22)",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "PHP_JSON_SERIALIZABLE_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/avro/record-references.avsc"
+}

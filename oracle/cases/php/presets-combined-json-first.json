@@ -1,0 +1,14 @@
+{
+  "description": "PHP: JSON serializable + description presets (JSON first)",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "PHP_JSON_SERIALIZABLE_PRESET"
+    },
+    {
+      "name": "PHP_DESCRIPTION_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/described.json"
+}

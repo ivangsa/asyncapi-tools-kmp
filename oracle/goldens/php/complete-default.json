@@ -1,0 +1,56 @@
+{
+  "case": "php/complete-default.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q15+Q150+Q151+Q152+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Invoice",
+      "result": "<?php\ndeclare(strict_types=1);\n\nnamespace Asyncapi;\n\nuse Asyncapi\\Status;\nuse Asyncapi\\Customer;\nuse Asyncapi\\Line;\nuse Asyncapi\\Level;\nuse Asyncapi\\Flags;\nuse Asyncapi\\Mixed;\nuse Asyncapi\\ReservedEmpty;\nuse Asyncapi\\ReservedMatch;\n\nfinal class Invoice\n{\n  private int $id;\n  private ?string $number;\n  private float $total;\n  private ?bool $paid;\n  private Status $status;\n  private ?Status $previousStatus;\n  private ?Customer $customer;\n  private array $lines;\n  private ?array $tags;\n  private ?array $coordinates;\n  private mixed $amountOrCode;\n  private mixed $labels;\n  private mixed $anything;\n  private ?string $note;\n  private ?string $kind;\n  private ?Level $level;\n  private ?Flags $flags;\n  private ?Mixed $mixed;\n  private ?ReservedEmpty $reservedEmpty;\n  private ?ReservedMatch $reservedMatch;\n  private string $reservedClass;\n  private ?int $reservedFunction;\n  private ?string $reservedList;\n  private ?string $reservedFrom;\n  private ?string $firstMinusName;\n  private ?string $number_2ndLine;\n  private ?string $withSpace;\n  private ?string $dollarDollar;\n  private ?string $itApostropheS;\n\n  public function getId(): int { return $this->id; }\n  public function setId(int $id): void { $this->id = $id; }\n\n  public function getNumber(): ?string { return $this->number; }\n  public function setNumber(?string $number): void { $this->number = $number; }\n\n  public function getTotal(): float { return $this->total; }\n  public function setTotal(float $total): void { $this->total = $total; }\n\n  public function getPaid(): ?bool { return $this->paid; }\n  public function setPaid(?bool $paid): void { $this->paid = $paid; }\n\n  public function getStatus(): Status { return $this->status; }\n  public function setStatus(Status $status): void { $this->status = $status; }\n\n  public function getPreviousStatus(): ?Status { return $this->previousStatus; }\n  public function setPreviousStatus(?Status $previousStatus): void { $this->previousStatus = $previousStatus; }\n\n  public function getCustomer(): ?Customer { return $this->customer; }\n  public function setCustomer(?Customer $customer): void { $this->customer = $customer; }\n\n  public function getLines(): array { return $this->lines; }\n  public function setLines(array $lines): void { $this->lines = $lines; }\n\n  public function getTags(): ?array { return $this->tags; }\n  public function setTags(?array $tags): void { $this->tags = $tags; }\n\n  public function getCoordinates(): ?array { return $this->coordinates; }\n  public function setCoordinates(?array $coordinates): void { $this->coordinates = $coordinates; }\n\n  public function getAmountOrCode(): mixed { return $this->amountOrCode; }\n  public function setAmountOrCode(mixed $amountOrCode): void { $this->amountOrCode = $amountOrCode; }\n\n  public function getLabels(): mixed { return $this->labels; }\n  public function setLabels(mixed $labels): void { $this->labels = $labels; }\n\n  public function getAnything(): mixed { return $this->anything; }\n  public function setAnything(mixed $anything): void { $this->anything = $anything; }\n\n  public function getNote(): ?string { return $this->note; }\n  public function setNote(?string $note): void { $this->note = $note; }\n\n  public function getKind(): ?string { return $this->kind; }\n  public function setKind(?string $kind): void { $this->kind = $kind; }\n\n  public function getLevel(): ?Level { return $this->level; }\n  public function setLevel(?Level $level): void { $this->level = $level; }\n\n  public function getFlags(): ?Flags { return $this->flags; }\n  public function setFlags(?Flags $flags): void { $this->flags = $flags; }\n\n  public function getMixed(): ?Mixed { return $this->mixed; }\n  public function setMixed(?Mixed $mixed): void { $this->mixed = $mixed; }\n\n  public function getReservedEmpty(): ?ReservedEmpty { return $this->reservedEmpty; }\n  public function setReservedEmpty(?ReservedEmpty $reservedEmpty): void { $this->reservedEmpty = $reservedEmpty; }\n\n  public function getReservedMatch(): ?ReservedMatch { return $this->reservedMatch; }\n  public function setReservedMatch(?ReservedMatch $reservedMatch): void { $this->reservedMatch = $reservedMatch; }\n\n  public function getReservedClass(): string { return $this->reservedClass; }\n  public function setReservedClass(string $reservedClass): void { $this->reservedClass = $reservedClass; }\n\n  public function getReservedFunction(): ?int { return $this->reservedFunction; }\n  public function setReservedFunction(?int $reservedFunction): void { $this->reservedFunction = $reservedFunction; }\n\n  public function getReservedList(): ?string { return $this->reservedList; }\n  public function setReservedList(?string $reservedList): void { $this->reservedList = $reservedList; }\n\n  public function getReservedFrom(): ?string { return $this->reservedFrom; }\n  public function setReservedFrom(?string $reservedFrom): void { $this->reservedFrom = $reservedFrom; }\n\n  public function getFirstMinusName(): ?string { return $this->firstMinusName; }\n  public function setFirstMinusName(?string $firstMinusName): void { $this->firstMinusName = $firstMinusName; }\n\n  public function getNumber_2ndLine(): ?string { return $this->number_2ndLine; }\n  public function setNumber_2ndLine(?string $number_2ndLine): void { $this->number_2ndLine = $number_2ndLine; }\n\n  public function getWithSpace(): ?string { return $this->withSpace; }\n  public function setWithSpace(?string $withSpace): void { $this->withSpace = $withSpace; }\n\n  public function getDollarDollar(): ?string { return $this->dollarDollar; }\n  public function setDollarDollar(?string $dollarDollar): void { $this->dollarDollar = $dollarDollar; }\n\n  public function getItApostropheS(): ?string { return $this->itApostropheS; }\n  public function setItApostropheS(?string $itApostropheS): void { $this->itApostropheS = $itApostropheS; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "<?php\ndeclare(strict_types=1);\n\nnamespace Asyncapi;\n\n\n\nenum Status\n{\n  case DRAFT;\n  case SENT;\n  case PAID_MINUS_IN_MINUS_FULL;\n  case ON_HOLD;\n  case RESERVED_EMPTY;\n  case RESERVED_RETURN;\n  case DRAFT;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Customer",
+      "result": "<?php\ndeclare(strict_types=1);\n\nnamespace Asyncapi;\n\nuse Asyncapi\\Address;\n\nfinal class Customer\n{\n  private string $name;\n  private ?string $email;\n  private ?Address $address;\n\n  public function getName(): string { return $this->name; }\n  public function setName(string $name): void { $this->name = $name; }\n\n  public function getEmail(): ?string { return $this->email; }\n  public function setEmail(?string $email): void { $this->email = $email; }\n\n  public function getAddress(): ?Address { return $this->address; }\n  public function setAddress(?Address $address): void { $this->address = $address; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "<?php\ndeclare(strict_types=1);\n\nnamespace Asyncapi;\n\n\n\nfinal class Address\n{\n  private ?string $street;\n  private ?string $city;\n  private mixed $additionalProperties;\n\n  public function getStreet(): ?string { return $this->street; }\n  public function setStreet(?string $street): void { $this->street = $street; }\n\n  public function getCity(): ?string { return $this->city; }\n  public function setCity(?string $city): void { $this->city = $city; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Line",
+      "result": "<?php\ndeclare(strict_types=1);\n\nnamespace Asyncapi;\n\nuse Asyncapi\\Status;\n\nfinal class Line\n{\n  private string $sku;\n  private ?int $quantity;\n  private ?Status $status;\n  private mixed $additionalProperties;\n\n  public function getSku(): string { return $this->sku; }\n  public function setSku(string $sku): void { $this->sku = $sku; }\n\n  public function getQuantity(): ?int { return $this->quantity; }\n  public function setQuantity(?int $quantity): void { $this->quantity = $quantity; }\n\n  public function getStatus(): ?Status { return $this->status; }\n  public function setStatus(?Status $status): void { $this->status = $status; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Level",
+      "result": "<?php\ndeclare(strict_types=1);\n\nnamespace Asyncapi;\n\n\n\nenum Level\n{\n  case NUMBER_1;\n  case NUMBER_2;\n  case NUMBER_10;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Flags",
+      "result": "<?php\ndeclare(strict_types=1);\n\nnamespace Asyncapi;\n\n\n\nenum Flags\n{\n  case TRUE;\n  case FALSE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Mixed",
+      "result": "<?php\ndeclare(strict_types=1);\n\nnamespace Asyncapi;\n\n\n\nenum Mixed\n{\n  case A;\n  case NUMBER_1;\n  case RESERVED_NUMBER_1;\n  case NUMBER_2_DOT_5;\n  case TRUE;\n  case NULL;\n  case CURLYLEFT_QUOTATION_K_QUOTATION_COLON_QUOTATION_V_QUOTATION_CURLYRIGHT;\n  case SQUARELEFT_QUOTATION_X_QUOTATION_COMMA_1_SQUARERIGHT;\n  case IT_APOSTROPHE_S;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "ReservedEmpty",
+      "result": "<?php\ndeclare(strict_types=1);\n\nnamespace Asyncapi;\n\n\n\nfinal class ReservedEmpty\n{\n  \n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "ReservedMatch",
+      "result": "<?php\ndeclare(strict_types=1);\n\nnamespace Asyncapi;\n\n\n\nfinal class ReservedMatch\n{\n  private ?string $reservedCase;\n  private ?string $enum;\n\n  public function getReservedCase(): ?string { return $this->reservedCase; }\n  public function setReservedCase(?string $reservedCase): void { $this->reservedCase = $reservedCase; }\n\n  public function getEnum(): ?string { return $this->enum; }\n  public function setEnum(?string $enum): void { $this->enum = $enum; }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

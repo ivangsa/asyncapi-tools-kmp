@@ -1,0 +1,16 @@
+{
+  "case": "php/avro-json-serializable.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q15+Q150+Q151+Q152+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "RecordWithReferences",
+      "result": "final class RecordWithReferences implements \\JsonSerializable\n{\n  private Record1 $record1;\n  private mixed $fieldThatDefineRecordInUnion;\n  private mixed $fieldThatReuseRecordDefinedInUnion;\n  private mixed $fieldThatReuseRecord1;\n  private string $simpleField;\n\n  public function getRecord1(): Record1 { return $this->record1; }\n  public function setRecord1(Record1 $record1): void { $this->record1 = $record1; }\n\n  public function getFieldThatDefineRecordInUnion(): mixed { return $this->fieldThatDefineRecordInUnion; }\n  public function setFieldThatDefineRecordInUnion(mixed $fieldThatDefineRecordInUnion): void { $this->fieldThatDefineRecordInUnion = $fieldThatDefineRecordInUnion; }\n\n  public function getFieldThatReuseRecordDefinedInUnion(): mixed { return $this->fieldThatReuseRecordDefinedInUnion; }\n  public function setFieldThatReuseRecordDefinedInUnion(mixed $fieldThatReuseRecordDefinedInUnion): void { $this->fieldThatReuseRecordDefinedInUnion = $fieldThatReuseRecordDefinedInUnion; }\n\n  public function getFieldThatReuseRecord1(): mixed { return $this->fieldThatReuseRecord1; }\n  public function setFieldThatReuseRecord1(mixed $fieldThatReuseRecord1): void { $this->fieldThatReuseRecord1 = $fieldThatReuseRecord1; }\n\n  public function getSimpleField(): string { return $this->simpleField; }\n  public function setSimpleField(string $simpleField): void { $this->simpleField = $simpleField; }\n\n  public function jsonSerialize(): array\n  {\n    return [\n      'Record1' => $this->record1,\n      'FieldThatDefineRecordInUnion' => $this->fieldThatDefineRecordInUnion,\n      'FieldThatReuseRecordDefinedInUnion' => $this->fieldThatReuseRecordDefinedInUnion,\n      'FieldThatReuseRecord1' => $this->fieldThatReuseRecord1,\n      'simpleField' => $this->simpleField,\n    ];\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Record1",
+      "result": "final class Record1 implements \\JsonSerializable\n{\n  private string $string;\n\n  public function getString(): string { return $this->string; }\n  public function setString(string $string): void { $this->string = $string; }\n\n  public function jsonSerialize(): array\n  {\n    return [\n      'string' => $this->string,\n    ];\n  }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "description": "PHP: pets schema with allowInheritance",
+  "generator": "php",
+  "generatorOptions": {
+    "processorOptions": {
+      "jsonSchema": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

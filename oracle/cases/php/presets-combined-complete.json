@@ -1,0 +1,22 @@
+{
+  "description": "PHP: description + JSON serializable presets, complete models, tabs",
+  "generator": "php",
+  "generatorOptions": {
+    "indentation": {
+      "type": "tabs",
+      "size": 1
+    }
+  },
+  "presets": [
+    {
+      "name": "PHP_DESCRIPTION_PRESET"
+    },
+    {
+      "name": "PHP_JSON_SERIALIZABLE_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/php-types.json",
+  "completeModels": {
+    "namespace": "App\\Models"
+  }
+}

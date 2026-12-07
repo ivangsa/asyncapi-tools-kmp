@@ -1,0 +1,39 @@
+--- a/src/generators/php/presets/JsonSerializablePreset.ts
++++ b/src/generators/php/presets/JsonSerializablePreset.ts
+@@ -6,13 +6,16 @@
+ } from '../../../models';
+ 
+ function renderSelf({
+-  content
++  content,
++  declaration
+ }: {
+   content: string;
+   renderer: PhpRenderer<ConstrainedMetaModel>;
++  declaration: string;
+ }): string {
+   const contentLines = content.split('\n');
+-  contentLines[0] += ` implements \\JsonSerializable`;
++  const index = contentLines.findIndex((line) => line.startsWith(declaration));
++  contentLines[index >= 0 ? index : 0] += ` implements \\JsonSerializable`;
+ 
+   return contentLines.join('\n');
+ }
+@@ -27,7 +30,7 @@
+ export const PHP_JSON_SERIALIZABLE_PRESET: PhpPreset = {
+   class: {
+     self({ content, renderer }): string {
+-      return renderSelf({ content, renderer });
++      return renderSelf({ content, renderer, declaration: 'final class ' });
+     },
+     additionalContent({ renderer, model, content }): string {
+       const serializedProperties = Object.values(model.properties).map(
+@@ -62,7 +65,7 @@
+   },
+   enum: {
+     self({ content, renderer }): string {
+-      return renderSelf({ content, renderer });
++      return renderSelf({ content, renderer, declaration: 'enum ' });
+     },
+     additionalContent({ content, model, renderer }) {
+       return (

@@ -1,0 +1,11 @@
+{
+  "description": "PHP: PHP_DESCRIPTION_PRESET (non-string/empty descriptions)",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "PHP_DESCRIPTION_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/php-types.json"
+}

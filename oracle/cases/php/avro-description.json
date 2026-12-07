@@ -1,0 +1,11 @@
+{
+  "description": "PHP: PHP_DESCRIPTION_PRESET on an Avro input (opt-in, D22; Q150)",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "PHP_DESCRIPTION_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/avro/spec-types.avsc"
+}
