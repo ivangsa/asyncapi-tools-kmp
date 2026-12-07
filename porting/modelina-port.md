@@ -38,7 +38,7 @@ Functional spec: `.upstream/modelina` (v5.10.1, HEAD f8e205b). See docs/decision
 | 4 Java, C#, Kotlin | one agent per language, parallel | specs + snapshots + corpus |
 | 5 Remaining | Python, Go, Rust, Scala, PHP, C++, Dart, JavaScript | same |
 | 6 APIs + CLI | JS facade (D9), Java API, `generateToFiles` (expect/actual), CLI wiring, publishing | jvmTest/jsTest API tests |
-| 7 Native | C ABI JSON→JSON, .NET/Python wrappers | TBD |
+| 7 Native (deferred, D23) | C ABI JSON→JSON, .NET/Python wrappers | TBD |
 
 Task unit: one upstream file (or tight group) + its specs; tracked in `porting/port-manifest.md`. Done = specs green on JVM+JS, zero golden exceptions, quirks logged, no out-of-scope edits.
 

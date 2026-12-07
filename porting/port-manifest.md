@@ -174,7 +174,7 @@ See `porting/core-design.md` §9. Sequential; each = one commit, green build.
 
 ## Phase 7: native
 
-TBD (OQ3).
+Deferred (D23): not in first delivery.
 
 ## Excluded src
 
