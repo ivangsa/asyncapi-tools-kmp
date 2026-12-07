@@ -1,3 +1,6 @@
+@file:JvmName("CSharpConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.csharp
 
 import com.asyncapi.kmp.modelina.constrain.ConstantConstraint
@@ -8,6 +11,8 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedReferenceModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedStringModel
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/csharp/constrainer/ConstantConstrainer.ts
 

@@ -21,6 +21,7 @@ import com.asyncapi.kmp.modelina.metamodel.RenderOutput
 import com.asyncapi.kmp.modelina.split.SplitOptions
 import com.asyncapi.kmp.modelina.split.split
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmOverloads
 
 /**
  * All the constrained models that do not depend on others to determine the type.
@@ -36,7 +37,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * Upstream: src/generators/csharp/CSharpGenerator.ts. `getCSharpOptions`/`mergePartialAndDefault` -> data class
  * defaults; the per-call dependency manager is an explicit parameter (D21). File output: [generateToFiles] (upstream `CSharpFileGenerator`).
  */
-public class CSharpGenerator(
+public class CSharpGenerator @JvmOverloads constructor(
     options: CSharpOptions = CSharpOptions(),
     inputProcessor: InputProcessor = InputProcessor(),
 ) : AbstractGenerator<CSharpOptions, CSharpPreset, CSharpDependencyManager, CSharpCompleteModelOptions>(

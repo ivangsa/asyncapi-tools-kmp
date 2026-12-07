@@ -1,6 +1,11 @@
+@file:JvmName("DartPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.dart
 
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/dart/presets/JsonSerializablePreset.ts
 

@@ -1,8 +1,13 @@
+@file:JvmName("PhpPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.php
 
 import com.asyncapi.kmp.modelina.jscompat.jsToString
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
 import com.asyncapi.kmp.modelina.render.PresetHook
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/php/presets/DescriptionPreset.ts (`PHP_DESCRIPTION_PRESET` -> factory).
 

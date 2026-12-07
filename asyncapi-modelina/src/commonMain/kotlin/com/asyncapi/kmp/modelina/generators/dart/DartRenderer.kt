@@ -6,6 +6,7 @@ import com.asyncapi.kmp.modelina.metamodel.InputMetaModel
 import com.asyncapi.kmp.modelina.render.AbstractRenderer
 import com.asyncapi.kmp.modelina.render.CommonPreset
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmOverloads
 
 /**
  * Common renderer for Dart.
@@ -32,6 +33,7 @@ public abstract class DartRenderer<R : DartRenderer<R, P, M>, P : CommonPreset<R
      * @param value `null` = no arguments; a map = named arguments `name=value` (an empty name renders the value
      * only); anything else = one positional argument
      */
+    @JvmOverloads
     public fun renderAnnotation(annotationName: String, value: Any? = null): String {
         val name = "@${FormatHelpers.upperFirst(annotationName)}"
         val values = when (value) {

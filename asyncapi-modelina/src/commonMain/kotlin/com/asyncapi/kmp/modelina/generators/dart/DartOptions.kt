@@ -6,6 +6,7 @@ import com.asyncapi.kmp.modelina.generators.CommonGeneratorOptions
 import com.asyncapi.kmp.modelina.generators.Indentation
 import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import com.asyncapi.kmp.modelina.util.ModelLogger
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/dart/DartGenerator.ts (`DartOptions`, `DartRenderCompleteModelOptions`,
 // `DartGenerator.defaultOptions`). `collectionType?: 'List'` dropped: its only value is the default (arrays and
@@ -15,7 +16,7 @@ public typealias DartTypeMapping = TypeMapping<DartOptions, DartDependencyManage
 public typealias DartConstraints = Constraints<DartOptions>
 
 /** Dart generator options; indentation defaults to 2 spaces. */
-public data class DartOptions(
+public data class DartOptions @JvmOverloads constructor(
     override val indentation: Indentation = Indentation(),
     override val presets: List<DartPreset> = emptyList(),
     override val processorOptions: ProcessorOptions = ProcessorOptions(),
@@ -32,6 +33,6 @@ public data class DartOptions(
  * @property packageName package the referenced models are imported from (`import 'package:<packageName>/<file>.dart';`);
  * must not be a reserved Dart keyword
  */
-public data class DartCompleteModelOptions(
+public data class DartCompleteModelOptions @JvmOverloads constructor(
     val packageName: String = "AsyncapiModels",
 )

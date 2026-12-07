@@ -1,3 +1,6 @@
+@file:JvmName("CplusplusConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.cplusplus
 
 import com.asyncapi.kmp.modelina.constrain.PropertyKeyConstraint
@@ -9,12 +12,15 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.metamodel.ObjectModel
 import com.asyncapi.kmp.modelina.util.FormatHelpers
 import com.asyncapi.kmp.modelina.util.ReplaceSpecialCharactersOptions
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/cplusplus/constrainer/PropertyKeyConstrainer.ts (`PropertyKeyConstraintOptions` +
 // `DefaultPropertyKeyConstraints` -> data class with defaults).
 
 /** Steps of the C++ property key constraint (snake_case member names). */
-public data class CplusplusPropertyKeyConstraints(
+public data class CplusplusPropertyKeyConstraints @JvmOverloads constructor(
     //Exclude '_' because they are allowed
     val noSpecialChar: (String) -> String = {
         FormatHelpers.replaceSpecialCharacters(it, ReplaceSpecialCharactersOptions(exclude = listOf("_"), separator = "_"))
@@ -31,6 +37,7 @@ public data class CplusplusPropertyKeyConstraints(
 )
 
 /** C++ property key constraint built from [constraints]. Upstream: `defaultPropertyKeyConstraints`. */
+@JvmOverloads
 public fun cplusplusPropertyKeyConstraint(
     constraints: CplusplusPropertyKeyConstraints = CplusplusPropertyKeyConstraints(),
 ): PropertyKeyConstraint<CplusplusOptions> = { context ->

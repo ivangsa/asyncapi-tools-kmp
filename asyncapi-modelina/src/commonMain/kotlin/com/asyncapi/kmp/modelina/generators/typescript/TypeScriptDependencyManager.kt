@@ -3,9 +3,10 @@ package com.asyncapi.kmp.modelina.generators.typescript
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
 import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
 import com.asyncapi.kmp.modelina.render.renderJavaScriptDependency
+import kotlin.jvm.JvmOverloads
 
 /** Upstream: src/generators/typescript/TypeScriptDependencyManager.ts */
-public class TypeScriptDependencyManager(
+public class TypeScriptDependencyManager @JvmOverloads constructor(
     public val options: TypeScriptOptions,
     dependencies: MutableList<String> = mutableListOf(),
 ) : AbstractDependencyManager(dependencies) {

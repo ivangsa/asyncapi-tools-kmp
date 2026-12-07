@@ -1,3 +1,6 @@
+@file:JvmName("KotlinPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.kotlin
 
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumModel
@@ -8,12 +11,15 @@ import com.asyncapi.kmp.modelina.render.EnumPreset
 import com.asyncapi.kmp.modelina.render.PresetArgs
 import com.asyncapi.kmp.modelina.render.PresetHook
 import com.asyncapi.kmp.modelina.render.PropertyPresetArgs
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/kotlin/KotlinPreset.ts. Hook groups = data classes with `null` defaults (D20);
 // `class` is a Kotlin keyword: groups are named `classPreset`, `enumPreset`.
 
 /** Hooks of `class` rendering (the Kotlin renderer has no ctor/getter/setter hooks). */
-public data class KotlinClassPreset(
+public data class KotlinClassPreset @JvmOverloads constructor(
     override val self: PresetHook<PresetArgs<KotlinClassRenderer, ConstrainedObjectModel>>? = null,
     override val additionalContent: PresetHook<PresetArgs<KotlinClassRenderer, ConstrainedObjectModel>>? = null,
     val property: PresetHook<PropertyPresetArgs<KotlinClassRenderer>>? = null,
@@ -24,7 +30,7 @@ public data class KotlinClassPreset(
  *
  * @property fromValue content after the items (upstream: run by the renderer, no built-in preset sets it)
  */
-public data class KotlinEnumPreset(
+public data class KotlinEnumPreset @JvmOverloads constructor(
     override val self: PresetHook<PresetArgs<KotlinEnumRenderer, ConstrainedEnumModel>>? = null,
     override val additionalContent: PresetHook<PresetArgs<KotlinEnumRenderer, ConstrainedEnumModel>>? = null,
     override val item: PresetHook<EnumItemPresetArgs<KotlinEnumRenderer>>? = null,
@@ -32,7 +38,7 @@ public data class KotlinEnumPreset(
 ) : EnumPreset<KotlinEnumRenderer>
 
 /** A Kotlin preset: hooks per renderer; `null` groups are skipped. */
-public data class KotlinPreset(
+public data class KotlinPreset @JvmOverloads constructor(
     val classPreset: KotlinClassPreset? = null,
     val enumPreset: KotlinEnumPreset? = null,
 )

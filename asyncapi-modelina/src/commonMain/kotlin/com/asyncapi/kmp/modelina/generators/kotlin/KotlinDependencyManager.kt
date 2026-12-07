@@ -1,9 +1,10 @@
 package com.asyncapi.kmp.modelina.generators.kotlin
 
 import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
+import kotlin.jvm.JvmOverloads
 
 /** Upstream: src/generators/kotlin/KotlinDependencyManager.ts */
-public class KotlinDependencyManager(
+public class KotlinDependencyManager @JvmOverloads constructor(
     public val options: KotlinOptions,
     dependencies: MutableList<String> = mutableListOf(),
 ) : AbstractDependencyManager(dependencies) {

@@ -6,6 +6,7 @@ import com.asyncapi.kmp.modelina.generators.CommonGeneratorOptions
 import com.asyncapi.kmp.modelina.generators.Indentation
 import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import com.asyncapi.kmp.modelina.util.ModelLogger
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/javascript/JavaScriptGenerator.ts (`JavaScriptOptions`,
 // `JavaScriptRenderCompleteModelOptions`, `JavaScriptGenerator.defaultOptions`). String union -> enum (D20).
@@ -21,7 +22,7 @@ public typealias JavaScriptConstraints = Constraints<JavaScriptOptions>
  *
  * @property moduleSystem `import`/`export default` (ESM) or `require`/`module.exports` (CJS) in complete models
  */
-public data class JavaScriptOptions(
+public data class JavaScriptOptions @JvmOverloads constructor(
     override val indentation: Indentation = Indentation(),
     override val presets: List<JavaScriptPreset> = emptyList(),
     override val processorOptions: ProcessorOptions = ProcessorOptions(),

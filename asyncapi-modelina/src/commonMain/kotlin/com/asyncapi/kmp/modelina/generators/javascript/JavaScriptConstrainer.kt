@@ -1,8 +1,13 @@
+@file:JvmName("JavaScriptConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.javascript
 
 import com.asyncapi.kmp.modelina.constrain.ConstantConstraint
 import com.asyncapi.kmp.modelina.constrain.Constraints
 import com.asyncapi.kmp.modelina.constrain.TypeMapping
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/javascript/JavaScriptConstrainer.ts, src/generators/javascript/constrainer/ConstantConstrainer.ts
 

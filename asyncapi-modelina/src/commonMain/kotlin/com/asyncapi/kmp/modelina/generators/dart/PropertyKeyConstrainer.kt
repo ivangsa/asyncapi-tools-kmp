@@ -1,3 +1,6 @@
+@file:JvmName("DartConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.dart
 
 import com.asyncapi.kmp.modelina.constrain.PropertyKeyConstraint
@@ -9,12 +12,15 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.metamodel.ObjectModel
 import com.asyncapi.kmp.modelina.util.FormatHelpers
 import com.asyncapi.kmp.modelina.util.ReplaceSpecialCharactersOptions
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/dart/constrainer/PropertyKeyConstrainer.ts (`PropertyKeyConstraintOptions` +
 // `DefaultPropertyKeyConstraints` -> data class with defaults).
 
 /** Steps of the Dart property key constraint. */
-public data class DartPropertyKeyConstraints(
+public data class DartPropertyKeyConstraints @JvmOverloads constructor(
     //Exclude ` ` because it gets formatted by NAMING_FORMATTER
     //Exclude '_', '$' because they are allowed
     val noSpecialChar: (String) -> String = {
@@ -31,6 +37,7 @@ public data class DartPropertyKeyConstraints(
 )
 
 /** Dart property key constraint built from [constraints]. Upstream: `defaultPropertyKeyConstraints`. */
+@JvmOverloads
 public fun dartPropertyKeyConstraint(
     constraints: DartPropertyKeyConstraints = DartPropertyKeyConstraints(),
 ): PropertyKeyConstraint<DartOptions> = { context ->

@@ -15,6 +15,7 @@ import com.asyncapi.kmp.modelina.metamodel.OutputModel
 import com.asyncapi.kmp.modelina.metamodel.RenderOutput
 import com.asyncapi.kmp.modelina.split.SplitOptions
 import com.asyncapi.kmp.modelina.split.split
+import kotlin.jvm.JvmOverloads
 
 /**
  * All the constrained models that do not depend on others to determine the type (every kind but array and
@@ -30,7 +31,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * Upstream: src/generators/scala/ScalaGenerator.ts. `getScalaOptions`/`mergePartialAndDefault` -> data class
  * defaults; the per-call dependency manager is an explicit parameter (D21). File output: [generateToFiles] (upstream `ScalaFileGenerator`).
  */
-public class ScalaGenerator(
+public class ScalaGenerator @JvmOverloads constructor(
     options: ScalaOptions = ScalaOptions(),
     inputProcessor: InputProcessor = InputProcessor(),
 ) : AbstractGenerator<ScalaOptions, ScalaPreset, ScalaDependencyManager, ScalaCompleteModelOptions>(

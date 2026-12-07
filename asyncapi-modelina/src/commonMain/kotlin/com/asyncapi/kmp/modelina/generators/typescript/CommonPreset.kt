@@ -1,6 +1,12 @@
+@file:JvmName("TypeScriptPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.typescript
 
 import com.asyncapi.kmp.modelina.render.PresetHook
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/typescript/presets/CommonPreset.ts (`TS_COMMON_PRESET` + options -> factory, D21).
 
@@ -8,12 +14,13 @@ import com.asyncapi.kmp.modelina.render.PresetHook
  * @property marshalling add `marshal()` and static `unmarshal(json)` to classes
  * @property example add a static `example()` factory to classes
  */
-public data class TsCommonPresetOptions(
+public data class TsCommonPresetOptions @JvmOverloads constructor(
     val marshalling: Boolean = false,
     val example: Boolean = false,
 )
 
 /** Preset which adds `marshal`, `unmarshal`, `example` functions to class. */
+@JvmOverloads
 public fun typeScriptCommonPreset(options: TsCommonPresetOptions = TsCommonPresetOptions()): TypeScriptPreset = TypeScriptPreset(
     classPreset = TsClassPreset(
         additionalContent = PresetHook { args ->

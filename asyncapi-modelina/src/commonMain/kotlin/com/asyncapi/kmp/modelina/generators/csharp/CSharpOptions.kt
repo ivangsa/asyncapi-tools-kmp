@@ -6,6 +6,7 @@ import com.asyncapi.kmp.modelina.generators.CommonGeneratorOptions
 import com.asyncapi.kmp.modelina.generators.Indentation
 import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import com.asyncapi.kmp.modelina.util.ModelLogger
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/csharp/CSharpGenerator.ts (`CSharpOptions`, `CSharpRenderCompleteModelOptions`,
 // `CSharpGenerator.defaultOptions`). String unions -> enums (D20). `enforceRequired` is read only from the Newtonsoft
@@ -34,7 +35,7 @@ public typealias CSharpConstraints = Constraints<CSharpOptions>
  * @property handleNullable required reference-type properties of classes get the null-forgiving initializer
  * `= null!`
  */
-public data class CSharpOptions(
+public data class CSharpOptions @JvmOverloads constructor(
     override val indentation: Indentation = Indentation(),
     override val presets: List<CSharpPreset> = emptyList(),
     override val processorOptions: ProcessorOptions = ProcessorOptions(),
@@ -50,6 +51,6 @@ public data class CSharpOptions(
 ) : CommonGeneratorOptions<CSharpPreset, CSharpDependencyManager>
 
 /** Options of [CSharpGenerator.generateCompleteModels]. Upstream: `CSharpRenderCompleteModelOptions`. */
-public data class CSharpCompleteModelOptions(
+public data class CSharpCompleteModelOptions @JvmOverloads constructor(
     val namespace: String = "Asyncapi.Models",
 )

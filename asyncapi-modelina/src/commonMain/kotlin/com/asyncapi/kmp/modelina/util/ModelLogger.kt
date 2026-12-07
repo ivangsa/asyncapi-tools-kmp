@@ -1,5 +1,7 @@
 package com.asyncapi.kmp.modelina.util
 
+import kotlin.jvm.JvmField
+
 /**
  * Logging interface for the model generation library. All levels default to no-op; override the ones you need.
  * Passed in generator/processor options (D21); no global logger.
@@ -17,6 +19,7 @@ public interface ModelLogger {
 
     public companion object {
         /** Discards everything (default). */
+        @JvmField
         public val NONE: ModelLogger = object : ModelLogger {}
     }
 }

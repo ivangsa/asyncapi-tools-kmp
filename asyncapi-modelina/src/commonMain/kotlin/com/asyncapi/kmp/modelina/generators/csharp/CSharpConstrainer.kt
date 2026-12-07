@@ -1,9 +1,14 @@
+@file:JvmName("CSharpConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.csharp
 
 import com.asyncapi.kmp.modelina.constrain.Constraints
 import com.asyncapi.kmp.modelina.constrain.TypeMapping
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumValueModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectPropertyModel
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 import kotlin.math.floor
 
 // Upstream: src/generators/csharp/CSharpConstrainer.ts

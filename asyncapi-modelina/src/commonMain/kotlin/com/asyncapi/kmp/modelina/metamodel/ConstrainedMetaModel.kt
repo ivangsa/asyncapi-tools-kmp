@@ -2,24 +2,25 @@ package com.asyncapi.kmp.modelina.metamodel
 
 import com.asyncapi.kmp.modelina.render.makeUnique
 import com.asyncapi.kmp.modelina.util.IdentitySet
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/models/ConstrainedMetaModel.ts
 // Separate sealed hierarchy (not a MetaModel subclass, D20): its own option types replace TS narrowing.
 
 /** Constrained `const`: raw input value + value rendered by the constant constraint. */
-public class ConstrainedConst(
+public class ConstrainedConst @JvmOverloads constructor(
     public var originalInput: Any?,
     public var value: Any? = null,
 )
 
 /** Constrained discriminator: property name + its type, once all union members have the same one. */
-public class ConstrainedDiscriminator(
+public class ConstrainedDiscriminator @JvmOverloads constructor(
     public var discriminator: String,
     public var type: String? = null,
 )
 
 /** Plain mutable class, not a data class: holds graph references. */
-public class ConstrainedMetaModelOptions(
+public class ConstrainedMetaModelOptions @JvmOverloads constructor(
     public var const: ConstrainedConst? = null,
     public var discriminator: ConstrainedDiscriminator? = null,
     public var isNullable: Boolean = false,
@@ -173,7 +174,7 @@ public class ConstrainedEnumModel(
     public var values: MutableList<ConstrainedEnumValueModel>,
 ) : ConstrainedMetaModel(name, originalInput, options, type)
 
-public class ConstrainedDictionaryModel(
+public class ConstrainedDictionaryModel @JvmOverloads constructor(
     name: String,
     originalInput: Any?,
     options: ConstrainedMetaModelOptions,

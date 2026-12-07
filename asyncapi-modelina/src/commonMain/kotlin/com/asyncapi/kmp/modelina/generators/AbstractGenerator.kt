@@ -13,9 +13,10 @@ import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
 import com.asyncapi.kmp.modelina.util.FileWriter
 import com.asyncapi.kmp.modelina.util.IndentationTypes
 import com.asyncapi.kmp.modelina.util.ModelLogger
+import kotlin.jvm.JvmOverloads
 
 /** Indentation of the generated code. Upstream: `CommonGeneratorOptions.indentation`. */
-public data class Indentation(
+public data class Indentation @JvmOverloads constructor(
     val type: IndentationTypes = IndentationTypes.SPACES,
     val size: Int = 2,
 )

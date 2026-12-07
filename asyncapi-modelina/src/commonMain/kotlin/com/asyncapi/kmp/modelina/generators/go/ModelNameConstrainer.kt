@@ -1,3 +1,6 @@
+@file:JvmName("GoConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.go
 
 import com.asyncapi.kmp.modelina.constrain.ModelNameConstraint
@@ -6,12 +9,15 @@ import com.asyncapi.kmp.modelina.constrain.noNumberStartChar as constrainNoNumbe
 import com.asyncapi.kmp.modelina.constrain.noReservedKeywords as constrainNoReservedKeywords
 import com.asyncapi.kmp.modelina.util.FormatHelpers
 import com.asyncapi.kmp.modelina.util.ReplaceSpecialCharactersOptions
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/go/constrainer/ModelNameConstrainer.ts (`ModelNameConstraints` +
 // `DefaultModelNameConstraints` -> data class with defaults; partial override = named args).
 
 /** Steps of the Go model name constraint, applied in declaration order (formatter last). */
-public data class GoModelNameConstraints(
+public data class GoModelNameConstraints @JvmOverloads constructor(
     //Exclude ` ` because it gets formatted by NAMING_FORMATTER
     //Exclude '_', '$' because they are allowed
     val noSpecialChar: (String) -> String = {
@@ -24,6 +30,7 @@ public data class GoModelNameConstraints(
 )
 
 /** Go model name constraint built from [constraints]. Upstream: `defaultModelNameConstraints`. */
+@JvmOverloads
 public fun goModelNameConstraint(
     constraints: GoModelNameConstraints = GoModelNameConstraints(),
 ): ModelNameConstraint<GoOptions> = { context ->

@@ -1,3 +1,6 @@
+@file:JvmName("CSharpPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.csharp
 
 import com.asyncapi.kmp.modelina.jscompat.pascalCase
@@ -9,6 +12,8 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectPropertyModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedReferenceModel
 import com.asyncapi.kmp.modelina.metamodel.DictionarySerialization
 import com.asyncapi.kmp.modelina.render.PresetHook
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/csharp/presets/JsonSerializerPreset.ts (`CSHARP_JSON_SERIALIZER_PRESET` -> factory).
 

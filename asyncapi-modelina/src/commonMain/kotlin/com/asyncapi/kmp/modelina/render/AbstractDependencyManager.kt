@@ -1,7 +1,9 @@
 package com.asyncapi.kmp.modelina.render
 
+import kotlin.jvm.JvmOverloads
+
 /** Port of `generators/AbstractDependencyManager.ts`. */
-public open class AbstractDependencyManager(
+public open class AbstractDependencyManager @JvmOverloads constructor(
     public var dependencies: MutableList<String> = mutableListOf(),
 ) {
     /**

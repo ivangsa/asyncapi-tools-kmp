@@ -1,3 +1,6 @@
+@file:JvmName("KotlinPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.kotlin
 
 import com.asyncapi.kmp.modelina.jscompat.jsToString
@@ -7,15 +10,19 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedIntegerModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedStringModel
 import com.asyncapi.kmp.modelina.render.PresetHook
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/kotlin/presets/ConstraintsPreset.ts (`KOTLIN_CONSTRAINTS_PRESET` + options -> factory, D21).
 
 /** @property useJakarta import `jakarta.validation.constraints.*` instead of `javax.validation.constraints.*` */
-public data class KotlinConstraintsPresetOptions(
+public data class KotlinConstraintsPresetOptions @JvmOverloads constructor(
     val useJakarta: Boolean = false,
 )
 
 /** Preset which adds Bean Validation annotations (`@get:NotNull`, `@get:Size`, ...) to class properties. */
+@JvmOverloads
 public fun kotlinConstraintsPreset(
     options: KotlinConstraintsPresetOptions = KotlinConstraintsPresetOptions(),
 ): KotlinPreset = KotlinPreset(

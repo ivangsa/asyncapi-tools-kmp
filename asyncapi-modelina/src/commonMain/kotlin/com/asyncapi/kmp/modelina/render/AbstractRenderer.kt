@@ -5,6 +5,7 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
 import com.asyncapi.kmp.modelina.metamodel.InputMetaModel
 import com.asyncapi.kmp.modelina.util.FormatHelpers
 import com.asyncapi.kmp.modelina.util.IndentationTypes
+import kotlin.jvm.JvmOverloads
 
 /**
  * Abstract renderer with common helper methods. Built-in languages only (D21): the constructor is internal.
@@ -30,9 +31,11 @@ public abstract class AbstractRenderer<O : CommonGeneratorOptions<*, *>, R : Abs
     public fun renderLine(line: String): String = "$line\n"
 
     /** Joins the non-empty [lines] with [newLines] newlines. */
+    @JvmOverloads
     public fun renderBlock(lines: List<String>, newLines: Int = 1): String =
         lines.filter { it.isNotEmpty() }.joinToString("\n".repeat(newLines))
 
+    @JvmOverloads
     public fun indent(
         content: String,
         size: Int = options.indentation.size,

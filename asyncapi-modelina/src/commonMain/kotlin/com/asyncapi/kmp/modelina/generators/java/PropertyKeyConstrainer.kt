@@ -1,3 +1,6 @@
+@file:JvmName("JavaConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.java
 
 import com.asyncapi.kmp.modelina.constrain.PropertyKeyConstraint
@@ -9,12 +12,15 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.metamodel.ObjectModel
 import com.asyncapi.kmp.modelina.util.FormatHelpers
 import com.asyncapi.kmp.modelina.util.ReplaceSpecialCharactersOptions
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/java/constrainer/PropertyKeyConstrainer.ts (`PropertyKeyConstraintOptions` +
 // `DefaultPropertyKeyConstraints` -> data class with defaults).
 
 /** Steps of the Java property key constraint. */
-public data class JavaPropertyKeyConstraints(
+public data class JavaPropertyKeyConstraints @JvmOverloads constructor(
     //Exclude ` ` because it gets formatted by NAMING_FORMATTER
     //Exclude '_' because it is allowed
     val noSpecialChar: (String) -> String = {
@@ -31,6 +37,7 @@ public data class JavaPropertyKeyConstraints(
 )
 
 /** Java property key constraint built from [constraints]. Upstream: `defaultPropertyKeyConstraints`. */
+@JvmOverloads
 public fun javaPropertyKeyConstraint(
     constraints: JavaPropertyKeyConstraints = JavaPropertyKeyConstraints(),
 ): PropertyKeyConstraint<JavaOptions> = { context ->

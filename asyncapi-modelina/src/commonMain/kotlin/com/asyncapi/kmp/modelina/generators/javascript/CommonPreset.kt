@@ -1,3 +1,6 @@
+@file:JvmName("JavaScriptPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.javascript
 
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumModel
@@ -5,6 +8,9 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedReferenceModel
 import com.asyncapi.kmp.modelina.render.PresetHook
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/javascript/presets/CommonPreset.ts (`JS_COMMON_PRESET` + options -> factory, D21).
 
@@ -12,12 +18,13 @@ import com.asyncapi.kmp.modelina.render.PresetHook
  * @property marshalling add `marshal()` and `unmarshal(json)` to classes
  * @property example add a static `example()` factory to classes
  */
-public data class JsCommonPresetOptions(
+public data class JsCommonPresetOptions @JvmOverloads constructor(
     val marshalling: Boolean = false,
     val example: Boolean = false,
 )
 
 /** Preset which adds `marshal`, `unmarshal`, `example` functions to class. */
+@JvmOverloads
 public fun javaScriptCommonPreset(options: JsCommonPresetOptions = JsCommonPresetOptions()): JavaScriptPreset = JavaScriptPreset(
     classPreset = JsClassPreset(
         additionalContent = PresetHook { args ->

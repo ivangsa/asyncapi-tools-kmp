@@ -1,3 +1,6 @@
+@file:JvmName("ScalaPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.scala
 
 import com.asyncapi.kmp.modelina.jscompat.jsToString
@@ -5,6 +8,8 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.render.PresetHook
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/scala/presets/DescriptionPreset.ts (`SCALA_DESCRIPTION_PRESET` -> factory).
 

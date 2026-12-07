@@ -1,9 +1,13 @@
+@file:JvmName("ConstraintHelpers")
+
 package com.asyncapi.kmp.modelina.constrain
 
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedEnumModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.metamodel.EnumModel
 import com.asyncapi.kmp.modelina.metamodel.ObjectModel
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Port of `helpers/Constraints.ts`. Helper names in Kotlin style (`NO_NUMBER_START_CHAR` -> `noNumberStartChar`, ...).
 
@@ -65,6 +69,7 @@ public fun noDuplicateProperties(
  * @param onNameChangeToCheck callback to change the enum key which is being checked as part of the existing models.
  * @return the potential new enum key that does not clash with existing enum keys.
  */
+@JvmOverloads
 public fun noDuplicateEnumKeys(
     constrainedEnumModel: ConstrainedEnumModel,
     enumModel: EnumModel,
@@ -119,6 +124,7 @@ public fun noReservedKeywords(
     return propertyName
 }
 
+@JvmOverloads
 public fun checkForReservedKeyword(
     word: String,
     wordList: List<String>,

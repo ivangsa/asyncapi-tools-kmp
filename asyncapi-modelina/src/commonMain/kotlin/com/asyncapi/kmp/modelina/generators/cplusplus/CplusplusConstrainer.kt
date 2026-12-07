@@ -1,3 +1,6 @@
+@file:JvmName("CplusplusConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.cplusplus
 
 import com.asyncapi.kmp.modelina.constrain.ConstantConstraint
@@ -5,6 +8,8 @@ import com.asyncapi.kmp.modelina.constrain.Constraints
 import com.asyncapi.kmp.modelina.constrain.TypeContext
 import com.asyncapi.kmp.modelina.constrain.TypeMapping
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/cplusplus/CplusplusConstrainer.ts, src/generators/cplusplus/constrainer/ConstantConstrainer.ts
 

@@ -1,8 +1,13 @@
+@file:JvmName("JavaPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.java
 
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
 import com.asyncapi.kmp.modelina.render.PresetHook
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/java/presets/DescriptionPreset.ts (`JAVA_DESCRIPTION_PRESET` -> factory).
 

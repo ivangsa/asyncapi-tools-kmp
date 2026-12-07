@@ -1,7 +1,12 @@
+@file:JvmName("JavaScriptConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.javascript
 
 import com.asyncapi.kmp.modelina.constrain.EnumKeyConstraint
 import com.asyncapi.kmp.modelina.constrain.EnumValueConstraint
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/javascript/constrainer/EnumConstrainer.ts
 // Enums for JS do not have any constraints because we never render anything specific for enums.

@@ -17,6 +17,7 @@ import com.asyncapi.kmp.modelina.metamodel.RenderOutput
 import com.asyncapi.kmp.modelina.split.SplitOptions
 import com.asyncapi.kmp.modelina.split.split
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmOverloads
 
 /** All the constrained models that do not depend on others to determine the type (all but union, array, dictionary). */
 private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
@@ -30,7 +31,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * Upstream: src/generators/go/GoGenerator.ts. `getGoOptions`/`mergePartialAndDefault` -> data class defaults; the
  * per-call dependency manager is an explicit parameter (D21). File output: [generateToFiles] (upstream `GoFileGenerator`).
  */
-public class GoGenerator(
+public class GoGenerator @JvmOverloads constructor(
     options: GoOptions = GoOptions(),
     inputProcessor: InputProcessor = InputProcessor(),
 ) : AbstractGenerator<GoOptions, GoPreset, GoDependencyManager, GoCompleteModelOptions>("Go", options, inputProcessor) {

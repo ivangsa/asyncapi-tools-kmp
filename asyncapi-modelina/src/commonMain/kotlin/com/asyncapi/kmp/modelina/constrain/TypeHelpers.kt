@@ -15,11 +15,12 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedStringModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedTupleModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedUnionModel
 import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
+import kotlin.jvm.JvmOverloads
 
 // Port of `helpers/TypeHelpers.ts`.
 // `dependencyManager` is nullable: upstream specs omit it (`{ constrainedModel, options }`).
 
-public class TypeContext<out T : ConstrainedMetaModel, Options, DependencyManager : AbstractDependencyManager?>(
+public class TypeContext<out T : ConstrainedMetaModel, Options, DependencyManager : AbstractDependencyManager?> @JvmOverloads constructor(
     /**
      * If the model is a property in an object model this can be used to conditionally change types based on property information.
      */
@@ -59,6 +60,7 @@ public open class TypeMapping<Options, DependencyManager : AbstractDependencyMan
 ) {
     /** `{ ...typeMapping, x }`. */
     @Suppress("LocalVariableName")
+    @JvmOverloads
     public fun copy(
         Object: TypeMappingFunction<ConstrainedObjectModel, Options, DependencyManager> = this.Object,
         Reference: TypeMappingFunction<ConstrainedReferenceModel, Options, DependencyManager> = this.Reference,

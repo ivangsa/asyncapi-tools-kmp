@@ -1,8 +1,13 @@
+@file:JvmName("DartConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.dart
 
 import com.asyncapi.kmp.modelina.constrain.ConstantConstraint
 import com.asyncapi.kmp.modelina.constrain.Constraints
 import com.asyncapi.kmp.modelina.constrain.TypeMapping
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/dart/DartConstrainer.ts, src/generators/dart/constrainer/ConstantConstrainer.ts
 

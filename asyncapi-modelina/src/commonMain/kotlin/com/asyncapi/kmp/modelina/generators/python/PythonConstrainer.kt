@@ -1,3 +1,6 @@
+@file:JvmName("PythonConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.python
 
 import com.asyncapi.kmp.modelina.constrain.ConstantConstraint
@@ -12,6 +15,8 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedReferenceModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedStringModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedUnionModel
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/python/PythonConstrainer.ts, src/generators/python/constrainer/ConstantConstrainer.ts
 

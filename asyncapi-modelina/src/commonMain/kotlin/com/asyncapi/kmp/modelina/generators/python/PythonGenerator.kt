@@ -18,6 +18,7 @@ import com.asyncapi.kmp.modelina.metamodel.RenderOutput
 import com.asyncapi.kmp.modelina.split.SplitOptions
 import com.asyncapi.kmp.modelina.split.split
 import com.asyncapi.kmp.modelina.util.FormatHelpers
+import kotlin.jvm.JvmOverloads
 
 /** All the constrained models that do not depend on others to determine the type. */
 private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
@@ -32,7 +33,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * defaults; the per-call dependency manager is an explicit parameter (D21); `renderClass`/`renderEnum` folded into
  * [render]. File output: [generateToFiles] (upstream `PythonFileGenerator`).
  */
-public class PythonGenerator(
+public class PythonGenerator @JvmOverloads constructor(
     options: PythonOptions = PythonOptions(),
     inputProcessor: InputProcessor = InputProcessor(),
 ) : AbstractGenerator<PythonOptions, PythonPreset, PythonDependencyManager, PythonCompleteModelOptions>(

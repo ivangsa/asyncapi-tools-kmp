@@ -1,3 +1,6 @@
+@file:JvmName("TypeScriptConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.typescript
 
 import com.asyncapi.kmp.modelina.constrain.Constraints
@@ -5,6 +8,8 @@ import com.asyncapi.kmp.modelina.constrain.TypeMapping
 import com.asyncapi.kmp.modelina.jscompat.jsToString
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedUnionModel
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/typescript/TypeScriptConstrainer.ts. `Logger.error` -> `options.logger` (D21).
 

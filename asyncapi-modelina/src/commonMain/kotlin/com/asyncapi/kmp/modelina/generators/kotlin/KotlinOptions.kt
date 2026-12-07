@@ -6,6 +6,7 @@ import com.asyncapi.kmp.modelina.generators.CommonGeneratorOptions
 import com.asyncapi.kmp.modelina.generators.Indentation
 import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import com.asyncapi.kmp.modelina.util.ModelLogger
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/kotlin/KotlinGenerator.ts (`KotlinOptions`, `KotlinRenderCompleteModelOptions`,
 // `KotlinGenerator.defaultOptions`). String unions -> enums (D20).
@@ -17,7 +18,7 @@ public typealias KotlinTypeMapping = TypeMapping<KotlinOptions, KotlinDependency
 public typealias KotlinConstraints = Constraints<KotlinOptions>
 
 /** Kotlin generator options; indentation defaults to 4 spaces. */
-public data class KotlinOptions(
+public data class KotlinOptions @JvmOverloads constructor(
     override val indentation: Indentation = Indentation(size = 4),
     override val presets: List<KotlinPreset> = emptyList(),
     override val processorOptions: ProcessorOptions = ProcessorOptions(),
@@ -34,6 +35,6 @@ public data class KotlinOptions(
  *
  * @property packageName package of the generated files; reserved keywords are escaped with backticks
  */
-public data class KotlinCompleteModelOptions(
+public data class KotlinCompleteModelOptions @JvmOverloads constructor(
     val packageName: String = "Asyncapi.Models",
 )

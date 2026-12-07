@@ -36,6 +36,7 @@ import com.asyncapi.kmp.modelina.metamodel.TupleModel
 import com.asyncapi.kmp.modelina.metamodel.UnionModel
 import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
 import com.asyncapi.kmp.modelina.util.IdentityMap
+import kotlin.jvm.JvmOverloads
 
 // Port of `helpers/MetaModelToConstrained.ts`.
 // Upstream declares ConstrainContext, the *Context/*Constraint types and Constraints twice (here and in
@@ -99,6 +100,7 @@ public open class Constraints<Options>(
     public val constant: ConstantConstraint<Options>,
 ) {
     /** `{ ...constraints, x }`. */
+    @JvmOverloads
     public fun copy(
         enumKey: EnumKeyConstraint<Options> = this.enumKey,
         enumValue: EnumValueConstraint<Options> = this.enumValue,

@@ -1,4 +1,10 @@
+@file:JvmName("PythonPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.python
+
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/python/presets/PythonDataClassPreset.ts, src/generators/python/presets/PythonAttrsPreset.ts
 

@@ -1,9 +1,14 @@
+@file:JvmName("PhpPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.php
 
 import com.asyncapi.kmp.modelina.jscompat.jsToString
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedDictionaryModel
 import com.asyncapi.kmp.modelina.metamodel.DictionarySerialization
 import com.asyncapi.kmp.modelina.render.PresetHook
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/php/presets/JsonSerializablePreset.ts (`PHP_JSON_SERIALIZABLE_PRESET` -> factory).
 

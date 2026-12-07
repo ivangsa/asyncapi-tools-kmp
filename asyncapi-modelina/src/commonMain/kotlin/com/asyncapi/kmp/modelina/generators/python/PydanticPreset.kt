@@ -1,3 +1,6 @@
+@file:JvmName("PythonPresets")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.python
 
 import com.asyncapi.kmp.modelina.jscompat.jsToString
@@ -5,6 +8,8 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedConst
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedDictionaryModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectPropertyModel
 import com.asyncapi.kmp.modelina.metamodel.DictionarySerialization
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
 
 // Upstream: src/generators/python/presets/Pydantic.ts
 

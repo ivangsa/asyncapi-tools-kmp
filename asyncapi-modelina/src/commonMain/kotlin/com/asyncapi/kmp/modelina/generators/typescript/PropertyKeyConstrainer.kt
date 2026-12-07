@@ -1,3 +1,6 @@
+@file:JvmName("TypeScriptConstrainers")
+@file:JvmMultifileClass
+
 package com.asyncapi.kmp.modelina.generators.typescript
 
 import com.asyncapi.kmp.modelina.constrain.PropertyKeyConstraint
@@ -9,12 +12,15 @@ import com.asyncapi.kmp.modelina.metamodel.ConstrainedObjectModel
 import com.asyncapi.kmp.modelina.metamodel.ObjectModel
 import com.asyncapi.kmp.modelina.util.FormatHelpers
 import com.asyncapi.kmp.modelina.util.ReplaceSpecialCharactersOptions
+import kotlin.jvm.JvmMultifileClass
+import kotlin.jvm.JvmName
+import kotlin.jvm.JvmOverloads
 
 // Upstream: src/generators/typescript/constrainer/PropertyKeyConstrainer.ts (`PropertyKeyConstraintOptions` +
 // `DefaultPropertyKeyConstraints` -> data class with defaults).
 
 /** Steps of the TypeScript property key constraint. */
-public data class TsPropertyKeyConstraints(
+public data class TsPropertyKeyConstraints @JvmOverloads constructor(
     //Exclude ` ` because it gets formatted by NAMING_FORMATTER
     //Exclude '_', '$' because they are allowed
     val noSpecialChar: (String) -> String = {
@@ -33,6 +39,7 @@ public data class TsPropertyKeyConstraints(
 )
 
 /** TypeScript property key constraint built from [constraints]. Upstream: `defaultPropertyKeyConstraints`. */
+@JvmOverloads
 public fun typeScriptPropertyKeyConstraint(
     constraints: TsPropertyKeyConstraints = TsPropertyKeyConstraints(),
 ): PropertyKeyConstraint<TypeScriptOptions> = { context ->
