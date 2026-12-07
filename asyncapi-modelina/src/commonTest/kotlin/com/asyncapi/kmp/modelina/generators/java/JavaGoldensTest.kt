@@ -224,6 +224,16 @@ class JavaGoldensTest {
                 }
                 javaCommonPreset(presetOptions)
             }
+            "JAVA_CONSTRAINTS_PRESET" -> {
+                var presetOptions = JavaConstraintsPresetOptions()
+                for ((key, value) in options) {
+                    presetOptions = when (key) {
+                        "useJakarta" -> presetOptions.copy(useJakarta = value.jsonPrimitive.boolean)
+                        else -> fail("unsupported $name option $key")
+                    }
+                }
+                javaConstraintsPreset(presetOptions)
+            }
             else -> fail("unsupported preset $name")
         }
     }
@@ -236,7 +246,6 @@ class JavaGoldensTest {
     private companion object {
         /** Presets of later tasks. */
         val UNPORTED_PRESETS = mapOf(
-            "JAVA_CONSTRAINTS_PRESET" to "M4.010",
             "JAVA_DESCRIPTION_PRESET" to "M4.011",
             "JAVA_JACKSON_PRESET" to "M4.012",
         )

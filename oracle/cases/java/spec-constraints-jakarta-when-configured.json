@@ -1,0 +1,41 @@
+{
+  "description": "Upstream test/generators/java/presets/ConstraintsPreset.spec.ts \"JAVA_CONSTRAINTS_PRESET should render jakarta constraints annotations from when configured\"",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_CONSTRAINTS_PRESET",
+      "options": {
+        "useJakarta": true
+      }
+    }
+  ],
+  "input": {
+    "$id": "Clazz",
+    "type": "object",
+    "properties": {
+      "min_number_prop": {
+        "type": "number",
+        "minimum": 0
+      },
+      "max_number_prop": {
+        "type": "number",
+        "exclusiveMaximum": 100
+      },
+      "array_prop": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 3
+      },
+      "string_prop": {
+        "type": "string",
+        "pattern": "^\\w+(\"\\.\\w+)*$",
+        "minLength": 3
+      }
+    },
+    "required": [
+      "min_number_prop",
+      "max_number_prop"
+    ]
+  }
+}
