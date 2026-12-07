@@ -200,7 +200,7 @@ class GoGoldensTest {
     }
 
     /** Built-in presets by upstream export name. */
-    private val portedPresets = emptySet<String>()
+    private val portedPresets = setOf("GO_COMMON_PRESET")
 
     private fun unportedPreset(case: JsonObject): String? = case["presets"]?.jsonArray
         ?.map { it.jsonObject["name"]!!.jsonPrimitive.content }
@@ -208,7 +208,20 @@ class GoGoldensTest {
 
     private fun preset(json: JsonObject): GoPreset {
         val name = json["name"]!!.jsonPrimitive.content
-        fail("unsupported preset $name")
+        val options = json["options"]?.jsonObject ?: JsonObject(emptyMap())
+        return when (name) {
+            "GO_COMMON_PRESET" -> {
+                var presetOptions = GoCommonPresetOptions()
+                for ((key, value) in options) {
+                    presetOptions = when (key) {
+                        "addJsonTag" -> presetOptions.copy(addJsonTag = value.jsonPrimitive.boolean)
+                        else -> fail("unsupported $name option $key")
+                    }
+                }
+                goCommonPreset(presetOptions)
+            }
+            else -> fail("unsupported preset $name")
+        }
     }
 
     private fun <E> enumValue(value: JsonElement, vararg values: Pair<String, E>): E {

@@ -1,0 +1,14 @@
+{
+  "description": "Go: GO_COMMON_PRESET addJsonTag false (empty tags)",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "GO_COMMON_PRESET",
+      "options": {
+        "addJsonTag": false
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/constrained.json"
+}

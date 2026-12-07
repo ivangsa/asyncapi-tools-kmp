@@ -68,6 +68,46 @@ class GoGeneratorTest {
     }
 
     @Test
+    fun `should render 'required' for required properties`() = runTest {
+        val doc = """
+            {
+              "asyncapi": "3.0.0",
+              "info": { "title": "example", "version": "0.0.1" },
+              "channels": {
+                "root": {
+                  "address": "/",
+                  "messages": {
+                    "exampleRequest": {
+                      "summary": "example operation",
+                      "payload": {
+                        "title": "exampleStruct",
+                        "type": "object",
+                        "required": ["msgUid"],
+                        "additionalProperties": false,
+                        "properties": { "id": { "type": "integer" }, "msgUid": { "type": "string" }, "evtName": { "type": "string" } }
+                      }
+                    }
+                  }
+                }
+              },
+              "operations": {
+                "exampleOperation": {
+                  "title": "This is an example operation",
+                  "summary": "To do something",
+                  "channel": { "${'$'}ref": "#/channels/root" },
+                  "action": "send",
+                  "messages": [{ "${'$'}ref": "#/channels/root/messages/exampleRequest" }]
+                }
+              }
+            }
+        """
+        val generatorWithTags = GoGenerator(GoOptions(presets = listOf(goCommonPreset(GoCommonPresetOptions(addJsonTag = true)))))
+        val models = generatorWithTags.generate(parseAsyncApi(doc))
+        assertEquals(1, models.size)
+        assertMatchesSnapshot(snap, key("should render `required` for required properties"), models[0].result)
+    }
+
+    @Test
     fun `should render 'union' type for primitives`() {
         val doc = addressDoc(
             """,
