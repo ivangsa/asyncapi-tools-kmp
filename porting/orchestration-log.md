@@ -30,6 +30,10 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - 2026-12-06/07: third 5-hour limit hit; resumed.
 
 ## For the final report
+- Core bug candidate (all generators): properties `type` + `reserved_type` both constrain to `reservedType`, one property is lost (noDuplicateProperties gap). Found in Scala port; not yet a quirk row.
+- Scala: enum value "Value" generates invalid Scala (`val Value: X.Value = Value("Value")`), kept in golden `scala/types-default`.
+- Rust Q113 kept (enum key step order: self/Self → ReservedSelf, `_` → empty key) — same order in all generators.
+- Rust CommonPreset options: data class defaults true; upstream partial options → missing flags false (golden runner refuses partial cases).
 - Swagger path-level `parameters` ignored, as upstream (not logged as quirk) — candidate fix.
 - Goldens carry mixed oracle stamps (only regenerated per group); regenerate all once phase 3 lands.
 - Corpus gaps: cli fixtures and converted 2.x docs not yet added; examples with custom preset/typeMapping/constraint functions not expressible in JSON cases (cover via Kotlin tests); asyncapi-avro-schema golden needs Avro opt-in (D3).
