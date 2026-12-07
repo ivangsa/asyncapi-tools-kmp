@@ -1,0 +1,16 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator should render `enum` type (string type)\"",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "$id": "States",
+    "type": "string",
+    "enum": [
+      "Texas",
+      "Alabama",
+      "California",
+      "New York"
+    ]
+  }
+}

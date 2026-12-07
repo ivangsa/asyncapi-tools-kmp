@@ -1,0 +1,24 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator should render optional for non-required field\"",
+  "generator": "java",
+  "generatorOptions": {
+    "useOptionalForNullableProperties": true
+  },
+  "presets": [],
+  "input": {
+    "$id": "OtherClass",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "color": {
+        "type": "string"
+      },
+      "tools": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

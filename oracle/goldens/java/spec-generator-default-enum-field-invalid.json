@@ -1,0 +1,18 @@
+{
+  "case": "java/spec-generator-default-enum-field-invalid.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Owner",
+      "result": "public class Owner {\n  private LegalForm legalForm;\n  private Map<String, Object> additionalProperties;\n\n  public LegalForm getLegalForm() { return this.legalForm; }\n  public void setLegalForm(LegalForm legalForm) { this.legalForm = legalForm; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "LegalForm",
+      "result": "public enum LegalForm {\n  PERSON((String)\"PERSON\"), CORPORATION((String)\"CORPORATION\");\n\n  private final String value;\n\n  LegalForm(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static LegalForm fromValue(String value) {\n    for (LegalForm e : LegalForm.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    }
+  ]
+}

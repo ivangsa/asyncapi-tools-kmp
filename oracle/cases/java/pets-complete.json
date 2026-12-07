@@ -1,0 +1,16 @@
+{
+  "description": "Java: pets schema complete models with allowInheritance",
+  "generator": "java",
+  "generatorOptions": {
+    "processorOptions": {
+      "jsonSchema": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json",
+  "completeModels": {
+    "packageName": "pets"
+  }
+}

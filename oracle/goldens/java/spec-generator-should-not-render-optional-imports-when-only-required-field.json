@@ -1,0 +1,11 @@
+{
+  "case": "java/spec-generator-should-not-render-optional-imports-when-only-required-field.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "OtherClass",
+      "result": "public class OtherClass {\n  private String color;\n\n  public String getColor() { return this.color; }\n  public void setColor(String color) { this.color = color; }\n}",
+      "dependencies": []
+    }
+  ]
+}

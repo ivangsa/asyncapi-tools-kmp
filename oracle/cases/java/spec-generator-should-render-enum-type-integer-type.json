@@ -1,0 +1,16 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator should render `enum` type (integer type)\"",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "$id": "Numbers",
+    "type": "integer",
+    "enum": [
+      0,
+      1,
+      2,
+      3
+    ]
+  }
+}

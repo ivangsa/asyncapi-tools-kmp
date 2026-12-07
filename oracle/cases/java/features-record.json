@@ -1,0 +1,9 @@
+{
+  "description": "Java: modelType record",
+  "generator": "java",
+  "generatorOptions": {
+    "modelType": "record"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/java-features.json"
+}

@@ -1,0 +1,83 @@
+{
+  "case": "java/order-complete-default.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "",
+      "result": "package Asyncapi.Models;\nimport Asyncapi.Models.Discount;\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "package Asyncapi.Models;\n\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "package Asyncapi.Models;\nimport Asyncapi.Models.Address;\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "package Asyncapi.Models;\n\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "package Asyncapi.Models;\nimport Asyncapi.Models.LineItem;\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Order",
+      "result": "package Asyncapi.Models;\nimport Asyncapi.Models.Status;\nimport Asyncapi.Models.Priority;\nimport Asyncapi.Models.LineItem;\nimport Asyncapi.Models.Customer;\nimport Asyncapi.Models.Address;\nimport java.util.Map;\nimport java.util.UUID;\npublic class Order {\n  private UUID id;\n  private Status status;\n  private Priority priority;\n  private LineItem[] items;\n  private Customer customer;\n  private Address shippingAddress;\n  private Object billingAddress;\n  private Object[] tags;\n  private Object[] coordinates;\n  private Map<String, String> metadata;\n  private String notes;\n  private final String kind = \"order\";\n  private Double version = 1;\n  private Boolean paid;\n  private String reservedClass;\n  private String location;\n  private String name;\n  private String number_1stMinusChoice;\n  private Object anything;\n  private Map<String, Object> additionalProperties;\n\n  public UUID getId() { return this.id; }\n  public void setId(UUID id) { this.id = id; }\n\n  public Status getStatus() { return this.status; }\n  public void setStatus(Status status) { this.status = status; }\n\n  public Priority getPriority() { return this.priority; }\n  public void setPriority(Priority priority) { this.priority = priority; }\n\n  public LineItem[] getItems() { return this.items; }\n  public void setItems(LineItem[] items) { this.items = items; }\n\n  public Customer getCustomer() { return this.customer; }\n  public void setCustomer(Customer customer) { this.customer = customer; }\n\n  public Address getShippingAddress() { return this.shippingAddress; }\n  public void setShippingAddress(Address shippingAddress) { this.shippingAddress = shippingAddress; }\n\n  public Object getBillingAddress() { return this.billingAddress; }\n  public void setBillingAddress(Object billingAddress) { this.billingAddress = billingAddress; }\n\n  public Object[] getTags() { return this.tags; }\n  public void setTags(Object[] tags) { this.tags = tags; }\n\n  public Object[] getCoordinates() { return this.coordinates; }\n  public void setCoordinates(Object[] coordinates) { this.coordinates = coordinates; }\n\n  public Map<String, String> getMetadata() { return this.metadata; }\n  public void setMetadata(Map<String, String> metadata) { this.metadata = metadata; }\n\n  public String getNotes() { return this.notes; }\n  public void setNotes(String notes) { this.notes = notes; }\n\n  public String getKind() { return this.kind; }\n\n  public Double getVersion() { return this.version; }\n  public void setVersion(Double version) { this.version = version; }\n\n  public Boolean getPaid() { return this.paid; }\n  public void setPaid(Boolean paid) { this.paid = paid; }\n\n  public String getReservedClass() { return this.reservedClass; }\n  public void setReservedClass(String reservedClass) { this.reservedClass = reservedClass; }\n\n  public String getLocation() { return this.location; }\n  public void setLocation(String location) { this.location = location; }\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public String getNumber_1stMinusChoice() { return this.number_1stMinusChoice; }\n  public void setNumber_1stMinusChoice(String number_1stMinusChoice) { this.number_1stMinusChoice = number_1stMinusChoice; }\n\n  public Object getAnything() { return this.anything; }\n  public void setAnything(Object anything) { this.anything = anything; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.UUID;"
+      ]
+    },
+    {
+      "modelName": "Status",
+      "result": "package Asyncapi.Models;\n\n\npublic enum Status {\n  RESERVED_NEW((String)\"new\"), IN_PROGRESS((String)\"in progress\"), SHIPPED((String)\"shipped\"), DELIVERED_PLUS_RETURNED((String)\"delivered+returned\"), EMPTY((String)\"\");\n\n  private final String value;\n\n  Status(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static Status fromValue(String value) {\n    for (Status e : Status.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "package Asyncapi.Models;\n\n\npublic enum Priority {\n  NUMBER_1((int)1), NUMBER_2((int)2), NUMBER_3((int)3);\n\n  private final int value;\n\n  Priority(int value) {\n    this.value = value;\n  }\n\n  public int getValue() {\n    return value;\n  }\n\n  public static Priority fromValue(int value) {\n    for (Priority e : Priority.values()) {\n      if (e.value == value) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LineItem",
+      "result": "package Asyncapi.Models;\n\n\npublic class LineItem {\n  private String sku;\n  private int quantity;\n  private Double price;\n  private Object discount;\n\n  public String getSku() { return this.sku; }\n  public void setSku(String sku) { this.sku = sku; }\n\n  public int getQuantity() { return this.quantity; }\n  public void setQuantity(int quantity) { this.quantity = quantity; }\n\n  public Double getPrice() { return this.price; }\n  public void setPrice(Double price) { this.price = price; }\n\n  public Object getDiscount() { return this.discount; }\n  public void setDiscount(Object discount) { this.discount = discount; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Discount",
+      "result": "package Asyncapi.Models;\nimport Asyncapi.Models.DiscountKind;\n\npublic class Discount {\n  private String code;\n  private DiscountKind kind;\n\n  public String getCode() { return this.code; }\n  public void setCode(String code) { this.code = code; }\n\n  public DiscountKind getKind() { return this.kind; }\n  public void setKind(DiscountKind kind) { this.kind = kind; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "package Asyncapi.Models;\n\n\npublic enum DiscountKind {\n  PERCENT((Object)\"percent\"), FIXED((Object)\"fixed\"), NUMBER_3((Object)3), TRUE((Object)\"true\"), CURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT((Object)\"{\\\"custom\\\":\\\"x\\\"}\");\n\n  private final Object value;\n\n  DiscountKind(Object value) {\n    this.value = value;\n  }\n\n  public Object getValue() {\n    return value;\n  }\n\n  public static DiscountKind fromValue(Object value) {\n    for (DiscountKind e : DiscountKind.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Customer",
+      "result": "package Asyncapi.Models;\nimport Asyncapi.Models.Address;\nimport Asyncapi.Models.Order;\nimport java.util.Map;\npublic class Customer {\n  private String email;\n  private Address address;\n  private Order[] previousOrders;\n  private Map<String, Object> additionalProperties;\n\n  public String getEmail() { return this.email; }\n  public void setEmail(String email) { this.email = email; }\n\n  public Address getAddress() { return this.address; }\n  public void setAddress(Address address) { this.address = address; }\n\n  public Order[] getPreviousOrders() { return this.previousOrders; }\n  public void setPreviousOrders(Order[] previousOrders) { this.previousOrders = previousOrders; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Address",
+      "result": "package Asyncapi.Models;\nimport Asyncapi.Models.Country;\nimport java.util.Map;\npublic class Address {\n  private String street;\n  private String city;\n  private String zip;\n  private Country country;\n  private Map<String, Object> additionalProperties;\n\n  public String getStreet() { return this.street; }\n  public void setStreet(String street) { this.street = street; }\n\n  public String getCity() { return this.city; }\n  public void setCity(String city) { this.city = city; }\n\n  public String getZip() { return this.zip; }\n  public void setZip(String zip) { this.zip = zip; }\n\n  public Country getCountry() { return this.country; }\n  public void setCountry(Country country) { this.country = country; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Country",
+      "result": "package Asyncapi.Models;\n\n\npublic enum Country {\n  ES((String)\"ES\"), US((String)\"US\"), DE((String)\"DE\");\n\n  private final String value;\n\n  Country(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static Country fromValue(String value) {\n    for (Country e : Country.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    }
+  ]
+}

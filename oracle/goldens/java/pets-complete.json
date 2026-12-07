@@ -1,0 +1,79 @@
+{
+  "case": "java/pets-complete.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Pet",
+      "result": "package pets;\nimport pets.Cat;\nimport pets.Dog;\nimport java.util.Map;\n/**\n * Pet represents a union of types: Cat, Dog\n */\npublic interface Pet {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Featured",
+      "result": "package pets;\nimport pets.Cat;\nimport pets.Dog;\nimport java.util.Map;\n/**\n * Featured represents a union of types: Cat, Dog\n */\npublic interface Featured {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "",
+      "result": "package pets;\n\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetStore",
+      "result": "package pets;\nimport pets.Pet;\nimport pets.Featured;\nimport pets.Person;\nimport java.util.Map;\npublic class PetStore {\n  private Pet[] pets;\n  private Featured featured;\n  private Person owner;\n\n  public Pet[] getPets() { return this.pets; }\n  public void setPets(Pet[] pets) { this.pets = pets; }\n\n  public Featured getFeatured() { return this.featured; }\n  public void setFeatured(Featured featured) { this.featured = featured; }\n\n  public Person getOwner() { return this.owner; }\n  public void setOwner(Person owner) { this.owner = owner; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Cat",
+      "result": "package pets;\nimport pets.Pet;\nimport pets.Featured;\nimport pets.Animal;\nimport pets.CatAllOf_1;\nimport java.util.Map;\npublic class Cat implements Pet, Featured, Animal, CatAllOf_1 {\n  private String name;\n  private Integer age;\n  private final String kind = \"cat\";\n  private boolean indoor;\n  private Integer lives = 9;\n  private Map<String, Object> additionalProperties;\n\n  @Override\n  public String getName() { return this.name; }\n  @Override\n  public void setName(String name) { this.name = name; }\n\n  @Override\n  public Integer getAge() { return this.age; }\n  @Override\n  public void setAge(Integer age) { this.age = age; }\n\n  @Override\n  public String getKind() { return this.kind; }\n\n  @Override\n  public boolean getIndoor() { return this.indoor; }\n  @Override\n  public void setIndoor(boolean indoor) { this.indoor = indoor; }\n\n  @Override\n  public Integer getLives() { return this.lives; }\n  @Override\n  public void setLives(Integer lives) { this.lives = lives; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Animal",
+      "result": "package pets;\n\nimport java.util.Map;\npublic interface Animal {\n  String getName();\n  void setName(String name);\n\n  Integer getAge();\n  void setAge(Integer age);\n\n  String getKind();\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "CatAllOf_1",
+      "result": "package pets;\n\nimport java.util.Map;\npublic interface CatAllOf_1 {\n  String getKind();\n\n  boolean getIndoor();\n  void setIndoor(boolean indoor);\n\n  Integer getLives();\n  void setLives(Integer lives);\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Dog",
+      "result": "package pets;\nimport pets.Pet;\nimport pets.Featured;\nimport pets.Animal;\nimport pets.DogAllOf_1;\nimport pets.Breed;\nimport java.util.Map;\npublic class Dog implements Pet, Featured, Animal, DogAllOf_1 {\n  private String name;\n  private Integer age;\n  private final String kind = \"dog\";\n  private Breed breed;\n  private Dog[] friends;\n  private Map<String, Object> additionalProperties;\n\n  @Override\n  public String getName() { return this.name; }\n  @Override\n  public void setName(String name) { this.name = name; }\n\n  @Override\n  public Integer getAge() { return this.age; }\n  @Override\n  public void setAge(Integer age) { this.age = age; }\n\n  @Override\n  public String getKind() { return this.kind; }\n\n  @Override\n  public Breed getBreed() { return this.breed; }\n  public void setBreed(Breed breed) { this.breed = breed; }\n\n  @Override\n  public Dog[] getFriends() { return this.friends; }\n  @Override\n  public void setFriends(Dog[] friends) { this.friends = friends; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Breed",
+      "result": "package pets;\n\n\npublic enum Breed {\n  LABRADOR((String)\"labrador\"), BEAGLE((String)\"beagle\"), PUG((String)\"pug\");\n\n  private final String value;\n\n  Breed(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static Breed fromValue(String value) {\n    for (Breed e : Breed.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "DogAllOf_1",
+      "result": "package pets;\nimport pets.Breed;\nimport pets.Dog;\nimport java.util.Map;\npublic interface DogAllOf_1 {\n  String getKind();\n\n  Breed getBreed();\n  void setBreed(Breed breed);\n\n  Dog[] getFriends();\n  void setFriends(Dog[] friends);\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Person",
+      "result": "package pets;\nimport pets.Pet;\nimport java.util.Map;\npublic class Person {\n  private String firstName;\n  private Map<String, Pet> pets;\n  private Map<String, Object> scores;\n  private Map<String, Object> additionalProperties;\n\n  public String getFirstName() { return this.firstName; }\n  public void setFirstName(String firstName) { this.firstName = firstName; }\n\n  public Map<String, Pet> getPets() { return this.pets; }\n  public void setPets(Map<String, Pet> pets) { this.pets = pets; }\n\n  public Map<String, Object> getScores() { return this.scores; }\n  public void setScores(Map<String, Object> scores) { this.scores = scores; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

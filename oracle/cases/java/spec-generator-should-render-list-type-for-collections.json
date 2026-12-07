@@ -1,0 +1,18 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator should render List type for collections\"",
+  "generator": "java",
+  "generatorOptions": {
+    "collectionType": "List"
+  },
+  "presets": [],
+  "input": {
+    "$id": "CustomClass",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "arrayType": {
+        "type": "array"
+      }
+    }
+  }
+}

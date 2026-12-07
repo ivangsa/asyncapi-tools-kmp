@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "Shipment",
+  "title": "Shipment",
+  "description": "A shipment.\nCovers Java types, defaults and constraints.",
+  "examples": [{ "id": "a" }],
+  "type": "object",
+  "required": ["id", "count", "weight", "active", "createdOn", "tracking", "parcels", "mode"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid", "description": "Shipment id" },
+    "reference": { "type": "string", "pattern": "^[A-Z]{2}\\d+\\\\\"x\"$", "minLength": 3, "maxLength": 20 },
+    "count": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "bigCount": { "type": "integer", "format": "int64", "exclusiveMinimum": 0, "exclusiveMaximum": 1000000 },
+    "smallCount": { "type": "integer", "format": "int32", "default": 0 },
+    "weight": { "type": "number", "format": "float", "minimum": 0.5 },
+    "volume": { "type": "number", "format": "double", "exclusiveMinimum": 1.5, "default": 2.5 },
+    "active": { "type": "boolean", "default": false },
+    "fragile": { "type": "boolean", "default": true },
+    "nullableFlag": { "type": ["boolean", "null"] },
+    "createdOn": { "type": "string", "format": "date", "default": "2024-01-02" },
+    "pickupTime": { "type": "string", "format": "time", "default": "10:00:00Z" },
+    "deliveredAt": { "type": "string", "format": "date-time", "default": "2024-01-02T10:00:00Z" },
+    "transitTime": { "type": "string", "format": "duration" },
+    "label": { "type": "string", "format": "binary" },
+    "carrier": { "type": "string", "default": "" },
+    "tracking": { "type": "string", "format": "uuid", "default": "0b9e7c38-7e4b-4b1e-9c4e-1e1e1e1e1e1e" },
+    "tags": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 5, "description": "Free tags", "examples": [["a", "b"]] },
+    "codes": { "type": "array", "items": { "type": "integer" }, "uniqueItems": true },
+    "dimensions": { "type": "array", "items": [{ "type": "number" }, { "type": "number" }, { "type": "string" }], "additionalItems": false },
+    "parcels": { "type": "array", "items": { "$ref": "#/definitions/Parcel" } },
+    "attributes": { "type": "object", "additionalProperties": { "type": "integer" } },
+    "flags": { "type": "object", "additionalProperties": { "type": "boolean" } },
+    "mode": { "$ref": "#/definitions/Mode" },
+    "speed": { "title": "Speed", "type": "integer", "enum": [1, 2, 3], "default": 2 },
+    "ratio": { "title": "Ratio", "type": "number", "enum": [0.5, 1, 1.5], "format": "double" },
+    "mixed": { "title": "Mixed", "enum": ["one", 2, true, { "x": "y" }, null] },
+    "level": { "title": "Level", "enum": [1, 2.5] },
+    "kind": { "type": "string", "const": "parcel-shipment" },
+    "package": { "type": "string", "description": "reserved keyword" },
+    "1st-leg": { "type": "string" },
+    "destination": { "oneOf": [{ "$ref": "#/definitions/HomeAddress" }, { "$ref": "#/definitions/PickupPoint" }] },
+    "note": { "oneOf": [{ "type": "string" }, { "type": "integer" }] },
+    "anything": {}
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "Mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Transport mode",
+      "examples": ["air"],
+      "enum": ["air", "sea", "road+rail", "class"],
+      "default": "sea"
+    },
+    "Parcel": {
+      "title": "Parcel",
+      "type": "object",
+      "required": ["weight"],
+      "properties": {
+        "weight": { "type": "number", "exclusiveMinimum": 0 },
+        "mode": { "$ref": "#/definitions/Mode" },
+        "contents": { "type": "string", "maxLength": 100 }
+      }
+    },
+    "HomeAddress": {
+      "title": "HomeAddress",
+      "type": "object",
+      "properties": {
+        "street": { "type": "string" },
+        "zip": { "type": "string", "pattern": "^\\d{5}$" }
+      },
+      "additionalProperties": false
+    },
+    "PickupPoint": {
+      "title": "PickupPoint",
+      "type": "object",
+      "properties": {
+        "pointId": { "type": "integer" },
+        "opensAt": { "type": "string", "format": "time" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

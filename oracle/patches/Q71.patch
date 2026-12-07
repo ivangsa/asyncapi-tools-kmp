@@ -1,0 +1,25 @@
+--- a/src/generators/java/renderers/ClassRenderer.ts
++++ b/src/generators/java/renderers/ClassRenderer.ts
+@@ -272,7 +272,11 @@
+     const isDiscriminatorProperty =
+       property.unconstrainedPropertyName ===
+       model.options.discriminator?.discriminator;
+-    if (!isDiscriminatorProperty && property.property.originalInput?.default) {
++    if (
++      !isDiscriminatorProperty &&
++      property.property.originalInput?.default !== undefined &&
++      property.property.originalInput?.default !== null
++    ) {
+       return JavaDefaultRendererUtil.renderFieldWithDefault(property);
+     }
+ 
+@@ -294,7 +298,8 @@
+     const useOptional =
+       options.useOptionalForNullableProperties &&
+       !property.required &&
+-      !property.property.originalInput?.default;
++      (property.property.originalInput?.default === undefined ||
++        property.property.originalInput?.default === null);
+ 
+     const returnType = useOptional
+       ? `Optional<${property.property.type}>`

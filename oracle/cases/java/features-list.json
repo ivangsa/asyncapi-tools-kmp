@@ -1,0 +1,9 @@
+{
+  "description": "Java: collectionType List",
+  "generator": "java",
+  "generatorOptions": {
+    "collectionType": "List"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/java-features.json"
+}
