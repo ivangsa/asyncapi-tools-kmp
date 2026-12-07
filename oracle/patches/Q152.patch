@@ -1,0 +1,12 @@
+--- a/src/generators/php/presets/JsonSerializablePreset.ts
++++ b/src/generators/php/presets/JsonSerializablePreset.ts
+@@ -42,7 +42,8 @@
+             return `...$this->${property.propertyName},`;
+           }
+ 
+-          return `'${property.unconstrainedPropertyName}' => $this->${property.propertyName},`;
++          const key = property.unconstrainedPropertyName.replace(/[\\']/g, '\\$&');
++          return `'${key}' => $this->${property.propertyName},`;
+         }
+       );
+ 

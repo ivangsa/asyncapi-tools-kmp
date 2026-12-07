@@ -198,7 +198,7 @@ class PhpGoldensTest {
     }
 
     /** Built-in presets by upstream export name. */
-    private val portedPresets = setOf("PHP_DESCRIPTION_PRESET")
+    private val portedPresets = setOf("PHP_DESCRIPTION_PRESET", "PHP_JSON_SERIALIZABLE_PRESET")
 
     private fun unportedPreset(case: JsonObject): String? = case["presets"]?.jsonArray
         ?.map { it.jsonObject["name"]!!.jsonPrimitive.content }
@@ -211,6 +211,10 @@ class PhpGoldensTest {
             "PHP_DESCRIPTION_PRESET" -> {
                 if (options.isNotEmpty()) fail("unsupported $name options")
                 phpDescriptionPreset()
+            }
+            "PHP_JSON_SERIALIZABLE_PRESET" -> {
+                if (options.isNotEmpty()) fail("unsupported $name options")
+                phpJsonSerializablePreset()
             }
             else -> fail("unsupported preset $name")
         }

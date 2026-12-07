@@ -1,0 +1,21 @@
+{
+  "case": "php/presets-combined-json-first.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q15+Q150+Q151+Q152+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Described",
+      "result": "/**\n *   Root model with padded description  \n */\nfinal class Described implements \\JsonSerializable\n{\n  private Mode $mode;\n  private ?int $count;\n  private ?float $ratio;\n  private ?bool $flag;\n  private ?string $reservedEmpty;\n  private ?string $label;\n  private ?Child $child;\n  private mixed $choice;\n  private ?array $values;\n  private mixed $meta;\n  private mixed $additionalProperties;\n\n  public function getMode(): Mode { return $this->mode; }\n  public function setMode(Mode $mode): void { $this->mode = $mode; }\n\n  public function getCount(): ?int { return $this->count; }\n  public function setCount(?int $count): void { $this->count = $count; }\n\n  public function getRatio(): ?float { return $this->ratio; }\n  public function setRatio(?float $ratio): void { $this->ratio = $ratio; }\n\n  public function getFlag(): ?bool { return $this->flag; }\n  public function setFlag(?bool $flag): void { $this->flag = $flag; }\n\n  public function getReservedEmpty(): ?string { return $this->reservedEmpty; }\n  public function setReservedEmpty(?string $reservedEmpty): void { $this->reservedEmpty = $reservedEmpty; }\n\n  public function getLabel(): ?string { return $this->label; }\n  public function setLabel(?string $label): void { $this->label = $label; }\n\n  public function getChild(): ?Child { return $this->child; }\n  public function setChild(?Child $child): void { $this->child = $child; }\n\n  public function getChoice(): mixed { return $this->choice; }\n  public function setChoice(mixed $choice): void { $this->choice = $choice; }\n\n  public function getValues(): ?array { return $this->values; }\n  public function setValues(?array $values): void { $this->values = $values; }\n\n  public function getMeta(): mixed { return $this->meta; }\n  public function setMeta(mixed $meta): void { $this->meta = $meta; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n\n  public function jsonSerialize(): array\n  {\n    return [\n      'mode' => $this->mode,\n      'count' => $this->count,\n      'ratio' => $this->ratio,\n      'flag' => $this->flag,\n      'empty' => $this->reservedEmpty,\n      'label' => $this->label,\n      'child' => $this->child,\n      'choice' => $this->choice,\n      'values' => $this->values,\n      'meta' => $this->meta,\n      ...$this->additionalProperties,\n    ];\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Mode",
+      "result": "/**\n * Operating mode\n */\nenum Mode implements \\JsonSerializable\n{\n  case ON;\n  case OFF;\n\n  public function jsonSerialize(): mixed\n  {\n    return match($this) {\n      self::ON => \"on\",\n      self::OFF => \"off\",\n    };\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Child",
+      "result": "/**\n * A child\n */\nfinal class Child implements \\JsonSerializable\n{\n  private ?string $name;\n  private mixed $additionalProperties;\n\n  public function getName(): ?string { return $this->name; }\n  public function setName(?string $name): void { $this->name = $name; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n\n  public function jsonSerialize(): array\n  {\n    return [\n      'name' => $this->name,\n      ...$this->additionalProperties,\n    ];\n  }\n}\n",
+      "dependencies": []
+    }
+  ]
+}
