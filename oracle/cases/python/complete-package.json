@@ -1,0 +1,10 @@
+{
+  "description": "Python: complete models, custom package",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json",
+  "completeModels": {
+    "packageName": "com.acme.models"
+  }
+}

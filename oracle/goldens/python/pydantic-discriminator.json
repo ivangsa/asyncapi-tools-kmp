@@ -1,0 +1,45 @@
+{
+  "case": "python/pydantic-discriminator.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Garage",
+      "result": "class Garage(BaseModel): \n  favorite: Optional[Annotated[Union[Car, Truck], Field(discriminator='vehicle_type')]] = Field(default=None)\n  vehicles: Optional[List[Annotated[Union[Car, Truck], Field(discriminator='vehicle_type')]]] = Field(default=None)\n  additional_properties: Optional[dict[str, Any]] = Field(default=None, exclude=True)\n\n  @model_serializer(mode='wrap')\n  def custom_serializer(self, handler):\n    serialized_self = handler(self)\n    additional_properties = getattr(self, \"additional_properties\")\n    if additional_properties is not None:\n      for key, value in additional_properties.items():\n        # Never overwrite existing values, to avoid clashes\n        if not key in serialized_self:\n          serialized_self[key] = value\n\n    return serialized_self\n\n  @model_validator(mode='before')\n  @classmethod\n  def unwrap_additional_properties(cls, data):\n    if not isinstance(data, dict):\n      data = data.model_dump()\n    json_properties = list(data.keys())\n    known_object_properties = ['favorite', 'vehicles', 'additional_properties']\n    unknown_object_properties = [element for element in json_properties if element not in known_object_properties]\n    # Ignore attempts that validate regular models, only when unknown input is used we add unwrap extensions\n    if len(unknown_object_properties) == 0: \n      return data\n  \n    known_json_properties = ['favorite', 'vehicles', 'additionalProperties']\n    additional_properties = data.get('additional_properties', {})\n    for obj_key in unknown_object_properties:\n      if not known_json_properties.__contains__(obj_key):\n        additional_properties[obj_key] = data.pop(obj_key, None)\n    data['additional_properties'] = additional_properties\n    return data\n\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Union, Annotated, List, Dict, Optional",
+        "from pydantic import model_serializer, model_validator, BaseModel, Field"
+      ]
+    },
+    {
+      "modelName": "Car",
+      "result": "class Car(BaseModel): \n  vehicle_type: Literal['Car'] = Field(default='Car', frozen=True, alias='''vehicleType''')\n  length: Optional[float] = Field(default=None)\n  additional_properties: Optional[dict[str, Any]] = Field(default=None, exclude=True)\n\n  @model_serializer(mode='wrap')\n  def custom_serializer(self, handler):\n    serialized_self = handler(self)\n    additional_properties = getattr(self, \"additional_properties\")\n    if additional_properties is not None:\n      for key, value in additional_properties.items():\n        # Never overwrite existing values, to avoid clashes\n        if not key in serialized_self:\n          serialized_self[key] = value\n\n    return serialized_self\n\n  @model_validator(mode='before')\n  @classmethod\n  def unwrap_additional_properties(cls, data):\n    if not isinstance(data, dict):\n      data = data.model_dump()\n    json_properties = list(data.keys())\n    known_object_properties = ['vehicle_type', 'length', 'additional_properties']\n    unknown_object_properties = [element for element in json_properties if element not in known_object_properties]\n    # Ignore attempts that validate regular models, only when unknown input is used we add unwrap extensions\n    if len(unknown_object_properties) == 0: \n      return data\n  \n    known_json_properties = ['vehicleType', 'length', 'additionalProperties']\n    additional_properties = data.get('additional_properties', {})\n    for obj_key in unknown_object_properties:\n      if not known_json_properties.__contains__(obj_key):\n        additional_properties[obj_key] = data.pop(obj_key, None)\n    data['additional_properties'] = additional_properties\n    return data\n\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Literal, Dict, Optional",
+        "from pydantic import model_serializer, model_validator, BaseModel, Field"
+      ]
+    },
+    {
+      "modelName": "VehicleType",
+      "result": "class VehicleType(Enum): \n  CAR = \"Car\"\n  TRUCK = \"Truck\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Truck",
+      "result": "class Truck(BaseModel): \n  vehicle_type: Literal['Truck'] = Field(default='Truck', frozen=True, alias='''vehicleType''')\n  length: Optional[float] = Field(default=None)\n  additional_properties: Optional[dict[str, Any]] = Field(default=None, exclude=True)\n\n  @model_serializer(mode='wrap')\n  def custom_serializer(self, handler):\n    serialized_self = handler(self)\n    additional_properties = getattr(self, \"additional_properties\")\n    if additional_properties is not None:\n      for key, value in additional_properties.items():\n        # Never overwrite existing values, to avoid clashes\n        if not key in serialized_self:\n          serialized_self[key] = value\n\n    return serialized_self\n\n  @model_validator(mode='before')\n  @classmethod\n  def unwrap_additional_properties(cls, data):\n    if not isinstance(data, dict):\n      data = data.model_dump()\n    json_properties = list(data.keys())\n    known_object_properties = ['vehicle_type', 'length', 'additional_properties']\n    unknown_object_properties = [element for element in json_properties if element not in known_object_properties]\n    # Ignore attempts that validate regular models, only when unknown input is used we add unwrap extensions\n    if len(unknown_object_properties) == 0: \n      return data\n  \n    known_json_properties = ['vehicleType', 'length', 'additionalProperties']\n    additional_properties = data.get('additional_properties', {})\n    for obj_key in unknown_object_properties:\n      if not known_json_properties.__contains__(obj_key):\n        additional_properties[obj_key] = data.pop(obj_key, None)\n    data['additional_properties'] = additional_properties\n    return data\n\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Literal, Dict, Optional",
+        "from pydantic import model_serializer, model_validator, BaseModel, Field"
+      ]
+    }
+  ]
+}

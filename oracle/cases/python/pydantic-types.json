@@ -1,0 +1,11 @@
+{
+  "description": "Python: PYTHON_PYDANTIC_PRESET on the types schema",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "PYTHON_PYDANTIC_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/python-types.json"
+}

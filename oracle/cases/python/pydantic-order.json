@@ -1,0 +1,11 @@
+{
+  "description": "Python: PYTHON_PYDANTIC_PRESET on the order schema",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "PYTHON_PYDANTIC_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

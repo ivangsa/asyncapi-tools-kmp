@@ -1,0 +1,13 @@
+{
+  "description": "Python: pets schema with allowInheritance",
+  "generator": "python",
+  "generatorOptions": {
+    "processorOptions": {
+      "jsonSchema": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

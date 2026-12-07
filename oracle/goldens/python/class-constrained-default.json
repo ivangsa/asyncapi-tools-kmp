@@ -1,0 +1,37 @@
+{
+  "case": "python/class-constrained-default.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Constrained",
+      "result": "class Constrained: \n  def __init__(self, input: Dict):\n    self._code: str = input['code']\n    if 'short' in input:\n      self._short: str = input['short']\n    if 'any_pattern' in input:\n      self._any_pattern: str = input['any_pattern']\n    if 'date' in input:\n      self._date: str = input['date']\n    self._quantity: int = input['quantity']\n    if 'big' in input:\n      self._big: int = input['big']\n    self._ratio: float = input['ratio']\n    if 'factor' in input:\n      self._factor: float = input['factor']\n    if 'legacy' in input:\n      self._legacy: float = input['legacy']\n    self._tags: List[str] = input['tags']\n    if 'matrix' in input:\n      self._matrix: List[List[int]] = input['matrix']\n    if 'pair' in input:\n      self._pair: tuple[str, int] = input['pair']\n    if 'level' in input:\n      self._level: Level = Level(input['level'])\n    if 'flag' in input:\n      self._flag: bool = input['flag']\n    self._nested: NestedLimits = NestedLimits(input['nested'])\n    if 'limits' in input:\n      self._limits: dict[str, int] = input['limits']\n    if 'empty' in input:\n      self._empty: EmptyObject = EmptyObject(input['empty'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def code(self) -> str:\n    return self._code\n  @code.setter\n  def code(self, code: str):\n    self._code = code\n\n  @property\n  def short(self) -> str:\n    return self._short\n  @short.setter\n  def short(self, short: str):\n    self._short = short\n\n  @property\n  def any_pattern(self) -> str:\n    return self._any_pattern\n  @any_pattern.setter\n  def any_pattern(self, any_pattern: str):\n    self._any_pattern = any_pattern\n\n  @property\n  def date(self) -> str:\n    return self._date\n  @date.setter\n  def date(self, date: str):\n    self._date = date\n\n  @property\n  def quantity(self) -> int:\n    return self._quantity\n  @quantity.setter\n  def quantity(self, quantity: int):\n    self._quantity = quantity\n\n  @property\n  def big(self) -> int:\n    return self._big\n  @big.setter\n  def big(self, big: int):\n    self._big = big\n\n  @property\n  def ratio(self) -> float:\n    return self._ratio\n  @ratio.setter\n  def ratio(self, ratio: float):\n    self._ratio = ratio\n\n  @property\n  def factor(self) -> float:\n    return self._factor\n  @factor.setter\n  def factor(self, factor: float):\n    self._factor = factor\n\n  @property\n  def legacy(self) -> float:\n    return self._legacy\n  @legacy.setter\n  def legacy(self, legacy: float):\n    self._legacy = legacy\n\n  @property\n  def tags(self) -> List[str]:\n    return self._tags\n  @tags.setter\n  def tags(self, tags: List[str]):\n    self._tags = tags\n\n  @property\n  def matrix(self) -> List[List[int]]:\n    return self._matrix\n  @matrix.setter\n  def matrix(self, matrix: List[List[int]]):\n    self._matrix = matrix\n\n  @property\n  def pair(self) -> tuple[str, int]:\n    return self._pair\n  @pair.setter\n  def pair(self, pair: tuple[str, int]):\n    self._pair = pair\n\n  @property\n  def level(self) -> Level:\n    return self._level\n  @level.setter\n  def level(self, level: Level):\n    self._level = level\n\n  @property\n  def flag(self) -> bool:\n    return self._flag\n  @flag.setter\n  def flag(self, flag: bool):\n    self._flag = flag\n\n  @property\n  def nested(self) -> NestedLimits:\n    return self._nested\n  @nested.setter\n  def nested(self, nested: NestedLimits):\n    self._nested = nested\n\n  @property\n  def limits(self) -> dict[str, int]:\n    return self._limits\n  @limits.setter\n  def limits(self, limits: dict[str, int]):\n    self._limits = limits\n\n  @property\n  def empty(self) -> EmptyObject:\n    return self._empty\n  @empty.setter\n  def empty(self, empty: EmptyObject):\n    self._empty = empty\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import List, Any, Dict"
+      ]
+    },
+    {
+      "modelName": "Level",
+      "result": "class Level(Enum): \n  LOW = \"low\"\n  MID = \"mid\"\n  HIGH = \"high\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "NestedLimits",
+      "result": "class NestedLimits: \n  def __init__(self, input: Dict):\n    self._count: int = input['count']\n    if 'label' in input:\n      self._label: str = input['label']\n\n  @property\n  def count(self) -> int:\n    return self._count\n  @count.setter\n  def count(self, count: int):\n    self._count = count\n\n  @property\n  def label(self) -> str:\n    return self._label\n  @label.setter\n  def label(self, label: str):\n    self._label = label\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Dict"
+      ]
+    },
+    {
+      "modelName": "EmptyObject",
+      "result": "class EmptyObject: \n  def __init__(self, input: Dict):\n    \"\"\"\n    No properties\n    \"\"\"\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Dict"
+      ]
+    }
+  ]
+}
