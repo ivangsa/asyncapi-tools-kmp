@@ -5,7 +5,8 @@
 set -eu
 cd "$(dirname "$0")"
 PIN=f8e205b
-UP=../.upstream/modelina
+# UPSTREAM_DIR: pinned upstream sources outside this checkout (e.g. the main checkout when running from a worktree).
+UP=${UPSTREAM_DIR:-../.upstream}/modelina
 [ -d "$UP/.git" ] || sh ../porting/tools/fetch-upstream.sh
 PATCHES=$(ls patches/*.patch 2>/dev/null | LC_ALL=C sort || true)
 STAMP=$PIN

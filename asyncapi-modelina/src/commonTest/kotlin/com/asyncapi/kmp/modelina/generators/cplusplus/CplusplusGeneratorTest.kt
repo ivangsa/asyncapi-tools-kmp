@@ -4,6 +4,7 @@ import com.asyncapi.kmp.modelina.render.PropertyPresetArgs
 import com.asyncapi.kmp.modelina.testing.SnapFile
 import com.asyncapi.kmp.modelina.testing.assertMatchesSnapshot
 import com.asyncapi.kmp.modelina.testing.parseJson
+import com.asyncapi.kmp.modelina.testing.prettyFormat
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -43,13 +44,21 @@ class CplusplusGeneratorTest {
         """{ "${'$'}id": "States", "enum": ["test+", "${'$'}test", "test-", "test?!", "*test"] }""",
     )
 
-    // QUIRK Q161 (fixed): `enum` -> `reserved_enum` (upstream `_enum` -> `enum` -> `reserved_enum`); either way it
-    // collides with `reservedEnum`, which overwrites it (core property-key dedup, all languages)
+    // QUIRK Q161 (fixed): `enum` -> `reserved_enum` (upstream `_enum` -> `enum` -> `reserved_enum`).
+    // QUIRK Q180 (fixed): upstream drops `enum`, overwritten by `reservedEnum` (also `reserved_enum`); ours renames
+    // `reservedEnum` to `reserved_reserved_enum`.
     @Test
-    fun `Class should not render reserved keyword`() = assertSingleModel(
-        "Class should not render reserved keyword",
-        """{ "${'$'}id": "Address", "type": "object", "properties": { "enum": { "type": "string" }, "reservedEnum": { "type": "string" } }, "additionalProperties": false }""",
-    )
+    fun `Class should not render reserved keyword`() {
+        val models = generator.generate(
+            parseJson("""{ "${'$'}id": "Address", "type": "object", "properties": { "enum": { "type": "string" }, "reservedEnum": { "type": "string" } }, "additionalProperties": false }"""),
+        )
+        assertEquals(1, models.size)
+        val fixed = snap[key("Class should not render reserved keyword")].replace(
+            "  std::optional<std::string> reserved_enum;\n",
+            "  std::optional<std::string> reserved_enum;\n  std::optional<std::string> reserved_reserved_enum;\n",
+        )
+        assertEquals(fixed, prettyFormat(models[0].result))
+    }
 
     @Test
     fun `Class should render 'class' type`() = assertSingleModel(

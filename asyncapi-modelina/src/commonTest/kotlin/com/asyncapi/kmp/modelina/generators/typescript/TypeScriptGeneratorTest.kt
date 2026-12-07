@@ -273,4 +273,16 @@ class TypeScriptGeneratorTest {
         }
         """,
     )
+
+    // QUIRK Q182 (fixed): not upstream; upstream treats a falsy rendered const (`0`) as no const.
+    @Test
+    fun `should render a falsy const value returned by a custom constant constraint`() {
+        val gen = TypeScriptGenerator(
+            TypeScriptOptions(modelType = TsModelType.INTERFACE, constraints = TypeScriptDefaultConstraints.copy(constant = { 0 })),
+        )
+        val models = gen.generate(
+            parseJson("""{ "${'$'}id": "Test", "type": "object", "properties": { "zero": { "type": "integer", "const": 0 } }, "additionalProperties": false }"""),
+        )
+        assertEquals("interface Test {\n  zero?: 0;\n}", models[0].result)
+    }
 }

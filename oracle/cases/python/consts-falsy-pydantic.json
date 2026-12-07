@@ -1,0 +1,11 @@
+{
+  "description": "Python: falsy vs truthy const values (OQ18), PYTHON_PYDANTIC_PRESET",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "PYTHON_PYDANTIC_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/falsy-consts.json"
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Python: falsy vs truthy const values (OQ18), defaults",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/falsy-consts.json"
+}

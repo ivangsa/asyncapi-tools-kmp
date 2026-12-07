@@ -1,0 +1,7 @@
+{
+  "description": "Scala: property keys whose constrained names collide (Q180), defaults",
+  "generator": "scala",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/property-collisions.json"
+}

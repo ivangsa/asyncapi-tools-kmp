@@ -1,0 +1,7 @@
+{
+  "description": "C#: property keys whose constrained names collide (Q180), defaults",
+  "generator": "csharp",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/property-collisions.json"
+}

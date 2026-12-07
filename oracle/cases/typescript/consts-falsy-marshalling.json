@@ -1,0 +1,14 @@
+{
+  "description": "TypeScript: falsy vs truthy const values (OQ18), TS_COMMON_PRESET marshalling",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "TS_COMMON_PRESET",
+      "options": {
+        "marshalling": true
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/falsy-consts.json"
+}

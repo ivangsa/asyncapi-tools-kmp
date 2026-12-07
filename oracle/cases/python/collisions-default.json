@@ -1,0 +1,7 @@
+{
+  "description": "Python: property keys whose constrained names collide (Q180), defaults",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/property-collisions.json"
+}

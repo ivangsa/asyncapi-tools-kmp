@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "Consts",
+  "title": "Consts",
+  "description": "Falsy and truthy const values side by side (OQ18).",
+  "type": "object",
+  "required": ["boolFalse", "boolTrue", "intZero", "intOne", "strEmpty", "strA"],
+  "properties": {
+    "boolFalse": { "type": "boolean", "const": false },
+    "boolTrue": { "type": "boolean", "const": true },
+    "intZero": { "type": "integer", "const": 0 },
+    "intOne": { "type": "integer", "const": 1 },
+    "numZero": { "type": "number", "const": 0.0 },
+    "strEmpty": { "type": "string", "const": "" },
+    "strA": { "type": "string", "const": "a" },
+    "enumFalse": { "enum": [false, true], "const": false },
+    "enumTrue": { "enum": [false, true], "const": true },
+    "levelZero": { "type": "integer", "enum": [0, 1], "const": 0 },
+    "levelOne": { "type": "integer", "enum": [0, 1], "const": 1 },
+    "kindEmpty": { "type": "string", "enum": ["", "a"], "const": "" },
+    "kindA": { "type": "string", "enum": ["", "a"], "const": "a" }
+  }
+}
