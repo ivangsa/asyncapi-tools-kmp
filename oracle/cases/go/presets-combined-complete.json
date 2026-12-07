@@ -1,0 +1,26 @@
+{
+  "description": "Go: description + common presets, complete models, tabs, custom union names",
+  "generator": "go",
+  "generatorOptions": {
+    "indentation": {
+      "type": "tabs",
+      "size": 1
+    },
+    "unionAnyModelName": "Anything"
+  },
+  "presets": [
+    {
+      "name": "GO_DESCRIPTION_PRESET"
+    },
+    {
+      "name": "GO_COMMON_PRESET",
+      "options": {
+        "addJsonTag": true
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/described.json",
+  "completeModels": {
+    "packageName": "described"
+  }
+}

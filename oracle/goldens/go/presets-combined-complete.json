@@ -1,0 +1,28 @@
+{
+  "case": "go/presets-combined-complete.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Choice",
+      "result": "\npackage described\n\ntype Choice struct {\n\tstring `json:\"-,omitempty\"`\n\tint `json:\"-,omitempty\"`\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Described",
+      "result": "\npackage described\n\n// Root model with padded description\ntype Described struct {\n\t// Operating mode\n\tMode *Mode `json:\"mode\" binding:\"required\"`\n\tCount int `json:\"count,omitempty\"`\n\tRatio float64 `json:\"ratio,omitempty\"`\n\tFlag bool `json:\"flag,omitempty\"`\n\tEmpty string `json:\"empty,omitempty\"`\n\t// Multi\n\t// line\n\t// description\n\tLabel string `json:\"label,omitempty\"`\n\t// A child\n\tChild *Child `json:\"child,omitempty\"`\n\t// A union\n\tChoice *Choice `json:\"choice,omitempty\"`\n\t// Some values\n\tValues []string `json:\"values,omitempty\"`\n\t// Free metadata\n\tMeta map[string]string `json:\"meta,omitempty\"`\n\tAdditionalProperties map[string]interface{} `json:\"-,omitempty\"`\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Mode",
+      "result": "\npackage described\nimport (  \n  \"encoding/json\"\n)\n// Operating mode\ntype Mode uint\n\nconst (\n\tModeOn Mode = iota\n\tModeOff\n)\n\n// Value returns the value of the enum.\nfunc (op Mode) Value() any {\n\tif op >= Mode(len(ModeValues)) {\n\t\treturn nil\n\t}\n\treturn ModeValues[op]\n}\n\nvar ModeValues = []any{\"on\",\"off\"}\nvar ValuesToMode = map[any]Mode{\n\tModeValues[ModeOn]: ModeOn,\n\tModeValues[ModeOff]: ModeOff,\n}\n\n \nfunc (op *Mode) UnmarshalJSON(raw []byte) error {\n  var v any\n  if err := json.Unmarshal(raw, &v); err != nil {\n  return err\n  }\n  *op = ValuesToMode[v]\n  return nil\n}\n\nfunc (op Mode) MarshalJSON() ([]byte, error) {\n  return json.Marshal(op.Value())\n}",
+      "dependencies": [
+        "encoding/json"
+      ]
+    },
+    {
+      "modelName": "Child",
+      "result": "\npackage described\n\n// A child\ntype Child struct {\n\t// Child name\n\tName string `json:\"name,omitempty\"`\n\tAdditionalProperties map[string]interface{} `json:\"-,omitempty\"`\n}",
+      "dependencies": []
+    }
+  ]
+}

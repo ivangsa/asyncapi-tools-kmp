@@ -1,0 +1,11 @@
+{
+  "description": "Go: GO_DESCRIPTION_PRESET on order schema",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "GO_DESCRIPTION_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

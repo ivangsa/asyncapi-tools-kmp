@@ -200,7 +200,7 @@ class GoGoldensTest {
     }
 
     /** Built-in presets by upstream export name. */
-    private val portedPresets = setOf("GO_COMMON_PRESET")
+    private val portedPresets = setOf("GO_COMMON_PRESET", "GO_DESCRIPTION_PRESET")
 
     private fun unportedPreset(case: JsonObject): String? = case["presets"]?.jsonArray
         ?.map { it.jsonObject["name"]!!.jsonPrimitive.content }
@@ -219,6 +219,10 @@ class GoGoldensTest {
                     }
                 }
                 goCommonPreset(presetOptions)
+            }
+            "GO_DESCRIPTION_PRESET" -> {
+                if (options.isNotEmpty()) fail("unsupported $name options")
+                goDescriptionPreset()
             }
             else -> fail("unsupported preset $name")
         }
