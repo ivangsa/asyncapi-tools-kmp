@@ -53,21 +53,119 @@ Upstream command names, positionals, exit-code ranges and `--json` envelope kept
 
 ## Flag mapping (upstream → KMP)
 
-| Command | Upstream | KMP |
-|---|---|---|
-| all | `--json` | same |
-| `generate models` | `--tsXxx`, `--javaXxx`, `--csharpXxx`, `--goXxx`, `--pyDantic` | accepted as aliases → preset/option config (D29) |
-| `generate models` | – | `--config`, `--preset name[:k=v]`, `--option k=v` |
-| `generate models` | `--no-interactive` | accepted, no-op (never interactive) |
-| `validate` | `--diagnostics-format` 12 values (5 fall back to stylish) | `stylish\|json`; others = error |
-| `validate` | `--score`, `--suppressWarnings`, `--suppressAllWarnings`, `-w` | rejected (no semantic rules) |
-| all with input | `--proxyHost/--proxyPort` (main doc only) | same + env proxy; applies to every fetch (D30) |
-| all with input | – | `-` = stdin |
-| `generate fromTemplate` | `-p`, `-o`, `--force-write`, `-n/--no-overwrite` | same |
-| `generate fromTemplate` | `-i/--install`, `--registry-*`, `-d/--disable-hook`, `--map-base-url`, `--debug`, `-w` | rejected with explanation |
-| `generate fromTemplate` | – | `--trust-template-scripts`, `--no-cache` |
+Every upstream command/flag of cli v6.3.1 (`src/apps/cli/commands/**`, `internal/flags/**`, `internal/args/**`, modelina-cli `ModelinaFlags`/`ModelinaArgs`, oclif config). Decision: **same** (name, short, values, semantics), **alias** (accepted, mapped to the KMP option), **added** (KMP only), **rejected** (clear error, never silently ignored), **no-op** (accepted, documented), **out** (command out of scope: error, D25/D40), **TBD (task)** (decided by that task, which updates the row).
+State today (C.002): only the tree, `--json`, `--help`, `--version` and topic commands work; every other command is a stub (`not implemented yet (<task>)`, exit 1) or out of scope (exit 127, message with the alternative).
 
-Complete per-command table: task C.002.
+### Global
+
+| Command | Upstream | KMP | Decision |
+|---|---|---|---|
+| all | `--json` | same envelope + key order; 2-space JSON for results/errors (oclif `logJson`), compact for unknown command (hook) | same |
+| all | `-h, --help` | same (clikt help text) | same |
+| root | `--version`, `--v` | prints `asyncapi-cli/<v>`, `asyncapi-parser/<v>`, `asyncapi-modelina/<v>` (D32) | same (output differs, D32) |
+| root | `@file` argv expansion | none (clikt `@argfile` disabled, like oclif) | same |
+| all with input | – | `-` = stdin (D30) | added (C.003) |
+| all with input | `--proxyHost`/`--proxyPort` (main doc only) | same names + `HTTPS_PROXY`/`NO_PROXY`; every fetch incl. remote `$ref` (D30) | same (C.003) |
+| `autocomplete [shell]` (@oclif/plugin-autocomplete) | `-r, --refresh-cache` | stub | TBD (D.001) |
+
+### Commands
+
+| Command | Upstream arg/flag | KMP | Decision |
+|---|---|---|---|
+| `bundle <files...>` (C.013) | `<files...>` (variadic) | same | same |
+| | `-o, --output` | same | same |
+| | `-b, --base` | | TBD (C.013) |
+| | `-d, --baseDir` | | TBD (C.013) |
+| | `-x, --xOrigin` | | TBD (C.013) |
+| `config analytics` (C.004) | `-d, --disable`, `-e, --enable`, `-s, --status` | accepted, prints "no telemetry collected", exit 0 (D32) | no-op |
+| `config auth add <pattern> <token>` (C.004) | `<pattern>`, `<token>` | same, same file (D30) | same |
+| | `-a, --auth-type` | same | same |
+| | `-h, --header` (multiple; `-h` is not help here) | same | same |
+| `config context add <context-name> <spec-file-path>` (C.004) | args | same | same |
+| | `-s, --set-current` | same | same |
+| `config context current`, `list` (C.004) | – | same | same |
+| `config context edit <context-name> <new-spec-file-path>` (C.004) | args | same | same |
+| `config context init [context-file-path]` (C.004) | arg | same | same |
+| `config context remove <context-name>`, `use <context-name>` (C.004) | arg | same | same |
+| `config versions` (C.004) | – | cli/parser/modelina versions (D32) | same (output differs) |
+| `convert [spec-file]` | `-o`, `-f, --format`, `-t, --target-version`, `-p, --perspective`, `--proxyHost`, `--proxyPort` | exit 127: use upstream CLI / `@asyncapi/converter` | out (D25) |
+| `diff <old> <new>` (C.016) | `<old>`, `<new>` | same | same |
+| | `-f, --format` json\|yaml\|yml\|md | same | same |
+| | `-t, --type` breaking\|non-breaking\|unclassified\|all | same | same |
+| | `--markdownSubtype` json\|yaml\|yml | same | same |
+| | `-o, --overrides` | same | same |
+| | `--no-error` | same | same |
+| | `-w, --watch` | | TBD (C.016) |
+| | `--[no-]log-diagnostics`, `--diagnostics-format`, `--fail-severity`, `-s, --save-output` | | TBD (C.016) |
+| `format [spec-file]` (C.007) | `[spec-file]` | same | same |
+| | `-f, --format` yaml\|yml\|json (default json) | same | same |
+| | `-o, --output` | same | same |
+| `generate client <language> [asyncapi]` | all `generate fromTemplate` flags | exit 127: use `generate fromTemplate <asyncapi> <set>` | out (D25, D40) |
+| `generate fromTemplate [asyncapi] [template]` (G.007) | `[asyncapi]`, `[template]` (template = set: built-in/dir/zip/https/git, D36) | same positions | same |
+| | `-o, --output` | same | same |
+| | `-p, --param` (multiple, `k=v`) | same | same |
+| | `--force-write` | same | same |
+| | `-n, --no-overwrite` (multiple, glob) | same | same |
+| | `--proxyHost`, `--proxyPort` | same (D30) | same |
+| | `-i, --install` | npm install: error with explanation (D40) | rejected |
+| | `--registry-url`, `--registry-auth`, `--registry-token` | npm registry: error (D40) | rejected |
+| | `-d, --disable-hook` (multiple) | no hooks: error (D40) | rejected |
+| | `--map-base-url` | error (cli-port table) | rejected |
+| | `--debug` | error (cli-port table) | rejected |
+| | `-w, --watch` | error (cli-port table) | rejected |
+| | `--no-interactive` | | TBD (G.007) |
+| | – | `--trust-template-scripts` (D38, D40) | added |
+| | – | `--no-cache` (D36, D40) | added |
+| | – | `--config <yaml\|json>` (set options, D36) | added |
+| `generate models <language> <file>` (C.006) | `<language>` typescript\|csharp\|golang\|java\|javascript\|dart\|python\|rust\|kotlin\|php\|cplusplus\|scala | same values | same |
+| | `<file>` | same + `-` (D30) | same |
+| | `-o, --output` (absent = stdout) | same | same |
+| | `--packageName` | same | same |
+| | `--namespace` | same | same |
+| | `--tsModelType`, `--tsEnumType`, `--tsModuleSystem`, `--tsIncludeComments`, `--tsExportType`, `--tsJsonBinPack`, `--tsMarshalling`, `--tsExampleInstance`, `--tsRawPropertyNames` | → preset/option config (D29) | alias |
+| | `--csharpAutoImplement`, `--csharpNewtonsoft`, `--csharpArrayType`, `--csharpHashcode`, `--csharpEqual`, `--csharpSystemJson` | → preset/option config (D29) | alias |
+| | `--goIncludeComments`, `--goIncludeTags` | → preset/option config (D29) | alias |
+| | `--javaIncludeComments`, `--javaJackson`, `--javaConstraints`, `--javaArrayType` | → preset/option config (D29) | alias |
+| | `--pyDantic` | → preset/option config (D29) | alias |
+| | `--no-interactive` | never interactive | no-op |
+| | `--proxyHost`, `--proxyPort` | same (D30) | same |
+| | `--[no-]log-diagnostics`, `--diagnostics-format`, `--fail-severity`, `-s, --save-output` | | TBD (C.006) |
+| | – | `--config <yaml\|json>`, `--preset name[:k=v,...]` (repeatable), `--option k=v` (repeatable) (D29) | added |
+| `new file` (C.008) | `-n, --file-name` | same | same |
+| | `-e, --example` | same | same |
+| | `-s, --studio`, `-y, --yes`, `-p, --port` | open/install Studio: error (Studio out, D25) | rejected |
+| | `--no-tty` | | TBD (C.008) |
+| `new template` (G.007) | `-n, --name`, `-t, --template`, `-f, --file`, `--force-write` | scaffolds a text template set (D40) | TBD (G.007) |
+| `optimize [spec-file]` (C.016) | `[spec-file]` | same | same |
+| | `-p, --optimization` (multiple) remove-components\|reuse-components\|move-duplicates-to-components\|move-all-to-components | same | same |
+| | `-i, --ignore` (multiple) schema | same | same |
+| | `-o, --output` terminal\|new-file\|overwrite | same | same |
+| | `--no-tty` | | TBD (C.016) |
+| | `--proxyHost`, `--proxyPort` | same (D30) | same |
+| `pretty <spec-file>` (C.007) | `<spec-file>` | same | same |
+| | `-o, --output` | same | same |
+| `start api` | `-m, --mode`, `-p, --port` | exit 127 | out (D25) |
+| `start preview <spec-file>` | `-p, --port`, `-b, --base`, `-d, --baseDir`, `-x, --xOrigin`, `-l, --suppressLogs`, `-y, --yes`, `-B, --noBrowser` | exit 127 | out (D25) |
+| `start studio [spec-file]` | `-f, --file`, `-p, --port`, `--no-interactive`, `-y, --yes`, `-B, --noBrowser` | exit 127 | out (D25) |
+| `studio install` | `-y, --yes` | exit 127 | out (D25) |
+| `validate [spec-file]` (C.011) | `[spec-file]` | same + `-` (D30) | same |
+| | `--[no-]log-diagnostics` | same | same |
+| | `--diagnostics-format` (12 values, 5 fall back to stylish) | `stylish\|json`; other values = error (D28) | same (values restricted) |
+| | `--fail-severity` error\|warn\|info\|hint | same | same |
+| | `-s, --save-output` | same | same |
+| | `--proxyHost`, `--proxyPort` | same (D30) | same |
+| | `-w, --watch` | error: no watch mode (D28) | rejected |
+| | `--score` | error: no semantic rules (D28) | rejected |
+| | `--suppressWarnings` (multiple), `--suppressAllWarnings` | error: no semantic rules (D28) | rejected |
+
+Group commands (`config`, `config auth`, `config context`, `generate`, `new`, `start`, `studio`, bare `asyncapi`) without a subcommand: help, exit 0; `--json` → `{topic, help, warnings: []}` like upstream (`config auth` has no upstream index command: treated as a topic).
+
+### Errors and exit codes (C.002)
+- `CliErrorCode` = upstream `error-codes.ts` (84 codes, same names/exit codes); `ApplicationError(code, message, details)`, exit code from code. Human output: stderr `<name>: <message>`; `--json`: envelope on stdout, `data` = details.
+- clikt usage errors (upstream oclif parse errors → `mapError` regexes): missing argument/required option → 50 `CLI_ARGUMENT_REQUIRED`; unknown flag, unexpected argument → 51 `CLI_FLAG_INVALID`; bad value / missing option value → 51 `CLI_FLAG_VALUE_INVALID`; mutually exclusive → 52 `CLI_OPTIONS_CONFLICT`; unknown command (and unknown flag on the root, like oclif) → 127 `COMMAND_NOT_FOUND` with `data {command, suggestion}`; interrupted (Abort, SIGINT) → 130; anything else → 1 `INTERNAL_ERROR`.
+- Library exceptions (parser, Modelina, I/O) are mapped by the task wiring them (typed, no message regexes, D20).
+- Stubs: exit 1 `INTERNAL_ERROR` "not implemented yet (<task>)"; out-of-scope commands: exit 127 `COMMAND_NOT_FOUND` with the alternative.
+- Run: `./gradlew :asyncapi-cli:jvmRun --args="..."`; Node: `node build/js/packages/asyncapi-tools-kmp-asyncapi-cli/kotlin/asyncapi-tools-kmp-asyncapi-cli.mjs ...` (after `:asyncapi-cli:jsProductionExecutableCompileSync`). Packaging: D.001/D.003.
 
 ## Oracle (D31)
 - `oracle/cli`: pinned `@asyncapi/cli@6.3.1` (+ its bundler/optimizer/diff versions); cases `oracle/cli/cases/*.json` → goldens (exit code, `--json` stdout, file tree).
