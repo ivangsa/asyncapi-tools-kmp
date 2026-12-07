@@ -1,0 +1,11 @@
+--- a/src/generators/php/presets/DescriptionPreset.ts
++++ b/src/generators/php/presets/DescriptionPreset.ts
+@@ -8,7 +8,7 @@
+   content: string;
+   model: ConstrainedObjectModel | ConstrainedEnumModel;
+ }): string {
+-  if (!model.originalInput['description']) {
++  if (!model.originalInput?.['description']) {
+     return content;
+   }
+ 
