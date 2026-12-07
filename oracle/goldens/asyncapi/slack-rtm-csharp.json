@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/slack-rtm-csharp.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q150+Q151+Q152+Q160+Q161+Q180+Q181+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
   "models": [
     {
       "modelName": "",
