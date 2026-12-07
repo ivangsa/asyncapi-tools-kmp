@@ -46,12 +46,13 @@ import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
 /**
- * The public API as Java sees it (D9): `@JvmOverloads` constructors/factories, `<Lang>Presets`/`<Lang>Constrainers`
+ * The public API as Java sees it (D9): `@JvmOverloads` constructors/factories, builders (M6.016), `<Lang>Presets`/`<Lang>Constrainers`
  * facades, hooks as lambdas, `ModelinaBlocking` for the `$ref` entry points. Per language: a generator run with
  * options, a preset factory, a lambda hook, `generateToFiles` and the blocking `$ref` entry point.
  */
 public class JavaApiTest {
     private static final String MARKER = "JAVA_HOOK";
+    private static final ModelLogger LOGGER = new ModelLogger() { };
 
     @Rule
     public TemporaryFolder tmp = new TemporaryFolder();
@@ -119,9 +120,13 @@ public class JavaApiTest {
 
     @Test
     public void typescript() throws IOException {
-        TypeScriptOptions options = new TypeScriptOptions(new Indentation(IndentationTypes.SPACES, 4), List.of(
-            TypeScriptPresets.typeScriptCommonPreset(new TsCommonPresetOptions(true)),
-            new TypeScriptPreset(new TsClassPreset(null, args -> marker(args.getContent())))));
+        assertEquals(NamedArgOptions.typescript(), TypeScriptOptions.builder().rawPropertyNames(true).build());
+        TypeScriptOptions options = TypeScriptOptions.builder()
+            .indentation(Indentation.builder().size(4).build())
+            .addPreset(TypeScriptPresets.typeScriptCommonPreset(TsCommonPresetOptions.builder().marshalling(true).build()))
+            .addPreset(new TypeScriptPreset(TsClassPreset.builder().additionalContent(args -> marker(args.getContent())).build()))
+            .build();
+        assertEquals(new Indentation(IndentationTypes.SPACES, 4), options.getIndentation());
         TypeScriptGenerator generator = new TypeScriptGenerator(options);
         assertTrue(generator.generateCompleteModels(schema()).get(0).getResult().contains("public marshal()"));
         assertConstrained(TypeScriptConstrainers.typeScriptModelNameConstraint(), options);
@@ -130,9 +135,11 @@ public class JavaApiTest {
 
     @Test
     public void java() throws IOException {
-        JavaOptions options = new JavaOptions(new Indentation(), List.of(
-            JavaPresets.javaCommonPreset(new JavaCommonPresetOptions()),
-            new JavaPreset(new JavaClassPreset(null, args -> marker(args.getContent())))));
+        assertEquals(NamedArgOptions.java(), JavaOptions.builder().useOptionalForNullableProperties(true).build());
+        JavaOptions options = JavaOptions.builder()
+            .addPreset(JavaPresets.javaCommonPreset(JavaCommonPresetOptions.builder().build()))
+            .addPreset(new JavaPreset(JavaClassPreset.builder().additionalContent(args -> marker(args.getContent())).build()))
+            .build();
         JavaGenerator generator = new JavaGenerator(options);
         assertConstrained(JavaConstrainers.javaModelNameConstraint(), options);
         verify(generator, new JavaCompleteModelOptions("com.example"), "java");
@@ -140,9 +147,11 @@ public class JavaApiTest {
 
     @Test
     public void csharp() throws IOException {
-        CSharpOptions options = new CSharpOptions(new Indentation(), List.of(
-            CSharpPresets.csharpJsonSerializerPreset(),
-            new CSharpPreset(new CSharpClassPreset(null, args -> marker(args.getContent())))));
+        assertEquals(NamedArgOptions.csharp(), CSharpOptions.builder().handleNullable(true).build());
+        CSharpOptions options = CSharpOptions.builder()
+            .presets(List.of(CSharpPresets.csharpJsonSerializerPreset()))
+            .addPreset(new CSharpPreset(CSharpClassPreset.builder().additionalContent(args -> marker(args.getContent())).build()))
+            .build();
         CSharpGenerator generator = new CSharpGenerator(options);
         assertConstrained(CSharpConstrainers.csharpModelNameConstraint(), options);
         verify(generator, new CSharpCompleteModelOptions("Example"), "csharp");
@@ -150,9 +159,14 @@ public class JavaApiTest {
 
     @Test
     public void go() throws IOException {
-        GoOptions options = new GoOptions(new Indentation(), List.of(
-            GoPresets.goDescriptionPreset(),
-            new GoPreset(new GoStructPreset(null, args -> marker(args.getContent())))));
+        assertEquals(NamedArgOptions.go(), GoOptions.builder().unionArrModelName("Arr").build());
+        GoOptions options = GoOptions.builder()
+            .addPreset(GoPresets.goDescriptionPreset())
+            .addPreset(GoPreset.builder()
+                .struct(GoStructPreset.builder().additionalContent(args -> marker(args.getContent())).build())
+                .enumPreset(null)
+                .build())
+            .build();
         GoGenerator generator = new GoGenerator(options);
         assertConstrained(GoConstrainers.goModelNameConstraint(), options);
         verify(generator, new GoCompleteModelOptions("example"), "go");
@@ -160,9 +174,11 @@ public class JavaApiTest {
 
     @Test
     public void kotlin() throws IOException {
-        KotlinOptions options = new KotlinOptions(new Indentation(), List.of(
-            KotlinPresets.kotlinDescriptionPreset(),
-            new KotlinPreset(new KotlinClassPreset(null, args -> marker(args.getContent())))));
+        assertEquals(NamedArgOptions.kotlin(), KotlinOptions.builder().collectionType(KotlinCollectionType.ARRAY).build());
+        KotlinOptions options = KotlinOptions.builder()
+            .addPreset(KotlinPresets.kotlinDescriptionPreset())
+            .addPreset(new KotlinPreset(KotlinClassPreset.builder().additionalContent(args -> marker(args.getContent())).build()))
+            .build();
         KotlinGenerator generator = new KotlinGenerator(options);
         assertConstrained(KotlinConstrainers.kotlinModelNameConstraint(), options);
         verify(generator, new KotlinCompleteModelOptions("com.example"), "kotlin");
@@ -170,9 +186,11 @@ public class JavaApiTest {
 
     @Test
     public void scala() throws IOException {
-        ScalaOptions options = new ScalaOptions(new Indentation(), List.of(
-            ScalaPresets.scalaDescriptionPreset(),
-            new ScalaPreset(new ScalaClassPreset(null, args -> marker(args.getContent())))));
+        assertEquals(NamedArgOptions.scala(), ScalaOptions.builder().collectionType(ScalaCollectionType.ARRAY).build());
+        ScalaOptions options = ScalaOptions.builder()
+            .addPreset(ScalaPresets.scalaDescriptionPreset())
+            .addPreset(new ScalaPreset(ScalaClassPreset.builder().additionalContent(args -> marker(args.getContent())).build()))
+            .build();
         ScalaGenerator generator = new ScalaGenerator(options);
         assertConstrained(ScalaConstrainers.scalaModelNameConstraint(), options);
         verify(generator, new ScalaCompleteModelOptions("com.example"), "scala");
@@ -180,9 +198,11 @@ public class JavaApiTest {
 
     @Test
     public void python() throws IOException {
-        PythonOptions options = new PythonOptions(new Indentation(), List.of(
-            PythonPresets.pythonJsonSerializerPreset(),
-            new PythonPreset(new PythonClassPreset(null, args -> marker(args.getContent())))));
+        assertEquals(NamedArgOptions.python(LOGGER), PythonOptions.builder().logger(LOGGER).build());
+        PythonOptions options = PythonOptions.builder()
+            .addPreset(PythonPresets.pythonJsonSerializerPreset())
+            .addPreset(new PythonPreset(PythonClassPreset.builder().additionalContent(args -> marker(args.getContent())).build()))
+            .build();
         PythonGenerator generator = new PythonGenerator(options);
         assertConstrained(PythonConstrainers.pythonModelNameConstraint(), options);
         verify(generator, new PythonCompleteModelOptions("example"), "python");
@@ -190,9 +210,11 @@ public class JavaApiTest {
 
     @Test
     public void php() throws IOException {
-        PhpOptions options = new PhpOptions(new Indentation(), List.of(
-            PhpPresets.phpDescriptionPreset(),
-            new PhpPreset(new PhpClassPreset(null, args -> marker(args.getContent())))));
+        assertEquals(NamedArgOptions.php(LOGGER), PhpOptions.builder().logger(LOGGER).build());
+        PhpOptions options = PhpOptions.builder()
+            .addPreset(PhpPresets.phpDescriptionPreset())
+            .addPreset(new PhpPreset(PhpClassPreset.builder().additionalContent(args -> marker(args.getContent())).build()))
+            .build();
         PhpGenerator generator = new PhpGenerator(options);
         assertConstrained(PhpConstrainers.phpModelNameConstraint(), options);
         verify(generator, new PhpCompleteModelOptions("Example"), "php");
@@ -200,9 +222,11 @@ public class JavaApiTest {
 
     @Test
     public void dart() throws IOException {
-        DartOptions options = new DartOptions(new Indentation(), List.of(
-            DartPresets.dartJsonSerializablePreset(),
-            new DartPreset(new DartClassPreset(null, args -> marker(args.getContent())))));
+        assertEquals(NamedArgOptions.dart(LOGGER), DartOptions.builder().logger(LOGGER).build());
+        DartOptions options = DartOptions.builder()
+            .addPreset(DartPresets.dartJsonSerializablePreset())
+            .addPreset(new DartPreset(DartClassPreset.builder().additionalContent(args -> marker(args.getContent())).build()))
+            .build();
         DartGenerator generator = new DartGenerator(options);
         assertConstrained(DartConstrainers.dartModelNameConstraint(), options);
         verify(generator, new DartCompleteModelOptions("example"), "dart");
@@ -210,9 +234,11 @@ public class JavaApiTest {
 
     @Test
     public void javascript() throws IOException {
-        JavaScriptOptions options = new JavaScriptOptions(new Indentation(), List.of(
-            JavaScriptPresets.javaScriptCommonPreset(new JsCommonPresetOptions(true)),
-            new JavaScriptPreset(new JsClassPreset(null, args -> marker(args.getContent())))));
+        assertEquals(NamedArgOptions.javascript(), JavaScriptOptions.builder().moduleSystem(JsModuleSystem.CJS).build());
+        JavaScriptOptions options = JavaScriptOptions.builder()
+            .addPreset(JavaScriptPresets.javaScriptCommonPreset(JsCommonPresetOptions.builder().marshalling(true).build()))
+            .addPreset(new JavaScriptPreset(JsClassPreset.builder().additionalContent(args -> marker(args.getContent())).build()))
+            .build();
         JavaScriptGenerator generator = new JavaScriptGenerator(options);
         assertConstrained(JavaScriptConstrainers.javaScriptModelNameConstraint(), options);
         verify(generator, new JavaScriptCompleteModelOptions(), "javascript");
@@ -220,9 +246,11 @@ public class JavaApiTest {
 
     @Test
     public void rust() throws IOException {
-        RustOptions options = new RustOptions(new Indentation(), List.of(
-            RustPresets.rustCommonPreset(new RustCommonPresetOptions()),
-            new RustPreset(new RustStructPreset(null, args -> marker(args.getContent())))));
+        assertEquals(NamedArgOptions.rust(LOGGER), RustOptions.builder().logger(LOGGER).build());
+        RustOptions options = RustOptions.builder()
+            .addPreset(RustPresets.rustCommonPreset(RustCommonPresetOptions.builder().implementNew(false).build()))
+            .addPreset(new RustPreset(RustStructPreset.builder().additionalContent(args -> marker(args.getContent())).build()))
+            .build();
         RustGenerator generator = new RustGenerator(options);
         assertConstrained(RustConstrainers.rustModelNameConstraint(), options);
         verify(generator, new RustCompleteModelOptions(false), "rust");
@@ -234,13 +262,48 @@ public class JavaApiTest {
     @Test
     public void cplusplus() throws IOException {
         // No preset factory besides the default preset in C++.
-        CplusplusOptions options = new CplusplusOptions(new Indentation(), List.of(
-            new CplusplusPreset(new CplusplusClassPreset(null, args -> marker(args.getContent())))));
+        assertEquals(NamedArgOptions.cplusplus(), CplusplusOptions.builder().namespace("Ns").build());
+        CplusplusOptions options = CplusplusOptions.builder()
+            .addPreset(new CplusplusPreset(CplusplusClassPreset.builder().additionalContent(args -> marker(args.getContent())).build()))
+            .build();
         CplusplusGenerator generator = new CplusplusGenerator(options);
         assertSame(CplusplusPresets.getCplusplusDefaultPreset(), options.getDefaultPreset());
         assertConstrained(CplusplusConstrainers.cplusplusModelNameConstraint(), options);
         verify(generator, Unit.INSTANCE, "cplusplus");
         assertFalse(ModelinaBlocking.generateCompleteModelsResolvingRefsBlocking(generator, refSchema()).isEmpty());
+    }
+
+    /** Builders (M6.016): late params only, nested option classes, `toBuilder` round-trips, constraints and type mappings. */
+    @Test
+    public void builders() {
+        ProcessorOptions processorOptions = ProcessorOptions.builder()
+            .jsonSchema(JsonSchemaOptions.builder().interpretSingleEnumAsConst(true).build())
+            .avro(true)
+            .build();
+        assertEquals(NamedArgOptions.processorOptions(), processorOptions);
+        assertEquals(processorOptions, processorOptions.toBuilder().build());
+        assertEquals(NamedArgOptions.javaCommonPresetOptions(), JavaCommonPresetOptions.builder().marshalling(true).build());
+        assertEquals(NamedArgOptions.rustCompleteModelOptions(),
+            RustCompleteModelOptions.builder().packageOptions(RustPackageOptions.builder().edition("2021").build()).build());
+
+        JavaOptions options = JavaOptions.builder().modelType(JavaModelType.RECORD).processorOptions(processorOptions).build();
+        JavaOptions changed = options.toBuilder().useOptionalForNullableProperties(true).build();
+        assertEquals(options, options.toBuilder().build());
+        assertEquals(JavaModelType.RECORD, changed.getModelType());
+        assertSame(processorOptions, changed.getProcessorOptions());
+        assertTrue(changed.getUseOptionalForNullableProperties());
+
+        // Constraint steps and type mappings: override one, keep the defaults.
+        JavaModelNameConstraints nameConstraints = JavaModelNameConstraints.builder().namingFormatter(String::toUpperCase).build();
+        JavaOptions custom = JavaOptions.builder()
+            .constraints(JavaConstrainers.getJavaDefaultConstraints().toBuilder()
+                .modelName(JavaConstrainers.javaModelNameConstraint(nameConstraints))
+                .build())
+            .typeMapping(JavaConstrainers.getJavaDefaultTypeMapping().toBuilder().String(context -> "CharSequence").build())
+            .build();
+        String result = new JavaGenerator(custom).generate(schema()).get(0).getResult();
+        assertTrue(result, result.contains("class ROOT"));
+        assertTrue(result, result.contains("private CharSequence name;"));
     }
 
     /** Logger with Java default methods, processor options, blocking input processing, static helpers. */

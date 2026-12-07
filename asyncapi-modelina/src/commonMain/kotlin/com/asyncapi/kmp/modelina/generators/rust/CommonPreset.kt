@@ -15,6 +15,7 @@ import com.asyncapi.kmp.modelina.util.ModelLogger
 import kotlin.jvm.JvmMultifileClass
 import kotlin.jvm.JvmName
 import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 
 // Upstream: src/generators/rust/presets/CommonPreset.ts (`RUST_COMMON_PRESET` + options -> factory, D21).
 
@@ -27,7 +28,25 @@ import kotlin.jvm.JvmOverloads
 public data class RustCommonPresetOptions @JvmOverloads constructor(
     val implementDefault: Boolean = true,
     val implementNew: Boolean = true,
-)
+) {
+    /** Java: a [Builder] pre-filled with this instance's values. */
+    public fun toBuilder(): Builder = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use named arguments). Unset properties keep their defaults. */
+    public class Builder internal constructor(private var built: RustCommonPresetOptions) {
+        public fun implementDefault(implementDefault: Boolean): Builder =
+            apply { built = built.copy(implementDefault = implementDefault) }
+        public fun implementNew(implementNew: Boolean): Builder =
+            apply { built = built.copy(implementNew = implementNew) }
+        public fun build(): RustCommonPresetOptions = built
+    }
+
+    public companion object {
+        /** Java: a [Builder] starting from the defaults. */
+        @JvmStatic
+        public fun builder(): Builder = Builder(RustCommonPresetOptions())
+    }
+}
 
 /** Get default first member of enum. */
 private fun getEnumDefaultOrFirst(model: ConstrainedEnumModel, logger: ModelLogger): ConstrainedEnumValueModel {

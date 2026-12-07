@@ -14,12 +14,29 @@ import com.asyncapi.kmp.modelina.util.FileWriter
 import com.asyncapi.kmp.modelina.util.IndentationTypes
 import com.asyncapi.kmp.modelina.util.ModelLogger
 import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 
 /** Indentation of the generated code. Upstream: `CommonGeneratorOptions.indentation`. */
 public data class Indentation @JvmOverloads constructor(
     val type: IndentationTypes = IndentationTypes.SPACES,
     val size: Int = 2,
-)
+) {
+    /** Java: a [Builder] pre-filled with this instance's values. */
+    public fun toBuilder(): Builder = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use named arguments). Unset properties keep their defaults. */
+    public class Builder internal constructor(private var built: Indentation) {
+        public fun type(type: IndentationTypes): Builder = apply { built = built.copy(type = type) }
+        public fun size(size: Int): Builder = apply { built = built.copy(size = size) }
+        public fun build(): Indentation = built
+    }
+
+    public companion object {
+        /** Java: a [Builder] starting from the defaults. */
+        @JvmStatic
+        public fun builder(): Builder = Builder(Indentation())
+    }
+}
 
 /**
  * Options every generator has; each language implements it with a data class with defaults.

@@ -2,6 +2,7 @@ package com.asyncapi.kmp.modelina.metamodel
 
 import com.asyncapi.kmp.modelina.util.ModelLogger
 import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 
 /**
  * Options for the input processors (closes OQ14).
@@ -19,7 +20,26 @@ public data class ProcessorOptions @JvmOverloads constructor(
     val openapi: OpenApiOptions = OpenApiOptions(),
     val avro: Boolean = false,
     val logger: ModelLogger = ModelLogger.NONE,
-)
+) {
+    /** Java: a [Builder] pre-filled with this instance's values. */
+    public fun toBuilder(): Builder = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use named arguments). Unset properties keep their defaults. */
+    public class Builder internal constructor(private var built: ProcessorOptions) {
+        public fun jsonSchema(jsonSchema: JsonSchemaOptions): Builder =
+            apply { built = built.copy(jsonSchema = jsonSchema) }
+        public fun openapi(openapi: OpenApiOptions): Builder = apply { built = built.copy(openapi = openapi) }
+        public fun avro(avro: Boolean): Builder = apply { built = built.copy(avro = avro) }
+        public fun logger(logger: ModelLogger): Builder = apply { built = built.copy(logger = logger) }
+        public fun build(): ProcessorOptions = built
+    }
+
+    public companion object {
+        /** Java: a [Builder] starting from the defaults. */
+        @JvmStatic
+        public fun builder(): Builder = Builder(ProcessorOptions())
+    }
+}
 
 /**
  * JSON Schema interpretation options.
@@ -43,7 +63,31 @@ public data class JsonSchemaOptions @JvmOverloads constructor(
     val ignoreAdditionalItems: Boolean = false,
     val interpretSingleEnumAsConst: Boolean = false,
     val propertyNameForAdditionalProperties: String = "additionalProperties",
-)
+) {
+    /** Java: a [Builder] pre-filled with this instance's values. */
+    public fun toBuilder(): Builder = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use named arguments). Unset properties keep their defaults. */
+    public class Builder internal constructor(private var built: JsonSchemaOptions) {
+        public fun allowInheritance(allowInheritance: Boolean): Builder =
+            apply { built = built.copy(allowInheritance = allowInheritance) }
+        public fun ignoreAdditionalProperties(ignoreAdditionalProperties: Boolean): Builder =
+            apply { built = built.copy(ignoreAdditionalProperties = ignoreAdditionalProperties) }
+        public fun ignoreAdditionalItems(ignoreAdditionalItems: Boolean): Builder =
+            apply { built = built.copy(ignoreAdditionalItems = ignoreAdditionalItems) }
+        public fun interpretSingleEnumAsConst(interpretSingleEnumAsConst: Boolean): Builder =
+            apply { built = built.copy(interpretSingleEnumAsConst = interpretSingleEnumAsConst) }
+        public fun propertyNameForAdditionalProperties(propertyNameForAdditionalProperties: String): Builder =
+            apply { built = built.copy(propertyNameForAdditionalProperties = propertyNameForAdditionalProperties) }
+        public fun build(): JsonSchemaOptions = built
+    }
+
+    public companion object {
+        /** Java: a [Builder] starting from the defaults. */
+        @JvmStatic
+        public fun builder(): Builder = Builder(JsonSchemaOptions())
+    }
+}
 
 /**
  * OpenAPI processor options.

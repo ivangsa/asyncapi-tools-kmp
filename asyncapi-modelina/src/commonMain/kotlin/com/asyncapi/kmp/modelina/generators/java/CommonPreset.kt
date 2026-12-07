@@ -10,6 +10,7 @@ import com.asyncapi.kmp.modelina.util.FormatHelpers
 import kotlin.jvm.JvmMultifileClass
 import kotlin.jvm.JvmName
 import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 
 // Upstream: src/generators/java/presets/CommonPreset.ts (`JAVA_COMMON_PRESET` + options -> factory, D21).
 
@@ -24,7 +25,26 @@ public data class JavaCommonPresetOptions @JvmOverloads constructor(
     val hashCode: Boolean = true,
     val classToString: Boolean = true,
     val marshalling: Boolean = false,
-)
+) {
+    /** Java: a [Builder] pre-filled with this instance's values. */
+    public fun toBuilder(): Builder = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use named arguments). Unset properties keep their defaults. */
+    public class Builder internal constructor(private var built: JavaCommonPresetOptions) {
+        public fun equal(equal: Boolean): Builder = apply { built = built.copy(equal = equal) }
+        public fun hashCode(hashCode: Boolean): Builder = apply { built = built.copy(hashCode = hashCode) }
+        public fun classToString(classToString: Boolean): Builder =
+            apply { built = built.copy(classToString = classToString) }
+        public fun marshalling(marshalling: Boolean): Builder = apply { built = built.copy(marshalling = marshalling) }
+        public fun build(): JavaCommonPresetOptions = built
+    }
+
+    public companion object {
+        /** Java: a [Builder] starting from the defaults. */
+        @JvmStatic
+        public fun builder(): Builder = Builder(JavaCommonPresetOptions())
+    }
+}
 
 /** Render `equal` function based on model's properties. */
 private fun renderEqual(renderer: JavaClassRenderer, model: ConstrainedObjectModel): String {

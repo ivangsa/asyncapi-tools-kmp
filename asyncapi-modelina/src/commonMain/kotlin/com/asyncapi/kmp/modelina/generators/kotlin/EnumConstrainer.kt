@@ -18,6 +18,7 @@ import com.asyncapi.kmp.modelina.util.ReplaceSpecialCharactersOptions
 import kotlin.jvm.JvmMultifileClass
 import kotlin.jvm.JvmName
 import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 
 // Upstream: src/generators/kotlin/constrainer/EnumConstrainer.ts (`ModelEnumKeyConstraints` +
 // `DefaultEnumKeyConstraints` -> data class with defaults).
@@ -36,7 +37,33 @@ public data class KotlinEnumKeyConstraints @JvmOverloads constructor(
     val noEmptyValue: (String) -> String = ::constrainNoEmptyValue,
     val namingFormatter: (String) -> String = { FormatHelpers.toConstantCase(it) },
     val noReservedKeywords: (String) -> String = { constrainNoReservedKeywords(it) { word -> isInvalidKotlinEnumKey(word) } },
-)
+) {
+    /** Java: a [Builder] pre-filled with this instance's values. */
+    public fun toBuilder(): Builder = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use named arguments). Unset properties keep their defaults. */
+    public class Builder internal constructor(private var built: KotlinEnumKeyConstraints) {
+        public fun noSpecialChar(noSpecialChar: (String) -> String): Builder =
+            apply { built = built.copy(noSpecialChar = noSpecialChar) }
+        public fun noNumberStartChar(noNumberStartChar: (String) -> String): Builder =
+            apply { built = built.copy(noNumberStartChar = noNumberStartChar) }
+        public fun noDuplicateKeys(noDuplicateKeys: (ConstrainedEnumModel, EnumModel, String, (String) -> String) -> String): Builder =
+            apply { built = built.copy(noDuplicateKeys = noDuplicateKeys) }
+        public fun noEmptyValue(noEmptyValue: (String) -> String): Builder =
+            apply { built = built.copy(noEmptyValue = noEmptyValue) }
+        public fun namingFormatter(namingFormatter: (String) -> String): Builder =
+            apply { built = built.copy(namingFormatter = namingFormatter) }
+        public fun noReservedKeywords(noReservedKeywords: (String) -> String): Builder =
+            apply { built = built.copy(noReservedKeywords = noReservedKeywords) }
+        public fun build(): KotlinEnumKeyConstraints = built
+    }
+
+    public companion object {
+        /** Java: a [Builder] starting from the defaults. */
+        @JvmStatic
+        public fun builder(): Builder = Builder(KotlinEnumKeyConstraints())
+    }
+}
 
 /** Kotlin enum key constraint built from [constraints]. Upstream: `defaultEnumKeyConstraints`. */
 @JvmOverloads

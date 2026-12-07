@@ -7,6 +7,7 @@ import com.asyncapi.kmp.modelina.generators.Indentation
 import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import com.asyncapi.kmp.modelina.util.ModelLogger
 import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 
 // Upstream: src/generators/kotlin/KotlinGenerator.ts (`KotlinOptions`, `KotlinRenderCompleteModelOptions`,
 // `KotlinGenerator.defaultOptions`). String unions -> enums (D20).
@@ -28,7 +29,40 @@ public data class KotlinOptions @JvmOverloads constructor(
     val typeMapping: KotlinTypeMapping = KotlinDefaultTypeMapping,
     val constraints: KotlinConstraints = KotlinDefaultConstraints,
     override val defaultPreset: KotlinPreset = KotlinDefaultPreset,
-) : CommonGeneratorOptions<KotlinPreset, KotlinDependencyManager>
+) : CommonGeneratorOptions<KotlinPreset, KotlinDependencyManager> {
+    /** Java: a [Builder] pre-filled with this instance's values. */
+    public fun toBuilder(): Builder = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use named arguments). Unset properties keep their defaults. */
+    public class Builder internal constructor(private var built: KotlinOptions) {
+        public fun indentation(indentation: Indentation): Builder =
+            apply { built = built.copy(indentation = indentation) }
+        public fun presets(presets: List<KotlinPreset>): Builder = apply { built = built.copy(presets = presets) }
+        /** Appends [preset] to [KotlinOptions.presets]. */
+        public fun addPreset(preset: KotlinPreset): Builder =
+            apply { built = built.copy(presets = built.presets + preset) }
+        public fun processorOptions(processorOptions: ProcessorOptions): Builder =
+            apply { built = built.copy(processorOptions = processorOptions) }
+        public fun dependencyManager(dependencyManager: (() -> KotlinDependencyManager)?): Builder =
+            apply { built = built.copy(dependencyManager = dependencyManager) }
+        public fun logger(logger: ModelLogger): Builder = apply { built = built.copy(logger = logger) }
+        public fun collectionType(collectionType: KotlinCollectionType): Builder =
+            apply { built = built.copy(collectionType = collectionType) }
+        public fun typeMapping(typeMapping: KotlinTypeMapping): Builder =
+            apply { built = built.copy(typeMapping = typeMapping) }
+        public fun constraints(constraints: KotlinConstraints): Builder =
+            apply { built = built.copy(constraints = constraints) }
+        public fun defaultPreset(defaultPreset: KotlinPreset): Builder =
+            apply { built = built.copy(defaultPreset = defaultPreset) }
+        public fun build(): KotlinOptions = built
+    }
+
+    public companion object {
+        /** Java: a [Builder] starting from the defaults. */
+        @JvmStatic
+        public fun builder(): Builder = Builder(KotlinOptions())
+    }
+}
 
 /**
  * Options of [KotlinGenerator.generateCompleteModels]. Upstream: `KotlinRenderCompleteModelOptions`.

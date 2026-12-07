@@ -16,12 +16,17 @@ Rules:
 
 ## Usage from Java
 
-Same API as Kotlin (D9): `@JvmOverloads` constructors and factories, hooks as lambdas. Preset/constraint factories live in `<Lang>Presets`/`<Lang>Constrainers`; the suspend `$ref` entry points have blocking variants in `ModelinaBlocking`. Parser: `JavaAsyncApiParser` ([asyncapi-parser](asyncapi-parser/README.md)).
+Same API as Kotlin (D9), hooks as lambdas. Options, preset options, preset hook groups and constraint steps have builders (`X.builder()...build()`, `x.toBuilder()`; required values go to `builder(...)`), so Java sets only what it needs; `@JvmOverloads` constructors remain. Type mappings and constraints: `JavaDefaultTypeMapping.toBuilder()`. Preset/constraint factories live in `<Lang>Presets`/`<Lang>Constrainers`; the suspend `$ref` entry points have blocking variants in `ModelinaBlocking`. Parser: `JavaAsyncApiParser`, `AsyncApiParserOptions.builder()` ([asyncapi-parser](asyncapi-parser/README.md)).
 
 ```java
-JavaOptions options = new JavaOptions(new Indentation(), List.of(
-    JavaPresets.javaCommonPreset(new JavaCommonPresetOptions()),
-    new JavaPreset(new JavaClassPreset(null, args -> args.getContent() + "\n// custom"))));
+JavaOptions options = JavaOptions.builder()
+    .collectionType(JavaCollectionType.LIST)
+    .addPreset(JavaPresets.javaCommonPreset(JavaCommonPresetOptions.builder().marshalling(true).build()))
+    .addPreset(new JavaPreset(JavaClassPreset.builder().additionalContent(args -> args.getContent() + "\n// custom").build()))
+    .processorOptions(ProcessorOptions.builder()
+        .jsonSchema(JsonSchemaOptions.builder().interpretSingleEnumAsConst(true).build())
+        .build())
+    .build();
 JavaGenerator generator = new JavaGenerator(options);
 List<OutputModel> models = generator.generateCompleteModels(schema, new JavaCompleteModelOptions("com.example"));
 generator.generateToFiles(schema, "out", new JavaCompleteModelOptions("com.example"));

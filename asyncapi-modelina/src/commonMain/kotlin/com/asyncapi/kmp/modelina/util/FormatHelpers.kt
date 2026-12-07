@@ -61,7 +61,23 @@ private val specialCharacterReplacements: Map<String, String> = linkedMapOf(
 public data class ReplaceSpecialCharactersOptions @JvmOverloads constructor(
     val separator: String? = null,
     val exclude: List<String>? = null,
-)
+) {
+    /** Java: a [Builder] pre-filled with this instance's values. */
+    public fun toBuilder(): Builder = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use named arguments). Unset properties keep their defaults. */
+    public class Builder internal constructor(private var built: ReplaceSpecialCharactersOptions) {
+        public fun separator(separator: String?): Builder = apply { built = built.copy(separator = separator) }
+        public fun exclude(exclude: List<String>?): Builder = apply { built = built.copy(exclude = exclude) }
+        public fun build(): ReplaceSpecialCharactersOptions = built
+    }
+
+    public companion object {
+        /** Java: a [Builder] starting from the defaults. */
+        @JvmStatic
+        public fun builder(): Builder = Builder(ReplaceSpecialCharactersOptions())
+    }
+}
 
 private val CAMEL_SPLIT = Regex("([0-9]_)")
 private val CAMEL_PART = Regex("[0-9]_")

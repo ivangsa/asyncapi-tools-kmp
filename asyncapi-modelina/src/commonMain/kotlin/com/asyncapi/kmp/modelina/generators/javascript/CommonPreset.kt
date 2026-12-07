@@ -11,6 +11,7 @@ import com.asyncapi.kmp.modelina.render.PresetHook
 import kotlin.jvm.JvmMultifileClass
 import kotlin.jvm.JvmName
 import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 
 // Upstream: src/generators/javascript/presets/CommonPreset.ts (`JS_COMMON_PRESET` + options -> factory, D21).
 
@@ -21,7 +22,23 @@ import kotlin.jvm.JvmOverloads
 public data class JsCommonPresetOptions @JvmOverloads constructor(
     val marshalling: Boolean = false,
     val example: Boolean = false,
-)
+) {
+    /** Java: a [Builder] pre-filled with this instance's values. */
+    public fun toBuilder(): Builder = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use named arguments). Unset properties keep their defaults. */
+    public class Builder internal constructor(private var built: JsCommonPresetOptions) {
+        public fun marshalling(marshalling: Boolean): Builder = apply { built = built.copy(marshalling = marshalling) }
+        public fun example(example: Boolean): Builder = apply { built = built.copy(example = example) }
+        public fun build(): JsCommonPresetOptions = built
+    }
+
+    public companion object {
+        /** Java: a [Builder] starting from the defaults. */
+        @JvmStatic
+        public fun builder(): Builder = Builder(JsCommonPresetOptions())
+    }
+}
 
 /** Preset which adds `marshal`, `unmarshal`, `example` functions to class. */
 @JvmOverloads

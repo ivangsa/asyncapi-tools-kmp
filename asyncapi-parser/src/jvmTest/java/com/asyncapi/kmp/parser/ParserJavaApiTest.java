@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 import org.junit.Test;
 
-/** The parser API as Java sees it (D9): `@JvmOverloads` constructors and `fromText`, blocking facade. */
+/** The parser API as Java sees it (D9): `@JvmOverloads` constructors, builders and `fromText`, blocking facade. */
 public class ParserJavaApiTest {
     private static final String DOC = String.join("\n",
         "asyncapi: 3.0.0",
@@ -41,6 +41,25 @@ public class ParserJavaApiTest {
         Map<String, Object> root = new LinkedHashMap<>();
         assertTrue(new TraitsProcessor().apply(root, List.of(rule)).isEmpty());
         assertTrue(AsyncApiTraitPresets.forVersion(3).size() > 0);
+    }
+
+    /** Builders (M6.016): set a late param only; `toBuilder` round-trips. */
+    @Test
+    public void builders() {
+        AsyncApiParserOptions options = AsyncApiParserOptions.builder()
+            .invalidTraitHandling(InvalidTraitHandling.COLLECT_AND_SKIP)
+            .build();
+        assertEquals(new AsyncApiParserOptions().getRefParserOptions(), options.getRefParserOptions());
+        assertEquals(InvalidTraitHandling.COLLECT_AND_SKIP, options.getInvalidTraitHandling());
+        assertEquals(options, options.toBuilder().build());
+
+        TraitRule rule = TraitRule.builder(List.of("$.channels.*"), "channel")
+            .mode(TraitMode.REJECT)
+            .addForbiddenField("address")
+            .build();
+        assertEquals(new TraitRule(List.of("$.channels.*"), "channel", List.of("traits"), java.util.Set.of("address"), false, TraitMode.REJECT), rule);
+        assertEquals(rule, rule.toBuilder().build());
+        assertEquals(List.of("x-traits"), rule.toBuilder().selectors(List.of("x-traits")).build().getSelectors());
     }
 
     @Test

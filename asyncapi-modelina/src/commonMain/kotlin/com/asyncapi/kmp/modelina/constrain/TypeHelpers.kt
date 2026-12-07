@@ -77,6 +77,41 @@ public open class TypeMapping<Options, DependencyManager : AbstractDependencyMan
     ): TypeMapping<Options, DependencyManager> = TypeMapping(
         Object, Reference, Any, Float, Integer, String, Boolean, Tuple, Array, Enum, Union, Dictionary,
     )
+
+    /** Java: a [Builder] pre-filled with this mapping (e.g. a language's defaults), to override some types. */
+    public fun toBuilder(): Builder<Options, DependencyManager> = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use [copy] with named arguments). Start from [toBuilder]. */
+    @Suppress("FunctionName", "LocalVariableName")
+    public class Builder<Options, DependencyManager : AbstractDependencyManager?> internal constructor(
+        private var built: TypeMapping<Options, DependencyManager>,
+    ) {
+        public fun Object(Object: TypeMappingFunction<ConstrainedObjectModel, Options, DependencyManager>): Builder<Options, DependencyManager> =
+            apply { built = built.copy(Object = Object) }
+        public fun Reference(Reference: TypeMappingFunction<ConstrainedReferenceModel, Options, DependencyManager>): Builder<Options, DependencyManager> =
+            apply { built = built.copy(Reference = Reference) }
+        public fun Any(Any: TypeMappingFunction<ConstrainedAnyModel, Options, DependencyManager>): Builder<Options, DependencyManager> =
+            apply { built = built.copy(Any = Any) }
+        public fun Float(Float: TypeMappingFunction<ConstrainedFloatModel, Options, DependencyManager>): Builder<Options, DependencyManager> =
+            apply { built = built.copy(Float = Float) }
+        public fun Integer(Integer: TypeMappingFunction<ConstrainedIntegerModel, Options, DependencyManager>): Builder<Options, DependencyManager> =
+            apply { built = built.copy(Integer = Integer) }
+        public fun String(String: TypeMappingFunction<ConstrainedStringModel, Options, DependencyManager>): Builder<Options, DependencyManager> =
+            apply { built = built.copy(String = String) }
+        public fun Boolean(Boolean: TypeMappingFunction<ConstrainedBooleanModel, Options, DependencyManager>): Builder<Options, DependencyManager> =
+            apply { built = built.copy(Boolean = Boolean) }
+        public fun Tuple(Tuple: TypeMappingFunction<ConstrainedTupleModel, Options, DependencyManager>): Builder<Options, DependencyManager> =
+            apply { built = built.copy(Tuple = Tuple) }
+        public fun Array(Array: TypeMappingFunction<ConstrainedArrayModel, Options, DependencyManager>): Builder<Options, DependencyManager> =
+            apply { built = built.copy(Array = Array) }
+        public fun Enum(Enum: TypeMappingFunction<ConstrainedEnumModel, Options, DependencyManager>): Builder<Options, DependencyManager> =
+            apply { built = built.copy(Enum = Enum) }
+        public fun Union(Union: TypeMappingFunction<ConstrainedUnionModel, Options, DependencyManager>): Builder<Options, DependencyManager> =
+            apply { built = built.copy(Union = Union) }
+        public fun Dictionary(Dictionary: TypeMappingFunction<ConstrainedDictionaryModel, Options, DependencyManager>): Builder<Options, DependencyManager> =
+            apply { built = built.copy(Dictionary = Dictionary) }
+        public fun build(): TypeMapping<Options, DependencyManager> = built
+    }
 }
 
 /** `{ ...context, constrainedModel }`. */

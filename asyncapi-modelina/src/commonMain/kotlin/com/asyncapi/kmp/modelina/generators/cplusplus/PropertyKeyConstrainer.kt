@@ -15,6 +15,7 @@ import com.asyncapi.kmp.modelina.util.ReplaceSpecialCharactersOptions
 import kotlin.jvm.JvmMultifileClass
 import kotlin.jvm.JvmName
 import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 
 // Upstream: src/generators/cplusplus/constrainer/PropertyKeyConstrainer.ts (`PropertyKeyConstraintOptions` +
 // `DefaultPropertyKeyConstraints` -> data class with defaults).
@@ -34,7 +35,33 @@ public data class CplusplusPropertyKeyConstraints @JvmOverloads constructor(
     val namingFormatter: (String) -> String = { FormatHelpers.toSnakeCase(it) },
     // QUIRK Q161 (fixed): upstream prefixes `_`, which the snake_case formatter strips again (`return` stays `return`)
     val noReservedKeywords: (String) -> String = { constrainNoReservedKeywords(it) { word -> isReservedCplusplusKeyword(word) } },
-)
+) {
+    /** Java: a [Builder] pre-filled with this instance's values. */
+    public fun toBuilder(): Builder = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use named arguments). Unset properties keep their defaults. */
+    public class Builder internal constructor(private var built: CplusplusPropertyKeyConstraints) {
+        public fun noSpecialChar(noSpecialChar: (String) -> String): Builder =
+            apply { built = built.copy(noSpecialChar = noSpecialChar) }
+        public fun noNumberStartChar(noNumberStartChar: (String) -> String): Builder =
+            apply { built = built.copy(noNumberStartChar = noNumberStartChar) }
+        public fun noDuplicateProperties(noDuplicateProperties: (ConstrainedObjectModel, ObjectModel, String, (String) -> String) -> String): Builder =
+            apply { built = built.copy(noDuplicateProperties = noDuplicateProperties) }
+        public fun noEmptyValue(noEmptyValue: (String) -> String): Builder =
+            apply { built = built.copy(noEmptyValue = noEmptyValue) }
+        public fun namingFormatter(namingFormatter: (String) -> String): Builder =
+            apply { built = built.copy(namingFormatter = namingFormatter) }
+        public fun noReservedKeywords(noReservedKeywords: (String) -> String): Builder =
+            apply { built = built.copy(noReservedKeywords = noReservedKeywords) }
+        public fun build(): CplusplusPropertyKeyConstraints = built
+    }
+
+    public companion object {
+        /** Java: a [Builder] starting from the defaults. */
+        @JvmStatic
+        public fun builder(): Builder = Builder(CplusplusPropertyKeyConstraints())
+    }
+}
 
 /** C++ property key constraint built from [constraints]. Upstream: `defaultPropertyKeyConstraints`. */
 @JvmOverloads

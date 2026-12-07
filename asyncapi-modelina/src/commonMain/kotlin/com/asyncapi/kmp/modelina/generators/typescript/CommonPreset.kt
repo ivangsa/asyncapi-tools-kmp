@@ -7,6 +7,7 @@ import com.asyncapi.kmp.modelina.render.PresetHook
 import kotlin.jvm.JvmMultifileClass
 import kotlin.jvm.JvmName
 import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 
 // Upstream: src/generators/typescript/presets/CommonPreset.ts (`TS_COMMON_PRESET` + options -> factory, D21).
 
@@ -17,7 +18,23 @@ import kotlin.jvm.JvmOverloads
 public data class TsCommonPresetOptions @JvmOverloads constructor(
     val marshalling: Boolean = false,
     val example: Boolean = false,
-)
+) {
+    /** Java: a [Builder] pre-filled with this instance's values. */
+    public fun toBuilder(): Builder = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use named arguments). Unset properties keep their defaults. */
+    public class Builder internal constructor(private var built: TsCommonPresetOptions) {
+        public fun marshalling(marshalling: Boolean): Builder = apply { built = built.copy(marshalling = marshalling) }
+        public fun example(example: Boolean): Builder = apply { built = built.copy(example = example) }
+        public fun build(): TsCommonPresetOptions = built
+    }
+
+    public companion object {
+        /** Java: a [Builder] starting from the defaults. */
+        @JvmStatic
+        public fun builder(): Builder = Builder(TsCommonPresetOptions())
+    }
+}
 
 /** Preset which adds `marshal`, `unmarshal`, `example` functions to class. */
 @JvmOverloads

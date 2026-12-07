@@ -5,11 +5,30 @@ import io.zenwave360.jsonrefparser.model.ParsedDocument
 import io.zenwave360.jsonrefparser.model.RefParserOptions
 import io.zenwave360.jsonrefparser.model.SourceLocation
 import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 
 data class AsyncApiParserOptions @JvmOverloads constructor(
     val refParserOptions: RefParserOptions = RefParserOptions(),
     val invalidTraitHandling: InvalidTraitHandling = InvalidTraitHandling.FAIL,
-)
+) {
+    /** Java: a [Builder] pre-filled with this instance's values. */
+    fun toBuilder(): Builder = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use named arguments). Unset properties keep their defaults. */
+    class Builder internal constructor(private var built: AsyncApiParserOptions) {
+        fun refParserOptions(refParserOptions: RefParserOptions): Builder =
+            apply { built = built.copy(refParserOptions = refParserOptions) }
+        fun invalidTraitHandling(invalidTraitHandling: InvalidTraitHandling): Builder =
+            apply { built = built.copy(invalidTraitHandling = invalidTraitHandling) }
+        fun build(): AsyncApiParserOptions = built
+    }
+
+    companion object {
+        /** Java: a [Builder] starting from the defaults. */
+        @JvmStatic
+        fun builder(): Builder = Builder(AsyncApiParserOptions())
+    }
+}
 
 enum class InvalidTraitHandling {
     FAIL,

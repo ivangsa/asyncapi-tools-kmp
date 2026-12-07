@@ -108,6 +108,24 @@ public open class Constraints<Options>(
         propertyKey: PropertyKeyConstraint<Options> = this.propertyKey,
         constant: ConstantConstraint<Options> = this.constant,
     ): Constraints<Options> = Constraints(enumKey, enumValue, modelName, propertyKey, constant)
+
+    /** Java: a [Builder] pre-filled with these constraints (e.g. a language's defaults), to override some. */
+    public fun toBuilder(): Builder<Options> = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use [copy] with named arguments). Start from [toBuilder]. */
+    public class Builder<Options> internal constructor(private var built: Constraints<Options>) {
+        public fun enumKey(enumKey: EnumKeyConstraint<Options>): Builder<Options> =
+            apply { built = built.copy(enumKey = enumKey) }
+        public fun enumValue(enumValue: EnumValueConstraint<Options>): Builder<Options> =
+            apply { built = built.copy(enumValue = enumValue) }
+        public fun modelName(modelName: ModelNameConstraint<Options>): Builder<Options> =
+            apply { built = built.copy(modelName = modelName) }
+        public fun propertyKey(propertyKey: PropertyKeyConstraint<Options>): Builder<Options> =
+            apply { built = built.copy(propertyKey = propertyKey) }
+        public fun constant(constant: ConstantConstraint<Options>): Builder<Options> =
+            apply { built = built.copy(constant = constant) }
+        public fun build(): Constraints<Options> = built
+    }
 }
 
 /** `{ ...context, metaModel, partOfProperty, constrainedName }`. */

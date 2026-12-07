@@ -26,7 +26,34 @@ data class TraitRule @JvmOverloads constructor(
     val mode: TraitMode = TraitMode.COMPOSE,
     val rejectCode: String = "",
     val rejectMessage: String = "",
-)
+) {
+    /** Java: a [Builder] pre-filled with this instance's values. */
+    fun toBuilder(): Builder = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use named arguments). Unset properties keep their defaults. */
+    class Builder internal constructor(private var built: TraitRule) {
+        fun paths(paths: List<String>): Builder = apply { built = built.copy(paths = paths) }
+        fun kind(kind: String): Builder = apply { built = built.copy(kind = kind) }
+        fun selectors(selectors: List<String>): Builder = apply { built = built.copy(selectors = selectors) }
+        fun forbiddenFields(forbiddenFields: Set<String>): Builder =
+            apply { built = built.copy(forbiddenFields = forbiddenFields) }
+        /** Appends [forbiddenField] to [TraitRule.forbiddenFields]. */
+        fun addForbiddenField(forbiddenField: String): Builder =
+            apply { built = built.copy(forbiddenFields = built.forbiddenFields + forbiddenField) }
+        fun removeOtherSelectorsOnMatch(removeOtherSelectorsOnMatch: Boolean): Builder =
+            apply { built = built.copy(removeOtherSelectorsOnMatch = removeOtherSelectorsOnMatch) }
+        fun mode(mode: TraitMode): Builder = apply { built = built.copy(mode = mode) }
+        fun rejectCode(rejectCode: String): Builder = apply { built = built.copy(rejectCode = rejectCode) }
+        fun rejectMessage(rejectMessage: String): Builder = apply { built = built.copy(rejectMessage = rejectMessage) }
+        fun build(): TraitRule = built
+    }
+
+    companion object {
+        /** Java: a [Builder] with the required values; the rest keep their defaults. */
+        @JvmStatic
+        fun builder(paths: List<String>, kind: String): Builder = Builder(TraitRule(paths, kind))
+    }
+}
 
 enum class TraitMode { COMPOSE, REJECT }
 

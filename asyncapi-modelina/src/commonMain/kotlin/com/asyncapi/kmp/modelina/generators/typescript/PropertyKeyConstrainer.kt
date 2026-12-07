@@ -15,6 +15,7 @@ import com.asyncapi.kmp.modelina.util.ReplaceSpecialCharactersOptions
 import kotlin.jvm.JvmMultifileClass
 import kotlin.jvm.JvmName
 import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 
 // Upstream: src/generators/typescript/constrainer/PropertyKeyConstrainer.ts (`PropertyKeyConstraintOptions` +
 // `DefaultPropertyKeyConstraints` -> data class with defaults).
@@ -36,7 +37,33 @@ public data class TsPropertyKeyConstraints @JvmOverloads constructor(
     val noReservedKeywords: (String, TypeScriptOptions) -> String = { value, options ->
         constrainNoReservedKeywords(value) { word -> isReservedTypeScriptKeyword(word, true, options) }
     },
-)
+) {
+    /** Java: a [Builder] pre-filled with this instance's values. */
+    public fun toBuilder(): Builder = Builder(this)
+
+    /** Fluent builder for Java callers (Kotlin: use named arguments). Unset properties keep their defaults. */
+    public class Builder internal constructor(private var built: TsPropertyKeyConstraints) {
+        public fun noSpecialChar(noSpecialChar: (String) -> String): Builder =
+            apply { built = built.copy(noSpecialChar = noSpecialChar) }
+        public fun noNumberStartChar(noNumberStartChar: (String) -> String): Builder =
+            apply { built = built.copy(noNumberStartChar = noNumberStartChar) }
+        public fun noDuplicateProperties(noDuplicateProperties: (ConstrainedObjectModel, ObjectModel, String, (String) -> String) -> String): Builder =
+            apply { built = built.copy(noDuplicateProperties = noDuplicateProperties) }
+        public fun noEmptyValue(noEmptyValue: (String) -> String): Builder =
+            apply { built = built.copy(noEmptyValue = noEmptyValue) }
+        public fun namingFormatter(namingFormatter: (String) -> String): Builder =
+            apply { built = built.copy(namingFormatter = namingFormatter) }
+        public fun noReservedKeywords(noReservedKeywords: (String, TypeScriptOptions) -> String): Builder =
+            apply { built = built.copy(noReservedKeywords = noReservedKeywords) }
+        public fun build(): TsPropertyKeyConstraints = built
+    }
+
+    public companion object {
+        /** Java: a [Builder] starting from the defaults. */
+        @JvmStatic
+        public fun builder(): Builder = Builder(TsPropertyKeyConstraints())
+    }
+}
 
 /** TypeScript property key constraint built from [constraints]. Upstream: `defaultPropertyKeyConstraints`. */
 @JvmOverloads
