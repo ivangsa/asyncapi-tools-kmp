@@ -5,6 +5,7 @@ import com.asyncapi.kmp.modelina.testing.MockLogger
 import com.asyncapi.kmp.modelina.testing.SnapFile
 import com.asyncapi.kmp.modelina.testing.assertMatchesSnapshot
 import com.asyncapi.kmp.modelina.testing.parseJson
+import com.asyncapi.kmp.modelina.testing.prettyFormat
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -44,11 +45,33 @@ class PythonGeneratorTest {
         """{ "${'$'}id": "States", "enum": ["test+", "${'$'}test", "test-", "test?!", "*test"] }""",
     )
 
+    // QUIRK Q180 (fixed): upstream drops `del` (`reserved_del`), overwritten by `reservedDel` (also `reserved_del`);
+    // ours renames `reservedDel` to `reserved_reserved_del`.
     @Test
-    fun `Class should not render reserved keyword`() = assertSingleModel(
-        "Class should not render reserved keyword",
-        """{ "${'$'}id": "Address", "type": "object", "properties": { "del": { "type": "string" }, "reservedDel": { "type": "string" } }, "additionalProperties": false }""",
-    )
+    fun `Class should not render reserved keyword`() = runTest {
+        val models = generator.generateResolvingRefs(
+            parseJson(
+                """{ "${'$'}id": "Address", "type": "object", "properties": { "del": { "type": "string" }, "reservedDel": { "type": "string" } }, "additionalProperties": false }""",
+            ),
+        )
+        assertEquals(1, models.size)
+        val upstream = snap["PythonGenerator Class should not render reserved keyword 1"]
+        val fixed = upstream
+            .replace(
+                "      self._reserved_del: str = input['reserved_del']\n",
+                "      self._reserved_del: str = input['reserved_del']\n" +
+                    "    if 'reserved_reserved_del' in input:\n" +
+                    "      self._reserved_reserved_del: str = input['reserved_reserved_del']\n",
+            )
+            .replace(
+                "    self._reserved_del = reserved_del\n",
+                "    self._reserved_del = reserved_del\n" +
+                    "\n  @property\n  def reserved_reserved_del(self) -> str:\n    return self._reserved_reserved_del\n" +
+                    "  @reserved_reserved_del.setter\n  def reserved_reserved_del(self, reserved_reserved_del: str):\n" +
+                    "    self._reserved_reserved_del = reserved_reserved_del\n",
+            )
+        assertEquals(fixed, prettyFormat(models[0].result))
+    }
 
     @Test
     fun `Class should render constant types`() = assertSingleModel(

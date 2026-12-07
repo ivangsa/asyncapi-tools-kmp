@@ -1,0 +1,11 @@
+{
+  "case": "scala/collisions-default.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q150+Q151+Q152+Q160+Q161+Q180+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Collisions",
+      "result": "case class Collisions(\n  reservedType: String,\n  reservedReservedType: Option[Int],\n  enum: Option[String],\n  reservedEnum: Option[Boolean],\n  reservedReservedEnum: Option[Double],\n  reservedReturn: Option[String],\n  reservedReservedReturn: Option[Int],\n  fooBar: Option[String],\n  reservedFooBar: Option[Double],\n  reservedReservedFooBar: Option[Boolean],\n  number_1st: Option[String],\n  reservedNumber_1st: Option[Int],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    }
+  ]
+}

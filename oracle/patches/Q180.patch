@@ -1,0 +1,45 @@
+--- a/src/helpers/MetaModelToConstrained.ts
++++ b/src/helpers/MetaModelToConstrained.ts
+@@ -387,13 +387,35 @@
+       propertyMetaModel.required,
+       constrainedModel
+     );
+-    const constrainedPropertyName = constrainRules.propertyKey({
+-      objectPropertyModel: propertyMetaModel,
+-      constrainedObjectPropertyModel: constrainedPropertyModel,
+-      constrainedObjectModel: constrainedModel,
+-      objectModel: context.metaModel,
+-      options: context.options
+-    });
++    const constrainKey = (objectPropertyModel: ObjectPropertyModel) =>
++      constrainRules.propertyKey({
++        objectPropertyModel,
++        constrainedObjectPropertyModel: constrainedPropertyModel,
++        constrainedObjectModel: constrainedModel,
++        objectModel: context.metaModel,
++        options: context.options
++      });
++    let constrainedPropertyName = constrainKey(propertyMetaModel);
++    // Q180: never overwrite an already constrained property; constrain `reserved_<key>` until unique.
++    let renamedKey = propertyMetaModel.propertyName;
++    while (
++      Object.keys(constrainedModel.properties).includes(
++        String(constrainedPropertyName)
++      )
++    ) {
++      renamedKey = `reserved_${renamedKey}`;
++      const next = constrainKey(
++        new ObjectPropertyModel(
++          renamedKey,
++          propertyMetaModel.required,
++          propertyMetaModel.property
++        )
++      );
++      if (next === constrainedPropertyName) {
++        break;
++      }
++      constrainedPropertyName = next;
++    }
+     constrainedPropertyModel.propertyName = constrainedPropertyName;
+     const constrainedProperty = metaModelFactory(
+       constrainRules,

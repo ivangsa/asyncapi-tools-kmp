@@ -1,0 +1,7 @@
+{
+  "description": "Go: property keys whose constrained names collide (Q180), defaults",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/property-collisions.json"
+}

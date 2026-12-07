@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "Collisions",
+  "title": "Collisions",
+  "description": "Property keys whose constrained names collide (Q180): reserved-word renames vs existing keys, keys formatted to the same name.",
+  "type": "object",
+  "required": ["type"],
+  "properties": {
+    "type": { "type": "string" },
+    "reserved_type": { "type": "integer" },
+    "enum": { "type": "string" },
+    "reservedEnum": { "type": "boolean" },
+    "reserved_enum": { "type": "number" },
+    "reserved_return": { "type": "string" },
+    "return": { "type": "integer" },
+    "fooBar": { "type": "string" },
+    "foo_bar": { "type": "number" },
+    "FooBar": { "type": "boolean" },
+    "1st": { "type": "string" },
+    "number_1st": { "type": "integer" }
+  }
+}
