@@ -1,0 +1,81 @@
+{
+  "case": "rust/common-none.json",
+  "modelina": "f8e205b+Q1+Q110+Q111+Q112+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "LineItemDiscount",
+      "result": "// LineItemDiscount represents a union of types: f64, Discount\n#[derive(Clone, Debug, Deserialize, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum LineItemDiscount {\n    #[serde(rename=\"LineItemDiscountOneOf0\")]\n    LineItemDiscountOneOf0(f64),\n    #[serde(rename=\"Discount\")]\n    Discount(crate::Discount),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AdditionalProperties",
+      "result": "// AdditionalProperties represents a union of types: serde_json::Value, String\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\n#[serde(untagged)]\npub enum AdditionalProperties {\n    #[serde(rename=\"Undefined\")]\n    Undefined(serde_json::Value),\n    #[serde(rename=\"AddressPatternProperty0\")]\n    AddressPatternProperty0(String),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "BillingAddress",
+      "result": "// BillingAddress represents a union of types: Address, String\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum BillingAddress {\n    #[serde(rename=\"Address\")]\n    Address(crate::Address),\n    #[serde(rename=\"BillingAddressOneOf1\")]\n    BillingAddressOneOf1(String),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "TagsItem",
+      "result": "// TagsItem represents a union of types: String, f64\n#[derive(Clone, Debug, Deserialize, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum TagsItem {\n    #[serde(rename=\"TagsItemOneOf0\")]\n    TagsItemOneOf0(String),\n    #[serde(rename=\"TagsItemOneOf1\")]\n    TagsItemOneOf1(f64),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AdditionalProperty",
+      "result": "// AdditionalProperty represents a union of types: LineItem, i32\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum AdditionalProperty {\n    #[serde(rename=\"LineItem\")]\n    LineItem(crate::LineItem),\n    #[serde(rename=\"AdditionalPropertyOneOf1\")]\n    AdditionalPropertyOneOf1(i32),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Order",
+      "result": "// Order represents a Order model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Order {\n    #[serde(rename=\"id\")]\n    pub id: String,\n    #[serde(rename=\"status\")]\n    pub status: Box<crate::Status>,\n    #[serde(rename=\"priority\", skip_serializing_if = \"Option::is_none\")]\n    pub priority: Option<Box<crate::Priority>>,\n    #[serde(rename=\"items\")]\n    pub items: Vec<crate::LineItem>,\n    #[serde(rename=\"customer\")]\n    pub customer: Box<crate::Customer>,\n    #[serde(rename=\"shipping address\", skip_serializing_if = \"Option::is_none\")]\n    pub shipping_address: Option<Box<crate::Address>>,\n    #[serde(rename=\"billingAddress\", skip_serializing_if = \"Option::is_none\")]\n    pub billing_address: Option<Box<crate::BillingAddress>>,\n    #[serde(rename=\"tags\", skip_serializing_if = \"Option::is_none\")]\n    pub tags: Option<Vec<crate::TagsItem>>,\n    #[serde(rename=\"coordinates\", skip_serializing_if = \"Option::is_none\")]\n    pub coordinates: Option<Box<crate::Coordinates>>,\n    #[serde(rename=\"metadata\", skip_serializing_if = \"Option::is_none\")]\n    pub metadata: Option<std::collections::HashMap<String, String>>,\n    #[serde(rename=\"notes\", skip_serializing_if = \"Option::is_none\")]\n    pub notes: Option<String>,\n    #[serde(rename=\"kind\", skip_serializing_if = \"Option::is_none\")]\n    pub kind: Option<String>,\n    #[serde(rename=\"version\", skip_serializing_if = \"Option::is_none\")]\n    pub version: Option<f64>,\n    #[serde(rename=\"paid\", skip_serializing_if = \"Option::is_none\")]\n    pub paid: Option<bool>,\n    #[serde(rename=\"class\", skip_serializing_if = \"Option::is_none\")]\n    pub class: Option<String>,\n    #[serde(rename=\"location\", skip_serializing_if = \"Option::is_none\")]\n    pub location: Option<String>,\n    #[serde(rename=\"name\", skip_serializing_if = \"Option::is_none\")]\n    pub name: Option<String>,\n    #[serde(rename=\"1st-choice\", skip_serializing_if = \"Option::is_none\")]\n    pub number_1st_minus_choice: Option<String>,\n    #[serde(rename=\"anything\", skip_serializing_if = \"Option::is_none\")]\n    pub anything: Option<serde_json::Value>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, crate::AdditionalProperty>>,\n}\n\nimpl Order {\n    \n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "// Status represents a Status model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum Status {\n    #[serde(rename=\"new\")]\n    New,\n    #[serde(rename=\"in progress\")]\n    InProgress,\n    #[serde(rename=\"shipped\")]\n    Shipped,\n    #[serde(rename=\"delivered+returned\")]\n    DeliveredPlusReturned,\n    #[serde(rename=\"\")]\n    Empty,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "// Priority represents a Priority model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum Priority {\n    #[serde(rename=\"1\")]\n    Number_1,\n    #[serde(rename=\"2\")]\n    Number_2,\n    #[serde(rename=\"3\")]\n    Number_3,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "LineItem",
+      "result": "// LineItem represents a LineItem model.\n#[derive(Clone, Debug, Deserialize, PartialEq, PartialOrd, Serialize)]\npub struct LineItem {\n    #[serde(rename=\"sku\")]\n    pub sku: String,\n    #[serde(rename=\"quantity\")]\n    pub quantity: i32,\n    #[serde(rename=\"price\", skip_serializing_if = \"Option::is_none\")]\n    pub price: Option<f64>,\n    #[serde(rename=\"discount\", skip_serializing_if = \"Option::is_none\")]\n    pub discount: Option<Box<crate::LineItemDiscount>>,\n}\n\nimpl LineItem {\n    \n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Discount",
+      "result": "// Discount represents a Discount model.\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct Discount {\n    #[serde(rename=\"code\", skip_serializing_if = \"Option::is_none\")]\n    pub code: Option<String>,\n    #[serde(rename=\"kind\", skip_serializing_if = \"Option::is_none\")]\n    pub kind: Option<Box<crate::DiscountKind>>,\n}\n\nimpl Discount {\n    \n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "// DiscountKind represents a DiscountKind model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum DiscountKind {\n    #[serde(rename=\"percent\")]\n    Percent,\n    #[serde(rename=\"fixed\")]\n    Fixed,\n    #[serde(rename=\"3\")]\n    Number_3,\n    #[serde(rename=\"true\")]\n    True,\n    #[serde(flatten)]\n    CurlyleftQuotationCustomQuotationColonQuotationXQuotationCurlyright(HashMap<String, serde_json::Value>),\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Customer",
+      "result": "// Customer represents a Customer model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Customer {\n    #[serde(rename=\"email\")]\n    pub email: String,\n    #[serde(rename=\"address\", skip_serializing_if = \"Option::is_none\")]\n    pub address: Option<Box<crate::Address>>,\n    #[serde(rename=\"previousOrders\", skip_serializing_if = \"Option::is_none\")]\n    pub previous_orders: Option<Vec<crate::Order>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n\nimpl Customer {\n    \n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "// Address represents a Address model.\n#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]\npub struct Address {\n    #[serde(rename=\"street\")]\n    pub street: String,\n    #[serde(rename=\"city\")]\n    pub city: String,\n    #[serde(rename=\"zip\", skip_serializing_if = \"Option::is_none\")]\n    pub zip: Option<String>,\n    #[serde(rename=\"country\", skip_serializing_if = \"Option::is_none\")]\n    pub country: Option<Box<crate::Country>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, crate::AdditionalProperties>>,\n}\n\nimpl Address {\n    \n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Country",
+      "result": "// Country represents a Country model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum Country {\n    #[serde(rename=\"ES\")]\n    Es,\n    #[serde(rename=\"US\")]\n    Us,\n    #[serde(rename=\"DE\")]\n    De,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Coordinates",
+      "result": "// Coordinates represents a Coordinates model.\n#[derive(Clone, Debug, Deserialize, PartialEq, PartialOrd, Serialize)]\npub struct Coordinates(f64, f64, String);\n\n",
+      "dependencies": []
+    }
+  ]
+}

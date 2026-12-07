@@ -1,0 +1,31 @@
+{
+  "case": "rust/constrained-default.json",
+  "modelina": "f8e205b+Q1+Q110+Q111+Q112+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Constrained",
+      "result": "// Constrained represents a Constrained model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Constrained {\n    #[serde(rename=\"code\")]\n    pub code: String,\n    #[serde(rename=\"short\", skip_serializing_if = \"Option::is_none\")]\n    pub short: Option<String>,\n    #[serde(rename=\"any pattern\", skip_serializing_if = \"Option::is_none\")]\n    pub any_pattern: Option<String>,\n    #[serde(rename=\"date\", skip_serializing_if = \"Option::is_none\")]\n    pub date: Option<String>,\n    #[serde(rename=\"quantity\")]\n    pub quantity: i32,\n    #[serde(rename=\"big\", skip_serializing_if = \"Option::is_none\")]\n    pub big: Option<i64>,\n    #[serde(rename=\"ratio\")]\n    pub ratio: f64,\n    #[serde(rename=\"factor\", skip_serializing_if = \"Option::is_none\")]\n    pub factor: Option<f64>,\n    #[serde(rename=\"legacy\", skip_serializing_if = \"Option::is_none\")]\n    pub legacy: Option<f64>,\n    #[serde(rename=\"tags\")]\n    pub tags: Vec<String>,\n    #[serde(rename=\"matrix\", skip_serializing_if = \"Option::is_none\")]\n    pub matrix: Option<Vec<Vec<i32>>>,\n    #[serde(rename=\"pair\", skip_serializing_if = \"Option::is_none\")]\n    pub pair: Option<Box<crate::Pair>>,\n    #[serde(rename=\"level\", skip_serializing_if = \"Option::is_none\")]\n    pub level: Option<Box<crate::Level>>,\n    #[serde(rename=\"flag\", skip_serializing_if = \"Option::is_none\")]\n    pub flag: Option<bool>,\n    #[serde(rename=\"nested\")]\n    pub nested: Box<crate::NestedLimits>,\n    #[serde(rename=\"limits\", skip_serializing_if = \"Option::is_none\")]\n    pub limits: Option<std::collections::HashMap<String, i32>>,\n    #[serde(rename=\"empty\", skip_serializing_if = \"Option::is_none\")]\n    pub empty: Option<Box<crate::EmptyObject>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Pair",
+      "result": "// Pair represents a Pair model.\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct Pair(String, i32);\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Level",
+      "result": "// Level represents a Level model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum Level {\n    #[serde(rename=\"low\")]\n    Low,\n    #[serde(rename=\"mid\")]\n    Mid,\n    #[serde(rename=\"high\")]\n    High,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "NestedLimits",
+      "result": "// NestedLimits represents a NestedLimits model.\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct NestedLimits {\n    #[serde(rename=\"count\")]\n    pub count: i32,\n    #[serde(rename=\"label\", skip_serializing_if = \"Option::is_none\")]\n    pub label: Option<String>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "EmptyObject",
+      "result": "// EmptyObject represents a EmptyObject model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct EmptyObject {\n    \n}\n",
+      "dependencies": []
+    }
+  ]
+}

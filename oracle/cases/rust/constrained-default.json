@@ -1,0 +1,7 @@
+{
+  "description": "Rust: validation keywords schema, defaults",
+  "generator": "rust",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/constrained.json"
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Rust: allOf/oneOf pets schema (untagged unions), defaults",
+  "generator": "rust",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

@@ -1,0 +1,13 @@
+--- a/src/generators/rust/RustConstrainer.ts
++++ b/src/generators/rust/RustConstrainer.ts
+@@ -347,9 +347,7 @@
+       constrainedModel.valueModel instanceof ConstrainedReferenceModel
+         ? 'crate::'
+         : '';
+-    return `Vec<${prefix}${FormatHelpers.upperFirst(
+-      constrainedModel.valueModel.type
+-    )}>`;
++    return `Vec<${prefix}${constrainedModel.valueModel.type}>`;
+   },
+   Enum({ constrainedModel }): string {
+     return constrainedModel.name;
