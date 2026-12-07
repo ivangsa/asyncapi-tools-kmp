@@ -19,4 +19,5 @@ include(
     ":asyncapi-parser",
     ":asyncapi-modelina",
     ":asyncapi-cli",
+    ":js-interpreter-kmp",
 )
