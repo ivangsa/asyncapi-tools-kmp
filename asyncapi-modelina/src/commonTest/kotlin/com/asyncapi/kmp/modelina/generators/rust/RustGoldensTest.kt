@@ -74,9 +74,6 @@ class RustGoldensTest {
     private fun skipReason(case: JsonObject): String? {
         val generator = case["generator"]?.jsonPrimitive?.content
         if (generator != "rust") return "generator $generator"
-        if (case["presets"]?.jsonArray?.any { it.jsonObject["name"]?.jsonPrimitive?.content == "RUST_COMMON_PRESET" } == true) {
-            return "RUST_COMMON_PRESET not ported (M5.023)"
-        }
         if (isAsyncApi(case)) return null
         val inputFile = case["inputFile"]?.jsonPrimitive?.content
         if (inputFile != null && (!(inputFile.endsWith(".json") || inputFile.endsWith(".avsc")) || case["inputUri"]?.jsonPrimitive?.boolean == true)) {
@@ -224,6 +221,23 @@ class RustGoldensTest {
         val name = json["name"]!!.jsonPrimitive.content
         val options = json["options"]?.jsonObject ?: JsonObject(emptyMap())
         return when (name) {
+            "RUST_COMMON_PRESET" -> {
+                var presetOptions = RustCommonPresetOptions()
+                for ((key, value) in options) {
+                    presetOptions = when (key) {
+                        "implementDefault" -> presetOptions.copy(implementDefault = value.jsonPrimitive.boolean)
+                        "implementNew" -> presetOptions.copy(implementNew = value.jsonPrimitive.boolean)
+                        // never read upstream (dropped in the port)
+                        "deriveDefault" -> presetOptions
+                        else -> fail("unsupported $name option $key")
+                    }
+                }
+                // upstream: partial options leave the other flags undefined (falsy); cases pass all of them
+                if (options.isNotEmpty() && !(options.containsKey("implementDefault") && options.containsKey("implementNew"))) {
+                    fail("$name options must set implementDefault and implementNew")
+                }
+                rustCommonPreset(presetOptions)
+            }
             else -> fail("unsupported preset $name")
         }
     }
