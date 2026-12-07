@@ -1,0 +1,25 @@
+{
+  "case": "generate/models-java-no-package.json",
+  "pins": {
+    "cli": "6.3.1",
+    "parser": "3.6.4",
+    "specs": "6.11.1",
+    "bundler": "1.1.1",
+    "optimizer": "2.0.1",
+    "diff": "0.6.1",
+    "modelina": "5.10.1"
+  },
+  "args": [
+    "generate",
+    "models",
+    "java",
+    "streetlights-mqtt.yml",
+    "-o",
+    "out"
+  ],
+  "exitCode": 21,
+  "stdout": "\u001b[?25l│\n◇  Failed to generate models\n\u001b[?25h",
+  "stderr": "ApplicationError: In order to generate models to Java, we need to know which package they are under. Add `--packageName=PACKAGENAME` to set the desired package name.\n",
+  "files": {},
+  "homeFiles": {}
+}

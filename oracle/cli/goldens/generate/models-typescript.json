@@ -1,0 +1,25 @@
+{
+  "case": "generate/models-typescript.json",
+  "pins": {
+    "cli": "6.3.1",
+    "parser": "3.6.4",
+    "specs": "6.11.1",
+    "bundler": "1.1.1",
+    "optimizer": "2.0.1",
+    "diff": "0.6.1",
+    "modelina": "5.10.1"
+  },
+  "args": [
+    "generate",
+    "models",
+    "typescript",
+    "streetlights-mqtt.yml",
+    "-o",
+    "out"
+  ],
+  "exitCode": 0,
+  "stdout": "\u001b[?25l│\n◇  Successfully generated the following models: \n\u001b[?25h",
+  "stderr": "",
+  "files": {},
+  "homeFiles": {}
+}

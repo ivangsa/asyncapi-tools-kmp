@@ -1,0 +1,23 @@
+{
+  "case": "diff/v3-json.json",
+  "pins": {
+    "cli": "6.3.1",
+    "parser": "3.6.4",
+    "specs": "6.11.1",
+    "bundler": "1.1.1",
+    "optimizer": "2.0.1",
+    "diff": "0.6.1",
+    "modelina": "5.10.1"
+  },
+  "args": [
+    "diff",
+    "specification-v3.yml",
+    "specification-v3-diff.yml",
+    "--format=json"
+  ],
+  "exitCode": 17,
+  "stdout": "{\n  \"changes\": [\n    {\n      \"action\": \"edit\",\n      \"path\": \"/operations/smartylighting~1streetlights~11~10~1action~1{streetlightId}~1turn~1on.subscribe/channel/servers/1/pathname\",\n      \"before\": \"/some/path\",\n      \"after\": \"/some/path-name\",\n      \"type\": \"unclassified\"\n    },\n    {\n      \"action\": \"edit\",\n      \"path\": \"/operations/smartylighting~1streetlights~11~10~1action~1{streetlightId}~1turn~1on.subscribe/channel/servers/0/variables/port/default\",\n      \"before\": \"1883\",\n      \"after\": \"8883\",\n      \"type\": \"unclassified\"\n    },\n    {\n      \"action\": \"edit\",\n      \"path\": \"/operations/receiveTurnOn/channel/servers/1/pathname\",\n      \"before\": \"/some/path\",\n      \"after\": \"/some/path-name\",\n      \"type\": \"unclassified\"\n    },\n    {\n      \"action\": \"edit\",\n      \"path\": \"/operations/receiveTurnOn/channel/servers/0/variables/port/default\",\n      \"before\": \"1883\",\n      \"after\": \"8883\",\n      \"type\": \"unclassified\"\n    },\n    {\n      \"action\": \"edit\",\n      \"path\": \"/operations/receiveLightMeasured/channel/servers/0/pathname\",\n      \"before\": \"/some/path\",\n      \"after\": \"/some/path-name\",\n      \"type\": \"unclassified\"\n    },\n    {\n      \"action\": \"edit\",\n      \"path\": \"/channels/turnOn/servers/1/pathname\",\n      \"before\": \"/some/path\",\n      \"after\": \"/some/path-name\",\n      \"type\": \"unclassified\"\n    },\n    {\n      \"action\": \"edit\",\n      \"path\": \"/channels/turnOn/servers/0/variables/port/default\",\n      \"before\": \"1883\",\n      \"after\": \"8883\",\n      \"type\": \"unclassified\"\n    },\n    {\n      \"action\": \"edit\",\n      \"path\": \"/channels/lightingMeasured/servers/0/pathname\",\n      \"before\": \"/some/path\",\n      \"after\": \"/some/path-name\",\n      \"type\": \"unclassified\"\n    },\n    {\n      \"action\": \"edit\",\n      \"path\": \"/servers/production/pathname\",\n      \"before\": \"/some/path\",\n      \"after\": \"/some/path-name\",\n      \"type\": \"breaking\"\n    },\n    {\n      \"action\": \"edit\",\n      \"path\": \"/servers/default/variables/port/default\",\n      \"before\": \"1883\",\n      \"after\": \"8883\",\n      \"type\": \"breaking\"\n    },\n    {\n      \"action\": \"edit\",\n      \"path\": \"/info/title\",\n      \"before\": \"AsyncAPI Sample App\",\n      \"after\": \"AsyncAPI App\",\n      \"type\": \"non-breaking\"\n    }\n  ]\n}\n",
+  "stderr": "DiffBreakingChangeError: Breaking changes detected\n",
+  "files": {},
+  "homeFiles": {}
+}

@@ -1,0 +1,27 @@
+{
+  "case": "generate/models-typescript-v2.json",
+  "pins": {
+    "cli": "6.3.1",
+    "parser": "3.6.4",
+    "specs": "6.11.1",
+    "bundler": "1.1.1",
+    "optimizer": "2.0.1",
+    "diff": "0.6.1",
+    "modelina": "5.10.1"
+  },
+  "args": [
+    "generate",
+    "models",
+    "typescript",
+    "specification-v2.yml",
+    "-o",
+    "out"
+  ],
+  "exitCode": 0,
+  "stdout": "\u001b[?25l│\n◇  Successfully generated the following models: AnonymousSchema_1\n\u001b[?25h",
+  "stderr": "",
+  "files": {
+    "out/AnonymousSchema_1.ts": "\nclass AnonymousSchema_1 {\n  private _displayName?: string;\n  private _email?: string;\n  private _additionalProperties?: Map<string, any>;\n\n  constructor(input: {\n    displayName?: string,\n    email?: string,\n    additionalProperties?: Map<string, any>,\n  }) {\n    this._displayName = input.displayName;\n    this._email = input.email;\n    this._additionalProperties = input.additionalProperties;\n  }\n\n  get displayName(): string | undefined { return this._displayName; }\n  set displayName(displayName: string | undefined) { this._displayName = displayName; }\n\n  get email(): string | undefined { return this._email; }\n  set email(email: string | undefined) { this._email = email; }\n\n  get additionalProperties(): Map<string, any> | undefined { return this._additionalProperties; }\n  set additionalProperties(additionalProperties: Map<string, any> | undefined) { this._additionalProperties = additionalProperties; }\n}\nexport default AnonymousSchema_1;\n"
+  },
+  "homeFiles": {}
+}

@@ -1,0 +1,5 @@
+{
+  "description": "generate models typescript, AsyncAPI 3.0 doc, -o dir",
+  "args": ["generate", "models", "typescript", "streetlights-mqtt.yml", "-o", "out"],
+  "fixtures": ["oracle/inputs/asyncapi/streetlights-mqtt.yml"]
+}

@@ -223,7 +223,7 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 
 | id | task | upstream | deps | status |
 |---|---|---|---|---|
-| C.001 | pin cli/bundler/optimizer/diff/@asyncapi/specs; `oracle/cli` harness + case format | `.upstream/cli` | - | todo |
+| C.001 | pin cli/bundler/optimizer/diff/@asyncapi/specs; `oracle/cli` harness + case format | `.upstream/cli` | - | done |
 | C.002 | clikt skeleton, base command, `ApplicationError` + exit codes, `--json`, JVM/JS mains; full flag mapping table in cli-port.md (D24, D27) | `src/apps/cli/internal/base.ts`, `src/errors/*`, `error-mapper.ts` | C.001 | todo |
 | C.003 | input resolution (file/URL/context/fallback/stdin), auth + proxy on all fetches, context/auth stores (D30) | `src/domains/models/{SpecificationFile,Context}.ts`, `utils/proxy.ts`, `services/config.service.ts` | C.002 | todo |
 | C.004 | `config context *`, `config auth add`, `config versions`, `config analytics` no-op (D32) | `src/apps/cli/commands/config/**` | C.003 | todo |

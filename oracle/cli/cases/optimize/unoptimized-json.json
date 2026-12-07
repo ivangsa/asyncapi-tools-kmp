@@ -1,0 +1,5 @@
+{
+  "description": "optimize, --json envelope",
+  "args": ["optimize", "unoptimizedSpec.yml", "--no-tty", "--json"],
+  "fixtures": ["oracle/cli/fixtures/optimize/unoptimizedSpec.yml"]
+}

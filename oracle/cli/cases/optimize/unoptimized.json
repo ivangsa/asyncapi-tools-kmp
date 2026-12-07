@@ -1,0 +1,5 @@
+{
+  "description": "optimize with all default optimizations, result to terminal (upstream test/fixtures/dummyspec)",
+  "args": ["optimize", "unoptimizedSpec.yml", "--no-tty"],
+  "fixtures": ["oracle/cli/fixtures/optimize/unoptimizedSpec.yml"]
+}

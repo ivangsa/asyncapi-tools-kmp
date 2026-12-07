@@ -1,0 +1,5 @@
+{
+  "description": "format yaml -> json into a file",
+  "args": ["format", "streetlights-mqtt.yml", "-f", "json", "-o", "streetlights-mqtt.json"],
+  "fixtures": ["oracle/inputs/asyncapi/streetlights-mqtt.yml"]
+}
