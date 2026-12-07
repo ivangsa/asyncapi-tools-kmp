@@ -1,0 +1,30 @@
+{
+  "case": "java/spec-jackson-union-handle-oneof-with-asyncapi-discriminator-with-jackson.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Vehicle",
+      "result": "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\"vehicle_type\", visible=true)\n@JsonSubTypes({\n  @JsonSubTypes.Type(value = Car.class, name = \"Car\"),\n  @JsonSubTypes.Type(value = Truck.class, name = \"Truck\")\n})\n/**\n * Vehicle represents a union of types: Car, Truck\n */\npublic interface Vehicle {\n  String getVehicleType();\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Car",
+      "result": "public class Car implements Vehicle {\n  @JsonProperty(\"vehicle_type\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String vehicleType;\n  @JsonProperty(\"name\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String name;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getVehicleType() { return this.vehicleType; }\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Truck",
+      "result": "public class Truck implements Vehicle {\n  @JsonProperty(\"vehicle_type\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String vehicleType;\n  @JsonProperty(\"name\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String name;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getVehicleType() { return this.vehicleType; }\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    }
+  ]
+}

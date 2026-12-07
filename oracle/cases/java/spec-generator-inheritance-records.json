@@ -1,0 +1,122 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator with inheritance using records should create interface with getters without \"get\" prefix\"",
+  "generator": "java",
+  "generatorOptions": {
+    "modelType": "record",
+    "collectionType": "List",
+    "processorOptions": {
+      "jsonSchema": {
+        "disableCache": false,
+        "allowInheritance": true,
+        "ignoreAdditionalProperties": true
+      }
+    }
+  },
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET"
+    },
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    },
+    {
+      "name": "JAVA_DESCRIPTION_PRESET"
+    },
+    {
+      "name": "JAVA_CONSTRAINTS_PRESET"
+    }
+  ],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": {
+      "title": "Records succesfully implement interfaces",
+      "version": "1.0.0"
+    },
+    "channels": {
+      "ownerCreated": {
+        "address": "owner-created",
+        "messages": {
+          "OwnerCreated": {
+            "$ref": "#/components/messages/Owner"
+          }
+        }
+      }
+    },
+    "operations": {
+      "processOwnerCreated": {
+        "action": "receive",
+        "channel": {
+          "$ref": "#/channels/ownerCreated"
+        }
+      }
+    },
+    "components": {
+      "messages": {
+        "Owner": {
+          "payload": {
+            "schema": {
+              "$ref": "#/components/schemas/Owner"
+            }
+          }
+        }
+      },
+      "schemas": {
+        "Pet": {
+          "title": "Pet",
+          "type": "object",
+          "discriminator": "petType",
+          "properties": {
+            "petType": {
+              "type": "string"
+            },
+            "color": {
+              "type": "string"
+            }
+          },
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/Cat"
+            },
+            {
+              "$ref": "#/components/schemas/Dog"
+            }
+          ],
+          "required": [
+            "petType",
+            "color"
+          ]
+        },
+        "Cat": {
+          "title": "Cat",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Pet"
+            }
+          ]
+        },
+        "Dog": {
+          "title": "Dog",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Pet"
+            }
+          ]
+        },
+        "Owner": {
+          "title": "Owner",
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "pet": {
+              "items": {
+                "$ref": "#/components/schemas/Pet"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -74,8 +74,6 @@ class JavaGoldensTest {
     private fun skipReason(case: JsonObject): String? {
         val generator = case["generator"]?.jsonPrimitive?.content
         if (generator != "java") return "generator $generator"
-        val unported = case["presets"]?.jsonArray?.map { it.jsonObject["name"]!!.jsonPrimitive.content }?.firstOrNull { it in UNPORTED_PRESETS }
-        if (unported != null) return "preset $unported (${UNPORTED_PRESETS[unported]})"
         if (isAsyncApi(case)) return null
         val inputFile = case["inputFile"]?.jsonPrimitive?.content
         if (inputFile != null && (!(inputFile.endsWith(".json") || inputFile.endsWith(".avsc")) || case["inputUri"]?.jsonPrimitive?.boolean == true)) {
@@ -238,6 +236,10 @@ class JavaGoldensTest {
                 if (options.isNotEmpty()) fail("unsupported $name options")
                 javaDescriptionPreset()
             }
+            "JAVA_JACKSON_PRESET" -> {
+                if (options.isNotEmpty()) fail("unsupported $name options")
+                javaJacksonPreset()
+            }
             else -> fail("unsupported preset $name")
         }
     }
@@ -245,12 +247,5 @@ class JavaGoldensTest {
     private fun <E> enumValue(value: JsonElement, vararg values: Pair<String, E>): E {
         val text = value.jsonPrimitive.content
         return values.firstOrNull { it.first == text }?.second ?: fail("unsupported value $text")
-    }
-
-    private companion object {
-        /** Presets of later tasks. */
-        val UNPORTED_PRESETS = mapOf(
-            "JAVA_JACKSON_PRESET" to "M4.012",
-        )
     }
 }

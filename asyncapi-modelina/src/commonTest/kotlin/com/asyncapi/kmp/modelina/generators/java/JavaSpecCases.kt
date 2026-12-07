@@ -13,6 +13,10 @@ import kotlinx.serialization.json.jsonObject
 // Inputs of the upstream Java specs live in `oracle/cases/java/spec-*.json` (also goldens); AsyncAPI 2.x documents were
 // converted to 3.0.0 (D3), with output identical to the upstream 2.x snapshots.
 
+/** Upstream spec preset list `[COMMON, JACKSON, DESCRIPTION, CONSTRAINTS]`. */
+internal fun allJavaPresets(): List<JavaPreset> =
+    listOf(javaCommonPreset(), javaJacksonPreset(), javaDescriptionPreset(), javaConstraintsPreset())
+
 /** The `input` of `oracle/cases/java/<case>.json`; AsyncAPI documents through the KMP parser. */
 internal suspend fun specInput(case: String): Any? {
     val input = readJsonFile("${TestPaths.ORACLE_DIR}/cases/java/$case.json").jsonObject["input"] as JsonObject

@@ -1,0 +1,121 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator allowInheritance with discriminator containing a special character should create interface for Animal, Pet and Fish\"; AsyncAPI 2.5.0 input converted to 3.0.0 with @asyncapi/converter 2.0.2 (D3)",
+  "generator": "java",
+  "generatorOptions": {
+    "collectionType": "List",
+    "processorOptions": {
+      "jsonSchema": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET"
+    },
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    },
+    {
+      "name": "JAVA_DESCRIPTION_PRESET"
+    },
+    {
+      "name": "JAVA_CONSTRAINTS_PRESET"
+    }
+  ],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": {
+      "title": "CloudEvent example",
+      "version": "1.0.0"
+    },
+    "channels": {
+      "animal": {
+        "address": "animal",
+        "messages": {
+          "publish.message.0": {
+            "$ref": "#/components/messages/FlyingFish"
+          },
+          "publish.message.1": {
+            "$ref": "#/components/messages/Bird"
+          }
+        }
+      }
+    },
+    "operations": {
+      "animal.publish": {
+        "action": "receive",
+        "channel": {
+          "$ref": "#/channels/animal"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/animal/messages/publish.message.0"
+          },
+          {
+            "$ref": "#/channels/animal/messages/publish.message.1"
+          }
+        ]
+      }
+    },
+    "components": {
+      "messages": {
+        "FlyingFish": {
+          "payload": {
+            "$ref": "#/components/schemas/FlyingFish"
+          }
+        },
+        "Bird": {
+          "payload": {
+            "$ref": "#/components/schemas/Bird"
+          }
+        }
+      },
+      "schemas": {
+        "Pet": {
+          "title": "Pet",
+          "type": "object",
+          "discriminator": "@petType",
+          "properties": {
+            "@petType": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "@petType"
+          ]
+        },
+        "Bird": {
+          "title": "Bird",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Pet"
+            }
+          ]
+        },
+        "Fish": {
+          "title": "Fish",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Pet"
+            }
+          ]
+        },
+        "FlyingFish": {
+          "title": "FlyingFish",
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Fish"
+            }
+          ],
+          "properties": {
+            "breed": {
+              "const": "FlyingNemo"
+            }
+          }
+        }
+      }
+    }
+  }
+}

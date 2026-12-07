@@ -1,0 +1,30 @@
+{
+  "case": "java/spec-generator-inheritance-records.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Pet",
+      "result": "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\"petType\", visible=true)\n@JsonSubTypes({\n  @JsonSubTypes.Type(value = Cat.class, name = \"Cat\"),\n  @JsonSubTypes.Type(value = Dog.class, name = \"Dog\")\n})\n/**\n * Pet represents a union of types: Cat, Dog\n */\npublic interface Pet {\n  String petType();\n}",
+      "dependencies": [
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Owner",
+      "result": "public record Owner(String name, List<Pet> pet) {\n  \n}",
+      "dependencies": [
+        "import java.util.List;"
+      ]
+    },
+    {
+      "modelName": "Cat",
+      "result": "public record Cat(String petType, String color) implements Pet {\n  \n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Dog",
+      "result": "public record Dog(String petType, String color) implements Pet {\n  \n}",
+      "dependencies": []
+    }
+  ]
+}

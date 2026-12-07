@@ -1,0 +1,22 @@
+{
+  "case": "java/spec-jackson-should-not-render-anything-when-isextended-is-true.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "ExtendDoc",
+      "result": "public class ExtendDoc implements Extend {\n  @JsonProperty(\"extendProp\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String extendProp;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  @Override\n  public String getExtendProp() { return this.extendProp; }\n  @Override\n  public void setExtendProp(String extendProp) { this.extendProp = extendProp; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Extend",
+      "result": "public interface Extend {\n  String getExtendProp();\n  void setExtendProp(String extendProp);\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    }
+  ]
+}

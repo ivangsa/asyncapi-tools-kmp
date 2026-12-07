@@ -1,0 +1,136 @@
+{
+  "description": "Upstream test/generators/java/presets/JacksonPreset.spec.ts \"JAVA_JACKSON_PRESET union handle oneOf with default with AsyncAPI 3.0 with custom discriminator with Jackson\"",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    }
+  ],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": {
+      "title": "CloudEvent example",
+      "version": "1.0.0"
+    },
+    "channels": {
+      "owner": {
+        "address": "owner",
+        "messages": {
+          "Owner": {
+            "$ref": "#/components/messages/Owner"
+          }
+        }
+      }
+    },
+    "operations": {
+      "ownerAvailable": {
+        "action": "receive",
+        "channel": {
+          "$ref": "#/channels/owner"
+        }
+      }
+    },
+    "components": {
+      "messages": {
+        "Owner": {
+          "payload": {
+            "schema": {
+              "$ref": "#/components/schemas/Owner"
+            }
+          }
+        }
+      },
+      "schemas": {
+        "Owner": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "pets": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Pet"
+              }
+            }
+          }
+        },
+        "Pet": {
+          "title": "Pet",
+          "type": "object",
+          "discriminator": "type",
+          "properties": {
+            "type": {
+              "type": "string",
+              "title": "PetType",
+              "default": "Birdie"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/Fish"
+            },
+            {
+              "$ref": "#/components/schemas/Bird"
+            },
+            {
+              "$ref": "#/components/schemas/Dog"
+            }
+          ]
+        },
+        "Bird": {
+          "title": "Bird",
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Pet"
+            }
+          ],
+          "properties": {
+            "type": {
+              "const": "Birdie"
+            },
+            "breed": {
+              "type": "string"
+            }
+          }
+        },
+        "Fish": {
+          "title": "Fish",
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Pet"
+            }
+          ],
+          "properties": {
+            "type": {
+              "const": "Fishie"
+            }
+          }
+        },
+        "Dog": {
+          "title": "Dog",
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Pet"
+            }
+          ],
+          "properties": {
+            "type": {
+              "const": "Doggie"
+            },
+            "breed": {
+              "const": "Labradoodle"
+            }
+          }
+        }
+      }
+    }
+  }
+}

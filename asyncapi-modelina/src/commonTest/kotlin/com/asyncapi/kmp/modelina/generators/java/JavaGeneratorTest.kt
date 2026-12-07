@@ -170,11 +170,73 @@ class JavaGeneratorTest {
     }
 
     @Test
+    fun `allowInheritance should create interface for Animal, Pet and Dog`() = runTest {
+        assertCase(
+            "allowInheritance should create interface for Animal, Pet and Dog",
+            "spec-generator-inheritance-animal-pet-dog",
+            JavaOptions(presets = allJavaPresets(), collectionType = JavaCollectionType.LIST, processorOptions = inheritance()),
+        )
+    }
+
+    @Test
+    fun `render optionals correctly when enabled should render optional if no default`() = runTest {
+        assertCase(
+            "render optionals correctly when enabled should render optional if no default",
+            "spec-generator-optional-if-no-default",
+            JavaOptions(
+                presets = allJavaPresets(),
+                collectionType = JavaCollectionType.LIST,
+                processorOptions = inheritance(),
+                useOptionalForNullableProperties = true,
+            ),
+        )
+    }
+
+    @Test
+    fun `allowInheritance with discriminator containing a special character should create interface for Animal, Pet and Fish`() = runTest {
+        assertCase(
+            "allowInheritance with discriminator containing a special character should create interface for Animal, Pet and Fish",
+            "spec-generator-inheritance-discriminator-special-character",
+            JavaOptions(presets = allJavaPresets(), collectionType = JavaCollectionType.LIST, processorOptions = inheritance()),
+        )
+    }
+
+    @Test
+    fun `allowInheritance with automatically determine of discriminator const should fill in petType with class name`() = runTest {
+        assertCase(
+            "allowInheritance with automatically determine of discriminator const should fill in petType with class name",
+            "spec-generator-inheritance-discriminator-const-model-name",
+            JavaOptions(
+                presets = allJavaPresets(),
+                collectionType = JavaCollectionType.LIST,
+                useModelNameAsConstForDiscriminatorProperty = true,
+                processorOptions = inheritance(),
+            ),
+        )
+    }
+
+    @Test
     fun `renders discriminator containing a special character when discriminator has a default`() = runTest {
         assertQ30Case(
             "renders discriminator containing a special character when discriminator has a default",
             "spec-generator-discriminator-special-character-default",
             JavaOptions(useModelNameAsConstForDiscriminatorProperty = true),
+        )
+    }
+
+    private fun defaultsOptions() = JavaOptions(
+        presets = allJavaPresets(),
+        collectionType = JavaCollectionType.LIST,
+        useModelNameAsConstForDiscriminatorProperty = true,
+        processorOptions = inheritance(),
+    )
+
+    @Test
+    fun `when default is used, render field with default should create field with default`() = runTest {
+        assertCase(
+            "when default is used, render field with default should create field with default",
+            "spec-generator-default-field",
+            defaultsOptions(),
         )
     }
 
@@ -195,7 +257,105 @@ class JavaGeneratorTest {
     }
 
     @Test
+    fun `when default with custom type mappings is used, render field with default should create field with default and custom type mappings`() = runTest {
+        val options = defaultsOptions().let {
+            it.copy(
+                typeMapping = JavaDefaultTypeMapping.copy(
+                    Float = { context ->
+                        context.dependencyManager.addDependency("import java.math.BigDecimal;")
+                        "BigDecimal"
+                    },
+                    String = { context ->
+                        val dependencies = context.dependencyManager
+                        when (context.constrainedModel.options.format) {
+                            "date-time" -> "Instant".also { dependencies.addDependency("import java.time.Instant;") }
+                            "date" -> "LocalDate".also { dependencies.addDependency("import java.time.LocalDate;") }
+                            "uuid" -> "UUID".also { dependencies.addDependency("import java.util.UUID;") }
+                            else -> "String"
+                        }
+                    },
+                ),
+            )
+        }
+        // input: the spec's AsyncAPI 2.5.0 document converted to 3.0.0 (D3), output identical to the 2.x snapshot
+        val input = parseAsyncApi(readTextFileLf("${TestPaths.ORACLE_DIR}/inputs/java/custom-type-mappings.json"))
+        val models = JavaGenerator(options).generate(input)
+        assertResultsMatchSnapshot(
+            snap,
+            key("when default with custom type mappings is used, render field with default should create field with default and custom type mappings"),
+            models,
+        )
+    }
+
+    @Test
     fun `oneOf discriminator should create an interface`() = runTest {
         assertCase("oneOf/discriminator should create an interface", "spec-generator-oneof-discriminator-should-create-an-interface")
+    }
+
+    private fun jacksonOptions() = JavaOptions(presets = allJavaPresets(), collectionType = JavaCollectionType.LIST)
+
+    @Test
+    fun `oneOf discriminator with jackson preset handle allOf with const in CloudEvent type`() = runTest {
+        val models = assertCase(
+            "oneOf/discriminator with jackson preset handle allOf with const in CloudEvent type",
+            "spec-generator-jackson-allof-const-cloudevent",
+            jacksonOptions(),
+        )
+        assertTrue("private final CloudEventType type = CloudEventType.DOG;" in models.single { it.modelName == "Dog" }.result)
+        assertTrue("private final CloudEventType type = CloudEventType.CAT;" in models.single { it.modelName == "Cat" }.result)
+    }
+
+    @Test
+    fun `oneOf discriminator with jackson preset handle setting title with const`() = runTest {
+        val models = assertCase(
+            "oneOf/discriminator with jackson preset handle setting title with const",
+            "spec-generator-jackson-title-with-const",
+            jacksonOptions(),
+        )
+        assertTrue("private final DogType type = DogType.DOG;" in models.single { it.modelName == "Dog" }.result)
+        assertTrue("private final CatType type = CatType.CAT;" in models.single { it.modelName == "Cat" }.result)
+    }
+
+    @Test
+    fun `oneOf discriminator with jackson preset handle one const with discriminator`() = runTest {
+        assertCase(
+            "oneOf/discriminator with jackson preset handle one const with discriminator",
+            "spec-generator-jackson-one-const-with-discriminator",
+            jacksonOptions(),
+        )
+    }
+
+    @Test
+    fun `oneOf discriminator with jackson preset should create an interface for child models`() = runTest {
+        assertCase(
+            "oneOf/discriminator with jackson preset should create an interface for child models",
+            "spec-generator-jackson-interface-for-child-models",
+            jacksonOptions(),
+        )
+    }
+
+    @Test
+    fun `oneOf discriminator with jackson preset date-time format should render java time OffsetDateTime`() = runTest {
+        assertCase(
+            "oneOf/discriminator with jackson preset date-time format should render java.time.OffsetDateTime",
+            "spec-generator-jackson-date-time-format",
+            jacksonOptions(),
+        )
+    }
+
+    @Test
+    fun `with inheritance using records should create interface with getters without 'get' prefix`() = runTest {
+        assertCase(
+            "with inheritance using records should create interface with getters without \"get\" prefix",
+            "spec-generator-inheritance-records",
+            JavaOptions(
+                presets = allJavaPresets(),
+                modelType = JavaModelType.RECORD,
+                collectionType = JavaCollectionType.LIST,
+                processorOptions = ProcessorOptions(
+                    jsonSchema = JsonSchemaOptions(allowInheritance = true, ignoreAdditionalProperties = true),
+                ),
+            ),
+        )
     }
 }

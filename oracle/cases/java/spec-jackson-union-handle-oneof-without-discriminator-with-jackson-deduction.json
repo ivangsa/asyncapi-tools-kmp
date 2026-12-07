@@ -1,0 +1,35 @@
+{
+  "description": "Upstream test/generators/java/presets/JacksonPreset.spec.ts \"JAVA_JACKSON_PRESET union handle oneOf without discriminator with Jackson deduction\"",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    }
+  ],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Vehicle",
+    "type": "object",
+    "oneOf": [
+      {
+        "title": "Car",
+        "type": "object",
+        "properties": {
+          "passengers": {
+            "type": "string"
+          }
+        }
+      },
+      {
+        "title": "Truck",
+        "type": "object",
+        "properties": {
+          "cargo": {
+            "type": "string"
+          }
+        }
+      }
+    ]
+  }
+}
