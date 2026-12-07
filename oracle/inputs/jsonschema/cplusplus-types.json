@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "SensorReading",
+  "title": "SensorReading",
+  "description": "A sensor reading (C++-oriented: std types, optional members, enums, reserved names, nested models).",
+  "type": "object",
+  "required": ["id", "value", "kind", "tags", "position", "location"],
+  "properties": {
+    "id": { "type": "integer" },
+    "value": { "type": "number" },
+    "active": { "type": "boolean" },
+    "label": { "type": "string" },
+    "payload": {},
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "samples": { "type": "array", "items": { "type": "number" } },
+    "matrix": { "type": "array", "items": { "type": "array", "items": { "type": "integer" } } },
+    "position": { "type": "array", "items": [{ "type": "number" }, { "type": "number" }, { "type": "string" }], "additionalItems": false },
+    "reading": { "oneOf": [{ "type": "string" }, { "type": "integer" }, { "$ref": "#/definitions/Location" }] },
+    "attributes": { "type": "object", "additionalProperties": { "type": "string" } },
+    "locationsByName": { "type": "object", "additionalProperties": { "$ref": "#/definitions/Location" } },
+    "kind": { "$ref": "#/definitions/Kind" },
+    "level": { "$ref": "#/definitions/Level" },
+    "mixed": { "$ref": "#/definitions/Mixed" },
+    "location": { "$ref": "#/definitions/Location" },
+    "history": { "type": "array", "items": { "$ref": "#/definitions/Location" } },
+    "constant": { "const": "fixed" },
+    "class": { "type": "string" },
+    "return": { "type": "integer" },
+    "xor_eq": { "type": "boolean" },
+    "namespace": { "type": "string" },
+    "some-key": { "type": "string" },
+    "2d": { "type": "boolean" },
+    "camelCaseName": { "type": "string" }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "Kind": {
+      "title": "Kind",
+      "type": "string",
+      "enum": ["temperature", "humidity", "air-quality", "air quality", "", "class", "delete", "xor_eq"]
+    },
+    "Level": { "title": "Level", "type": "integer", "enum": [1, 2, 10] },
+    "Mixed": { "title": "Mixed", "enum": ["a", 1, 2.5, true, null, { "k": "v" }, ["x", 1]] },
+    "Location": {
+      "title": "Location",
+      "type": "object",
+      "required": ["lat", "lng"],
+      "properties": {
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "zone": { "$ref": "#/definitions/union" }
+      },
+      "additionalProperties": false
+    },
+    "union": {
+      "title": "union",
+      "type": "object",
+      "properties": { "struct": { "type": "string" } }
+    }
+  }
+}

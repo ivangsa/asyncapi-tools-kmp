@@ -1,0 +1,56 @@
+{
+  "case": "cplusplus/complete-custom-namespace.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q15+Q160+Q161+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "pet_store",
+      "result": "#include <string>\n#include <optional>\n#include <any>\n#include <map>\n#include <vector>\n#include <variant>\n#include \"cat.hpp\"\n#include \"dog.hpp\"\n#include \"person.hpp\"\nnamespace Pets::Models{\n  struct pet_store {\n    std::optional<std::vector<std::variant<Pets::Models::cat, Pets::Models::dog>>> pets;\n    std::optional<std::variant<Pets::Models::cat, Pets::Models::dog>> featured;\n    std::optional<Pets::Models::person> owner;\n  };\n}",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>",
+        "#include <vector>",
+        "#include <variant>"
+      ]
+    },
+    {
+      "modelName": "cat",
+      "result": "#include <string>\n#include <optional>\n#include <any>\n#include <map>\n\nnamespace Pets::Models{\n  struct cat {\n    std::string name;\n    std::optional<int> age;\n    std::optional<std::string> kind;\n    bool indoor;\n    std::optional<int> lives;\n    std::optional<std::map<std::string, std::any>> additional_properties;\n  };\n}",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "dog",
+      "result": "#include <string>\n#include <optional>\n#include <vector>\n#include <any>\n#include <map>\n#include \"breed.hpp\"\nnamespace Pets::Models{\n  struct dog {\n    std::string name;\n    std::optional<int> age;\n    std::optional<std::string> kind;\n    std::optional<Pets::Models::breed> breed;\n    std::optional<std::vector<Pets::Models::dog>> friends;\n    std::optional<std::map<std::string, std::any>> additional_properties;\n  };\n}",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <vector>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "breed",
+      "result": "\n\nnamespace Pets::Models{\n  enum class breed {\n    labrador, beagle, pug\n  };\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "person",
+      "result": "#include <string>\n#include <optional>\n#include <any>\n#include <map>\n#include <vector>\n#include <variant>\n#include \"cat.hpp\"\n#include \"dog.hpp\"\nnamespace Pets::Models{\n  struct person {\n    std::optional<std::string> first_name;\n    std::optional<std::map<std::string, std::variant<Pets::Models::cat, Pets::Models::dog>>> pets;\n    std::optional<std::map<std::string, std::variant<double, int>>> scores;\n    std::optional<std::map<std::string, std::any>> additional_properties;\n  };\n}",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>",
+        "#include <vector>",
+        "#include <variant>"
+      ]
+    }
+  ]
+}

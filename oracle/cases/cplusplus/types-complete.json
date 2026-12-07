@@ -1,0 +1,8 @@
+{
+  "description": "C++: complete models (includes, model includes, default namespace)",
+  "generator": "cplusplus",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/cplusplus-types.json",
+  "completeModels": {}
+}

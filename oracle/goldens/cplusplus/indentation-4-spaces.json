@@ -1,0 +1,54 @@
+{
+  "case": "cplusplus/indentation-4-spaces.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q15+Q160+Q161+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "sensor_reading",
+      "result": "#include <optional>\n#include <string>\n#include <any>\n#include <vector>\n#include <tuple>\n#include <map>\n#include <variant>\n#include \"location.hpp\"\n#include \"kind.hpp\"\n#include \"level.hpp\"\n#include \"mixed.hpp\"\nnamespace AsyncapiModels{\n  struct sensor_reading {\n      int id;\n      double value;\n      std::optional<bool> active;\n      std::optional<std::string> label;\n      std::optional<std::any> payload;\n      std::vector<std::string> tags;\n      std::optional<std::vector<double>> samples;\n      std::optional<std::vector<std::vector<int>>> matrix;\n      std::tuple<double, double, std::string> position;\n      std::optional<std::variant<std::string, int, AsyncapiModels::location>> reading;\n      std::optional<std::map<std::string, std::string>> attributes;\n      std::optional<std::map<std::string, AsyncapiModels::location>> locations_by_name;\n      AsyncapiModels::kind kind;\n      std::optional<AsyncapiModels::level> level;\n      std::optional<AsyncapiModels::mixed> mixed;\n      AsyncapiModels::location location;\n      std::optional<std::vector<AsyncapiModels::location>> history;\n      std::optional<std::string> constant;\n      std::optional<std::string> reserved_class;\n      std::optional<int> reserved_return;\n      std::optional<bool> reserved_xor_eq;\n      std::optional<std::string> reserved_namespace;\n      std::optional<std::string> some_minus_key;\n      std::optional<bool> number_2d;\n      std::optional<std::string> camel_case_name;\n  };\n}",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <vector>",
+        "#include <tuple>",
+        "#include <map>",
+        "#include <variant>"
+      ]
+    },
+    {
+      "modelName": "location",
+      "result": "#include <optional>\n#include <string>\n#include <any>\n#include <map>\n#include \"reserved_union.hpp\"\nnamespace AsyncapiModels{\n  struct location {\n      double lat;\n      double lng;\n      std::optional<AsyncapiModels::reserved_union> zone;\n  };\n}",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "reserved_union",
+      "result": "#include <string>\n#include <optional>\n#include <any>\n#include <map>\n\nnamespace AsyncapiModels{\n  struct reserved_union {\n      std::optional<std::string> reserved_struct;\n      std::optional<std::map<std::string, std::any>> additional_properties;\n  };\n}",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "kind",
+      "result": "\n\nnamespace AsyncapiModels{\n  enum class kind {\n      temperature, humidity, air_minus_quality, air_space_quality, empty, reserved_class, reserved_delete, reserved_xor_eq\n  };\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "level",
+      "result": "\n\nnamespace AsyncapiModels{\n  enum class level {\n      number_1, number_2, number_10\n  };\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "mixed",
+      "result": "\n\nnamespace AsyncapiModels{\n  enum class mixed {\n      a, number_1, number_2_dot_5, reserved_true, null, curlyleft_quotation_k_quotation_colon_quotation_v_quotation_curlyright, squareleft_quotation_x_quotation_comma_1_squareright\n  };\n}",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "case": "cplusplus/pets-inheritance.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q15+Q160+Q161+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "pet_store",
+      "result": "struct pet_store {\n  std::optional<std::vector<std::variant<AsyncapiModels::cat, AsyncapiModels::dog>>> pets;\n  std::optional<std::variant<AsyncapiModels::cat, AsyncapiModels::dog>> featured;\n  std::optional<AsyncapiModels::person> owner;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>",
+        "#include <vector>",
+        "#include <variant>"
+      ]
+    },
+    {
+      "modelName": "cat",
+      "result": "struct cat {\n  std::string name;\n  std::optional<int> age;\n  std::optional<std::string> kind;\n  bool indoor;\n  std::optional<int> lives;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "animal",
+      "result": "struct animal {\n  std::string name;\n  std::optional<int> age;\n  std::optional<std::string> kind;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "cat_all_of_1",
+      "result": "struct cat_all_of_1 {\n  std::optional<std::string> kind;\n  bool indoor;\n  std::optional<int> lives;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "dog",
+      "result": "struct dog {\n  std::string name;\n  std::optional<int> age;\n  std::optional<std::string> kind;\n  std::optional<AsyncapiModels::breed> breed;\n  std::optional<std::vector<AsyncapiModels::dog>> friends;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>",
+        "#include <vector>"
+      ]
+    },
+    {
+      "modelName": "breed",
+      "result": "enum class breed {\n  labrador, beagle, pug\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "dog_all_of_1",
+      "result": "struct dog_all_of_1 {\n  std::optional<std::string> kind;\n  std::optional<AsyncapiModels::breed> breed;\n  std::optional<std::vector<AsyncapiModels::dog>> friends;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>",
+        "#include <vector>"
+      ]
+    },
+    {
+      "modelName": "person",
+      "result": "struct person {\n  std::optional<std::string> first_name;\n  std::optional<std::map<std::string, std::variant<AsyncapiModels::cat, AsyncapiModels::dog>>> pets;\n  std::optional<std::map<std::string, std::variant<double, int>>> scores;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>",
+        "#include <vector>",
+        "#include <variant>"
+      ]
+    }
+  ]
+}

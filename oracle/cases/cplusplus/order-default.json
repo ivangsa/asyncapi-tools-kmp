@@ -1,0 +1,7 @@
+{
+  "description": "C++: order schema (refs, enums, unions, tuples, dictionaries, reserved names), defaults",
+  "generator": "cplusplus",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

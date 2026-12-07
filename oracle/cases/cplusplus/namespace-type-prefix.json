@@ -1,0 +1,7 @@
+{
+  "description": "C++: custom namespace in model types (scattered models)",
+  "generator": "cplusplus",
+  "generatorOptions": { "namespace": "Shop" },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}
