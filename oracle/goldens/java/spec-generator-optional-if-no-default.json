@@ -1,0 +1,19 @@
+{
+  "case": "java/spec-generator-optional-if-no-default.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Pet",
+      "result": "public class Pet {\n  @NotNull\n  @JsonProperty(\"@petType\")\n  private String atPetType;\n  @JsonProperty(\"color\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String color;\n  @JsonProperty(\"gender\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String gender = \"male\";\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getAtPetType() { return this.atPetType; }\n  public void setAtPetType(String atPetType) { this.atPetType = atPetType; }\n\n  public Optional<String> getColor() { return ofNullable(this.color); }\n  public void setColor(String color) { this.color = color; }\n\n  public String getGender() { return this.gender; }\n  public void setGender(String gender) { this.gender = gender; }\n\n  @JsonAnyGetter\n  public Optional<Map<String, Object>> getAdditionalProperties() { return ofNullable(this.additionalProperties); }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Pet self = (Pet) o;\n      return \n        Objects.equals(this.atPetType, self.atPetType) &&\n        Objects.equals(this.color, self.color) &&\n        Objects.equals(this.gender, self.gender) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)atPetType, (Object)color, (Object)gender, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Pet {\\n\" +   \n      \"    atPetType: \" + toIndentedString(atPetType) + \"\\n\" +\n      \"    color: \" + toIndentedString(color) + \"\\n\" +\n      \"    gender: \" + toIndentedString(gender) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.Objects;",
+        "import java.util.Optional;",
+        "import static java.util.Optional.ofNullable;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    }
+  ]
+}

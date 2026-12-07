@@ -1,0 +1,15 @@
+{
+  "case": "java/spec-generator-should-render-import-for-date-time-and-duration-when-used.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "OtherClass",
+      "result": "public class OtherClass {\n  private LocalDate birthdate;\n  private java.time.OffsetDateTime creationDate;\n  private OffsetTime creationTime;\n  private Duration duration;\n\n  public LocalDate getBirthdate() { return this.birthdate; }\n  public void setBirthdate(LocalDate birthdate) { this.birthdate = birthdate; }\n\n  public java.time.OffsetDateTime getCreationDate() { return this.creationDate; }\n  public void setCreationDate(java.time.OffsetDateTime creationDate) { this.creationDate = creationDate; }\n\n  public OffsetTime getCreationTime() { return this.creationTime; }\n  public void setCreationTime(OffsetTime creationTime) { this.creationTime = creationTime; }\n\n  public Duration getDuration() { return this.duration; }\n  public void setDuration(Duration duration) { this.duration = duration; }\n}",
+      "dependencies": [
+        "import java.time.LocalDate;",
+        "import java.time.OffsetTime;",
+        "import java.time.Duration;"
+      ]
+    }
+  ]
+}

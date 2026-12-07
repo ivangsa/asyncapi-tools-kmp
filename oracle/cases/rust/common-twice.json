@@ -1,0 +1,7 @@
+{
+  "description": "Rust: RUST_COMMON_PRESET applied twice (preset chaining)",
+  "generator": "rust",
+  "generatorOptions": {},
+  "presets": [{ "name": "RUST_COMMON_PRESET" }, { "name": "RUST_COMMON_PRESET" }],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

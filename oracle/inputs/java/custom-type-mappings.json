@@ -1,0 +1,86 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "CloudEvent example",
+    "version": "1.0.0"
+  },
+  "channels": {
+    "owner": {
+      "address": "owner",
+      "messages": {
+        "publish.message": {
+          "$ref": "#/components/messages/Owner"
+        }
+      }
+    }
+  },
+  "operations": {
+    "owner.publish": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/owner"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/owner/messages/publish.message"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "Owner": {
+        "payload": {
+          "$ref": "#/components/schemas/Owner"
+        }
+      }
+    },
+    "schemas": {
+      "Owner": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "default": "e3395ed6-89e2-458a-b9e0-d2e2c2bab6e6"
+          },
+          "name": {
+            "type": "string"
+          },
+          "age": {
+            "type": "integer",
+            "format": "int32",
+            "default": 18
+          },
+          "daysSince": {
+            "type": "integer",
+            "format": "int64",
+            "default": 544999999
+          },
+          "daysBefore": {
+            "type": "number",
+            "default": 100.5
+          },
+          "creationTime": {
+            "type": "string",
+            "format": "date-time",
+            "default": "2023-01-01T00:00:00Z"
+          },
+          "gender": {
+            "type": "string",
+            "default": "male"
+          },
+          "birthdate": {
+            "type": "string",
+            "format": "date",
+            "default": "2000-01-01"
+          },
+          "isEmployed": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      }
+    }
+  }
+}

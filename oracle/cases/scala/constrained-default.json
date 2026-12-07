@@ -1,0 +1,7 @@
+{
+  "description": "Scala: constrained schema, defaults",
+  "generator": "scala",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/constrained.json"
+}

@@ -1,0 +1,13 @@
+{
+  "case": "java/spec-generator-should-render-list-type-for-collections.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "CustomClass",
+      "result": "public class CustomClass {\n  private List<Object> arrayType;\n\n  public List<Object> getArrayType() { return this.arrayType; }\n  public void setArrayType(List<Object> arrayType) { this.arrayType = arrayType; }\n}",
+      "dependencies": [
+        "import java.util.List;"
+      ]
+    }
+  ]
+}

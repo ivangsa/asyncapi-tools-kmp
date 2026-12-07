@@ -1,0 +1,7 @@
+{
+  "description": "Scala: collectionType Array (arrays and tuples)",
+  "generator": "scala",
+  "generatorOptions": { "collectionType": "Array" },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/scala-types.json"
+}

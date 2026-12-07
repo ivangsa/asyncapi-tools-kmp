@@ -1,0 +1,16 @@
+{
+  "description": "Java: tab indentation with common preset",
+  "generator": "java",
+  "generatorOptions": {
+    "indentation": {
+      "type": "tabs",
+      "size": 1
+    }
+  },
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/java-features.json"
+}

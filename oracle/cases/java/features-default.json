@@ -1,0 +1,7 @@
+{
+  "description": "Java: default options on Java features schema (formats, defaults, enums, unions, dictionaries)",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/java-features.json"
+}

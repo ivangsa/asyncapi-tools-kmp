@@ -1,0 +1,14 @@
+{
+  "case": "java/spec-jackson-should-render-jackson-annotations-for-class.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Clazz",
+      "result": "public class Clazz {\n  @JsonProperty(\"min_number_prop\")\n  private double minNumberProp;\n  @JsonProperty(\"max_number_prop\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Double maxNumberProp;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public double getMinNumberProp() { return this.minNumberProp; }\n  public void setMinNumberProp(double minNumberProp) { this.minNumberProp = minNumberProp; }\n\n  public Double getMaxNumberProp() { return this.maxNumberProp; }\n  public void setMaxNumberProp(Double maxNumberProp) { this.maxNumberProp = maxNumberProp; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator oneOf/discriminator with jackson preset date-time format should render java.time.OffsetDateTime\"; AsyncAPI 2.6.0 input converted to 3.0.0 with @asyncapi/converter 2.0.2 (D3)",
+  "generator": "java",
+  "generatorOptions": {
+    "collectionType": "List"
+  },
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET"
+    },
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    },
+    {
+      "name": "JAVA_DESCRIPTION_PRESET"
+    },
+    {
+      "name": "JAVA_CONSTRAINTS_PRESET"
+    }
+  ],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": {
+      "title": "Event API",
+      "version": "v1"
+    },
+    "channels": {
+      "events": {
+        "address": "events",
+        "messages": {
+          "subscribe.message": {
+            "$ref": "#/components/messages/Event"
+          }
+        }
+      }
+    },
+    "operations": {
+      "events.subscribe": {
+        "action": "send",
+        "channel": {
+          "$ref": "#/channels/events"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/events/messages/subscribe.message"
+          }
+        ]
+      }
+    },
+    "components": {
+      "messages": {
+        "Event": {
+          "title": "Event",
+          "payload": {
+            "title": "Event",
+            "type": "object",
+            "properties": {
+              "action": {
+                "title": "Action",
+                "type": "string",
+                "enum": [
+                  "ADD",
+                  "UPDATE",
+                  "DELETE"
+                ]
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "action": {
+                      "const": "ADD"
+                    }
+                  },
+                  "required": [
+                    "action"
+                  ]
+                },
+                "then": {
+                  "$ref": "#/components/schemas/Event.AddOrUpdate"
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "action": {
+                      "const": "UPDATE"
+                    }
+                  },
+                  "required": [
+                    "action"
+                  ]
+                },
+                "then": {
+                  "$ref": "#/components/schemas/Event.AddOrUpdate"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "schemas": {
+        "Event.AddOrUpdate": {
+          "type": "object",
+          "properties": {
+            "event_time": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "event_time"
+          ]
+        }
+      }
+    }
+  }
+}

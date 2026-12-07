@@ -1,0 +1,31 @@
+{
+  "case": "scala/complete-reserved-package.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "PetStore",
+      "result": "package com.`class`.`type`.`forSome`.Models\n\n\ncase class PetStore(\n  pets: Option[List[Any]],\n  featured: Option[Any],\n  owner: Option[Person],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Cat",
+      "result": "package com.`class`.`type`.`forSome`.Models\n\n\ncase class Cat(\n  name: String,\n  age: Option[Int],\n  kind: Option[String],\n  indoor: Boolean,\n  lives: Option[Int],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Dog",
+      "result": "package com.`class`.`type`.`forSome`.Models\n\n\ncase class Dog(\n  name: String,\n  age: Option[Int],\n  kind: Option[String],\n  breed: Option[Breed.Value],\n  friends: Option[List[Dog]],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Breed",
+      "result": "package com.`class`.`type`.`forSome`.Models\n\n\nobject Breed extends Enumeration {\n  type Breed = Value\n\n  val Labrador: Breed.Value = Value(\"labrador\")\n  val Beagle: Breed.Value = Value(\"beagle\")\n  val Pug: Breed.Value = Value(\"pug\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Person",
+      "result": "package com.`class`.`type`.`forSome`.Models\n\n\ncase class Person(\n  firstName: Option[String],\n  pets: Option[Map[String, Any]],\n  scores: Option[Map[String, Any]],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    }
+  ]
+}

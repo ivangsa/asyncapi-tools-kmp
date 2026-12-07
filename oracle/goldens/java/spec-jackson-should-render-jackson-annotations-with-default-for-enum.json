@@ -1,0 +1,13 @@
+{
+  "case": "java/spec-jackson-should-render-jackson-annotations-with-default-for-enum.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Status",
+      "result": "public enum Status {\n  ON((String)\"on\"), @JsonEnumDefaultValue OFF((String)\"off\");\n\n  private final String value;\n\n  Status(String value) {\n    this.value = value;\n  }\n\n  @JsonValue\n  public String getValue() {\n    return value;\n  }\n\n  @JsonCreator\n  public static Status fromValue(String value) {\n    for (Status e : Status.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": [
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    }
+  ]
+}

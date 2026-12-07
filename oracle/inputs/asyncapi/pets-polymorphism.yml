@@ -1,0 +1,88 @@
+asyncapi: 3.0.0
+info:
+  title: Pet
+  version: 1.0.0
+  description: Polymorphic payload with a discriminator (upstream RustGenerator spec `AsyncAPI with polymorphism`, converted to 3.0.0).
+channels:
+  pets:
+    address: pets
+    messages:
+      PetMessage:
+        $ref: '#/components/messages/PetMessage'
+operations:
+  sendPet:
+    action: send
+    channel:
+      $ref: '#/channels/pets'
+    messages:
+      - $ref: '#/channels/pets/messages/PetMessage'
+components:
+  messages:
+    PetMessage:
+      payload:
+        $id: Critter
+        discriminator: petType
+        oneOf:
+          - $ref: '#/components/schemas/Cat'
+          - $ref: '#/components/schemas/Dog'
+          - $ref: '#/components/schemas/StickInsect'
+  schemas:
+    Pet:
+      type: object
+      additionalProperties: false
+      discriminator: petType
+      properties:
+        petType:
+          title: PetType
+          type: string
+        name:
+          type: string
+      required:
+        - petType
+        - name
+    Cat:
+      allOf:
+        - $ref: '#/components/schemas/Pet'
+        - type: object
+          additionalProperties: false
+          properties:
+            petType:
+              const: Cat
+            huntingSkill:
+              $id: HuntingSkill
+              type: string
+              enum:
+                - clueless
+                - lazy
+                - adventurous
+                - aggressive
+              default: lazy
+          required:
+            - huntingSkill
+    Dog:
+      allOf:
+        - $ref: '#/components/schemas/Pet'
+        - type: object
+          additionalProperties: false
+          properties:
+            petType:
+              const: Dog
+            packSize:
+              type: integer
+              format: int32
+              description: the size of the pack the dog is from
+              minimum: 0
+          required:
+            - packSize
+    StickInsect:
+      allOf:
+        - $ref: '#/components/schemas/Pet'
+        - type: object
+          additionalProperties: false
+          properties:
+            petType:
+              const: StickBug
+            color:
+              type: string
+          required:
+            - color

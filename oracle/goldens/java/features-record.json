@@ -1,0 +1,72 @@
+{
+  "case": "java/features-record.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Destination",
+      "result": "/**\n * Destination represents a union of types: HomeAddress, PickupPoint\n */\npublic interface Destination {\n  \n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Shipment",
+      "result": "public record Shipment(UUID id, String reference, int count, Long bigCount, Integer smallCount, float weight, Double volume, boolean active, Boolean fragile, Boolean nullableFlag, LocalDate createdOn, OffsetTime pickupTime, java.time.OffsetDateTime deliveredAt, Duration transitTime, byte[] label, String carrier, UUID tracking, String[] tags, Set<Integer> codes, Object[] dimensions, Parcel[] parcels, Map<String, Integer> attributes, Map<String, Boolean> flags, Mode mode, Speed speed, Ratio ratio, Mixed mixed, Level level, String kind, String reservedPackage, String number_1stMinusLeg, Destination destination, Object note, Object anything) {\n  \n}",
+      "dependencies": [
+        "import java.util.Set;",
+        "import java.util.Map;",
+        "import java.time.LocalDate;",
+        "import java.time.OffsetTime;",
+        "import java.time.Duration;",
+        "import java.util.UUID;"
+      ]
+    },
+    {
+      "modelName": "Parcel",
+      "result": "public record Parcel(double weight, Mode mode, String contents, Map<String, Object> additionalProperties) {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Mode",
+      "result": "public enum Mode {\n  AIR((String)\"air\"), SEA((String)\"sea\"), ROAD_PLUS_RAIL((String)\"road+rail\"), RESERVED_CLASS((String)\"class\");\n\n  private final String value;\n\n  Mode(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static Mode fromValue(String value) {\n    for (Mode e : Mode.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Speed",
+      "result": "public enum Speed {\n  NUMBER_1((int)1), NUMBER_2((int)2), NUMBER_3((int)3);\n\n  private final int value;\n\n  Speed(int value) {\n    this.value = value;\n  }\n\n  public int getValue() {\n    return value;\n  }\n\n  public static Speed fromValue(int value) {\n    for (Speed e : Speed.values()) {\n      if (e.value == value) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Ratio",
+      "result": "public enum Ratio {\n  NUMBER_0_DOT_5((double)0.5), NUMBER_1((double)1), NUMBER_1_DOT_5((double)1.5);\n\n  private final double value;\n\n  Ratio(double value) {\n    this.value = value;\n  }\n\n  public double getValue() {\n    return value;\n  }\n\n  public static Ratio fromValue(double value) {\n    for (Ratio e : Ratio.values()) {\n      if (e.value == value) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Mixed",
+      "result": "public enum Mixed {\n  ONE((Object)\"one\"), NUMBER_2((Object)2), TRUE((Object)\"true\"), CURLYLEFT_QUOTATION_X_QUOTATION_COLON_QUOTATION_Y_QUOTATION_CURLYRIGHT((Object)\"{\\\"x\\\":\\\"y\\\"}\"), NULL((Object)\"null\");\n\n  private final Object value;\n\n  Mixed(Object value) {\n    this.value = value;\n  }\n\n  public Object getValue() {\n    return value;\n  }\n\n  public static Mixed fromValue(Object value) {\n    for (Mixed e : Mixed.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Level",
+      "result": "public enum Level {\n  NUMBER_1((double)1), NUMBER_2_DOT_5((double)2.5);\n\n  private final double value;\n\n  Level(double value) {\n    this.value = value;\n  }\n\n  public double getValue() {\n    return value;\n  }\n\n  public static Level fromValue(double value) {\n    for (Level e : Level.values()) {\n      if (e.value == value) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "HomeAddress",
+      "result": "public record HomeAddress(String street, String zip) implements Destination {\n  \n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PickupPoint",
+      "result": "public record PickupPoint(Integer pointId, OffsetTime opensAt) implements Destination {\n  \n}",
+      "dependencies": [
+        "import java.time.OffsetTime;"
+      ]
+    }
+  ]
+}

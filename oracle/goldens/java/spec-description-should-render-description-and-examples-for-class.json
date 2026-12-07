@@ -1,0 +1,13 @@
+{
+  "case": "java/spec-description-should-render-description-and-examples-for-class.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Clazz",
+      "result": "/**\n * Description for class\n * Examples: {\"prop\":\"value\"}\n */\npublic class Clazz {\n  private String prop;\n  private Map<String, Object> anyProp;\n  private Map<String, Object> additionalProperties;\n\n  /**\n   * Description for prop\n   * Examples: exampleValue\n   */\n  public String getProp() { return this.prop; }\n  public void setProp(String prop) { this.prop = prop; }\n\n  /**\n   * AnyTest description\n   */\n  public Map<String, Object> getAnyProp() { return this.anyProp; }\n  public void setAnyProp(Map<String, Object> anyProp) { this.anyProp = anyProp; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

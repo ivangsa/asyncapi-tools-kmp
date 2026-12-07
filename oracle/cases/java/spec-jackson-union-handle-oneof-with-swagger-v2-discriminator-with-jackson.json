@@ -1,0 +1,63 @@
+{
+  "description": "Upstream test/generators/java/presets/JacksonPreset.spec.ts \"JAVA_JACKSON_PRESET union handle oneOf with Swagger v2 discriminator with Jackson\"",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    }
+  ],
+  "input": {
+    "swagger": "2.0",
+    "info": {
+      "title": "Vehicle",
+      "version": "1.0.0"
+    },
+    "paths": {
+      "/vehicles": {
+        "get": {
+          "responses": {
+            "200": {
+              "description": "successful operation",
+              "schema": {
+                "type": "object",
+                "title": "Vehicle",
+                "discriminator": "vehicleType",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/Car"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Truck"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "Car": {
+          "title": "Car",
+          "type": "object",
+          "properties": {
+            "vehicleType": {
+              "type": "string"
+            }
+          }
+        },
+        "Truck": {
+          "title": "Truck",
+          "type": "object",
+          "properties": {
+            "vehicleType": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

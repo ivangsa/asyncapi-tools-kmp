@@ -1,0 +1,11 @@
+--- a/src/generators/java/presets/CommonPreset.ts
++++ b/src/generators/java/presets/CommonPreset.ts
+@@ -148,7 +148,7 @@
+       const setterFunction = `set${propertyName
+         .charAt(0)
+         .toUpperCase()}${propertyName.slice(1)}`;
+-      if (property instanceof ConstrainedArrayModel) {
++      if (property.property instanceof ConstrainedArrayModel) {
+         return `if(jsonObject.has("${propertyName}")) {
+         JSONArray jsonArray = jsonObject.getJSONArray("${propertyName}");
+         String[] ${propertyName} = new String[jsonArray.length()];

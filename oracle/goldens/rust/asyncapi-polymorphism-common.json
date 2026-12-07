@@ -1,0 +1,36 @@
+{
+  "case": "rust/asyncapi-polymorphism-common.json",
+  "modelina": "f8e205b+Q1+Q110+Q111+Q112+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Critter",
+      "result": "// Critter represents a union of types: Cat, Dog, StickInsect\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\n#[serde(tag = \"petType\")]\npub enum Critter {\n    #[serde(rename=\"Cat\")]\n    Cat(crate::Cat),\n    #[serde(rename=\"Dog\")]\n    Dog(crate::Dog),\n    #[serde(rename=\"StickInsect\")]\n    StickInsect(crate::StickInsect),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Cat",
+      "result": "// Cat represents a Cat model.\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct Cat {\n    #[serde(rename=\"petType\")]\n    pub pet_type: Box<crate::PetType>,\n    #[serde(rename=\"name\")]\n    pub name: String,\n    #[serde(rename=\"huntingSkill\")]\n    pub hunting_skill: Box<crate::HuntingSkill>,\n}\n\nimpl Cat {\n    pub fn new(pet_type: crate::PetType, name: String, hunting_skill: crate::HuntingSkill) -> Cat {\n        Cat {\n            pet_type: Box::new(pet_type),\n            name,\n            hunting_skill: Box::new(hunting_skill),\n        }\n    }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetType",
+      "result": "// PetType represents a PetType model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum PetType {\n    #[serde(rename=\"Cat\")]\n    Cat,\n    #[serde(rename=\"Dog\")]\n    Dog,\n    #[serde(rename=\"StickBug\")]\n    StickBug,\n}\nimpl Default for PetType {\n    fn default() -> PetType {\n        PetType::Cat\n    }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "HuntingSkill",
+      "result": "// HuntingSkill represents a HuntingSkill model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum HuntingSkill {\n    #[serde(rename=\"clueless\")]\n    Clueless,\n    #[serde(rename=\"lazy\")]\n    Lazy,\n    #[serde(rename=\"adventurous\")]\n    Adventurous,\n    #[serde(rename=\"aggressive\")]\n    Aggressive,\n}\nimpl Default for HuntingSkill {\n    fn default() -> HuntingSkill {\n        HuntingSkill::Lazy\n    }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Dog",
+      "result": "// Dog represents a Dog model.\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct Dog {\n    #[serde(rename=\"petType\")]\n    pub pet_type: Box<crate::PetType>,\n    #[serde(rename=\"name\")]\n    pub name: String,\n    #[serde(rename=\"packSize\")]\n    pub pack_size: i32,\n}\n\nimpl Dog {\n    pub fn new(pet_type: crate::PetType, name: String, pack_size: i32) -> Dog {\n        Dog {\n            pet_type: Box::new(pet_type),\n            name,\n            pack_size,\n        }\n    }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "StickInsect",
+      "result": "// StickInsect represents a StickInsect model.\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct StickInsect {\n    #[serde(rename=\"petType\")]\n    pub pet_type: Box<crate::PetType>,\n    #[serde(rename=\"name\")]\n    pub name: String,\n    #[serde(rename=\"color\")]\n    pub color: String,\n}\n\nimpl StickInsect {\n    pub fn new(pet_type: crate::PetType, name: String, color: String) -> StickInsect {\n        StickInsect {\n            pet_type: Box::new(pet_type),\n            name,\n            color,\n        }\n    }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

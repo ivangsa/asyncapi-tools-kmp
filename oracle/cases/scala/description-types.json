@@ -1,0 +1,7 @@
+{
+  "description": "Scala: SCALA_DESCRIPTION_PRESET (non-string/empty descriptions, mixed examples)",
+  "generator": "scala",
+  "generatorOptions": {},
+  "presets": [{ "name": "SCALA_DESCRIPTION_PRESET" }],
+  "inputFile": "oracle/inputs/jsonschema/scala-types.json"
+}

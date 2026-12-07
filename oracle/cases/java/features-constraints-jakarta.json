@@ -1,0 +1,14 @@
+{
+  "description": "Java: constraints preset with Jakarta",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_CONSTRAINTS_PRESET",
+      "options": {
+        "useJakarta": true
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/java-features.json"
+}

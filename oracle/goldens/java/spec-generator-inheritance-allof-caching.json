@@ -1,0 +1,59 @@
+{
+  "case": "java/spec-generator-inheritance-allof-caching.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Pet",
+      "result": "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\"petType\", visible=true)\n@JsonSubTypes({\n  @JsonSubTypes.Type(value = Fish.class, name = \"Fish\"),\n  @JsonSubTypes.Type(value = Bird.class, name = \"Bird\"),\n  @JsonSubTypes.Type(value = FlyingFish.class, name = \"FlyingFish\")\n})\n/**\n * Pet represents a union of types: Fish, Bird, FlyingFish\n */\npublic interface Pet {\n  String getPetType();\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Owner",
+      "result": "public class Owner {\n  @JsonProperty(\"name\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String name;\n  @Valid\n  @JsonProperty(\"pets\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private List<Pet> pets;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public List<Pet> getPets() { return this.pets; }\n  public void setPets(List<Pet> pets) { this.pets = pets; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Owner self = (Owner) o;\n      return \n        Objects.equals(this.name, self.name) &&\n        Objects.equals(this.pets, self.pets) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)name, (Object)pets, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Owner {\\n\" +   \n      \"    name: \" + toIndentedString(name) + \"\\n\" +\n      \"    pets: \" + toIndentedString(pets) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.List;",
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    },
+    {
+      "modelName": "Fish",
+      "result": "public class Fish implements Pet {\n  @NotNull\n  @JsonProperty(\"petType\")\n  private String petType;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getPetType() { return this.petType; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Fish self = (Fish) o;\n      return \n        Objects.equals(this.petType, self.petType) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)petType, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Fish {\\n\" +   \n      \"    petType: \" + toIndentedString(petType) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    },
+    {
+      "modelName": "Bird",
+      "result": "public class Bird implements Pet {\n  @NotNull\n  @JsonProperty(\"petType\")\n  private String petType;\n  @JsonProperty(\"breed\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String breed;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getPetType() { return this.petType; }\n\n  public String getBreed() { return this.breed; }\n  public void setBreed(String breed) { this.breed = breed; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Bird self = (Bird) o;\n      return \n        Objects.equals(this.petType, self.petType) &&\n        Objects.equals(this.breed, self.breed) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)petType, (Object)breed, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Bird {\\n\" +   \n      \"    petType: \" + toIndentedString(petType) + \"\\n\" +\n      \"    breed: \" + toIndentedString(breed) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    },
+    {
+      "modelName": "FlyingFish",
+      "result": "public class FlyingFish implements Pet, Fish {\n  @NotNull\n  @JsonProperty(\"petType\")\n  private String petType;\n  @JsonProperty(\"breed\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private final String breed = \"FlyingNemo\";\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getPetType() { return this.petType; }\n\n  public String getBreed() { return this.breed; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    FlyingFish self = (FlyingFish) o;\n      return \n        Objects.equals(this.petType, self.petType) &&\n        Objects.equals(this.breed, self.breed) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)petType, (Object)breed, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class FlyingFish {\\n\" +   \n      \"    petType: \" + toIndentedString(petType) + \"\\n\" +\n      \"    breed: \" + toIndentedString(breed) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    }
+  ]
+}

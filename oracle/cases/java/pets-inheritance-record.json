@@ -1,0 +1,18 @@
+{
+  "description": "Java: pets schema with allowInheritance, records",
+  "generator": "java",
+  "generatorOptions": {
+    "modelType": "record",
+    "processorOptions": {
+      "jsonSchema": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

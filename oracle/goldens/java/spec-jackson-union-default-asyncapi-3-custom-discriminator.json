@@ -1,0 +1,53 @@
+{
+  "case": "java/spec-jackson-union-default-asyncapi-3-custom-discriminator.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Pet",
+      "result": "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, defaultImpl=Bird.class, property=\"type\", visible=true)\n@JsonSubTypes({\n  @JsonSubTypes.Type(value = Fish.class, name = \"Fishie\"),\n  @JsonSubTypes.Type(value = Bird.class, name = \"Birdie\"),\n  @JsonSubTypes.Type(value = Dog.class, name = \"Doggie\")\n})\n/**\n * Pet represents a union of types: Fish, Bird, Dog\n */\npublic interface Pet {\n  PetType getType();\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Owner",
+      "result": "public class Owner {\n  @JsonProperty(\"name\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String name;\n  @JsonProperty(\"pets\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Pet[] pets;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public Pet[] getPets() { return this.pets; }\n  public void setPets(Pet[] pets) { this.pets = pets; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Fish",
+      "result": "public class Fish implements Pet {\n  @JsonProperty(\"type\")\n  private final PetType type = PetType.FISHIE;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public PetType getType() { return this.type; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "PetType",
+      "result": "public enum PetType {\n  FISHIE((String)\"Fishie\"), BIRDIE((String)\"Birdie\"), DOGGIE((String)\"Doggie\");\n\n  private final String value;\n\n  PetType(String value) {\n    this.value = value;\n  }\n\n  @JsonValue\n  public String getValue() {\n    return value;\n  }\n\n  @JsonCreator\n  public static PetType fromValue(String value) {\n    for (PetType e : PetType.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": [
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Bird",
+      "result": "public class Bird implements Pet {\n  @JsonProperty(\"type\")\n  private final PetType type = PetType.BIRDIE;\n  @JsonProperty(\"breed\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String breed;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public PetType getType() { return this.type; }\n\n  public String getBreed() { return this.breed; }\n  public void setBreed(String breed) { this.breed = breed; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Dog",
+      "result": "public class Dog implements Pet {\n  @JsonProperty(\"type\")\n  private final PetType type = PetType.DOGGIE;\n  @JsonProperty(\"breed\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private final String breed = \"Labradoodle\";\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public PetType getType() { return this.type; }\n\n  public String getBreed() { return this.breed; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    }
+  ]
+}

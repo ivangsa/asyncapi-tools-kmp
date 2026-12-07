@@ -1,0 +1,14 @@
+--- a/src/generators/rust/presets/CommonPreset.ts
++++ b/src/generators/rust/presets/CommonPreset.ts
+@@ -29,9 +29,9 @@
+   model: ConstrainedEnumModel
+ ): ConstrainedEnumValueModel {
+   const maybeDefault = model.values.find((v, idx) => {
+-    const originalValue = model.originalInput.enum[Number(idx)];
++    const originalValue = model.originalInput?.enum?.[Number(idx)];
+     if (
+-      model.originalInput.default &&
++      model.originalInput?.default !== undefined &&
+       model.originalInput.default === originalValue
+     ) {
+       return v;

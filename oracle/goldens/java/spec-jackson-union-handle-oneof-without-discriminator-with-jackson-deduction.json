@@ -1,0 +1,30 @@
+{
+  "case": "java/spec-jackson-union-handle-oneof-without-discriminator-with-jackson-deduction.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Vehicle",
+      "result": "@JsonTypeInfo(use=JsonTypeInfo.Id.DEDUCTION)\n@JsonSubTypes({\n  @JsonSubTypes.Type(value = Car.class, name = \"Car\"),\n  @JsonSubTypes.Type(value = Truck.class, name = \"Truck\")\n})\n/**\n * Vehicle represents a union of types: Car, Truck\n */\npublic interface Vehicle {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Car",
+      "result": "public class Car implements Vehicle {\n  @JsonProperty(\"passengers\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String passengers;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getPassengers() { return this.passengers; }\n  public void setPassengers(String passengers) { this.passengers = passengers; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Truck",
+      "result": "public class Truck implements Vehicle {\n  @JsonProperty(\"cargo\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String cargo;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getCargo() { return this.cargo; }\n  public void setCargo(String cargo) { this.cargo = cargo; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    }
+  ]
+}

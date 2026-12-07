@@ -1,0 +1,56 @@
+{
+  "case": "java/spec-generator-inheritance-animal-pet-dog.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Animal",
+      "result": "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\"petType\", visible=true)\n@JsonSubTypes({\n  @JsonSubTypes.Type(value = Boxer.class, name = \"Boxer\"),\n  @JsonSubTypes.Type(value = Cat.class, name = \"Cat\")\n})\n/**\n * Animal represents a union of types: Boxer, Cat\n */\npublic interface Animal {\n  String getPetType();\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Boxer",
+      "result": "public class Boxer implements Animal, Dog {\n  @JsonProperty(\"breed\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private final String breed = \"Boxer\";\n  @NotNull\n  @JsonProperty(\"petType\")\n  private String petType;\n  @JsonProperty(\"color\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String color;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getBreed() { return this.breed; }\n\n  @Override\n  public String getPetType() { return this.petType; }\n\n  @Override\n  public String getColor() { return this.color; }\n  @Override\n  public void setColor(String color) { this.color = color; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Boxer self = (Boxer) o;\n      return \n        Objects.equals(this.breed, self.breed) &&\n        Objects.equals(this.petType, self.petType) &&\n        Objects.equals(this.color, self.color) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)breed, (Object)petType, (Object)color, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Boxer {\\n\" +   \n      \"    breed: \" + toIndentedString(breed) + \"\\n\" +\n      \"    petType: \" + toIndentedString(petType) + \"\\n\" +\n      \"    color: \" + toIndentedString(color) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    },
+    {
+      "modelName": "Dog",
+      "result": "public interface Dog extends Pet {\n  String getColor();\n  void setColor(String color);\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    },
+    {
+      "modelName": "Pet",
+      "result": "public interface Pet {\n  String getColor();\n  void setColor(String color);\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    },
+    {
+      "modelName": "Cat",
+      "result": "public class Cat implements Animal, Pet {\n  @NotNull\n  @JsonProperty(\"petType\")\n  private String petType;\n  @JsonProperty(\"color\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String color;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  @Override\n  public String getPetType() { return this.petType; }\n\n  @Override\n  public String getColor() { return this.color; }\n  @Override\n  public void setColor(String color) { this.color = color; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Cat self = (Cat) o;\n      return \n        Objects.equals(this.petType, self.petType) &&\n        Objects.equals(this.color, self.color) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)petType, (Object)color, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Cat {\\n\" +   \n      \"    petType: \" + toIndentedString(petType) + \"\\n\" +\n      \"    color: \" + toIndentedString(color) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    }
+  ]
+}

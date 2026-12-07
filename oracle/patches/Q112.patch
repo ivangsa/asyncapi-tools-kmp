@@ -1,0 +1,33 @@
+--- a/src/generators/rust/renderers/TupleRenderer.ts
++++ b/src/generators/rust/renderers/TupleRenderer.ts
+@@ -1,5 +1,6 @@
+ import { RustRenderer } from '../RustRenderer';
+ import {
++  ConstrainedReferenceModel,
+   ConstrainedTupleModel,
+   ConstrainedTupleValueModel
+ } from '../../../models';
+@@ -53,6 +54,8 @@
+     return renderer.renderMacro(model);
+   },
+   field({ field }) {
+-    return field.value.type;
++    return field.value instanceof ConstrainedReferenceModel
++      ? `crate::${field.value.type}`
++      : field.value.type;
+   }
+ };
+--- a/src/generators/rust/presets/CommonPreset.ts
++++ b/src/generators/rust/presets/CommonPreset.ts
+@@ -147,7 +147,10 @@
+       if (options.implementNew) {
+         const properties = model.tuple;
+         const args: string[] = Object.values(properties).map(
+-          (v, idx) => `value_${idx}: ${v.value.type}`
++          (v, idx) =>
++            `value_${idx}: ${
++              v.value instanceof ConstrainedReferenceModel ? 'crate::' : ''
++            }${v.value.type}`
+         );
+         const fields: string[] = Object.values(properties).map(
+           (_v, idx) => `value_${idx}`

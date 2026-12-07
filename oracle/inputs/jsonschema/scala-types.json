@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "Shipment",
+  "title": "Shipment",
+  "description": "A shipment (Scala-oriented: formats, enum value kinds, enum references, reserved names).",
+  "examples": [{ "id": 1, "carrier": "dhl" }, "inline"],
+  "type": "object",
+  "required": ["id", "carrier", "createdOn", "weight", "type"],
+  "properties": {
+    "id": { "type": "integer", "format": "int64", "description": "Shipment id" },
+    "sequence": { "type": "integer", "format": "int32" },
+    "legacyId": { "type": "integer", "format": "long" },
+    "weight": { "type": "number", "format": "float", "description": "" },
+    "volume": { "type": "number", "format": "double" },
+    "createdOn": { "type": "string", "format": "date" },
+    "pickupTime": { "type": "string", "format": "time" },
+    "deliveredAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "dateTime" },
+    "label": { "type": "string", "format": "binary", "description": 42 },
+    "carrier": { "$ref": "#/definitions/Carrier" },
+    "alternativeCarriers": { "type": "array", "items": { "$ref": "#/definitions/Carrier" } },
+    "carrierByRegion": { "type": "object", "additionalProperties": { "$ref": "#/definitions/Carrier" } },
+    "priority": { "$ref": "#/definitions/Priority" },
+    "ratio": { "$ref": "#/definitions/Ratio" },
+    "flags": { "$ref": "#/definitions/Flags" },
+    "mixed": { "$ref": "#/definitions/Mixed" },
+    "longCodes": { "$ref": "#/definitions/LongCodes" },
+    "floatLevels": { "$ref": "#/definitions/FloatLevels" },
+    "dimensions": { "type": "array", "items": [{ "type": "number" }, { "type": "number" }, { "type": "number" }] },
+    "packages": { "type": "array", "items": { "$ref": "#/definitions/Package" } },
+    "empty": { "$ref": "#/definitions/Empty" },
+    "match": { "$ref": "#/definitions/match" },
+    "type": { "type": "string" },
+    "val": { "type": "string" },
+    "object": { "type": "boolean" },
+    "forSome": { "type": "string" },
+    "yield": { "type": "number" },
+    "implicit": { "type": "string" }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "Carrier": {
+      "title": "Carrier",
+      "description": "Carrier code",
+      "examples": ["dhl"],
+      "type": "string",
+      "enum": ["dhl", "ups", "fed-ex", "fed ex", "", "class", "Value"]
+    },
+    "Priority": { "title": "Priority", "type": "integer", "enum": [1, 2, 3, 10] },
+    "Ratio": { "title": "Ratio", "type": "number", "enum": [0.5, 1, 1.5] },
+    "Flags": { "title": "Flags", "description": "Boolean flags", "enum": [true, false] },
+    "Mixed": { "title": "Mixed", "enum": ["a", 1, 2.5, true, null, { "k": "v" }, ["x", 1]] },
+    "LongCodes": { "title": "LongCodes", "type": "integer", "format": "int64", "enum": [100, 200] },
+    "FloatLevels": { "title": "FloatLevels", "type": "number", "format": "float", "enum": [1.5, 2] },
+    "Package": {
+      "title": "Package",
+      "description": "A package",
+      "type": "object",
+      "required": ["code"],
+      "properties": {
+        "code": { "type": "string", "description": "Package code" },
+        "weight": { "type": "number" },
+        "contents": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "Empty": { "title": "Empty", "description": "No properties", "type": "object", "additionalProperties": false },
+    "match": {
+      "title": "match",
+      "type": "object",
+      "properties": { "case": { "type": "string" } },
+      "additionalProperties": false
+    }
+  }
+}

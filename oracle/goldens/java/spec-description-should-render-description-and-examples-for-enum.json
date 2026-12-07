@@ -1,0 +1,11 @@
+{
+  "case": "java/spec-description-should-render-description-and-examples-for-enum.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "ReservedEnum",
+      "result": "/**\n * Description for enum\n * Examples: value\n */\npublic enum ReservedEnum {\n  ON((String)\"on\"), OFF((String)\"off\");\n\n  private final String value;\n\n  ReservedEnum(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static ReservedEnum fromValue(String value) {\n    for (ReservedEnum e : ReservedEnum.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    }
+  ]
+}

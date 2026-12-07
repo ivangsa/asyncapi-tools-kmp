@@ -1,0 +1,60 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator oneOf/discriminator should create an interface\"; AsyncAPI 2.6.0 input converted to 3.0.0 with @asyncapi/converter 2.0.2 (D3)",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": {
+      "title": "Vehicle example",
+      "version": "1.0.0"
+    },
+    "channels": {},
+    "components": {
+      "messages": {
+        "Vehicle": {
+          "payload": {
+            "title": "Vehicle",
+            "type": "object",
+            "discriminator": "vehicleType",
+            "properties": {
+              "vehicleType": {
+                "title": "VehicleType",
+                "type": "string"
+              }
+            },
+            "required": [
+              "vehicleType"
+            ],
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Car"
+              },
+              {
+                "$ref": "#/components/schemas/Truck"
+              }
+            ]
+          }
+        }
+      },
+      "schemas": {
+        "Car": {
+          "type": "object",
+          "properties": {
+            "vehicleType": {
+              "const": "Car"
+            }
+          }
+        },
+        "Truck": {
+          "type": "object",
+          "properties": {
+            "vehicleType": {
+              "const": "Truck"
+            }
+          }
+        }
+      }
+    }
+  }
+}

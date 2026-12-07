@@ -1,0 +1,7 @@
+{
+  "description": "Rust: AsyncAPI 3.0 polymorphic payload with RUST_COMMON_PRESET",
+  "generator": "rust",
+  "generatorOptions": {},
+  "presets": [{ "name": "RUST_COMMON_PRESET" }],
+  "inputFile": "oracle/inputs/asyncapi/pets-polymorphism.yml"
+}

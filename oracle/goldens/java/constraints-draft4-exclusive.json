@@ -1,0 +1,15 @@
+{
+  "case": "java/constraints-draft4-exclusive.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Root",
+      "result": "public class Root {\n  @Min(5)\n  private Integer low;\n  @Max(9.5)\n  private Double high;\n  private Map<String, Object> additionalProperties;\n\n  public Integer getLow() { return this.low; }\n  public void setLow(Integer low) { this.low = low; }\n\n  public Double getHigh() { return this.high; }\n  public void setHigh(Double high) { this.high = high; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    }
+  ]
+}

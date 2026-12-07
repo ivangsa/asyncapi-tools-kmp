@@ -1,0 +1,14 @@
+{
+  "description": "Java: complete models in a custom package",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/java-features.json",
+  "completeModels": {
+    "packageName": "com.example.shipping"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "case": "java/features-optional.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Destination",
+      "result": "/**\n * Destination represents a union of types: HomeAddress, PickupPoint\n */\npublic interface Destination {\n  \n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Shipment",
+      "result": "public class Shipment {\n  private UUID id;\n  private String reference;\n  private int count;\n  private Long bigCount;\n  private Integer smallCount = 0;\n  private float weight;\n  private Double volume = 2.5;\n  private boolean active = false;\n  private Boolean fragile = true;\n  private Boolean nullableFlag;\n  private LocalDate createdOn = LocalDate.parse(\"2024-01-02\");\n  private OffsetTime pickupTime = OffsetTime.parse(\"10:00:00Z\");\n  private java.time.OffsetDateTime deliveredAt = java.time.OffsetDateTime.parse(\"2024-01-02T10:00:00Z\");\n  private Duration transitTime;\n  private byte[] label;\n  private String carrier = \"\";\n  private UUID tracking = UUID.fromString(\"0b9e7c38-7e4b-4b1e-9c4e-1e1e1e1e1e1e\");\n  private String[] tags;\n  private Set<Integer> codes;\n  private Object[] dimensions;\n  private Parcel[] parcels;\n  private Map<String, Integer> attributes;\n  private Map<String, Boolean> flags;\n  private Mode mode = Mode.SEA;\n  private Speed speed = Speed.NUMBER_2;\n  private Ratio ratio;\n  private Mixed mixed;\n  private Level level;\n  private final String kind = \"parcel-shipment\";\n  private String reservedPackage;\n  private String number_1stMinusLeg;\n  private Destination destination;\n  private Object note;\n  private Object anything;\n\n  public UUID getId() { return this.id; }\n  public void setId(UUID id) { this.id = id; }\n\n  public Optional<String> getReference() { return ofNullable(this.reference); }\n  public void setReference(String reference) { this.reference = reference; }\n\n  public int getCount() { return this.count; }\n  public void setCount(int count) { this.count = count; }\n\n  public Optional<Long> getBigCount() { return ofNullable(this.bigCount); }\n  public void setBigCount(Long bigCount) { this.bigCount = bigCount; }\n\n  public Integer getSmallCount() { return this.smallCount; }\n  public void setSmallCount(Integer smallCount) { this.smallCount = smallCount; }\n\n  public float getWeight() { return this.weight; }\n  public void setWeight(float weight) { this.weight = weight; }\n\n  public Double getVolume() { return this.volume; }\n  public void setVolume(Double volume) { this.volume = volume; }\n\n  public boolean getActive() { return this.active; }\n  public void setActive(boolean active) { this.active = active; }\n\n  public Boolean getFragile() { return this.fragile; }\n  public void setFragile(Boolean fragile) { this.fragile = fragile; }\n\n  public Optional<Boolean> getNullableFlag() { return ofNullable(this.nullableFlag); }\n  public void setNullableFlag(Boolean nullableFlag) { this.nullableFlag = nullableFlag; }\n\n  public LocalDate getCreatedOn() { return this.createdOn; }\n  public void setCreatedOn(LocalDate createdOn) { this.createdOn = createdOn; }\n\n  public OffsetTime getPickupTime() { return this.pickupTime; }\n  public void setPickupTime(OffsetTime pickupTime) { this.pickupTime = pickupTime; }\n\n  public java.time.OffsetDateTime getDeliveredAt() { return this.deliveredAt; }\n  public void setDeliveredAt(java.time.OffsetDateTime deliveredAt) { this.deliveredAt = deliveredAt; }\n\n  public Optional<Duration> getTransitTime() { return ofNullable(this.transitTime); }\n  public void setTransitTime(Duration transitTime) { this.transitTime = transitTime; }\n\n  public Optional<byte[]> getLabel() { return ofNullable(this.label); }\n  public void setLabel(byte[] label) { this.label = label; }\n\n  public String getCarrier() { return this.carrier; }\n  public void setCarrier(String carrier) { this.carrier = carrier; }\n\n  public UUID getTracking() { return this.tracking; }\n  public void setTracking(UUID tracking) { this.tracking = tracking; }\n\n  public Optional<String[]> getTags() { return ofNullable(this.tags); }\n  public void setTags(String[] tags) { this.tags = tags; }\n\n  public Optional<Set<Integer>> getCodes() { return ofNullable(this.codes); }\n  public void setCodes(Set<Integer> codes) { this.codes = codes; }\n\n  public Optional<Object[]> getDimensions() { return ofNullable(this.dimensions); }\n  public void setDimensions(Object[] dimensions) { this.dimensions = dimensions; }\n\n  public Parcel[] getParcels() { return this.parcels; }\n  public void setParcels(Parcel[] parcels) { this.parcels = parcels; }\n\n  public Optional<Map<String, Integer>> getAttributes() { return ofNullable(this.attributes); }\n  public void setAttributes(Map<String, Integer> attributes) { this.attributes = attributes; }\n\n  public Optional<Map<String, Boolean>> getFlags() { return ofNullable(this.flags); }\n  public void setFlags(Map<String, Boolean> flags) { this.flags = flags; }\n\n  public Mode getMode() { return this.mode; }\n  public void setMode(Mode mode) { this.mode = mode; }\n\n  public Speed getSpeed() { return this.speed; }\n  public void setSpeed(Speed speed) { this.speed = speed; }\n\n  public Optional<Ratio> getRatio() { return ofNullable(this.ratio); }\n  public void setRatio(Ratio ratio) { this.ratio = ratio; }\n\n  public Optional<Mixed> getMixed() { return ofNullable(this.mixed); }\n  public void setMixed(Mixed mixed) { this.mixed = mixed; }\n\n  public Optional<Level> getLevel() { return ofNullable(this.level); }\n  public void setLevel(Level level) { this.level = level; }\n\n  public Optional<String> getKind() { return ofNullable(this.kind); }\n\n  public Optional<String> getReservedPackage() { return ofNullable(this.reservedPackage); }\n  public void setReservedPackage(String reservedPackage) { this.reservedPackage = reservedPackage; }\n\n  public Optional<String> getNumber_1stMinusLeg() { return ofNullable(this.number_1stMinusLeg); }\n  public void setNumber_1stMinusLeg(String number_1stMinusLeg) { this.number_1stMinusLeg = number_1stMinusLeg; }\n\n  public Optional<Destination> getDestination() { return ofNullable(this.destination); }\n  public void setDestination(Destination destination) { this.destination = destination; }\n\n  public Optional<Object> getNote() { return ofNullable(this.note); }\n  public void setNote(Object note) { this.note = note; }\n\n  public Optional<Object> getAnything() { return ofNullable(this.anything); }\n  public void setAnything(Object anything) { this.anything = anything; }\n}",
+      "dependencies": [
+        "import java.util.Set;",
+        "import java.util.Map;",
+        "import java.time.LocalDate;",
+        "import java.time.OffsetTime;",
+        "import java.time.Duration;",
+        "import java.util.UUID;",
+        "import java.util.Optional;",
+        "import static java.util.Optional.ofNullable;"
+      ]
+    },
+    {
+      "modelName": "Parcel",
+      "result": "public class Parcel {\n  private double weight;\n  private Mode mode = Mode.SEA;\n  private String contents;\n  private Map<String, Object> additionalProperties;\n\n  public double getWeight() { return this.weight; }\n  public void setWeight(double weight) { this.weight = weight; }\n\n  public Mode getMode() { return this.mode; }\n  public void setMode(Mode mode) { this.mode = mode; }\n\n  public Optional<String> getContents() { return ofNullable(this.contents); }\n  public void setContents(String contents) { this.contents = contents; }\n\n  public Optional<Map<String, Object>> getAdditionalProperties() { return ofNullable(this.additionalProperties); }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.Optional;",
+        "import static java.util.Optional.ofNullable;"
+      ]
+    },
+    {
+      "modelName": "Mode",
+      "result": "public enum Mode {\n  AIR((String)\"air\"), SEA((String)\"sea\"), ROAD_PLUS_RAIL((String)\"road+rail\"), RESERVED_CLASS((String)\"class\");\n\n  private final String value;\n\n  Mode(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static Mode fromValue(String value) {\n    for (Mode e : Mode.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Speed",
+      "result": "public enum Speed {\n  NUMBER_1((int)1), NUMBER_2((int)2), NUMBER_3((int)3);\n\n  private final int value;\n\n  Speed(int value) {\n    this.value = value;\n  }\n\n  public int getValue() {\n    return value;\n  }\n\n  public static Speed fromValue(int value) {\n    for (Speed e : Speed.values()) {\n      if (e.value == value) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Ratio",
+      "result": "public enum Ratio {\n  NUMBER_0_DOT_5((double)0.5), NUMBER_1((double)1), NUMBER_1_DOT_5((double)1.5);\n\n  private final double value;\n\n  Ratio(double value) {\n    this.value = value;\n  }\n\n  public double getValue() {\n    return value;\n  }\n\n  public static Ratio fromValue(double value) {\n    for (Ratio e : Ratio.values()) {\n      if (e.value == value) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Mixed",
+      "result": "public enum Mixed {\n  ONE((Object)\"one\"), NUMBER_2((Object)2), TRUE((Object)\"true\"), CURLYLEFT_QUOTATION_X_QUOTATION_COLON_QUOTATION_Y_QUOTATION_CURLYRIGHT((Object)\"{\\\"x\\\":\\\"y\\\"}\"), NULL((Object)\"null\");\n\n  private final Object value;\n\n  Mixed(Object value) {\n    this.value = value;\n  }\n\n  public Object getValue() {\n    return value;\n  }\n\n  public static Mixed fromValue(Object value) {\n    for (Mixed e : Mixed.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Level",
+      "result": "public enum Level {\n  NUMBER_1((double)1), NUMBER_2_DOT_5((double)2.5);\n\n  private final double value;\n\n  Level(double value) {\n    this.value = value;\n  }\n\n  public double getValue() {\n    return value;\n  }\n\n  public static Level fromValue(double value) {\n    for (Level e : Level.values()) {\n      if (e.value == value) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "HomeAddress",
+      "result": "public class HomeAddress implements Destination {\n  private String street;\n  private String zip;\n\n  public Optional<String> getStreet() { return ofNullable(this.street); }\n  public void setStreet(String street) { this.street = street; }\n\n  public Optional<String> getZip() { return ofNullable(this.zip); }\n  public void setZip(String zip) { this.zip = zip; }\n}",
+      "dependencies": [
+        "import java.util.Optional;",
+        "import static java.util.Optional.ofNullable;"
+      ]
+    },
+    {
+      "modelName": "PickupPoint",
+      "result": "public class PickupPoint implements Destination {\n  private Integer pointId;\n  private OffsetTime opensAt;\n\n  public Optional<Integer> getPointId() { return ofNullable(this.pointId); }\n  public void setPointId(Integer pointId) { this.pointId = pointId; }\n\n  public Optional<OffsetTime> getOpensAt() { return ofNullable(this.opensAt); }\n  public void setOpensAt(OffsetTime opensAt) { this.opensAt = opensAt; }\n}",
+      "dependencies": [
+        "import java.time.OffsetTime;",
+        "import java.util.Optional;",
+        "import static java.util.Optional.ofNullable;"
+      ]
+    }
+  ]
+}
