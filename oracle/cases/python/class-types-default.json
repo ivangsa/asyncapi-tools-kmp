@@ -1,0 +1,7 @@
+{
+  "description": "Python: types schema (consts, self references, tuples, unions, dictionaries, nullable, reserved names, enums), defaults",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/python-types.json"
+}

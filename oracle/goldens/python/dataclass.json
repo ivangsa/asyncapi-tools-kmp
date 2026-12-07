@@ -1,0 +1,51 @@
+{
+  "case": "python/dataclass.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Shipment",
+      "result": "from dataclasses import dataclass\n\n@dataclass\nclass Shipment: \n  def __init__(self, input: Dict):\n    self._id: str = input['id']\n    self._carrier: Carrier = Carrier(input['carrier'])\n    self._mode: Mode = Mode.SEA\n    self._label: str = 'shipment'\n    self._fixed_count: int = input['fixed_count']\n    if 'ratio' in input:\n      self._ratio: float = input['ratio']\n    if 'fragile' in input:\n      self._fragile: bool = input['fragile']\n    self._parent: Shipment = Shipment(input['parent'])\n    if 'children' in input:\n      self._children: List[Shipment] = input['children']\n    if 'route' in input:\n      self._route: tuple[Shipment, int, str] = input['route']\n    if 'by_code' in input:\n      self._by_code: dict[str, Shipment] = input['by_code']\n    if 'either' in input:\n      self._either: Union[Shipment, str, int] = input['either']\n    if 'nullable_note' in input:\n      self._nullable_note: str = input['nullable_note']\n    if 'maybe_package' in input:\n      self._maybe_package: Union[Package] = input['maybe_package']\n    if 'reserved_del' in input:\n      self._reserved_del: str = input['reserved_del']\n    if 'reserved_from' in input:\n      self._reserved_from: str = input['reserved_from']\n    if 'reserved_none' in input:\n      self._reserved_none: bool = input['reserved_none']\n    if 'first_name' in input:\n      self._first_name: str = input['first_name']\n    if 'number_1st_choice' in input:\n      self._number_1st_choice: str = input['number_1st_choice']\n    if 'weight_kg' in input:\n      self._weight_kg: float = input['weight_kg']\n    if 'count' in input:\n      self._count: int = input['count']\n    if 'anything' in input:\n      self._anything: Any = input['anything']\n    if 'tags' in input:\n      self._tags: List[str] = input['tags']\n    if 'matrix' in input:\n      self._matrix: List[List[float]] = input['matrix']\n    if 'status' in input:\n      self._status: ShipmentStatus = ShipmentStatus(input['status'])\n    if 'empty' in input:\n      self._empty: EmptyThing = EmptyThing(input['empty'])\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Union[Any, str]] = input['additional_properties']\n\n  @property\n  def id(self) -> str:\n    return self._id\n  @id.setter\n  def id(self, id: str):\n    self._id = id\n\n  @property\n  def carrier(self) -> Carrier:\n    return self._carrier\n  @carrier.setter\n  def carrier(self, carrier: Carrier):\n    self._carrier = carrier\n\n  @property\n  def mode(self) -> Mode:\n    return self._mode\n\n  @property\n  def label(self) -> str:\n    return self._label\n\n  @property\n  def fixed_count(self) -> int:\n    return self._fixed_count\n  @fixed_count.setter\n  def fixed_count(self, fixed_count: int):\n    self._fixed_count = fixed_count\n\n  @property\n  def ratio(self) -> float:\n    return self._ratio\n  @ratio.setter\n  def ratio(self, ratio: float):\n    self._ratio = ratio\n\n  @property\n  def fragile(self) -> bool:\n    return self._fragile\n  @fragile.setter\n  def fragile(self, fragile: bool):\n    self._fragile = fragile\n\n  @property\n  def parent(self) -> Shipment:\n    return self._parent\n  @parent.setter\n  def parent(self, parent: Shipment):\n    self._parent = parent\n\n  @property\n  def children(self) -> List[Shipment]:\n    return self._children\n  @children.setter\n  def children(self, children: List[Shipment]):\n    self._children = children\n\n  @property\n  def route(self) -> tuple[Shipment, int, str]:\n    return self._route\n  @route.setter\n  def route(self, route: tuple[Shipment, int, str]):\n    self._route = route\n\n  @property\n  def by_code(self) -> dict[str, Shipment]:\n    return self._by_code\n  @by_code.setter\n  def by_code(self, by_code: dict[str, Shipment]):\n    self._by_code = by_code\n\n  @property\n  def either(self) -> Union[Shipment, str, int]:\n    return self._either\n  @either.setter\n  def either(self, either: Union[Shipment, str, int]):\n    self._either = either\n\n  @property\n  def nullable_note(self) -> str:\n    return self._nullable_note\n  @nullable_note.setter\n  def nullable_note(self, nullable_note: str):\n    self._nullable_note = nullable_note\n\n  @property\n  def maybe_package(self) -> Union[Package]:\n    return self._maybe_package\n  @maybe_package.setter\n  def maybe_package(self, maybe_package: Union[Package]):\n    self._maybe_package = maybe_package\n\n  @property\n  def reserved_del(self) -> str:\n    return self._reserved_del\n  @reserved_del.setter\n  def reserved_del(self, reserved_del: str):\n    self._reserved_del = reserved_del\n\n  @property\n  def reserved_from(self) -> str:\n    return self._reserved_from\n  @reserved_from.setter\n  def reserved_from(self, reserved_from: str):\n    self._reserved_from = reserved_from\n\n  @property\n  def reserved_none(self) -> bool:\n    return self._reserved_none\n  @reserved_none.setter\n  def reserved_none(self, reserved_none: bool):\n    self._reserved_none = reserved_none\n\n  @property\n  def first_name(self) -> str:\n    return self._first_name\n  @first_name.setter\n  def first_name(self, first_name: str):\n    self._first_name = first_name\n\n  @property\n  def number_1st_choice(self) -> str:\n    return self._number_1st_choice\n  @number_1st_choice.setter\n  def number_1st_choice(self, number_1st_choice: str):\n    self._number_1st_choice = number_1st_choice\n\n  @property\n  def weight_kg(self) -> float:\n    return self._weight_kg\n  @weight_kg.setter\n  def weight_kg(self, weight_kg: float):\n    self._weight_kg = weight_kg\n\n  @property\n  def count(self) -> int:\n    return self._count\n  @count.setter\n  def count(self, count: int):\n    self._count = count\n\n  @property\n  def anything(self) -> Any:\n    return self._anything\n  @anything.setter\n  def anything(self, anything: Any):\n    self._anything = anything\n\n  @property\n  def tags(self) -> List[str]:\n    return self._tags\n  @tags.setter\n  def tags(self, tags: List[str]):\n    self._tags = tags\n\n  @property\n  def matrix(self) -> List[List[float]]:\n    return self._matrix\n  @matrix.setter\n  def matrix(self, matrix: List[List[float]]):\n    self._matrix = matrix\n\n  @property\n  def status(self) -> ShipmentStatus:\n    return self._status\n  @status.setter\n  def status(self, status: ShipmentStatus):\n    self._status = status\n\n  @property\n  def empty(self) -> EmptyThing:\n    return self._empty\n  @empty.setter\n  def empty(self, empty: EmptyThing):\n    self._empty = empty\n\n  @property\n  def additional_properties(self) -> dict[str, Union[Any, str]]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Union[Any, str]]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import List, Union, Any, Dict"
+      ]
+    },
+    {
+      "modelName": "Carrier",
+      "result": "class Carrier(Enum): \n  UPS = \"ups\"\n  FEDEX = \"fedex\"\n  DHL = \"dhl\"\n  RESERVED_RETURN = \"return\"\n  RESERVED_CLASS = \"class\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Mode",
+      "result": "class Mode(Enum): \n  AIR = \"air\"\n  SEA = \"sea\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Package",
+      "result": "from dataclasses import dataclass\n\n@dataclass\nclass Package: \n  def __init__(self, input: Dict):\n    self._weight: float = input['weight']\n    if 'dimensions' in input:\n      self._dimensions: List[Union[float, Any]] = input['dimensions']\n\n  @property\n  def weight(self) -> float:\n    return self._weight\n  @weight.setter\n  def weight(self, weight: float):\n    self._weight = weight\n\n  @property\n  def dimensions(self) -> List[Union[float, Any]]:\n    return self._dimensions\n  @dimensions.setter\n  def dimensions(self, dimensions: List[Union[float, Any]]):\n    self._dimensions = dimensions\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Union, List, Dict"
+      ]
+    },
+    {
+      "modelName": "ShipmentStatus",
+      "result": "class ShipmentStatus(Enum): \n  NEW = \"new\"\n  IN_TRANSIT = \"in transit\"\n  DELIVERED_EXCLAMATION = \"delivered!\"\n  NUMBER_1 = 1\n  NUMBER_2_DOT_5 = 2.5\n  RESERVED_FALSE = \"false\"\n  CURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT = \"{\\\"custom\\\":\\\"x\\\"}\"\n  SQUARELEFT_QUOTATION_A_QUOTATION_SQUARERIGHT = \"[\\\"a\\\"]\"\n  NULL = \"null\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "EmptyThing",
+      "result": "from dataclasses import dataclass\n\n@dataclass\nclass EmptyThing: \n  def __init__(self, input: Dict):\n    \"\"\"\n    No properties\n    \"\"\"\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Dict"
+      ]
+    }
+  ]
+}

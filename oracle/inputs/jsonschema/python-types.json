@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "Shipment",
+  "title": "Shipment",
+  "description": "A shipment.\nWith a multi-line description.",
+  "type": "object",
+  "required": ["id", "carrier", "fixedCount", "parent", "label"],
+  "properties": {
+    "id": { "type": "string", "description": "Shipment id" },
+    "carrier": { "$ref": "#/definitions/Carrier" },
+    "mode": { "title": "Mode", "type": "string", "enum": ["air", "sea"], "const": "sea" },
+    "label": { "type": "string", "const": "shipment" },
+    "fixedCount": { "type": "integer", "const": 3 },
+    "ratio": { "type": "number", "const": 0.5 },
+    "fragile": { "type": "boolean", "const": true },
+    "parent": { "$ref": "#" },
+    "children": { "type": "array", "items": { "$ref": "#" } },
+    "route": { "type": "array", "items": [{ "$ref": "#" }, { "type": "integer" }, { "type": "string" }], "additionalItems": false },
+    "byCode": { "type": "object", "additionalProperties": { "$ref": "#" } },
+    "either": { "oneOf": [{ "$ref": "#" }, { "type": "string" }, { "type": "integer" }] },
+    "nullableNote": { "type": ["string", "null"], "description": "Optional note" },
+    "maybePackage": { "anyOf": [{ "$ref": "#/definitions/Package" }, { "type": "null" }] },
+    "del": { "type": "string" },
+    "from": { "type": "string" },
+    "None": { "type": "boolean" },
+    "first-name": { "type": "string" },
+    "1st choice": { "type": "string" },
+    "weightKg": { "type": "number", "format": "float" },
+    "count": { "type": "integer" },
+    "anything": {},
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "matrix": { "type": "array", "items": { "type": "array", "items": { "type": "number" } } },
+    "status": { "title": "ShipmentStatus", "enum": ["new", "in transit", "delivered!", 1, 2.5, false, { "custom": "x" }, ["a"], null] },
+    "empty": { "title": "EmptyThing", "type": "object", "additionalProperties": false }
+  },
+  "patternProperties": { "^x-": { "type": "string" } },
+  "definitions": {
+    "Carrier": {
+      "title": "Carrier",
+      "type": "string",
+      "enum": ["ups", "fedex", "dhl", "return", "class"]
+    },
+    "Package": {
+      "title": "Package",
+      "type": "object",
+      "required": ["weight"],
+      "properties": {
+        "weight": { "type": "number", "description": "Weight with 'quotes' and \"double quotes\"" },
+        "dimensions": { "type": "array", "items": [{ "type": "number" }, { "type": "number" }, { "type": "number" }] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

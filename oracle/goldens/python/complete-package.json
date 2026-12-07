@@ -1,0 +1,45 @@
+{
+  "case": "python/complete-package.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "PetStore",
+      "result": "from __future__ import annotations\nfrom typing import Any, List, Union, Dict\nfrom com.acme.models.cat import Cat\nfrom com.acme.models.dog import Dog\nfrom com.acme.models.person import Person\nclass PetStore: \n  def __init__(self, input: Dict):\n    if 'pets' in input:\n      self._pets: List[Union[Cat, Dog]] = input['pets']\n    if 'featured' in input:\n      self._featured: Union[Cat, Dog] = input['featured']\n    if 'owner' in input:\n      self._owner: Person = Person(input['owner'])\n\n  @property\n  def pets(self) -> List[Union[Cat, Dog]]:\n    return self._pets\n  @pets.setter\n  def pets(self, pets: List[Union[Cat, Dog]]):\n    self._pets = pets\n\n  @property\n  def featured(self) -> Union[Cat, Dog]:\n    return self._featured\n  @featured.setter\n  def featured(self, featured: Union[Cat, Dog]):\n    self._featured = featured\n\n  @property\n  def owner(self) -> Person:\n    return self._owner\n  @owner.setter\n  def owner(self, owner: Person):\n    self._owner = owner\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, List, Union, Dict"
+      ]
+    },
+    {
+      "modelName": "Cat",
+      "result": "from __future__ import annotations\nfrom typing import Any, Dict\n\nclass Cat: \n  def __init__(self, input: Dict):\n    self._name: str = input['name']\n    if 'age' in input:\n      self._age: int = input['age']\n    self._kind: str = 'cat'\n    self._indoor: bool = input['indoor']\n    if 'lives' in input:\n      self._lives: int = input['lives']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def name(self) -> str:\n    return self._name\n  @name.setter\n  def name(self, name: str):\n    self._name = name\n\n  @property\n  def age(self) -> int:\n    return self._age\n  @age.setter\n  def age(self, age: int):\n    self._age = age\n\n  @property\n  def kind(self) -> str:\n    return self._kind\n\n  @property\n  def indoor(self) -> bool:\n    return self._indoor\n  @indoor.setter\n  def indoor(self, indoor: bool):\n    self._indoor = indoor\n\n  @property\n  def lives(self) -> int:\n    return self._lives\n  @lives.setter\n  def lives(self, lives: int):\n    self._lives = lives\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "Dog",
+      "result": "from __future__ import annotations\nfrom typing import List, Any, Dict\nfrom com.acme.models.breed import Breed\nclass Dog: \n  def __init__(self, input: Dict):\n    self._name: str = input['name']\n    if 'age' in input:\n      self._age: int = input['age']\n    self._kind: str = 'dog'\n    if 'breed' in input:\n      self._breed: Breed = Breed(input['breed'])\n    if 'friends' in input:\n      self._friends: List[Dog] = input['friends']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def name(self) -> str:\n    return self._name\n  @name.setter\n  def name(self, name: str):\n    self._name = name\n\n  @property\n  def age(self) -> int:\n    return self._age\n  @age.setter\n  def age(self, age: int):\n    self._age = age\n\n  @property\n  def kind(self) -> str:\n    return self._kind\n\n  @property\n  def breed(self) -> Breed:\n    return self._breed\n  @breed.setter\n  def breed(self, breed: Breed):\n    self._breed = breed\n\n  @property\n  def friends(self) -> List[Dog]:\n    return self._friends\n  @friends.setter\n  def friends(self, friends: List[Dog]):\n    self._friends = friends\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import List, Any, Dict"
+      ]
+    },
+    {
+      "modelName": "Breed",
+      "result": "from enum import Enum\n\nclass Breed(Enum): \n  LABRADOR = \"labrador\"\n  BEAGLE = \"beagle\"\n  PUG = \"pug\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Person",
+      "result": "from __future__ import annotations\nfrom typing import Any, List, Union, Dict\nfrom com.acme.models.cat import Cat\nfrom com.acme.models.dog import Dog\nclass Person: \n  def __init__(self, input: Dict):\n    if 'first_name' in input:\n      self._first_name: str = input['first_name']\n    if 'pets' in input:\n      self._pets: dict[str, Union[Cat, Dog]] = input['pets']\n    if 'scores' in input:\n      self._scores: dict[str, Union[float, int]] = input['scores']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def first_name(self) -> str:\n    return self._first_name\n  @first_name.setter\n  def first_name(self, first_name: str):\n    self._first_name = first_name\n\n  @property\n  def pets(self) -> dict[str, Union[Cat, Dog]]:\n    return self._pets\n  @pets.setter\n  def pets(self, pets: dict[str, Union[Cat, Dog]]):\n    self._pets = pets\n\n  @property\n  def scores(self) -> dict[str, Union[float, int]]:\n    return self._scores\n  @scores.setter\n  def scores(self, scores: dict[str, Union[float, int]]):\n    self._scores = scores\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, List, Union, Dict"
+      ]
+    }
+  ]
+}

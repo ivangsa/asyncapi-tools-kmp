@@ -1,0 +1,14 @@
+{
+  "description": "Python: PYTHON_PYDANTIC_PRESET, complete models",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "PYTHON_PYDANTIC_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/pets.json",
+  "completeModels": {
+    "packageName": "models"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Python: constrained schema, defaults",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/constrained.json"
+}

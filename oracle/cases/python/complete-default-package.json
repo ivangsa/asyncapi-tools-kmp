@@ -1,0 +1,8 @@
+{
+  "description": "Python: complete models, default package",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/python-types.json",
+  "completeModels": {}
+}

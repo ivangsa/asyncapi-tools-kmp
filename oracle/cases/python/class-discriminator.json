@@ -1,0 +1,104 @@
+{
+  "description": "Python: AsyncAPI discriminated union (polymorphism), defaults",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": {
+      "title": "Vehicle Models",
+      "version": "1.0.0"
+    },
+    "components": {
+      "messages": {
+        "Garage": {
+          "payload": {
+            "$ref": "#/components/schemas/Garage"
+          }
+        },
+        "Vehicle": {
+          "payload": {
+            "$ref": "#/components/schemas/Vehicle"
+          }
+        }
+      },
+      "schemas": {
+        "Garage": {
+          "title": "Garage",
+          "type": "object",
+          "properties": {
+            "favorite": {
+              "$ref": "#/components/schemas/Vehicle"
+            },
+            "vehicles": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Vehicle"
+              }
+            }
+          }
+        },
+        "Vehicle": {
+          "title": "Vehicle",
+          "type": "object",
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/Car"
+            },
+            {
+              "$ref": "#/components/schemas/Truck"
+            }
+          ]
+        },
+        "VehicleBase": {
+          "title": "VehicleBase",
+          "type": "object",
+          "discriminator": "vehicleType",
+          "properties": {
+            "vehicleType": {
+              "title": "VehicleType",
+              "type": "string"
+            },
+            "length": {
+              "type": "number",
+              "format": "float"
+            }
+          },
+          "required": [
+            "vehicleType"
+          ]
+        },
+        "Car": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/VehicleBase"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "vehicleType": {
+                  "const": "Car"
+                }
+              }
+            }
+          ]
+        },
+        "Truck": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/VehicleBase"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "vehicleType": {
+                  "const": "Truck"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
