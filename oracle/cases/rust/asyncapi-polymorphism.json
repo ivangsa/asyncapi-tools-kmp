@@ -1,0 +1,7 @@
+{
+  "description": "Rust: AsyncAPI 3.0 polymorphic payload with discriminator (serde tag), defaults",
+  "generator": "rust",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/pets-polymorphism.yml"
+}

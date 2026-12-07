@@ -1,0 +1,8 @@
+{
+  "description": "Rust: complete models, default options",
+  "generator": "rust",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/rust-types.json",
+  "completeModels": {}
+}

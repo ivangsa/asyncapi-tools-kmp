@@ -1,0 +1,7 @@
+{
+  "description": "Rust: described schema, defaults",
+  "generator": "rust",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/described.json"
+}

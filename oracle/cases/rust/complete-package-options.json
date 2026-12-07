@@ -1,0 +1,8 @@
+{
+  "description": "Rust: complete models with support files off and custom package options (not used by model rendering)",
+  "generator": "rust",
+  "generatorOptions": {},
+  "presets": [{ "name": "RUST_COMMON_PRESET" }],
+  "inputFile": "oracle/inputs/jsonschema/order.json",
+  "completeModels": { "supportFiles": false, "package": { "packageName": "orders", "packageVersion": "1.0.0", "authors": ["A", "B"], "homepage": "https://example.com", "repository": "https://example.com/repo", "license": "MIT", "description": "Orders", "edition": "2021", "packageFeatures": [0] } }
+}

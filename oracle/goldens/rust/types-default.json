@@ -1,0 +1,66 @@
+{
+  "case": "rust/types-default.json",
+  "modelina": "f8e205b+Q1+Q110+Q111+Q112+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Shape",
+      "result": "// Shape represents a union of types: Type, String, i64\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum Shape {\n    #[serde(rename=\"Type\")]\n    Type(crate::Type),\n    #[serde(rename=\"ShapeOneOf1\")]\n    ShapeOneOf1(String),\n    #[serde(rename=\"ShapeOneOf2\")]\n    ShapeOneOf2(i64),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Maybe",
+      "result": "// Maybe represents a union of types: bool, f64\n#[derive(Clone, Copy, Debug, Deserialize, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum Maybe {\n    #[serde(rename=\"MaybeAnyOf0\")]\n    MaybeAnyOf0(bool),\n    #[serde(rename=\"MaybeAnyOf1\")]\n    MaybeAnyOf1(f64),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "RustTypes",
+      "result": "// RustTypes represents a RustTypes model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct RustTypes {\n    #[serde(rename=\"i8\")]\n    pub i8: i8,\n    #[serde(rename=\"i16\", skip_serializing_if = \"Option::is_none\")]\n    pub i16: Option<i16>,\n    #[serde(rename=\"i32\", skip_serializing_if = \"Option::is_none\")]\n    pub i32: Option<i32>,\n    #[serde(rename=\"integer\", skip_serializing_if = \"Option::is_none\")]\n    pub integer: Option<i32>,\n    #[serde(rename=\"i64\", skip_serializing_if = \"Option::is_none\")]\n    pub i64: Option<i64>,\n    #[serde(rename=\"long\", skip_serializing_if = \"Option::is_none\")]\n    pub long: Option<i64>,\n    #[serde(rename=\"i128\", skip_serializing_if = \"Option::is_none\")]\n    pub i128: Option<i128>,\n    #[serde(rename=\"u8\", skip_serializing_if = \"Option::is_none\")]\n    pub u8: Option<u8>,\n    #[serde(rename=\"u16\", skip_serializing_if = \"Option::is_none\")]\n    pub u16: Option<u16>,\n    #[serde(rename=\"u32\", skip_serializing_if = \"Option::is_none\")]\n    pub u32: Option<u32>,\n    #[serde(rename=\"u64\", skip_serializing_if = \"Option::is_none\")]\n    pub u64: Option<u64>,\n    #[serde(rename=\"u128\", skip_serializing_if = \"Option::is_none\")]\n    pub u128: Option<u128>,\n    #[serde(rename=\"count\")]\n    pub count: i32,\n    #[serde(rename=\"f32\", skip_serializing_if = \"Option::is_none\")]\n    pub f32: Option<f32>,\n    #[serde(rename=\"fp32\", skip_serializing_if = \"Option::is_none\")]\n    pub fp32: Option<f32>,\n    #[serde(rename=\"double\", skip_serializing_if = \"Option::is_none\")]\n    pub double: Option<f64>,\n    #[serde(rename=\"bytes\", skip_serializing_if = \"Option::is_none\")]\n    pub bytes: Option<Vec<u8>>,\n    #[serde(rename=\"raw\", skip_serializing_if = \"Option::is_none\")]\n    pub raw: Option<Vec<u8>>,\n    #[serde(rename=\"day\", skip_serializing_if = \"Option::is_none\")]\n    pub day: Option<String>,\n    #[serde(rename=\"flags\", skip_serializing_if = \"Option::is_none\")]\n    pub flags: Option<Vec<bool>>,\n    #[serde(rename=\"grid\", skip_serializing_if = \"Option::is_none\")]\n    pub grid: Option<Vec<Vec<u8>>>,\n    #[serde(rename=\"children\", skip_serializing_if = \"Option::is_none\")]\n    pub children: Option<Vec<crate::Type>>,\n    #[serde(rename=\"blobs\", skip_serializing_if = \"Option::is_none\")]\n    pub blobs: Option<Vec<Vec<u8>>>,\n    #[serde(rename=\"lookup\", skip_serializing_if = \"Option::is_none\")]\n    pub lookup: Option<std::collections::HashMap<String, crate::Type>>,\n    #[serde(rename=\"weights\", skip_serializing_if = \"Option::is_none\")]\n    pub weights: Option<std::collections::HashMap<String, f32>>,\n    #[serde(rename=\"pair\")]\n    pub pair: Box<crate::Pair>,\n    #[serde(rename=\"point\", skip_serializing_if = \"Option::is_none\")]\n    pub point: Option<Box<crate::Point>>,\n    #[serde(rename=\"status\")]\n    pub status: Box<crate::Status>,\n    #[serde(rename=\"level\", skip_serializing_if = \"Option::is_none\")]\n    pub level: Option<Box<crate::Level>>,\n    #[serde(rename=\"zero\", skip_serializing_if = \"Option::is_none\")]\n    pub zero: Option<Box<crate::ZeroDefault>>,\n    #[serde(rename=\"mixed\", skip_serializing_if = \"Option::is_none\")]\n    pub mixed: Option<Box<crate::Mixed>>,\n    #[serde(rename=\"keywords\", skip_serializing_if = \"Option::is_none\")]\n    pub keywords: Option<Box<crate::Keywords>>,\n    #[serde(rename=\"nested\")]\n    pub nested: Box<crate::Type>,\n    #[serde(rename=\"shape\")]\n    pub shape: Box<crate::Shape>,\n    #[serde(rename=\"maybe\", skip_serializing_if = \"Option::is_none\")]\n    pub maybe: Option<Box<crate::Maybe>>,\n    #[serde(rename=\"anything\", skip_serializing_if = \"Option::is_none\")]\n    pub anything: Option<serde_json::Value>,\n    #[serde(rename=\"nullable\", skip_serializing_if = \"Option::is_none\")]\n    pub nullable: Option<String>,\n    #[serde(rename=\"constant\", skip_serializing_if = \"Option::is_none\")]\n    pub constant: Option<String>,\n    #[serde(rename=\"empty\", skip_serializing_if = \"Option::is_none\")]\n    pub empty: Option<Box<crate::Empty>>,\n    #[serde(rename=\"type\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_type: Option<String>,\n    #[serde(rename=\"self\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_self: Option<bool>,\n    #[serde(rename=\"Self\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_reserved_self: Option<String>,\n    #[serde(rename=\"match\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_match: Option<String>,\n    #[serde(rename=\"1st-place\", skip_serializing_if = \"Option::is_none\")]\n    pub number_1st_minus_place: Option<String>,\n    #[serde(rename=\"camelCaseName\", skip_serializing_if = \"Option::is_none\")]\n    pub camel_case_name: Option<String>,\n    #[serde(rename=\"$dollar\", skip_serializing_if = \"Option::is_none\")]\n    pub dollar: Option<String>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Type",
+      "result": "// Type represents a Type model.\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct Type {\n    #[serde(rename=\"id\")]\n    pub id: u64,\n    #[serde(rename=\"label\", skip_serializing_if = \"Option::is_none\")]\n    pub label: Option<String>,\n    #[serde(rename=\"parent\", skip_serializing_if = \"Option::is_none\")]\n    pub parent: Option<Box<crate::Type>>,\n    #[serde(rename=\"status\", skip_serializing_if = \"Option::is_none\")]\n    pub status: Option<Box<crate::Status>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "// Status represents a Status model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum Status {\n    #[serde(rename=\"active\")]\n    Active,\n    #[serde(rename=\"on hold\")]\n    OnHold,\n    #[serde(rename=\"closed-now\")]\n    ClosedMinusNow,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Pair",
+      "result": "// Pair represents a Pair model.\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct Pair(i32, crate::Type, bool);\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Point",
+      "result": "// Point represents a Point model.\n#[derive(Clone, Copy, Debug, Deserialize, PartialEq, PartialOrd, Serialize)]\npub struct Point(f64, f64);\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Level",
+      "result": "// Level represents a Level model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum Level {\n    #[serde(rename=\"1\")]\n    Number_1,\n    #[serde(rename=\"2\")]\n    Number_2,\n    #[serde(rename=\"3\")]\n    Number_3,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "ZeroDefault",
+      "result": "// ZeroDefault represents a ZeroDefault model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum ZeroDefault {\n    #[serde(rename=\"2\")]\n    Number_2,\n    #[serde(rename=\"0\")]\n    Number_0,\n    #[serde(rename=\"1\")]\n    Number_1,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Mixed",
+      "result": "// Mixed represents a Mixed model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum Mixed {\n    #[serde(rename=\"a b\")]\n    Ab,\n    #[serde(rename=\"2.5\")]\n    Number_2Dot_5,\n    #[serde(rename=\"-3\")]\n    Minus_3,\n    #[serde(rename=\"true\")]\n    True,\n    #[serde(flatten)]\n    Null(HashMap<String, serde_json::Value>),\n    #[serde(flatten)]\n    CurlyleftQuotationKQuotationColonQuotationVQuotationCurlyright(HashMap<String, serde_json::Value>),\n    #[serde(flatten)]\n    SquareleftQuotationXQuotationSquareright(HashMap<String, serde_json::Value>),\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Keywords",
+      "result": "// Keywords represents a Keywords model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum Keywords {\n    #[serde(rename=\"self\")]\n    ReservedSelf,\n    #[serde(rename=\"Self\")]\n    ReservedSelf,\n    #[serde(rename=\"type\")]\n    Type,\n    #[serde(rename=\"enum\")]\n    Enum,\n    #[serde(rename=\"\")]\n    Empty,\n    #[serde(rename=\"_\")]\n    ,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Empty",
+      "result": "// Empty represents a Empty model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct Empty {\n    \n}\n",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "case": "rust/asyncapi-polymorphism.json",
+  "modelina": "f8e205b+Q1+Q110+Q111+Q112+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Critter",
+      "result": "// Critter represents a union of types: Cat, Dog, StickInsect\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\n#[serde(tag = \"petType\")]\npub enum Critter {\n    #[serde(rename=\"Cat\")]\n    Cat(crate::Cat),\n    #[serde(rename=\"Dog\")]\n    Dog(crate::Dog),\n    #[serde(rename=\"StickInsect\")]\n    StickInsect(crate::StickInsect),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Cat",
+      "result": "// Cat represents a Cat model.\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct Cat {\n    #[serde(rename=\"petType\")]\n    pub pet_type: Box<crate::PetType>,\n    #[serde(rename=\"name\")]\n    pub name: String,\n    #[serde(rename=\"huntingSkill\")]\n    pub hunting_skill: Box<crate::HuntingSkill>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetType",
+      "result": "// PetType represents a PetType model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum PetType {\n    #[serde(rename=\"Cat\")]\n    Cat,\n    #[serde(rename=\"Dog\")]\n    Dog,\n    #[serde(rename=\"StickBug\")]\n    StickBug,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "HuntingSkill",
+      "result": "// HuntingSkill represents a HuntingSkill model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum HuntingSkill {\n    #[serde(rename=\"clueless\")]\n    Clueless,\n    #[serde(rename=\"lazy\")]\n    Lazy,\n    #[serde(rename=\"adventurous\")]\n    Adventurous,\n    #[serde(rename=\"aggressive\")]\n    Aggressive,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Dog",
+      "result": "// Dog represents a Dog model.\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct Dog {\n    #[serde(rename=\"petType\")]\n    pub pet_type: Box<crate::PetType>,\n    #[serde(rename=\"name\")]\n    pub name: String,\n    #[serde(rename=\"packSize\")]\n    pub pack_size: i32,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "StickInsect",
+      "result": "// StickInsect represents a StickInsect model.\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct StickInsect {\n    #[serde(rename=\"petType\")]\n    pub pet_type: Box<crate::PetType>,\n    #[serde(rename=\"name\")]\n    pub name: String,\n    #[serde(rename=\"color\")]\n    pub color: String,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Rust: pets schema with allowInheritance",
+  "generator": "rust",
+  "generatorOptions": { "processorOptions": { "jsonSchema": { "allowInheritance": true } } },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

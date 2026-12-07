@@ -1,0 +1,7 @@
+{
+  "description": "Rust: RUST_COMMON_PRESET with every option true",
+  "generator": "rust",
+  "generatorOptions": {},
+  "presets": [{ "name": "RUST_COMMON_PRESET", "options": { "implementDefault": true, "deriveDefault": true, "implementNew": true } }],
+  "inputFile": "oracle/inputs/jsonschema/rust-types.json"
+}
