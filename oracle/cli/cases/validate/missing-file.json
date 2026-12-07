@@ -1,0 +1,4 @@
+{
+  "description": "validate a file that does not exist",
+  "args": ["validate", "./missing.yml"]
+}

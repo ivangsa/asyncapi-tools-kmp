@@ -1,0 +1,24 @@
+{
+  "case": "bundle/external-ref-v3.json",
+  "pins": {
+    "cli": "6.3.1",
+    "parser": "3.6.4",
+    "specs": "6.11.1",
+    "bundler": "1.1.1",
+    "optimizer": "2.0.1",
+    "diff": "0.6.1",
+    "modelina": "5.10.1"
+  },
+  "args": [
+    "bundle",
+    "./bundle/first-asyncapiv3.yaml",
+    "--output=bundled.yaml"
+  ],
+  "exitCode": 0,
+  "stdout": "Check out your shiny new bundled files at bundled.yaml\n",
+  "stderr": "",
+  "files": {
+    "bundled.yaml": "asyncapi: 3.1.0\ninfo:\n  title: Example Service\n  version: 1.0.0\n  description: Example Service.\nchannels:\n  commentLikedChannel:\n    address: comment/liked\n"
+  },
+  "homeFiles": {}
+}

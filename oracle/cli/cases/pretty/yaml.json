@@ -1,0 +1,5 @@
+{
+  "description": "pretty a yaml doc into a new file",
+  "args": ["pretty", "streetlights-mqtt.yml", "-o", "pretty.yml"],
+  "fixtures": ["oracle/inputs/asyncapi/streetlights-mqtt.yml"]
+}

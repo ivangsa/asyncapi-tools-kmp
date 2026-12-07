@@ -1,0 +1,5 @@
+{
+  "description": "validate a valid AsyncAPI 3.0 doc",
+  "args": ["validate", "streetlights-mqtt.yml"],
+  "fixtures": ["oracle/inputs/asyncapi/streetlights-mqtt.yml"]
+}

@@ -25,3 +25,39 @@ Notes:
 - Multi-call examples get one case per call: `<example>-<variant>.json`.
 - `examples/asyncapi-avro-schema`: upstream generates Avro payload models by default; KMP needs the Avro opt-in (D3).
 - `FileGenerator.generate` examples (dart/java/python) use the plain generator: same in-memory output.
+
+## CLI oracle (`cli/`, D31)
+
+Separate npm project: pinned `@asyncapi/cli` 6.3.1 + npm `overrides` = its own lockfile versions (parser 3.6.4, specs 6.11.1, bundler 1.1.1, optimizer 2.0.1, diff 0.6.1, modelina(-cli) 5.10.1). Needs Node ≥ 24.11 (cli `engines`).
+
+- `cd oracle/cli && npm ci && npm run cli-goldens [-- <filter>]` → `cli/goldens/<group>/<name>.json`.
+- Case format: header of `cli/run.mjs` (`args`, `fixtures`, `env`, `stdin`). Fixtures only from `cli/fixtures/` (copies of `.upstream/cli/test/...`) or `inputs/`; never `.upstream`.
+- Each case: fresh temp cwd + isolated HOME/USERPROFILE (real `~` untouched); telemetry off (`CI=true` + `ASYNCAPI_METRICS_CONFIG_PATH` file with `analyticsEnabled: "false"`).
+- Golden: `pins`, `args`, `exitCode`, `stdout`, `stderr`, `json` (parsed stdout with `--json`), `files` / `homeFiles` (new or changed files, path → content). Normalized: temp dirs → `<cwd>`/`<home>`/`<tmp>`, harness dir → `<oracle-cli>`, CRLF → LF.
+
+D31 equality per command (consumed from C.002 on, Kotlin tests in-process, no Node):
+
+| command | compared |
+|---|---|
+| `generate models` | `files` byte-exact |
+| `validate` | exit code + (pointer, severity) set; messages free |
+| `bundle`, `optimize`, `format`, `pretty` | output document equal as value incl. key order (YAML style free) |
+| `diff` | change list exact + exit code |
+| all | exit code identical where flags are shared; `--json` envelope keys `{status, message, data, errors}` |
+| `config`, `new file` | own tests, no goldens |
+
+| group | cases |
+|---|---|
+| `generate/` | `models-{typescript,java,python}`: `inputs/asyncapi/streetlights-mqtt.yml` (3.0), `-o out` → 0 models upstream (OQ25); `models-typescript-v2` (2.2.0 doc, 1 file); `models-java-no-package` (exit 21) |
+| `validate/` | `valid`, `invalid`, `invalid-json`, `missing-file` |
+| `format/` | `yaml-to-json` |
+| `pretty/` | `yaml` |
+| `bundle/` | `external-ref-v3` (external channel `$ref`) |
+| `optimize/` | `unoptimized`, `unoptimized-json` |
+| `diff/` | `v3-json`, `v3-no-error` |
+
+`--version` excluded (version string = upstream's, D32).
+
+`cli/fixtures/` = copies of `.upstream/cli` v6.3.1 test files: `bundle/{first-asyncapiv3,channels}.yaml` ← `test/integration/bundle/`; `optimize/unoptimizedSpec.yml` ← `test/fixtures/dummyspec/`; `diff/specification-v3{,-diff}.yml`, `validate/specification-invalid.yml`, `generate/specification-v2.yml` (= `specification.yml`) ← `test/fixtures/`.
+
+Upstream notes: stdout of `generate models` carries clack spinner ANSI codes (kept raw); `generate models` with `-o` on a 3.x doc writes nothing and exits 0 (OQ25); `java`/`python` require `--packageName` (exit 21); `diff` with breaking changes exits 17.

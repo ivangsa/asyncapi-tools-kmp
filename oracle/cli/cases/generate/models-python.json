@@ -1,0 +1,5 @@
+{
+  "description": "generate models python, AsyncAPI 3.0 doc, -o dir",
+  "args": ["generate", "models", "python", "streetlights-mqtt.yml", "-o", "out", "--packageName=example"],
+  "fixtures": ["oracle/inputs/asyncapi/streetlights-mqtt.yml"]
+}

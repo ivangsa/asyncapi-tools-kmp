@@ -1,0 +1,21 @@
+{
+  "case": "validate/invalid.json",
+  "pins": {
+    "cli": "6.3.1",
+    "parser": "3.6.4",
+    "specs": "6.11.1",
+    "bundler": "1.1.1",
+    "optimizer": "2.0.1",
+    "diff": "0.6.1",
+    "modelina": "5.10.1"
+  },
+  "args": [
+    "validate",
+    "specification-invalid.yml"
+  ],
+  "exitCode": 11,
+  "stdout": "Errors \nspecification-invalid.yml\n  2:6  error  asyncapi-document-resolved  \"info\" property must have required property \"version\"  info\n 4:10  error  asyncapi-document-resolved  Property \"version\" is not expected to be here          version\n 5:14  error  asyncapi-document-resolved  Property \"description\" is not expected to be here      description\n\n✖ 3 problems (3 errors, 0 warnings, 0 infos, 0 hints)\n\nWarnings \nspecification-invalid.yml\n  1:1  warning  asyncapi-defaultContentType      AsyncAPI document should have \"defaultContentType\" field.\n  1:1  warning  asyncapi-id                      AsyncAPI document should have \"id\" field.\n  1:1  warning  asyncapi-servers                 AsyncAPI document should have non-empty \"servers\" object.\n  1:1  warning  asyncapi2-tags                   AsyncAPI object should have non-empty \"tags\" array.\n  2:6  warning  asyncapi-info-contact            Info object should have \"contact\" object.                   info\n  2:6  warning  asyncapi-info-description        Info \"description\" should be present and non-empty string.  info\n  2:6  warning  asyncapi-info-license            Info object should have \"license\" object.                   info\n 8:15  warning  asyncapi2-operation-operationId  Operation should have an \"operationId\" field defined.       channels.user/signedup.subscribe\n\n✖ 8 problems (0 errors, 8 warnings, 0 infos, 0 hints)\n\nInformation \nspecification-invalid.yml\n 1:11  information  asyncapi-latest-version  The latest version of AsyncAPi is not used. It is recommended update to the \"3.1.0\" version.  asyncapi\n\n✖ 1 problem (0 errors, 0 warnings, 1 info, 0 hints)\n\n",
+  "stderr": "\nFile specification-invalid.yml and/or referenced documents have governance issues.\nApplicationError: The AsyncAPI document failed validation.\n",
+  "files": {},
+  "homeFiles": {}
+}
