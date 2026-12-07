@@ -1,0 +1,7 @@
+{
+  "description": "JavaScript: validation keywords, defaults",
+  "generator": "javascript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/constrained.json"
+}

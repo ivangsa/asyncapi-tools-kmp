@@ -1,0 +1,8 @@
+{
+  "description": "JavaScript: complete models, explicit ESM",
+  "generator": "javascript",
+  "generatorOptions": { "moduleSystem": "ESM" },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json",
+  "completeModels": {}
+}

@@ -1,0 +1,26 @@
+{
+  "case": "javascript/pets-default.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "PetStore",
+      "result": "class PetStore {\n  pets;\n  featured;\n  owner;\n\n  constructor(input) {\n    if (input.hasOwnProperty('pets')) {\n      this.pets = input.pets;\n    }\n    if (input.hasOwnProperty('featured')) {\n      this.featured = input.featured;\n    }\n    if (input.hasOwnProperty('owner')) {\n      this.owner = input.owner;\n    }\n  }\n\n  get pets() { return this.pets; }\n  set pets(pets) { this.pets = pets; }\n\n  get featured() { return this.featured; }\n  set featured(featured) { this.featured = featured; }\n\n  get owner() { return this.owner; }\n  set owner(owner) { this.owner = owner; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Cat",
+      "result": "class Cat {\n  reservedName;\n  age;\n  kind;\n  indoor;\n  lives;\n  additionalProperties;\n\n  constructor(input) {\n    this.reservedName = input.reservedName;\n    if (input.hasOwnProperty('age')) {\n      this.age = input.age;\n    }\n    if (input.hasOwnProperty('kind')) {\n      this.kind = input.kind;\n    }\n    this.indoor = input.indoor;\n    if (input.hasOwnProperty('lives')) {\n      this.lives = input.lives;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get reservedName() { return this.reservedName; }\n  set reservedName(reservedName) { this.reservedName = reservedName; }\n\n  get age() { return this.age; }\n  set age(age) { this.age = age; }\n\n  get kind() { return this.kind; }\n  set kind(kind) { this.kind = kind; }\n\n  get indoor() { return this.indoor; }\n  set indoor(indoor) { this.indoor = indoor; }\n\n  get lives() { return this.lives; }\n  set lives(lives) { this.lives = lives; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Dog",
+      "result": "class Dog {\n  reservedName;\n  age;\n  kind;\n  breed;\n  friends;\n  additionalProperties;\n\n  constructor(input) {\n    this.reservedName = input.reservedName;\n    if (input.hasOwnProperty('age')) {\n      this.age = input.age;\n    }\n    if (input.hasOwnProperty('kind')) {\n      this.kind = input.kind;\n    }\n    if (input.hasOwnProperty('breed')) {\n      this.breed = input.breed;\n    }\n    if (input.hasOwnProperty('friends')) {\n      this.friends = input.friends;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get reservedName() { return this.reservedName; }\n  set reservedName(reservedName) { this.reservedName = reservedName; }\n\n  get age() { return this.age; }\n  set age(age) { this.age = age; }\n\n  get kind() { return this.kind; }\n  set kind(kind) { this.kind = kind; }\n\n  get breed() { return this.breed; }\n  set breed(breed) { this.breed = breed; }\n\n  get friends() { return this.friends; }\n  set friends(friends) { this.friends = friends; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Person",
+      "result": "class Person {\n  firstName;\n  pets;\n  scores;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('firstName')) {\n      this.firstName = input.firstName;\n    }\n    if (input.hasOwnProperty('pets')) {\n      this.pets = input.pets;\n    }\n    if (input.hasOwnProperty('scores')) {\n      this.scores = input.scores;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get firstName() { return this.firstName; }\n  set firstName(firstName) { this.firstName = firstName; }\n\n  get pets() { return this.pets; }\n  set pets(pets) { this.pets = pets; }\n\n  get scores() { return this.scores; }\n  set scores(scores) { this.scores = scores; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

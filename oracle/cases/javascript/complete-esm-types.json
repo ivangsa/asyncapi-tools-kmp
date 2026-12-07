@@ -1,0 +1,8 @@
+{
+  "description": "JavaScript: complete models, ESM (default module system)",
+  "generator": "javascript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/javascript-types.json",
+  "completeModels": {}
+}

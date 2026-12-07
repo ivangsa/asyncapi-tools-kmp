@@ -1,0 +1,8 @@
+{
+  "description": "JavaScript: complete models, CJS",
+  "generator": "javascript",
+  "generatorOptions": { "moduleSystem": "CJS" },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/javascript-types.json",
+  "completeModels": {}
+}

@@ -1,0 +1,7 @@
+{
+  "description": "JavaScript: pets schema with allowInheritance",
+  "generator": "javascript",
+  "generatorOptions": { "processorOptions": { "jsonSchema": { "allowInheritance": true } } },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

@@ -1,0 +1,8 @@
+{
+  "description": "JavaScript: JS_COMMON_PRESET marshalling + example, complete CJS, 4-space indentation",
+  "generator": "javascript",
+  "generatorOptions": { "moduleSystem": "CJS", "indentation": { "type": "spaces", "size": 4 } },
+  "presets": [{ "name": "JS_COMMON_PRESET", "options": { "marshalling": true, "example": true } }],
+  "inputFile": "oracle/inputs/jsonschema/javascript-types.json",
+  "completeModels": {}
+}

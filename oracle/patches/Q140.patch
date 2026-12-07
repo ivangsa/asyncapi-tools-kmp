@@ -1,0 +1,20 @@
+--- a/src/generators/javascript/presets/utils/ExampleFunction.ts
++++ b/src/generators/javascript/presets/utils/ExampleFunction.ts
+@@ -19,7 +19,7 @@
+   model: ConstrainedMetaModel
+ ): string | undefined {
+   if (model instanceof ConstrainedReferenceModel) {
+-    return `${model.ref.type}.example()`;
++    return `${model.ref.name}.example()`;
+   } else if (model instanceof ConstrainedUnionModel) {
+     //Greedy example, where we just use the first type of the union models
+     return renderValueFromModel(model.union[0]);
+@@ -60,7 +60,7 @@
+       `  instance.${propertyName} = ${potentialRenderedValue};`
+     );
+   }
+-  return `example(){
++  return `static example(){
+   const instance = new ${model.name}({});
+ ${setProperties.join('\n')}
+   return instance;

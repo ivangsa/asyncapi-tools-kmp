@@ -1,0 +1,16 @@
+{
+  "case": "javascript/described-default.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Described",
+      "result": "class Described {\n  mode;\n  count;\n  ratio;\n  flag;\n  empty;\n  label;\n  child;\n  choice;\n  values;\n  meta;\n  additionalProperties;\n\n  constructor(input) {\n    this.mode = input.mode;\n    if (input.hasOwnProperty('count')) {\n      this.count = input.count;\n    }\n    if (input.hasOwnProperty('ratio')) {\n      this.ratio = input.ratio;\n    }\n    if (input.hasOwnProperty('flag')) {\n      this.flag = input.flag;\n    }\n    if (input.hasOwnProperty('empty')) {\n      this.empty = input.empty;\n    }\n    if (input.hasOwnProperty('label')) {\n      this.label = input.label;\n    }\n    if (input.hasOwnProperty('child')) {\n      this.child = input.child;\n    }\n    if (input.hasOwnProperty('choice')) {\n      this.choice = input.choice;\n    }\n    if (input.hasOwnProperty('values')) {\n      this.values = input.values;\n    }\n    if (input.hasOwnProperty('meta')) {\n      this.meta = input.meta;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get mode() { return this.mode; }\n  set mode(mode) { this.mode = mode; }\n\n  get count() { return this.count; }\n  set count(count) { this.count = count; }\n\n  get ratio() { return this.ratio; }\n  set ratio(ratio) { this.ratio = ratio; }\n\n  get flag() { return this.flag; }\n  set flag(flag) { this.flag = flag; }\n\n  get empty() { return this.empty; }\n  set empty(empty) { this.empty = empty; }\n\n  get label() { return this.label; }\n  set label(label) { this.label = label; }\n\n  get child() { return this.child; }\n  set child(child) { this.child = child; }\n\n  get choice() { return this.choice; }\n  set choice(choice) { this.choice = choice; }\n\n  get values() { return this.values; }\n  set values(values) { this.values = values; }\n\n  get meta() { return this.meta; }\n  set meta(meta) { this.meta = meta; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Child",
+      "result": "class Child {\n  reservedName;\n  additionalProperties;\n\n  constructor(input) {\n    if (input.hasOwnProperty('reservedName')) {\n      this.reservedName = input.reservedName;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get reservedName() { return this.reservedName; }\n  set reservedName(reservedName) { this.reservedName = reservedName; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    }
+  ]
+}

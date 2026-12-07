@@ -1,0 +1,7 @@
+{
+  "description": "JavaScript: JS_COMMON_PRESET marshalling",
+  "generator": "javascript",
+  "generatorOptions": {},
+  "presets": [{ "name": "JS_COMMON_PRESET", "options": { "marshalling": true } }],
+  "inputFile": "oracle/inputs/jsonschema/javascript-types.json"
+}

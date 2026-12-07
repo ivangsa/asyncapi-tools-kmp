@@ -1,0 +1,7 @@
+{
+  "description": "JavaScript: JS_COMMON_PRESET example",
+  "generator": "javascript",
+  "generatorOptions": {},
+  "presets": [{ "name": "JS_COMMON_PRESET", "options": { "example": true } }],
+  "inputFile": "oracle/inputs/jsonschema/javascript-types.json"
+}
