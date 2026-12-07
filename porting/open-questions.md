@@ -11,3 +11,9 @@ Closed: OQ4 → D17, OQ6 → D22, OQ7 → M3.004, OQ8 → `docs/map-contract.md`
 - **OQ17 (D5, M1.018):** upstream dereferences relative to `process.cwd()`; `processResolvingRefs(input, options, baseUri)` defaults to JSRP `memory://anonymous` (local + absolute refs only). OK, or default to the current directory on JVM/Node?
 - **OQ10 (D15):** `FormatHelpers.indent` uses Kotlin `trim()`; JS `trim()` also strips U+001C..U+001F, U+FEFF. Add `jsTrim` only if a golden fails?
 - **OQ18 (D19):** TS generator `constValueOf` replicates upstream truthy `const.value` checks (null/false/""/0 = no const) to match goldens. Upstream bug like Q15? Fix + oracle patch, or accept as rendering semantics.
+- **OQ19 (D28, C.009):** json-schema-validator-objects draft-07 support and error pointers on `@asyncapi/specs` schemas; fallback own draft-07 subset.
+- **OQ20 (D41):** Maven/Gradle plugins for generator/models: needed, after the CLI is validated.
+- **OQ21 (D38, J.001):** karate-v2 `karate-js` syntax scope and test262 subset to pin.
+- **OQ22 (D30):** json-schema-ref-parser-kmp HTTP loader (auth, proxy) on the JS target: unverified.
+- **OQ23 (D28, D39):** pins for `@asyncapi/specs` and the `@asyncapi/react-component` standalone bundle; update process.
+- **OQ24 (D28):** owner and AsyncAPI spec version matrix/deprecation policy for `validate()`.
