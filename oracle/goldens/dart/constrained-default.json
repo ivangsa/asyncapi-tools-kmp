@@ -1,0 +1,26 @@
+{
+  "case": "dart/constrained-default.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Constrained",
+      "result": "class Constrained {\n  String? code;\n  String? short;\n  String? anyPattern;\n  DateTime? date;\n  int? quantity;\n  int? big;\n  double? ratio;\n  double? factor;\n  double? legacy;\n  List<String>? tags;\n  List<List<int>>? matrix;\n  List<Object>? pair;\n  Level? level;\n  bool? flag;\n  NestedLimits? nested;\n  Map<String, int>? limits;\n  EmptyObject? empty;\n  Map<String, Object>? additionalProperties;\n\n  Constrained();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Level",
+      "result": "enum Level {\n  \"low\", \"mid\", \"high\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "NestedLimits",
+      "result": "class NestedLimits {\n  int? count;\n  String? label;\n\n  NestedLimits();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "EmptyObject",
+      "result": "class EmptyObject {\n  EmptyObject();\n}",
+      "dependencies": []
+    }
+  ]
+}

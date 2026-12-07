@@ -1,0 +1,42 @@
+{
+  "case": "dart/json-preset-asyncapi.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "LightMeasuredPayload",
+      "result": "\n      import 'package:json_annotation/json_annotation.dart';\npart 'light_measured_payload.g.dart';\n@JsonSerializable()\n      class LightMeasuredPayload {\n  int? lumens;\n  DateTime? sentAt;\n  Map<String, Object>? additionalProperties;\n\n  LightMeasuredPayload();\n\n  factory LightMeasuredPayload.fromJson(Map<String, dynamic> json) => _$LightMeasuredPayloadFromJson(json);\n  Map<String, dynamic> toJson() => _$LightMeasuredPayloadToJson(this);\n}",
+      "dependencies": [
+        "import 'package:json_annotation/json_annotation.dart';",
+        "part 'light_measured_payload.g.dart';",
+        "@JsonSerializable()"
+      ]
+    },
+    {
+      "modelName": "TurnOnOffPayload",
+      "result": "import 'package:AsyncapiModels/anonymous_underscore_schema_underscore_8.dart';\n      import 'package:json_annotation/json_annotation.dart';\npart 'turn_on_off_payload.g.dart';\n@JsonSerializable()\n      class TurnOnOffPayload {\n  AnonymousUnderscoreSchemaUnderscore_8? command;\n  DateTime? sentAt;\n  Map<String, Object>? additionalProperties;\n\n  TurnOnOffPayload();\n\n  factory TurnOnOffPayload.fromJson(Map<String, dynamic> json) => _$TurnOnOffPayloadFromJson(json);\n  Map<String, dynamic> toJson() => _$TurnOnOffPayloadToJson(this);\n}",
+      "dependencies": [
+        "import 'package:json_annotation/json_annotation.dart';",
+        "part 'turn_on_off_payload.g.dart';",
+        "@JsonSerializable()"
+      ]
+    },
+    {
+      "modelName": "AnonymousUnderscoreSchemaUnderscore_8",
+      "result": "\n      import 'package:json_annotation/json_annotation.dart';\npart 'anonymous_underscore_schema_underscore_8.g.dart';\n@JsonEnum(alwaysCreate:true)\n      enum AnonymousUnderscoreSchemaUnderscore_8 {\n  \"on\", \"off\"\n}",
+      "dependencies": [
+        "import 'package:json_annotation/json_annotation.dart';",
+        "part 'anonymous_underscore_schema_underscore_8.g.dart';",
+        "@JsonEnum(alwaysCreate:true)"
+      ]
+    },
+    {
+      "modelName": "DimLightPayload",
+      "result": "\n      import 'package:json_annotation/json_annotation.dart';\npart 'dim_light_payload.g.dart';\n@JsonSerializable()\n      class DimLightPayload {\n  int? percentage;\n  DateTime? sentAt;\n  Map<String, Object>? additionalProperties;\n\n  DimLightPayload();\n\n  factory DimLightPayload.fromJson(Map<String, dynamic> json) => _$DimLightPayloadFromJson(json);\n  Map<String, dynamic> toJson() => _$DimLightPayloadToJson(this);\n}",
+      "dependencies": [
+        "import 'package:json_annotation/json_annotation.dart';",
+        "part 'dim_light_payload.g.dart';",
+        "@JsonSerializable()"
+      ]
+    }
+  ]
+}

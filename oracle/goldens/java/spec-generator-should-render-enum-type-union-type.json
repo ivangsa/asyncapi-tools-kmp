@@ -1,0 +1,11 @@
+{
+  "case": "java/spec-generator-should-render-enum-type-union-type.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Union",
+      "result": "public enum Union {\n  TEXAS((Object)\"Texas\"), ALABAMA((Object)\"Alabama\"), NUMBER_0((Object)0), NUMBER_1((Object)1), RESERVED_NUMBER_1((Object)\"1\"), TRUE((Object)\"true\"), CURLYLEFT_QUOTATION_TEST_QUOTATION_COLON_QUOTATION_TEST_QUOTATION_CURLYRIGHT((Object)\"{\\\"test\\\":\\\"test\\\"}\");\n\n  private final Object value;\n\n  Union(Object value) {\n    this.value = value;\n  }\n\n  public Object getValue() {\n    return value;\n  }\n\n  public static Union fromValue(Object value) {\n    for (Union e : Union.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    }
+  ]
+}

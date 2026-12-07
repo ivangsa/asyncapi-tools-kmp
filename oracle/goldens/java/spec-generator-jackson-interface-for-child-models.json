@@ -1,0 +1,54 @@
+{
+  "case": "java/spec-generator-jackson-interface-for-child-models.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Vehicle",
+      "result": "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\"vehicleType\", visible=true)\n@JsonSubTypes({\n  @JsonSubTypes.Type(value = Car.class, name = \"Car\"),\n  @JsonSubTypes.Type(value = Truck.class, name = \"Truck\")\n})\n/**\n * Vehicle represents a union of types: Car, Truck\n */\npublic interface Vehicle {\n  VehicleType getVehicleType();\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Cargo",
+      "result": "public class Cargo {\n  @Valid\n  @JsonProperty(\"vehicle\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Vehicle vehicle;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public Vehicle getVehicle() { return this.vehicle; }\n  public void setVehicle(Vehicle vehicle) { this.vehicle = vehicle; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Cargo self = (Cargo) o;\n      return \n        Objects.equals(this.vehicle, self.vehicle) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)vehicle, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Cargo {\\n\" +   \n      \"    vehicle: \" + toIndentedString(vehicle) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    },
+    {
+      "modelName": "Car",
+      "result": "public class Car implements Vehicle {\n  @Valid\n  @NotNull\n  @JsonProperty(\"vehicleType\")\n  private final VehicleType vehicleType = VehicleType.CAR;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public VehicleType getVehicleType() { return this.vehicleType; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Car self = (Car) o;\n      return \n        Objects.equals(this.vehicleType, self.vehicleType) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)vehicleType, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Car {\\n\" +   \n      \"    vehicleType: \" + toIndentedString(vehicleType) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    },
+    {
+      "modelName": "VehicleType",
+      "result": "public enum VehicleType {\n  CAR((String)\"Car\"), TRUCK((String)\"Truck\");\n\n  private final String value;\n\n  VehicleType(String value) {\n    this.value = value;\n  }\n\n  @JsonValue\n  public String getValue() {\n    return value;\n  }\n\n  @JsonCreator\n  public static VehicleType fromValue(String value) {\n    for (VehicleType e : VehicleType.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": [
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Truck",
+      "result": "public class Truck implements Vehicle {\n  @Valid\n  @NotNull\n  @JsonProperty(\"vehicleType\")\n  private final VehicleType vehicleType = VehicleType.TRUCK;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public VehicleType getVehicleType() { return this.vehicleType; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Truck self = (Truck) o;\n      return \n        Objects.equals(this.vehicleType, self.vehicleType) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)vehicleType, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Truck {\\n\" +   \n      \"    vehicleType: \" + toIndentedString(vehicleType) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    }
+  ]
+}

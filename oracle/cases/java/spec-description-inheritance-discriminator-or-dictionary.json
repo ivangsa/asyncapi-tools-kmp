@@ -1,0 +1,71 @@
+{
+  "description": "Upstream test/generators/java/presets/DescriptionPreset.spec.ts \"JAVA_DESCRIPTION_PRESET should not render anything when allowInheritance is true and model is discriminator or dictionary\"; AsyncAPI 2.6.0 input converted to 3.0.0 with @asyncapi/converter 2.0.2 (D3)",
+  "generator": "java",
+  "generatorOptions": {
+    "processorOptions": {
+      "interpreter": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [
+    {
+      "name": "JAVA_DESCRIPTION_PRESET"
+    }
+  ],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": {
+      "title": "Test",
+      "version": "1.0.0"
+    },
+    "channels": {},
+    "components": {
+      "messages": {
+        "extendDoc": {
+          "payload": {
+            "title": "extendDoc",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/extend"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "ExtendDoc"
+                  },
+                  "test2": {
+                    "type": "string",
+                    "description": "test",
+                    "examples": [
+                      "test"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "schemas": {
+        "extend": {
+          "type": "object",
+          "discriminator": "type",
+          "properties": {
+            "type": {
+              "title": "discriminatorTest",
+              "type": "string"
+            },
+            "test3": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        }
+      }
+    }
+  }
+}

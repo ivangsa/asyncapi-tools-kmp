@@ -1,0 +1,51 @@
+{
+  "case": "dart/complete-custom-package.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Order",
+      "result": "import 'package:my_models/status.dart';\nimport 'package:my_models/priority.dart';\nimport 'package:my_models/line_item.dart';\nimport 'package:my_models/customer.dart';\nimport 'package:my_models/address.dart';\n      \n      class Order {\n  String? id;\n  Status? status;\n  Priority? priority;\n  List<LineItem>? items;\n  Customer? customer;\n  Address? shippingAddress;\n  Object? billingAddress;\n  List<Object>? tags;\n  List<Object>? coordinates;\n  Map<String, String>? metadata;\n  String? notes;\n  String? kind;\n  double? version;\n  bool? paid;\n  String? reservedClass;\n  String? location;\n  String? name;\n  String? number_1stMinusChoice;\n  Object? anything;\n  Map<String, Object>? additionalProperties;\n\n  Order();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "\n      \n      enum Status {\n  \"new\", \"in progress\", \"shipped\", \"delivered+returned\", \"\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "\n      \n      enum Priority {\n  1, 2, 3\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LineItem",
+      "result": "import 'package:my_models/discount.dart';\n      \n      class LineItem {\n  String? sku;\n  int? quantity;\n  double? price;\n  Object? discount;\n\n  LineItem();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Discount",
+      "result": "import 'package:my_models/discount_kind.dart';\n      \n      class Discount {\n  String? code;\n  DiscountKind? kind;\n\n  Discount();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "\n      \n      enum DiscountKind {\n  \"percent\", \"fixed\", 3, \"true\", \"{\\\"custom\\\":\\\"x\\\"}\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Customer",
+      "result": "import 'package:my_models/address.dart';\nimport 'package:my_models/order.dart';\n      \n      class Customer {\n  String? email;\n  Address? address;\n  List<Order>? previousOrders;\n  Map<String, Object>? additionalProperties;\n\n  Customer();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "import 'package:my_models/country.dart';\n      \n      class Address {\n  String? street;\n  String? city;\n  String? zip;\n  Country? country;\n  Map<String, Object>? additionalProperties;\n\n  Address();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Country",
+      "result": "\n      \n      enum Country {\n  \"ES\", \"US\", \"DE\"\n}",
+      "dependencies": []
+    }
+  ]
+}

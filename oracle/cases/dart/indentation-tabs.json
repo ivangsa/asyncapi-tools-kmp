@@ -1,0 +1,7 @@
+{
+  "description": "Dart: tab indentation",
+  "generator": "dart",
+  "generatorOptions": { "indentation": { "type": "tabs", "size": 1 } },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

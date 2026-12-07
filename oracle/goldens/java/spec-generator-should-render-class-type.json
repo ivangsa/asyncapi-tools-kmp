@@ -1,0 +1,28 @@
+{
+  "case": "java/spec-generator-should-render-class-type.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "public class Address {\n  private String streetName;\n  private String city;\n  private String state;\n  private double houseNumber;\n  private Boolean marriage;\n  private Object members;\n  private Object[] arrayType;\n  private Map<String, Object> additionalProperties;\n\n  public String getStreetName() { return this.streetName; }\n  public void setStreetName(String streetName) { this.streetName = streetName; }\n\n  public String getCity() { return this.city; }\n  public void setCity(String city) { this.city = city; }\n\n  public String getState() { return this.state; }\n  public void setState(String state) { this.state = state; }\n\n  public double getHouseNumber() { return this.houseNumber; }\n  public void setHouseNumber(double houseNumber) { this.houseNumber = houseNumber; }\n\n  public Boolean getMarriage() { return this.marriage; }\n  public void setMarriage(Boolean marriage) { this.marriage = marriage; }\n\n  public Object getMembers() { return this.members; }\n  public void setMembers(Object members) { this.members = members; }\n\n  public Object[] getArrayType() { return this.arrayType; }\n  public void setArrayType(Object[] arrayType) { this.arrayType = arrayType; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "case": "java/spec-generator-should-render-enum-type-string-type.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "States",
+      "result": "public enum States {\n  TEXAS((String)\"Texas\"), ALABAMA((String)\"Alabama\"), CALIFORNIA((String)\"California\"), NEW_YORK((String)\"New York\");\n\n  private final String value;\n\n  States(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static States fromValue(String value) {\n    for (States e : States.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    }
+  ]
+}

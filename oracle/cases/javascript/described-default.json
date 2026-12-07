@@ -1,0 +1,7 @@
+{
+  "description": "JavaScript: described schema, defaults",
+  "generator": "javascript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/described.json"
+}

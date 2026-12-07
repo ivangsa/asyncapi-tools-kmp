@@ -1,0 +1,30 @@
+{
+  "description": "Upstream test/generators/java/presets/JacksonPreset.spec.ts \"JAVA_JACKSON_PRESET should not render anything when isExtended is true\"",
+  "generator": "java",
+  "generatorOptions": {
+    "processorOptions": {
+      "interpreter": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    }
+  ],
+  "input": {
+    "$id": "extendDoc",
+    "allOf": [
+      {
+        "$id": "extend",
+        "type": "object",
+        "properties": {
+          "extendProp": {
+            "type": "string"
+          }
+        }
+      }
+    ]
+  }
+}

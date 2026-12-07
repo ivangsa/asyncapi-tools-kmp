@@ -1,0 +1,27 @@
+{
+  "description": "Java: constraints preset on draft-04 Boolean exclusiveMinimum/exclusiveMaximum (Q72)",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_CONSTRAINTS_PRESET"
+    }
+  ],
+  "input": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "id": "Range",
+    "type": "object",
+    "properties": {
+      "low": {
+        "type": "integer",
+        "minimum": 5,
+        "exclusiveMinimum": true
+      },
+      "high": {
+        "type": "number",
+        "maximum": 9.5,
+        "exclusiveMaximum": true
+      }
+    }
+  }
+}

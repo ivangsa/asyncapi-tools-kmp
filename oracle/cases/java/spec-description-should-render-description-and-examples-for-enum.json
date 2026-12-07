@@ -1,0 +1,22 @@
+{
+  "description": "Upstream test/generators/java/presets/DescriptionPreset.spec.ts \"JAVA_DESCRIPTION_PRESET should render description and examples for enum\"",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_DESCRIPTION_PRESET"
+    }
+  ],
+  "input": {
+    "$id": "Enum",
+    "type": "string",
+    "description": "Description for enum",
+    "examples": [
+      "value"
+    ],
+    "enum": [
+      "on",
+      "off"
+    ]
+  }
+}

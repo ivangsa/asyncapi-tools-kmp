@@ -1,0 +1,26 @@
+{
+  "description": "Java: pets schema with allowInheritance and all presets",
+  "generator": "java",
+  "generatorOptions": {
+    "processorOptions": {
+      "jsonSchema": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET"
+    },
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    },
+    {
+      "name": "JAVA_DESCRIPTION_PRESET"
+    },
+    {
+      "name": "JAVA_CONSTRAINTS_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

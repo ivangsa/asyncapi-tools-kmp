@@ -1,0 +1,15 @@
+{
+  "case": "java/spec-constraints-jakarta-when-configured.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Clazz",
+      "result": "public class Clazz {\n  @NotNull\n  @Min(0)\n  private double minNumberProp;\n  @NotNull\n  @Max(99)\n  private double maxNumberProp;\n  @Valid\n  @Size(min=2, max=3)\n  private Object[] arrayProp;\n  @Pattern(regexp=\"^\\\\w+(\\\"\\\\.\\\\w+)*$\")\n  @Size(min=3)\n  private String stringProp;\n  private Map<String, Object> additionalProperties;\n\n  public double getMinNumberProp() { return this.minNumberProp; }\n  public void setMinNumberProp(double minNumberProp) { this.minNumberProp = minNumberProp; }\n\n  public double getMaxNumberProp() { return this.maxNumberProp; }\n  public void setMaxNumberProp(double maxNumberProp) { this.maxNumberProp = maxNumberProp; }\n\n  public Object[] getArrayProp() { return this.arrayProp; }\n  public void setArrayProp(Object[] arrayProp) { this.arrayProp = arrayProp; }\n\n  public String getStringProp() { return this.stringProp; }\n  public void setStringProp(String stringProp) { this.stringProp = stringProp; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import jakarta.validation.constraints.*;",
+        "import jakarta.validation.Valid;"
+      ]
+    }
+  ]
+}

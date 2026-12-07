@@ -1,0 +1,7 @@
+{
+  "description": "Dart: types schema (formats, enums of every value kind, tuples, dictionaries, refs, reserved/special names), defaults",
+  "generator": "dart",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/dart-types.json"
+}

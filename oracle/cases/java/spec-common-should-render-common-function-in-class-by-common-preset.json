@@ -1,0 +1,37 @@
+{
+  "description": "Upstream test/generators/java/presets/CommonPreset.spec.ts \"JAVA_COMMON_PRESET should render common function in class by common preset\"",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET"
+    }
+  ],
+  "input": {
+    "$id": "Clazz",
+    "type": "object",
+    "required": [
+      "requiredProp"
+    ],
+    "properties": {
+      "requiredProp": {
+        "type": "boolean"
+      },
+      "stringProp": {
+        "type": "string"
+      },
+      "numberProp": {
+        "type": "number"
+      },
+      "booleanProp": {
+        "type": "boolean"
+      },
+      "arrayProp": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

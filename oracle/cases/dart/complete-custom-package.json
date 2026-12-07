@@ -1,0 +1,8 @@
+{
+  "description": "Dart: complete models, custom package",
+  "generator": "dart",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json",
+  "completeModels": { "packageName": "my_models" }
+}

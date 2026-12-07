@@ -1,0 +1,62 @@
+package com.asyncapi.kmp.modelina.generators.java
+
+import com.asyncapi.kmp.modelina.constrain.checkForReservedKeyword
+
+// Upstream: src/generators/java/Constants.ts
+
+internal val RESERVED_JAVA_KEYWORDS: List<String> = listOf(
+    "abstract",
+    "continue",
+    "for",
+    "new",
+    "switch",
+    "assert",
+    "default",
+    "goto",
+    "package",
+    "synchronized",
+    "boolean",
+    "do",
+    "if",
+    "private",
+    "this",
+    "break",
+    "double",
+    "implements",
+    "protected",
+    "throw",
+    "byte",
+    "else",
+    "import",
+    "public",
+    "throws",
+    "case",
+    "enum",
+    "instanceof",
+    "return",
+    "transient",
+    "catch",
+    "extends",
+    "int",
+    "short",
+    "try",
+    "char",
+    "final",
+    "interface",
+    "static",
+    "void",
+    "class",
+    "finally",
+    "long",
+    "strictfp",
+    "volatile",
+    "const",
+    "float",
+    "native",
+    "super",
+    "while",
+    "record",
+)
+
+internal fun isReservedJavaKeyword(word: String, forceLowerCase: Boolean = true): Boolean =
+    checkForReservedKeyword(word, RESERVED_JAVA_KEYWORDS, forceLowerCase)

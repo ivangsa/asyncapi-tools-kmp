@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "Event",
+  "type": "object",
+  "required": ["id", "kind"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "kind": { "$ref": "#/definitions/Kind" },
+    "priority": { "$ref": "#/definitions/Priority" },
+    "flags": { "title": "Flags", "enum": [true, "maybe", 2.5, null, { "a": "b" }, ["x"]] },
+    "day": { "type": "string", "format": "date" },
+    "at": { "type": "string", "format": "time" },
+    "created": { "type": "string", "format": "date-time" },
+    "createdAlt": { "type": "string", "format": "dateTime" },
+    "secret": { "type": "string", "format": "password" },
+    "blob": { "type": "string", "format": "binary" },
+    "raw": { "type": "string", "format": "byte" },
+    "count": { "type": "integer", "format": "int64" },
+    "ratio": { "type": "number", "format": "float" },
+    "active": { "type": "boolean" },
+    "label": { "type": "string", "const": "event" },
+    "anything": {},
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "matrix": { "type": "array", "items": { "type": "array", "items": { "type": "number" } } },
+    "pair": { "type": "array", "items": [{ "type": "string" }, { "type": "integer" }], "additionalItems": false },
+    "attributes": { "type": "object", "additionalProperties": { "type": "integer" } },
+    "either": { "oneOf": [{ "type": "string" }, { "$ref": "#/definitions/Location" }] },
+    "location": { "$ref": "#/definitions/Location" },
+    "history": { "type": "array", "items": { "$ref": "#/definitions/Location" } },
+    "parent": { "$ref": "#" },
+    "class": { "type": "string" },
+    "return": { "type": "integer" },
+    "first-name": { "type": "string" },
+    "1st choice": { "type": "string" },
+    "$ref_like": { "type": "string" },
+    "snake_case_prop": { "type": "string" }
+  },
+  "additionalProperties": { "type": "string" },
+  "definitions": {
+    "Kind": { "title": "Kind", "type": "string", "enum": ["created", "deleted", "in progress", "1st", "return", "%"] },
+    "Priority": { "title": "Priority", "type": "integer", "enum": [1, 2, 3] },
+    "Location": {
+      "title": "Location",
+      "type": "object",
+      "properties": {
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "address line": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

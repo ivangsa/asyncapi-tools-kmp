@@ -1,0 +1,88 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator render optionals correctly when enabled should render optional if no default\"; AsyncAPI 2.5.0 input converted to 3.0.0 with @asyncapi/converter 2.0.2 (D3)",
+  "generator": "java",
+  "generatorOptions": {
+    "collectionType": "List",
+    "processorOptions": {
+      "jsonSchema": {
+        "allowInheritance": true
+      }
+    },
+    "useOptionalForNullableProperties": true
+  },
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET"
+    },
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    },
+    {
+      "name": "JAVA_DESCRIPTION_PRESET"
+    },
+    {
+      "name": "JAVA_CONSTRAINTS_PRESET"
+    }
+  ],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": {
+      "title": "CloudEvent example",
+      "version": "1.0.0"
+    },
+    "channels": {
+      "animal": {
+        "address": "animal",
+        "messages": {
+          "publish.message": {
+            "$ref": "#/components/messages/Pet"
+          }
+        }
+      }
+    },
+    "operations": {
+      "animal.publish": {
+        "action": "receive",
+        "channel": {
+          "$ref": "#/channels/animal"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/animal/messages/publish.message"
+          }
+        ]
+      }
+    },
+    "components": {
+      "messages": {
+        "Pet": {
+          "payload": {
+            "$ref": "#/components/schemas/Pet"
+          }
+        }
+      },
+      "schemas": {
+        "Pet": {
+          "title": "Pet",
+          "type": "object",
+          "discriminator": "@petType",
+          "properties": {
+            "@petType": {
+              "type": "string"
+            },
+            "color": {
+              "type": "string"
+            },
+            "gender": {
+              "type": "string",
+              "default": "male"
+            }
+          },
+          "required": [
+            "@petType"
+          ]
+        }
+      }
+    }
+  }
+}

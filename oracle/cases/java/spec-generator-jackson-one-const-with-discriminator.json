@@ -1,0 +1,96 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator oneOf/discriminator with jackson preset handle one const with discriminator\"; AsyncAPI 2.6.0 input converted to 3.0.0 with @asyncapi/converter 2.0.2 (D3)",
+  "generator": "java",
+  "generatorOptions": {
+    "collectionType": "List"
+  },
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET"
+    },
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    },
+    {
+      "name": "JAVA_DESCRIPTION_PRESET"
+    },
+    {
+      "name": "JAVA_CONSTRAINTS_PRESET"
+    }
+  ],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": {
+      "title": "CloudEvent2 example",
+      "version": "1.0.0"
+    },
+    "channels": {
+      "pet": {
+        "address": "pet",
+        "messages": {
+          "publish.message": {
+            "$ref": "#/components/messages/Dog"
+          }
+        }
+      }
+    },
+    "operations": {
+      "pet.publish": {
+        "action": "receive",
+        "channel": {
+          "$ref": "#/channels/pet"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/pet/messages/publish.message"
+          }
+        ]
+      }
+    },
+    "components": {
+      "messages": {
+        "Dog": {
+          "payload": {
+            "title": "Dog",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CloudEvent"
+              },
+              {
+                "$ref": "#/components/schemas/Dog"
+              }
+            ]
+          }
+        }
+      },
+      "schemas": {
+        "CloudEvent": {
+          "title": "CloudEvent",
+          "type": "object",
+          "discriminator": "type",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "type": {
+              "title": "CloudEventType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "type"
+          ]
+        },
+        "Dog": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "Dog"
+            }
+          }
+        }
+      }
+    }
+  }
+}

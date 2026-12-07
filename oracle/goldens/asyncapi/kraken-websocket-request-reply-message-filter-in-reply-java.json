@@ -1,6 +1,6 @@
 {
   "case": "asyncapi/kraken-websocket-request-reply-message-filter-in-reply-java.json",
-  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q70+Q71+Q72+Q8",
   "models": [
     {
       "modelName": "SubscriptionStatus",
@@ -99,7 +99,7 @@
     },
     {
       "modelName": "AnonymousSchema_13",
-      "result": "public class AnonymousSchema_13 {\n  private Depth depth = Depth.NUMBER_10;\n  private Interval interval = Interval.NUMBER_1;\n  private Name name;\n  private Boolean ratecounter;\n  private Boolean snapshot = true;\n  private String token;\n  private Map<String, Object> additionalProperties;\n\n  public Depth getDepth() { return this.depth; }\n  public void setDepth(Depth depth) { this.depth = depth; }\n\n  public Interval getInterval() { return this.interval; }\n  public void setInterval(Interval interval) { this.interval = interval; }\n\n  public Name getName() { return this.name; }\n  public void setName(Name name) { this.name = name; }\n\n  public Boolean getRatecounter() { return this.ratecounter; }\n  public void setRatecounter(Boolean ratecounter) { this.ratecounter = ratecounter; }\n\n  public Boolean getSnapshot() { return this.snapshot; }\n  public void setSnapshot(Boolean snapshot) { this.snapshot = snapshot; }\n\n  public String getToken() { return this.token; }\n  public void setToken(String token) { this.token = token; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "result": "public class AnonymousSchema_13 {\n  private Depth depth = Depth.NUMBER_10;\n  private Interval interval = Interval.NUMBER_1;\n  private Name name;\n  private Boolean ratecounter = false;\n  private Boolean snapshot = true;\n  private String token;\n  private Map<String, Object> additionalProperties;\n\n  public Depth getDepth() { return this.depth; }\n  public void setDepth(Depth depth) { this.depth = depth; }\n\n  public Interval getInterval() { return this.interval; }\n  public void setInterval(Interval interval) { this.interval = interval; }\n\n  public Name getName() { return this.name; }\n  public void setName(Name name) { this.name = name; }\n\n  public Boolean getRatecounter() { return this.ratecounter; }\n  public void setRatecounter(Boolean ratecounter) { this.ratecounter = ratecounter; }\n\n  public Boolean getSnapshot() { return this.snapshot; }\n  public void setSnapshot(Boolean snapshot) { this.snapshot = snapshot; }\n\n  public String getToken() { return this.token; }\n  public void setToken(String token) { this.token = token; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
       "dependencies": [
         "import java.util.Map;"
       ]

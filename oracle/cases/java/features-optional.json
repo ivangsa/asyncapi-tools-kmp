@@ -1,0 +1,9 @@
+{
+  "description": "Java: useOptionalForNullableProperties",
+  "generator": "java",
+  "generatorOptions": {
+    "useOptionalForNullableProperties": true
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/java-features.json"
+}

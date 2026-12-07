@@ -1,0 +1,14 @@
+{
+  "case": "java/spec-generator-should-render-optional-for-non-required-field.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "OtherClass",
+      "result": "public class OtherClass {\n  private String color;\n  private String[] tools;\n\n  public Optional<String> getColor() { return ofNullable(this.color); }\n  public void setColor(String color) { this.color = color; }\n\n  public Optional<String[]> getTools() { return ofNullable(this.tools); }\n  public void setTools(String[] tools) { this.tools = tools; }\n}",
+      "dependencies": [
+        "import java.util.Optional;",
+        "import static java.util.Optional.ofNullable;"
+      ]
+    }
+  ]
+}

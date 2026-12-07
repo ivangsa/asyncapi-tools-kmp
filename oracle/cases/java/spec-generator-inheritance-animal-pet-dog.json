@@ -1,0 +1,124 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator allowInheritance should create interface for Animal, Pet and Dog\"; AsyncAPI 2.5.0 input converted to 3.0.0 with @asyncapi/converter 2.0.2 (D3)",
+  "generator": "java",
+  "generatorOptions": {
+    "collectionType": "List",
+    "processorOptions": {
+      "interpreter": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET"
+    },
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    },
+    {
+      "name": "JAVA_DESCRIPTION_PRESET"
+    },
+    {
+      "name": "JAVA_CONSTRAINTS_PRESET"
+    }
+  ],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": {
+      "title": "CloudEvent example",
+      "version": "1.0.0"
+    },
+    "channels": {
+      "animal": {
+        "address": "animal",
+        "messages": {
+          "publish.message.0": {
+            "$ref": "#/components/messages/Boxer"
+          },
+          "publish.message.1": {
+            "$ref": "#/components/messages/Cat"
+          }
+        }
+      }
+    },
+    "operations": {
+      "animal.publish": {
+        "action": "receive",
+        "channel": {
+          "$ref": "#/channels/animal"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/animal/messages/publish.message.0"
+          },
+          {
+            "$ref": "#/channels/animal/messages/publish.message.1"
+          }
+        ]
+      }
+    },
+    "components": {
+      "messages": {
+        "Boxer": {
+          "payload": {
+            "$ref": "#/components/schemas/Boxer"
+          }
+        },
+        "Cat": {
+          "payload": {
+            "$ref": "#/components/schemas/Cat"
+          }
+        }
+      },
+      "schemas": {
+        "Pet": {
+          "title": "Pet",
+          "type": "object",
+          "discriminator": "petType",
+          "properties": {
+            "petType": {
+              "type": "string"
+            },
+            "color": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "petType"
+          ]
+        },
+        "Cat": {
+          "title": "Cat",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Pet"
+            }
+          ]
+        },
+        "Dog": {
+          "title": "Dog",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Pet"
+            }
+          ]
+        },
+        "Boxer": {
+          "title": "Boxer",
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Dog"
+            }
+          ],
+          "properties": {
+            "breed": {
+              "const": "Boxer"
+            }
+          }
+        }
+      }
+    }
+  }
+}

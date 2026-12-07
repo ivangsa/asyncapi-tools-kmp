@@ -1,0 +1,7 @@
+{
+  "description": "JavaScript: JS-oriented types, defaults",
+  "generator": "javascript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/javascript-types.json"
+}

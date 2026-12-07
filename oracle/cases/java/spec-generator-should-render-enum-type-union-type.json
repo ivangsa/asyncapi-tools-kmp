@@ -1,0 +1,25 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator should render `enum` type (union type)\"",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "$id": "Union",
+    "type": [
+      "string",
+      "integer",
+      "boolean"
+    ],
+    "enum": [
+      "Texas",
+      "Alabama",
+      0,
+      1,
+      "1",
+      true,
+      {
+        "test": "test"
+      }
+    ]
+  }
+}

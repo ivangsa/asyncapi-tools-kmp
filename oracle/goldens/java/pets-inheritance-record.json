@@ -1,0 +1,83 @@
+{
+  "case": "java/pets-inheritance-record.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Pet",
+      "result": "@JsonTypeInfo(use=JsonTypeInfo.Id.DEDUCTION)\n@JsonSubTypes({\n  @JsonSubTypes.Type(value = Cat.class, name = \"Cat\"),\n  @JsonSubTypes.Type(value = Dog.class, name = \"Dog\")\n})\n/**\n * Pet represents a union of types: Cat, Dog\n */\npublic interface Pet {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Featured",
+      "result": "@JsonTypeInfo(use=JsonTypeInfo.Id.DEDUCTION)\n@JsonSubTypes({\n  @JsonSubTypes.Type(value = Cat.class, name = \"Cat\"),\n  @JsonSubTypes.Type(value = Dog.class, name = \"Dog\")\n})\n/**\n * Featured represents a union of types: Cat, Dog\n */\npublic interface Featured {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetStore",
+      "result": "public record PetStore(Pet[] pets, Featured featured, Person owner) {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Cat",
+      "result": "public record Cat(String name, Integer age, String kind, boolean indoor, Integer lives, Map<String, Object> additionalProperties) implements Pet, Featured {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Animal",
+      "result": "public record Animal(String name, Integer age, String kind, Map<String, Object> additionalProperties) {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "CatAllOf_1",
+      "result": "public record CatAllOf_1(String kind, boolean indoor, Integer lives, Map<String, Object> additionalProperties) {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Dog",
+      "result": "public record Dog(String name, Integer age, String kind, Breed breed, Dog[] friends, Map<String, Object> additionalProperties) implements Pet, Featured {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Breed",
+      "result": "public enum Breed {\n  LABRADOR((String)\"labrador\"), BEAGLE((String)\"beagle\"), PUG((String)\"pug\");\n\n  private final String value;\n\n  Breed(String value) {\n    this.value = value;\n  }\n\n  @JsonValue\n  public String getValue() {\n    return value;\n  }\n\n  @JsonCreator\n  public static Breed fromValue(String value) {\n    for (Breed e : Breed.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": [
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "DogAllOf_1",
+      "result": "public record DogAllOf_1(String kind, Breed breed, Dog[] friends, Map<String, Object> additionalProperties) {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Person",
+      "result": "public record Person(String firstName, Map<String, Pet> pets, Map<String, Object> scores, Map<String, Object> additionalProperties) {\n  \n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

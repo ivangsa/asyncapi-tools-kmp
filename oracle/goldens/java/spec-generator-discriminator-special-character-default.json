@@ -1,0 +1,34 @@
+{
+  "case": "java/spec-generator-discriminator-special-character-default.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Pet",
+      "result": "/**\n * Pet represents a union of types: Fish, Bird\n */\npublic interface Pet {\n  String getAtType();\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Owner",
+      "result": "public class Owner {\n  private Pet[] pets;\n  private Map<String, Object> additionalProperties;\n\n  public Pet[] getPets() { return this.pets; }\n  public void setPets(Pet[] pets) { this.pets = pets; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Fish",
+      "result": "public class Fish implements Pet {\n  private final String atType = \"Fish\";\n  private Map<String, Object> additionalProperties;\n\n  public String getAtType() { return this.atType; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Bird",
+      "result": "public class Bird implements Pet {\n  private final String atType = \"Bird\";\n  private Map<String, Object> additionalProperties;\n\n  public String getAtType() { return this.atType; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

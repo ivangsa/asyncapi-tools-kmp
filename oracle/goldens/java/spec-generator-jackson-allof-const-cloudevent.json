@@ -1,0 +1,43 @@
+{
+  "case": "java/spec-generator-jackson-allof-const-cloudevent.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Pet",
+      "result": "@JsonTypeInfo(use=JsonTypeInfo.Id.NAME, include=JsonTypeInfo.As.EXISTING_PROPERTY, property=\"type\", visible=true)\n@JsonSubTypes({\n  @JsonSubTypes.Type(value = Dog.class, name = \"Dog\"),\n  @JsonSubTypes.Type(value = Cat.class, name = \"Cat\")\n})\n/**\n * Pet represents a union of types: Dog, Cat\n */\npublic interface Pet {\n  CloudEventType getType();\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Dog",
+      "result": "public class Dog implements Pet {\n  @NotNull\n  @JsonProperty(\"id\")\n  private String id;\n  @NotNull\n  @JsonProperty(\"source\")\n  private String source;\n  @NotNull\n  @JsonProperty(\"specversion\")\n  private final String specversion = \"1.0\";\n  @Valid\n  @NotNull\n  @JsonProperty(\"type\")\n  private final CloudEventType type = CloudEventType.DOG;\n  @JsonProperty(\"dataschema\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String dataschema;\n  @JsonProperty(\"time\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private java.time.OffsetDateTime time;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public String getSource() { return this.source; }\n  public void setSource(String source) { this.source = source; }\n\n  public String getSpecversion() { return this.specversion; }\n\n  public CloudEventType getType() { return this.type; }\n\n  public String getDataschema() { return this.dataschema; }\n  public void setDataschema(String dataschema) { this.dataschema = dataschema; }\n\n  public java.time.OffsetDateTime getTime() { return this.time; }\n  public void setTime(java.time.OffsetDateTime time) { this.time = time; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Dog self = (Dog) o;\n      return \n        Objects.equals(this.id, self.id) &&\n        Objects.equals(this.source, self.source) &&\n        Objects.equals(this.specversion, self.specversion) &&\n        Objects.equals(this.type, self.type) &&\n        Objects.equals(this.dataschema, self.dataschema) &&\n        Objects.equals(this.time, self.time) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)id, (Object)source, (Object)specversion, (Object)type, (Object)dataschema, (Object)time, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Dog {\\n\" +   \n      \"    id: \" + toIndentedString(id) + \"\\n\" +\n      \"    source: \" + toIndentedString(source) + \"\\n\" +\n      \"    specversion: \" + toIndentedString(specversion) + \"\\n\" +\n      \"    type: \" + toIndentedString(type) + \"\\n\" +\n      \"    dataschema: \" + toIndentedString(dataschema) + \"\\n\" +\n      \"    time: \" + toIndentedString(time) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    },
+    {
+      "modelName": "CloudEventType",
+      "result": "public enum CloudEventType {\n  DOG((String)\"Dog\"), CAT((String)\"Cat\");\n\n  private final String value;\n\n  CloudEventType(String value) {\n    this.value = value;\n  }\n\n  @JsonValue\n  public String getValue() {\n    return value;\n  }\n\n  @JsonCreator\n  public static CloudEventType fromValue(String value) {\n    for (CloudEventType e : CloudEventType.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": [
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Cat",
+      "result": "public class Cat implements Pet {\n  @NotNull\n  @JsonProperty(\"id\")\n  private String id;\n  @NotNull\n  @JsonProperty(\"source\")\n  private String source;\n  @NotNull\n  @JsonProperty(\"specversion\")\n  private final String specversion = \"1.0\";\n  @Valid\n  @NotNull\n  @JsonProperty(\"type\")\n  private final CloudEventType type = CloudEventType.CAT;\n  @JsonProperty(\"dataschema\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String dataschema;\n  @JsonProperty(\"time\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private java.time.OffsetDateTime time;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getId() { return this.id; }\n  public void setId(String id) { this.id = id; }\n\n  public String getSource() { return this.source; }\n  public void setSource(String source) { this.source = source; }\n\n  public String getSpecversion() { return this.specversion; }\n\n  public CloudEventType getType() { return this.type; }\n\n  public String getDataschema() { return this.dataschema; }\n  public void setDataschema(String dataschema) { this.dataschema = dataschema; }\n\n  public java.time.OffsetDateTime getTime() { return this.time; }\n  public void setTime(java.time.OffsetDateTime time) { this.time = time; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Cat self = (Cat) o;\n      return \n        Objects.equals(this.id, self.id) &&\n        Objects.equals(this.source, self.source) &&\n        Objects.equals(this.specversion, self.specversion) &&\n        Objects.equals(this.type, self.type) &&\n        Objects.equals(this.dataschema, self.dataschema) &&\n        Objects.equals(this.time, self.time) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)id, (Object)source, (Object)specversion, (Object)type, (Object)dataschema, (Object)time, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Cat {\\n\" +   \n      \"    id: \" + toIndentedString(id) + \"\\n\" +\n      \"    source: \" + toIndentedString(source) + \"\\n\" +\n      \"    specversion: \" + toIndentedString(specversion) + \"\\n\" +\n      \"    type: \" + toIndentedString(type) + \"\\n\" +\n      \"    dataschema: \" + toIndentedString(dataschema) + \"\\n\" +\n      \"    time: \" + toIndentedString(time) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    }
+  ]
+}

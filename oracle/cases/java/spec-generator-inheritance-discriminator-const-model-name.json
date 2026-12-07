@@ -1,0 +1,142 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator allowInheritance with automatically determine of discriminator const should fill in petType with class name\"; AsyncAPI 2.5.0 input converted to 3.0.0 with @asyncapi/converter 2.0.2 (D3)",
+  "generator": "java",
+  "generatorOptions": {
+    "collectionType": "List",
+    "useModelNameAsConstForDiscriminatorProperty": true,
+    "processorOptions": {
+      "jsonSchema": {
+        "allowInheritance": true,
+        "disableCache": false
+      }
+    }
+  },
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET"
+    },
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    },
+    {
+      "name": "JAVA_DESCRIPTION_PRESET"
+    },
+    {
+      "name": "JAVA_CONSTRAINTS_PRESET"
+    }
+  ],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": {
+      "title": "CloudEvent example",
+      "version": "1.0.0"
+    },
+    "channels": {
+      "owner": {
+        "address": "owner",
+        "messages": {
+          "publish.message": {
+            "$ref": "#/components/messages/Owner"
+          }
+        }
+      }
+    },
+    "operations": {
+      "owner.publish": {
+        "action": "receive",
+        "channel": {
+          "$ref": "#/channels/owner"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/owner/messages/publish.message"
+          }
+        ]
+      }
+    },
+    "components": {
+      "messages": {
+        "Owner": {
+          "payload": {
+            "$ref": "#/components/schemas/Owner"
+          }
+        }
+      },
+      "schemas": {
+        "Owner": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "pets": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Pet"
+              }
+            }
+          }
+        },
+        "Pet": {
+          "title": "Pet",
+          "type": "object",
+          "discriminator": "petType",
+          "properties": {
+            "petType": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "petType"
+          ],
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/Fish"
+            },
+            {
+              "$ref": "#/components/schemas/Bird"
+            },
+            {
+              "$ref": "#/components/schemas/FlyingFish"
+            }
+          ]
+        },
+        "Bird": {
+          "title": "Bird",
+          "properties": {
+            "breed": {
+              "type": "string"
+            }
+          },
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Pet"
+            }
+          ]
+        },
+        "Fish": {
+          "title": "Fish",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Pet"
+            }
+          ]
+        },
+        "FlyingFish": {
+          "title": "FlyingFish",
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Fish"
+            }
+          ],
+          "properties": {
+            "breed": {
+              "const": "FlyingNemo"
+            }
+          }
+        }
+      }
+    }
+  }
+}

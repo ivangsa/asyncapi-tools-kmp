@@ -30,6 +30,8 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - 2026-12-06/07: third 5-hour limit hit; resumed.
 
 ## For the final report
+- Core: port's $ref dereference drops sibling keywords (e.g. `default` next to `$ref`), upstream keeps them (= OQ2, json-schema-ref-parser-kmp). Worked around in java inputs; needs library option.
+- Goldens have stale oracle stamps per group (content OK); regenerate all at the end with one oracle build.
 - Core bug candidate (all generators): properties `type` + `reserved_type` both constrain to `reservedType`, one property is lost (noDuplicateProperties gap). Found in Scala port; not yet a quirk row.
 - Scala: enum value "Value" generates invalid Scala (`val Value: X.Value = Value("Value")`), kept in golden `scala/types-default`.
 - Rust Q113 kept (enum key step order: self/Self → ReservedSelf, `_` → empty key) — same order in all generators.
@@ -44,3 +46,5 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - OQ10 (jsTrim) open; OQ1–3, OQ5–7 open (non-blocking).
 - Q3 fix changes JS MarshallingPreset / C# Newtonsoft snapshots (fixed expectation when ported).
 - 18 interpreter discriminator/nullable/const specs deferred to M3.001–003.
+- Java done (M4.006–012): 110/110 java goldens (72 java incl. 54 spec-* converted to 3.0, 15 examples, 23 asyncapi). Q70–Q73 fixed. **Phase 4 complete.** Rust (43), Scala (41), Python (47), Go (43) done earlier.
+- Dart done (M5.003–005). Upstream renders Dart enum items as values (`enum States { "Texas" }`), which is invalid Dart. Kept for parity; a fix needs a new output design (owner decision).

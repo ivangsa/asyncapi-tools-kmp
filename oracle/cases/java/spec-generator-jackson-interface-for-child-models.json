@@ -1,0 +1,84 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator oneOf/discriminator with jackson preset should create an interface for child models\"; AsyncAPI 2.6.0 input converted to 3.0.0 with @asyncapi/converter 2.0.2 (D3)",
+  "generator": "java",
+  "generatorOptions": {
+    "collectionType": "List"
+  },
+  "presets": [
+    {
+      "name": "JAVA_COMMON_PRESET"
+    },
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    },
+    {
+      "name": "JAVA_DESCRIPTION_PRESET"
+    },
+    {
+      "name": "JAVA_CONSTRAINTS_PRESET"
+    }
+  ],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": {
+      "title": "Vehicle example",
+      "version": "1.0.0"
+    },
+    "channels": {},
+    "components": {
+      "messages": {
+        "Vehicle": {
+          "payload": {
+            "title": "Cargo",
+            "type": "object",
+            "properties": {
+              "vehicle": {
+                "$ref": "#/components/schemas/Vehicle"
+              }
+            }
+          }
+        }
+      },
+      "schemas": {
+        "Vehicle": {
+          "title": "Vehicle",
+          "type": "object",
+          "discriminator": "vehicleType",
+          "properties": {
+            "vehicleType": {
+              "title": "VehicleType",
+              "type": "string"
+            }
+          },
+          "required": [
+            "vehicleType"
+          ],
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/Car"
+            },
+            {
+              "$ref": "#/components/schemas/Truck"
+            }
+          ]
+        },
+        "Car": {
+          "type": "object",
+          "properties": {
+            "vehicleType": {
+              "const": "Car"
+            }
+          }
+        },
+        "Truck": {
+          "type": "object",
+          "properties": {
+            "vehicleType": {
+              "const": "Truck"
+            }
+          }
+        }
+      }
+    }
+  }
+}

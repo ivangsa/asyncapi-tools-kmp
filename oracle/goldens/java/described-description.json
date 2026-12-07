@@ -1,0 +1,30 @@
+{
+  "case": "java/described-description.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Described",
+      "result": "/**\n *   Root model with padded description  \n * Examples: {\"a\":1}, [1,2], null, text, 3.5\n */\npublic class Described {\n  private Mode mode;\n  private Integer count;\n  private Double ratio;\n  private Boolean flag;\n  private String empty;\n  private String label;\n  private Child child;\n  private Object choice;\n  private String[] values;\n  private Map<String, String> meta;\n  private Map<String, Object> additionalProperties;\n\n  /**\n   * Operating mode\n   * Examples: on\n   */\n  public Mode getMode() { return this.mode; }\n  public void setMode(Mode mode) { this.mode = mode; }\n\n  public Integer getCount() { return this.count; }\n  public void setCount(Integer count) { this.count = count; }\n\n  public Double getRatio() { return this.ratio; }\n  public void setRatio(Double ratio) { this.ratio = ratio; }\n\n  public Boolean getFlag() { return this.flag; }\n  public void setFlag(Boolean flag) { this.flag = flag; }\n\n  public String getEmpty() { return this.empty; }\n  public void setEmpty(String empty) { this.empty = empty; }\n\n  /**\n   * Multi\n   * line\n   * description\n   */\n  public String getLabel() { return this.label; }\n  public void setLabel(String label) { this.label = label; }\n\n  /**\n   * A child\n   */\n  public Child getChild() { return this.child; }\n  public void setChild(Child child) { this.child = child; }\n\n  /**\n   * A union\n   */\n  public Object getChoice() { return this.choice; }\n  public void setChoice(Object choice) { this.choice = choice; }\n\n  /**\n   * Some values\n   * Examples: [\"a\",\"b\"]\n   */\n  public String[] getValues() { return this.values; }\n  public void setValues(String[] values) { this.values = values; }\n\n  /**\n   * Free metadata\n   */\n  public Map<String, String> getMeta() { return this.meta; }\n  public void setMeta(Map<String, String> meta) { this.meta = meta; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Mode",
+      "result": "/**\n * Operating mode\n * Examples: on\n */\npublic enum Mode {\n  ON((String)\"on\"), OFF((String)\"off\");\n\n  private final String value;\n\n  Mode(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static Mode fromValue(String value) {\n    for (Mode e : Mode.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Child",
+      "result": "/**\n * A child\n */\npublic class Child {\n  private String name;\n  private Map<String, Object> additionalProperties;\n\n  /**\n   * Child name\n   * Examples: Ann, Bob\n   */\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

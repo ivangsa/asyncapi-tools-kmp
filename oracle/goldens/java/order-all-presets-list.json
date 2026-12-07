@@ -1,0 +1,115 @@
+{
+  "case": "java/order-all-presets-list.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Order",
+      "result": "/**\n * A customer order.\n * Spans two lines.\n */\npublic class Order {\n  @NotNull\n  @JsonProperty(\"id\")\n  private UUID id;\n  @Valid\n  @NotNull\n  @JsonProperty(\"status\")\n  private Status status;\n  @Valid\n  @JsonProperty(\"priority\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Priority priority;\n  @Valid\n  @NotNull\n  @JsonProperty(\"items\")\n  private List<LineItem> items;\n  @Valid\n  @NotNull\n  @JsonProperty(\"customer\")\n  private Customer customer;\n  @Valid\n  @JsonProperty(\"shipping address\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Address shippingAddress;\n  @Valid\n  @JsonProperty(\"billingAddress\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Object billingAddress;\n  @Valid\n  @JsonProperty(\"tags\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private List<Object> tags;\n  @JsonProperty(\"coordinates\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private List<Object> coordinates;\n  @JsonProperty(\"metadata\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, String> metadata;\n  @JsonProperty(\"notes\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String notes;\n  @JsonProperty(\"kind\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private final String kind = \"order\";\n  @JsonProperty(\"version\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Double version = 1;\n  @JsonProperty(\"paid\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Boolean paid;\n  @JsonProperty(\"class\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String reservedClass;\n  @JsonProperty(\"location\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String location;\n  @JsonProperty(\"name\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String name;\n  @JsonProperty(\"1st-choice\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String number_1stMinusChoice;\n  @JsonProperty(\"anything\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Object anything;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  /**\n   * Order id\n   * Examples: 9f1c\n   */\n  public UUID getId() { return this.id; }\n  public void setId(UUID id) { this.id = id; }\n\n  /**\n   * Lifecycle status\n   */\n  public Status getStatus() { return this.status; }\n  public void setStatus(Status status) { this.status = status; }\n\n  public Priority getPriority() { return this.priority; }\n  public void setPriority(Priority priority) { this.priority = priority; }\n\n  /**\n   * Ordered items\n   */\n  public List<LineItem> getItems() { return this.items; }\n  public void setItems(List<LineItem> items) { this.items = items; }\n\n  public Customer getCustomer() { return this.customer; }\n  public void setCustomer(Customer customer) { this.customer = customer; }\n\n  /**\n   * Postal address\n   */\n  public Address getShippingAddress() { return this.shippingAddress; }\n  public void setShippingAddress(Address shippingAddress) { this.shippingAddress = shippingAddress; }\n\n  public Object getBillingAddress() { return this.billingAddress; }\n  public void setBillingAddress(Object billingAddress) { this.billingAddress = billingAddress; }\n\n  public List<Object> getTags() { return this.tags; }\n  public void setTags(List<Object> tags) { this.tags = tags; }\n\n  public List<Object> getCoordinates() { return this.coordinates; }\n  public void setCoordinates(List<Object> coordinates) { this.coordinates = coordinates; }\n\n  public Map<String, String> getMetadata() { return this.metadata; }\n  public void setMetadata(Map<String, String> metadata) { this.metadata = metadata; }\n\n  /**\n   * Examples: leave at door, ring twice\n   */\n  public String getNotes() { return this.notes; }\n  public void setNotes(String notes) { this.notes = notes; }\n\n  public String getKind() { return this.kind; }\n\n  public Double getVersion() { return this.version; }\n  public void setVersion(Double version) { this.version = version; }\n\n  public Boolean getPaid() { return this.paid; }\n  public void setPaid(Boolean paid) { this.paid = paid; }\n\n  public String getReservedClass() { return this.reservedClass; }\n  public void setReservedClass(String reservedClass) { this.reservedClass = reservedClass; }\n\n  public String getLocation() { return this.location; }\n  public void setLocation(String location) { this.location = location; }\n\n  public String getName() { return this.name; }\n  public void setName(String name) { this.name = name; }\n\n  public String getNumber_1stMinusChoice() { return this.number_1stMinusChoice; }\n  public void setNumber_1stMinusChoice(String number_1stMinusChoice) { this.number_1stMinusChoice = number_1stMinusChoice; }\n\n  public Object getAnything() { return this.anything; }\n  public void setAnything(Object anything) { this.anything = anything; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Order self = (Order) o;\n      return \n        Objects.equals(this.id, self.id) &&\n        Objects.equals(this.status, self.status) &&\n        Objects.equals(this.priority, self.priority) &&\n        Objects.equals(this.items, self.items) &&\n        Objects.equals(this.customer, self.customer) &&\n        Objects.equals(this.shippingAddress, self.shippingAddress) &&\n        Objects.equals(this.billingAddress, self.billingAddress) &&\n        Objects.equals(this.tags, self.tags) &&\n        Objects.equals(this.coordinates, self.coordinates) &&\n        Objects.equals(this.metadata, self.metadata) &&\n        Objects.equals(this.notes, self.notes) &&\n        Objects.equals(this.kind, self.kind) &&\n        Objects.equals(this.version, self.version) &&\n        Objects.equals(this.paid, self.paid) &&\n        Objects.equals(this.reservedClass, self.reservedClass) &&\n        Objects.equals(this.location, self.location) &&\n        Objects.equals(this.name, self.name) &&\n        Objects.equals(this.number_1stMinusChoice, self.number_1stMinusChoice) &&\n        Objects.equals(this.anything, self.anything) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)id, (Object)status, (Object)priority, (Object)items, (Object)customer, (Object)shippingAddress, (Object)billingAddress, (Object)tags, (Object)coordinates, (Object)metadata, (Object)notes, (Object)kind, (Object)version, (Object)paid, (Object)reservedClass, (Object)location, (Object)name, (Object)number_1stMinusChoice, (Object)anything, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Order {\\n\" +   \n      \"    id: \" + toIndentedString(id) + \"\\n\" +\n      \"    status: \" + toIndentedString(status) + \"\\n\" +\n      \"    priority: \" + toIndentedString(priority) + \"\\n\" +\n      \"    items: \" + toIndentedString(items) + \"\\n\" +\n      \"    customer: \" + toIndentedString(customer) + \"\\n\" +\n      \"    shippingAddress: \" + toIndentedString(shippingAddress) + \"\\n\" +\n      \"    billingAddress: \" + toIndentedString(billingAddress) + \"\\n\" +\n      \"    tags: \" + toIndentedString(tags) + \"\\n\" +\n      \"    coordinates: \" + toIndentedString(coordinates) + \"\\n\" +\n      \"    metadata: \" + toIndentedString(metadata) + \"\\n\" +\n      \"    notes: \" + toIndentedString(notes) + \"\\n\" +\n      \"    kind: \" + toIndentedString(kind) + \"\\n\" +\n      \"    version: \" + toIndentedString(version) + \"\\n\" +\n      \"    paid: \" + toIndentedString(paid) + \"\\n\" +\n      \"    reservedClass: \" + toIndentedString(reservedClass) + \"\\n\" +\n      \"    location: \" + toIndentedString(location) + \"\\n\" +\n      \"    name: \" + toIndentedString(name) + \"\\n\" +\n      \"    number_1stMinusChoice: \" + toIndentedString(number_1stMinusChoice) + \"\\n\" +\n      \"    anything: \" + toIndentedString(anything) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.List;",
+        "import java.util.Map;",
+        "import java.util.Objects;",
+        "import java.util.UUID;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    },
+    {
+      "modelName": "Status",
+      "result": "/**\n * Lifecycle status\n */\npublic enum Status {\n  RESERVED_NEW((String)\"new\"), IN_PROGRESS((String)\"in progress\"), SHIPPED((String)\"shipped\"), DELIVERED_PLUS_RETURNED((String)\"delivered+returned\"), EMPTY((String)\"\");\n\n  private final String value;\n\n  Status(String value) {\n    this.value = value;\n  }\n\n  @JsonValue\n  public String getValue() {\n    return value;\n  }\n\n  @JsonCreator\n  public static Status fromValue(String value) {\n    for (Status e : Status.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": [
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Priority",
+      "result": "public enum Priority {\n  NUMBER_1((int)1), NUMBER_2((int)2), NUMBER_3((int)3);\n\n  private final int value;\n\n  Priority(int value) {\n    this.value = value;\n  }\n\n  @JsonValue\n  public int getValue() {\n    return value;\n  }\n\n  @JsonCreator\n  public static Priority fromValue(int value) {\n    for (Priority e : Priority.values()) {\n      if (e.value == value) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": [
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "LineItem",
+      "result": "public class LineItem {\n  @NotNull\n  @JsonProperty(\"sku\")\n  private String sku;\n  @NotNull\n  @Min(1)\n  @JsonProperty(\"quantity\")\n  private int quantity;\n  @JsonProperty(\"price\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Double price;\n  @Valid\n  @JsonProperty(\"discount\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Object discount;\n\n  public String getSku() { return this.sku; }\n  public void setSku(String sku) { this.sku = sku; }\n\n  public int getQuantity() { return this.quantity; }\n  public void setQuantity(int quantity) { this.quantity = quantity; }\n\n  public Double getPrice() { return this.price; }\n  public void setPrice(Double price) { this.price = price; }\n\n  public Object getDiscount() { return this.discount; }\n  public void setDiscount(Object discount) { this.discount = discount; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    LineItem self = (LineItem) o;\n      return \n        Objects.equals(this.sku, self.sku) &&\n        Objects.equals(this.quantity, self.quantity) &&\n        Objects.equals(this.price, self.price) &&\n        Objects.equals(this.discount, self.discount);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)sku, (Object)quantity, (Object)price, (Object)discount);\n  }\n\n  @Override\n  public String toString() {\n    return \"class LineItem {\\n\" +   \n      \"    sku: \" + toIndentedString(sku) + \"\\n\" +\n      \"    quantity: \" + toIndentedString(quantity) + \"\\n\" +\n      \"    price: \" + toIndentedString(price) + \"\\n\" +\n      \"    discount: \" + toIndentedString(discount) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    },
+    {
+      "modelName": "Discount",
+      "result": "public class Discount {\n  @JsonProperty(\"code\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String code;\n  @Valid\n  @JsonProperty(\"kind\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private DiscountKind kind;\n\n  public String getCode() { return this.code; }\n  public void setCode(String code) { this.code = code; }\n\n  public DiscountKind getKind() { return this.kind; }\n  public void setKind(DiscountKind kind) { this.kind = kind; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Discount self = (Discount) o;\n      return \n        Objects.equals(this.code, self.code) &&\n        Objects.equals(this.kind, self.kind);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)code, (Object)kind);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Discount {\\n\" +   \n      \"    code: \" + toIndentedString(code) + \"\\n\" +\n      \"    kind: \" + toIndentedString(kind) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "public enum DiscountKind {\n  PERCENT((Object)\"percent\"), FIXED((Object)\"fixed\"), NUMBER_3((Object)3), TRUE((Object)\"true\"), CURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT((Object)\"{\\\"custom\\\":\\\"x\\\"}\");\n\n  private final Object value;\n\n  DiscountKind(Object value) {\n    this.value = value;\n  }\n\n  @JsonValue\n  public Object getValue() {\n    return value;\n  }\n\n  @JsonCreator\n  public static DiscountKind fromValue(Object value) {\n    for (DiscountKind e : DiscountKind.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": [
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    },
+    {
+      "modelName": "Customer",
+      "result": "public class Customer {\n  @NotNull\n  @JsonProperty(\"email\")\n  private String email;\n  @Valid\n  @JsonProperty(\"address\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Address address;\n  @Valid\n  @JsonProperty(\"previousOrders\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private List<Order> previousOrders;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getEmail() { return this.email; }\n  public void setEmail(String email) { this.email = email; }\n\n  /**\n   * Postal address\n   */\n  public Address getAddress() { return this.address; }\n  public void setAddress(Address address) { this.address = address; }\n\n  public List<Order> getPreviousOrders() { return this.previousOrders; }\n  public void setPreviousOrders(List<Order> previousOrders) { this.previousOrders = previousOrders; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Customer self = (Customer) o;\n      return \n        Objects.equals(this.email, self.email) &&\n        Objects.equals(this.address, self.address) &&\n        Objects.equals(this.previousOrders, self.previousOrders) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)email, (Object)address, (Object)previousOrders, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Customer {\\n\" +   \n      \"    email: \" + toIndentedString(email) + \"\\n\" +\n      \"    address: \" + toIndentedString(address) + \"\\n\" +\n      \"    previousOrders: \" + toIndentedString(previousOrders) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.List;",
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    },
+    {
+      "modelName": "Address",
+      "result": "/**\n * Postal address\n */\npublic class Address {\n  @NotNull\n  @JsonProperty(\"street\")\n  private String street;\n  @NotNull\n  @JsonProperty(\"city\")\n  private String city;\n  @Pattern(regexp=\"^[0-9]{5}$\")\n  @JsonProperty(\"zip\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private String zip;\n  @Valid\n  @JsonProperty(\"country\")\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Country country;\n  @JsonAnySetter\n  @JsonInclude(JsonInclude.Include.NON_NULL)\n  private Map<String, Object> additionalProperties;\n\n  public String getStreet() { return this.street; }\n  public void setStreet(String street) { this.street = street; }\n\n  public String getCity() { return this.city; }\n  public void setCity(String city) { this.city = city; }\n\n  public String getZip() { return this.zip; }\n  public void setZip(String zip) { this.zip = zip; }\n\n  public Country getCountry() { return this.country; }\n  public void setCountry(Country country) { this.country = country; }\n\n  @JsonAnyGetter\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n\n  @Override\n  public boolean equals(Object o) {\n    if (this == o) {\n      return true;\n    }\n    if (o == null || getClass() != o.getClass()) {\n      return false;\n    }\n    Address self = (Address) o;\n      return \n        Objects.equals(this.street, self.street) &&\n        Objects.equals(this.city, self.city) &&\n        Objects.equals(this.zip, self.zip) &&\n        Objects.equals(this.country, self.country) &&\n        Objects.equals(this.additionalProperties, self.additionalProperties);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash((Object)street, (Object)city, (Object)zip, (Object)country, (Object)additionalProperties);\n  }\n\n  @Override\n  public String toString() {\n    return \"class Address {\\n\" +   \n      \"    street: \" + toIndentedString(street) + \"\\n\" +\n      \"    city: \" + toIndentedString(city) + \"\\n\" +\n      \"    zip: \" + toIndentedString(zip) + \"\\n\" +\n      \"    country: \" + toIndentedString(country) + \"\\n\" +\n      \"    additionalProperties: \" + toIndentedString(additionalProperties) + \"\\n\" +\n    \"}\";\n  }\n\n  /**\n   * Convert the given object to string with each line indented by 4 spaces\n   * (except the first line).\n   */\n  private String toIndentedString(Object o) {\n    if (o == null) {\n      return \"null\";\n    }\n    return o.toString().replace(\"\\n\", \"\\n    \");\n  }\n}",
+      "dependencies": [
+        "import java.util.Map;",
+        "import java.util.Objects;",
+        "import com.fasterxml.jackson.annotation.*;",
+        "import javax.validation.constraints.*;",
+        "import javax.validation.Valid;"
+      ]
+    },
+    {
+      "modelName": "Country",
+      "result": "public enum Country {\n  ES((String)\"ES\"), US((String)\"US\"), DE((String)\"DE\");\n\n  private final String value;\n\n  Country(String value) {\n    this.value = value;\n  }\n\n  @JsonValue\n  public String getValue() {\n    return value;\n  }\n\n  @JsonCreator\n  public static Country fromValue(String value) {\n    for (Country e : Country.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": [
+        "import com.fasterxml.jackson.annotation.*;"
+      ]
+    }
+  ]
+}

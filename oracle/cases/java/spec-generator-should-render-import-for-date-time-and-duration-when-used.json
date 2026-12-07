@@ -1,0 +1,35 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator should render import for date, time and duration when used\"",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "$id": "OtherClass",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "birthdate": {
+        "type": "string",
+        "format": "date"
+      },
+      "creationDate": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "creationTime": {
+        "type": "string",
+        "format": "time"
+      },
+      "duration": {
+        "type": "string",
+        "format": "duration"
+      }
+    },
+    "required": [
+      "birthdate",
+      "creationDate",
+      "creationTime",
+      "duration"
+    ]
+  }
+}

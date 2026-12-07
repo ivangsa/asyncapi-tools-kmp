@@ -1,0 +1,20 @@
+--- a/src/generators/java/presets/ConstraintsPreset.ts
++++ b/src/generators/java/presets/ConstraintsPreset.ts
+@@ -84,7 +84,7 @@
+             annotations.push(renderer.renderAnnotation('Min', minimum));
+           }
+           const exclusiveMinimum = originalInput['exclusiveMinimum'];
+-          if (exclusiveMinimum !== undefined) {
++          if (typeof exclusiveMinimum === 'number') {
+             annotations.push(
+               renderer.renderAnnotation('Min', exclusiveMinimum + 1)
+             );
+@@ -94,7 +94,7 @@
+             annotations.push(renderer.renderAnnotation('Max', maximum));
+           }
+           const exclusiveMaximum = originalInput['exclusiveMaximum'];
+-          if (exclusiveMaximum !== undefined) {
++          if (typeof exclusiveMaximum === 'number') {
+             annotations.push(
+               renderer.renderAnnotation('Max', exclusiveMaximum - 1)
+             );

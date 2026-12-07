@@ -1,0 +1,32 @@
+{
+  "case": "java/spec-generator-oneof-discriminator-should-create-an-interface.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Vehicle",
+      "result": "/**\n * Vehicle represents a union of types: Car, Truck\n */\npublic interface Vehicle {\n  VehicleType getVehicleType();\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "Car",
+      "result": "public class Car implements Vehicle {\n  private final VehicleType vehicleType = VehicleType.CAR;\n  private Map<String, Object> additionalProperties;\n\n  public VehicleType getVehicleType() { return this.vehicleType; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "VehicleType",
+      "result": "public enum VehicleType {\n  CAR((String)\"Car\"), TRUCK((String)\"Truck\");\n\n  private final String value;\n\n  VehicleType(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static VehicleType fromValue(String value) {\n    for (VehicleType e : VehicleType.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Truck",
+      "result": "public class Truck implements Vehicle {\n  private final VehicleType vehicleType = VehicleType.TRUCK;\n  private Map<String, Object> additionalProperties;\n\n  public VehicleType getVehicleType() { return this.vehicleType; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    }
+  ]
+}

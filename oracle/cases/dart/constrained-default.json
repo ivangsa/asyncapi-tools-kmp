@@ -1,0 +1,7 @@
+{
+  "description": "Dart: constrained schema, defaults",
+  "generator": "dart",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/constrained.json"
+}

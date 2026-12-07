@@ -1,0 +1,8 @@
+{
+  "description": "JavaScript: AsyncAPI 3.0 polymorphic payload, JS_COMMON_PRESET all, complete ESM",
+  "generator": "javascript",
+  "generatorOptions": {},
+  "presets": [{ "name": "JS_COMMON_PRESET", "options": { "marshalling": true, "example": true } }],
+  "inputFile": "oracle/inputs/asyncapi/pets-polymorphism.yml",
+  "completeModels": {}
+}

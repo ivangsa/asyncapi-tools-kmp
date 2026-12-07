@@ -1,0 +1,19 @@
+{
+  "description": "Upstream test/generators/java/JavaGenerator.spec.ts \"JavaGenerator should not render reserved keyword\"",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "$id": "Address",
+    "type": "object",
+    "properties": {
+      "enum": {
+        "type": "string"
+      },
+      "reservedEnum": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  }
+}

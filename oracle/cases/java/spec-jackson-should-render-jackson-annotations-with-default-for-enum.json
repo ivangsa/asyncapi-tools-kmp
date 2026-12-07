@@ -1,0 +1,20 @@
+{
+  "description": "Upstream test/generators/java/presets/JacksonPreset.spec.ts \"JAVA_JACKSON_PRESET should render Jackson annotations with default for enum\"",
+  "generator": "java",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "JAVA_JACKSON_PRESET"
+    }
+  ],
+  "input": {
+    "$id": "Status",
+    "type": "string",
+    "description": "Description for enum",
+    "enum": [
+      "on",
+      "off"
+    ],
+    "default": "off"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Dart: DART_JSON_PRESET (classes and enums)",
+  "generator": "dart",
+  "generatorOptions": {},
+  "presets": [ { "name": "DART_JSON_PRESET" } ],
+  "inputFile": "oracle/inputs/jsonschema/dart-types.json"
+}
