@@ -1,0 +1,36 @@
+{
+  "case": "cplusplus/constrained-default.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q15+Q160+Q161+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "constrained",
+      "result": "struct constrained {\n  std::string code;\n  std::optional<std::string> reserved_short;\n  std::optional<std::string> any_space_pattern;\n  std::optional<std::string> date;\n  int quantity;\n  std::optional<int> big;\n  double ratio;\n  std::optional<double> factor;\n  std::optional<double> legacy;\n  std::vector<std::string> tags;\n  std::optional<std::vector<std::vector<int>>> matrix;\n  std::optional<std::tuple<std::string, int>> pair;\n  std::optional<AsyncapiModels::level> level;\n  std::optional<bool> flag;\n  AsyncapiModels::nested_limits nested;\n  std::optional<std::map<std::string, int>> limits;\n  std::optional<AsyncapiModels::empty_object> empty;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <vector>",
+        "#include <tuple>",
+        "#include <map>",
+        "#include <any>"
+      ]
+    },
+    {
+      "modelName": "level",
+      "result": "enum class level {\n  low, mid, high\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "nested_limits",
+      "result": "struct nested_limits {\n  int count;\n  std::optional<std::string> label;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>"
+      ]
+    },
+    {
+      "modelName": "empty_object",
+      "result": "struct empty_object {\n  \n};",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+--- a/src/generators/cplusplus/Constants.ts
++++ b/src/generators/cplusplus/Constants.ts
+@@ -97,7 +97,7 @@
+   'wchar_t',
+   'while',
+   'xor',
+-  'xor_eq ',
++  'xor_eq',
+   'final',
+   'override',
+   'transaction_safe',

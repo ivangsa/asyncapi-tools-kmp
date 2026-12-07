@@ -1,0 +1,8 @@
+{
+  "description": "C++: 4-space indentation, complete models (namespace indent keeps size 2)",
+  "generator": "cplusplus",
+  "generatorOptions": { "indentation": { "type": "spaces", "size": 4 } },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/cplusplus-types.json",
+  "completeModels": {}
+}

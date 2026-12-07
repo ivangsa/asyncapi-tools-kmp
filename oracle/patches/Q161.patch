@@ -1,0 +1,11 @@
+--- a/src/generators/cplusplus/constrainer/PropertyKeyConstrainer.ts
++++ b/src/generators/cplusplus/constrainer/PropertyKeyConstrainer.ts
+@@ -37,7 +37,7 @@
+   NAMING_FORMATTER: FormatHelpers.toSnakeCase,
+   NO_RESERVED_KEYWORDS: (value: string) => {
+     if (isReservedCplusplusKeyword(value)) {
+-      return `_${value}`;
++      return `reserved_${value}`;
+     }
+     return value;
+   }

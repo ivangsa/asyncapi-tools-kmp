@@ -1,0 +1,7 @@
+{
+  "description": "C++: described schema, defaults",
+  "generator": "cplusplus",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/described.json"
+}

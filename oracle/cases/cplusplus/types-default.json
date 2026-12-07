@@ -1,0 +1,7 @@
+{
+  "description": "C++: std types, optional members, enums, unions, tuples, dictionaries, reserved/special names, defaults",
+  "generator": "cplusplus",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/cplusplus-types.json"
+}

@@ -1,0 +1,80 @@
+{
+  "case": "cplusplus/indentation-tabs.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q15+Q160+Q161+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "order",
+      "result": "#include <string>\n#include <optional>\n#include <variant>\n#include <vector>\n#include <any>\n#include <map>\n#include <tuple>\n#include \"status.hpp\"\n#include \"priority.hpp\"\n#include \"line_item.hpp\"\n#include \"customer.hpp\"\n#include \"address.hpp\"\n#include \"address.hpp\"\nnamespace AsyncapiModels{\n\t\tstruct order {\n\t\t\tstd::string id;\n\t\t\tAsyncapiModels::status status;\n\t\t\tstd::optional<AsyncapiModels::priority> priority;\n\t\t\tstd::vector<AsyncapiModels::line_item> items;\n\t\t\tAsyncapiModels::customer customer;\n\t\t\tstd::optional<AsyncapiModels::address> shipping_space_address;\n\t\t\tstd::optional<std::variant<AsyncapiModels::address, std::string>> billing_address;\n\t\t\tstd::optional<std::vector<std::variant<std::string, double>>> tags;\n\t\t\tstd::optional<std::tuple<double, double, std::string>> coordinates;\n\t\t\tstd::optional<std::map<std::string, std::string>> metadata;\n\t\t\tstd::optional<std::string> notes;\n\t\t\tstd::optional<std::string> kind;\n\t\t\tstd::optional<double> version;\n\t\t\tstd::optional<bool> paid;\n\t\t\tstd::optional<std::string> reserved_class;\n\t\t\tstd::optional<std::string> location;\n\t\t\tstd::optional<std::string> name;\n\t\t\tstd::optional<std::string> number_1st_minus_choice;\n\t\t\tstd::optional<std::any> anything;\n\t\t\tstd::optional<std::map<std::string, std::variant<AsyncapiModels::line_item, int>>> additional_properties;\n\t\t};\n}",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <variant>",
+        "#include <vector>",
+        "#include <any>",
+        "#include <map>",
+        "#include <tuple>"
+      ]
+    },
+    {
+      "modelName": "status",
+      "result": "\n\nnamespace AsyncapiModels{\n\t\tenum class status {\n\t\t\treserved_new, in_space_progress, shipped, delivered_plus_returned, empty\n\t\t};\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "priority",
+      "result": "\n\nnamespace AsyncapiModels{\n\t\tenum class priority {\n\t\t\tnumber_1, number_2, number_3\n\t\t};\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "line_item",
+      "result": "#include <string>\n#include <optional>\n#include <variant>\n#include \"discount.hpp\"\nnamespace AsyncapiModels{\n\t\tstruct line_item {\n\t\t\tstd::string sku;\n\t\t\tint quantity;\n\t\t\tstd::optional<double> price;\n\t\t\tstd::optional<std::variant<double, AsyncapiModels::discount>> discount;\n\t\t};\n}",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <variant>"
+      ]
+    },
+    {
+      "modelName": "discount",
+      "result": "#include <string>\n#include <optional>\n#include \"discount_kind.hpp\"\nnamespace AsyncapiModels{\n\t\tstruct discount {\n\t\t\tstd::optional<std::string> code;\n\t\t\tstd::optional<AsyncapiModels::discount_kind> kind;\n\t\t};\n}",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>"
+      ]
+    },
+    {
+      "modelName": "discount_kind",
+      "result": "\n\nnamespace AsyncapiModels{\n\t\tenum class discount_kind {\n\t\t\tpercent, fixed, number_3, reserved_true, curlyleft_quotation_custom_quotation_colon_quotation_x_quotation_curlyright\n\t\t};\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "customer",
+      "result": "#include <string>\n#include <optional>\n#include <any>\n#include <variant>\n#include <map>\n#include <vector>\n#include <tuple>\n#include \"address.hpp\"\n#include \"order.hpp\"\nnamespace AsyncapiModels{\n\t\tstruct customer {\n\t\t\tstd::string email;\n\t\t\tstd::optional<AsyncapiModels::address> address;\n\t\t\tstd::optional<std::vector<AsyncapiModels::order>> previous_orders;\n\t\t\tstd::optional<std::map<std::string, std::any>> additional_properties;\n\t\t};\n}",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <variant>",
+        "#include <map>",
+        "#include <vector>",
+        "#include <tuple>"
+      ]
+    },
+    {
+      "modelName": "address",
+      "result": "#include <string>\n#include <optional>\n#include <any>\n#include <variant>\n#include <map>\n#include \"country.hpp\"\nnamespace AsyncapiModels{\n\t\tstruct address {\n\t\t\tstd::string street;\n\t\t\tstd::string city;\n\t\t\tstd::optional<std::string> zip;\n\t\t\tstd::optional<AsyncapiModels::country> country;\n\t\t\tstd::optional<std::map<std::string, std::variant<std::any, std::string>>> additional_properties;\n\t\t};\n}",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <variant>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "country",
+      "result": "\n\nnamespace AsyncapiModels{\n\t\tenum class country {\n\t\t\tes, us, de\n\t\t};\n}",
+      "dependencies": []
+    }
+  ]
+}

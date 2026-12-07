@@ -1,0 +1,8 @@
+{
+  "description": "C++: complete models, custom namespace",
+  "generator": "cplusplus",
+  "generatorOptions": { "namespace": "Pets::Models" },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json",
+  "completeModels": {}
+}

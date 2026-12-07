@@ -1,0 +1,33 @@
+{
+  "case": "cplusplus/described-default.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q15+Q160+Q161+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "described",
+      "result": "struct described {\n  AsyncapiModels::mode mode;\n  std::optional<int> count;\n  std::optional<double> ratio;\n  std::optional<bool> flag;\n  std::optional<std::string> empty;\n  std::optional<std::string> label;\n  std::optional<AsyncapiModels::child> child;\n  std::optional<std::variant<std::string, int>> choice;\n  std::optional<std::vector<std::string>> values;\n  std::optional<std::map<std::string, std::string>> meta;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <optional>",
+        "#include <string>",
+        "#include <any>",
+        "#include <map>",
+        "#include <variant>",
+        "#include <vector>"
+      ]
+    },
+    {
+      "modelName": "mode",
+      "result": "enum class mode {\n  on, off\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "child",
+      "result": "struct child {\n  std::optional<std::string> name;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <map>"
+      ]
+    }
+  ]
+}

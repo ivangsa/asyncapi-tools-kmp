@@ -1,0 +1,8 @@
+{
+  "description": "C++: tab indentation, complete models (namespace indent keeps size 2)",
+  "generator": "cplusplus",
+  "generatorOptions": { "indentation": { "type": "tabs", "size": 1 } },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json",
+  "completeModels": {}
+}

@@ -1,0 +1,80 @@
+{
+  "case": "cplusplus/order-default.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q15+Q160+Q161+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "order",
+      "result": "struct order {\n  std::string id;\n  AsyncapiModels::status status;\n  std::optional<AsyncapiModels::priority> priority;\n  std::vector<AsyncapiModels::line_item> items;\n  AsyncapiModels::customer customer;\n  std::optional<AsyncapiModels::address> shipping_space_address;\n  std::optional<std::variant<AsyncapiModels::address, std::string>> billing_address;\n  std::optional<std::vector<std::variant<std::string, double>>> tags;\n  std::optional<std::tuple<double, double, std::string>> coordinates;\n  std::optional<std::map<std::string, std::string>> metadata;\n  std::optional<std::string> notes;\n  std::optional<std::string> kind;\n  std::optional<double> version;\n  std::optional<bool> paid;\n  std::optional<std::string> reserved_class;\n  std::optional<std::string> location;\n  std::optional<std::string> name;\n  std::optional<std::string> number_1st_minus_choice;\n  std::optional<std::any> anything;\n  std::optional<std::map<std::string, std::variant<AsyncapiModels::line_item, int>>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <variant>",
+        "#include <vector>",
+        "#include <any>",
+        "#include <map>",
+        "#include <tuple>"
+      ]
+    },
+    {
+      "modelName": "status",
+      "result": "enum class status {\n  reserved_new, in_space_progress, shipped, delivered_plus_returned, empty\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "priority",
+      "result": "enum class priority {\n  number_1, number_2, number_3\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "line_item",
+      "result": "struct line_item {\n  std::string sku;\n  int quantity;\n  std::optional<double> price;\n  std::optional<std::variant<double, AsyncapiModels::discount>> discount;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <variant>"
+      ]
+    },
+    {
+      "modelName": "discount",
+      "result": "struct discount {\n  std::optional<std::string> code;\n  std::optional<AsyncapiModels::discount_kind> kind;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>"
+      ]
+    },
+    {
+      "modelName": "discount_kind",
+      "result": "enum class discount_kind {\n  percent, fixed, number_3, reserved_true, curlyleft_quotation_custom_quotation_colon_quotation_x_quotation_curlyright\n};",
+      "dependencies": []
+    },
+    {
+      "modelName": "customer",
+      "result": "struct customer {\n  std::string email;\n  std::optional<AsyncapiModels::address> address;\n  std::optional<std::vector<AsyncapiModels::order>> previous_orders;\n  std::optional<std::map<std::string, std::any>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <variant>",
+        "#include <map>",
+        "#include <vector>",
+        "#include <tuple>"
+      ]
+    },
+    {
+      "modelName": "address",
+      "result": "struct address {\n  std::string street;\n  std::string city;\n  std::optional<std::string> zip;\n  std::optional<AsyncapiModels::country> country;\n  std::optional<std::map<std::string, std::variant<std::any, std::string>>> additional_properties;\n};",
+      "dependencies": [
+        "#include <string>",
+        "#include <optional>",
+        "#include <any>",
+        "#include <variant>",
+        "#include <map>"
+      ]
+    },
+    {
+      "modelName": "country",
+      "result": "enum class country {\n  es, us, de\n};",
+      "dependencies": []
+    }
+  ]
+}

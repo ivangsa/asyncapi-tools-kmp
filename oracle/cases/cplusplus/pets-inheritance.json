@@ -1,0 +1,7 @@
+{
+  "description": "C++: pets schema with allowInheritance",
+  "generator": "cplusplus",
+  "generatorOptions": { "processorOptions": { "jsonSchema": { "allowInheritance": true } } },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}
