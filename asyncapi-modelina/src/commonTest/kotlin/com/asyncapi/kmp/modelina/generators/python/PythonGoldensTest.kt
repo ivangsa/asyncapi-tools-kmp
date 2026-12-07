@@ -74,9 +74,6 @@ class PythonGoldensTest {
     private fun skipReason(case: JsonObject): String? {
         val generator = case["generator"]?.jsonPrimitive?.content
         if (generator != "python") return "generator $generator"
-        val unported = case["presets"]?.jsonArray?.map { it.jsonObject["name"]!!.jsonPrimitive.content }
-            ?.firstOrNull { it == "PYTHON_JSON_SERIALIZER_PRESET" }
-        if (unported != null) return "unported preset $unported (M5.020)"
         if (isAsyncApi(case)) return null
         val inputFile = case["inputFile"]?.jsonPrimitive?.content
         if (inputFile != null && (!(inputFile.endsWith(".json") || inputFile.endsWith(".avsc")) || case["inputUri"]?.jsonPrimitive?.boolean == true)) {
@@ -211,6 +208,7 @@ class PythonGoldensTest {
             "PYTHON_PYDANTIC_PRESET" -> pythonPydanticPreset()
             "PYTHON_DATACLASS_PRESET" -> pythonDataClassPreset()
             "PYTHON_ATTRS_PRESET" -> pythonAttrsPreset()
+            "PYTHON_JSON_SERIALIZER_PRESET" -> pythonJsonSerializerPreset()
             else -> fail("unsupported preset $name")
         }
     }

@@ -1,0 +1,79 @@
+{
+  "case": "python/presets-combined-complete.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Order",
+      "result": "from __future__ import annotations\nimport json\nfrom typing import Union, List, Any, Dict\nfrom shop.status import Status\nfrom shop.priority import Priority\nfrom shop.line_item import LineItem\nfrom shop.customer import Customer\nfrom shop.address import Address\nfrom dataclasses import dataclass\n\n@dataclass\nclass Order: \n    def __init__(self, input: Dict):\n      self._id: str = input['id']\n      self._status: Status = Status(input['status'])\n      if 'priority' in input:\n        self._priority: Priority = Priority(input['priority'])\n      self._items: List[LineItem] = input['items']\n      self._customer: Customer = Customer(input['customer'])\n      if 'shipping_address' in input:\n        self._shipping_address: Address = Address(input['shipping_address'])\n      if 'billing_address' in input:\n        self._billing_address: Union[Address, str] = input['billing_address']\n      if 'tags' in input:\n        self._tags: List[Union[str, float]] = input['tags']\n      if 'coordinates' in input:\n        self._coordinates: tuple[float, float, str] = input['coordinates']\n      if 'metadata' in input:\n        self._metadata: dict[str, str] = input['metadata']\n      if 'notes' in input:\n        self._notes: str = input['notes']\n      self._kind: str = 'order'\n      if 'version' in input:\n        self._version: float = input['version']\n      if 'paid' in input:\n        self._paid: bool = input['paid']\n      if 'reserved_class' in input:\n        self._reserved_class: str = input['reserved_class']\n      if 'location' in input:\n        self._location: str = input['location']\n      if 'name' in input:\n        self._name: str = input['name']\n      if 'number_1st_choice' in input:\n        self._number_1st_choice: str = input['number_1st_choice']\n      if 'anything' in input:\n        self._anything: Any = input['anything']\n      if 'additional_properties' in input:\n        self._additional_properties: dict[str, Union[LineItem, int]] = input['additional_properties']\n\n    @property\n    def id(self) -> str:\n      return self._id\n    @id.setter\n    def id(self, id: str):\n      self._id = id\n\n    @property\n    def status(self) -> Status:\n      return self._status\n    @status.setter\n    def status(self, status: Status):\n      self._status = status\n\n    @property\n    def priority(self) -> Priority:\n      return self._priority\n    @priority.setter\n    def priority(self, priority: Priority):\n      self._priority = priority\n\n    @property\n    def items(self) -> List[LineItem]:\n      return self._items\n    @items.setter\n    def items(self, items: List[LineItem]):\n      self._items = items\n\n    @property\n    def customer(self) -> Customer:\n      return self._customer\n    @customer.setter\n    def customer(self, customer: Customer):\n      self._customer = customer\n\n    @property\n    def shipping_address(self) -> Address:\n      return self._shipping_address\n    @shipping_address.setter\n    def shipping_address(self, shipping_address: Address):\n      self._shipping_address = shipping_address\n\n    @property\n    def billing_address(self) -> Union[Address, str]:\n      return self._billing_address\n    @billing_address.setter\n    def billing_address(self, billing_address: Union[Address, str]):\n      self._billing_address = billing_address\n\n    @property\n    def tags(self) -> List[Union[str, float]]:\n      return self._tags\n    @tags.setter\n    def tags(self, tags: List[Union[str, float]]):\n      self._tags = tags\n\n    @property\n    def coordinates(self) -> tuple[float, float, str]:\n      return self._coordinates\n    @coordinates.setter\n    def coordinates(self, coordinates: tuple[float, float, str]):\n      self._coordinates = coordinates\n\n    @property\n    def metadata(self) -> dict[str, str]:\n      return self._metadata\n    @metadata.setter\n    def metadata(self, metadata: dict[str, str]):\n      self._metadata = metadata\n\n    @property\n    def notes(self) -> str:\n      return self._notes\n    @notes.setter\n    def notes(self, notes: str):\n      self._notes = notes\n\n    @property\n    def kind(self) -> str:\n      return self._kind\n\n    @property\n    def version(self) -> float:\n      return self._version\n    @version.setter\n    def version(self, version: float):\n      self._version = version\n\n    @property\n    def paid(self) -> bool:\n      return self._paid\n    @paid.setter\n    def paid(self, paid: bool):\n      self._paid = paid\n\n    @property\n    def reserved_class(self) -> str:\n      return self._reserved_class\n    @reserved_class.setter\n    def reserved_class(self, reserved_class: str):\n      self._reserved_class = reserved_class\n\n    @property\n    def location(self) -> str:\n      return self._location\n    @location.setter\n    def location(self, location: str):\n      self._location = location\n\n    @property\n    def name(self) -> str:\n      return self._name\n    @name.setter\n    def name(self, name: str):\n      self._name = name\n\n    @property\n    def number_1st_choice(self) -> str:\n      return self._number_1st_choice\n    @number_1st_choice.setter\n    def number_1st_choice(self, number_1st_choice: str):\n      self._number_1st_choice = number_1st_choice\n\n    @property\n    def anything(self) -> Any:\n      return self._anything\n    @anything.setter\n    def anything(self, anything: Any):\n      self._anything = anything\n\n    @property\n    def additional_properties(self) -> dict[str, Union[LineItem, int]]:\n      return self._additional_properties\n    @additional_properties.setter\n    def additional_properties(self, additional_properties: dict[str, Union[LineItem, int]]):\n      self._additional_properties = additional_properties\n\n    def serialize_to_json(self):\n      return json.dumps(self.__dict__, default=lambda o: o.__dict__, indent=2)\n\n    @staticmethod\n    def deserialize_from_json(json_string):\n      return Order(**json.loads(json_string))\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "import json",
+        "from typing import Union, List, Any, Dict"
+      ]
+    },
+    {
+      "modelName": "Status",
+      "result": "from enum import Enum\n\nclass Status(Enum): \n  NEW = \"new\"\n  IN_PROGRESS = \"in progress\"\n  SHIPPED = \"shipped\"\n  DELIVERED_PLUS_RETURNED = \"delivered+returned\"\n  EMPTY = \"\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Priority",
+      "result": "from enum import Enum\n\nclass Priority(Enum): \n  NUMBER_1 = 1\n  NUMBER_2 = 2\n  NUMBER_3 = 3",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "LineItem",
+      "result": "from __future__ import annotations\nimport json\nfrom typing import Union, Dict\nfrom shop.discount import Discount\nfrom dataclasses import dataclass\n\n@dataclass\nclass LineItem: \n    def __init__(self, input: Dict):\n      self._sku: str = input['sku']\n      self._quantity: int = input['quantity']\n      if 'price' in input:\n        self._price: float = input['price']\n      if 'discount' in input:\n        self._discount: Union[float, Discount] = input['discount']\n\n    @property\n    def sku(self) -> str:\n      return self._sku\n    @sku.setter\n    def sku(self, sku: str):\n      self._sku = sku\n\n    @property\n    def quantity(self) -> int:\n      return self._quantity\n    @quantity.setter\n    def quantity(self, quantity: int):\n      self._quantity = quantity\n\n    @property\n    def price(self) -> float:\n      return self._price\n    @price.setter\n    def price(self, price: float):\n      self._price = price\n\n    @property\n    def discount(self) -> Union[float, Discount]:\n      return self._discount\n    @discount.setter\n    def discount(self, discount: Union[float, Discount]):\n      self._discount = discount\n\n    def serialize_to_json(self):\n      return json.dumps(self.__dict__, default=lambda o: o.__dict__, indent=2)\n\n    @staticmethod\n    def deserialize_from_json(json_string):\n      return LineItem(**json.loads(json_string))\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "import json",
+        "from typing import Union, Dict"
+      ]
+    },
+    {
+      "modelName": "Discount",
+      "result": "from __future__ import annotations\nimport json\nfrom typing import Dict\nfrom shop.discount_kind import DiscountKind\nfrom dataclasses import dataclass\n\n@dataclass\nclass Discount: \n    def __init__(self, input: Dict):\n      if 'code' in input:\n        self._code: str = input['code']\n      if 'kind' in input:\n        self._kind: DiscountKind = DiscountKind(input['kind'])\n\n    @property\n    def code(self) -> str:\n      return self._code\n    @code.setter\n    def code(self, code: str):\n      self._code = code\n\n    @property\n    def kind(self) -> DiscountKind:\n      return self._kind\n    @kind.setter\n    def kind(self, kind: DiscountKind):\n      self._kind = kind\n\n    def serialize_to_json(self):\n      return json.dumps(self.__dict__, default=lambda o: o.__dict__, indent=2)\n\n    @staticmethod\n    def deserialize_from_json(json_string):\n      return Discount(**json.loads(json_string))\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "import json",
+        "from typing import Dict"
+      ]
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "from enum import Enum\n\nclass DiscountKind(Enum): \n  PERCENT = \"percent\"\n  FIXED = \"fixed\"\n  NUMBER_3 = 3\n  RESERVED_TRUE = \"true\"\n  CURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT = \"{\\\"custom\\\":\\\"x\\\"}\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Customer",
+      "result": "from __future__ import annotations\nimport json\nfrom typing import Any, Union, List, Dict\nfrom shop.address import Address\nfrom shop.order import Order\nfrom dataclasses import dataclass\n\n@dataclass\nclass Customer: \n    def __init__(self, input: Dict):\n      self._email: str = input['email']\n      if 'address' in input:\n        self._address: Address = Address(input['address'])\n      if 'previous_orders' in input:\n        self._previous_orders: List[Order] = input['previous_orders']\n      if 'additional_properties' in input:\n        self._additional_properties: dict[str, Any] = input['additional_properties']\n\n    @property\n    def email(self) -> str:\n      return self._email\n    @email.setter\n    def email(self, email: str):\n      self._email = email\n\n    @property\n    def address(self) -> Address:\n      return self._address\n    @address.setter\n    def address(self, address: Address):\n      self._address = address\n\n    @property\n    def previous_orders(self) -> List[Order]:\n      return self._previous_orders\n    @previous_orders.setter\n    def previous_orders(self, previous_orders: List[Order]):\n      self._previous_orders = previous_orders\n\n    @property\n    def additional_properties(self) -> dict[str, Any]:\n      return self._additional_properties\n    @additional_properties.setter\n    def additional_properties(self, additional_properties: dict[str, Any]):\n      self._additional_properties = additional_properties\n\n    def serialize_to_json(self):\n      return json.dumps(self.__dict__, default=lambda o: o.__dict__, indent=2)\n\n    @staticmethod\n    def deserialize_from_json(json_string):\n      return Customer(**json.loads(json_string))\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "import json",
+        "from typing import Any, Union, List, Dict"
+      ]
+    },
+    {
+      "modelName": "Address",
+      "result": "from __future__ import annotations\nimport json\nfrom typing import Any, Union, Dict\nfrom shop.country import Country\nfrom dataclasses import dataclass\n\n@dataclass\nclass Address: \n    def __init__(self, input: Dict):\n      self._street: str = input['street']\n      self._city: str = input['city']\n      if 'zip' in input:\n        self._zip: str = input['zip']\n      if 'country' in input:\n        self._country: Country = Country(input['country'])\n      if 'additional_properties' in input:\n        self._additional_properties: dict[str, Union[Any, str]] = input['additional_properties']\n\n    @property\n    def street(self) -> str:\n      return self._street\n    @street.setter\n    def street(self, street: str):\n      self._street = street\n\n    @property\n    def city(self) -> str:\n      return self._city\n    @city.setter\n    def city(self, city: str):\n      self._city = city\n\n    @property\n    def zip(self) -> str:\n      return self._zip\n    @zip.setter\n    def zip(self, zip: str):\n      self._zip = zip\n\n    @property\n    def country(self) -> Country:\n      return self._country\n    @country.setter\n    def country(self, country: Country):\n      self._country = country\n\n    @property\n    def additional_properties(self) -> dict[str, Union[Any, str]]:\n      return self._additional_properties\n    @additional_properties.setter\n    def additional_properties(self, additional_properties: dict[str, Union[Any, str]]):\n      self._additional_properties = additional_properties\n\n    def serialize_to_json(self):\n      return json.dumps(self.__dict__, default=lambda o: o.__dict__, indent=2)\n\n    @staticmethod\n    def deserialize_from_json(json_string):\n      return Address(**json.loads(json_string))\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "import json",
+        "from typing import Any, Union, Dict"
+      ]
+    },
+    {
+      "modelName": "Country",
+      "result": "from enum import Enum\n\nclass Country(Enum): \n  ES = \"ES\"\n  US = \"US\"\n  DE = \"DE\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    }
+  ]
+}

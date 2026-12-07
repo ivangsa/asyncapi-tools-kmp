@@ -1,0 +1,14 @@
+{
+  "description": "Python: PYTHON_PYDANTIC_PRESET + PYTHON_JSON_SERIALIZER_PRESET",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "PYTHON_PYDANTIC_PRESET"
+    },
+    {
+      "name": "PYTHON_JSON_SERIALIZER_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/described.json"
+}
