@@ -1,0 +1,31 @@
+{
+  "case": "dart/collection-list.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Event",
+      "result": "class Event {\n    String? id;\n    Kind? kind;\n    Priority? priority;\n    Flags? flags;\n    DateTime? day;\n    DateTime? at;\n    DateTime? created;\n    DateTime? createdAlt;\n    String? secret;\n    byte[]? blob;\n    String? raw;\n    int? count;\n    double? ratio;\n    bool? active;\n    String? label;\n    Object? anything;\n    List<String>? tags;\n    List<List<double>>? matrix;\n    List<Object>? pair;\n    Map<String, int>? attributes;\n    Object? either;\n    Location? location;\n    List<Location>? history;\n    Event? parent;\n    String? reservedClass;\n    int? reservedReturn;\n    String? firstMinusName;\n    String? number_1stChoice;\n    String? refLike;\n    String? snakeCaseProp;\n    Map<String, String>? additionalProperties;\n\n    Event();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Kind",
+      "result": "enum Kind {\n    \"created\", \"deleted\", \"in progress\", \"1st\", \"return\", \"%\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "enum Priority {\n    1, 2, 3\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Flags",
+      "result": "enum Flags {\n    \"true\", \"maybe\", 2.5, \"null\", \"{\\\"a\\\":\\\"b\\\"}\", \"[\\\"x\\\"]\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Location",
+      "result": "class Location {\n    double? lat;\n    double? lng;\n    String? addressLine;\n\n    Location();\n}",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Dart: pets schema with allowInheritance",
+  "generator": "dart",
+  "generatorOptions": { "processorOptions": { "jsonSchema": { "allowInheritance": true } } },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

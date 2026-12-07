@@ -1,0 +1,51 @@
+{
+  "case": "dart/indentation-tabs.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Order",
+      "result": "class Order {\n\tString? id;\n\tStatus? status;\n\tPriority? priority;\n\tList<LineItem>? items;\n\tCustomer? customer;\n\tAddress? shippingAddress;\n\tObject? billingAddress;\n\tList<Object>? tags;\n\tList<Object>? coordinates;\n\tMap<String, String>? metadata;\n\tString? notes;\n\tString? kind;\n\tdouble? version;\n\tbool? paid;\n\tString? reservedClass;\n\tString? location;\n\tString? name;\n\tString? number_1stMinusChoice;\n\tObject? anything;\n\tMap<String, Object>? additionalProperties;\n\n\tOrder();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "enum Status {\n\t\"new\", \"in progress\", \"shipped\", \"delivered+returned\", \"\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "enum Priority {\n\t1, 2, 3\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LineItem",
+      "result": "class LineItem {\n\tString? sku;\n\tint? quantity;\n\tdouble? price;\n\tObject? discount;\n\n\tLineItem();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Discount",
+      "result": "class Discount {\n\tString? code;\n\tDiscountKind? kind;\n\n\tDiscount();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "enum DiscountKind {\n\t\"percent\", \"fixed\", 3, \"true\", \"{\\\"custom\\\":\\\"x\\\"}\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Customer",
+      "result": "class Customer {\n\tString? email;\n\tAddress? address;\n\tList<Order>? previousOrders;\n\tMap<String, Object>? additionalProperties;\n\n\tCustomer();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "class Address {\n\tString? street;\n\tString? city;\n\tString? zip;\n\tCountry? country;\n\tMap<String, Object>? additionalProperties;\n\n\tAddress();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Country",
+      "result": "enum Country {\n\t\"ES\", \"US\", \"DE\"\n}",
+      "dependencies": []
+    }
+  ]
+}

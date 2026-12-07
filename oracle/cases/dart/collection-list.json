@@ -1,0 +1,7 @@
+{
+  "description": "Dart: collectionType List (the only value), 4-space indentation",
+  "generator": "dart",
+  "generatorOptions": { "collectionType": "List", "indentation": { "type": "spaces", "size": 4 } },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/dart-types.json"
+}

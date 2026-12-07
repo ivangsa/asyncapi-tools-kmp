@@ -1,0 +1,31 @@
+{
+  "case": "dart/pets-default.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "PetStore",
+      "result": "class PetStore {\n  List<Object>? pets;\n  Object? featured;\n  Person? owner;\n\n  PetStore();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Cat",
+      "result": "class Cat {\n  String? name;\n  int? age;\n  String? kind;\n  bool? indoor;\n  int? lives;\n  Map<String, Object>? additionalProperties;\n\n  Cat();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Dog",
+      "result": "class Dog {\n  String? name;\n  int? age;\n  String? kind;\n  Breed? breed;\n  List<Dog>? friends;\n  Map<String, Object>? additionalProperties;\n\n  Dog();\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Breed",
+      "result": "enum Breed {\n  \"labrador\", \"beagle\", \"pug\"\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Person",
+      "result": "class Person {\n  String? firstName;\n  Map<String, Object>? pets;\n  Map<String, Object>? scores;\n  Map<String, Object>? additionalProperties;\n\n  Person();\n}",
+      "dependencies": []
+    }
+  ]
+}

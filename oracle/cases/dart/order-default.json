@@ -1,0 +1,7 @@
+{
+  "description": "Dart: order schema (refs, enums, unions, tuples, dictionaries, reserved names), defaults",
+  "generator": "dart",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}
