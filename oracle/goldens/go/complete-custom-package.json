@@ -1,0 +1,46 @@
+{
+  "case": "go/complete-custom-package.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Pet",
+      "result": "\npackage models\n\ntype Pet struct {\n  Cat\n  Dog\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Featured",
+      "result": "\npackage models\n\ntype Featured struct {\n  Cat\n  Dog\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PersonScores",
+      "result": "\npackage models\n\ntype PersonScores struct {\n  float64\n  int\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetStore",
+      "result": "\npackage models\n\ntype PetStore struct {\n  Pets []Pet\n  Featured *Featured\n  Owner *Person\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Cat",
+      "result": "\npackage models\n\ntype Cat struct {\n  Name string\n  Age int\n  Kind string\n  Indoor bool\n  Lives int\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Dog",
+      "result": "\npackage models\n\ntype Dog struct {\n  Name string\n  Age int\n  Kind string\n  Breed *Breed\n  Friends []Dog\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Breed",
+      "result": "\npackage models\n\ntype Breed uint\n\nconst (\n  BreedLabrador Breed = iota\n  BreedBeagle\n  BreedPug\n)\n\n// Value returns the value of the enum.\nfunc (op Breed) Value() any {\n\tif op >= Breed(len(BreedValues)) {\n\t\treturn nil\n\t}\n\treturn BreedValues[op]\n}\n\nvar BreedValues = []any{\"labrador\",\"beagle\",\"pug\"}\nvar ValuesToBreed = map[any]Breed{\n  BreedValues[BreedLabrador]: BreedLabrador,\n  BreedValues[BreedBeagle]: BreedBeagle,\n  BreedValues[BreedPug]: BreedPug,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Person",
+      "result": "\npackage models\n\ntype Person struct {\n  FirstName string\n  Pets map[string]Pet\n  Scores map[string]PersonScores\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    }
+  ]
+}

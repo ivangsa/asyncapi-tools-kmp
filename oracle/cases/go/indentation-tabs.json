@@ -1,0 +1,12 @@
+{
+  "description": "Go: tab indentation",
+  "generator": "go",
+  "generatorOptions": {
+    "indentation": {
+      "type": "tabs",
+      "size": 1
+    }
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

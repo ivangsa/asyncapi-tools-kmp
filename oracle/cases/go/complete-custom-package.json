@@ -1,0 +1,10 @@
+{
+  "description": "Go: complete models, custom package",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json",
+  "completeModels": {
+    "packageName": "models"
+  }
+}
