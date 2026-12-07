@@ -366,15 +366,27 @@ private fun <Options, DependencyManager : AbstractDependencyManager?> objectMode
             propertyMetaModel.required,
             constrainedModel,
         )
-        val constrainedPropertyName = constrainRules.propertyKey(
+        fun constrainKey(objectPropertyModel: ObjectPropertyModel): String = constrainRules.propertyKey(
             PropertyKeyContext(
-                objectPropertyModel = propertyMetaModel,
+                objectPropertyModel = objectPropertyModel,
                 constrainedObjectPropertyModel = constrainedPropertyModel,
                 constrainedObjectModel = constrainedModel,
                 objectModel = context.metaModel,
                 options = context.options,
             ),
         )
+        var constrainedPropertyName = constrainKey(propertyMetaModel)
+        // QUIRK Q180 (fixed): upstream assigns `properties[name]` even when an earlier property already constrained to
+        // `name`, silently dropping it (`type` + `reserved_type` -> `reservedType`; `noDuplicateProperties` compares
+        // against unformatted keys, unmanipulated keys are never checked). Ours: constrain `reserved_<key>` (again) until
+        // unique; stops if the constraint ignores the key.
+        var renamedKey = propertyMetaModel.propertyName
+        while (constrainedPropertyName in constrainedModel.properties) {
+            renamedKey = "reserved_$renamedKey"
+            val next = constrainKey(ObjectPropertyModel(renamedKey, propertyMetaModel.required, propertyMetaModel.property))
+            if (next == constrainedPropertyName) break
+            constrainedPropertyName = next
+        }
         constrainedPropertyModel.propertyName = constrainedPropertyName
         val constrainedProperty = metaModelFactory(
             constrainRules,

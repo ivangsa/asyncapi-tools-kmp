@@ -1,0 +1,7 @@
+{
+  "description": "JavaScript: property keys whose constrained names collide (Q180), defaults",
+  "generator": "javascript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/property-collisions.json"
+}

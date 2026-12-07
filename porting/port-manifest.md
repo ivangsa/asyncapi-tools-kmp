@@ -177,6 +177,96 @@ See `porting/core-design.md` §9. Sequential; each = one commit, green build.
 
 Deferred (D23): not in first delivery.
 
+# CLI + generator (porting/cli-port.md, D24–D41)
+
+Same rules: lowest id `todo` with `deps` done; one task per commit `port(<id>): ...` / `feat(<id>): ...`. Phases J ∥ C1, then per D41.
+
+## Phase J: js-interpreter-kmp (D38)
+
+| id | task | upstream | deps | status |
+|---|---|---|---|---|
+| J.001 | module skeleton; pin karate-v2 `karate-js` + test262 in fetch-upstream; test262 runner + pinned subset list (spike: syntax scope) | `karate-js/`, `test-ecma/` | - | todo |
+| J.002 | lexer, hand-written (upstream JFlex) | `src/main/jflex/js.flex`, `Token`, `Source` | J.001 | todo |
+| J.003 | parser + AST | `Parser`, `Node`, `Chunk`, `ParserException` | J.002 | todo |
+| J.004 | interpreter core: context, scopes, functions, prototypes | `Interpreter`, `Context`, `Terms`, `JsFunction`, `Prototype`, `Undefined` | J.003 | todo |
+| J.005 | builtins Object/Array/String | `JsObject`, `JsArray`, `JsString`, `JsProperty` | J.004 | todo |
+| J.006 | builtins Math/RegExp/Date/Error/JSON (Kotlin Regex per D15, kotlinx-datetime) | `JsMath`, `JsRegex`, `JsDate`, `JsError` | J.004 | todo |
+| J.007 | host bridge: live views of Kotlin maps/lists/functions, sandbox (replaces `JavaBridge`) | `JavaBridge` (dropped) | J.005 | todo |
+| J.008 | pinned test262 subset green on JVM + JS | `test-ecma/` | J.005, J.006, J.007 | todo |
+
+## Phase H: handlebars-kmp (D37)
+
+| id | task | upstream | deps | status |
+|---|---|---|---|---|
+| H.001 | module skeleton; pin handlebars.js 4.x + mustache spec; spec-suite runner | handlebars.js `spec/`, mustache `specs/*.yml` | - | todo |
+| H.002 | tokenizer + parser (AST, whitespace control) | `lib/handlebars/compiler/{parser,whitespace-control,helpers}` | H.001 | todo |
+| H.003 | runtime: mustaches, blocks, inverse/else, `@data`, partials, subexpressions, escaping | `lib/handlebars/{runtime,compiler/compiler}` | H.002 | todo |
+| H.004 | built-in helpers `if`, `unless`, `each`, `with`, `lookup`, `log` | `lib/handlebars/helpers/` | H.003 | todo |
+| H.005 | suites green on JVM + JS | | H.004 | todo |
+
+## Phase C1: CLI base
+
+| id | task | upstream | deps | status |
+|---|---|---|---|---|
+| C.001 | pin cli/bundler/optimizer/diff/@asyncapi/specs; `oracle/cli` harness + case format | `.upstream/cli` | - | todo |
+| C.002 | clikt skeleton, base command, `ApplicationError` + exit codes, `--json`, JVM/JS mains; full flag mapping table in cli-port.md (D24, D27) | `src/apps/cli/internal/base.ts`, `src/errors/*`, `error-mapper.ts` | C.001 | todo |
+| C.003 | input resolution (file/URL/context/fallback/stdin), auth + proxy on all fetches, context/auth stores (D30) | `src/domains/models/{SpecificationFile,Context}.ts`, `utils/proxy.ts`, `services/config.service.ts` | C.002 | todo |
+| C.004 | `config context *`, `config auth add`, `config versions`, `config analytics` no-op (D32) | `src/apps/cli/commands/config/**` | C.003 | todo |
+| C.005 | Modelina declarative config + built-in preset registry (asyncapi-modelina, D29) | modelina-cli `generateModels` | - | todo |
+| C.006 | `generate models` (aliases, `--config/--preset/--option`, stdout) | `commands/generate/models.ts`, `flags/generate/models.flags.ts` | C.003, C.005 | todo |
+| C.007 | `format`, `pretty` | `commands/{format,pretty}.ts` | C.003 | todo |
+| C.008 | `new file` | `commands/new/file.ts` | C.002 | todo |
+
+## Phase C2: validate
+
+| id | task | upstream | deps | status |
+|---|---|---|---|---|
+| C.009 | spike: json-schema-validator-objects draft-07 on vendored `@asyncapi/specs` schemas + D11 corpus vs parser-js pointers | parser-js `src/ruleset/` | C.001 | todo |
+| C.010 | parser `validate()` (D28) + parser-js pointer goldens | parser-js `asyncapi-document-resolved/-unresolved` | C.009 | todo |
+| C.011 | `validate` command (stylish/json, fail-severity, save-output, exit codes) | `commands/validate.ts`, `services/validation.service.ts` | C.003, C.010 | todo |
+
+## Phase G1: generator engine
+
+| id | task | upstream | deps | status |
+|---|---|---|---|---|
+| G.001 | JSONPath in asyncapi-parser (D35) | ZenWave `dsl-kotlin` `JSONPath` + `JSONPathTest` | - | todo |
+| G.002 | module `asyncapi-generator`; semantic helpers (role × action, services by tag, operation messages, reply, filters) | ZenWave `AbstractAsyncapiGenerator` | G.001 | todo |
+| G.003 | manifest model, validation, options resolution (D36) | ZenWave `@DocumentedOption` | G.002 | todo |
+| G.004 | slot walker + rendering (`target`, `when`, `overwrite`, non-`.hbs` copy) + `models` via Modelina | ZenWave `generateTemplateOutput` | G.003, H.005, C.005 | todo |
+| G.005 | built-in helper library (casing, JSONPath, imports, Modelina type names) | ZenWave `AsyncapiHandlebarsHelpers` | G.004 | todo |
+| G.006 | set loaders (built-in, dir, zip, https, git) + cache | | G.003, C.003 | todo |
+| G.007 | `generate fromTemplate`, `new template`, `generate client` error (D40) | `commands/generate/fromTemplate.ts`, `commands/new/template.ts` | G.004, G.006, C.002 | todo |
+| G.008 | example SDK template set (test fixture) + end-to-end tests | ZenWave `SpringCloudStreamTemplates` | G.005, G.007 | todo |
+
+## Phase G2/G3/G4: built-in sets, script helpers
+
+| id | task | upstream | deps | status |
+|---|---|---|---|---|
+| G.009 | `sampleOf` = openapi-sampler port + goldens | openapi-sampler | G.005 | todo |
+| G.010 | `markdown` set + goldens on D11 corpus | markdown-template 2.0.0 | G.008, G.009 | todo |
+| G.011 | `html` set + vendored react-component standalone bundle; smoke | html-template 3.5.6 | G.008 | todo |
+| G.012 | script helpers: `helpers/*.js` via js-interpreter-kmp, `--trust-template-scripts` (D38) | | G.008, J.008 | todo |
+
+## Phase C3/C4: bundle, optimize, diff
+
+| id | task | upstream | deps | status |
+|---|---|---|---|---|
+| C.012 | parser `bundle()` + oracle | `@asyncapi/bundler` | C.001 | todo |
+| C.013 | `bundle` command | `commands/bundle.ts` | C.003, C.012 | todo |
+| C.014 | module `asyncapi-tools` + optimize | `@asyncapi/optimizer` | C.001 | todo |
+| C.015 | diff (same rule table, overrides) | `@asyncapi/diff` | C.014 | todo |
+| C.016 | `optimize`, `diff` commands | `commands/{optimize,diff}.ts` | C.003, C.014, C.015 | todo |
+
+## Phase D: distribution (D26)
+
+| id | task | deps | status |
+|---|---|---|---|
+| D.001 | fat jar + jbang catalog | C.016, G.012 | todo |
+| D.002 | GraalVM native-image (linux-x64/arm64, macos-arm64, windows-x64) | D.001 | todo |
+| D.003 | npm package (`@asyncapi/cli-kmp`) | C.016, G.012 | todo |
+| D.004 | Docker image | D.002 | todo |
+| D.005 | release workflow per module + CLI artifacts (RELEASING.md TODO) | D.001..D.004 | todo |
+
 ## Excluded src
 
 | upstream src | reason |

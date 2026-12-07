@@ -134,3 +134,92 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 ## D23 — Native, .NET and Python out of first delivery (amends D6, D9; defers OQ3)
 - **Decision:** first delivery = JVM + Node only (parser, Modelina, CLI). Phase 7 (C ABI, .NET/Python wrappers) postponed until everything is delivered and tested; OQ3 deferred with it.
 - **Why:** owner decision; ship and validate the JVM/JS tooling first.
+
+---
+CLI + generator (grilling 2026-12-07). Functional spec: `.upstream/cli` (v6.3.1), `.upstream/generator` (3.5.2). Plan: `porting/cli-port.md`.
+
+## D24 — CLI: upstream command surface, clean flags
+- **Decision:** keep upstream command names, positional args, exit-code ranges (`src/errors/error-codes.ts`: 10–17 document/validation/diff, 20–27 generation, 30–37 files, 40–46 network, 50–59 args/config, 60–65 servers, 1/127/130) and the `--json` envelope `{status, message, data, errors[{code, message}]}`. Flags may diverge where upstream is poor; every divergence listed in the flag mapping table of `porting/cli-port.md`.
+- **Alternatives:** drop-in (same flags/output/exit codes); clean CLI with feature parity only (like D20).
+- **Why:** a CLI lives in scripts/CI/GitHub Action: commands and exit codes are the contract. Upstream per-language Modelina flags cover 5 of 12 languages: not worth copying as the only interface.
+
+## D25 — CLI scope and phases
+- **Decision:** C1 `generate models`, `format`, `pretty`, `config context|auth|versions|analytics`, `new file`; C2 `validate`; C3 `bundle`; C4 `optimize`, `diff`. Generator commands per D41. Out permanently: `convert`, `start studio|preview|api`, `studio install`, `generate client`. `diff` replaces upstream diff with the same rule table (breaking/non-breaking/unclassified, overrides, exit 17).
+- **Why:** owner decision. `generate models` is the #3664 goal and nearly done; `start*` are Node web servers/apps with no place in KMP.
+- **Note:** CLI is not user-tested until all phases are complete.
+
+## D26 — CLI distribution: fat jar + GraalVM native-image + npm
+- **Decision:** builds: JVM fat jar, GraalVM native-image binaries (linux-x64/arm64, macos-arm64, windows-x64), npm package (Kotlin/JS). v1 channels: npm, GitHub release binaries, Docker, jbang. brew/sdkman/choco later. No Kotlin/Native CLI.
+- **Alternatives:** Kotlin/Native binary; JVM only.
+- **Why:** json-schema-ref-parser-kmp ships jvm+js only; native-image gives a JDK-free binary today. Independent of phase 7 (D23): native-image is a packaging of the JVM build, not the C ABI.
+
+## D27 — CLI framework: clikt
+- **Decision:** clikt 5 in commonMain, `SuspendingCliktCommand` (parser is suspend, D8); thin `main` per platform. Own `ApplicationError(code, exitCode)` + `--json` rendering on top of clikt errors (D24).
+- **Alternatives:** kotlinx-cli (archived); hand-written parser.
+- **Why:** KMP, nested subcommands, completion, no reflection (native-image friendly).
+
+## D28 — Structural validation as opt-in parser step `validate()`
+- **Decision:** validation = (1) load errors (YAML/JSON, missing/unsupported version) → exit 10; (2) unresolved `$ref` → exit 12; (3) JSON Schema validation against the official `@asyncapi/specs` schema of the document version (2.x and 3.x), with pointer + line/column → exit 11; (4) existing parser diagnostics (traits, schemaFormat). Implemented as opt-in step `validate()` of asyncapi-parser, results in `parserDiagnostics`. Library: `io.github.optimumcode:json-schema-validator-objects` (validates plain maps), after a spike; fallback = own draft-07 subset validator. Schemas vendored, pinned to the `@asyncapi/specs` version used by parser-js 3.6.0. CLI flags: `--diagnostics-format stylish|json` (others rejected), `--fail-severity`, `--log-diagnostics`, `-s/--save-output`. No Spectral/semantic rules, `--score`, `--suppress*`, `--watch`.
+- **Alternatives:** separate `asyncapi-validator` module; validation inside the CLI only.
+- **Why:** validation needs parser internals (unresolved source, resolved graph, source locations); parsers are expected to validate (parser-js does); fits the opt-in step pattern (D2, D4). Cost accepted: validator lib + schemas in the parser artifact.
+- **Oracle:** set of (pointer, severity) vs parser-js `asyncapi-document-resolved`/`-unresolved`; messages free.
+- **Supersedes:** the exclusion in `asyncapi-parser/docs/asyncapi-parser/04-validation-reference-only.md` (structural part only).
+
+## D29 — `generate models`: declarative Modelina config + preset registry
+- **Decision:** asyncapi-modelina (commonMain) gets a serializable config model (language, generator options, file options, presets by name with options) + a registry of built-in presets by name. Reused by phase 7 (D9 native, OQ3). CLI: `generate models <lang> <file>`, `-o` (absent = stdout), `--packageName`, `--namespace`, `--config <yaml|json>`, `--preset name[:k=v,...]` (repeatable), `--option k=v` (repeatable); upstream per-language flags accepted as aliases. Custom `typeMapping`/`constraints` (callbacks) library-only.
+- **Why:** one data-driven source for CLI and native; aliases keep scripts/Action working.
+
+## D30 — CLI input and network
+- **Decision:** upstream resolution order (`.`-prefixed or existing file → http(s) URL → context name → current context → `asyncapi.{json,yml,yaml}` in cwd) + `-` = stdin. Same context/auth files as upstream (`~/.asyncapi-cli`, `~/.asyncapi/config.json`). Auth and proxy (`HTTPS_PROXY`/`NO_PROXY`, `--proxyHost/--proxyPort`) apply to every fetch incl. remote `$ref` (upstream: main document only). Remote `$ref` on by default.
+- **Why:** interoperable with an installed upstream CLI; fixes upstream proxy gap.
+
+## D31 — CLI oracle
+- **Decision:** `oracle/cli` harness runs pinned `@asyncapi/cli@6.3.1` on `oracle/cli/cases/*.json` (command, args, fixtures) → committed goldens (exit code, `--json` stdout, generated file tree). Kotlin tests run commands in-process on JVM and JS. Equality per command: `generate models` file tree byte-exact; `validate` exit code + (pointer, severity) set; `bundle`/`optimize`/`format`/`pretty` document equal as value incl. key order (YAML style free); `diff` change list exact + exit code; exit codes identical where flags are shared; `config`/`new file` own tests. Fixtures: D11 corpus + `.upstream/cli/test/fixtures`.
+- **Why:** same model as D10/D17; criteria relaxed only where D24 allows divergence.
+
+## D32 — CLI versioning, no telemetry
+- **Decision:** independent version starting 0.x (not 6.x); `--version`/`config versions` show cli/parser/modelina. No telemetry: `config analytics` exists for name compatibility, prints "no telemetry collected", exit 0.
+- **Alternatives:** keep upstream New Relic metrics.
+- **Why:** no unrequested network calls, no SaaS dependency, simpler native binaries; 0.x signals not a drop-in.
+
+## D33 — `bundle()` in the parser; optimize and diff in `asyncapi-tools`
+- **Decision:** bundling (inline external `$ref`s into one document; upstream `@asyncapi/bundler`) is a parser step (`bundle()`), next to `dereference()`, using JSRP loaders. Optimize (`@asyncapi/optimizer`) and diff (`@asyncapi/diff`) live in a new module `asyncapi-tools` depending on the parser.
+- **Alternatives:** all inside `asyncapi-cli`; all in the parser.
+- **Why:** bundle needs unresolved source + loaders; optimize/diff are transformations/analyses with own rule tables and would bloat the parser for consumers that only resolve. Both reusable from build plugins.
+
+## D34 — Generator: own SDK-generator framework, no `@asyncapi/generator` compatibility
+- **Decision:** new module `asyncapi-generator`, not compatible with upstream JS templates, React render engine, npm install, hooks or `AsyncAPIDocument`. Purpose: generate SDKs (producer/consumer APIs, implementations, test doubles) and docs, not project scaffolds. Model: ZenWave `AbstractAsyncapiGenerator`: walker resolves role (`provider`/`client`) × action → producer/consumer, groups operations into services by tag, common filters (`operationIds`, `excludeOperationIds`, `bindingTypes`), and renders a **template set** into **slots**. AsyncAPI 3.x only (2.x rejected; no `convert`). Models via Modelina in the same run. Not ported: java-template, java-spring-cloud-stream-template (scaffolds; SCSt also 2.x only), baked-in websocket/kafka clients (experimental, Quarkus ones are scaffolds).
+- **Alternatives:** (a) not port, delegate to upstream; (b) Node engine running JS templates; (d) models + a few rewritten templates.
+- **Why:** owner decision: enterprise focus needs SDKs and a way for each organization to provide its own; upstream components hardcode `python|javascript|dart|java` tables and offer no extension point.
+
+## D35 — Template input = resolved map + JSONPath + semantic helpers
+- **Decision:** templates receive the resolved map (3.x, with parser ids) plus a per-slot context (`serviceName`, `operations`, `messages`, `channel`, ...). Access via a basic KMP JSONPath (properties, arrays, wildcards, simple filters) added to asyncapi-parser, ported from ZenWave `dsl-kotlin` (`io.zenwave360.language.utils.JSONPath`). AsyncAPI 3 semantics (operation messages ⊆ channel messages, reply, role × action, services by tag) only in generator semantic helpers, tested on the D11 corpus. No typed document layer.
+- **Alternatives:** typed AsyncAPI 3 views in the parser; parser-js `AsyncAPIDocument`.
+- **Why:** text templates (D36) cannot use types; JSONPath removes the cast noise; spec knowledge still written once (helpers); no parallel API to keep in sync with the spec. ZenWave proves the model.
+
+## D36 — Template sets are text: manifest + templates, loaded at runtime
+- **Decision:** a template set = directory/zip with `asyncapi-template.yaml` (name, description, accepted `asyncapi` range, documented typed `options`, `partials/`, `helpers/`, optional `models` = Modelina config (D29), `templates[]` = `slot`, `template`, `target` (expression), `when` (expression), `overwrite`) + template files; non-`.hbs` files copied as-is. Slots: `common`, `producer`, `producerByService|Operation|Channel`, `consumer*` equivalents, `byMessage`, `bySchema`, `byServer`. Options via `-p k=v`, `--config`, manifest defaults. Sources: built-in name (embedded resources), local dir/zip, https zip (auth/proxy per D30), `git+https://host/org/repo.git#ref[:subdir]` (archive download, fallback system git). Cache `~/.asyncapi/templates/<hash>`, `--no-cache`. No Maven/npm coordinates in v1. No compiled (Kotlin/ServiceLoader) plugins.
+- **Alternatives:** Kotlin DSL templates (compiled; plugin loading impossible on native-image and impractical on Kotlin/JS).
+- **Why:** sets are data: loadable on JVM, Node and native-image alike, editable without toolchain, distributable as plain archives.
+
+## D37 — Template engine: own `handlebars-kmp`
+- **Decision:** new module `handlebars-kmp`: port of handlebars.js 4.x to commonMain (mustache, block helpers, `else`/inverse, `@data`, partials, subexpressions, escaping, whitespace control). Done = handlebars.js `spec/` + mustache spec suites green on JVM and JS.
+- **Alternatives:** korlibs-template (Jinja/Twig; single maintainer, korlibs deps); KTM (logic-less Mustache); new syntax.
+- **Why:** mechanically verifiable port (AFK agents); ZenWave already uses Handlebars; Handlebars helpers map naturally to JS helpers (D38).
+
+## D38 — JS helpers in template sets via `js-interpreter-kmp`
+- **Decision:** a set may ship `helpers/*.js` with pure functions registered as template helpers. Executed by new module `js-interpreter-kmp`: port of karate-v2 `karate-js` (MIT; Java JS interpreter) to commonMain: hand-written lexer (upstream JFlex), Kotlin Regex under the D15 rule, kotlinx-datetime; no Java interop (`JavaBridge` dropped), host values = live views of maps/lists (cycles-safe, no copy); sandboxed by construction. Done = pinned test262 subset. Scripts from remote sets need `--trust-template-scripts`. No `require`, npm or I/O. Generator MVP works without scripts.
+- **Alternatives:** Rhino (JVM) + platform JS (Node); GraalJS (+80 MB); QuickJS (native).
+- **Fallback:** if the port stalls, `expect/actual` Rhino (JVM) / native JS (Node).
+- **Why:** helpers become data that travel with the set; same interpreter and behavior on every runtime; test262 = mechanical oracle.
+
+## D39 — Built-in template sets: markdown and html
+- **Decision:** `markdown`: Handlebars port of asyncapi/markdown-template 2.0.0, same params (`frontMatter`, `outFilename`, `toc`, `version`), oracle = byte-exact goldens on the D11 corpus; example payloads via built-in helper `sampleOf(schema)` = port of openapi-sampler (own oracle). `html`: HTML shell + embedded document + vendored, pinned standalone bundle of `@asyncapi/react-component` (client-side rendering); params `baseHref`, `singleFile`, `outFilename`, `favicon`, `config`, `version`, `sidebarOrganization`; no `pdf` (headless browser), no SSR; smoke tests only. After parity both sets may be enriched freely (goldens become ours).
+- **Why:** keep offering docs generation; markdown is deterministic text (cheap oracle); html via standalone bundle avoids porting React.
+
+## D40 — Generator CLI commands
+- **Decision:** `generate fromTemplate <file> <set>` with `-o`, `-p k=v`, `--force-write`, `--no-overwrite <glob>`, `--trust-template-scripts`, `--no-cache`; npm-specific flags (`--install`, `--registry-*`, `--disable-hook`) rejected with a clear error. `new template` scaffolds a text template set (manifest, sample template, `partials/`, `helpers/`). `generate client` out (error suggesting `generate fromTemplate`).
+
+## D41 — Modules, coordinates, phase order
+- **Decision:** modules `js-interpreter-kmp`, `handlebars-kmp` (generic, named as if independent of AsyncAPI, extractable later), `asyncapi-tools`, `asyncapi-generator`, plus additions to `asyncapi-parser` (JSONPath, `validate()`, `bundle()`), `asyncapi-modelina` (D29) and `asyncapi-cli`. All under groupId `com.asyncapi.kmp`; packages `com.asyncapi.kmp.<module>` (e.g. `com.asyncapi.kmp.jsinterpreter`, `com.asyncapi.kmp.handlebars`). Phases: J (JS interpreter), H (Handlebars), C1, C2, G1 (engine), G2 (markdown), G3 (html), G4 (JS helpers), C3, C4, D (distribution). J and C1 may run in parallel. Build-tool plugins (Maven/Gradle) after the CLI is validated (OQ20).
+- **Why:** owner decisions; start with the JS engine; one groupId already in use.

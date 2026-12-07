@@ -1,0 +1,41 @@
+{
+  "case": "rust/consts-falsy.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q150+Q151+Q152+Q160+Q161+Q180+Q181+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Consts",
+      "result": "// Consts represents a Consts model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Consts {\n    #[serde(rename=\"boolFalse\")]\n    pub bool_false: bool,\n    #[serde(rename=\"boolTrue\")]\n    pub bool_true: bool,\n    #[serde(rename=\"intZero\")]\n    pub int_zero: i32,\n    #[serde(rename=\"intOne\")]\n    pub int_one: i32,\n    #[serde(rename=\"numZero\", skip_serializing_if = \"Option::is_none\")]\n    pub num_zero: Option<f64>,\n    #[serde(rename=\"strEmpty\")]\n    pub str_empty: String,\n    #[serde(rename=\"strA\")]\n    pub str_a: String,\n    #[serde(rename=\"enumFalse\", skip_serializing_if = \"Option::is_none\")]\n    pub enum_false: Option<Box<crate::EnumFalse>>,\n    #[serde(rename=\"enumTrue\", skip_serializing_if = \"Option::is_none\")]\n    pub enum_true: Option<Box<crate::EnumTrue>>,\n    #[serde(rename=\"levelZero\", skip_serializing_if = \"Option::is_none\")]\n    pub level_zero: Option<Box<crate::LevelZero>>,\n    #[serde(rename=\"levelOne\", skip_serializing_if = \"Option::is_none\")]\n    pub level_one: Option<Box<crate::LevelOne>>,\n    #[serde(rename=\"kindEmpty\", skip_serializing_if = \"Option::is_none\")]\n    pub kind_empty: Option<Box<crate::KindEmpty>>,\n    #[serde(rename=\"kindA\", skip_serializing_if = \"Option::is_none\")]\n    pub kind_a: Option<Box<crate::KindA>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "EnumFalse",
+      "result": "// EnumFalse represents a EnumFalse model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum EnumFalse {\n    #[serde(rename=\"false\")]\n    False,\n    #[serde(rename=\"true\")]\n    True,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "EnumTrue",
+      "result": "// EnumTrue represents a EnumTrue model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum EnumTrue {\n    #[serde(rename=\"false\")]\n    False,\n    #[serde(rename=\"true\")]\n    True,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "LevelZero",
+      "result": "// LevelZero represents a LevelZero model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum LevelZero {\n    #[serde(rename=\"0\")]\n    Number_0,\n    #[serde(rename=\"1\")]\n    Number_1,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "LevelOne",
+      "result": "// LevelOne represents a LevelOne model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum LevelOne {\n    #[serde(rename=\"0\")]\n    Number_0,\n    #[serde(rename=\"1\")]\n    Number_1,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindEmpty",
+      "result": "// KindEmpty represents a KindEmpty model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum KindEmpty {\n    #[serde(rename=\"\")]\n    Empty,\n    #[serde(rename=\"a\")]\n    A,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindA",
+      "result": "// KindA represents a KindA model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum KindA {\n    #[serde(rename=\"\")]\n    Empty,\n    #[serde(rename=\"a\")]\n    A,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

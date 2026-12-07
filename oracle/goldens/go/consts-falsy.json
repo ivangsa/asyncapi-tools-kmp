@@ -1,0 +1,41 @@
+{
+  "case": "go/consts-falsy.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q150+Q151+Q152+Q160+Q161+Q180+Q181+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Consts",
+      "result": "type Consts struct {\n  BoolFalse bool\n  BoolTrue bool\n  IntZero int\n  IntOne int\n  NumZero float64\n  StrEmpty string\n  StrA string\n  EnumFalse *EnumFalse\n  EnumTrue *EnumTrue\n  LevelZero *LevelZero\n  LevelOne *LevelOne\n  KindEmpty *KindEmpty\n  KindA *KindA\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "EnumFalse",
+      "result": "type EnumFalse uint\n\nconst (\n  EnumFalseFalse EnumFalse = iota\n  EnumFalseTrue\n)\n\n// Value returns the value of the enum.\nfunc (op EnumFalse) Value() any {\n\tif op >= EnumFalse(len(EnumFalseValues)) {\n\t\treturn nil\n\t}\n\treturn EnumFalseValues[op]\n}\n\nvar EnumFalseValues = []any{false,true}\nvar ValuesToEnumFalse = map[any]EnumFalse{\n  EnumFalseValues[EnumFalseFalse]: EnumFalseFalse,\n  EnumFalseValues[EnumFalseTrue]: EnumFalseTrue,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "EnumTrue",
+      "result": "type EnumTrue uint\n\nconst (\n  EnumTrueFalse EnumTrue = iota\n  EnumTrueTrue\n)\n\n// Value returns the value of the enum.\nfunc (op EnumTrue) Value() any {\n\tif op >= EnumTrue(len(EnumTrueValues)) {\n\t\treturn nil\n\t}\n\treturn EnumTrueValues[op]\n}\n\nvar EnumTrueValues = []any{false,true}\nvar ValuesToEnumTrue = map[any]EnumTrue{\n  EnumTrueValues[EnumTrueFalse]: EnumTrueFalse,\n  EnumTrueValues[EnumTrueTrue]: EnumTrueTrue,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "LevelZero",
+      "result": "type LevelZero uint\n\nconst (\n  LevelZeroNumber_0 LevelZero = iota\n  LevelZeroNumber_1\n)\n\n// Value returns the value of the enum.\nfunc (op LevelZero) Value() any {\n\tif op >= LevelZero(len(LevelZeroValues)) {\n\t\treturn nil\n\t}\n\treturn LevelZeroValues[op]\n}\n\nvar LevelZeroValues = []any{0,1}\nvar ValuesToLevelZero = map[any]LevelZero{\n  LevelZeroValues[LevelZeroNumber_0]: LevelZeroNumber_0,\n  LevelZeroValues[LevelZeroNumber_1]: LevelZeroNumber_1,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "LevelOne",
+      "result": "type LevelOne uint\n\nconst (\n  LevelOneNumber_0 LevelOne = iota\n  LevelOneNumber_1\n)\n\n// Value returns the value of the enum.\nfunc (op LevelOne) Value() any {\n\tif op >= LevelOne(len(LevelOneValues)) {\n\t\treturn nil\n\t}\n\treturn LevelOneValues[op]\n}\n\nvar LevelOneValues = []any{0,1}\nvar ValuesToLevelOne = map[any]LevelOne{\n  LevelOneValues[LevelOneNumber_0]: LevelOneNumber_0,\n  LevelOneValues[LevelOneNumber_1]: LevelOneNumber_1,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindEmpty",
+      "result": "type KindEmpty uint\n\nconst (\n  KindEmptyEmpty KindEmpty = iota\n  KindEmptyA\n)\n\n// Value returns the value of the enum.\nfunc (op KindEmpty) Value() any {\n\tif op >= KindEmpty(len(KindEmptyValues)) {\n\t\treturn nil\n\t}\n\treturn KindEmptyValues[op]\n}\n\nvar KindEmptyValues = []any{\"\",\"a\"}\nvar ValuesToKindEmpty = map[any]KindEmpty{\n  KindEmptyValues[KindEmptyEmpty]: KindEmptyEmpty,\n  KindEmptyValues[KindEmptyA]: KindEmptyA,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindA",
+      "result": "type KindA uint\n\nconst (\n  KindAEmpty KindA = iota\n  KindAA\n)\n\n// Value returns the value of the enum.\nfunc (op KindA) Value() any {\n\tif op >= KindA(len(KindAValues)) {\n\t\treturn nil\n\t}\n\treturn KindAValues[op]\n}\n\nvar KindAValues = []any{\"\",\"a\"}\nvar ValuesToKindA = map[any]KindA{\n  KindAValues[KindAEmpty]: KindAEmpty,\n  KindAValues[KindAA]: KindAA,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

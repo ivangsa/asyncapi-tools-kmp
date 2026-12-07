@@ -1,0 +1,43 @@
+{
+  "case": "csharp/consts-falsy.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q150+Q151+Q152+Q160+Q161+Q180+Q181+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Consts",
+      "result": "public partial class Consts\n{\n  private bool boolFalse;\n  private bool boolTrue;\n  private int intZero;\n  private int intOne;\n  private double? numZero;\n  private const string strEmpty = \"\";\n  private const string strA = \"a\";\n  private const EnumFalse? enumFalse = EnumFalse?.RESERVED_FALSE;\n  private const EnumTrue? enumTrue = EnumTrue?.RESERVED_TRUE;\n  private const LevelZero? levelZero = LevelZero?.NUMBER_0;\n  private const LevelOne? levelOne = LevelOne?.NUMBER_1;\n  private const KindEmpty? kindEmpty = KindEmpty?.EMPTY;\n  private const KindA? kindA = KindA?.A;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public bool BoolFalse \n  {\n    get { return boolFalse; }\n    set { this.boolFalse = value; }\n  }\n\n  public bool BoolTrue \n  {\n    get { return boolTrue; }\n    set { this.boolTrue = value; }\n  }\n\n  public int IntZero \n  {\n    get { return intZero; }\n    set { this.intZero = value; }\n  }\n\n  public int IntOne \n  {\n    get { return intOne; }\n    set { this.intOne = value; }\n  }\n\n  public double? NumZero \n  {\n    get { return numZero; }\n    set { this.numZero = value; }\n  }\n\n  public string StrEmpty \n  {\n    get { return strEmpty; }\n  }\n\n  public string StrA \n  {\n    get { return strA; }\n  }\n\n  public EnumFalse? EnumFalse \n  {\n    get { return enumFalse; }\n  }\n\n  public EnumTrue? EnumTrue \n  {\n    get { return enumTrue; }\n  }\n\n  public LevelZero? LevelZero \n  {\n    get { return levelZero; }\n  }\n\n  public LevelOne? LevelOne \n  {\n    get { return levelOne; }\n  }\n\n  public KindEmpty? KindEmpty \n  {\n    get { return kindEmpty; }\n  }\n\n  public KindA? KindA \n  {\n    get { return kindA; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    },
+    {
+      "modelName": "EnumFalse",
+      "result": "public enum EnumFalse\n{\n  RESERVED_FALSE,\n  RESERVED_TRUE\n}\n\npublic static class EnumFalseExtensions\n{\n  public static bool? GetValue(this EnumFalse enumValue)\n  {\n    switch (enumValue)\n    {\n      case EnumFalse.RESERVED_FALSE: return false;\n      case EnumFalse.RESERVED_TRUE: return true;\n    }\n    return null;\n  }\n\n  public static EnumFalse? ToEnumFalse(dynamic? value)\n  {\n    switch (value)\n    {\n      case false: return EnumFalse.RESERVED_FALSE;\n      case true: return EnumFalse.RESERVED_TRUE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "EnumTrue",
+      "result": "public enum EnumTrue\n{\n  RESERVED_FALSE,\n  RESERVED_TRUE\n}\n\npublic static class EnumTrueExtensions\n{\n  public static bool? GetValue(this EnumTrue enumValue)\n  {\n    switch (enumValue)\n    {\n      case EnumTrue.RESERVED_FALSE: return false;\n      case EnumTrue.RESERVED_TRUE: return true;\n    }\n    return null;\n  }\n\n  public static EnumTrue? ToEnumTrue(dynamic? value)\n  {\n    switch (value)\n    {\n      case false: return EnumTrue.RESERVED_FALSE;\n      case true: return EnumTrue.RESERVED_TRUE;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "LevelZero",
+      "result": "public enum LevelZero\n{\n  NUMBER_0,\n  NUMBER_1\n}\n\npublic static class LevelZeroExtensions\n{\n  public static int? GetValue(this LevelZero enumValue)\n  {\n    switch (enumValue)\n    {\n      case LevelZero.NUMBER_0: return 0;\n      case LevelZero.NUMBER_1: return 1;\n    }\n    return null;\n  }\n\n  public static LevelZero? ToLevelZero(dynamic? value)\n  {\n    switch (value)\n    {\n      case 0: return LevelZero.NUMBER_0;\n      case 1: return LevelZero.NUMBER_1;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "LevelOne",
+      "result": "public enum LevelOne\n{\n  NUMBER_0,\n  NUMBER_1\n}\n\npublic static class LevelOneExtensions\n{\n  public static int? GetValue(this LevelOne enumValue)\n  {\n    switch (enumValue)\n    {\n      case LevelOne.NUMBER_0: return 0;\n      case LevelOne.NUMBER_1: return 1;\n    }\n    return null;\n  }\n\n  public static LevelOne? ToLevelOne(dynamic? value)\n  {\n    switch (value)\n    {\n      case 0: return LevelOne.NUMBER_0;\n      case 1: return LevelOne.NUMBER_1;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindEmpty",
+      "result": "public enum KindEmpty\n{\n  EMPTY,\n  A\n}\n\npublic static class KindEmptyExtensions\n{\n  public static string? GetValue(this KindEmpty enumValue)\n  {\n    switch (enumValue)\n    {\n      case KindEmpty.EMPTY: return \"\";\n      case KindEmpty.A: return \"a\";\n    }\n    return null;\n  }\n\n  public static KindEmpty? ToKindEmpty(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"\": return KindEmpty.EMPTY;\n      case \"a\": return KindEmpty.A;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindA",
+      "result": "public enum KindA\n{\n  EMPTY,\n  A\n}\n\npublic static class KindAExtensions\n{\n  public static string? GetValue(this KindA enumValue)\n  {\n    switch (enumValue)\n    {\n      case KindA.EMPTY: return \"\";\n      case KindA.A: return \"a\";\n    }\n    return null;\n  }\n\n  public static KindA? ToKindA(dynamic? value)\n  {\n    switch (value)\n    {\n      case \"\": return KindA.EMPTY;\n      case \"a\": return KindA.A;\n    }\n    return null;\n  }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

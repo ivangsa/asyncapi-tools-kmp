@@ -16,12 +16,10 @@ import kotlin.jvm.JvmName
 private fun applyNullable(model: ConstrainedMetaModel, type: String): String =
     if (model.options.isNullable) "$type | null" else type
 
-/** Rendered `const` value of [model], if any (upstream: truthy `options.const?.value`; custom constraints may return any value). */
-internal fun constValueOf(model: ConstrainedMetaModel): String? = when (val value = model.options.const?.value) {
-    null, false, "" -> null
-    is Number -> value.toDouble().let { if (it == 0.0 || it.isNaN()) null else jsToString(value) }
-    else -> jsToString(value)
-}
+/** Rendered `const` value of [model], if any. */
+// QUIRK Q182 (fixed): upstream checks a truthy `options.const?.value`, so a custom constant constraint returning
+// `false`/`0`/`""` renders no const. Ours: any non-null value. Default constraints only return non-empty strings.
+internal fun constValueOf(model: ConstrainedMetaModel): String? = model.options.const?.value?.let(::jsToString)
 
 public val TypeScriptDefaultTypeMapping: TypeScriptTypeMapping = TypeMapping(
     Object = { it.constrainedModel.name },

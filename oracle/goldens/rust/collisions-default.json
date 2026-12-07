@@ -1,0 +1,11 @@
+{
+  "case": "rust/collisions-default.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q150+Q151+Q152+Q160+Q161+Q180+Q181+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Collisions",
+      "result": "// Collisions represents a Collisions model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Collisions {\n    #[serde(rename=\"type\")]\n    pub reserved_type: String,\n    #[serde(rename=\"reserved_type\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_reserved_type: Option<i32>,\n    #[serde(rename=\"enum\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_enum: Option<String>,\n    #[serde(rename=\"reservedEnum\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_reserved_enum: Option<bool>,\n    #[serde(rename=\"reserved_enum\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_reserved_reserved_enum: Option<f64>,\n    #[serde(rename=\"reserved_return\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_return: Option<String>,\n    #[serde(rename=\"return\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_reserved_return: Option<i32>,\n    #[serde(rename=\"fooBar\", skip_serializing_if = \"Option::is_none\")]\n    pub foo_bar: Option<String>,\n    #[serde(rename=\"foo_bar\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_foo_bar: Option<f64>,\n    #[serde(rename=\"FooBar\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_reserved_foo_bar: Option<bool>,\n    #[serde(rename=\"1st\", skip_serializing_if = \"Option::is_none\")]\n    pub number_1st: Option<String>,\n    #[serde(rename=\"number_1st\", skip_serializing_if = \"Option::is_none\")]\n    pub reserved_number_1st: Option<i32>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

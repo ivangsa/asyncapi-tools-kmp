@@ -6,7 +6,7 @@ Be concise in commits and docs.
 ## Where things are
 - `docs/decisions.md`: ADR log D1..Dn. Binding. Cite ids (e.g. "D14") in commits/comments when relevant.
 - `docs/map-contract.md`, `docs/GLOSSARY.md`: parser → Modelina contract and vocabulary. Use glossary terms.
-- `porting/modelina-port.md`: scope, architecture, phases. `porting/port-manifest.md`: task list + status.
+- `porting/modelina-port.md`, `porting/cli-port.md` (CLI + generator): scope, architecture, phases. `porting/port-manifest.md`: task list + status.
 - `porting/upstream-quirks.md`, `porting/open-questions.md`.
 - `.upstream/` (gitignored, read-only): pinned upstream sources. Create/refresh with `sh porting/tools/fetch-upstream.sh`.
 - `oracle/`: Node harness + committed goldens (D10, D17).

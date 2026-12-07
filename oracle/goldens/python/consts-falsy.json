@@ -1,0 +1,56 @@
+{
+  "case": "python/consts-falsy.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q150+Q151+Q152+Q160+Q161+Q180+Q181+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Consts",
+      "result": "class Consts: \n  def __init__(self, input: Dict):\n    self._bool_false: bool = input['bool_false']\n    self._bool_true: bool = input['bool_true']\n    self._int_zero: int = input['int_zero']\n    self._int_one: int = input['int_one']\n    if 'num_zero' in input:\n      self._num_zero: float = input['num_zero']\n    self._str_empty: str = ''\n    self._str_a: str = 'a'\n    self._enum_false: EnumFalse = EnumFalse.RESERVED_FALSE\n    self._enum_true: EnumTrue = EnumTrue.RESERVED_TRUE\n    self._level_zero: LevelZero = LevelZero.NUMBER_0\n    self._level_one: LevelOne = LevelOne.NUMBER_1\n    self._kind_empty: KindEmpty = KindEmpty.EMPTY\n    self._kind_a: KindA = KindA.A\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def bool_false(self) -> bool:\n    return self._bool_false\n  @bool_false.setter\n  def bool_false(self, bool_false: bool):\n    self._bool_false = bool_false\n\n  @property\n  def bool_true(self) -> bool:\n    return self._bool_true\n  @bool_true.setter\n  def bool_true(self, bool_true: bool):\n    self._bool_true = bool_true\n\n  @property\n  def int_zero(self) -> int:\n    return self._int_zero\n  @int_zero.setter\n  def int_zero(self, int_zero: int):\n    self._int_zero = int_zero\n\n  @property\n  def int_one(self) -> int:\n    return self._int_one\n  @int_one.setter\n  def int_one(self, int_one: int):\n    self._int_one = int_one\n\n  @property\n  def num_zero(self) -> float:\n    return self._num_zero\n  @num_zero.setter\n  def num_zero(self, num_zero: float):\n    self._num_zero = num_zero\n\n  @property\n  def str_empty(self) -> str:\n    return self._str_empty\n\n  @property\n  def str_a(self) -> str:\n    return self._str_a\n\n  @property\n  def enum_false(self) -> EnumFalse:\n    return self._enum_false\n\n  @property\n  def enum_true(self) -> EnumTrue:\n    return self._enum_true\n\n  @property\n  def level_zero(self) -> LevelZero:\n    return self._level_zero\n\n  @property\n  def level_one(self) -> LevelOne:\n    return self._level_one\n\n  @property\n  def kind_empty(self) -> KindEmpty:\n    return self._kind_empty\n\n  @property\n  def kind_a(self) -> KindA:\n    return self._kind_a\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "EnumFalse",
+      "result": "class EnumFalse(Enum): \n  RESERVED_FALSE = \"false\"\n  RESERVED_TRUE = \"true\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "EnumTrue",
+      "result": "class EnumTrue(Enum): \n  RESERVED_FALSE = \"false\"\n  RESERVED_TRUE = \"true\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "LevelZero",
+      "result": "class LevelZero(Enum): \n  NUMBER_0 = 0\n  NUMBER_1 = 1",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "LevelOne",
+      "result": "class LevelOne(Enum): \n  NUMBER_0 = 0\n  NUMBER_1 = 1",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "KindEmpty",
+      "result": "class KindEmpty(Enum): \n  EMPTY = \"\"\n  A = \"a\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "KindA",
+      "result": "class KindA(Enum): \n  EMPTY = \"\"\n  A = \"a\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    }
+  ]
+}

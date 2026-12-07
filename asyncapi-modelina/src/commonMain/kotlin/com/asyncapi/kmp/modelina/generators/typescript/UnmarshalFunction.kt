@@ -25,7 +25,8 @@ private fun renderUnmarshalProperty(modelInstanceVariable: String, model: Constr
 
 /** Render the code for unmarshalling of regular properties; `""` (upstream `undefined` joined) for constants. */
 private fun unmarshalRegularProperty(propModel: ConstrainedObjectPropertyModel): String {
-    if (propModel.property.options.const != null) return ""
+    // QUIRK Q181 (fixed): upstream skips every const; consts without a rendered value are unmarshalled like regular properties
+    if (constValueOf(propModel.property) != null) return ""
     val modelInstanceVariable = "obj[\"${propModel.unconstrainedPropertyName}\"]"
     val unmarshalCode = renderUnmarshalProperty(modelInstanceVariable, propModel.property)
     return "if ($modelInstanceVariable !== undefined) {\n" +

@@ -1,0 +1,7 @@
+{
+  "description": "Dart: property keys whose constrained names collide (Q180), defaults",
+  "generator": "dart",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/property-collisions.json"
+}

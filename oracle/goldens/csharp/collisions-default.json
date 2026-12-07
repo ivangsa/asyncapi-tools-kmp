@@ -1,0 +1,13 @@
+{
+  "case": "csharp/collisions-default.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q150+Q151+Q152+Q160+Q161+Q180+Q181+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Collisions",
+      "result": "public partial class Collisions\n{\n  private string type;\n  private int? reservedType;\n  private string? reservedEnum;\n  private bool? reservedReservedEnum;\n  private double? reservedReservedReservedEnum;\n  private string? reservedReturn;\n  private int? reservedReservedReturn;\n  private string? fooBar;\n  private double? reservedFooBar;\n  private bool? reservedReservedFooBar;\n  private string? number_1st;\n  private int? reservedNumber_1st;\n  private Dictionary<string, dynamic>? additionalProperties;\n\n  public string Type \n  {\n    get { return type; }\n    set { this.type = value; }\n  }\n\n  public int? ReservedType \n  {\n    get { return reservedType; }\n    set { this.reservedType = value; }\n  }\n\n  public string? ReservedEnum \n  {\n    get { return reservedEnum; }\n    set { this.reservedEnum = value; }\n  }\n\n  public bool? ReservedReservedEnum \n  {\n    get { return reservedReservedEnum; }\n    set { this.reservedReservedEnum = value; }\n  }\n\n  public double? ReservedReservedReservedEnum \n  {\n    get { return reservedReservedReservedEnum; }\n    set { this.reservedReservedReservedEnum = value; }\n  }\n\n  public string? ReservedReturn \n  {\n    get { return reservedReturn; }\n    set { this.reservedReturn = value; }\n  }\n\n  public int? ReservedReservedReturn \n  {\n    get { return reservedReservedReturn; }\n    set { this.reservedReservedReturn = value; }\n  }\n\n  public string? FooBar \n  {\n    get { return fooBar; }\n    set { this.fooBar = value; }\n  }\n\n  public double? ReservedFooBar \n  {\n    get { return reservedFooBar; }\n    set { this.reservedFooBar = value; }\n  }\n\n  public bool? ReservedReservedFooBar \n  {\n    get { return reservedReservedFooBar; }\n    set { this.reservedReservedFooBar = value; }\n  }\n\n  public string? Number_1st \n  {\n    get { return number_1st; }\n    set { this.number_1st = value; }\n  }\n\n  public int? ReservedNumber_1st \n  {\n    get { return reservedNumber_1st; }\n    set { this.reservedNumber_1st = value; }\n  }\n\n  public Dictionary<string, dynamic>? AdditionalProperties \n  {\n    get { return additionalProperties; }\n    set { this.additionalProperties = value; }\n  }\n}",
+      "dependencies": [
+        "using System.Collections.Generic;"
+      ]
+    }
+  ]
+}

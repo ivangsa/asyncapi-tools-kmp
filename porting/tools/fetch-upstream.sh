@@ -16,3 +16,5 @@ fetch parser-js             https://github.com/asyncapi/parser-js.git           
 fetch avro-schema-parser    https://github.com/asyncapi/avro-schema-parser.git    v3.0.24
 fetch openapi-schema-parser https://github.com/asyncapi/openapi-schema-parser.git v3.0.24
 fetch spec                  https://github.com/asyncapi/spec.git                  v3.0.0
+fetch cli                   https://github.com/asyncapi/cli.git                   v6.3.1
+fetch generator             https://github.com/asyncapi/generator.git             @asyncapi/generator@3.5.2

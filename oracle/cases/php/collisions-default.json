@@ -1,0 +1,7 @@
+{
+  "description": "PHP: property keys whose constrained names collide (Q180), defaults",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/property-collisions.json"
+}
