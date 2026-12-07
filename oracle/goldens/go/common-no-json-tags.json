@@ -1,0 +1,26 @@
+{
+  "case": "go/common-no-json-tags.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Constrained",
+      "result": "type Constrained struct {\n  Code string ``\n  Short string ``\n  AnyPattern string ``\n  Date string ``\n  Quantity int ``\n  Big int ``\n  Ratio float64 ``\n  Factor float64 ``\n  Legacy float64 ``\n  Tags []string ``\n  Matrix [][]int ``\n  Pair []interface{} ``\n  Level *Level ``\n  Flag bool ``\n  Nested *NestedLimits ``\n  Limits map[string]int ``\n  Empty *EmptyObject ``\n  AdditionalProperties map[string]interface{} ``\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Level",
+      "result": "type Level uint\n\nconst (\n  LevelLow Level = iota\n  LevelMid\n  LevelHigh\n)\n\n// Value returns the value of the enum.\nfunc (op Level) Value() any {\n\tif op >= Level(len(LevelValues)) {\n\t\treturn nil\n\t}\n\treturn LevelValues[op]\n}\n\nvar LevelValues = []any{\"low\",\"mid\",\"high\"}\nvar ValuesToLevel = map[any]Level{\n  LevelValues[LevelLow]: LevelLow,\n  LevelValues[LevelMid]: LevelMid,\n  LevelValues[LevelHigh]: LevelHigh,\n}\n\n ",
+      "dependencies": []
+    },
+    {
+      "modelName": "NestedLimits",
+      "result": "type NestedLimits struct {\n  Count int ``\n  Label string ``\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "EmptyObject",
+      "result": "type EmptyObject struct {\n  \n}",
+      "dependencies": []
+    }
+  ]
+}

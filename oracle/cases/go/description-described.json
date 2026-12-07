@@ -1,0 +1,11 @@
+{
+  "description": "Go: GO_DESCRIPTION_PRESET (padded, empty and multi-line descriptions)",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "GO_DESCRIPTION_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/described.json"
+}

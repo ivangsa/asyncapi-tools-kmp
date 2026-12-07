@@ -9,6 +9,7 @@ Node harness running pinned upstream Modelina (+ D19 patches) to produce committ
 | `smoke/` | 1 | harness smoke test |
 | `typescript/` | 24 | TS generator options and presets (M2.001–M2.004) on JSON Schema inputs `inputs/jsonschema/` |
 | `kotlin/` | 16 | Kotlin generator options, complete models and presets (M4.014–M4.016) on JSON Schema inputs `inputs/jsonschema/` |
+| `go/` | 15 | Go generator options, complete models, discriminated unions, presets (M5.007–M5.009) on JSON Schema inputs `inputs/jsonschema/` + inline AsyncAPI |
 | `examples/` | 86 | D11 layer 2: upstream `examples/*` (generator, options, built-in presets, input). typescript 31, java 15, csharp 9, kotlin 6, go 5, javascript 5, python 5, php 4, scala 3, dart 2, cplusplus 1. Skipped: `cases/examples/SKIPPED.md` |
 | `asyncapi/` | 276 | D11 layer 3: `asyncapi/spec` v3.0.0 examples (18 single-file + 5 `social-media` multi-file via `inputUri`) × 12 generators, default options. Inputs: `inputs/asyncapi/`. Skipped: `cases/asyncapi/SKIPPED.md` |
 

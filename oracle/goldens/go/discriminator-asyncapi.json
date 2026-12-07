@@ -1,0 +1,36 @@
+{
+  "case": "go/discriminator-asyncapi.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Vehicle",
+      "result": "type Vehicle interface {\n  IsVehicleVehicleType()\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Cargo",
+      "result": "type Cargo struct {\n  Vehicle Vehicle\n  Spare Vehicle\n  Weight float64\n  Note *string\n  Count *int\n  Fragile *bool\n  Status *AnonymousSchema_12\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Car",
+      "result": "type Car struct {\n  VehicleType *VehicleType\n  RegistrationPlate string\n  Seats int\n  AdditionalProperties map[string]interface{}\n}\n\nfunc (r Car) IsVehicleVehicleType() {}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "VehicleType",
+      "result": "type VehicleType uint\n\nconst (\n  VehicleTypeCar VehicleType = iota\n  VehicleTypeTruck\n)\n\n// Value returns the value of the enum.\nfunc (op VehicleType) Value() any {\n\tif op >= VehicleType(len(VehicleTypeValues)) {\n\t\treturn nil\n\t}\n\treturn VehicleTypeValues[op]\n}\n\nvar VehicleTypeValues = []any{\"Car\",\"Truck\"}\nvar ValuesToVehicleType = map[any]VehicleType{\n  VehicleTypeValues[VehicleTypeCar]: VehicleTypeCar,\n  VehicleTypeValues[VehicleTypeTruck]: VehicleTypeTruck,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Truck",
+      "result": "type Truck struct {\n  VehicleType *VehicleType\n  RegistrationPlate string\n  Axles int\n  AdditionalProperties map[string]interface{}\n}\n\nfunc (r Truck) IsVehicleVehicleType() {}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "AnonymousSchema_12",
+      "result": "type AnonymousSchema_12 uint\n\nconst (\n  AnonymousSchema_12Loaded AnonymousSchema_12 = iota\n  AnonymousSchema_12InSpaceTransit\n  AnonymousSchema_12Delivered\n)\n\n// Value returns the value of the enum.\nfunc (op AnonymousSchema_12) Value() any {\n\tif op >= AnonymousSchema_12(len(AnonymousSchema_12Values)) {\n\t\treturn nil\n\t}\n\treturn AnonymousSchema_12Values[op]\n}\n\nvar AnonymousSchema_12Values = []any{\"loaded\",\"in transit\",\"delivered\"}\nvar ValuesToAnonymousSchema_12 = map[any]AnonymousSchema_12{\n  AnonymousSchema_12Values[AnonymousSchema_12Loaded]: AnonymousSchema_12Loaded,\n  AnonymousSchema_12Values[AnonymousSchema_12InSpaceTransit]: AnonymousSchema_12InSpaceTransit,\n  AnonymousSchema_12Values[AnonymousSchema_12Delivered]: AnonymousSchema_12Delivered,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

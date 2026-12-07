@@ -1,0 +1,7 @@
+{
+  "description": "Go: order schema (refs, enums, unions, tuples, dictionaries, nullable, reserved names), defaults",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

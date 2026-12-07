@@ -1,0 +1,7 @@
+{
+  "description": "Go: allOf/oneOf pets schema, defaults",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

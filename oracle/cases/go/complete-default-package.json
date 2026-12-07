@@ -1,0 +1,8 @@
+{
+  "description": "Go: complete models, default package",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json",
+  "completeModels": {}
+}

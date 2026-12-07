@@ -1,0 +1,76 @@
+{
+  "case": "go/complete-default-package.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "LineItemDiscount",
+      "result": "\npackage AsyncapiModels\n\ntype LineItemDiscount struct {\n  float64\n  Discount\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AdditionalProperties",
+      "result": "\npackage AsyncapiModels\n\ntype AdditionalProperties struct {\n  ModelinaAnyType interface{}\n  string\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "BillingAddress",
+      "result": "\npackage AsyncapiModels\n\ntype BillingAddress struct {\n  Address\n  string\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "TagsItem",
+      "result": "\npackage AsyncapiModels\n\ntype TagsItem struct {\n  string\n  float64\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AdditionalProperty",
+      "result": "\npackage AsyncapiModels\n\ntype AdditionalProperty struct {\n  LineItem\n  int\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Order",
+      "result": "\npackage AsyncapiModels\n\ntype Order struct {\n  Id string\n  Status *Status\n  Priority *Priority\n  Items []LineItem\n  Customer *Customer\n  ShippingAddress *Address\n  BillingAddress *BillingAddress\n  Tags []TagsItem\n  Coordinates []interface{}\n  Metadata map[string]string\n  Notes *string\n  Kind string\n  Version float64\n  Paid bool\n  Class string\n  Location string\n  Name string\n  Number_1stMinusChoice string\n  Anything interface{}\n  AdditionalProperties map[string]AdditionalProperty\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "\npackage AsyncapiModels\n\ntype Status uint\n\nconst (\n  StatusNew Status = iota\n  StatusInSpaceProgress\n  StatusShipped\n  StatusDeliveredPlusReturned\n  StatusEmpty\n)\n\n// Value returns the value of the enum.\nfunc (op Status) Value() any {\n\tif op >= Status(len(StatusValues)) {\n\t\treturn nil\n\t}\n\treturn StatusValues[op]\n}\n\nvar StatusValues = []any{\"new\",\"in progress\",\"shipped\",\"delivered+returned\",\"\"}\nvar ValuesToStatus = map[any]Status{\n  StatusValues[StatusNew]: StatusNew,\n  StatusValues[StatusInSpaceProgress]: StatusInSpaceProgress,\n  StatusValues[StatusShipped]: StatusShipped,\n  StatusValues[StatusDeliveredPlusReturned]: StatusDeliveredPlusReturned,\n  StatusValues[StatusEmpty]: StatusEmpty,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "\npackage AsyncapiModels\n\ntype Priority uint\n\nconst (\n  PriorityNumber_1 Priority = iota\n  PriorityNumber_2\n  PriorityNumber_3\n)\n\n// Value returns the value of the enum.\nfunc (op Priority) Value() any {\n\tif op >= Priority(len(PriorityValues)) {\n\t\treturn nil\n\t}\n\treturn PriorityValues[op]\n}\n\nvar PriorityValues = []any{1,2,3}\nvar ValuesToPriority = map[any]Priority{\n  PriorityValues[PriorityNumber_1]: PriorityNumber_1,\n  PriorityValues[PriorityNumber_2]: PriorityNumber_2,\n  PriorityValues[PriorityNumber_3]: PriorityNumber_3,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "LineItem",
+      "result": "\npackage AsyncapiModels\n\ntype LineItem struct {\n  Sku string\n  Quantity int\n  Price float64\n  Discount *LineItemDiscount\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Discount",
+      "result": "\npackage AsyncapiModels\n\ntype Discount struct {\n  Code string\n  Kind *DiscountKind\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "\npackage AsyncapiModels\n\ntype DiscountKind uint\n\nconst (\n  DiscountKindPercent DiscountKind = iota\n  DiscountKindFixed\n  DiscountKindNumber_3\n  DiscountKindTrue\n  DiscountKindCurlyleftQuotationCustomQuotationColonQuotationXQuotationCurlyright\n)\n\n// Value returns the value of the enum.\nfunc (op DiscountKind) Value() any {\n\tif op >= DiscountKind(len(DiscountKindValues)) {\n\t\treturn nil\n\t}\n\treturn DiscountKindValues[op]\n}\n\nvar DiscountKindValues = []any{\"percent\",\"fixed\",3,true,{\"custom\":\"x\"}}\nvar ValuesToDiscountKind = map[any]DiscountKind{\n  DiscountKindValues[DiscountKindPercent]: DiscountKindPercent,\n  DiscountKindValues[DiscountKindFixed]: DiscountKindFixed,\n  DiscountKindValues[DiscountKindNumber_3]: DiscountKindNumber_3,\n  DiscountKindValues[DiscountKindTrue]: DiscountKindTrue,\n  DiscountKindValues[DiscountKindCurlyleftQuotationCustomQuotationColonQuotationXQuotationCurlyright]: DiscountKindCurlyleftQuotationCustomQuotationColonQuotationXQuotationCurlyright,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Customer",
+      "result": "\npackage AsyncapiModels\n\ntype Customer struct {\n  Email string\n  Address *Address\n  PreviousOrders []Order\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "\npackage AsyncapiModels\n\ntype Address struct {\n  Street string\n  City string\n  Zip string\n  Country *Country\n  AdditionalProperties map[string]AdditionalProperties\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Country",
+      "result": "\npackage AsyncapiModels\n\ntype Country uint\n\nconst (\n  CountryEs Country = iota\n  CountryUs\n  CountryDe\n)\n\n// Value returns the value of the enum.\nfunc (op Country) Value() any {\n\tif op >= Country(len(CountryValues)) {\n\t\treturn nil\n\t}\n\treturn CountryValues[op]\n}\n\nvar CountryValues = []any{\"ES\",\"US\",\"DE\"}\nvar ValuesToCountry = map[any]Country{\n  CountryValues[CountryEs]: CountryEs,\n  CountryValues[CountryUs]: CountryUs,\n  CountryValues[CountryDe]: CountryDe,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

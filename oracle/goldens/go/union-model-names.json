@@ -1,0 +1,21 @@
+{
+  "case": "go/union-model-names.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Mixed",
+      "result": "type Mixed struct {\n  string\n  int\n  DictValue map[string]string\n  ListValue []float64\n  ListValue []Union\n  AnyValue interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Union",
+      "result": "type Union struct {\n  string\n  bool\n  AnyValue interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Holder",
+      "result": "type Holder struct {\n  Value *Mixed\n  Names *Mixed\n}",
+      "dependencies": []
+    }
+  ]
+}
