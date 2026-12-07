@@ -222,6 +222,10 @@ class CSharpGoldensTest {
                 }
                 csharpCommonPreset(presetOptions)
             }
+            "CSHARP_JSON_SERIALIZER_PRESET" -> {
+                if (options.isNotEmpty()) fail("unsupported $name options")
+                csharpJsonSerializerPreset()
+            }
             else -> fail("unsupported preset $name")
         }
     }
@@ -229,7 +233,6 @@ class CSharpGoldensTest {
     private companion object {
         /** Presets of later tasks. */
         val UNPORTED_PRESETS = mapOf(
-            "CSHARP_JSON_SERIALIZER_PRESET" to "M4.004",
             "CSHARP_NEWTONSOFT_SERIALIZER_PRESET" to "M4.005",
         )
     }
