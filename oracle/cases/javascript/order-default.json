@@ -1,0 +1,7 @@
+{
+  "description": "JavaScript: order schema, defaults",
+  "generator": "javascript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

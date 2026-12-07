@@ -1,0 +1,7 @@
+{
+  "description": "JavaScript: JS_COMMON_PRESET without options (no extra functions)",
+  "generator": "javascript",
+  "generatorOptions": {},
+  "presets": [{ "name": "JS_COMMON_PRESET" }],
+  "inputFile": "oracle/inputs/jsonschema/javascript-types.json"
+}

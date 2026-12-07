@@ -1,0 +1,21 @@
+{
+  "case": "javascript/constrained-default.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Constrained",
+      "result": "class Constrained {\n  code;\n  reservedShort;\n  anyPattern;\n  date;\n  quantity;\n  big;\n  ratio;\n  factor;\n  legacy;\n  tags;\n  matrix;\n  pair;\n  level;\n  flag;\n  nested;\n  limits;\n  empty;\n  additionalProperties;\n\n  constructor(input) {\n    this.code = input.code;\n    if (input.hasOwnProperty('reservedShort')) {\n      this.reservedShort = input.reservedShort;\n    }\n    if (input.hasOwnProperty('anyPattern')) {\n      this.anyPattern = input.anyPattern;\n    }\n    if (input.hasOwnProperty('date')) {\n      this.date = input.date;\n    }\n    this.quantity = input.quantity;\n    if (input.hasOwnProperty('big')) {\n      this.big = input.big;\n    }\n    this.ratio = input.ratio;\n    if (input.hasOwnProperty('factor')) {\n      this.factor = input.factor;\n    }\n    if (input.hasOwnProperty('legacy')) {\n      this.legacy = input.legacy;\n    }\n    this.tags = input.tags;\n    if (input.hasOwnProperty('matrix')) {\n      this.matrix = input.matrix;\n    }\n    if (input.hasOwnProperty('pair')) {\n      this.pair = input.pair;\n    }\n    if (input.hasOwnProperty('level')) {\n      this.level = input.level;\n    }\n    if (input.hasOwnProperty('flag')) {\n      this.flag = input.flag;\n    }\n    this.nested = input.nested;\n    if (input.hasOwnProperty('limits')) {\n      this.limits = input.limits;\n    }\n    if (input.hasOwnProperty('empty')) {\n      this.empty = input.empty;\n    }\n    if (input.hasOwnProperty('additionalProperties')) {\n      this.additionalProperties = input.additionalProperties;\n    }\n  }\n\n  get code() { return this.code; }\n  set code(code) { this.code = code; }\n\n  get reservedShort() { return this.reservedShort; }\n  set reservedShort(reservedShort) { this.reservedShort = reservedShort; }\n\n  get anyPattern() { return this.anyPattern; }\n  set anyPattern(anyPattern) { this.anyPattern = anyPattern; }\n\n  get date() { return this.date; }\n  set date(date) { this.date = date; }\n\n  get quantity() { return this.quantity; }\n  set quantity(quantity) { this.quantity = quantity; }\n\n  get big() { return this.big; }\n  set big(big) { this.big = big; }\n\n  get ratio() { return this.ratio; }\n  set ratio(ratio) { this.ratio = ratio; }\n\n  get factor() { return this.factor; }\n  set factor(factor) { this.factor = factor; }\n\n  get legacy() { return this.legacy; }\n  set legacy(legacy) { this.legacy = legacy; }\n\n  get tags() { return this.tags; }\n  set tags(tags) { this.tags = tags; }\n\n  get matrix() { return this.matrix; }\n  set matrix(matrix) { this.matrix = matrix; }\n\n  get pair() { return this.pair; }\n  set pair(pair) { this.pair = pair; }\n\n  get level() { return this.level; }\n  set level(level) { this.level = level; }\n\n  get flag() { return this.flag; }\n  set flag(flag) { this.flag = flag; }\n\n  get nested() { return this.nested; }\n  set nested(nested) { this.nested = nested; }\n\n  get limits() { return this.limits; }\n  set limits(limits) { this.limits = limits; }\n\n  get empty() { return this.empty; }\n  set empty(empty) { this.empty = empty; }\n\n  get additionalProperties() { return this.additionalProperties; }\n  set additionalProperties(additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "NestedLimits",
+      "result": "class NestedLimits {\n  count;\n  label;\n\n  constructor(input) {\n    this.count = input.count;\n    if (input.hasOwnProperty('label')) {\n      this.label = input.label;\n    }\n  }\n\n  get count() { return this.count; }\n  set count(count) { this.count = count; }\n\n  get label() { return this.label; }\n  set label(label) { this.label = label; }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "EmptyObject",
+      "result": "class EmptyObject {\n  constructor(input) {\n  \n  }\n}",
+      "dependencies": []
+    }
+  ]
+}

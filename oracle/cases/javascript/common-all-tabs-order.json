@@ -1,0 +1,7 @@
+{
+  "description": "JavaScript: JS_COMMON_PRESET marshalling + example, tabs",
+  "generator": "javascript",
+  "generatorOptions": { "indentation": { "type": "tabs", "size": 1 } },
+  "presets": [{ "name": "JS_COMMON_PRESET", "options": { "marshalling": true, "example": true } }],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

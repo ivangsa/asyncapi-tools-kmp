@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "Invoice",
+  "title": "Invoice",
+  "description": "An invoice (JavaScript-oriented: reserved names, special characters, references, tuples, unions, dictionaries).",
+  "type": "object",
+  "required": ["id", "class", "customer", "lines"],
+  "properties": {
+    "id": { "type": "integer" },
+    "class": { "type": "string" },
+    "return": { "type": "boolean" },
+    "name": { "type": "string" },
+    "length": { "type": "number" },
+    "constructor": { "type": "string" },
+    "total amount": { "type": "number" },
+    "$meta": { "type": "string" },
+    "1st-line": { "type": "string" },
+    "customer": { "$ref": "#/definitions/Customer" },
+    "lines": { "type": "array", "items": { "$ref": "#/definitions/Line" } },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "matrix": { "type": "array", "items": { "type": "array", "items": { "type": "integer" } } },
+    "position": { "type": "array", "items": [{ "type": "number" }, { "type": "number" }, { "$ref": "#/definitions/Customer" }] },
+    "status": { "type": "string", "enum": ["draft", "sent", "paid"] },
+    "constant": { "const": "fixed" },
+    "amountOrText": { "oneOf": [{ "type": "number" }, { "type": "string" }] },
+    "payer": { "oneOf": [{ "$ref": "#/definitions/Customer" }, { "type": "string" }] },
+    "notes": { "type": "object", "additionalProperties": { "type": "string" } },
+    "anything": {},
+    "nothing": { "type": "null" }
+  },
+  "patternProperties": { "^x-": { "type": "string" } },
+  "additionalProperties": { "$ref": "#/definitions/Line" },
+  "definitions": {
+    "Customer": {
+      "title": "Customer",
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "address": {
+          "title": "Address",
+          "type": "object",
+          "properties": { "street": { "type": "string" }, "zip": { "type": "integer" } },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "Line": {
+      "title": "Line",
+      "type": "object",
+      "required": ["sku", "quantity"],
+      "properties": {
+        "sku": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "price": { "type": "number" },
+        "discounts": { "type": "array", "items": { "type": "number" } }
+      },
+      "additionalProperties": false
+    }
+  }
+}

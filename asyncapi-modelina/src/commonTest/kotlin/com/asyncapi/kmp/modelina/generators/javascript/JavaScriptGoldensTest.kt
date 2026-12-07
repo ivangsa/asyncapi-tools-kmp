@@ -192,7 +192,7 @@ class JavaScriptGoldensTest {
     }
 
     /** Built-in presets by upstream export name. */
-    private val portedPresets = emptySet<String>()
+    private val portedPresets = setOf("JS_COMMON_PRESET")
 
     private fun unportedPreset(case: JsonObject): String? = case["presets"]?.jsonArray
         ?.map { it.jsonObject["name"]!!.jsonPrimitive.content }
@@ -200,7 +200,21 @@ class JavaScriptGoldensTest {
 
     private fun preset(json: JsonObject): JavaScriptPreset {
         val name = json["name"]!!.jsonPrimitive.content
-        fail("unsupported preset $name")
+        val options = json["options"]?.jsonObject ?: JsonObject(emptyMap())
+        return when (name) {
+            "JS_COMMON_PRESET" -> {
+                var presetOptions = JsCommonPresetOptions()
+                for ((key, value) in options) {
+                    presetOptions = when (key) {
+                        "marshalling" -> presetOptions.copy(marshalling = value.jsonPrimitive.boolean)
+                        "example" -> presetOptions.copy(example = value.jsonPrimitive.boolean)
+                        else -> fail("unsupported $name option $key")
+                    }
+                }
+                javaScriptCommonPreset(presetOptions)
+            }
+            else -> fail("unsupported preset $name")
+        }
     }
 
     private fun <E> enumValue(value: JsonElement, vararg values: Pair<String, E>): E {

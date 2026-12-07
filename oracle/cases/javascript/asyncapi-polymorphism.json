@@ -1,0 +1,7 @@
+{
+  "description": "JavaScript: AsyncAPI 3.0 polymorphic payload, defaults",
+  "generator": "javascript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/asyncapi/pets-polymorphism.yml"
+}
