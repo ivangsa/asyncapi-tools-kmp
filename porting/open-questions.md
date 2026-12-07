@@ -10,7 +10,6 @@ Closed: OQ4 → D17, OQ18 → Q181/Q182, OQ6 → D22, OQ7 → M3.004, OQ8 → `d
 - **OQ16 (D5, M1.018):** json-schema-ref-parser-kmp 0.9.24 `OnCircular.RESOLVE` leaves a `$ref` to a schema still being resolved (cycle) as a `{"$ref": ...}` map (target cached only after it completes). Modelina works around it (`input/JsonSchemaRefs.kt` `CircularRefs`: local leftover refs → same instance; external circular refs fail). Fix in JSRP and drop the workaround? Also: no map input API, so the processor serializes the named schema to JSON text (`jsonStringify`) and parses it back.
 - **OQ17 (D5, M1.018):** upstream dereferences relative to `process.cwd()`; `processResolvingRefs(input, options, baseUri)` defaults to JSRP `memory://anonymous` (local + absolute refs only). OK, or default to the current directory on JVM/Node?
 - **OQ10 (D15):** `FormatHelpers.indent` uses Kotlin `trim()`; JS `trim()` also strips U+001C..U+001F, U+FEFF. Add `jsTrim` only if a golden fails?
-- **OQ18 (D19):** TS generator `constValueOf` replicates upstream truthy `const.value` checks (null/false/""/0 = no const) to match goldens. Upstream bug like Q15? Fix + oracle patch, or accept as rendering semantics.
 - **OQ19 (D28, C.009):** json-schema-validator-objects draft-07 support and error pointers on `@asyncapi/specs` schemas; fallback own draft-07 subset.
 - **OQ20 (D41):** Maven/Gradle plugins for generator/models: needed, after the CLI is validated.
 - **OQ21 (D38, J.001):** karate-v2 `karate-js` syntax scope and test262 subset to pin.
