@@ -1,0 +1,11 @@
+{
+  "description": "PHP: complete models, explicit strict types, nested namespace",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json",
+  "completeModels": {
+    "namespace": "Acme\\Pets",
+    "declareStrictTypes": true
+  }
+}

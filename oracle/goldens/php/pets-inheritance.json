@@ -1,0 +1,46 @@
+{
+  "case": "php/pets-inheritance.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q15+Q150+Q151+Q152+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "PetStore",
+      "result": "final class PetStore\n{\n  private ?array $pets;\n  private mixed $featured;\n  private ?Person $owner;\n\n  public function getPets(): ?array { return $this->pets; }\n  public function setPets(?array $pets): void { $this->pets = $pets; }\n\n  public function getFeatured(): mixed { return $this->featured; }\n  public function setFeatured(mixed $featured): void { $this->featured = $featured; }\n\n  public function getOwner(): ?Person { return $this->owner; }\n  public function setOwner(?Person $owner): void { $this->owner = $owner; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Cat",
+      "result": "final class Cat\n{\n  private string $name;\n  private ?int $age;\n  private ?string $kind;\n  private bool $indoor;\n  private ?int $lives;\n  private mixed $additionalProperties;\n\n  public function getName(): string { return $this->name; }\n  public function setName(string $name): void { $this->name = $name; }\n\n  public function getAge(): ?int { return $this->age; }\n  public function setAge(?int $age): void { $this->age = $age; }\n\n  public function getKind(): ?string { return $this->kind; }\n  public function setKind(?string $kind): void { $this->kind = $kind; }\n\n  public function getIndoor(): bool { return $this->indoor; }\n  public function setIndoor(bool $indoor): void { $this->indoor = $indoor; }\n\n  public function getLives(): ?int { return $this->lives; }\n  public function setLives(?int $lives): void { $this->lives = $lives; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Animal",
+      "result": "final class Animal\n{\n  private string $name;\n  private ?int $age;\n  private ?string $kind;\n  private mixed $additionalProperties;\n\n  public function getName(): string { return $this->name; }\n  public function setName(string $name): void { $this->name = $name; }\n\n  public function getAge(): ?int { return $this->age; }\n  public function setAge(?int $age): void { $this->age = $age; }\n\n  public function getKind(): ?string { return $this->kind; }\n  public function setKind(?string $kind): void { $this->kind = $kind; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "CatAllOf_1",
+      "result": "final class CatAllOf_1\n{\n  private ?string $kind;\n  private bool $indoor;\n  private ?int $lives;\n  private mixed $additionalProperties;\n\n  public function getKind(): ?string { return $this->kind; }\n  public function setKind(?string $kind): void { $this->kind = $kind; }\n\n  public function getIndoor(): bool { return $this->indoor; }\n  public function setIndoor(bool $indoor): void { $this->indoor = $indoor; }\n\n  public function getLives(): ?int { return $this->lives; }\n  public function setLives(?int $lives): void { $this->lives = $lives; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Dog",
+      "result": "final class Dog\n{\n  private string $name;\n  private ?int $age;\n  private ?string $kind;\n  private ?Breed $breed;\n  private ?array $friends;\n  private mixed $additionalProperties;\n\n  public function getName(): string { return $this->name; }\n  public function setName(string $name): void { $this->name = $name; }\n\n  public function getAge(): ?int { return $this->age; }\n  public function setAge(?int $age): void { $this->age = $age; }\n\n  public function getKind(): ?string { return $this->kind; }\n  public function setKind(?string $kind): void { $this->kind = $kind; }\n\n  public function getBreed(): ?Breed { return $this->breed; }\n  public function setBreed(?Breed $breed): void { $this->breed = $breed; }\n\n  public function getFriends(): ?array { return $this->friends; }\n  public function setFriends(?array $friends): void { $this->friends = $friends; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Breed",
+      "result": "enum Breed\n{\n  case LABRADOR;\n  case BEAGLE;\n  case PUG;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "DogAllOf_1",
+      "result": "final class DogAllOf_1\n{\n  private ?string $kind;\n  private ?Breed $breed;\n  private ?array $friends;\n  private mixed $additionalProperties;\n\n  public function getKind(): ?string { return $this->kind; }\n  public function setKind(?string $kind): void { $this->kind = $kind; }\n\n  public function getBreed(): ?Breed { return $this->breed; }\n  public function setBreed(?Breed $breed): void { $this->breed = $breed; }\n\n  public function getFriends(): ?array { return $this->friends; }\n  public function setFriends(?array $friends): void { $this->friends = $friends; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Person",
+      "result": "final class Person\n{\n  private ?string $firstName;\n  private mixed $pets;\n  private mixed $scores;\n  private mixed $additionalProperties;\n\n  public function getFirstName(): ?string { return $this->firstName; }\n  public function setFirstName(?string $firstName): void { $this->firstName = $firstName; }\n\n  public function getPets(): mixed { return $this->pets; }\n  public function setPets(mixed $pets): void { $this->pets = $pets; }\n\n  public function getScores(): mixed { return $this->scores; }\n  public function setScores(mixed $scores): void { $this->scores = $scores; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

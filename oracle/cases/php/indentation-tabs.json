@@ -1,0 +1,12 @@
+{
+  "description": "PHP: tab indentation",
+  "generator": "php",
+  "generatorOptions": {
+    "indentation": {
+      "type": "tabs",
+      "size": 1
+    }
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/php-types.json"
+}

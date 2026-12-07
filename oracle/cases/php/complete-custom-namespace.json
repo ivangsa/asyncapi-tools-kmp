@@ -1,0 +1,11 @@
+{
+  "description": "PHP: complete models, custom namespace, no strict types",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/php-types.json",
+  "completeModels": {
+    "namespace": "App\\Models",
+    "declareStrictTypes": false
+  }
+}

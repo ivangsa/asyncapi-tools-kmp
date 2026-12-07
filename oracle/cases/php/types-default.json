@@ -1,0 +1,7 @@
+{
+  "description": "PHP: types, nullability, enums of every value kind, references, reserved/special names, defaults",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/php-types.json"
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "Invoice",
+  "title": "Invoice",
+  "description": "An invoice\nwith a multi-line description",
+  "examples": [{ "id": 1 }],
+  "type": "object",
+  "required": ["id", "total", "status", "lines", "class"],
+  "properties": {
+    "id": { "type": "integer", "description": "Invoice id" },
+    "number": { "type": "string" },
+    "total": { "type": "number" },
+    "paid": { "type": "boolean" },
+    "status": { "$ref": "#/definitions/Status" },
+    "previousStatus": { "$ref": "#/definitions/Status" },
+    "customer": { "$ref": "#/definitions/Customer" },
+    "lines": { "type": "array", "items": { "$ref": "#/definitions/Line" } },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "coordinates": { "type": "array", "items": [{ "type": "number" }, { "type": "number" }] },
+    "amountOrCode": { "oneOf": [{ "type": "string" }, { "type": "number" }] },
+    "labels": { "type": "object", "additionalProperties": { "type": "string" } },
+    "anything": {},
+    "note": { "type": ["string", "null"] },
+    "kind": { "const": "invoice" },
+    "level": { "$ref": "#/definitions/Level" },
+    "flags": { "$ref": "#/definitions/Flags" },
+    "mixed": { "$ref": "#/definitions/Mixed" },
+    "empty": { "$ref": "#/definitions/Empty" },
+    "match": { "$ref": "#/definitions/match" },
+    "class": { "type": "string" },
+    "function": { "type": "integer" },
+    "list": { "type": "string" },
+    "from": { "type": "string" },
+    "first-name": { "type": "string" },
+    "2ndLine": { "type": "string" },
+    "with space": { "type": "string" },
+    "$dollar": { "type": "string" },
+    "it's": { "type": "string" }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "Status": {
+      "title": "Status",
+      "description": "Invoice status",
+      "type": "string",
+      "enum": ["draft", "sent", "paid-in-full", "on hold", "", "return", "Draft"]
+    },
+    "Level": { "title": "Level", "description": 5, "type": "integer", "enum": [1, 2, 10] },
+    "Flags": { "title": "Flags", "description": 0, "enum": [true, false] },
+    "Mixed": { "title": "Mixed", "enum": ["a", 1, "1", 2.5, true, null, { "k": "v" }, ["x", 1], "it's"] },
+    "Customer": {
+      "title": "Customer",
+      "description": "",
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "description": "Customer name" },
+        "email": { "type": "string", "format": "email" },
+        "address": { "$ref": "#/definitions/Address" }
+      },
+      "additionalProperties": false
+    },
+    "Address": {
+      "title": "Address",
+      "description": "A postal address",
+      "type": "object",
+      "properties": {
+        "street": { "type": "string" },
+        "city": { "type": "string" }
+      }
+    },
+    "Line": {
+      "title": "Line",
+      "type": "object",
+      "required": ["sku"],
+      "properties": {
+        "sku": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "status": { "$ref": "#/definitions/Status" }
+      },
+      "additionalProperties": { "type": "integer" }
+    },
+    "Empty": { "title": "Empty", "description": "No properties", "type": "object", "additionalProperties": false },
+    "match": {
+      "title": "match",
+      "type": "object",
+      "properties": { "case": { "type": "string" }, "enum": { "type": "string" } },
+      "additionalProperties": false
+    }
+  }
+}

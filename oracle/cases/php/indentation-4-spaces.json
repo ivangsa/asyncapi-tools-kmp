@@ -1,0 +1,11 @@
+{
+  "description": "PHP: 4-space indentation (default 2)",
+  "generator": "php",
+  "generatorOptions": {
+    "indentation": {
+      "size": 4
+    }
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

@@ -1,0 +1,7 @@
+{
+  "description": "PHP: constrained schema, defaults",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/constrained.json"
+}
