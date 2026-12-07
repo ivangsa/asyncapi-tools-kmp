@@ -1,0 +1,7 @@
+{
+  "description": "Scala: formats, enum value kinds and formats, enum references, reserved names, defaults",
+  "generator": "scala",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/scala-types.json"
+}

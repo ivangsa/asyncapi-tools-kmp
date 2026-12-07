@@ -1,0 +1,8 @@
+{
+  "description": "Scala: complete models, package with reserved keywords escaped",
+  "generator": "scala",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json",
+  "completeModels": { "packageName": "com.class.type.forSome.Models" }
+}

@@ -1,0 +1,21 @@
+{
+  "case": "scala/description-described.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Described",
+      "result": "/**\n *   Root model with padded description  \n * \n * @property mode Operating mode\n * @property count \n * @property ratio\n * @property flag\n * @property empty\n * @property label Multi\n * line\n * description\n * @property child A child\n * @property choice A union\n * @property values Some values\n * @property meta Free metadata\n * @property additionalProperties\n * \n * Examples: \n * {\"a\":1}, [1,2], null, text, 3.5\n */\ncase class Described(\n  mode: Mode.Value,\n  count: Option[Int],\n  ratio: Option[Double],\n  flag: Option[Boolean],\n  empty: Option[String],\n  label: Option[String],\n  child: Option[Child],\n  choice: Option[Any],\n  values: Option[List[String]],\n  meta: Option[Map[String, String]],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Mode",
+      "result": "/**\n * Operating mode\n * \n * Examples: \n * on\n */\nobject Mode extends Enumeration {\n  type Mode = Value\n\n  val On: Mode.Value = Value(\"on\")\n  val Off: Mode.Value = Value(\"off\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Child",
+      "result": "/**\n * A child\n * \n * @property name Child name\n * @property additionalProperties\n */\ncase class Child(\n  name: Option[String],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    }
+  ]
+}
