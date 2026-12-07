@@ -74,8 +74,6 @@ class CSharpGoldensTest {
     private fun skipReason(case: JsonObject): String? {
         val generator = case["generator"]?.jsonPrimitive?.content
         if (generator != "csharp") return "generator $generator"
-        val unported = case["presets"]?.jsonArray?.map { it.jsonObject["name"]!!.jsonPrimitive.content }?.firstOrNull { it in UNPORTED_PRESETS }
-        if (unported != null) return "preset $unported (${UNPORTED_PRESETS[unported]})"
         if (isAsyncApi(case)) return null
         val inputFile = case["inputFile"]?.jsonPrimitive?.content
         if (inputFile != null && (!(inputFile.endsWith(".json") || inputFile.endsWith(".avsc")) || case["inputUri"]?.jsonPrimitive?.boolean == true)) {
@@ -226,15 +224,18 @@ class CSharpGoldensTest {
                 if (options.isNotEmpty()) fail("unsupported $name options")
                 csharpJsonSerializerPreset()
             }
+            "CSHARP_NEWTONSOFT_SERIALIZER_PRESET" -> {
+                var presetOptions = CSharpNewtonsoftSerializerPresetOptions()
+                for ((key, value) in options) {
+                    presetOptions = when (key) {
+                        "enforceRequired" -> presetOptions.copy(enforceRequired = value.jsonPrimitive.boolean)
+                        else -> fail("unsupported $name option $key")
+                    }
+                }
+                csharpNewtonsoftSerializerPreset(presetOptions)
+            }
             else -> fail("unsupported preset $name")
         }
-    }
-
-    private companion object {
-        /** Presets of later tasks. */
-        val UNPORTED_PRESETS = mapOf(
-            "CSHARP_NEWTONSOFT_SERIALIZER_PRESET" to "M4.005",
-        )
     }
 
     private fun <E> enumValue(value: JsonElement, vararg values: Pair<String, E>): E {
