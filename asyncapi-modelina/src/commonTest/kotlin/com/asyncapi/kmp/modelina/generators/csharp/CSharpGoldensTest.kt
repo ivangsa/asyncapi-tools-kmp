@@ -209,6 +209,19 @@ class CSharpGoldensTest {
         val name = json["name"]!!.jsonPrimitive.content
         val options = json["options"]?.jsonObject ?: JsonObject(emptyMap())
         return when (name) {
+            "CSHARP_COMMON_PRESET" -> {
+                var presetOptions = CSharpCommonPresetOptions()
+                for ((key, value) in options) {
+                    presetOptions = when (key) {
+                        "equal" -> presetOptions.copy(equal = value.jsonPrimitive.boolean)
+                        "hash" -> presetOptions.copy(hash = value.jsonPrimitive.boolean)
+                        // not an option upstream (it is `hash`): ignored there too (example csharp-generate-equals-and-hashcode)
+                        "hashCode" -> presetOptions
+                        else -> fail("unsupported $name option $key")
+                    }
+                }
+                csharpCommonPreset(presetOptions)
+            }
             else -> fail("unsupported preset $name")
         }
     }
@@ -216,7 +229,6 @@ class CSharpGoldensTest {
     private companion object {
         /** Presets of later tasks. */
         val UNPORTED_PRESETS = mapOf(
-            "CSHARP_COMMON_PRESET" to "M4.003",
             "CSHARP_JSON_SERIALIZER_PRESET" to "M4.004",
             "CSHARP_NEWTONSOFT_SERIALIZER_PRESET" to "M4.005",
         )
