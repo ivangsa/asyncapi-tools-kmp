@@ -54,7 +54,7 @@ Upstream command names, positionals, exit-code ranges and `--json` envelope kept
 ## Flag mapping (upstream → KMP)
 
 Every upstream command/flag of cli v6.3.1 (`src/apps/cli/commands/**`, `internal/flags/**`, `internal/args/**`, modelina-cli `ModelinaFlags`/`ModelinaArgs`, oclif config). Decision: **same** (name, short, values, semantics), **alias** (accepted, mapped to the KMP option), **added** (KMP only), **rejected** (clear error, never silently ignored), **no-op** (accepted, documented), **out** (command out of scope: error, D25/D40), **TBD (task)** (decided by that task, which updates the row).
-State today (C.002): only the tree, `--json`, `--help`, `--version` and topic commands work; every other command is a stub (`not implemented yet (<task>)`, exit 1) or out of scope (exit 127, message with the alternative).
+State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and topic commands work; input resolution, context/auth stores and the `--proxyHost/--proxyPort` group exist for commands (`CliServices`, `InputService`, `ProxyOptions`); every other command is a stub (`not implemented yet (<task>)`, exit 1) or out of scope (exit 127, message with the alternative).
 
 ### Global
 
@@ -64,8 +64,10 @@ State today (C.002): only the tree, `--json`, `--help`, `--version` and topic co
 | all | `-h, --help` | same (clikt help text) | same |
 | root | `--version`, `--v` | prints `asyncapi-cli/<v>`, `asyncapi-parser/<v>`, `asyncapi-modelina/<v>` (D32) | same (output differs, D32) |
 | root | `@file` argv expansion | none (clikt `@argfile` disabled, like oclif) | same |
-| all with input | – | `-` = stdin (D30) | added (C.003) |
-| all with input | `--proxyHost`/`--proxyPort` (main doc only) | same names + `HTTPS_PROXY`/`NO_PROXY`; every fetch incl. remote `$ref` (D30) | same (C.003) |
+| all with input | – | `-` = stdin (D30); relative `$ref`s resolve against cwd | added (C.003) |
+| all with input | `--proxyHost`/`--proxyPort` (main doc only, `<input>+<proxy>` suffix, Q300) | same names, shared clikt group `ProxyOptions`; both or neither (else exit 42 `PROXY_CONFIGURATION_INVALID`, oclif `dependsOn` message); port must be 1–65535 (exit 42); flags win over env; + `HTTPS_PROXY`/`HTTP_PROXY`/`NO_PROXY` env (upper or lower case); every fetch incl. remote `$ref` (D30). JVM: JVM-wide `ProxySelector`, no proxy credentials; Node: only env proxies with `NODE_USE_ENV_PROXY=1`, else exit 42 (OQ22) | same (C.003) |
+| all with input | auth (`~/.asyncapi/config.json`, `https` `$ref`s of `validate` only) | first matching entry → `Authorization: <authType> <token>` + headers, on every http(s) fetch incl. main document (D30); `**` fixed (Q301); no "No valid auth array" warning | same (C.003) |
+| all with input | fallback to `asyncapi.{json,yml,yaml}` also when an explicit input fails | only without input (Q302) | same (C.003, fixed) |
 | `autocomplete [shell]` (@oclif/plugin-autocomplete) | `-r, --refresh-cache` | stub | TBD (D.001) |
 
 ### Commands

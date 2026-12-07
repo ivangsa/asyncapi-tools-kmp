@@ -1,0 +1,124 @@
+package com.asyncapi.kmp.cli.io
+
+import com.asyncapi.kmp.cli.errors.ApplicationError
+import com.asyncapi.kmp.cli.errors.CliErrorCode
+import com.asyncapi.kmp.cli.input.ProxyChoice
+import com.asyncapi.kmp.cli.input.ProxySettings
+import com.asyncapi.kmp.cli.input.ProxySource
+
+@JsModule("node:fs")
+private external object NodeFs {
+    fun readFileSync(path: dynamic, encoding: String): String
+    fun writeFileSync(path: String, data: String, encoding: String)
+    fun mkdirSync(path: String, options: dynamic)
+    fun statSync(path: String, options: dynamic): dynamic
+}
+
+@JsModule("node:path")
+private external object NodePath {
+    fun resolve(vararg paths: String): String
+    fun dirname(path: String): String
+}
+
+@JsModule("node:os")
+private external object NodeOs {
+    fun homedir(): String
+}
+
+private external val process: dynamic
+
+private fun stat(path: String): dynamic = try {
+    NodeFs.statSync(path, js("({throwIfNoEntry: false})"))
+} catch (_: Throwable) {
+    null
+}
+
+private fun failureOf(code: String?): FileFailure = when (code) {
+    "ENOENT", "ENOTDIR" -> FileFailure.NOT_FOUND
+    "EACCES", "EPERM" -> FileFailure.PERMISSION_DENIED
+    "EISDIR" -> FileFailure.IS_DIRECTORY
+    else -> FileFailure.OTHER
+}
+
+private inline fun <T> io(path: String, block: () -> T): T =
+    try {
+        block()
+    } catch (e: Throwable) {
+        val code = e.asDynamic().code as? String
+        throw FileSystemException(failureOf(code), path, e.message ?: e.toString(), e)
+    }
+
+internal actual object PlatformFileSystem : FileSystem {
+    override fun resolve(base: String, path: String): String = NodePath.resolve(base, path)
+
+    override fun parent(path: String): String? = NodePath.dirname(path).takeIf { it != path }
+
+    override fun isFile(path: String): Boolean = stat(path)?.isFile() == true
+
+    override fun isDirectory(path: String): Boolean = stat(path)?.isDirectory() == true
+
+    override fun readText(path: String): String = io(path) { NodeFs.readFileSync(path, "utf8") }
+
+    override fun writeText(path: String, text: String) = io(path) { NodeFs.writeFileSync(path, text, "utf8") }
+
+    override fun createDirectories(path: String) = io(path) { NodeFs.mkdirSync(path, js("({recursive: true})")) }
+}
+
+internal actual object PlatformEnvironment : CliEnvironment {
+    override val cwd: String get() = process.cwd() as String
+    override val home: String get() = NodeOs.homedir()
+    override fun variable(name: String): String? = process.env[name] as? String
+    override fun readStdin(): String = NodeFs.readFileSync(0, "utf8")
+}
+
+/**
+ * JSRP `FetchLoader` calls global `fetch` with no dispatcher/agent option (OQ22): a proxy can only be honoured by
+ * Node itself, for env proxies with `NODE_USE_ENV_PROXY=1` (Node ≥ 24.5, reads the same `HTTPS_PROXY`/`HTTP_PROXY`/
+ * `NO_PROXY`). Anything else is refused (exit 42) instead of silently fetching directly.
+ */
+private val NodeProxyRouting = ProxyRouting { url, choice: ProxyChoice, _: ProxySettings ->
+    val nodeEnvProxy = (process.env["NODE_USE_ENV_PROXY"] as? String) == "1"
+    if (choice.source == ProxySource.ENV && nodeEnvProxy) return@ProxyRouting
+    val hint = if (choice.source == ProxySource.ENV) {
+        "set NODE_USE_ENV_PROXY=1 (Node >= 24.5) to let Node use HTTPS_PROXY/HTTP_PROXY, or use the JVM build"
+    } else {
+        "use HTTPS_PROXY/HTTP_PROXY with NODE_USE_ENV_PROXY=1 (Node >= 24.5), or the JVM build"
+    }
+    throw ApplicationError(
+        CliErrorCode.PROXY_ERROR,
+        "Proxy ${choice.host}:${choice.port} cannot be applied on Node.js to $url: $hint (OQ22).",
+        details = linkedMapOf("url" to url, "proxy" to "${choice.host}:${choice.port}"),
+    )
+}
+
+internal actual fun platformProxyRouting(): ProxyRouting = NodeProxyRouting
+
+private val TIMEOUT_CODES = setOf(
+    "ETIMEDOUT", "ESOCKETTIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_HEADERS_TIMEOUT", "UND_ERR_BODY_TIMEOUT",
+)
+private val CONNECTION_CODES = setOf(
+    "ECONNREFUSED", "ECONNRESET", "ENOTFOUND", "EAI_AGAIN", "EHOSTUNREACH", "ENETUNREACH", "EPIPE", "UND_ERR_SOCKET",
+)
+
+/** Upstream `classifyFetchError`: `name`/`code` over the error, its `cause` chain and aggregated `errors`. */
+internal actual fun classifyFetchError(error: Throwable): CliErrorCode {
+    val names = mutableListOf<String>()
+    val codes = mutableListOf<String>()
+    val seen = mutableListOf<dynamic>()
+    fun collect(e: dynamic) {
+        if (e == null || e == undefined || jsTypeOf(e) != "object" || seen.any { it === e } || seen.size > 32) return
+        seen.add(e)
+        (e.name as? String)?.let { names += it }
+        (e.code as? String)?.let { codes += it }
+        collect(e.cause)
+        val errors = e.errors
+        if (js("Array").isArray(errors) as Boolean) (errors as Array<dynamic>).forEach { collect(it) }
+    }
+    collect(error)
+    return when {
+        names.any { it == "TimeoutError" || it == "AbortError" } || codes.any { it in TIMEOUT_CODES } -> CliErrorCode.NETWORK_TIMEOUT
+        "ERR_INVALID_URL" in codes -> CliErrorCode.URL_FETCH_FAILED
+        codes.any { it in CONNECTION_CODES } || (error.asDynamic().name == "TypeError" && error.message == "fetch failed") -> CliErrorCode.CONNECTION_FAILED
+        else -> CliErrorCode.URL_FETCH_FAILED
+    }
+}
