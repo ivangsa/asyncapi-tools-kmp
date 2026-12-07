@@ -1,0 +1,8 @@
+{
+  "description": "Dart: DART_JSON_PRESET, complete models (part directives + annotations before the model), tabs",
+  "generator": "dart",
+  "generatorOptions": { "indentation": { "type": "tabs", "size": 1 } },
+  "presets": [ { "name": "DART_JSON_PRESET" } ],
+  "inputFile": "oracle/inputs/jsonschema/order.json",
+  "completeModels": { "packageName": "events" }
+}

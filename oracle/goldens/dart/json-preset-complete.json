@@ -1,0 +1,87 @@
+{
+  "case": "dart/json-preset-complete.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Order",
+      "result": "import 'package:events/status.dart';\nimport 'package:events/priority.dart';\nimport 'package:events/line_item.dart';\nimport 'package:events/customer.dart';\nimport 'package:events/address.dart';\n      import 'package:json_annotation/json_annotation.dart';\npart 'order.g.dart';\n@JsonSerializable()\n      class Order {\n\tString? id;\n\tStatus? status;\n\tPriority? priority;\n\tList<LineItem>? items;\n\tCustomer? customer;\n\tAddress? shippingAddress;\n\tObject? billingAddress;\n\tList<Object>? tags;\n\tList<Object>? coordinates;\n\tMap<String, String>? metadata;\n\tString? notes;\n\tString? kind;\n\tdouble? version;\n\tbool? paid;\n\tString? reservedClass;\n\tString? location;\n\tString? name;\n\tString? number_1stMinusChoice;\n\tObject? anything;\n\tMap<String, Object>? additionalProperties;\n\n\tOrder();\n\n\tfactory Order.fromJson(Map<String, dynamic> json) => _$OrderFromJson(json);\n\tMap<String, dynamic> toJson() => _$OrderToJson(this);\n}",
+      "dependencies": [
+        "import 'package:json_annotation/json_annotation.dart';",
+        "part 'order.g.dart';",
+        "@JsonSerializable()"
+      ]
+    },
+    {
+      "modelName": "Status",
+      "result": "\n      import 'package:json_annotation/json_annotation.dart';\npart 'status.g.dart';\n@JsonEnum(alwaysCreate:true)\n      enum Status {\n\t\"new\", \"in progress\", \"shipped\", \"delivered+returned\", \"\"\n}",
+      "dependencies": [
+        "import 'package:json_annotation/json_annotation.dart';",
+        "part 'status.g.dart';",
+        "@JsonEnum(alwaysCreate:true)"
+      ]
+    },
+    {
+      "modelName": "Priority",
+      "result": "\n      import 'package:json_annotation/json_annotation.dart';\npart 'priority.g.dart';\n@JsonEnum(alwaysCreate:true)\n      enum Priority {\n\t1, 2, 3\n}",
+      "dependencies": [
+        "import 'package:json_annotation/json_annotation.dart';",
+        "part 'priority.g.dart';",
+        "@JsonEnum(alwaysCreate:true)"
+      ]
+    },
+    {
+      "modelName": "LineItem",
+      "result": "import 'package:events/discount.dart';\n      import 'package:json_annotation/json_annotation.dart';\npart 'line_item.g.dart';\n@JsonSerializable()\n      class LineItem {\n\tString? sku;\n\tint? quantity;\n\tdouble? price;\n\tObject? discount;\n\n\tLineItem();\n\n\tfactory LineItem.fromJson(Map<String, dynamic> json) => _$LineItemFromJson(json);\n\tMap<String, dynamic> toJson() => _$LineItemToJson(this);\n}",
+      "dependencies": [
+        "import 'package:json_annotation/json_annotation.dart';",
+        "part 'line_item.g.dart';",
+        "@JsonSerializable()"
+      ]
+    },
+    {
+      "modelName": "Discount",
+      "result": "import 'package:events/discount_kind.dart';\n      import 'package:json_annotation/json_annotation.dart';\npart 'discount.g.dart';\n@JsonSerializable()\n      class Discount {\n\tString? code;\n\tDiscountKind? kind;\n\n\tDiscount();\n\n\tfactory Discount.fromJson(Map<String, dynamic> json) => _$DiscountFromJson(json);\n\tMap<String, dynamic> toJson() => _$DiscountToJson(this);\n}",
+      "dependencies": [
+        "import 'package:json_annotation/json_annotation.dart';",
+        "part 'discount.g.dart';",
+        "@JsonSerializable()"
+      ]
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "\n      import 'package:json_annotation/json_annotation.dart';\npart 'discount_kind.g.dart';\n@JsonEnum(alwaysCreate:true)\n      enum DiscountKind {\n\t\"percent\", \"fixed\", 3, \"true\", \"{\\\"custom\\\":\\\"x\\\"}\"\n}",
+      "dependencies": [
+        "import 'package:json_annotation/json_annotation.dart';",
+        "part 'discount_kind.g.dart';",
+        "@JsonEnum(alwaysCreate:true)"
+      ]
+    },
+    {
+      "modelName": "Customer",
+      "result": "import 'package:events/address.dart';\nimport 'package:events/order.dart';\n      import 'package:json_annotation/json_annotation.dart';\npart 'customer.g.dart';\n@JsonSerializable()\n      class Customer {\n\tString? email;\n\tAddress? address;\n\tList<Order>? previousOrders;\n\tMap<String, Object>? additionalProperties;\n\n\tCustomer();\n\n\tfactory Customer.fromJson(Map<String, dynamic> json) => _$CustomerFromJson(json);\n\tMap<String, dynamic> toJson() => _$CustomerToJson(this);\n}",
+      "dependencies": [
+        "import 'package:json_annotation/json_annotation.dart';",
+        "part 'customer.g.dart';",
+        "@JsonSerializable()"
+      ]
+    },
+    {
+      "modelName": "Address",
+      "result": "import 'package:events/country.dart';\n      import 'package:json_annotation/json_annotation.dart';\npart 'address.g.dart';\n@JsonSerializable()\n      class Address {\n\tString? street;\n\tString? city;\n\tString? zip;\n\tCountry? country;\n\tMap<String, Object>? additionalProperties;\n\n\tAddress();\n\n\tfactory Address.fromJson(Map<String, dynamic> json) => _$AddressFromJson(json);\n\tMap<String, dynamic> toJson() => _$AddressToJson(this);\n}",
+      "dependencies": [
+        "import 'package:json_annotation/json_annotation.dart';",
+        "part 'address.g.dart';",
+        "@JsonSerializable()"
+      ]
+    },
+    {
+      "modelName": "Country",
+      "result": "\n      import 'package:json_annotation/json_annotation.dart';\npart 'country.g.dart';\n@JsonEnum(alwaysCreate:true)\n      enum Country {\n\t\"ES\", \"US\", \"DE\"\n}",
+      "dependencies": [
+        "import 'package:json_annotation/json_annotation.dart';",
+        "part 'country.g.dart';",
+        "@JsonEnum(alwaysCreate:true)"
+      ]
+    }
+  ]
+}

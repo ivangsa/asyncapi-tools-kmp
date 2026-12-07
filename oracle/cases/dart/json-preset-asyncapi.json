@@ -1,0 +1,8 @@
+{
+  "description": "Dart: DART_JSON_PRESET on an AsyncAPI document, complete models",
+  "generator": "dart",
+  "generatorOptions": {},
+  "presets": [ { "name": "DART_JSON_PRESET" } ],
+  "inputFile": "oracle/inputs/asyncapi/streetlights-kafka.yml",
+  "completeModels": {}
+}

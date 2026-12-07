@@ -199,7 +199,7 @@ class DartGoldensTest {
     }
 
     /** Built-in presets by upstream export name. */
-    private val portedPresets = setOf<String>()
+    private val portedPresets = setOf("DART_JSON_PRESET")
 
     private fun unportedPreset(case: JsonObject): String? = case["presets"]?.jsonArray
         ?.map { it.jsonObject["name"]!!.jsonPrimitive.content }
@@ -207,7 +207,11 @@ class DartGoldensTest {
 
     private fun preset(json: JsonObject): DartPreset {
         val name = json["name"]!!.jsonPrimitive.content
-        fail("unsupported preset $name")
+        if (json["options"]?.jsonObject?.isNotEmpty() == true) fail("unsupported $name options")
+        return when (name) {
+            "DART_JSON_PRESET" -> dartJsonSerializablePreset()
+            else -> fail("unsupported preset $name")
+        }
     }
 
     private fun <E> enumValue(value: JsonElement, vararg values: Pair<String, E>): E {
