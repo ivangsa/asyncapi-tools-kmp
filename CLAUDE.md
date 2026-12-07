@@ -68,7 +68,7 @@ Module rules (binding, read the one for your task):
 - `oracle/cli` (D31, built by C.001): pinned `@asyncapi/cli@6.3.1` (+ bundler/optimizer/diff) on `oracle/cli/cases/*.json` → goldens (exit code, `--json` stdout, file tree). Equality per command: `generate models` file tree byte-exact; `validate` exit code + (pointer, severity) set; `bundle`/`optimize`/`format`/`pretty` document equal as value incl. key order; `diff` change list + exit code; exit codes identical where flags are shared. Commands (Node ≥ 24.11): `cd oracle/cli && npm ci && npm run cli-goldens [-- <filter>]`; add a case `oracle/cli/cases/<group>/<name>.json` (format in `oracle/cli/run.mjs`), commit case + golden.
 - `validate()` pointer sets vs parser-js `asyncapi-document-resolved`/`-unresolved` (D28): to be filled by C.010.
 - markdown-template 2.0.0 + openapi-sampler goldens (D39): to be filled by G.009/G.010 (regeneration needs Node ≥ 24.11).
-- js-interpreter: pinned test262 subset (J.001/J.008); handlebars: handlebars.js `spec/` + mustache spec (H.001/H.005). These run in Gradle, no Node.
+- js-interpreter: pinned test262 subset (J.001/J.018); handlebars: handlebars.js `spec/` + mustache spec (H.001/H.005). These run in Gradle, no Node.
 
 ## Commits
 - One task per commit. Ports: `port(<id>): <upstream name>` (e.g. `port(M1.009): CommonModel`, `port(J.002): lexer`). New features (CLI commands, generator engine, own APIs): `feat(<id>): ...`. Infra: `build: ...`, `docs: ...`, `test: ...`.
