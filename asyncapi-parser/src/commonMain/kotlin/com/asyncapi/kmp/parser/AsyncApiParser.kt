@@ -4,12 +4,15 @@ import io.zenwave360.jsonrefparser.RefParser
 import io.zenwave360.jsonrefparser.io.DocumentLoader
 import io.zenwave360.jsonrefparser.model.AuthenticationValue
 import io.zenwave360.jsonrefparser.model.ParsedDocument
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 
 class AsyncApiParser private constructor(
     val uri: String,
     private val options: AsyncApiParserOptions,
     private var delegate: RefParser,
 ) {
+    @JvmOverloads
     constructor(
         uri: String,
         options: AsyncApiParserOptions = AsyncApiParserOptions(),
@@ -214,6 +217,8 @@ class AsyncApiParser private constructor(
     companion object {
         private val VERSION = Regex("""(\d+)\.(\d+)\.(\d+)((?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)""")
 
+        @JvmStatic
+        @JvmOverloads
         fun fromText(
             text: String,
             baseUri: String = "memory://anonymous",
