@@ -1,0 +1,7 @@
+{
+  "description": "Scala: tab indentation",
+  "generator": "scala",
+  "generatorOptions": { "indentation": { "type": "tabs", "size": 1 } },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

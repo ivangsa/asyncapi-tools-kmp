@@ -1,0 +1,8 @@
+{
+  "description": "Scala: complete models, default package",
+  "generator": "scala",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json",
+  "completeModels": {}
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Scala: SCALA_DESCRIPTION_PRESET on the order schema",
+  "generator": "scala",
+  "generatorOptions": {},
+  "presets": [{ "name": "SCALA_DESCRIPTION_PRESET" }],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

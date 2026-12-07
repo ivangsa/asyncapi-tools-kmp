@@ -1,0 +1,7 @@
+{
+  "description": "Scala: 4-space indentation (default 2)",
+  "generator": "scala",
+  "generatorOptions": { "indentation": { "size": 4 } },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/scala-types.json"
+}

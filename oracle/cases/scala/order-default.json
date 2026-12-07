@@ -1,0 +1,7 @@
+{
+  "description": "Scala: order schema (refs, enums, unions, tuples, dictionaries, reserved names), defaults",
+  "generator": "scala",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

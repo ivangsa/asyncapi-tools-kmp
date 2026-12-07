@@ -1,0 +1,7 @@
+{
+  "description": "Scala: collectionType List (explicit)",
+  "generator": "scala",
+  "generatorOptions": { "collectionType": "List" },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}
