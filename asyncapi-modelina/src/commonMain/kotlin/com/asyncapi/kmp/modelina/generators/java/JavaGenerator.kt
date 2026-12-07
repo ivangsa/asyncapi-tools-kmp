@@ -35,7 +35,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * Generator for Java.
  *
  * Upstream: src/generators/java/JavaGenerator.ts. `getJavaOptions`/`mergePartialAndDefault` -> data class defaults;
- * the per-call dependency manager is an explicit parameter (D21). `JavaFileGenerator` (file output) not ported.
+ * the per-call dependency manager is an explicit parameter (D21). File output: [generateToFiles] (upstream `JavaFileGenerator`).
  */
 public class JavaGenerator(
     options: JavaOptions = JavaOptions(),
@@ -43,6 +43,13 @@ public class JavaGenerator(
 ) : AbstractGenerator<JavaOptions, JavaPreset, JavaDependencyManager, JavaCompleteModelOptions>("Java", options, inputProcessor) {
     /** [generateCompleteModels] with default complete-model options (package `Asyncapi.Models`). */
     public fun generateCompleteModels(input: Any?): List<OutputModel> = generateCompleteModels(input, JavaCompleteModelOptions())
+
+    /** [generateToFiles] with default complete-model options. */
+    public fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
+        generateToFiles(input, outputDirectory, JavaCompleteModelOptions())
+
+    /** Upstream: src/generators/java/JavaFileGenerator.ts. */
+    override fun outputFileName(modelName: String): String = "$modelName.java"
 
     override fun defaultDependencyManager(): JavaDependencyManager = JavaDependencyManager(options)
 

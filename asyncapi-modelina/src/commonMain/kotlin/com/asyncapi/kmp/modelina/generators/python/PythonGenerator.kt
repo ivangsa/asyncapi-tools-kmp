@@ -17,6 +17,7 @@ import com.asyncapi.kmp.modelina.metamodel.OutputModel
 import com.asyncapi.kmp.modelina.metamodel.RenderOutput
 import com.asyncapi.kmp.modelina.split.SplitOptions
 import com.asyncapi.kmp.modelina.split.split
+import com.asyncapi.kmp.modelina.util.FormatHelpers
 
 /** All the constrained models that do not depend on others to determine the type. */
 private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
@@ -29,7 +30,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  *
  * Upstream: src/generators/python/PythonGenerator.ts. `getPythonOptions`/`mergePartialAndDefault` -> data class
  * defaults; the per-call dependency manager is an explicit parameter (D21); `renderClass`/`renderEnum` folded into
- * [render]. `PythonFileGenerator` is phase 6.
+ * [render]. File output: [generateToFiles] (upstream `PythonFileGenerator`).
  */
 public class PythonGenerator(
     options: PythonOptions = PythonOptions(),
@@ -42,6 +43,13 @@ public class PythonGenerator(
     /** [generateCompleteModels] with default complete-model options (package `asyncapimodels`). */
     public fun generateCompleteModels(input: Any?): List<OutputModel> =
         generateCompleteModels(input, PythonCompleteModelOptions())
+
+    /** [generateToFiles] with default complete-model options. */
+    public fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
+        generateToFiles(input, outputDirectory, PythonCompleteModelOptions())
+
+    /** Upstream: src/generators/python/PythonFileGenerator.ts. */
+    override fun outputFileName(modelName: String): String = "${FormatHelpers.snakeCase(modelName)}.py"
 
     override fun defaultDependencyManager(): PythonDependencyManager = PythonDependencyManager(options)
 

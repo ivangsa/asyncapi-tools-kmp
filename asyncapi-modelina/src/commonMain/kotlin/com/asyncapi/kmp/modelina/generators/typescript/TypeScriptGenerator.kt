@@ -46,6 +46,13 @@ public class TypeScriptGenerator(
     public fun generateCompleteModels(input: Any?): List<OutputModel> =
         generateCompleteModels(input, TypeScriptCompleteModelOptions())
 
+    /** [generateToFiles] with default complete-model options. */
+    public fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
+        generateToFiles(input, outputDirectory, TypeScriptCompleteModelOptions())
+
+    /** Upstream: src/generators/typescript/TypeScriptFileGenerator.ts. */
+    override fun outputFileName(modelName: String): String = "$modelName.ts"
+
     override fun defaultDependencyManager(): TypeScriptDependencyManager = TypeScriptDependencyManager(options)
 
     override fun splitMetaModel(model: MetaModel): List<MetaModel> =

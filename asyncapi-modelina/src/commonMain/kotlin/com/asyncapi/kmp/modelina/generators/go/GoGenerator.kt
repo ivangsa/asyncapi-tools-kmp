@@ -16,6 +16,7 @@ import com.asyncapi.kmp.modelina.metamodel.OutputModel
 import com.asyncapi.kmp.modelina.metamodel.RenderOutput
 import com.asyncapi.kmp.modelina.split.SplitOptions
 import com.asyncapi.kmp.modelina.split.split
+import com.asyncapi.kmp.modelina.util.FormatHelpers
 
 /** All the constrained models that do not depend on others to determine the type (all but union, array, dictionary). */
 private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
@@ -27,7 +28,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * output).
  *
  * Upstream: src/generators/go/GoGenerator.ts. `getGoOptions`/`mergePartialAndDefault` -> data class defaults; the
- * per-call dependency manager is an explicit parameter (D21). `GoFileGenerator` is phase 6.
+ * per-call dependency manager is an explicit parameter (D21). File output: [generateToFiles] (upstream `GoFileGenerator`).
  */
 public class GoGenerator(
     options: GoOptions = GoOptions(),
@@ -36,6 +37,13 @@ public class GoGenerator(
     /** [generateCompleteModels] with default complete-model options (package `AsyncapiModels`). */
     public fun generateCompleteModels(input: Any?): List<OutputModel> =
         generateCompleteModels(input, GoCompleteModelOptions())
+
+    /** [generateToFiles] with default complete-model options. */
+    public fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
+        generateToFiles(input, outputDirectory, GoCompleteModelOptions())
+
+    /** Upstream: src/generators/go/GoFileGenerator.ts. */
+    override fun outputFileName(modelName: String): String = "${FormatHelpers.toSnakeCase(modelName)}.go"
 
     override fun defaultDependencyManager(): GoDependencyManager = GoDependencyManager(options)
 

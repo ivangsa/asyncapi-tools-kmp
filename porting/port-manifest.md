@@ -156,20 +156,20 @@ See `porting/core-design.md` §9. Sequential; each = one commit, green build.
 
 | id | upstream src | loc | specs | snapshots | deps | status |
 |---|---|---|---|---|---|---|
-| M6.001 | `generators/AbstractFileGenerator.ts` | 15 | - | - | - | todo |
-| M6.002 | `helpers/FileHelpers.ts` | 68 | `test/helpers/FileHelpers.spec.ts`<br>`test/generators/FileGenerators.spec.ts` | `FileGenerators.spec.ts.snap` | - | todo |
-| M6.003 | `generators/cplusplus/CplusplusFileGenerator.ts` | 46 | - | - | M6.001, M6.002 | todo |
-| M6.004 | `generators/csharp/CSharpFileGenerator.ts` | 45 | - | - | M6.001, M6.002 | todo |
-| M6.005 | `generators/dart/DartFileGenerator.ts` | 44 | - | - | M6.001, M6.002 | todo |
-| M6.006 | `generators/go/GoFileGenerator.ts` | 42 | - | - | M6.001, M6.002 | todo |
-| M6.007 | `generators/java/JavaFileGenerator.ts` | 44 | - | - | M6.001, M6.002 | todo |
-| M6.008 | `generators/javascript/JavaScriptFileGenerator.ts` | 47 | - | - | M6.001, M6.002 | todo |
-| M6.009 | `generators/kotlin/KotlinFileGenerator.ts` | 44 | - | - | M6.001, M6.002 | todo |
-| M6.010 | `generators/php/PhpFileGenerator.ts` | 47 | - | - | M6.001, M6.002 | todo |
-| M6.011 | `generators/python/PythonFileGenerator.ts` | 44 | - | - | M6.001, M6.002 | todo |
-| M6.012 | `generators/rust/RustFileGenerator.ts` | 82 | - | - | M6.001, M6.002 | todo |
-| M6.013 | `generators/scala/ScalaFileGenerator.ts` | 44 | - | - | M6.001, M6.002 | todo |
-| M6.014 | `generators/typescript/TypeScriptFileGenerator.ts` | 43 | - | - | M6.002 | todo |
+| M6.001 | `generators/AbstractFileGenerator.ts` | 15 | - | - | - | done |
+| M6.002 | `helpers/FileHelpers.ts` | 68 | `test/helpers/FileHelpers.spec.ts`<br>`test/generators/FileGenerators.spec.ts` | `FileGenerators.spec.ts.snap` | - | done |
+| M6.003 | `generators/cplusplus/CplusplusFileGenerator.ts` | 46 | - | - | M6.001, M6.002 | done |
+| M6.004 | `generators/csharp/CSharpFileGenerator.ts` | 45 | - | - | M6.001, M6.002 | done |
+| M6.005 | `generators/dart/DartFileGenerator.ts` | 44 | - | - | M6.001, M6.002 | done |
+| M6.006 | `generators/go/GoFileGenerator.ts` | 42 | - | - | M6.001, M6.002 | done |
+| M6.007 | `generators/java/JavaFileGenerator.ts` | 44 | - | - | M6.001, M6.002 | done |
+| M6.008 | `generators/javascript/JavaScriptFileGenerator.ts` | 47 | - | - | M6.001, M6.002 | done |
+| M6.009 | `generators/kotlin/KotlinFileGenerator.ts` | 44 | - | - | M6.001, M6.002 | done |
+| M6.010 | `generators/php/PhpFileGenerator.ts` | 47 | - | - | M6.001, M6.002 | done |
+| M6.011 | `generators/python/PythonFileGenerator.ts` | 44 | - | - | M6.001, M6.002 | done |
+| M6.012 | `generators/rust/RustFileGenerator.ts` | 82 | - | - | M6.001, M6.002 | done |
+| M6.013 | `generators/scala/ScalaFileGenerator.ts` | 44 | - | - | M6.001, M6.002 | done |
+| M6.014 | `generators/typescript/TypeScriptFileGenerator.ts` | 43 | - | - | M6.002 | done |
 
 ## Phase 7: native
 

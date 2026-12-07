@@ -66,6 +66,8 @@ internal class TestGenerator(
     override fun splitMetaModel(model: MetaModel): List<MetaModel> = listOf(model)
 
     override fun defaultDependencyManager(): AbstractDependencyManager = AbstractDependencyManager()
+
+    override fun outputFileName(modelName: String): String = "$modelName.test"
 }
 
 internal class TestRenderer(

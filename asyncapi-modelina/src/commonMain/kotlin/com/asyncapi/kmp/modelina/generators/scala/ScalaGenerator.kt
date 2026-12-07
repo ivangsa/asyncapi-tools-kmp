@@ -28,7 +28,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * rendered (warning, empty output).
  *
  * Upstream: src/generators/scala/ScalaGenerator.ts. `getScalaOptions`/`mergePartialAndDefault` -> data class
- * defaults; the per-call dependency manager is an explicit parameter (D21). `ScalaFileGenerator` is phase 6.
+ * defaults; the per-call dependency manager is an explicit parameter (D21). File output: [generateToFiles] (upstream `ScalaFileGenerator`).
  */
 public class ScalaGenerator(
     options: ScalaOptions = ScalaOptions(),
@@ -41,6 +41,13 @@ public class ScalaGenerator(
     /** [generateCompleteModels] with default complete-model options (package `Asyncapi.Models`). */
     public fun generateCompleteModels(input: Any?): List<OutputModel> =
         generateCompleteModels(input, ScalaCompleteModelOptions())
+
+    /** [generateToFiles] with default complete-model options. */
+    public fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
+        generateToFiles(input, outputDirectory, ScalaCompleteModelOptions())
+
+    /** Upstream: src/generators/scala/ScalaFileGenerator.ts. */
+    override fun outputFileName(modelName: String): String = "$modelName.scala"
 
     override fun defaultDependencyManager(): ScalaDependencyManager = ScalaDependencyManager(options)
 

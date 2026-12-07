@@ -10,6 +10,7 @@ import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import com.asyncapi.kmp.modelina.metamodel.RenderOutput
 import com.asyncapi.kmp.modelina.metamodel.UnionModel
 import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
+import com.asyncapi.kmp.modelina.util.FileWriter
 import com.asyncapi.kmp.modelina.util.IndentationTypes
 import com.asyncapi.kmp.modelina.util.ModelLogger
 
@@ -56,7 +57,8 @@ public interface CommonGeneratorOptions<P : Any, DM : AbstractDependencyManager>
  *
  * Upstream: src/generators/AbstractGenerator.ts. Per-call `options: { dependencyManager }` -> explicit parameter;
  * `getDependencyManagerInstance` -> [dependencyManager]; `getPresets(type)` -> [presetsFor]; global
- * `InputProcessor.processor` -> owned [inputProcessor].
+ * `InputProcessor.processor` -> owned [inputProcessor]. File output (upstream `AbstractFileGenerator` + `<Lang>FileGenerator`
+ * subclasses) -> [generateToFiles] with the language's [outputFileName].
  *
  * @param CO the language's complete-model options
  */
@@ -134,6 +136,40 @@ public abstract class AbstractGenerator<O : CommonGeneratorOptions<P, DM>, P : A
     /** [generateCompleteModels] resolving JSON Schema `$ref`s first. */
     public suspend fun generateCompleteModelsResolvingRefs(input: Any?, completeOptions: CO): List<OutputModel> =
         generateCompleteModels(if (input is InputMetaModel) input else processResolvingRefs(input), completeOptions)
+
+    /**
+     * Generates all the models to [outputDirectory], each model in its own file (overwriting existing files; missing
+     * directories are created). Models that were not rendered (empty name) are neither written nor returned.
+     *
+     * Upstream: `<Lang>FileGenerator.generateToFiles` (src/generators/AbstractFileGenerator.ts). Synchronous (D8),
+     * `ensureFilesWritten` dropped (the writes are complete on return).
+     *
+     * @param input see [generate]
+     * @return the written models
+     */
+    public fun generateToFiles(input: Any?, outputDirectory: String, completeOptions: CO): List<OutputModel> =
+        writeToFiles(generateCompleteModels(input, completeOptions), outputDirectory)
+
+    /** [generateToFiles] resolving JSON Schema `$ref`s first. */
+    public suspend fun generateToFilesResolvingRefs(input: Any?, outputDirectory: String, completeOptions: CO): List<OutputModel> =
+        writeToFiles(generateCompleteModelsResolvingRefs(input, completeOptions), outputDirectory)
+
+    /** File name of a model named [modelName], relative to the output directory (e.g. `<modelName>.java`). */
+    internal abstract fun outputFileName(modelName: String): String
+
+    /** Writes the rendered [models] (non-empty name) with [writer]; returns them. */
+    internal fun writeToFiles(
+        models: List<OutputModel>,
+        outputDirectory: String,
+        writer: FileWriter = FileWriter.FILE_SYSTEM,
+    ): List<OutputModel> {
+        //Filter anything out that have not been successfully generated
+        val generatedModels = models.filter { it.modelName.isNotEmpty() }
+        for (outputModel in generatedModels) {
+            writer.write(outputDirectory, outputFileName(outputModel.modelName), outputModel.result)
+        }
+        return generatedModels
+    }
 
     /** The [group] of the default preset, then of each custom preset that has it. */
     internal fun <G : Any> presetsFor(group: (P) -> G?): List<G> =

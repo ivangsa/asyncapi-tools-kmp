@@ -28,7 +28,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * (warning, empty output).
  *
  * Upstream: src/generators/kotlin/KotlinGenerator.ts. `getKotlinOptions`/`mergePartialAndDefault` -> data class
- * defaults; the per-call dependency manager is an explicit parameter (D21). `KotlinFileGenerator` is phase 6.
+ * defaults; the per-call dependency manager is an explicit parameter (D21). File output: [generateToFiles] (upstream `KotlinFileGenerator`).
  */
 public class KotlinGenerator(
     options: KotlinOptions = KotlinOptions(),
@@ -41,6 +41,13 @@ public class KotlinGenerator(
     /** [generateCompleteModels] with default complete-model options (package `Asyncapi.Models`). */
     public fun generateCompleteModels(input: Any?): List<OutputModel> =
         generateCompleteModels(input, KotlinCompleteModelOptions())
+
+    /** [generateToFiles] with default complete-model options. */
+    public fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
+        generateToFiles(input, outputDirectory, KotlinCompleteModelOptions())
+
+    /** Upstream: src/generators/kotlin/KotlinFileGenerator.ts. */
+    override fun outputFileName(modelName: String): String = "$modelName.kt"
 
     override fun defaultDependencyManager(): KotlinDependencyManager = KotlinDependencyManager(options)
 

@@ -20,7 +20,7 @@ import com.asyncapi.kmp.modelina.split.split
  *
  * Upstream: src/generators/php/PhpGenerator.ts. `getPhpOptions`/`mergePartialAndDefault` -> data class defaults; the
  * per-call dependency manager is an explicit parameter (D21); `renderClass`/`renderEnum` folded into [render].
- * `PhpFileGenerator` is phase 6.
+ * File output: [generateToFiles] (upstream `PhpFileGenerator`).
  */
 public class PhpGenerator(
     options: PhpOptions = PhpOptions(),
@@ -33,6 +33,13 @@ public class PhpGenerator(
     /** [generateCompleteModels] with default complete-model options (namespace `Asyncapi`, strict types). */
     public fun generateCompleteModels(input: Any?): List<OutputModel> =
         generateCompleteModels(input, PhpCompleteModelOptions())
+
+    /** [generateToFiles] with default complete-model options. */
+    public fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
+        generateToFiles(input, outputDirectory, PhpCompleteModelOptions())
+
+    /** Upstream: src/generators/php/PhpFileGenerator.ts. */
+    override fun outputFileName(modelName: String): String = "$modelName.php"
 
     override fun defaultDependencyManager(): PhpDependencyManager = PhpDependencyManager(options)
 

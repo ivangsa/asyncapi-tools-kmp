@@ -29,7 +29,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  *
  * Upstream: src/generators/dart/DartGenerator.ts. `getDartOptions`/`mergePartialAndDefault` -> data class
  * defaults; the per-call dependency manager is an explicit parameter (D21); `renderClass`/`renderEnum` folded into
- * [render]. `DartFileGenerator` is phase 6.
+ * [render]. File output: [generateToFiles] (upstream `DartFileGenerator`).
  */
 public class DartGenerator(
     options: DartOptions = DartOptions(),
@@ -42,6 +42,13 @@ public class DartGenerator(
     /** [generateCompleteModels] with default complete-model options (package `AsyncapiModels`). */
     public fun generateCompleteModels(input: Any?): List<OutputModel> =
         generateCompleteModels(input, DartCompleteModelOptions())
+
+    /** [generateToFiles] with default complete-model options. */
+    public fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
+        generateToFiles(input, outputDirectory, DartCompleteModelOptions())
+
+    /** Upstream: src/generators/dart/DartFileGenerator.ts. */
+    override fun outputFileName(modelName: String): String = "$modelName.dart"
 
     override fun defaultDependencyManager(): DartDependencyManager = DartDependencyManager(options)
 

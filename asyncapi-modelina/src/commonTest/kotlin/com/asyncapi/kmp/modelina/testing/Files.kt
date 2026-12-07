@@ -17,6 +17,22 @@ internal expect fun fileExists(path: String): Boolean
 /** Names of the entries of directory [path] (files and directories), sorted; empty if it does not exist. */
 internal expect fun listFiles(path: String): List<String>
 
+/** Creates a new empty directory under the system temp directory; returns its absolute path. */
+internal expect fun createTempDirectory(prefix: String): String
+
+/** Deletes [path] and everything below it, if it exists. */
+internal expect fun deleteRecursively(path: String)
+
+/** Runs [block] with a fresh temp directory, deleted afterwards. */
+internal fun <T> withTempDirectory(block: (String) -> T): T {
+    val dir = createTempDirectory("modelina-test-")
+    try {
+        return block(dir)
+    } finally {
+        deleteRecursively(dir)
+    }
+}
+
 /** Text normalized like the oracle comparison (D10): CRLF/CR -> LF. */
 internal fun readTextFileLf(path: String): String = readTextFile(path).replace("\r\n", "\n").replace('\r', '\n')
 

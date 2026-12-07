@@ -19,6 +19,8 @@ import com.asyncapi.kmp.modelina.metamodel.OutputModel
 import com.asyncapi.kmp.modelina.metamodel.RenderOutput
 import com.asyncapi.kmp.modelina.split.SplitOptions
 import com.asyncapi.kmp.modelina.split.split
+import com.asyncapi.kmp.modelina.util.FileWriter
+import com.asyncapi.kmp.modelina.util.FormatHelpers
 
 /**
  * All the constrained models that do not depend on others to determine the type (every kind but array and
@@ -30,10 +32,10 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
 /**
  * Generator for Rust: objects become `struct`s, tuples tuple `struct`s, enums and unions `enum`s; other root models
  * are not rendered (warning, empty output). [generateCompleteSupport] renders the crate files `Cargo.toml` and
- * `src/lib.rs`.
+ * `src/lib.rs`; [generateToPackage] writes a whole crate.
  *
  * Upstream: src/generators/rust/RustGenerator.ts. `getRustOptions`/`mergePartialAndDefault` -> data class defaults;
- * the per-call dependency manager is an explicit parameter (D21). `RustFileGenerator` is phase 6.
+ * the per-call dependency manager is an explicit parameter (D21). File output: [generateToFiles] (upstream `RustFileGenerator`).
  */
 public class RustGenerator(
     options: RustOptions = RustOptions(),
@@ -46,6 +48,13 @@ public class RustGenerator(
     /** [generateCompleteModels] with default complete-model options. */
     public fun generateCompleteModels(input: Any?): List<OutputModel> =
         generateCompleteModels(input, RustCompleteModelOptions())
+
+    /** [generateToFiles] with default complete-model options. */
+    public fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
+        generateToFiles(input, outputDirectory, RustCompleteModelOptions())
+
+    /** Upstream: src/generators/rust/RustFileGenerator.ts. */
+    override fun outputFileName(modelName: String): String = "${FormatHelpers.snakeCase(modelName)}.rs"
 
     override fun defaultDependencyManager(): RustDependencyManager = RustDependencyManager(options)
 
@@ -123,6 +132,47 @@ public class RustGenerator(
             OutputModel(manifestOutput.result, manifestModel, "CargoToml", inputModel, manifestOutput.dependencies),
             OutputModel(libOutput.result, libModel, "lib", inputModel, libOutput.dependencies),
         )
+    }
+
+    /**
+     * Generates a compile-able package (crate) in [outputDirectory]: the models in `src/<snake_name>.rs`
+     * ([generateToFiles]) and, if [RustCompleteModelOptions.supportFiles], `Cargo.toml` and `src/lib.rs`
+     * ([generateCompleteSupport]).
+     *
+     * Upstream: src/generators/rust/RustFileGenerator.ts `generateToPackage`.
+     *
+     * @param input see [generate]
+     * @return the written models, then the support files
+     */
+    public fun generateToPackage(
+        input: Any?,
+        outputDirectory: String,
+        completeOptions: RustCompleteModelOptions = RustCompleteModelOptions(),
+    ): List<OutputModel> = writeToPackage(input, outputDirectory, completeOptions, FileWriter.FILE_SYSTEM)
+
+    /** [generateToPackage] resolving JSON Schema `$ref`s first. */
+    public suspend fun generateToPackageResolvingRefs(
+        input: Any?,
+        outputDirectory: String,
+        completeOptions: RustCompleteModelOptions = RustCompleteModelOptions(),
+    ): List<OutputModel> =
+        generateToPackage(if (input is InputMetaModel) input else processResolvingRefs(input), outputDirectory, completeOptions)
+
+    internal fun writeToPackage(
+        input: Any?,
+        outputDirectory: String,
+        completeOptions: RustCompleteModelOptions,
+        writer: FileWriter,
+    ): List<OutputModel> {
+        // Crate package expects source code to be written to src/<filename>.rs
+        val models = writeToFiles(generateCompleteModels(input, completeOptions), "$outputDirectory/src", writer)
+        if (!completeOptions.supportFiles) return models
+        // render lib.rs and Cargo.toml
+        val supportOutput = generateCompleteSupport(input, completeOptions)
+        for (outputModel in supportOutput) {
+            writer.write(outputDirectory, outputModel.model.name, outputModel.result)
+        }
+        return models + supportOutput
     }
 
     private fun supportFileModel(path: String, inputModel: InputMetaModel): ConstrainedMetaModel =

@@ -34,7 +34,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * Generator for C#.
  *
  * Upstream: src/generators/csharp/CSharpGenerator.ts. `getCSharpOptions`/`mergePartialAndDefault` -> data class
- * defaults; the per-call dependency manager is an explicit parameter (D21). `CSharpFileGenerator`: M6.004.
+ * defaults; the per-call dependency manager is an explicit parameter (D21). File output: [generateToFiles] (upstream `CSharpFileGenerator`).
  */
 public class CSharpGenerator(
     options: CSharpOptions = CSharpOptions(),
@@ -47,6 +47,13 @@ public class CSharpGenerator(
     /** [generateCompleteModels] with default complete-model options (namespace `Asyncapi.Models`). */
     public fun generateCompleteModels(input: Any?): List<OutputModel> =
         generateCompleteModels(input, CSharpCompleteModelOptions())
+
+    /** [generateToFiles] with default complete-model options. */
+    public fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
+        generateToFiles(input, outputDirectory, CSharpCompleteModelOptions())
+
+    /** Upstream: src/generators/csharp/CSharpFileGenerator.ts. */
+    override fun outputFileName(modelName: String): String = "$modelName.cs"
 
     override fun defaultDependencyManager(): CSharpDependencyManager = CSharpDependencyManager(options)
 

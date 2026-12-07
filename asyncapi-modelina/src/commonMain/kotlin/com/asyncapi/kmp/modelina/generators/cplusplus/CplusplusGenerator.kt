@@ -31,7 +31,7 @@ private fun isSafeModelType(model: ConstrainedMetaModel): Boolean =
  * Upstream: src/generators/cplusplus/CplusplusGenerator.ts. `getOptions`/`mergePartialAndDefault` -> data class
  * defaults; the per-call dependency manager is an explicit parameter (D21); the empty
  * `CplusplusRenderCompleteModelOptions` -> `Unit`. `renderClass`/`renderEnum` folded into [render].
- * `CplusplusFileGenerator` is phase 6.
+ * File output: [generateToFiles] (upstream `CplusplusFileGenerator`).
  */
 public class CplusplusGenerator(
     options: CplusplusOptions = CplusplusOptions(),
@@ -43,6 +43,17 @@ public class CplusplusGenerator(
     /** [generateCompleteModelsResolvingRefs] (C++ has no complete-model options). */
     public suspend fun generateCompleteModelsResolvingRefs(input: Any?): List<OutputModel> =
         generateCompleteModelsResolvingRefs(input, Unit)
+
+    /** [generateToFiles] (C++ has no complete-model options). */
+    public fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
+        generateToFiles(input, outputDirectory, Unit)
+
+    /** [generateToFilesResolvingRefs] (C++ has no complete-model options). */
+    public suspend fun generateToFilesResolvingRefs(input: Any?, outputDirectory: String): List<OutputModel> =
+        generateToFilesResolvingRefs(input, outputDirectory, Unit)
+
+    /** Upstream: src/generators/cplusplus/CplusplusFileGenerator.ts. */
+    override fun outputFileName(modelName: String): String = "$modelName.hpp"
 
     override fun defaultDependencyManager(): CplusplusDependencyManager = CplusplusDependencyManager(options)
 

@@ -18,7 +18,7 @@ import com.asyncapi.kmp.modelina.split.split
  *
  * Upstream: src/generators/javascript/JavaScriptGenerator.ts. `getJavaScriptOptions`/`mergePartialAndDefault` ->
  * data class defaults; the per-call dependency manager is an explicit parameter (D21). All constrained model types
- * are safe (upstream `SAFE_MODEL_TYPES`: types are `""`). `JavaScriptFileGenerator` is phase 6.
+ * are safe (upstream `SAFE_MODEL_TYPES`: types are `""`). File output: [generateToFiles] (upstream `JavaScriptFileGenerator`).
  */
 public class JavaScriptGenerator(
     options: JavaScriptOptions = JavaScriptOptions(),
@@ -31,6 +31,13 @@ public class JavaScriptGenerator(
     /** [generateCompleteModels] with default complete-model options. */
     public fun generateCompleteModels(input: Any?): List<OutputModel> =
         generateCompleteModels(input, JavaScriptCompleteModelOptions())
+
+    /** [generateToFiles] with default complete-model options. */
+    public fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
+        generateToFiles(input, outputDirectory, JavaScriptCompleteModelOptions())
+
+    /** Upstream: src/generators/javascript/JavaScriptFileGenerator.ts. */
+    override fun outputFileName(modelName: String): String = "$modelName.js"
 
     override fun defaultDependencyManager(): JavaScriptDependencyManager = JavaScriptDependencyManager(options)
 
