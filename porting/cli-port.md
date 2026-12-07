@@ -94,4 +94,4 @@ Complete per-command table: task C.002.
 J ∥ C1. Tasks: `porting/port-manifest.md` (J.xxx, H.xxx, C.xxx, G.xxx, D.xxx). CLI is user-tested only after D.
 
 ## Upstream sources to pin (`porting/tools/fetch-upstream.sh`)
-cli v6.3.1, generator 3.5.2 (done); karate-v2 `karate-js`, handlebars.js 4.x, test262, mustache spec, markdown-template 2.0.0, html-template 3.5.6, openapi-sampler, `@asyncapi/specs`, bundler, optimizer, diff (pins in their first task).
+cli v6.3.1, generator 3.5.2, karate v2.1.4 (`karate-js`), test262 d5e73fc8 (done); handlebars.js 4.x, mustache spec, markdown-template 2.0.0, html-template 3.5.6, openapi-sampler, `@asyncapi/specs`, bundler, optimizer, diff (pins in their first task).

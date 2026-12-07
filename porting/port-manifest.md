@@ -185,14 +185,14 @@ Same rules: lowest id `todo` with `deps` done; one task per commit `port(<id>): 
 
 | id | task | upstream | deps | status |
 |---|---|---|---|---|
-| J.001 | module skeleton; pin karate-v2 `karate-js` + test262 in fetch-upstream; test262 runner + pinned subset list (spike: syntax scope) | `karate-js/`, `test-ecma/` | - | todo |
-| J.002 | lexer, hand-written (upstream JFlex) | `src/main/jflex/js.flex`, `Token`, `Source` | J.001 | todo |
+| J.001 | module skeleton; pin karate-v2 `karate-js` + test262 in fetch-upstream; test262 runner + pinned subset list (spike: syntax scope) | `karate-js/`, `karate-js-test262/` | - | done |
+| J.002 | lexer, hand-written (upstream already hand-written at v2.1.4) | `parser/JsLexer`, `Token`, `Source` | J.001 | todo |
 | J.003 | parser + AST | `Parser`, `Node`, `Chunk`, `ParserException` | J.002 | todo |
 | J.004 | interpreter core: context, scopes, functions, prototypes | `Interpreter`, `Context`, `Terms`, `JsFunction`, `Prototype`, `Undefined` | J.003 | todo |
 | J.005 | builtins Object/Array/String | `JsObject`, `JsArray`, `JsString`, `JsProperty` | J.004 | todo |
 | J.006 | builtins Math/RegExp/Date/Error/JSON (Kotlin Regex per D15, kotlinx-datetime) | `JsMath`, `JsRegex`, `JsDate`, `JsError` | J.004 | todo |
 | J.007 | host bridge: live views of Kotlin maps/lists/functions, sandbox (replaces `JavaBridge`) | `JavaBridge` (dropped) | J.005 | todo |
-| J.008 | pinned test262 subset green on JVM + JS | `test-ecma/` | J.005, J.006, J.007 | todo |
+| J.008 | pinned test262 subset green on JVM + JS (`js-interpreter-kmp/test262-subset.txt`, `-Ptest262.strict` on by default) | `karate-js-test262/` | J.005, J.006, J.007 | todo |
 
 ## Phase H: handlebars-kmp (D37)
 

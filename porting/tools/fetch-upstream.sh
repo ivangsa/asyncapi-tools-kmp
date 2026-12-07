@@ -11,6 +11,15 @@ fetch() { # name repo ref
   git -C "$dir" -c advice.detachedHead=false checkout -q "$3"
   echo "$1 @ $3 ($(git -C "$dir" rev-parse --short HEAD))"
 }
+fetch_sparse() { # name repo sha paths... (big repos: blobless, sparse, single commit)
+  name=$1 repo=$2 sha=$3; shift 3
+  dir=".upstream/$name"
+  [ -d "$dir/.git" ] || git clone -q --filter=blob:none --no-checkout --sparse "$repo" "$dir"
+  git -C "$dir" sparse-checkout set "$@"
+  git -C "$dir" fetch -q --depth 1 origin "$sha"
+  git -C "$dir" -c advice.detachedHead=false checkout -q "$sha"
+  echo "$name @ $sha ($(git -C "$dir" rev-parse --short HEAD))"
+}
 fetch modelina              https://github.com/asyncapi/modelina.git              f8e205b
 fetch parser-js             https://github.com/asyncapi/parser-js.git             @asyncapi/parser@3.6.0
 fetch avro-schema-parser    https://github.com/asyncapi/avro-schema-parser.git    v3.0.24
@@ -18,3 +27,7 @@ fetch openapi-schema-parser https://github.com/asyncapi/openapi-schema-parser.gi
 fetch spec                  https://github.com/asyncapi/spec.git                  v3.0.0
 fetch cli                   https://github.com/asyncapi/cli.git                   v6.3.1
 fetch generator             https://github.com/asyncapi/generator.git             @asyncapi/generator@3.5.2
+# js-interpreter-kmp (D38, J.001): karate-v2 = karatelabs/karate v2.x (karate-js, karate-js-test262);
+# v2.1.4 = d90cc1b; test262 SHA = karate-js-test262/etc/fetch-test262.sh at that tag.
+fetch karate                https://github.com/karatelabs/karate.git              v2.1.4
+fetch_sparse test262        https://github.com/tc39/test262.git                   d5e73fc8d2c663554fb72e2380a8c2bc1a318a33 harness test/language test/built-ins

@@ -9,6 +9,7 @@ Context: [asyncapi/community#3664](https://github.com/asyncapi/community/issues/
 | [asyncapi-parser](asyncapi-parser) | `com.asyncapi.kmp:asyncapi-parser` | `@asyncapi/parser-kmp` | imported from `ZenWave360/asyncapi-parser-kmp` (history kept) |
 | [asyncapi-modelina](asyncapi-modelina) | `com.asyncapi.kmp:asyncapi-modelina` | `@asyncapi/modelina-kmp` | skeleton |
 | [asyncapi-cli](asyncapi-cli) | `com.asyncapi.kmp:asyncapi-cli` | `@asyncapi/cli-kmp` | skeleton |
+| [js-interpreter-kmp](js-interpreter-kmp) | `com.asyncapi.kmp:js-interpreter-kmp` | - | skeleton (D38); test262 runner: `-Ptest262` |
 
 Rules:
 - `asyncapi-modelina` does not depend on `asyncapi-parser`. Both share the resolved map-of-maps contract.
