@@ -1,0 +1,22 @@
+{
+  "description": "Kotlin: description + constraints presets, jakarta, complete models, Array collections",
+  "generator": "kotlin",
+  "generatorOptions": {
+    "collectionType": "Array"
+  },
+  "presets": [
+    {
+      "name": "KOTLIN_DESCRIPTION_PRESET"
+    },
+    {
+      "name": "KOTLIN_CONSTRAINTS_PRESET",
+      "options": {
+        "useJakarta": true
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/constrained.json",
+  "completeModels": {
+    "packageName": "com.example.models"
+  }
+}

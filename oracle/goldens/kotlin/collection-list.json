@@ -1,0 +1,26 @@
+{
+  "case": "kotlin/collection-list.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Constrained",
+      "result": "data class Constrained(\n    val code: String,\n    val short: String? = null,\n    val anyPattern: String? = null,\n    val date: java.time.LocalDate? = null,\n    val quantity: Int,\n    val big: Long? = null,\n    val ratio: Double,\n    val factor: Float? = null,\n    val legacy: Double? = null,\n    val tags: List<String>,\n    val matrix: List<List<Int>>? = null,\n    val pair: List<Any>? = null,\n    val level: Level? = null,\n    val flag: Boolean? = null,\n    val nested: NestedLimits,\n    val limits: Map<String, Int>? = null,\n    val empty: EmptyObject? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Level",
+      "result": "enum class Level(val value: String) {\n    LOW(\"low\"), \n    MID(\"mid\"), \n    HIGH(\"high\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "NestedLimits",
+      "result": "data class NestedLimits(\n    val count: Int,\n    val label: String? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "EmptyObject",
+      "result": "class EmptyObject {}",
+      "dependencies": []
+    }
+  ]
+}

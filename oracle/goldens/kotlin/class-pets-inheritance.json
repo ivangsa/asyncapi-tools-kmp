@@ -1,0 +1,46 @@
+{
+  "case": "kotlin/class-pets-inheritance.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "PetStore",
+      "result": "data class PetStore(\n    val pets: List<Any>? = null,\n    val featured: Any? = null,\n    val owner: Person? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Cat",
+      "result": "data class Cat(\n    val name: String,\n    val age: Int? = null,\n    val kind: String? = null,\n    val indoor: Boolean,\n    val lives: Int? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Animal",
+      "result": "data class Animal(\n    val name: String,\n    val age: Int? = null,\n    val kind: String? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "CatAllOf_1",
+      "result": "data class CatAllOf_1(\n    val kind: String? = null,\n    val indoor: Boolean,\n    val lives: Int? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Dog",
+      "result": "data class Dog(\n    val name: String,\n    val age: Int? = null,\n    val kind: String? = null,\n    val breed: Breed? = null,\n    val friends: List<Dog>? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Breed",
+      "result": "enum class Breed(val value: String) {\n    LABRADOR(\"labrador\"), \n    BEAGLE(\"beagle\"), \n    PUG(\"pug\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "DogAllOf_1",
+      "result": "data class DogAllOf_1(\n    val kind: String? = null,\n    val breed: Breed? = null,\n    val friends: List<Dog>? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Person",
+      "result": "data class Person(\n    val firstName: String? = null,\n    val pets: Map<String, Any>? = null,\n    val scores: Map<String, Any>? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    }
+  ]
+}

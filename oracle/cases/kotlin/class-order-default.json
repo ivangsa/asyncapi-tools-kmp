@@ -1,0 +1,7 @@
+{
+  "description": "Kotlin: order schema (refs, enums, unions, tuples, dictionaries, reserved names), defaults",
+  "generator": "kotlin",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

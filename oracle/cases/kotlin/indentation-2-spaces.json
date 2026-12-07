@@ -1,0 +1,11 @@
+{
+  "description": "Kotlin: 2-space indentation (default 4)",
+  "generator": "kotlin",
+  "generatorOptions": {
+    "indentation": {
+      "size": 2
+    }
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

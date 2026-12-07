@@ -1,0 +1,32 @@
+{
+  "case": "kotlin/constraints-javax.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Constrained",
+      "result": "data class Constrained(\n    @get:NotNull\n    @get:Pattern(regexp=\"^[A-Z]{2}-\\d+$\")\n    @get:Size(min=4, max=12)\n    val code: String,\n    @get:Size(max=3)\n    val short: String? = null,\n    @get:Pattern(regexp=\"a\"b\")\n    val anyPattern: String? = null,\n    @get:Size(min=10)\n    val date: java.time.LocalDate? = null,\n    @get:NotNull\n    @get:Min(1)\n    @get:Max(100)\n    val quantity: Int,\n    @get:Min(1)\n    @get:Max(9007199254740990)\n    val big: Long? = null,\n    @get:NotNull\n    @get:Min(-0.5)\n    @get:Max(1.5)\n    val ratio: Double,\n    @get:Min(1.25)\n    @get:Max(9.75)\n    val factor: Float? = null,\n    @get:Min(5)\n    @get:Max(50)\n    val legacy: Double? = null,\n    @get:NotNull\n    @get:Size(min=1, max=10)\n    val tags: List<String>,\n    @get:Size(max=3)\n    val matrix: List<List<Int>>? = null,\n    val pair: List<Any>? = null,\n    val level: Level? = null,\n    val flag: Boolean? = null,\n    @get:NotNull\n    val nested: NestedLimits,\n    val limits: Map<String, Int>? = null,\n    val empty: EmptyObject? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": [
+        "import javax.validation.constraints.*"
+      ]
+    },
+    {
+      "modelName": "Level",
+      "result": "enum class Level(val value: String) {\n    LOW(\"low\"), \n    MID(\"mid\"), \n    HIGH(\"high\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "NestedLimits",
+      "result": "data class NestedLimits(\n    @get:NotNull\n    @get:Min(0)\n    val count: Int,\n    @get:Pattern(regexp=\"^\\w+$\")\n    @get:Size(min=1, max=64)\n    val label: String? = null,\n)",
+      "dependencies": [
+        "import javax.validation.constraints.*"
+      ]
+    },
+    {
+      "modelName": "EmptyObject",
+      "result": "class EmptyObject {}",
+      "dependencies": [
+        "import javax.validation.constraints.*"
+      ]
+    }
+  ]
+}
