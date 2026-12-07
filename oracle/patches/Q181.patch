@@ -1,0 +1,22 @@
+--- a/src/generators/typescript/presets/utils/UnmarshalFunction.ts
++++ b/src/generators/typescript/presets/utils/UnmarshalFunction.ts
+@@ -43,7 +43,7 @@
+  * Render the code for unmarshalling of regular properties
+  */
+ function unmarshalRegularProperty(propModel: ConstrainedObjectPropertyModel) {
+-  if (propModel.property.options.const) {
++  if (propModel.property.options.const?.value) {
+     return undefined;
+   }
+ 
+--- a/src/generators/typescript/renderers/ClassRenderer.ts
++++ b/src/generators/typescript/renderers/ClassRenderer.ts
+@@ -59,7 +59,7 @@
+ 
+     for (const [propertyName, property] of Object.entries(properties)) {
+       // if const value exists we should not render it in the constructor
+-      if (property.property.options.const) {
++      if (property.property.options.const?.value) {
+         continue;
+       }
+       assignments.push(`this._${propertyName} = input.${propertyName};`);

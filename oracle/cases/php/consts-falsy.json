@@ -1,0 +1,7 @@
+{
+  "description": "PHP: falsy vs truthy const values (OQ18), defaults",
+  "generator": "php",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/falsy-consts.json"
+}

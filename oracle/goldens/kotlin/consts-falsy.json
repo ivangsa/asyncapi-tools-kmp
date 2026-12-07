@@ -1,0 +1,41 @@
+{
+  "case": "kotlin/consts-falsy.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q150+Q151+Q152+Q160+Q161+Q180+Q181+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Consts",
+      "result": "data class Consts(\n    val boolFalse: Boolean,\n    val boolTrue: Boolean,\n    val intZero: Int,\n    val intOne: Int,\n    val numZero: Double? = null,\n    val strEmpty: String,\n    val strA: String,\n    val enumFalse: EnumFalse? = null,\n    val enumTrue: EnumTrue? = null,\n    val levelZero: LevelZero? = null,\n    val levelOne: LevelOne? = null,\n    val kindEmpty: KindEmpty? = null,\n    val kindA: KindA? = null,\n    val additionalProperties: Map<String, Any>? = null,\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "EnumFalse",
+      "result": "enum class EnumFalse(val value: Boolean) {\n    FALSE(false), \n    TRUE(true);\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "EnumTrue",
+      "result": "enum class EnumTrue(val value: Boolean) {\n    FALSE(false), \n    TRUE(true);\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LevelZero",
+      "result": "enum class LevelZero(val value: Int) {\n    NUMBER_0(0), \n    NUMBER_1(1);\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LevelOne",
+      "result": "enum class LevelOne(val value: Int) {\n    NUMBER_0(0), \n    NUMBER_1(1);\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindEmpty",
+      "result": "enum class KindEmpty(val value: String) {\n    EMPTY(\"\"), \n    A(\"a\");\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindA",
+      "result": "enum class KindA(val value: String) {\n    EMPTY(\"\"), \n    A(\"a\");\n}",
+      "dependencies": []
+    }
+  ]
+}

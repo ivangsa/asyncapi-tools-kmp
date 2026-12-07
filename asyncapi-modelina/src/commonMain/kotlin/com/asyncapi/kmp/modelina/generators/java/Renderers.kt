@@ -78,8 +78,9 @@ public class JavaClassRenderer internal constructor(
         runPreset({ it.setter }) { PropertyPresetArgs(model, inputModel, renderer, it, property) }
 }
 
-/** Rendered `const` value of [model], if any (upstream: truthy `options.const?.value`). */
-private fun constValueOf(model: ConstrainedMetaModel): Any? = model.options.const?.value?.takeIf { it != "" }
+/** Rendered `const` value of [model], if any. */
+// QUIRK Q182 (fixed): upstream checks a truthy `options.const?.value` (custom constraints returning `""` render no const)
+private fun constValueOf(model: ConstrainedMetaModel): Any? = model.options.const?.value
 
 /** JSON `default` of [model], if any. */
 // QUIRK Q71 (fixed): upstream checks a truthy `originalInput.default`, so `false`, `0` and `""` defaults are dropped.

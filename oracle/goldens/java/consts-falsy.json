@@ -1,0 +1,43 @@
+{
+  "case": "java/consts-falsy.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q150+Q151+Q152+Q160+Q161+Q180+Q181+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Consts",
+      "result": "public class Consts {\n  private boolean boolFalse;\n  private boolean boolTrue;\n  private int intZero;\n  private int intOne;\n  private Double numZero;\n  private final String strEmpty = \"\";\n  private final String strA = \"a\";\n  private final EnumFalse enumFalse = EnumFalse.FALSE;\n  private final EnumTrue enumTrue = EnumTrue.TRUE;\n  private final LevelZero levelZero = LevelZero.NUMBER_0;\n  private final LevelOne levelOne = LevelOne.NUMBER_1;\n  private final KindEmpty kindEmpty = KindEmpty.EMPTY;\n  private final KindA kindA = KindA.A;\n  private Map<String, Object> additionalProperties;\n\n  public boolean getBoolFalse() { return this.boolFalse; }\n  public void setBoolFalse(boolean boolFalse) { this.boolFalse = boolFalse; }\n\n  public boolean getBoolTrue() { return this.boolTrue; }\n  public void setBoolTrue(boolean boolTrue) { this.boolTrue = boolTrue; }\n\n  public int getIntZero() { return this.intZero; }\n  public void setIntZero(int intZero) { this.intZero = intZero; }\n\n  public int getIntOne() { return this.intOne; }\n  public void setIntOne(int intOne) { this.intOne = intOne; }\n\n  public Double getNumZero() { return this.numZero; }\n  public void setNumZero(Double numZero) { this.numZero = numZero; }\n\n  public String getStrEmpty() { return this.strEmpty; }\n\n  public String getStrA() { return this.strA; }\n\n  public EnumFalse getEnumFalse() { return this.enumFalse; }\n\n  public EnumTrue getEnumTrue() { return this.enumTrue; }\n\n  public LevelZero getLevelZero() { return this.levelZero; }\n\n  public LevelOne getLevelOne() { return this.levelOne; }\n\n  public KindEmpty getKindEmpty() { return this.kindEmpty; }\n\n  public KindA getKindA() { return this.kindA; }\n\n  public Map<String, Object> getAdditionalProperties() { return this.additionalProperties; }\n  public void setAdditionalProperties(Map<String, Object> additionalProperties) { this.additionalProperties = additionalProperties; }\n}",
+      "dependencies": [
+        "import java.util.Map;"
+      ]
+    },
+    {
+      "modelName": "EnumFalse",
+      "result": "public enum EnumFalse {\n  FALSE((String)\"false\"), TRUE((String)\"true\");\n\n  private final String value;\n\n  EnumFalse(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static EnumFalse fromValue(String value) {\n    for (EnumFalse e : EnumFalse.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "EnumTrue",
+      "result": "public enum EnumTrue {\n  FALSE((String)\"false\"), TRUE((String)\"true\");\n\n  private final String value;\n\n  EnumTrue(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static EnumTrue fromValue(String value) {\n    for (EnumTrue e : EnumTrue.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LevelZero",
+      "result": "public enum LevelZero {\n  NUMBER_0((int)0), NUMBER_1((int)1);\n\n  private final int value;\n\n  LevelZero(int value) {\n    this.value = value;\n  }\n\n  public int getValue() {\n    return value;\n  }\n\n  public static LevelZero fromValue(int value) {\n    for (LevelZero e : LevelZero.values()) {\n      if (e.value == value) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LevelOne",
+      "result": "public enum LevelOne {\n  NUMBER_0((int)0), NUMBER_1((int)1);\n\n  private final int value;\n\n  LevelOne(int value) {\n    this.value = value;\n  }\n\n  public int getValue() {\n    return value;\n  }\n\n  public static LevelOne fromValue(int value) {\n    for (LevelOne e : LevelOne.values()) {\n      if (e.value == value) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindEmpty",
+      "result": "public enum KindEmpty {\n  EMPTY((String)\"\"), A((String)\"a\");\n\n  private final String value;\n\n  KindEmpty(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static KindEmpty fromValue(String value) {\n    for (KindEmpty e : KindEmpty.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindA",
+      "result": "public enum KindA {\n  EMPTY((String)\"\"), A((String)\"a\");\n\n  private final String value;\n\n  KindA(String value) {\n    this.value = value;\n  }\n\n  public String getValue() {\n    return value;\n  }\n\n  public static KindA fromValue(String value) {\n    for (KindA e : KindA.values()) {\n      if (e.value.equals(value)) {\n        return e;\n      }\n    }\n    throw new IllegalArgumentException(\"Unexpected value '\" + value + \"'\");\n  }\n\n  @Override\n  public String toString() {\n    return String.valueOf(value);\n  }\n}",
+      "dependencies": []
+    }
+  ]
+}

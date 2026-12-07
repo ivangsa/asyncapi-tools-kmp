@@ -1,0 +1,7 @@
+{
+  "description": "Rust: falsy vs truthy const values (OQ18), defaults",
+  "generator": "rust",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/falsy-consts.json"
+}

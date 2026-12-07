@@ -1,0 +1,41 @@
+{
+  "case": "php/consts-falsy.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q150+Q151+Q152+Q160+Q161+Q180+Q181+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Consts",
+      "result": "final class Consts\n{\n  private bool $boolFalse;\n  private bool $boolTrue;\n  private int $intZero;\n  private int $intOne;\n  private ?float $numZero;\n  private string $strEmpty;\n  private string $strA;\n  private ?EnumFalse $enumFalse;\n  private ?EnumTrue $enumTrue;\n  private ?LevelZero $levelZero;\n  private ?LevelOne $levelOne;\n  private ?KindEmpty $kindEmpty;\n  private ?KindA $kindA;\n  private mixed $additionalProperties;\n\n  public function getBoolFalse(): bool { return $this->boolFalse; }\n  public function setBoolFalse(bool $boolFalse): void { $this->boolFalse = $boolFalse; }\n\n  public function getBoolTrue(): bool { return $this->boolTrue; }\n  public function setBoolTrue(bool $boolTrue): void { $this->boolTrue = $boolTrue; }\n\n  public function getIntZero(): int { return $this->intZero; }\n  public function setIntZero(int $intZero): void { $this->intZero = $intZero; }\n\n  public function getIntOne(): int { return $this->intOne; }\n  public function setIntOne(int $intOne): void { $this->intOne = $intOne; }\n\n  public function getNumZero(): ?float { return $this->numZero; }\n  public function setNumZero(?float $numZero): void { $this->numZero = $numZero; }\n\n  public function getStrEmpty(): string { return $this->strEmpty; }\n  public function setStrEmpty(string $strEmpty): void { $this->strEmpty = $strEmpty; }\n\n  public function getStrA(): string { return $this->strA; }\n  public function setStrA(string $strA): void { $this->strA = $strA; }\n\n  public function getEnumFalse(): ?EnumFalse { return $this->enumFalse; }\n  public function setEnumFalse(?EnumFalse $enumFalse): void { $this->enumFalse = $enumFalse; }\n\n  public function getEnumTrue(): ?EnumTrue { return $this->enumTrue; }\n  public function setEnumTrue(?EnumTrue $enumTrue): void { $this->enumTrue = $enumTrue; }\n\n  public function getLevelZero(): ?LevelZero { return $this->levelZero; }\n  public function setLevelZero(?LevelZero $levelZero): void { $this->levelZero = $levelZero; }\n\n  public function getLevelOne(): ?LevelOne { return $this->levelOne; }\n  public function setLevelOne(?LevelOne $levelOne): void { $this->levelOne = $levelOne; }\n\n  public function getKindEmpty(): ?KindEmpty { return $this->kindEmpty; }\n  public function setKindEmpty(?KindEmpty $kindEmpty): void { $this->kindEmpty = $kindEmpty; }\n\n  public function getKindA(): ?KindA { return $this->kindA; }\n  public function setKindA(?KindA $kindA): void { $this->kindA = $kindA; }\n\n  public function getAdditionalProperties(): mixed { return $this->additionalProperties; }\n  public function setAdditionalProperties(mixed $additionalProperties): void { $this->additionalProperties = $additionalProperties; }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "EnumFalse",
+      "result": "enum EnumFalse\n{\n  case FALSE;\n  case TRUE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "EnumTrue",
+      "result": "enum EnumTrue\n{\n  case FALSE;\n  case TRUE;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "LevelZero",
+      "result": "enum LevelZero\n{\n  case NUMBER_0;\n  case NUMBER_1;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "LevelOne",
+      "result": "enum LevelOne\n{\n  case NUMBER_0;\n  case NUMBER_1;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindEmpty",
+      "result": "enum KindEmpty\n{\n  case RESERVED_EMPTY;\n  case A;\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "KindA",
+      "result": "enum KindA\n{\n  case RESERVED_EMPTY;\n  case A;\n}\n",
+      "dependencies": []
+    }
+  ]
+}

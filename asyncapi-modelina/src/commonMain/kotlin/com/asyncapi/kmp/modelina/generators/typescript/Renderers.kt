@@ -55,7 +55,9 @@ internal val TsDefaultClassPreset: TsClassPreset = TsClassPreset(
         val ctorProperties = mutableListOf<String>()
         for ((propertyName, property) in args.model.properties) {
             // if const value exists we should not render it in the constructor
-            if (property.property.options.const != null) continue
+            // QUIRK Q181 (fixed): upstream skips every const, also those without a rendered value (boolean/number
+            // consts), which are then never initialized. Ours: skip only consts with a rendered value.
+            if (constValueOf(property.property) != null) continue
             assignments.add("this._$propertyName = input.$propertyName;")
             ctorProperties.add(renderer.renderProperty(property).replaceFirst(";", ","))
         }

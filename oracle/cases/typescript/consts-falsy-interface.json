@@ -1,0 +1,9 @@
+{
+  "description": "TypeScript: falsy vs truthy const values (OQ18), interfaces",
+  "generator": "typescript",
+  "generatorOptions": {
+    "modelType": "interface"
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/falsy-consts.json"
+}

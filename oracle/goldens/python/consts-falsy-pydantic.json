@@ -1,0 +1,57 @@
+{
+  "case": "python/consts-falsy-pydantic.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q110+Q111+Q112+Q12+Q13+Q140+Q15+Q150+Q151+Q152+Q160+Q161+Q180+Q181+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q70+Q71+Q72+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Consts",
+      "result": "class Consts(BaseModel): \n  bool_false: Literal[False] = Field(default=False, frozen=True, alias='''boolFalse''')\n  bool_true: Literal[True] = Field(default=True, frozen=True, alias='''boolTrue''')\n  int_zero: Literal[0] = Field(default=0, frozen=True, alias='''intZero''')\n  int_one: Literal[1] = Field(default=1, frozen=True, alias='''intOne''')\n  num_zero: Literal[0] = Field(default=0, frozen=True, alias='''numZero''')\n  str_empty: Literal[''] = Field(default='', frozen=True, alias='''strEmpty''')\n  str_a: Literal['a'] = Field(default='a', frozen=True, alias='''strA''')\n  enum_false: Literal[False] = Field(default=False, frozen=True, alias='''enumFalse''')\n  enum_true: Literal[True] = Field(default=True, frozen=True, alias='''enumTrue''')\n  level_zero: Literal[0] = Field(default=0, frozen=True, alias='''levelZero''')\n  level_one: Literal[1] = Field(default=1, frozen=True, alias='''levelOne''')\n  kind_empty: Literal[''] = Field(default='', frozen=True, alias='''kindEmpty''')\n  kind_a: Literal['a'] = Field(default='a', frozen=True, alias='''kindA''')\n  additional_properties: Optional[dict[str, Any]] = Field(default=None, exclude=True)\n\n  @model_serializer(mode='wrap')\n  def custom_serializer(self, handler):\n    serialized_self = handler(self)\n    additional_properties = getattr(self, \"additional_properties\")\n    if additional_properties is not None:\n      for key, value in additional_properties.items():\n        # Never overwrite existing values, to avoid clashes\n        if not key in serialized_self:\n          serialized_self[key] = value\n\n    return serialized_self\n\n  @model_validator(mode='before')\n  @classmethod\n  def unwrap_additional_properties(cls, data):\n    if not isinstance(data, dict):\n      data = data.model_dump()\n    json_properties = list(data.keys())\n    known_object_properties = ['bool_false', 'bool_true', 'int_zero', 'int_one', 'num_zero', 'str_empty', 'str_a', 'enum_false', 'enum_true', 'level_zero', 'level_one', 'kind_empty', 'kind_a', 'additional_properties']\n    unknown_object_properties = [element for element in json_properties if element not in known_object_properties]\n    # Ignore attempts that validate regular models, only when unknown input is used we add unwrap extensions\n    if len(unknown_object_properties) == 0: \n      return data\n  \n    known_json_properties = ['boolFalse', 'boolTrue', 'intZero', 'intOne', 'numZero', 'strEmpty', 'strA', 'enumFalse', 'enumTrue', 'levelZero', 'levelOne', 'kindEmpty', 'kindA', 'additionalProperties']\n    additional_properties = data.get('additional_properties', {})\n    for obj_key in unknown_object_properties:\n      if not known_json_properties.__contains__(obj_key):\n        additional_properties[obj_key] = data.pop(obj_key, None)\n    data['additional_properties'] = additional_properties\n    return data\n\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Literal, Dict, Optional",
+        "from pydantic import model_serializer, model_validator, BaseModel, Field"
+      ]
+    },
+    {
+      "modelName": "EnumFalse",
+      "result": "class EnumFalse(Enum): \n  RESERVED_FALSE = \"false\"\n  RESERVED_TRUE = \"true\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "EnumTrue",
+      "result": "class EnumTrue(Enum): \n  RESERVED_FALSE = \"false\"\n  RESERVED_TRUE = \"true\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "LevelZero",
+      "result": "class LevelZero(Enum): \n  NUMBER_0 = 0\n  NUMBER_1 = 1",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "LevelOne",
+      "result": "class LevelOne(Enum): \n  NUMBER_0 = 0\n  NUMBER_1 = 1",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "KindEmpty",
+      "result": "class KindEmpty(Enum): \n  EMPTY = \"\"\n  A = \"a\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "KindA",
+      "result": "class KindA(Enum): \n  EMPTY = \"\"\n  A = \"a\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    }
+  ]
+}
