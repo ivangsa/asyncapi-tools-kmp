@@ -50,3 +50,4 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - Dart done (M5.003–005). Upstream renders Dart enum items as values (`enum States { "Texas" }`), which is invalid Dart. Kept for parity; a fix needs a new output design (owner decision).
 - JS done (M5.011–013): Q140 fixed; Q141 kept (additionalProperties marshalled as nested key; fixing changes JSON format).
 - C++ done (M5.001–002): Q160/Q161 fixed; Q162 kept (enum `key = value` branch dead). Core: renamed property key can collide with another property's formatted name and overwrite it (e.g. `enum` vs `reservedEnum`) — same family as reserved_type collision.
+- PHP done (M5.014–017): Q150–Q152 fixed. Not fixed (shared core): enum values differing only in case collapse to one key (Q113 family); enum values in PHP double quotes not escaped (`$`). **Phase 5 complete.**
