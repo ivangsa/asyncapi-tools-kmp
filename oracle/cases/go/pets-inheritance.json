@@ -1,0 +1,13 @@
+{
+  "description": "Go: pets schema with allowInheritance",
+  "generator": "go",
+  "generatorOptions": {
+    "processorOptions": {
+      "jsonSchema": {
+        "allowInheritance": true
+      }
+    }
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

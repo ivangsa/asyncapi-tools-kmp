@@ -1,0 +1,46 @@
+{
+  "case": "rust/common-twice.json",
+  "modelina": "f8e205b+Q1+Q110+Q111+Q112+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Pet",
+      "result": "// Pet represents a union of types: Cat, Dog\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum Pet {\n    #[serde(rename=\"Cat\")]\n    Cat(crate::Cat),\n    #[serde(rename=\"Dog\")]\n    Dog(crate::Dog),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Featured",
+      "result": "// Featured represents a union of types: Cat, Dog\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum Featured {\n    #[serde(rename=\"Cat\")]\n    Cat(crate::Cat),\n    #[serde(rename=\"Dog\")]\n    Dog(crate::Dog),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "PersonScores",
+      "result": "// PersonScores represents a union of types: f64, i32\n#[derive(Clone, Copy, Debug, Deserialize, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum PersonScores {\n    #[serde(rename=\"PersonScoresAdditionalProperty\")]\n    PersonScoresAdditionalProperty(f64),\n    #[serde(rename=\"PersonScoresPatternProperty0\")]\n    PersonScoresPatternProperty0(i32),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "PetStore",
+      "result": "// PetStore represents a PetStore model.\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub struct PetStore {\n    #[serde(rename=\"pets\", skip_serializing_if = \"Option::is_none\")]\n    pub pets: Option<Vec<crate::Pet>>,\n    #[serde(rename=\"featured\", skip_serializing_if = \"Option::is_none\")]\n    pub featured: Option<Box<crate::Featured>>,\n    #[serde(rename=\"owner\", skip_serializing_if = \"Option::is_none\")]\n    pub owner: Option<Box<crate::Person>>,\n}\n\nimpl PetStore {\n    pub fn new(pets: Option<Vec<crate::Pet>>, featured: Option<crate::Featured>, owner: Option<crate::Person>) -> PetStore {\n        PetStore {\n            pets,\n            featured: featured.map(Box::new),\n            owner: owner.map(Box::new),\n        }\n    }\n}\n\n\nimpl PetStore {\n    pub fn new(pets: Option<Vec<crate::Pet>>, featured: Option<crate::Featured>, owner: Option<crate::Person>) -> PetStore {\n        PetStore {\n            pets,\n            featured: featured.map(Box::new),\n            owner: owner.map(Box::new),\n        }\n    }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Cat",
+      "result": "// Cat represents a Cat model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Cat {\n    #[serde(rename=\"name\")]\n    pub name: String,\n    #[serde(rename=\"age\", skip_serializing_if = \"Option::is_none\")]\n    pub age: Option<i32>,\n    #[serde(rename=\"kind\", skip_serializing_if = \"Option::is_none\")]\n    pub kind: Option<String>,\n    #[serde(rename=\"indoor\")]\n    pub indoor: bool,\n    #[serde(rename=\"lives\", skip_serializing_if = \"Option::is_none\")]\n    pub lives: Option<i32>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n\nimpl Cat {\n    pub fn new(name: String, age: Option<i32>, kind: Option<String>, indoor: bool, lives: Option<i32>, additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>) -> Cat {\n        Cat {\n            name,\n            age,\n            kind,\n            indoor,\n            lives,\n            additional_properties,\n        }\n    }\n}\n\n\nimpl Cat {\n    pub fn new(name: String, age: Option<i32>, kind: Option<String>, indoor: bool, lives: Option<i32>, additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>) -> Cat {\n        Cat {\n            name,\n            age,\n            kind,\n            indoor,\n            lives,\n            additional_properties,\n        }\n    }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Dog",
+      "result": "// Dog represents a Dog model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Dog {\n    #[serde(rename=\"name\")]\n    pub name: String,\n    #[serde(rename=\"age\", skip_serializing_if = \"Option::is_none\")]\n    pub age: Option<i32>,\n    #[serde(rename=\"kind\", skip_serializing_if = \"Option::is_none\")]\n    pub kind: Option<String>,\n    #[serde(rename=\"breed\", skip_serializing_if = \"Option::is_none\")]\n    pub breed: Option<Box<crate::Breed>>,\n    #[serde(rename=\"friends\", skip_serializing_if = \"Option::is_none\")]\n    pub friends: Option<Vec<crate::Dog>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n\nimpl Dog {\n    pub fn new(name: String, age: Option<i32>, kind: Option<String>, breed: Option<crate::Breed>, friends: Option<Vec<crate::Dog>>, additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>) -> Dog {\n        Dog {\n            name,\n            age,\n            kind,\n            breed: breed.map(Box::new),\n            friends,\n            additional_properties,\n        }\n    }\n}\n\n\nimpl Dog {\n    pub fn new(name: String, age: Option<i32>, kind: Option<String>, breed: Option<crate::Breed>, friends: Option<Vec<crate::Dog>>, additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>) -> Dog {\n        Dog {\n            name,\n            age,\n            kind,\n            breed: breed.map(Box::new),\n            friends,\n            additional_properties,\n        }\n    }\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Breed",
+      "result": "// Breed represents a Breed model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum Breed {\n    #[serde(rename=\"labrador\")]\n    Labrador,\n    #[serde(rename=\"beagle\")]\n    Beagle,\n    #[serde(rename=\"pug\")]\n    Pug,\n}\nimpl Default for Breed {\n    fn default() -> Breed {\n        Breed::Labrador\n    }\n}\n\nimpl Default for Breed {\n    fn default() -> Breed {\n        Breed::Labrador\n    }\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Person",
+      "result": "// Person represents a Person model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Person {\n    #[serde(rename=\"firstName\", skip_serializing_if = \"Option::is_none\")]\n    pub first_name: Option<String>,\n    #[serde(rename=\"pets\", skip_serializing_if = \"Option::is_none\")]\n    pub pets: Option<std::collections::HashMap<String, crate::Pet>>,\n    #[serde(rename=\"scores\", skip_serializing_if = \"Option::is_none\")]\n    pub scores: Option<std::collections::HashMap<String, crate::PersonScores>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n\nimpl Person {\n    pub fn new(first_name: Option<String>, pets: Option<std::collections::HashMap<String, crate::Pet>>, scores: Option<std::collections::HashMap<String, crate::PersonScores>>, additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>) -> Person {\n        Person {\n            first_name,\n            pets,\n            scores,\n            additional_properties,\n        }\n    }\n}\n\n\nimpl Person {\n    pub fn new(first_name: Option<String>, pets: Option<std::collections::HashMap<String, crate::Pet>>, scores: Option<std::collections::HashMap<String, crate::PersonScores>>, additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>) -> Person {\n        Person {\n            first_name,\n            pets,\n            scores,\n            additional_properties,\n        }\n    }\n}\n",
+      "dependencies": []
+    }
+  ]
+}

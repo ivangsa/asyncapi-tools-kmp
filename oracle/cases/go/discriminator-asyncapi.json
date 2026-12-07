@@ -1,0 +1,57 @@
+{
+  "description": "Go: AsyncAPI discriminated oneOf (interface + Is<Union><Discriminator> methods), nullable required/optional",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [],
+  "input": {
+    "asyncapi": "3.0.0",
+    "info": { "title": "Vehicles", "version": "1.0.0" },
+    "channels": {
+      "cargo": {
+        "address": "cargo",
+        "messages": {
+          "Cargo": {
+            "payload": {
+              "title": "Cargo",
+              "type": "object",
+              "required": ["vehicle", "weight"],
+              "properties": {
+                "vehicle": { "$ref": "#/components/schemas/Vehicle" },
+                "spare": { "$ref": "#/components/schemas/Vehicle" },
+                "weight": { "type": ["number", "null"] },
+                "note": { "type": ["string", "null"] },
+                "count": { "type": ["integer", "null"] },
+                "fragile": { "type": ["boolean", "null"] },
+                "status": { "type": "string", "enum": ["loaded", "in transit", "delivered"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "operations": {
+      "sendCargo": {
+        "action": "send",
+        "channel": { "$ref": "#/channels/cargo" },
+        "messages": [{ "$ref": "#/channels/cargo/messages/Cargo" }]
+      }
+    },
+    "components": {
+      "schemas": {
+        "Vehicle": {
+          "title": "Vehicle",
+          "type": "object",
+          "discriminator": "vehicleType",
+          "properties": {
+            "vehicleType": { "title": "VehicleType", "type": "string" },
+            "registrationPlate": { "title": "RegistrationPlate", "type": "string" }
+          },
+          "required": ["vehicleType", "registrationPlate"],
+          "oneOf": [{ "$ref": "#/components/schemas/Car" }, { "$ref": "#/components/schemas/Truck" }]
+        },
+        "Car": { "type": "object", "properties": { "vehicleType": { "const": "Car" }, "seats": { "type": "integer" } } },
+        "Truck": { "type": "object", "properties": { "vehicleType": { "const": "Truck" }, "axles": { "type": "integer" } } }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "case": "go/indentation-tabs.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "LineItemDiscount",
+      "result": "type LineItemDiscount struct {\n\tfloat64\n\tDiscount\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AdditionalProperties",
+      "result": "type AdditionalProperties struct {\n\tModelinaAnyType interface{}\n\tstring\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "BillingAddress",
+      "result": "type BillingAddress struct {\n\tAddress\n\tstring\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "TagsItem",
+      "result": "type TagsItem struct {\n\tstring\n\tfloat64\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "AdditionalProperty",
+      "result": "type AdditionalProperty struct {\n\tLineItem\n\tint\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Order",
+      "result": "type Order struct {\n\tId string\n\tStatus *Status\n\tPriority *Priority\n\tItems []LineItem\n\tCustomer *Customer\n\tShippingAddress *Address\n\tBillingAddress *BillingAddress\n\tTags []TagsItem\n\tCoordinates []interface{}\n\tMetadata map[string]string\n\tNotes *string\n\tKind string\n\tVersion float64\n\tPaid bool\n\tClass string\n\tLocation string\n\tName string\n\tNumber_1stMinusChoice string\n\tAnything interface{}\n\tAdditionalProperties map[string]AdditionalProperty\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "type Status uint\n\nconst (\n\tStatusNew Status = iota\n\tStatusInSpaceProgress\n\tStatusShipped\n\tStatusDeliveredPlusReturned\n\tStatusEmpty\n)\n\n// Value returns the value of the enum.\nfunc (op Status) Value() any {\n\tif op >= Status(len(StatusValues)) {\n\t\treturn nil\n\t}\n\treturn StatusValues[op]\n}\n\nvar StatusValues = []any{\"new\",\"in progress\",\"shipped\",\"delivered+returned\",\"\"}\nvar ValuesToStatus = map[any]Status{\n\tStatusValues[StatusNew]: StatusNew,\n\tStatusValues[StatusInSpaceProgress]: StatusInSpaceProgress,\n\tStatusValues[StatusShipped]: StatusShipped,\n\tStatusValues[StatusDeliveredPlusReturned]: StatusDeliveredPlusReturned,\n\tStatusValues[StatusEmpty]: StatusEmpty,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "type Priority uint\n\nconst (\n\tPriorityNumber_1 Priority = iota\n\tPriorityNumber_2\n\tPriorityNumber_3\n)\n\n// Value returns the value of the enum.\nfunc (op Priority) Value() any {\n\tif op >= Priority(len(PriorityValues)) {\n\t\treturn nil\n\t}\n\treturn PriorityValues[op]\n}\n\nvar PriorityValues = []any{1,2,3}\nvar ValuesToPriority = map[any]Priority{\n\tPriorityValues[PriorityNumber_1]: PriorityNumber_1,\n\tPriorityValues[PriorityNumber_2]: PriorityNumber_2,\n\tPriorityValues[PriorityNumber_3]: PriorityNumber_3,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "LineItem",
+      "result": "type LineItem struct {\n\tSku string\n\tQuantity int\n\tPrice float64\n\tDiscount *LineItemDiscount\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Discount",
+      "result": "type Discount struct {\n\tCode string\n\tKind *DiscountKind\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "type DiscountKind uint\n\nconst (\n\tDiscountKindPercent DiscountKind = iota\n\tDiscountKindFixed\n\tDiscountKindNumber_3\n\tDiscountKindTrue\n\tDiscountKindCurlyleftQuotationCustomQuotationColonQuotationXQuotationCurlyright\n)\n\n// Value returns the value of the enum.\nfunc (op DiscountKind) Value() any {\n\tif op >= DiscountKind(len(DiscountKindValues)) {\n\t\treturn nil\n\t}\n\treturn DiscountKindValues[op]\n}\n\nvar DiscountKindValues = []any{\"percent\",\"fixed\",3,true,{\"custom\":\"x\"}}\nvar ValuesToDiscountKind = map[any]DiscountKind{\n\tDiscountKindValues[DiscountKindPercent]: DiscountKindPercent,\n\tDiscountKindValues[DiscountKindFixed]: DiscountKindFixed,\n\tDiscountKindValues[DiscountKindNumber_3]: DiscountKindNumber_3,\n\tDiscountKindValues[DiscountKindTrue]: DiscountKindTrue,\n\tDiscountKindValues[DiscountKindCurlyleftQuotationCustomQuotationColonQuotationXQuotationCurlyright]: DiscountKindCurlyleftQuotationCustomQuotationColonQuotationXQuotationCurlyright,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Customer",
+      "result": "type Customer struct {\n\tEmail string\n\tAddress *Address\n\tPreviousOrders []Order\n\tAdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "type Address struct {\n\tStreet string\n\tCity string\n\tZip string\n\tCountry *Country\n\tAdditionalProperties map[string]AdditionalProperties\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Country",
+      "result": "type Country uint\n\nconst (\n\tCountryEs Country = iota\n\tCountryUs\n\tCountryDe\n)\n\n// Value returns the value of the enum.\nfunc (op Country) Value() any {\n\tif op >= Country(len(CountryValues)) {\n\t\treturn nil\n\t}\n\treturn CountryValues[op]\n}\n\nvar CountryValues = []any{\"ES\",\"US\",\"DE\"}\nvar ValuesToCountry = map[any]Country{\n\tCountryValues[CountryEs]: CountryEs,\n\tCountryValues[CountryUs]: CountryUs,\n\tCountryValues[CountryDe]: CountryDe,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

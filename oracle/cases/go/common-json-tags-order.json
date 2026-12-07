@@ -1,0 +1,14 @@
+{
+  "description": "Go: GO_COMMON_PRESET addJsonTag (required/optional/unwrapped dictionary tags, enum marshalling, union tags)",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "GO_COMMON_PRESET",
+      "options": {
+        "addJsonTag": true
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

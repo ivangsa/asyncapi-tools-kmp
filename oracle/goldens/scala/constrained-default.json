@@ -1,0 +1,26 @@
+{
+  "case": "scala/constrained-default.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Constrained",
+      "result": "case class Constrained(\n  code: String,\n  short: Option[String],\n  anyPattern: Option[String],\n  date: Option[java.time.LocalDate],\n  quantity: Int,\n  big: Option[Long],\n  ratio: Double,\n  factor: Option[Float],\n  legacy: Option[Double],\n  tags: List[String],\n  matrix: Option[List[List[Int]]],\n  pair: Option[List[Any]],\n  level: Option[Level.Value],\n  flag: Option[Boolean],\n  nested: NestedLimits,\n  limits: Option[Map[String, Int]],\n  empty: Option[EmptyObject],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Level",
+      "result": "object Level extends Enumeration {\n  type Level = Value\n\n  val Low: Level.Value = Value(\"low\")\n  val Mid: Level.Value = Value(\"mid\")\n  val High: Level.Value = Value(\"high\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "NestedLimits",
+      "result": "case class NestedLimits(\n  count: Int,\n  label: Option[String],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "EmptyObject",
+      "result": "class EmptyObject {}",
+      "dependencies": []
+    }
+  ]
+}

@@ -143,7 +143,7 @@ public abstract class AbstractGenerator<O : CommonGeneratorOptions<P, DM>, P : A
         OutputModel(result = result, model = model, modelName = renderedName, inputModel = inputModel, dependencies = dependencies)
 
     /** Process the input if needed and split out the models the language renders separately (in place). */
-    private fun processInput(input: Any?): InputMetaModel {
+    internal fun processInput(input: Any?): InputMetaModel {
         val inputModel = if (input is InputMetaModel) input else process(input)
         val splitOutModels = LinkedHashMap<String, MetaModel>()
         for (model in inputModel.models.values) {

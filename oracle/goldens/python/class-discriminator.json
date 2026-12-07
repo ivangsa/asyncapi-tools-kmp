@@ -1,0 +1,42 @@
+{
+  "case": "python/class-discriminator.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "",
+      "result": "",
+      "dependencies": []
+    },
+    {
+      "modelName": "Garage",
+      "result": "class Garage: \n  def __init__(self, input: Dict):\n    if 'favorite' in input:\n      self._favorite: Union[Car, Truck] = input['favorite']\n    if 'vehicles' in input:\n      self._vehicles: List[Union[Car, Truck]] = input['vehicles']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def favorite(self) -> Union[Car, Truck]:\n    return self._favorite\n  @favorite.setter\n  def favorite(self, favorite: Union[Car, Truck]):\n    self._favorite = favorite\n\n  @property\n  def vehicles(self) -> List[Union[Car, Truck]]:\n    return self._vehicles\n  @vehicles.setter\n  def vehicles(self, vehicles: List[Union[Car, Truck]]):\n    self._vehicles = vehicles\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Union, List, Dict"
+      ]
+    },
+    {
+      "modelName": "Car",
+      "result": "class Car: \n  def __init__(self, input: Dict):\n    self._vehicle_type: VehicleType = VehicleType.CAR\n    if 'length' in input:\n      self._length: float = input['length']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def vehicle_type(self) -> VehicleType:\n    return self._vehicle_type\n\n  @property\n  def length(self) -> float:\n    return self._length\n  @length.setter\n  def length(self, length: float):\n    self._length = length\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    },
+    {
+      "modelName": "VehicleType",
+      "result": "class VehicleType(Enum): \n  CAR = \"Car\"\n  TRUCK = \"Truck\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Truck",
+      "result": "class Truck: \n  def __init__(self, input: Dict):\n    self._vehicle_type: VehicleType = VehicleType.TRUCK\n    if 'length' in input:\n      self._length: float = input['length']\n    if 'additional_properties' in input:\n      self._additional_properties: dict[str, Any] = input['additional_properties']\n\n  @property\n  def vehicle_type(self) -> VehicleType:\n    return self._vehicle_type\n\n  @property\n  def length(self) -> float:\n    return self._length\n  @length.setter\n  def length(self, length: float):\n    self._length = length\n\n  @property\n  def additional_properties(self) -> dict[str, Any]:\n    return self._additional_properties\n  @additional_properties.setter\n  def additional_properties(self, additional_properties: dict[str, Any]):\n    self._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Dict"
+      ]
+    }
+  ]
+}

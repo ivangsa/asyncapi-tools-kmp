@@ -1,0 +1,12 @@
+{
+  "description": "Python: indentation tabs",
+  "generator": "python",
+  "generatorOptions": {
+    "indentation": {
+      "type": "tabs",
+      "size": 1
+    }
+  },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

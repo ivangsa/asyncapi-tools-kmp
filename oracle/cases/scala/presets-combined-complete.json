@@ -1,0 +1,8 @@
+{
+  "description": "Scala: description preset, complete models, Array collections, 4-space indentation",
+  "generator": "scala",
+  "generatorOptions": { "collectionType": "Array", "indentation": { "size": 4 } },
+  "presets": [{ "name": "SCALA_DESCRIPTION_PRESET" }],
+  "inputFile": "oracle/inputs/jsonschema/scala-types.json",
+  "completeModels": { "packageName": "com.example.models" }
+}

@@ -1,0 +1,54 @@
+{
+  "case": "python/pydantic-types.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Shipment",
+      "result": "class Shipment(BaseModel): \n  id: str = Field(description='''Shipment id''')\n  carrier: Carrier = Field()\n  mode: Literal['sea'] = Field(default='sea', frozen=True)\n  label: Literal['shipment'] = Field(default='shipment', frozen=True)\n  fixed_count: Literal[3] = Field(default=3, frozen=True, alias='''fixedCount''')\n  ratio: Literal[0.5] = Field(default=0.5, frozen=True)\n  fragile: Literal[True] = Field(default=True, frozen=True)\n  parent: Shipment = Field(description='''A shipment.\n  With a multi-line description.''')\n  children: Optional[List[Shipment]] = Field(default=None)\n  route: Optional[tuple[Shipment, int, str]] = Field(default=None)\n  by_code: Optional[dict[str, Shipment]] = Field(default=None, alias='''byCode''')\n  either: Optional[Union[Shipment, str, int]] = Field(default=None)\n  nullable_note: Optional[str] = Field(description='''Optional note''', default=None, alias='''nullableNote''')\n  maybe_package: Optional[Union[Package]] = Field(default=None, alias='''maybePackage''')\n  reserved_del: Optional[str] = Field(default=None, alias='''del''')\n  reserved_from: Optional[str] = Field(default=None, alias='''from''')\n  reserved_none: Optional[bool] = Field(default=None, alias='''None''')\n  first_name: Optional[str] = Field(default=None, alias='''first-name''')\n  number_1st_choice: Optional[str] = Field(default=None, alias='''1st choice''')\n  weight_kg: Optional[float] = Field(default=None, alias='''weightKg''')\n  count: Optional[int] = Field(default=None)\n  anything: Optional[Any] = Field(default=None)\n  tags: Optional[List[str]] = Field(default=None)\n  matrix: Optional[List[List[float]]] = Field(default=None)\n  status: Optional[ShipmentStatus] = Field(default=None)\n  empty: Optional[EmptyThing] = Field(default=None)\n  additional_properties: Optional[dict[str, Union[Any, str]]] = Field(default=None, exclude=True)\n\n  @model_serializer(mode='wrap')\n  def custom_serializer(self, handler):\n    serialized_self = handler(self)\n    additional_properties = getattr(self, \"additional_properties\")\n    if additional_properties is not None:\n      for key, value in additional_properties.items():\n        # Never overwrite existing values, to avoid clashes\n        if not key in serialized_self:\n          serialized_self[key] = value\n\n    return serialized_self\n\n  @model_validator(mode='before')\n  @classmethod\n  def unwrap_additional_properties(cls, data):\n    if not isinstance(data, dict):\n      data = data.model_dump()\n    json_properties = list(data.keys())\n    known_object_properties = ['id', 'carrier', 'mode', 'label', 'fixed_count', 'ratio', 'fragile', 'parent', 'children', 'route', 'by_code', 'either', 'nullable_note', 'maybe_package', 'reserved_del', 'reserved_from', 'reserved_none', 'first_name', 'number_1st_choice', 'weight_kg', 'count', 'anything', 'tags', 'matrix', 'status', 'empty', 'additional_properties']\n    unknown_object_properties = [element for element in json_properties if element not in known_object_properties]\n    # Ignore attempts that validate regular models, only when unknown input is used we add unwrap extensions\n    if len(unknown_object_properties) == 0: \n      return data\n  \n    known_json_properties = ['id', 'carrier', 'mode', 'label', 'fixedCount', 'ratio', 'fragile', 'parent', 'children', 'route', 'byCode', 'either', 'nullableNote', 'maybePackage', 'del', 'from', 'None', 'first-name', '1st choice', 'weightKg', 'count', 'anything', 'tags', 'matrix', 'status', 'empty', 'additionalProperties']\n    additional_properties = data.get('additional_properties', {})\n    for obj_key in unknown_object_properties:\n      if not known_json_properties.__contains__(obj_key):\n        additional_properties[obj_key] = data.pop(obj_key, None)\n    data['additional_properties'] = additional_properties\n    return data\n\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import List, Union, Any, Literal, Dict, Optional",
+        "from pydantic import model_serializer, model_validator, BaseModel, Field"
+      ]
+    },
+    {
+      "modelName": "Carrier",
+      "result": "class Carrier(Enum): \n  UPS = \"ups\"\n  FEDEX = \"fedex\"\n  DHL = \"dhl\"\n  RESERVED_RETURN = \"return\"\n  RESERVED_CLASS = \"class\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Mode",
+      "result": "class Mode(Enum): \n  AIR = \"air\"\n  SEA = \"sea\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Package",
+      "result": "class Package(BaseModel): \n  weight: float = Field(description='''Weight with 'quotes' and \"double quotes\"''')\n  dimensions: Optional[List[Union[float, Any]]] = Field(default=None)\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Union, List, Dict, Optional",
+        "from pydantic import BaseModel, Field"
+      ]
+    },
+    {
+      "modelName": "ShipmentStatus",
+      "result": "class ShipmentStatus(Enum): \n  NEW = \"new\"\n  IN_TRANSIT = \"in transit\"\n  DELIVERED_EXCLAMATION = \"delivered!\"\n  NUMBER_1 = 1\n  NUMBER_2_DOT_5 = 2.5\n  RESERVED_FALSE = \"false\"\n  CURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT = \"{\\\"custom\\\":\\\"x\\\"}\"\n  SQUARELEFT_QUOTATION_A_QUOTATION_SQUARERIGHT = \"[\\\"a\\\"]\"\n  NULL = \"null\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "EmptyThing",
+      "result": "class EmptyThing(BaseModel): \n  \n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Dict, Optional, Any",
+        "from pydantic import BaseModel, Field"
+      ]
+    }
+  ]
+}

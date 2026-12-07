@@ -1,0 +1,26 @@
+{
+  "case": "rust/described-default.json",
+  "modelina": "f8e205b+Q1+Q110+Q111+Q112+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Choice",
+      "result": "// Choice represents a union of types: String, i32\n#[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\n#[serde(untagged)]\npub enum Choice {\n    #[serde(rename=\"ChoiceOneOf0\")]\n    ChoiceOneOf0(String),\n    #[serde(rename=\"ChoiceOneOf1\")]\n    ChoiceOneOf1(i32),\n}\n\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Described",
+      "result": "// Described represents a Described model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Described {\n    #[serde(rename=\"mode\")]\n    pub mode: Box<crate::Mode>,\n    #[serde(rename=\"count\", skip_serializing_if = \"Option::is_none\")]\n    pub count: Option<i32>,\n    #[serde(rename=\"ratio\", skip_serializing_if = \"Option::is_none\")]\n    pub ratio: Option<f64>,\n    #[serde(rename=\"flag\", skip_serializing_if = \"Option::is_none\")]\n    pub flag: Option<bool>,\n    #[serde(rename=\"empty\", skip_serializing_if = \"Option::is_none\")]\n    pub empty: Option<String>,\n    #[serde(rename=\"label\", skip_serializing_if = \"Option::is_none\")]\n    pub label: Option<String>,\n    #[serde(rename=\"child\", skip_serializing_if = \"Option::is_none\")]\n    pub child: Option<Box<crate::Child>>,\n    #[serde(rename=\"choice\", skip_serializing_if = \"Option::is_none\")]\n    pub choice: Option<Box<crate::Choice>>,\n    #[serde(rename=\"values\", skip_serializing_if = \"Option::is_none\")]\n    pub values: Option<Vec<String>>,\n    #[serde(rename=\"meta\", skip_serializing_if = \"Option::is_none\")]\n    pub meta: Option<std::collections::HashMap<String, String>>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Mode",
+      "result": "// Mode represents a Mode model.\n#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]\npub enum Mode {\n    #[serde(rename=\"on\")]\n    On,\n    #[serde(rename=\"off\")]\n    Off,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Child",
+      "result": "// Child represents a Child model.\n#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]\npub struct Child {\n    #[serde(rename=\"name\", skip_serializing_if = \"Option::is_none\")]\n    pub name: Option<String>,\n    #[serde(rename=\"additionalProperties\", skip_serializing_if = \"Option::is_none\")]\n    pub additional_properties: Option<std::collections::HashMap<String, serde_json::Value>>,\n}\n",
+      "dependencies": []
+    }
+  ]
+}

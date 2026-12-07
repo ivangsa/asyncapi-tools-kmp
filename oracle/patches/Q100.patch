@@ -1,0 +1,26 @@
+--- a/src/generators/python/presets/PythonAttrsPreset.ts
++++ b/src/generators/python/presets/PythonAttrsPreset.ts
+@@ -2,8 +2,8 @@
+ 
+ export const PYTHON_ATTRS_PRESET: PythonPreset = {
+   class: {
+-    self({ renderer }) {
+-      return `import attr\n\n@attr.s(auto_attribs=True)\n${renderer.defaultSelf()}`;
++    async self({ renderer }) {
++      return `import attr\n\n@attr.s(auto_attribs=True)\n${await renderer.defaultSelf()}`;
+     }
+   }
+ };
+--- a/src/generators/python/presets/PythonDataClassPreset.ts
++++ b/src/generators/python/presets/PythonDataClassPreset.ts
+@@ -2,8 +2,8 @@
+ 
+ export const PYTHON_DATACLASS_PRESET: PythonPreset = {
+   class: {
+-    self({ renderer }) {
+-      return `from dataclasses import dataclass\n\n@dataclass\n${renderer.defaultSelf()}`;
++    async self({ renderer }) {
++      return `from dataclasses import dataclass\n\n@dataclass\n${await renderer.defaultSelf()}`;
+     }
+   }
+ };

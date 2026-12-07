@@ -1,0 +1,7 @@
+{
+  "description": "Scala: pets schema with allowInheritance",
+  "generator": "scala",
+  "generatorOptions": { "processorOptions": { "jsonSchema": { "allowInheritance": true } } },
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/pets.json"
+}

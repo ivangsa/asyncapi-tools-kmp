@@ -1,0 +1,51 @@
+{
+  "case": "scala/collection-list.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Order",
+      "result": "case class Order(\n  id: String,\n  status: Status.Value,\n  priority: Option[Priority.Value],\n  items: List[LineItem],\n  customer: Customer,\n  shippingAddress: Option[Address],\n  billingAddress: Option[Any],\n  tags: Option[List[Any]],\n  coordinates: Option[List[Any]],\n  metadata: Option[Map[String, String]],\n  notes: Option[String],\n  kind: Option[String],\n  version: Option[Double],\n  paid: Option[Boolean],\n  reservedClass: Option[String],\n  location: Option[String],\n  name: Option[String],\n  number_1stMinusChoice: Option[String],\n  anything: Option[Any],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Status",
+      "result": "object Status extends Enumeration {\n  type Status = Value\n\n  val ReservedNew: Status.Value = Value(\"new\")\n  val InProgress: Status.Value = Value(\"in progress\")\n  val Shipped: Status.Value = Value(\"shipped\")\n  val DeliveredPlusReturned: Status.Value = Value(\"delivered+returned\")\n  val Empty: Status.Value = Value(\"\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "object Priority extends Enumeration {\n  type Priority = Value\n\n  val Number_1: Priority.Value = Value(1)\n  val Number_2: Priority.Value = Value(2)\n  val Number_3: Priority.Value = Value(3)\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LineItem",
+      "result": "case class LineItem(\n  sku: String,\n  quantity: Int,\n  price: Option[Double],\n  discount: Option[Any],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Discount",
+      "result": "case class Discount(\n  code: Option[String],\n  kind: Option[DiscountKind.Value],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "object DiscountKind extends Enumeration {\n  type DiscountKind = Value\n\n  val Percent: DiscountKind.Value = Value(\"percent\")\n  val Fixed: DiscountKind.Value = Value(\"fixed\")\n  val Number_3: DiscountKind.Value = Value(3)\n  val ReservedTrue: DiscountKind.Value = Value(\"true\")\n  val CurlyleftQuotationCustomQuotationColonQuotationXQuotationCurlyright: DiscountKind.Value = Value(\"{\\\"custom\\\":\\\"x\\\"}\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Customer",
+      "result": "case class Customer(\n  email: String,\n  address: Option[Address],\n  previousOrders: Option[List[Order]],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Address",
+      "result": "case class Address(\n  street: String,\n  city: String,\n  zip: Option[String],\n  country: Option[Country.Value],\n  additionalProperties: Option[Map[String, Any]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Country",
+      "result": "object Country extends Enumeration {\n  type Country = Value\n\n  val Es: Country.Value = Value(\"ES\")\n  val Us: Country.Value = Value(\"US\")\n  val De: Country.Value = Value(\"DE\")\n}",
+      "dependencies": []
+    }
+  ]
+}

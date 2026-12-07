@@ -1,0 +1,17 @@
+{
+  "description": "Go: GO_COMMON_PRESET addJsonTag, complete models (encoding/json import)",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "GO_COMMON_PRESET",
+      "options": {
+        "addJsonTag": true
+      }
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/pets.json",
+  "completeModels": {
+    "packageName": "pets"
+  }
+}

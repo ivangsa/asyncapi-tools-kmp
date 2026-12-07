@@ -1,0 +1,7 @@
+{
+  "description": "Rust: type mapping (integer/float/string formats, nested arrays, dictionaries, tuples), derives, enum values, reserved names, defaults",
+  "generator": "rust",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/rust-types.json"
+}

@@ -1,0 +1,79 @@
+{
+  "case": "python/pydantic-order.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Order",
+      "result": "class Order(BaseModel): \n  id: str = Field(description='''Order id''')\n  status: Status = Field(description='''Lifecycle status''')\n  priority: Optional[Priority] = Field(default=None)\n  items: List[LineItem] = Field(description='''Ordered items''')\n  customer: Customer = Field()\n  shipping_address: Optional[Address] = Field(description='''Postal address''', default=None, alias='''shipping address''')\n  billing_address: Optional[Union[Address, str]] = Field(default=None, alias='''billingAddress''')\n  tags: Optional[List[Union[str, float]]] = Field(default=None)\n  coordinates: Optional[tuple[float, float, str]] = Field(default=None)\n  metadata: Optional[dict[str, str]] = Field(default=None)\n  notes: Optional[str] = Field(default=None)\n  kind: Literal['order'] = Field(default='order', frozen=True)\n  version: Optional[float] = Field(default=None)\n  paid: Optional[bool] = Field(default=None)\n  reserved_class: Optional[str] = Field(default=None, alias='''class''')\n  location: Optional[str] = Field(default=None)\n  name: Optional[str] = Field(default=None)\n  number_1st_choice: Optional[str] = Field(default=None, alias='''1st-choice''')\n  anything: Optional[Any] = Field(default=None)\n  additional_properties: Optional[dict[str, Union[LineItem, int]]] = Field(default=None, exclude=True)\n\n  @model_serializer(mode='wrap')\n  def custom_serializer(self, handler):\n    serialized_self = handler(self)\n    additional_properties = getattr(self, \"additional_properties\")\n    if additional_properties is not None:\n      for key, value in additional_properties.items():\n        # Never overwrite existing values, to avoid clashes\n        if not key in serialized_self:\n          serialized_self[key] = value\n\n    return serialized_self\n\n  @model_validator(mode='before')\n  @classmethod\n  def unwrap_additional_properties(cls, data):\n    if not isinstance(data, dict):\n      data = data.model_dump()\n    json_properties = list(data.keys())\n    known_object_properties = ['id', 'status', 'priority', 'items', 'customer', 'shipping_address', 'billing_address', 'tags', 'coordinates', 'metadata', 'notes', 'kind', 'version', 'paid', 'reserved_class', 'location', 'name', 'number_1st_choice', 'anything', 'additional_properties']\n    unknown_object_properties = [element for element in json_properties if element not in known_object_properties]\n    # Ignore attempts that validate regular models, only when unknown input is used we add unwrap extensions\n    if len(unknown_object_properties) == 0: \n      return data\n  \n    known_json_properties = ['id', 'status', 'priority', 'items', 'customer', 'shipping address', 'billingAddress', 'tags', 'coordinates', 'metadata', 'notes', 'kind', 'version', 'paid', 'class', 'location', 'name', '1st-choice', 'anything', 'additionalProperties']\n    additional_properties = data.get('additional_properties', {})\n    for obj_key in unknown_object_properties:\n      if not known_json_properties.__contains__(obj_key):\n        additional_properties[obj_key] = data.pop(obj_key, None)\n    data['additional_properties'] = additional_properties\n    return data\n\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Union, List, Any, Literal, Dict, Optional",
+        "from pydantic import model_serializer, model_validator, BaseModel, Field"
+      ]
+    },
+    {
+      "modelName": "Status",
+      "result": "class Status(Enum): \n  NEW = \"new\"\n  IN_PROGRESS = \"in progress\"\n  SHIPPED = \"shipped\"\n  DELIVERED_PLUS_RETURNED = \"delivered+returned\"\n  EMPTY = \"\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Priority",
+      "result": "class Priority(Enum): \n  NUMBER_1 = 1\n  NUMBER_2 = 2\n  NUMBER_3 = 3",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "LineItem",
+      "result": "class LineItem(BaseModel): \n  sku: str = Field()\n  quantity: int = Field()\n  price: Optional[float] = Field(default=None)\n  discount: Optional[Union[float, Discount]] = Field(default=None)\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Union, Dict, Optional, Any",
+        "from pydantic import BaseModel, Field"
+      ]
+    },
+    {
+      "modelName": "Discount",
+      "result": "class Discount(BaseModel): \n  code: Optional[str] = Field(default=None)\n  kind: Optional[DiscountKind] = Field(default=None)\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Dict, Optional, Any",
+        "from pydantic import BaseModel, Field"
+      ]
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "class DiscountKind(Enum): \n  PERCENT = \"percent\"\n  FIXED = \"fixed\"\n  NUMBER_3 = 3\n  RESERVED_TRUE = \"true\"\n  CURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT = \"{\\\"custom\\\":\\\"x\\\"}\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Customer",
+      "result": "class Customer(BaseModel): \n  email: str = Field()\n  address: Optional[Address] = Field(description='''Postal address''', default=None)\n  previous_orders: Optional[List[Order]] = Field(default=None, alias='''previousOrders''')\n  additional_properties: Optional[dict[str, Any]] = Field(default=None, exclude=True)\n\n  @model_serializer(mode='wrap')\n  def custom_serializer(self, handler):\n    serialized_self = handler(self)\n    additional_properties = getattr(self, \"additional_properties\")\n    if additional_properties is not None:\n      for key, value in additional_properties.items():\n        # Never overwrite existing values, to avoid clashes\n        if not key in serialized_self:\n          serialized_self[key] = value\n\n    return serialized_self\n\n  @model_validator(mode='before')\n  @classmethod\n  def unwrap_additional_properties(cls, data):\n    if not isinstance(data, dict):\n      data = data.model_dump()\n    json_properties = list(data.keys())\n    known_object_properties = ['email', 'address', 'previous_orders', 'additional_properties']\n    unknown_object_properties = [element for element in json_properties if element not in known_object_properties]\n    # Ignore attempts that validate regular models, only when unknown input is used we add unwrap extensions\n    if len(unknown_object_properties) == 0: \n      return data\n  \n    known_json_properties = ['email', 'address', 'previousOrders', 'additionalProperties']\n    additional_properties = data.get('additional_properties', {})\n    for obj_key in unknown_object_properties:\n      if not known_json_properties.__contains__(obj_key):\n        additional_properties[obj_key] = data.pop(obj_key, None)\n    data['additional_properties'] = additional_properties\n    return data\n\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Union, List, Dict, Optional",
+        "from pydantic import model_serializer, model_validator, BaseModel, Field"
+      ]
+    },
+    {
+      "modelName": "Address",
+      "result": "class Address(BaseModel): \n  street: str = Field()\n  city: str = Field()\n  zip: Optional[str] = Field(default=None)\n  country: Optional[Country] = Field(default=None)\n  additional_properties: Optional[dict[str, Union[Any, str]]] = Field(default=None, exclude=True)\n\n  @model_serializer(mode='wrap')\n  def custom_serializer(self, handler):\n    serialized_self = handler(self)\n    additional_properties = getattr(self, \"additional_properties\")\n    if additional_properties is not None:\n      for key, value in additional_properties.items():\n        # Never overwrite existing values, to avoid clashes\n        if not key in serialized_self:\n          serialized_self[key] = value\n\n    return serialized_self\n\n  @model_validator(mode='before')\n  @classmethod\n  def unwrap_additional_properties(cls, data):\n    if not isinstance(data, dict):\n      data = data.model_dump()\n    json_properties = list(data.keys())\n    known_object_properties = ['street', 'city', 'zip', 'country', 'additional_properties']\n    unknown_object_properties = [element for element in json_properties if element not in known_object_properties]\n    # Ignore attempts that validate regular models, only when unknown input is used we add unwrap extensions\n    if len(unknown_object_properties) == 0: \n      return data\n  \n    known_json_properties = ['street', 'city', 'zip', 'country', 'additionalProperties']\n    additional_properties = data.get('additional_properties', {})\n    for obj_key in unknown_object_properties:\n      if not known_json_properties.__contains__(obj_key):\n        additional_properties[obj_key] = data.pop(obj_key, None)\n    data['additional_properties'] = additional_properties\n    return data\n\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Union, Dict, Optional",
+        "from pydantic import model_serializer, model_validator, BaseModel, Field"
+      ]
+    },
+    {
+      "modelName": "Country",
+      "result": "class Country(Enum): \n  ES = \"ES\"\n  US = \"US\"\n  DE = \"DE\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    }
+  ]
+}

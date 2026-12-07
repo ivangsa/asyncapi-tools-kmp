@@ -1,0 +1,61 @@
+{
+  "case": "scala/types-default.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Shipment",
+      "result": "case class Shipment(\n  id: Long,\n  sequence: Option[Int],\n  legacyId: Option[Long],\n  weight: Float,\n  volume: Option[Double],\n  createdOn: java.time.LocalDate,\n  pickupTime: Option[java.time.OffsetTime],\n  deliveredAt: Option[java.time.OffsetDateTime],\n  updatedAt: Option[java.time.OffsetDateTime],\n  label: Option[Array[Byte]],\n  carrier: Carrier.Value,\n  alternativeCarriers: Option[List[Carrier.Value]],\n  carrierByRegion: Option[Map[String, Carrier.Value]],\n  priority: Option[Priority.Value],\n  ratio: Option[Ratio.Value],\n  flags: Option[Flags.Value],\n  mixed: Option[Mixed.Value],\n  longCodes: Option[LongCodes.Value],\n  floatLevels: Option[FloatLevels.Value],\n  dimensions: Option[List[Any]],\n  packages: Option[List[ReservedPackage]],\n  empty: Option[Empty],\n  reservedMatch: Option[ReservedMatch],\n  reservedType: String,\n  reservedVal: Option[String],\n  reservedObject: Option[Boolean],\n  reservedForSome: Option[String],\n  reservedYield: Option[Double],\n  reservedImplicit: Option[String],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Carrier",
+      "result": "object Carrier extends Enumeration {\n  type Carrier = Value\n\n  val Dhl: Carrier.Value = Value(\"dhl\")\n  val Ups: Carrier.Value = Value(\"ups\")\n  val FedMinusEx: Carrier.Value = Value(\"fed-ex\")\n  val FedEx: Carrier.Value = Value(\"fed ex\")\n  val Empty: Carrier.Value = Value(\"\")\n  val ReservedClass: Carrier.Value = Value(\"class\")\n  val Value: Carrier.Value = Value(\"Value\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Priority",
+      "result": "object Priority extends Enumeration {\n  type Priority = Value\n\n  val Number_1: Priority.Value = Value(1)\n  val Number_2: Priority.Value = Value(2)\n  val Number_3: Priority.Value = Value(3)\n  val Number_10: Priority.Value = Value(10)\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Ratio",
+      "result": "object Ratio extends Enumeration {\n  type Ratio = Value\n\n  val Number_0Dot_5: Ratio.Value = Value(0.5)\n  val Number_1: Ratio.Value = Value(1)\n  val Number_1Dot_5: Ratio.Value = Value(1.5)\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Flags",
+      "result": "object Flags extends Enumeration {\n  type Flags = Value\n\n  val ReservedTrue: Flags.Value = Value(\"true\")\n  val ReservedFalse: Flags.Value = Value(\"false\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Mixed",
+      "result": "object Mixed extends Enumeration {\n  type Mixed = Value\n\n  val A: Mixed.Value = Value(\"a\")\n  val Number_1: Mixed.Value = Value(1)\n  val Number_2Dot_5: Mixed.Value = Value(2.5)\n  val ReservedTrue: Mixed.Value = Value(\"true\")\n  val ReservedNull: Mixed.Value = Value(\"null\")\n  val CurlyleftQuotationKQuotationColonQuotationVQuotationCurlyright: Mixed.Value = Value(\"{\\\"k\\\":\\\"v\\\"}\")\n  val SquareleftQuotationXQuotationComma_1Squareright: Mixed.Value = Value(\"[\\\"x\\\",1]\")\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "LongCodes",
+      "result": "object LongCodes extends Enumeration {\n  type LongCodes = Value\n\n  val Number_100: LongCodes.Value = Value(100)\n  val Number_200: LongCodes.Value = Value(200)\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "FloatLevels",
+      "result": "object FloatLevels extends Enumeration {\n  type FloatLevels = Value\n\n  val Number_1Dot_5: FloatLevels.Value = Value(1.5)\n  val Number_2: FloatLevels.Value = Value(2)\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ReservedPackage",
+      "result": "case class ReservedPackage(\n  code: String,\n  weight: Option[Double],\n  contents: Option[List[String]],\n)",
+      "dependencies": []
+    },
+    {
+      "modelName": "Empty",
+      "result": "class Empty {}",
+      "dependencies": []
+    },
+    {
+      "modelName": "ReservedMatch",
+      "result": "case class ReservedMatch(\n  reservedCase: Option[String],\n)",
+      "dependencies": []
+    }
+  ]
+}

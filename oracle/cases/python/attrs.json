@@ -1,0 +1,11 @@
+{
+  "description": "Python: PYTHON_ATTRS_PRESET",
+  "generator": "python",
+  "generatorOptions": {},
+  "presets": [
+    {
+      "name": "PYTHON_ATTRS_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

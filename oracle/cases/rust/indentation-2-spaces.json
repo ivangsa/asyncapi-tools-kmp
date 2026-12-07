@@ -1,0 +1,7 @@
+{
+  "description": "Rust: indentation 2 spaces",
+  "generator": "rust",
+  "generatorOptions": { "indentation": { "type": "spaces", "size": 2 } },
+  "presets": [{ "name": "RUST_COMMON_PRESET" }],
+  "inputFile": "oracle/inputs/jsonschema/order.json"
+}

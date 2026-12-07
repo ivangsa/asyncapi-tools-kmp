@@ -1,0 +1,31 @@
+{
+  "description": "Go: custom unionAnyModelName/unionDictModelName/unionArrModelName",
+  "generator": "go",
+  "generatorOptions": {
+    "unionAnyModelName": "AnyValue",
+    "unionDictModelName": "DictValue",
+    "unionArrModelName": "ListValue"
+  },
+  "presets": [],
+  "input": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "Holder",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "value": {
+        "$id": "Mixed",
+        "oneOf": [
+          { "type": "string" },
+          { "type": "integer" },
+          { "type": "object", "additionalProperties": { "type": "string" } },
+          { "type": "array", "items": { "type": "number" } },
+          { "type": "array", "items": [{ "type": "string" }, { "type": "boolean" }] },
+          {},
+          { "type": "null" }
+        ]
+      },
+      "names": { "$ref": "#/properties/value" }
+    }
+  }
+}

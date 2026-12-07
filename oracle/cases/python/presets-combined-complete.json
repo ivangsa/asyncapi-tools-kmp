@@ -1,0 +1,22 @@
+{
+  "description": "Python: PYTHON_DATACLASS_PRESET + PYTHON_JSON_SERIALIZER_PRESET, complete models, 4 spaces",
+  "generator": "python",
+  "generatorOptions": {
+    "indentation": {
+      "type": "spaces",
+      "size": 4
+    }
+  },
+  "presets": [
+    {
+      "name": "PYTHON_DATACLASS_PRESET"
+    },
+    {
+      "name": "PYTHON_JSON_SERIALIZER_PRESET"
+    }
+  ],
+  "inputFile": "oracle/inputs/jsonschema/order.json",
+  "completeModels": {
+    "packageName": "shop"
+  }
+}

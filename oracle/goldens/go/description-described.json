@@ -1,0 +1,26 @@
+{
+  "case": "go/description-described.json",
+  "modelina": "f8e205b+Q1+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Choice",
+      "result": "type Choice struct {\n  string\n  int\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Described",
+      "result": "// Root model with padded description\ntype Described struct {\n  // Operating mode\n  Mode *Mode\n  Count int\n  Ratio float64\n  Flag bool\n  Empty string\n  // Multi\n  // line\n  // description\n  Label string\n  // A child\n  Child *Child\n  // A union\n  Choice *Choice\n  // Some values\n  Values []string\n  // Free metadata\n  Meta map[string]string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    },
+    {
+      "modelName": "Mode",
+      "result": "// Operating mode\ntype Mode uint\n\nconst (\n  ModeOn Mode = iota\n  ModeOff\n)\n\n// Value returns the value of the enum.\nfunc (op Mode) Value() any {\n\tif op >= Mode(len(ModeValues)) {\n\t\treturn nil\n\t}\n\treturn ModeValues[op]\n}\n\nvar ModeValues = []any{\"on\",\"off\"}\nvar ValuesToMode = map[any]Mode{\n  ModeValues[ModeOn]: ModeOn,\n  ModeValues[ModeOff]: ModeOff,\n}\n",
+      "dependencies": []
+    },
+    {
+      "modelName": "Child",
+      "result": "// A child\ntype Child struct {\n  // Child name\n  Name string\n  AdditionalProperties map[string]interface{}\n}",
+      "dependencies": []
+    }
+  ]
+}

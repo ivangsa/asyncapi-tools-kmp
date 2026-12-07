@@ -1,0 +1,74 @@
+{
+  "case": "python/indentation-tabs.json",
+  "modelina": "f8e205b+Q1+Q100+Q101+Q12+Q13+Q15+Q2+Q3+Q30+Q31+Q32+Q33+Q40+Q50+Q6+Q60+Q7+Q8+Q80",
+  "models": [
+    {
+      "modelName": "Order",
+      "result": "class Order: \n\tdef __init__(self, input: Dict):\n\t\t\tself._id: str = input['id']\n\t\t\tself._status: Status = Status(input['status'])\n\t\t\tif 'priority' in input:\n\t\t\t\t\tself._priority: Priority = Priority(input['priority'])\n\t\t\tself._items: List[LineItem] = input['items']\n\t\t\tself._customer: Customer = Customer(input['customer'])\n\t\t\tif 'shipping_address' in input:\n\t\t\t\t\tself._shipping_address: Address = Address(input['shipping_address'])\n\t\t\tif 'billing_address' in input:\n\t\t\t\t\tself._billing_address: Union[Address, str] = input['billing_address']\n\t\t\tif 'tags' in input:\n\t\t\t\t\tself._tags: List[Union[str, float]] = input['tags']\n\t\t\tif 'coordinates' in input:\n\t\t\t\t\tself._coordinates: tuple[float, float, str] = input['coordinates']\n\t\t\tif 'metadata' in input:\n\t\t\t\t\tself._metadata: dict[str, str] = input['metadata']\n\t\t\tif 'notes' in input:\n\t\t\t\t\tself._notes: str = input['notes']\n\t\t\tself._kind: str = 'order'\n\t\t\tif 'version' in input:\n\t\t\t\t\tself._version: float = input['version']\n\t\t\tif 'paid' in input:\n\t\t\t\t\tself._paid: bool = input['paid']\n\t\t\tif 'reserved_class' in input:\n\t\t\t\t\tself._reserved_class: str = input['reserved_class']\n\t\t\tif 'location' in input:\n\t\t\t\t\tself._location: str = input['location']\n\t\t\tif 'name' in input:\n\t\t\t\t\tself._name: str = input['name']\n\t\t\tif 'number_1st_choice' in input:\n\t\t\t\t\tself._number_1st_choice: str = input['number_1st_choice']\n\t\t\tif 'anything' in input:\n\t\t\t\t\tself._anything: Any = input['anything']\n\t\t\tif 'additional_properties' in input:\n\t\t\t\t\tself._additional_properties: dict[str, Union[LineItem, int]] = input['additional_properties']\n\n\t@property\n\tdef id(self) -> str:\n\t\t\treturn self._id\n\t@id.setter\n\tdef id(self, id: str):\n\t\t\tself._id = id\n\n\t@property\n\tdef status(self) -> Status:\n\t\t\treturn self._status\n\t@status.setter\n\tdef status(self, status: Status):\n\t\t\tself._status = status\n\n\t@property\n\tdef priority(self) -> Priority:\n\t\t\treturn self._priority\n\t@priority.setter\n\tdef priority(self, priority: Priority):\n\t\t\tself._priority = priority\n\n\t@property\n\tdef items(self) -> List[LineItem]:\n\t\t\treturn self._items\n\t@items.setter\n\tdef items(self, items: List[LineItem]):\n\t\t\tself._items = items\n\n\t@property\n\tdef customer(self) -> Customer:\n\t\t\treturn self._customer\n\t@customer.setter\n\tdef customer(self, customer: Customer):\n\t\t\tself._customer = customer\n\n\t@property\n\tdef shipping_address(self) -> Address:\n\t\t\treturn self._shipping_address\n\t@shipping_address.setter\n\tdef shipping_address(self, shipping_address: Address):\n\t\t\tself._shipping_address = shipping_address\n\n\t@property\n\tdef billing_address(self) -> Union[Address, str]:\n\t\t\treturn self._billing_address\n\t@billing_address.setter\n\tdef billing_address(self, billing_address: Union[Address, str]):\n\t\t\tself._billing_address = billing_address\n\n\t@property\n\tdef tags(self) -> List[Union[str, float]]:\n\t\t\treturn self._tags\n\t@tags.setter\n\tdef tags(self, tags: List[Union[str, float]]):\n\t\t\tself._tags = tags\n\n\t@property\n\tdef coordinates(self) -> tuple[float, float, str]:\n\t\t\treturn self._coordinates\n\t@coordinates.setter\n\tdef coordinates(self, coordinates: tuple[float, float, str]):\n\t\t\tself._coordinates = coordinates\n\n\t@property\n\tdef metadata(self) -> dict[str, str]:\n\t\t\treturn self._metadata\n\t@metadata.setter\n\tdef metadata(self, metadata: dict[str, str]):\n\t\t\tself._metadata = metadata\n\n\t@property\n\tdef notes(self) -> str:\n\t\t\treturn self._notes\n\t@notes.setter\n\tdef notes(self, notes: str):\n\t\t\tself._notes = notes\n\n\t@property\n\tdef kind(self) -> str:\n\t\t\treturn self._kind\n\n\t@property\n\tdef version(self) -> float:\n\t\t\treturn self._version\n\t@version.setter\n\tdef version(self, version: float):\n\t\t\tself._version = version\n\n\t@property\n\tdef paid(self) -> bool:\n\t\t\treturn self._paid\n\t@paid.setter\n\tdef paid(self, paid: bool):\n\t\t\tself._paid = paid\n\n\t@property\n\tdef reserved_class(self) -> str:\n\t\t\treturn self._reserved_class\n\t@reserved_class.setter\n\tdef reserved_class(self, reserved_class: str):\n\t\t\tself._reserved_class = reserved_class\n\n\t@property\n\tdef location(self) -> str:\n\t\t\treturn self._location\n\t@location.setter\n\tdef location(self, location: str):\n\t\t\tself._location = location\n\n\t@property\n\tdef name(self) -> str:\n\t\t\treturn self._name\n\t@name.setter\n\tdef name(self, name: str):\n\t\t\tself._name = name\n\n\t@property\n\tdef number_1st_choice(self) -> str:\n\t\t\treturn self._number_1st_choice\n\t@number_1st_choice.setter\n\tdef number_1st_choice(self, number_1st_choice: str):\n\t\t\tself._number_1st_choice = number_1st_choice\n\n\t@property\n\tdef anything(self) -> Any:\n\t\t\treturn self._anything\n\t@anything.setter\n\tdef anything(self, anything: Any):\n\t\t\tself._anything = anything\n\n\t@property\n\tdef additional_properties(self) -> dict[str, Union[LineItem, int]]:\n\t\t\treturn self._additional_properties\n\t@additional_properties.setter\n\tdef additional_properties(self, additional_properties: dict[str, Union[LineItem, int]]):\n\t\t\tself._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Union, List, Any, Dict"
+      ]
+    },
+    {
+      "modelName": "Status",
+      "result": "class Status(Enum): \n\t\tNEW = \"new\"\n\t\tIN_PROGRESS = \"in progress\"\n\t\tSHIPPED = \"shipped\"\n\t\tDELIVERED_PLUS_RETURNED = \"delivered+returned\"\n\t\tEMPTY = \"\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Priority",
+      "result": "class Priority(Enum): \n\t\tNUMBER_1 = 1\n\t\tNUMBER_2 = 2\n\t\tNUMBER_3 = 3",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "LineItem",
+      "result": "class LineItem: \n\tdef __init__(self, input: Dict):\n\t\t\tself._sku: str = input['sku']\n\t\t\tself._quantity: int = input['quantity']\n\t\t\tif 'price' in input:\n\t\t\t\t\tself._price: float = input['price']\n\t\t\tif 'discount' in input:\n\t\t\t\t\tself._discount: Union[float, Discount] = input['discount']\n\n\t@property\n\tdef sku(self) -> str:\n\t\t\treturn self._sku\n\t@sku.setter\n\tdef sku(self, sku: str):\n\t\t\tself._sku = sku\n\n\t@property\n\tdef quantity(self) -> int:\n\t\t\treturn self._quantity\n\t@quantity.setter\n\tdef quantity(self, quantity: int):\n\t\t\tself._quantity = quantity\n\n\t@property\n\tdef price(self) -> float:\n\t\t\treturn self._price\n\t@price.setter\n\tdef price(self, price: float):\n\t\t\tself._price = price\n\n\t@property\n\tdef discount(self) -> Union[float, Discount]:\n\t\t\treturn self._discount\n\t@discount.setter\n\tdef discount(self, discount: Union[float, Discount]):\n\t\t\tself._discount = discount\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Union, Dict"
+      ]
+    },
+    {
+      "modelName": "Discount",
+      "result": "class Discount: \n\tdef __init__(self, input: Dict):\n\t\t\tif 'code' in input:\n\t\t\t\t\tself._code: str = input['code']\n\t\t\tif 'kind' in input:\n\t\t\t\t\tself._kind: DiscountKind = DiscountKind(input['kind'])\n\n\t@property\n\tdef code(self) -> str:\n\t\t\treturn self._code\n\t@code.setter\n\tdef code(self, code: str):\n\t\t\tself._code = code\n\n\t@property\n\tdef kind(self) -> DiscountKind:\n\t\t\treturn self._kind\n\t@kind.setter\n\tdef kind(self, kind: DiscountKind):\n\t\t\tself._kind = kind\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Dict"
+      ]
+    },
+    {
+      "modelName": "DiscountKind",
+      "result": "class DiscountKind(Enum): \n\t\tPERCENT = \"percent\"\n\t\tFIXED = \"fixed\"\n\t\tNUMBER_3 = 3\n\t\tRESERVED_TRUE = \"true\"\n\t\tCURLYLEFT_QUOTATION_CUSTOM_QUOTATION_COLON_QUOTATION_X_QUOTATION_CURLYRIGHT = \"{\\\"custom\\\":\\\"x\\\"}\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    },
+    {
+      "modelName": "Customer",
+      "result": "class Customer: \n\tdef __init__(self, input: Dict):\n\t\t\tself._email: str = input['email']\n\t\t\tif 'address' in input:\n\t\t\t\t\tself._address: Address = Address(input['address'])\n\t\t\tif 'previous_orders' in input:\n\t\t\t\t\tself._previous_orders: List[Order] = input['previous_orders']\n\t\t\tif 'additional_properties' in input:\n\t\t\t\t\tself._additional_properties: dict[str, Any] = input['additional_properties']\n\n\t@property\n\tdef email(self) -> str:\n\t\t\treturn self._email\n\t@email.setter\n\tdef email(self, email: str):\n\t\t\tself._email = email\n\n\t@property\n\tdef address(self) -> Address:\n\t\t\treturn self._address\n\t@address.setter\n\tdef address(self, address: Address):\n\t\t\tself._address = address\n\n\t@property\n\tdef previous_orders(self) -> List[Order]:\n\t\t\treturn self._previous_orders\n\t@previous_orders.setter\n\tdef previous_orders(self, previous_orders: List[Order]):\n\t\t\tself._previous_orders = previous_orders\n\n\t@property\n\tdef additional_properties(self) -> dict[str, Any]:\n\t\t\treturn self._additional_properties\n\t@additional_properties.setter\n\tdef additional_properties(self, additional_properties: dict[str, Any]):\n\t\t\tself._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Union, List, Dict"
+      ]
+    },
+    {
+      "modelName": "Address",
+      "result": "class Address: \n\tdef __init__(self, input: Dict):\n\t\t\tself._street: str = input['street']\n\t\t\tself._city: str = input['city']\n\t\t\tif 'zip' in input:\n\t\t\t\t\tself._zip: str = input['zip']\n\t\t\tif 'country' in input:\n\t\t\t\t\tself._country: Country = Country(input['country'])\n\t\t\tif 'additional_properties' in input:\n\t\t\t\t\tself._additional_properties: dict[str, Union[Any, str]] = input['additional_properties']\n\n\t@property\n\tdef street(self) -> str:\n\t\t\treturn self._street\n\t@street.setter\n\tdef street(self, street: str):\n\t\t\tself._street = street\n\n\t@property\n\tdef city(self) -> str:\n\t\t\treturn self._city\n\t@city.setter\n\tdef city(self, city: str):\n\t\t\tself._city = city\n\n\t@property\n\tdef zip(self) -> str:\n\t\t\treturn self._zip\n\t@zip.setter\n\tdef zip(self, zip: str):\n\t\t\tself._zip = zip\n\n\t@property\n\tdef country(self) -> Country:\n\t\t\treturn self._country\n\t@country.setter\n\tdef country(self, country: Country):\n\t\t\tself._country = country\n\n\t@property\n\tdef additional_properties(self) -> dict[str, Union[Any, str]]:\n\t\t\treturn self._additional_properties\n\t@additional_properties.setter\n\tdef additional_properties(self, additional_properties: dict[str, Union[Any, str]]):\n\t\t\tself._additional_properties = additional_properties\n",
+      "dependencies": [
+        "from __future__ import annotations",
+        "from typing import Any, Union, Dict"
+      ]
+    },
+    {
+      "modelName": "Country",
+      "result": "class Country(Enum): \n\t\tES = \"ES\"\n\t\tUS = \"US\"\n\t\tDE = \"DE\"",
+      "dependencies": [
+        "from enum import Enum"
+      ]
+    }
+  ]
+}

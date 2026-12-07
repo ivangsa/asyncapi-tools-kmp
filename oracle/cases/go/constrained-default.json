@@ -1,0 +1,7 @@
+{
+  "description": "Go: validation-heavy schema (formats, tuples, nested arrays, empty object), defaults",
+  "generator": "go",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "oracle/inputs/jsonschema/constrained.json"
+}
