@@ -1,0 +1,5 @@
+{
+  "description": "generate models typescript, AsyncAPI 2.2.0 doc (upstream test/fixtures/specification.yml), -o dir",
+  "args": ["generate", "models", "typescript", "specification-v2.yml", "-o", "out"],
+  "fixtures": ["oracle/cli/fixtures/generate/specification-v2.yml"]
+}

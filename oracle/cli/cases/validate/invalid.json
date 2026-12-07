@@ -1,0 +1,5 @@
+{
+  "description": "validate an invalid doc (2.2.0, misplaced info fields)",
+  "args": ["validate", "specification-invalid.yml"],
+  "fixtures": ["oracle/cli/fixtures/validate/specification-invalid.yml"]
+}

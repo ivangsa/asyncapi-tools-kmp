@@ -1,0 +1,21 @@
+{
+  "case": "validate/valid.json",
+  "pins": {
+    "cli": "6.3.1",
+    "parser": "3.6.4",
+    "specs": "6.11.1",
+    "bundler": "1.1.1",
+    "optimizer": "2.0.1",
+    "diff": "0.6.1",
+    "modelina": "5.10.1"
+  },
+  "args": [
+    "validate",
+    "streetlights-mqtt.yml"
+  ],
+  "exitCode": 0,
+  "stdout": "\nFile streetlights-mqtt.yml is valid but has (itself and/or referenced documents) governance issues.\nInformation \nstreetlights-mqtt.yml\n 1:11  information  asyncapi-latest-version  The latest version of AsyncAPi is not used. It is recommended update to the \"3.1.0\" version.  asyncapi\n\n✖ 1 problem (0 errors, 0 warnings, 1 info, 0 hints)\n\n",
+  "stderr": "",
+  "files": {},
+  "homeFiles": {}
+}

@@ -1,0 +1,5 @@
+{
+  "description": "bundle a 3.x doc with an external channel $ref (upstream test/integration/bundle)",
+  "args": ["bundle", "./bundle/first-asyncapiv3.yaml", "--output=bundled.yaml"],
+  "fixtures": [{"from": "oracle/cli/fixtures/bundle", "to": "bundle"}]
+}

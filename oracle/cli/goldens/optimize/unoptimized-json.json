@@ -1,0 +1,263 @@
+{
+  "case": "optimize/unoptimized-json.json",
+  "pins": {
+    "cli": "6.3.1",
+    "parser": "3.6.4",
+    "specs": "6.11.1",
+    "bundler": "1.1.1",
+    "optimizer": "2.0.1",
+    "diff": "0.6.1",
+    "modelina": "5.10.1"
+  },
+  "args": [
+    "optimize",
+    "unoptimizedSpec.yml",
+    "--no-tty",
+    "--json"
+  ],
+  "exitCode": 0,
+  "stderr": "",
+  "json": {
+    "status": "success",
+    "message": "AsyncAPI document optimized successfully.",
+    "data": {
+      "source": {
+        "input": "unoptimizedSpec.yml",
+        "kind": "file",
+        "resolved": "<cwd>/unoptimizedSpec.yml"
+      },
+      "optimized": true,
+      "applied": [
+        "remove-components",
+        "reuse-components",
+        "move-duplicates-to-components",
+        "move-all-to-components"
+      ],
+      "ignored": [],
+      "report": [
+        {
+          "type": "removeComponents",
+          "elements": [
+            {
+              "path": "components.messages.unusedMessage",
+              "action": "remove"
+            }
+          ]
+        },
+        {
+          "type": "reuseComponents",
+          "elements": [
+            {
+              "path": "channels.smartylighting/event/{streetlightId}/lighting/measured.subscribe.message.payload.properties.sentAt",
+              "action": "reuse",
+              "target": "components.schemas.sentAt"
+            }
+          ]
+        },
+        {
+          "type": "moveAllToComponents",
+          "elements": [
+            {
+              "path": "channels.smartylighting/event/{streetlightId}/lighting/measured.subscribe.message.payload.properties.lumens",
+              "action": "move",
+              "target": "components.schemas.lumens"
+            },
+            {
+              "path": "channels.smartylighting/event/{streetlightId}/lighting/measured.parameters.streetlightId.schema",
+              "action": "move",
+              "target": "components.schemas.schema"
+            },
+            {
+              "path": "channels.smartylighting/event/{streetlightId}/lighting/measured.subscribe.message.payload",
+              "action": "move",
+              "target": "components.schemas.payload"
+            },
+            {
+              "path": "channels.smartylighting/action/{streetlightId}/turn/on.parameters.streetlightId.schema",
+              "action": "move",
+              "target": "components.schemas.schema"
+            },
+            {
+              "path": "channels.smartylighting/event/{streetlightId}/lighting/measured.subscribe.message",
+              "action": "move",
+              "target": "components.messages.message"
+            },
+            {
+              "path": "channels.smartylighting/action/{streetlightId}/turn/on.publish.message.payload",
+              "action": "move",
+              "target": "components.schemas.payload"
+            },
+            {
+              "path": "channels.smartylighting/event/{streetlightId}/lighting/measured.subscribe",
+              "action": "move",
+              "target": "components.operations.subscribe"
+            },
+            {
+              "path": "channels.smartylighting/action/{streetlightId}/turn/on.publish.message",
+              "action": "move",
+              "target": "components.messages.message"
+            },
+            {
+              "path": "channels.smartylighting/event/{streetlightId}/lighting/measured",
+              "action": "move",
+              "target": "components.channels.smartylighting/event/{streetlightId}/lighting/measured"
+            },
+            {
+              "path": "channels.smartylighting/action/{streetlightId}/turn/on.publish",
+              "action": "move",
+              "target": "components.operations.publish"
+            },
+            {
+              "path": "channels.smartylighting/action/{streetlightId}/turn/on",
+              "action": "move",
+              "target": "components.channels.smartylighting/action/{streetlightId}/turn/on"
+            }
+          ]
+        },
+        {
+          "type": "moveDuplicatesToComponents",
+          "elements": [
+            {
+              "path": "channels.smartylighting/event/{streetlightId}/lighting/measured.parameters.streetlightId.schema",
+              "action": "move",
+              "target": "components.schemas.schema"
+            },
+            {
+              "path": "channels.smartylighting/action/{streetlightId}/turn/on.parameters.streetlightId.schema",
+              "action": "reuse",
+              "target": "components.schemas.schema"
+            }
+          ]
+        }
+      ],
+      "document": {
+        "asyncapi": "2.0.0",
+        "info": {
+          "title": "Streetlights API",
+          "version": "1.0.0"
+        },
+        "channels": {
+          "smartylighting/event/{streetlightId}/lighting/measured": {
+            "$ref": "#/components/channels/smartylighting/event/{streetlightId}/lighting/measured",
+            "parameters": {
+              "streetlightId": {
+                "schema": {
+                  "$ref": "#/components/schemas/schema"
+                }
+              }
+            }
+          },
+          "smartylighting/action/{streetlightId}/turn/on": {
+            "$ref": "#/components/channels/smartylighting/action/{streetlightId}/turn/on"
+          }
+        },
+        "components": {
+          "schemas": {
+            "sentAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "lumens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "sentAt": {
+                  "$ref": "#/components/schemas/sentAt"
+                }
+              }
+            }
+          },
+          "messages": {
+            "message": {
+              "name": "turnOnOff",
+              "title": "Turn on/off",
+              "traits": [
+                {
+                  "headers": {
+                    "type": "object",
+                    "properties": {
+                      "my-app-header": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    }
+                  }
+                }
+              ],
+              "payload": {
+                "$ref": "#/components/schemas/payload"
+              }
+            }
+          },
+          "operations": {
+            "subscribe": {
+              "operationId": "receiveLightMeasurement",
+              "traits": [
+                {
+                  "bindings": {
+                    "kafka": {
+                      "clientId": "my-app-id"
+                    }
+                  }
+                }
+              ],
+              "message": {
+                "$ref": "#/components/messages/message"
+              }
+            },
+            "publish": {
+              "operationId": "turnOn",
+              "traits": [
+                {
+                  "bindings": {
+                    "kafka": {
+                      "clientId": "my-app-id"
+                    }
+                  }
+                }
+              ],
+              "message": {
+                "$ref": "#/components/messages/message"
+              }
+            }
+          },
+          "channels": {
+            "smartylighting/event/{streetlightId}/lighting/measured": {
+              "parameters": {
+                "streetlightId": {
+                  "schema": {
+                    "$ref": "#/components/schemas/schema"
+                  }
+                }
+              },
+              "subscribe": {
+                "$ref": "#/components/operations/subscribe"
+              }
+            },
+            "smartylighting/action/{streetlightId}/turn/on": {
+              "parameters": {
+                "streetlightId": {
+                  "schema": {
+                    "$ref": "#/components/schemas/schema"
+                  }
+                }
+              },
+              "publish": {
+                "$ref": "#/components/operations/publish"
+              }
+            }
+          }
+        }
+      },
+      "output": null,
+      "warnings": []
+    },
+    "errors": []
+  },
+  "files": {},
+  "homeFiles": {}
+}

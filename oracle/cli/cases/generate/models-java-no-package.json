@@ -1,0 +1,5 @@
+{
+  "description": "generate models java without --packageName (required): failure exit code",
+  "args": ["generate", "models", "java", "streetlights-mqtt.yml", "-o", "out"],
+  "fixtures": ["oracle/inputs/asyncapi/streetlights-mqtt.yml"]
+}

@@ -1,0 +1,261 @@
+{
+  "case": "validate/invalid-json.json",
+  "pins": {
+    "cli": "6.3.1",
+    "parser": "3.6.4",
+    "specs": "6.11.1",
+    "bundler": "1.1.1",
+    "optimizer": "2.0.1",
+    "diff": "0.6.1",
+    "modelina": "5.10.1"
+  },
+  "args": [
+    "validate",
+    "specification-invalid.yml",
+    "--json"
+  ],
+  "exitCode": 11,
+  "stderr": "",
+  "json": {
+    "status": "error",
+    "message": "The AsyncAPI document failed validation.",
+    "data": {
+      "source": {
+        "input": "specification-invalid.yml",
+        "kind": "file",
+        "resolved": "<cwd>/specification-invalid.yml"
+      },
+      "valid": false,
+      "score": 60,
+      "failSeverity": "error",
+      "diagnostics": [
+        {
+          "code": "asyncapi-defaultContentType",
+          "message": "AsyncAPI document should have \"defaultContentType\" field.",
+          "severity": "warning",
+          "path": [],
+          "range": {
+            "start": {
+              "line": 0,
+              "character": 0
+            },
+            "end": {
+              "line": 22,
+              "character": 42
+            }
+          }
+        },
+        {
+          "code": "asyncapi-id",
+          "message": "AsyncAPI document should have \"id\" field.",
+          "severity": "warning",
+          "path": [],
+          "range": {
+            "start": {
+              "line": 0,
+              "character": 0
+            },
+            "end": {
+              "line": 22,
+              "character": 42
+            }
+          }
+        },
+        {
+          "code": "asyncapi-servers",
+          "message": "AsyncAPI document should have non-empty \"servers\" object.",
+          "severity": "warning",
+          "path": [],
+          "range": {
+            "start": {
+              "line": 0,
+              "character": 0
+            },
+            "end": {
+              "line": 22,
+              "character": 42
+            }
+          }
+        },
+        {
+          "code": "asyncapi2-tags",
+          "message": "AsyncAPI object should have non-empty \"tags\" array.",
+          "severity": "warning",
+          "path": [],
+          "range": {
+            "start": {
+              "line": 0,
+              "character": 0
+            },
+            "end": {
+              "line": 22,
+              "character": 42
+            }
+          }
+        },
+        {
+          "code": "asyncapi-latest-version",
+          "message": "The latest version of AsyncAPi is not used. It is recommended update to the \"3.1.0\" version.",
+          "severity": "info",
+          "path": [
+            "asyncapi"
+          ],
+          "range": {
+            "start": {
+              "line": 0,
+              "character": 10
+            },
+            "end": {
+              "line": 0,
+              "character": 15
+            }
+          }
+        },
+        {
+          "code": "asyncapi-document-resolved",
+          "message": "\"info\" property must have required property \"version\"",
+          "severity": "error",
+          "path": [
+            "info"
+          ],
+          "range": {
+            "start": {
+              "line": 1,
+              "character": 5
+            },
+            "end": {
+              "line": 2,
+              "character": 24
+            }
+          }
+        },
+        {
+          "code": "asyncapi-info-contact",
+          "message": "Info object should have \"contact\" object.",
+          "severity": "warning",
+          "path": [
+            "info"
+          ],
+          "range": {
+            "start": {
+              "line": 1,
+              "character": 5
+            },
+            "end": {
+              "line": 2,
+              "character": 24
+            }
+          }
+        },
+        {
+          "code": "asyncapi-info-description",
+          "message": "Info \"description\" should be present and non-empty string.",
+          "severity": "warning",
+          "path": [
+            "info"
+          ],
+          "range": {
+            "start": {
+              "line": 1,
+              "character": 5
+            },
+            "end": {
+              "line": 2,
+              "character": 24
+            }
+          }
+        },
+        {
+          "code": "asyncapi-info-license",
+          "message": "Info object should have \"license\" object.",
+          "severity": "warning",
+          "path": [
+            "info"
+          ],
+          "range": {
+            "start": {
+              "line": 1,
+              "character": 5
+            },
+            "end": {
+              "line": 2,
+              "character": 24
+            }
+          }
+        },
+        {
+          "code": "asyncapi-document-resolved",
+          "message": "Property \"version\" is not expected to be here",
+          "severity": "error",
+          "path": [
+            "version"
+          ],
+          "range": {
+            "start": {
+              "line": 3,
+              "character": 9
+            },
+            "end": {
+              "line": 3,
+              "character": 14
+            }
+          }
+        },
+        {
+          "code": "asyncapi-document-resolved",
+          "message": "Property \"description\" is not expected to be here",
+          "severity": "error",
+          "path": [
+            "description"
+          ],
+          "range": {
+            "start": {
+              "line": 4,
+              "character": 13
+            },
+            "end": {
+              "line": 4,
+              "character": 65
+            }
+          }
+        },
+        {
+          "code": "asyncapi2-operation-operationId",
+          "message": "Operation should have an \"operationId\" field defined.",
+          "severity": "warning",
+          "path": [
+            "channels",
+            "user/signedup",
+            "subscribe"
+          ],
+          "range": {
+            "start": {
+              "line": 7,
+              "character": 14
+            },
+            "end": {
+              "line": 9,
+              "character": 50
+            }
+          }
+        }
+      ],
+      "summary": {
+        "errors": 3,
+        "warnings": 8,
+        "info": 1,
+        "hints": 0
+      },
+      "output": null,
+      "warnings": []
+    },
+    "errors": [
+      {
+        "code": "SCHEMA_VALIDATION_FAILED",
+        "message": "The AsyncAPI document failed validation."
+      }
+    ]
+  },
+  "files": {},
+  "homeFiles": {}
+}

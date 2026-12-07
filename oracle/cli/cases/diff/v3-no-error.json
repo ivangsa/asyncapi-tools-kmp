@@ -1,0 +1,5 @@
+{
+  "description": "diff of two 3.x docs, --no-error",
+  "args": ["diff", "specification-v3.yml", "specification-v3-diff.yml", "--format=json", "--no-error"],
+  "fixtures": ["oracle/cli/fixtures/diff/specification-v3.yml", "oracle/cli/fixtures/diff/specification-v3-diff.yml"]
+}
