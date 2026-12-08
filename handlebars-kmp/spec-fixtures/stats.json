@@ -1,0 +1,3042 @@
+{
+ "handlebarsJs": "handlebars",
+ "files": {
+  "ast.js": {
+   "tests": 40,
+   "extracted": 0,
+   "needsJs": 0,
+   "skipped": 40
+  },
+  "basic.js": {
+   "tests": 38,
+   "extracted": 22,
+   "needsJs": 16,
+   "skipped": 0
+  },
+  "blocks.js": {
+   "tests": 34,
+   "extracted": 23,
+   "needsJs": 6,
+   "skipped": 5
+  },
+  "builtins.js": {
+   "tests": 46,
+   "extracted": 8,
+   "needsJs": 2,
+   "skipped": 36
+  },
+  "compiler.js": {
+   "tests": 32,
+   "extracted": 0,
+   "needsJs": 0,
+   "skipped": 32
+  },
+  "data.js": {
+   "tests": 21,
+   "extracted": 4,
+   "needsJs": 16,
+   "skipped": 1
+  },
+  "helpers.js": {
+   "tests": 82,
+   "extracted": 17,
+   "needsJs": 60,
+   "skipped": 5
+  },
+  "javascript-compiler.js": {
+   "tests": 9,
+   "extracted": 0,
+   "needsJs": 0,
+   "skipped": 9
+  },
+  "parser.js": {
+   "tests": 51,
+   "extracted": 0,
+   "needsJs": 0,
+   "skipped": 51
+  },
+  "partials.js": {
+   "tests": 62,
+   "extracted": 52,
+   "needsJs": 5,
+   "skipped": 5
+  },
+  "regressions.js": {
+   "tests": 33,
+   "extracted": 22,
+   "needsJs": 7,
+   "skipped": 4
+  },
+  "runtime.js": {
+   "tests": 8,
+   "extracted": 0,
+   "needsJs": 0,
+   "skipped": 8
+  },
+  "security.js": {
+   "tests": 99,
+   "extracted": 33,
+   "needsJs": 5,
+   "skipped": 61
+  },
+  "strict.js": {
+   "tests": 18,
+   "extracted": 16,
+   "needsJs": 1,
+   "skipped": 1
+  },
+  "string-params.js": {
+   "tests": 9,
+   "extracted": 0,
+   "needsJs": 9,
+   "skipped": 0
+  },
+  "subexpressions.js": {
+   "tests": 14,
+   "extracted": 0,
+   "needsJs": 14,
+   "skipped": 0
+  },
+  "tokenizer.js": {
+   "tests": 55,
+   "extracted": 0,
+   "needsJs": 0,
+   "skipped": 55
+  },
+  "track-ids.js": {
+   "tests": 20,
+   "extracted": 0,
+   "needsJs": 17,
+   "skipped": 3
+  },
+  "utils.js": {
+   "tests": 10,
+   "extracted": 0,
+   "needsJs": 0,
+   "skipped": 10
+  },
+  "visitor.js": {
+   "tests": 16,
+   "extracted": 0,
+   "needsJs": 0,
+   "skipped": 16
+  },
+  "whitespace-control.js": {
+   "tests": 9,
+   "extracted": 9,
+   "needsJs": 0,
+   "skipped": 0
+  },
+  "precompiler.js": {
+   "tests": 41,
+   "extracted": 0,
+   "needsJs": 0,
+   "skipped": 41,
+   "loadError": "Cannot find module '../dist/cjs/handlebars'"
+  }
+ },
+ "totals": {
+  "tests": 747,
+  "extracted": 206,
+  "needsJs": 158,
+  "skipped": 383,
+  "casesExtracted": 305,
+  "casesNeedsJs": 190
+ },
+ "skipped": [
+  {
+   "file": "ast.js",
+   "test": "ast > BlockStatement > should throw on mustache mismatch",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > helpers > #helperExpression > should handle mustache statements",
+   "reason": "no expectTemplate; uses Handlebars.AST.helpers"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > helpers > #helperExpression > should handle block statements",
+   "reason": "no expectTemplate; uses Handlebars.AST.helpers"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > helpers > #helperExpression > should handle subexpressions",
+   "reason": "no expectTemplate; uses Handlebars.AST.helpers"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > helpers > #helperExpression > should work with non-helper nodes",
+   "reason": "no expectTemplate; uses Handlebars.AST.helpers"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > Line Numbers > gets ContentNode line numbers",
+   "reason": "no expectTemplate; uses Handlebars.parse().body.0"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > Line Numbers > gets MustacheStatement line numbers",
+   "reason": "no expectTemplate; uses Handlebars.parse().body.1"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > Line Numbers > gets line numbers correct when newlines appear",
+   "reason": "no expectTemplate; uses Handlebars.parse().body.2"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > Line Numbers > gets MustacheStatement line numbers correct across newlines",
+   "reason": "no expectTemplate; uses Handlebars.parse().body.3"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > Line Numbers > gets the block helper information correct",
+   "reason": "no expectTemplate; uses Handlebars.parse().body.5"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > Line Numbers > correctly records the line numbers the program of a block helper",
+   "reason": "no expectTemplate; uses Handlebars.parse().body.5"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > Line Numbers > correctly records the line numbers of an inverse of a block helper",
+   "reason": "no expectTemplate; uses Handlebars.parse().body.5"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > Line Numbers > correctly records the line number of chained inverses",
+   "reason": "no expectTemplate; uses Handlebars.parse().body.7"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > whitespace control > parse > mustache",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > whitespace control > parse > block statements",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > whitespace control > parseWithoutProcessing > mustache",
+   "reason": "no expectTemplate; uses Handlebars.parseWithoutProcessing"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > whitespace control > parseWithoutProcessing > block statements",
+   "reason": "no expectTemplate; uses Handlebars.parseWithoutProcessing"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > mustache > does not mark mustaches as standalone",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > blocks - parseWithoutProcessing > block mustaches",
+   "reason": "no expectTemplate; uses Handlebars.parseWithoutProcessing"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > blocks - parseWithoutProcessing > initial block mustaches",
+   "reason": "no expectTemplate; uses Handlebars.parseWithoutProcessing"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > blocks - parseWithoutProcessing > mustaches with children",
+   "reason": "no expectTemplate; uses Handlebars.parseWithoutProcessing"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > blocks - parseWithoutProcessing > nested block mustaches",
+   "reason": "no expectTemplate; uses Handlebars.parseWithoutProcessing"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > blocks - parseWithoutProcessing > column 0 block mustaches",
+   "reason": "no expectTemplate; uses Handlebars.parseWithoutProcessing"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > blocks > marks block mustaches as standalone",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > blocks > marks initial block mustaches as standalone",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > blocks > marks mustaches with children as standalone",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > blocks > marks nested block mustaches as standalone",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > blocks > does not mark nested block mustaches as standalone",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > blocks > does not mark nested initial block mustaches as standalone",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > blocks > marks column 0 block mustaches as standalone",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > partials - parseWithoutProcessing > simple partial",
+   "reason": "no expectTemplate; uses Handlebars.parseWithoutProcessing"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > partials - parseWithoutProcessing > indented partial",
+   "reason": "no expectTemplate; uses Handlebars.parseWithoutProcessing"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > partials > marks partial as standalone",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > partials > marks indented partial as standalone",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > partials > marks those around content as not standalone",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > comments - parseWithoutProcessing > simple comment",
+   "reason": "no expectTemplate; uses Handlebars.parseWithoutProcessing"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > comments - parseWithoutProcessing > indented comment",
+   "reason": "no expectTemplate; uses Handlebars.parseWithoutProcessing"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > comments > marks comment as standalone",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > comments > marks indented comment as standalone",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "ast.js",
+   "test": "ast > standalone flags > comments > marks those around content as not standalone",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "blocks.js",
+   "test": "blocks > decorators > should work with root program",
+   "reason": "also uses equals()"
+  },
+  {
+   "file": "blocks.js",
+   "test": "blocks > decorators > should fail when accessing variables from root",
+   "reason": "also uses equals()"
+  },
+  {
+   "file": "blocks.js",
+   "test": "blocks > decorators > registration > unregisters",
+   "reason": "no expectTemplate; uses handlebarsEnv="
+  },
+  {
+   "file": "blocks.js",
+   "test": "blocks > decorators > registration > allows multiple globals",
+   "reason": "no expectTemplate; uses handlebarsEnv="
+  },
+  {
+   "file": "blocks.js",
+   "test": "blocks > decorators > registration > fails with multiple and args",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each without data",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each without context",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each with an object and @key",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each with @index",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each with nested @index",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each with block params",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each with block params and strict compilation",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each object with @index",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each with @first",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each with nested @first",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each object with @first",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each with @last",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each object with @last",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each with nested @last",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each with function argument",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each object when last key is an empty string",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > data passed to helpers",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each on implicit context",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each on iterable",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each on iterable with lazy iterator > renders while iterating instead of collecting all values first",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each on iterable with lazy iterator > closes the iterator when the block throws",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each on iterable with lazy iterator > does not close an exhausted iterator when the last block throws",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each on iterable with lazy iterator > rethrows the block error when closing the iterator fails",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each on iterable with lazy iterator > rethrows the block error when reading the return method fails",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #each > each on iterable with lazy iterator > rethrows block errors for iterators without a return method",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #log > should call logger at default level",
+   "reason": "also uses handlebarsEnv="
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #log > should call logger at data level",
+   "reason": "also uses handlebarsEnv="
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #log > should output to info",
+   "reason": "also uses equals()"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #log > should log at data level",
+   "reason": "also uses equals()"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #log > should handle missing logger",
+   "reason": "also uses equals()"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #log > should handle string log levels",
+   "reason": "also uses equals()"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #log > should handle hash log levels",
+   "reason": "also uses equals()"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #log > should handle hash log levels",
+   "reason": "also uses equals()"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #log > should pass multiple log arguments",
+   "reason": "also uses equals()"
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #log > should pass zero log arguments",
+   "reason": "also uses chai expect"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #equals > should treat as equal",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #equals > should treat as not equal",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should fail with invalid input",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should include the location in the error (row and column)",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should include the location as enumerable property",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > can utilize AST instance",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should treat a missing PathExpression depth as 0",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should reject AST with non-integer PathExpression depth",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should reject AST with negative PathExpression depth",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should reject AST with fractional PathExpression depth",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should reject AST with non-array PathExpression parts",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should reject AST with non-array PathExpression parts in trackIds mode",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should reject AST with non-string PathExpression part",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should reject AST with non-boolean BooleanLiteral value",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should reject AST with non-string StringLiteral value",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should reject AST with non-string ContentStatement value",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should reject AST with non-string hash pair keys",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should reject AST with non-array hash pairs",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should reject AST with non-string known helper name parts",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should compile number literals too large to be finite",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should compile an AST without loc that invokes a helper",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should ignore loc metadata in AST nodes",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should accept AST with valid NumberLiteral values",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should accept AST with valid BooleanLiteral values",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > can pass through an empty string",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should not modify the options.data property(GH-1327)",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #compile > should not modify the options.knownHelpers property(GH-1327)",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #precompile > should escape control characters and lone surrogates in lookup names",
+   "reason": "no expectTemplate; uses Handlebars.precompile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #precompile > should escape surrogate pairs on every engine",
+   "reason": "no expectTemplate; uses Handlebars.precompile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #precompile > should fail with invalid input",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #precompile > can utilize AST instance",
+   "reason": "no expectTemplate; uses Handlebars.precompile"
+  },
+  {
+   "file": "compiler.js",
+   "test": "compiler > #precompile > can pass through an empty string",
+   "reason": "no expectTemplate; uses Handlebars.precompile"
+  },
+  {
+   "file": "data.js",
+   "test": "data > deep @foo triggers automatic top-level data",
+   "reason": "also uses Handlebars.createFrame"
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > raw block parsing (with identity helper-function) > helper for nested raw block works if nested raw blocks are broken",
+   "reason": "upstream it.skip"
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > helpers hash > the helper hash should augment the global hash",
+   "reason": "also uses handlebarsEnv.registerHelper"
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > registration > unregisters",
+   "reason": "no expectTemplate; uses handlebarsEnv="
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > registration > allows multiple globals",
+   "reason": "also uses handlebarsEnv.helpers"
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > registration > fails with multiple and args",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "javascript-compiler.js",
+   "test": "javascript-compiler api > #nameLookup > should allow override",
+   "reason": "also uses handlebarsEnv.JavaScriptCompiler"
+  },
+  {
+   "file": "javascript-compiler.js",
+   "test": "javascript-compiler api > #nameLookup > should handle reserved words",
+   "reason": "also uses handlebarsEnv.JavaScriptCompiler"
+  },
+  {
+   "file": "javascript-compiler.js",
+   "test": "javascript-compiler api > #compilerInfo > should allow compilerInfo override",
+   "reason": "also uses handlebarsEnv.VM"
+  },
+  {
+   "file": "javascript-compiler.js",
+   "test": "javascript-compiler api > buffer > should allow init buffer override",
+   "reason": "also uses handlebarsEnv.JavaScriptCompiler"
+  },
+  {
+   "file": "javascript-compiler.js",
+   "test": "javascript-compiler api > buffer > should allow append buffer override",
+   "reason": "also uses handlebarsEnv.JavaScriptCompiler"
+  },
+  {
+   "file": "javascript-compiler.js",
+   "test": "javascript-compiler api > #isValidJavaScriptVariableName > should return true for 'test'",
+   "reason": "no expectTemplate; uses handlebarsEnv.JavaScriptCompiler"
+  },
+  {
+   "file": "javascript-compiler.js",
+   "test": "javascript-compiler api > #isValidJavaScriptVariableName > should return true for 'abc123'",
+   "reason": "no expectTemplate; uses handlebarsEnv.JavaScriptCompiler"
+  },
+  {
+   "file": "javascript-compiler.js",
+   "test": "javascript-compiler api > #isValidJavaScriptVariableName > should return true for 'abc_123'",
+   "reason": "no expectTemplate; uses handlebarsEnv.JavaScriptCompiler"
+  },
+  {
+   "file": "javascript-compiler.js",
+   "test": "javascript-compiler api > #isValidJavaScriptVariableName > should return true for 'abc.cde'",
+   "reason": "no expectTemplate; uses handlebarsEnv.JavaScriptCompiler"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses simple mustaches",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses simple mustaches with data",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses simple mustaches with data paths",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses mustaches with paths",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses mustaches with this/foo",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses mustaches with - in a path",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses mustaches with escaped [] in a path",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses escaped \\\\ in path",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses mustaches with parameters",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses mustaches with string parameters",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses mustaches with NUMBER parameters",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses mustaches with BOOLEAN parameters",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses mustaches with undefined and null paths",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses mustaches with undefined and null parameters",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses mustaches with DATA parameters",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses mustaches with hash arguments",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses contents followed by a mustache",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses a partial",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses a partial with context",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses a partial with hash",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses a partial with context and hash",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses a partial with a complex name",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parsers partial blocks",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > should handle parser block mismatch",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parsers partial blocks with arguments",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses a comment",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses a multi-line comment",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses an inverse section",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses an inverse (else-style) section",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses multiple inverse sections",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses empty blocks",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses empty blocks with empty inverse section",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses empty blocks with empty inverse (else-style) section",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses non-empty blocks with empty inverse section",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses non-empty blocks with empty inverse (else-style) section",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses empty blocks with non-empty inverse section",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses empty blocks with non-empty inverse (else-style) section",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses a standalone inverse section",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > throws on old inverse section",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses block with block params",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses inverse block with block params",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > parses chained inverse block with block params",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > raises if there's a Parse error",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > should handle invalid paths",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > knows how to report the correct line number in errors",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > knows how to report the correct line number in errors when the first character is a newline",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > externally compiled AST > can pass through an already-compiled AST",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > directives > should parse block directives",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > directives > should parse directives",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > directives > should fail if directives have inverse",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "parser.js",
+   "test": "parser > GH1024 - should track program location properly",
+   "reason": "no expectTemplate; uses Handlebars.parse"
+  },
+  {
+   "file": "partials.js",
+   "test": "partials > registering undefined partial throws an exception",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "partials.js",
+   "test": "partials > Global Partials",
+   "reason": "also uses handlebarsEnv.registerPartial"
+  },
+  {
+   "file": "partials.js",
+   "test": "partials > Multiple partial registration",
+   "reason": "also uses handlebarsEnv.registerPartial"
+  },
+  {
+   "file": "partials.js",
+   "test": "partials > throw on missing partial",
+   "reason": "also uses handlebarsEnv.compile"
+  },
+  {
+   "file": "partials.js",
+   "test": "partials > should pass compiler flags",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "regressions.js",
+   "test": "Regressions > GH-1561: 4.3.x should still work with precompiled templates from 4.0.0 <= x < 4.3.0 > should compile and execute templates",
+   "reason": "no expectTemplate; uses handlebarsEnv.template"
+  },
+  {
+   "file": "regressions.js",
+   "test": "Regressions > GH-1561: 4.3.x should still work with precompiled templates from 4.0.0 <= x < 4.3.0 > should call \"helperMissing\" if a helper is missing",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "regressions.js",
+   "test": "Regressions > GH-1561: 4.3.x should still work with precompiled templates from 4.0.0 <= x < 4.3.0 > should pass \"options.lookupProperty\" to \"lookup\"-helper, even with old templates",
+   "reason": "no expectTemplate; uses handlebarsEnv.template"
+  },
+  {
+   "file": "regressions.js",
+   "test": "Regressions > GH-1598: Performance degradation for partials since v4.3.0 > should only compile global partials once",
+   "reason": "no expectTemplate; uses sinon.spy"
+  },
+  {
+   "file": "runtime.js",
+   "test": "runtime > #template > should throw on invalid templates",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "runtime.js",
+   "test": "runtime > #template > should throw on version mismatch",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "runtime.js",
+   "test": "runtime > #template > should safely resolve missing partial map entries",
+   "reason": "no expectTemplate; uses Handlebars.VM"
+  },
+  {
+   "file": "runtime.js",
+   "test": "runtime > #child > should throw for depthed methods without depths",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "runtime.js",
+   "test": "runtime > #child > should throw for block param methods without params",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "runtime.js",
+   "test": "runtime > #child > should expose child template",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "runtime.js",
+   "test": "runtime > #child > should render depthed content",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "runtime.js",
+   "test": "runtime > #noConflict > should reset on no conflict",
+   "reason": "no expectTemplate; uses Handlebars.noConflict"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1558: Prevent explicit call of helperMissing-helpers > without the option \"allowExplicitCallOfHelperMissing\" > should throw an exception when calling  \"{{blockHelperMissing \"abc\" .}}\" ",
+   "reason": "no expectTemplate; uses chai expect"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1558: Prevent explicit call of helperMissing-helpers > with the option \"allowCallsToHelperMissing\" set to true > should not throw an exception when calling  \"{{helperMissing}}\" ",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1558: Prevent explicit call of helperMissing-helpers > with the option \"allowCallsToHelperMissing\" set to true > should not throw an exception when calling  \"{{#helperMissing}}{{/helperMissing}}\" ",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1558: Prevent explicit call of helperMissing-helpers > with the option \"allowCallsToHelperMissing\" set to true > should not throw an exception when calling  \"{{blockHelperMissing \"abc\" .}}\" ",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1558: Prevent explicit call of helperMissing-helpers > with the option \"allowCallsToHelperMissing\" set to true > should not throw an exception when calling  \"{{#blockHelperMissing .}}{{/blockHelperMissing}}\"",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype methods via \"allowedProtoMethods\" > should be prohibited by default and log a warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype methods via \"allowedProtoMethods\" > should only log the warning once",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype methods via \"allowedProtoMethods\" > can be allowed, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype methods via \"allowedProtoMethods\" > can be turned on by default, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype methods via \"allowedProtoMethods\" > can be turned off by default, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype methods via \"allowedProtoMethods\" > can be turned off, if turned on by default",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype methods via \"allowedProtoMethods\" > in compat mode > should be prohibited by default and log a warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype methods via \"allowedProtoMethods\" > in compat mode > should only log the warning once",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype methods via \"allowedProtoMethods\" > in compat mode > can be allowed, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype methods via \"allowedProtoMethods\" > in compat mode > can be turned on by default, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype methods via \"allowedProtoMethods\" > in compat mode > can be turned off by default, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype methods via \"allowedProtoMethods\" > in compat mode > can be turned off, if turned on by default",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype methods via \"allowedProtoMethods\" > should cause the recursive lookup by default (in \"compat\" mode)",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype methods via \"allowedProtoMethods\" > should not cause the recursive lookup if allowed through options(in \"compat\" mode)",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > should be prohibited by default and log a warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > can be explicitly prohibited by default, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > can be turned on, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > can be turned on by default, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > can be turned off, if turned on by default",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > in compat-mode > should be prohibited by default and log a warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > in compat-mode > can be explicitly prohibited by default, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > in compat-mode > can be turned on, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > in compat-mode > can be turned on by default, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > in compat-mode > can be turned off, if turned on by default",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > in strict-mode > should be prohibited by default and log a warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > in strict-mode > can be explicitly prohibited by default, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > in strict-mode > can be turned on, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > in strict-mode > can be turned on by default, which disables the warning",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > control access to prototype non-methods via \"allowedProtoProperties\" and \"allowProtoPropertiesByDefault > in strict-mode > can be turned off, if turned on by default",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > compatibility with old runtimes, that do not provide the function \"container.lookupProperty\" > should work with simple properties",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1631: disallow access to prototype functions > compatibility with old runtimes, that do not provide the function \"container.lookupProperty\" > should work with Array.prototype.length",
+   "reason": "also uses handlebarsEnv.resetLoggedPropertyAccesses"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-2qvq-rjwj-gvw9: partial resolution must not use polluted prototypes > should not resolve partial names from Object.prototype",
+   "reason": "no expectTemplate; uses chai expect"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-2w6w-674q-4c4q, GHSA-xhpv-hc6g-r9c6, GHSA-3mfm-83xf-c92r, GHSA-8r5x-fm3f-whwj: untrusted AST inputs > should reject AST NumberLiteral type confusion in compile()",
+   "reason": "no expectTemplate; uses chai expect"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-2w6w-674q-4c4q, GHSA-xhpv-hc6g-r9c6, GHSA-3mfm-83xf-c92r, GHSA-8r5x-fm3f-whwj: untrusted AST inputs > should reject AST objects passed via dynamic partial lookup",
+   "reason": "no expectTemplate; uses chai expect"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-2w6w-674q-4c4q, GHSA-xhpv-hc6g-r9c6, GHSA-3mfm-83xf-c92r, GHSA-8r5x-fm3f-whwj: untrusted AST inputs > should reject a non-integer param depth in stringParams mode",
+   "reason": "no expectTemplate; uses chai expect"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-2w6w-674q-4c4q, GHSA-xhpv-hc6g-r9c6, GHSA-3mfm-83xf-c92r, GHSA-8r5x-fm3f-whwj: untrusted AST inputs > should reject non-array blockParams",
+   "reason": "no expectTemplate; uses chai expect"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-2w6w-674q-4c4q, GHSA-xhpv-hc6g-r9c6, GHSA-3mfm-83xf-c92r, GHSA-8r5x-fm3f-whwj: untrusted AST inputs > should reject non-number NumberLiteral values in stringParams mode",
+   "reason": "no expectTemplate; uses chai expect"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-2w6w-674q-4c4q, GHSA-xhpv-hc6g-r9c6, GHSA-3mfm-83xf-c92r, GHSA-8r5x-fm3f-whwj: untrusted AST inputs > should only dispatch known AST node types",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-2w6w-674q-4c4q, GHSA-xhpv-hc6g-r9c6, GHSA-3mfm-83xf-c92r, GHSA-8r5x-fm3f-whwj: untrusted AST inputs > should not compile data objects passed via dynamic partial lookup",
+   "reason": "no expectTemplate; uses chai expect"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-2w6w-674q-4c4q, GHSA-xhpv-hc6g-r9c6, GHSA-3mfm-83xf-c92r, GHSA-8r5x-fm3f-whwj: untrusted AST inputs > should not compile AST-shaped objects registered as partials",
+   "reason": "no expectTemplate; uses chai expect"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-2w6w-674q-4c4q, GHSA-xhpv-hc6g-r9c6, GHSA-3mfm-83xf-c92r, GHSA-8r5x-fm3f-whwj: untrusted AST inputs > should only dispatch known AST node types when parsing",
+   "reason": "no expectTemplate; uses chai expect"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-9cx6-37pm-9jff: malformed decorators should fail safely > should throw a controlled error for unknown decorators",
+   "reason": "no expectTemplate; uses Handlebars.compile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-xw65-4hp5-5hc7: precompiled output must be safe in script tags > should escape script tag delimiters in static content",
+   "reason": "also uses Handlebars.precompile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-xw65-4hp5-5hc7: precompiled output must be safe in script tags > should escape HTML comment openers in static content",
+   "reason": "also uses Handlebars.precompile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-xw65-4hp5-5hc7: precompiled output must be safe in script tags > should not escape other markup in static content",
+   "reason": "also uses Handlebars.precompile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-xw65-4hp5-5hc7: precompiled output must be safe in script tags > should escape script tag delimiters in string literals",
+   "reason": "also uses Handlebars.precompile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-xw65-4hp5-5hc7: precompiled output must be safe in script tags > should escape script tag delimiters in property lookups",
+   "reason": "also uses Handlebars.precompile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-xw65-4hp5-5hc7: precompiled output must be safe in script tags > should escape script tag delimiters in data lookups",
+   "reason": "also uses Handlebars.precompile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-xw65-4hp5-5hc7: precompiled output must be safe in script tags > should escape script tag delimiters in helper and partial names",
+   "reason": "also uses Handlebars.precompile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-xw65-4hp5-5hc7: precompiled output must be safe in script tags > should escape script tag delimiters in compat mode lookups",
+   "reason": "also uses Handlebars.precompile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-xw65-4hp5-5hc7: precompiled output must be safe in script tags > should escape script tag delimiters in tracked block param ids",
+   "reason": "also uses Handlebars.precompile"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-xw65-4hp5-5hc7: precompiled output must be safe in script tags > should escape script tag delimiters in source locations",
+   "reason": "threw while recording: Unexpected token 'H', \"[Handlebars\"... is not valid JSON"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-xw65-4hp5-5hc7: precompiled output must be safe in script tags > should escape line separators in source locations",
+   "reason": "threw while recording: Unexpected token 'H', \"[Handlebars\"... is not valid JSON"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-new: @partial-block must not resolve from polluted prototype > should not resolve @partial-block from Object.prototype",
+   "reason": "no expectTemplate; uses chai expect"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-new: @partial-block must not resolve from polluted prototype > should not resolve @partial-block from Object.prototype inside a partial",
+   "reason": "no expectTemplate; uses Handlebars.registerPartial"
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-new: @partial-block must not resolve from polluted prototype > should still render legitimate @partial-block content",
+   "reason": "no expectTemplate; uses Handlebars.registerPartial"
+  },
+  {
+   "file": "strict.js",
+   "test": "strict > strict mode > should error contains correct location properties on missing property lookup",
+   "reason": "no expectTemplate; uses CompilerContext.compile"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a simple mustache as \"OPEN ID CLOSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > supports unescaping with &",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > supports unescaping with {{{",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > supports escaping delimiters",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > supports escaping multiple delimiters",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > supports escaping a triple stash",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > supports escaping escape character",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > supports escaping multiple escape characters",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > supports escaped mustaches after escaped escape characters",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > supports escaped escape characters after escaped mustaches",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > supports escaped escape character on a triple stash",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a simple path",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > allows dot notation",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > allows path literals with []",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > allows multiple path literals on a line with []",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > allows escaped literals in []",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes {{.}} as OPEN ID CLOSE",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a path as \"OPEN (ID SEP)* ID CLOSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a path with .. as a parent path",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a path with this/foo as OPEN ID SEP ID CLOSE",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a simple mustache with spaces as \"OPEN ID CLOSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a simple mustache with line breaks as \"OPEN ID ID CLOSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes raw content as \"CONTENT\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a partial as \"OPEN_PARTIAL ID CLOSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a partial with context as \"OPEN_PARTIAL ID ID CLOSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a partial without spaces as \"OPEN_PARTIAL ID CLOSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a partial space at the }); as \"OPEN_PARTIAL ID CLOSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a partial space at the }); as \"OPEN_PARTIAL ID CLOSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes partial block declarations",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a comment as \"COMMENT\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a block comment as \"COMMENT\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes a block comment with whitespace as \"COMMENT\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes open and closing blocks as OPEN_BLOCK, ID, CLOSE ..., OPEN_ENDBLOCK ID CLOSE",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes directives",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes inverse sections as \"INVERSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes inverse sections with ID as \"OPEN_INVERSE ID CLOSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes inverse sections with ID and spaces as \"OPEN_INVERSE ID CLOSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes mustaches with params as \"OPEN ID ID ID CLOSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes mustaches with String params as \"OPEN ID ID STRING CLOSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes mustaches with String params using single quotes as \"OPEN ID ID STRING CLOSE\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes String params with spaces inside as \"STRING\"",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes String params with escapes quotes as STRING",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes String params using single quotes with escapes quotes as STRING",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes numbers",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes booleans",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes undefined and null",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes hash arguments",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes special @ identifiers",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > does not time out in a mustache with a single } followed by EOF",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > does not time out in a mustache when invalid ID characters are used",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes subexpressions",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes nested subexpressions",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes nested subexpressions: literals",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes block params",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "tokenizer.js",
+   "test": "Tokenizer > tokenizes raw blocks",
+   "reason": "threw while recording: runaway loop on stubbed Handlebars API"
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > partials > should pass track id for basic partial",
+   "reason": "no expectTemplate; uses CompilerContext.compile"
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > partials > should pass track id for context partial",
+   "reason": "no expectTemplate; uses CompilerContext.compile"
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > partials > should invalidate context for partials with parameters",
+   "reason": "no expectTemplate; uses CompilerContext.compile"
+  },
+  {
+   "file": "utils.js",
+   "test": "utils > #SafeString > constructing a safestring from a string and checking its type",
+   "reason": "threw while recording: Must be instance of SafeString"
+  },
+  {
+   "file": "utils.js",
+   "test": "utils > #SafeString > it should not escape SafeString properties",
+   "reason": "also uses Handlebars.SafeString"
+  },
+  {
+   "file": "utils.js",
+   "test": "utils > #escapeExpression > shouhld escape html",
+   "reason": "no expectTemplate; uses Handlebars.Utils"
+  },
+  {
+   "file": "utils.js",
+   "test": "utils > #escapeExpression > should not escape SafeString",
+   "reason": "no expectTemplate; uses Handlebars.SafeString"
+  },
+  {
+   "file": "utils.js",
+   "test": "utils > #escapeExpression > should escape objects whose \"toHTML\" is not a function",
+   "reason": "also uses Handlebars.Utils"
+  },
+  {
+   "file": "utils.js",
+   "test": "utils > #escapeExpression > should handle falsy",
+   "reason": "no expectTemplate; uses Handlebars.Utils"
+  },
+  {
+   "file": "utils.js",
+   "test": "utils > #escapeExpression > should handle empty objects",
+   "reason": "no expectTemplate; uses Handlebars.Utils"
+  },
+  {
+   "file": "utils.js",
+   "test": "utils > #isEmpty > should not be empty",
+   "reason": "no expectTemplate; uses Handlebars.Utils"
+  },
+  {
+   "file": "utils.js",
+   "test": "utils > #isEmpty > should be empty",
+   "reason": "no expectTemplate; uses Handlebars.Utils"
+  },
+  {
+   "file": "utils.js",
+   "test": "utils > #extend > should ignore prototype values",
+   "reason": "no expectTemplate; uses Handlebars.Utils"
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > should provide coverage",
+   "reason": "no expectTemplate; uses Handlebars.Visitor"
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > should traverse to stubs",
+   "reason": "no expectTemplate; uses Handlebars.Visitor"
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > custom node types > should dispatch to handlers defined by a subclass",
+   "reason": "no expectTemplate; uses new Handlebars.Visitor="
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > custom node types > should dispatch to handlers defined on the instance",
+   "reason": "no expectTemplate; uses Handlebars.Visitor"
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > custom node types > should accept custom nodes returned when mutating",
+   "reason": "no expectTemplate; uses new Handlebars.Visitor="
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > custom node types > should not dispatch to unhandled types",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > custom node types > should not dispatch to non-function properties",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > custom node types > should not dispatch to methods of Visitor or Object",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > mutating > fields > should replace value",
+   "reason": "no expectTemplate; uses Handlebars.Visitor"
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > mutating > fields > should treat undefined resonse as identity",
+   "reason": "no expectTemplate; uses Handlebars.Visitor"
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > mutating > fields > should remove false responses",
+   "reason": "no expectTemplate; uses Handlebars.Visitor"
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > mutating > fields > should throw when removing required values",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > mutating > fields > should throw when returning non-node responses",
+   "reason": "no expectTemplate; uses shouldThrow()"
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > mutating > arrays > should replace value",
+   "reason": "no expectTemplate; uses Handlebars.Visitor"
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > mutating > arrays > should treat undefined resonse as identity",
+   "reason": "no expectTemplate; uses Handlebars.Visitor"
+  },
+  {
+   "file": "visitor.js",
+   "test": "Visitor > mutating > arrays > should remove false responses",
+   "reason": "no expectTemplate; uses Handlebars.Visitor"
+  },
+  {
+   "file": "precompiler.js",
+   "test": "(all)",
+   "reason": "file not loadable without built dist/: Cannot find module '../dist/cjs/handlebars'"
+  }
+ ],
+ "needsJs": [
+  {
+   "file": "basic.js",
+   "test": "basic context > false",
+   "needs": [
+    "input.val2: instance of Boolean"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > should handle undefined and null",
+   "needs": [
+    "input.awesome: function",
+    "input.undefined: function",
+    "input.null: function"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > functions returning safestrings shouldn't be escaped",
+   "needs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > functions",
+   "needs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > functions with context argument",
+   "needs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > pathed functions with context argument",
+   "needs": [
+    "input.bar.awesome: function"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > depthed functions with context argument",
+   "needs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > block functions with context argument",
+   "needs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > depthed block functions with context argument",
+   "needs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > block functions without context argument",
+   "needs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > pathed block functions without context argument",
+   "needs": [
+    "input.foo.awesome: function"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > depthed block functions without context argument",
+   "needs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > this keyword in helpers",
+   "needs": [
+    "helpers.foo: function"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > this keyword nested inside helpers param",
+   "needs": [
+    "input.foo: function"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > pass number literals",
+   "needs": [
+    "input.12.34: function"
+   ]
+  },
+  {
+   "file": "basic.js",
+   "test": "basic context > should handle literals in subexpression",
+   "needs": [
+    "input.false: function",
+    "helpers.foo: function"
+   ]
+  },
+  {
+   "file": "blocks.js",
+   "test": "blocks > decorators > should apply mustache decorators",
+   "needs": [
+    "helpers.helper: function",
+    "decorators.decorator: function"
+   ]
+  },
+  {
+   "file": "blocks.js",
+   "test": "blocks > decorators > should apply allow undefined return",
+   "needs": [
+    "helpers.helper: function",
+    "decorators.decorator: function"
+   ]
+  },
+  {
+   "file": "blocks.js",
+   "test": "blocks > decorators > should apply block decorators",
+   "needs": [
+    "helpers.helper: function",
+    "decorators.decorator: function"
+   ]
+  },
+  {
+   "file": "blocks.js",
+   "test": "blocks > decorators > should support nested decorators",
+   "needs": [
+    "helpers.helper: function",
+    "decorators.decorator: function",
+    "decorators.nested: function"
+   ]
+  },
+  {
+   "file": "blocks.js",
+   "test": "blocks > decorators > should apply multiple decorators",
+   "needs": [
+    "helpers.helper: function",
+    "decorators.decorator: function"
+   ]
+  },
+  {
+   "file": "blocks.js",
+   "test": "blocks > decorators > should access parent variables",
+   "needs": [
+    "helpers.helper: function",
+    "decorators.decorator: function"
+   ]
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #if > if with function argument",
+   "needs": [
+    "input.goodbye: function"
+   ]
+  },
+  {
+   "file": "builtins.js",
+   "test": "builtin helpers > #with > with with function argument",
+   "needs": [
+    "input.person: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > passing in data to a compiled function that expects data - works with helpers",
+   "needs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > parameter data can be looked up via @foo",
+   "needs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > hash values can be looked up via @foo",
+   "needs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > nested parameter data can be looked up via @foo.bar",
+   "needs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > nested parameter data does not fail with @world.bar",
+   "needs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > data can be functions",
+   "needs": [
+    "runtimeOptions.data.hello: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > data can be functions with params",
+   "needs": [
+    "runtimeOptions.data.hello: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > data is inherited downstream",
+   "needs": [
+    "helpers.let: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > passing in data to a compiled function that expects data - works with helpers in partials",
+   "needs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > passing in data to a compiled function that expects data - works with helpers and parameters",
+   "needs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > passing in data to a compiled function that expects data - works with block helpers",
+   "needs": [
+    "helpers.hello: function",
+    "helpers.world: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > passing in data to a compiled function that expects data - works with block helpers that use ..",
+   "needs": [
+    "helpers.hello: function",
+    "helpers.world: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > passing in data to a compiled function that expects data - data is passed to with block helpers where children use ..",
+   "needs": [
+    "helpers.hello: function",
+    "helpers.world: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > you can override inherited data when invoking a helper",
+   "needs": [
+    "helpers.hello: function",
+    "helpers.world: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > you can override inherited data when invoking a helper with depth",
+   "needs": [
+    "helpers.hello: function",
+    "helpers.world: function"
+   ]
+  },
+  {
+   "file": "data.js",
+   "test": "data > nesting > the root context can be looked up via @root",
+   "needs": [
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > helper with complex lookup$",
+   "needs": [
+    "helpers.link: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > helper for raw block gets raw content",
+   "needs": [
+    "helpers.raw: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > helper for raw block gets parameters",
+   "needs": [
+    "helpers.raw: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > raw block parsing (with identity helper-function) > helper for nested raw block gets raw content",
+   "needs": [
+    "helpers.identity: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > raw block parsing (with identity helper-function) > helper for nested raw block works with empty content",
+   "needs": [
+    "helpers.identity: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > raw block parsing (with identity helper-function) > helper for nested raw block closes after first matching close",
+   "needs": [
+    "helpers.identity: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > helper block with identical context",
+   "needs": [
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > helper block with complex lookup expression",
+   "needs": [
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > helper with complex lookup and nested template",
+   "needs": [
+    "helpers.link: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > helper with complex lookup and nested template in VM+Compiler",
+   "needs": [
+    "helpers.link: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > helper returning undefined value",
+   "needs": [
+    "helpers.nothere: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > block helper",
+   "needs": [
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > block helper staying in the same context",
+   "needs": [
+    "helpers.form: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > block helper should have context in this",
+   "needs": [
+    "helpers.link: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > block helper passing a new context",
+   "needs": [
+    "helpers.form: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > block helper passing a complex path context",
+   "needs": [
+    "helpers.form: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > nested block helpers",
+   "needs": [
+    "helpers.link: function",
+    "helpers.form: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > block helper inverted sections",
+   "needs": [
+    "helpers.list: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > pathed lambas with parameters",
+   "needs": [
+    "input.helper: function",
+    "input.hash: cyclic",
+    "helpers../helper: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > helpers hash > providing a helpers hash",
+   "needs": [
+    "helpers.world: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > helpers hash > in cases of conflict, helpers win",
+   "needs": [
+    "helpers.lookup: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > helpers hash > the helpers hash is available is nested contexts",
+   "needs": [
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > decimal number literals work",
+   "needs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > negative number literals work",
+   "needs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > String literal parameters > simple literals work",
+   "needs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > String literal parameters > escaping a String is possible",
+   "needs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > String literal parameters > it works with ' marks",
+   "needs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > negative number literals work",
+   "needs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > multiple parameters > simple multi-params work",
+   "needs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > multiple parameters > block multi-params work",
+   "needs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > hash > helpers can take an optional hash",
+   "needs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > hash > helpers can take an optional hash with booleans",
+   "needs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > hash > block helpers can take an optional hash",
+   "needs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > hash > block helpers can take an optional hash with single quoted stings",
+   "needs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > hash > block helpers can take an optional hash with booleans",
+   "needs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > helperMissing > if a context is not found, custom helperMissing is used",
+   "needs": [
+    "helpers.helperMissing: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > helperMissing > if a value is not found, custom helperMissing is used",
+   "needs": [
+    "helpers.helperMissing: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > knownHelpers > Known helper should render helper",
+   "needs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > knownHelpers > Unknown helper in knownHelpers only mode should be passed as undefined",
+   "needs": [
+    "helpers.typeof: function",
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > knownHelpers > Functions are bound to the context in knownHelpers only mode",
+   "needs": [
+    "input.foo: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > blockHelperMissing > lambdas are resolved by blockHelperMissing, not handlebars proper",
+   "needs": [
+    "input.truthy: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > blockHelperMissing > lambdas resolved by blockHelperMissing are bound to the context",
+   "needs": [
+    "input.truthy: function",
+    "input.truthiness: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > name field > should include in ambiguous mustache calls",
+   "needs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > name field > should include in helper mustache calls",
+   "needs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > name field > should include in ambiguous block calls",
+   "needs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > name field > should include in simple block calls",
+   "needs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > name field > should include in helper block calls",
+   "needs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > name field > should include in known helper calls",
+   "needs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > name field > should include full id",
+   "needs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > name field > should include full id if a hash is passed",
+   "needs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > name conflicts > helpers take precedence over same-named context properties",
+   "needs": [
+    "helpers.goodbye: function",
+    "helpers.cruel: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > name conflicts > helpers take precedence over same-named context properties$",
+   "needs": [
+    "helpers.goodbye: function",
+    "helpers.cruel: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > name conflicts > Scoped names take precedence over helpers",
+   "needs": [
+    "helpers.goodbye: function",
+    "helpers.cruel: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > name conflicts > Scoped names take precedence over block helpers",
+   "needs": [
+    "helpers.goodbye: function",
+    "helpers.cruel: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > block params > should take presedence over context values",
+   "needs": [
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > block params > should take presedence over helper values",
+   "needs": [
+    "helpers.value: function",
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > block params > should not take presedence over pathed values",
+   "needs": [
+    "helpers.value: function",
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > block params > should take presednece over parent block params",
+   "needs": [
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > block params > should allow block params on chained helpers",
+   "needs": [
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "file": "helpers.js",
+   "test": "helpers > the lookupProperty-option > should be passed to custom helpers",
+   "needs": [
+    "helpers.testHelper: function"
+   ]
+  },
+  {
+   "file": "partials.js",
+   "test": "partials > dynamic partials",
+   "needs": [
+    "helpers.partial: function"
+   ]
+  },
+  {
+   "file": "partials.js",
+   "test": "partials > failing dynamic partials",
+   "needs": [
+    "helpers.partial: function"
+   ]
+  },
+  {
+   "file": "partials.js",
+   "test": "partials > rendering function partial in vm mode",
+   "needs": [
+    "partials.dude: function"
+   ]
+  },
+  {
+   "file": "partials.js",
+   "test": "partials > throws on a function partial that returns no output",
+   "needs": [
+    "partials.dude: function"
+   ]
+  },
+  {
+   "file": "partials.js",
+   "test": "partials > inline partials > should override global partials",
+   "needs": [
+    "partials.myPartial: function"
+   ]
+  },
+  {
+   "file": "regressions.js",
+   "test": "Regressions > bug reported by @fat where lambdas weren't being properly resolved",
+   "needs": [
+    "input.thing: function",
+    "input.hasThings: function"
+   ]
+  },
+  {
+   "file": "regressions.js",
+   "test": "Regressions > GS-428: Nested if else rendering",
+   "needs": [
+    "helpers.blk: function",
+    "helpers.inverse: function"
+   ]
+  },
+  {
+   "file": "regressions.js",
+   "test": "Regressions > GH-837: undefined values for helpers",
+   "needs": [
+    "helpers.str: function"
+   ]
+  },
+  {
+   "file": "regressions.js",
+   "test": "Regressions > GH-1054: Should handle simple safe string responses",
+   "needs": [
+    "helpers.wrap: function"
+   ]
+  },
+  {
+   "file": "regressions.js",
+   "test": "Regressions > GH-1093: Undefined helper context",
+   "needs": [
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "file": "regressions.js",
+   "test": "Regressions > GH-1135 : Context handling within each iteration",
+   "needs": [
+    "helpers.myif: function"
+   ]
+  },
+  {
+   "file": "regressions.js",
+   "test": "Regressions > should allow hash with protected array names",
+   "needs": [
+    "helpers.helpa: function"
+   ]
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1495: Prevent Remote Code Execution via constructor > GH-1603: should not allow constructors to be accessed (lookup via toString)",
+   "needs": [
+    "helpers.list: function"
+   ]
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1495: Prevent Remote Code Execution via constructor > should not allow constructors to be accessed through prototype objects",
+   "needs": [
+    "input.fn: function"
+   ]
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1495: Prevent Remote Code Execution via constructor > should allow own \"constructor\" data that is not a function",
+   "needs": [
+    "input.constructor.prototype: cyclic"
+   ]
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GH-1558: Prevent explicit call of helperMissing-helpers > without the option \"allowExplicitCallOfHelperMissing\" > should throw an exception when calling  \"{{#blockHelperMissing .}}{{/blockHelperMissing}}\"",
+   "needs": [
+    "input.fn: function"
+   ]
+  },
+  {
+   "file": "security.js",
+   "test": "security issues > GHSA-442j-39wm-28r2: lookup must return checked value > should use the validated value from lookupProperty() in compat mode",
+   "needs": [
+    "input.unstable: accessor"
+   ]
+  },
+  {
+   "file": "strict.js",
+   "test": "strict > strict mode > should allow undefined hash when passed to helpers",
+   "needs": [
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "file": "string-params.js",
+   "test": "string params mode > arguments to helpers can be retrieved from options hash in string form",
+   "needs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "string-params.js",
+   "test": "string params mode > when using block form, arguments to helpers can be retrieved from options hash in string form",
+   "needs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "string-params.js",
+   "test": "string params mode > when inside a block in String mode, .. passes the appropriate context in the options hash",
+   "needs": [
+    "helpers.tomdale: function",
+    "helpers.with: function"
+   ]
+  },
+  {
+   "file": "string-params.js",
+   "test": "string params mode > information about the types is passed along",
+   "needs": [
+    "helpers.tomdale: function"
+   ]
+  },
+  {
+   "file": "string-params.js",
+   "test": "string params mode > hash parameters get type information",
+   "needs": [
+    "helpers.tomdale: function"
+   ]
+  },
+  {
+   "file": "string-params.js",
+   "test": "string params mode > hash parameters get context information",
+   "needs": [
+    "helpers.tomdale: function",
+    "helpers.with: function"
+   ]
+  },
+  {
+   "file": "string-params.js",
+   "test": "string params mode > when inside a block in String mode, .. passes the appropriate context in the options hash to a block helper",
+   "needs": [
+    "helpers.tomdale: function",
+    "helpers.with: function"
+   ]
+  },
+  {
+   "file": "string-params.js",
+   "test": "string params mode > with nested block ambiguous",
+   "needs": [
+    "helpers.with: function",
+    "helpers.view: function"
+   ]
+  },
+  {
+   "file": "string-params.js",
+   "test": "string params mode > should handle DATA",
+   "needs": [
+    "helpers.foo: function"
+   ]
+  },
+  {
+   "file": "subexpressions.js",
+   "test": "subexpressions > arg-less helper",
+   "needs": [
+    "helpers.foo: function",
+    "helpers.bar: function"
+   ]
+  },
+  {
+   "file": "subexpressions.js",
+   "test": "subexpressions > helper w args",
+   "needs": [
+    "helpers.blog: function",
+    "helpers.equal: function"
+   ]
+  },
+  {
+   "file": "subexpressions.js",
+   "test": "subexpressions > mixed paths and helpers",
+   "needs": [
+    "helpers.blog: function",
+    "helpers.equal: function"
+   ]
+  },
+  {
+   "file": "subexpressions.js",
+   "test": "subexpressions > supports much nesting",
+   "needs": [
+    "helpers.blog: function",
+    "helpers.equal: function"
+   ]
+  },
+  {
+   "file": "subexpressions.js",
+   "test": "subexpressions > GH-800 : Complex subexpressions",
+   "needs": [
+    "helpers.dash: function",
+    "helpers.concat: function"
+   ]
+  },
+  {
+   "file": "subexpressions.js",
+   "test": "subexpressions > provides each nested helper invocation its own options hash",
+   "needs": [
+    "helpers.equal: function"
+   ]
+  },
+  {
+   "file": "subexpressions.js",
+   "test": "subexpressions > with hashes",
+   "needs": [
+    "helpers.blog: function",
+    "helpers.equal: function"
+   ]
+  },
+  {
+   "file": "subexpressions.js",
+   "test": "subexpressions > as hashes",
+   "needs": [
+    "helpers.blog: function",
+    "helpers.equal: function"
+   ]
+  },
+  {
+   "file": "subexpressions.js",
+   "test": "subexpressions > multiple subexpressions in a hash",
+   "needs": [
+    "helpers.input: function",
+    "helpers.t: function"
+   ]
+  },
+  {
+   "file": "subexpressions.js",
+   "test": "subexpressions > multiple subexpressions in a hash with context",
+   "needs": [
+    "helpers.input: function",
+    "helpers.t: function"
+   ]
+  },
+  {
+   "file": "subexpressions.js",
+   "test": "subexpressions > in string params mode,",
+   "needs": [
+    "helpers.snog: function",
+    "helpers.blorg: function"
+   ]
+  },
+  {
+   "file": "subexpressions.js",
+   "test": "subexpressions > as hashes in string params mode",
+   "needs": [
+    "helpers.blog: function",
+    "helpers.bork: function"
+   ]
+  },
+  {
+   "file": "subexpressions.js",
+   "test": "subexpressions > subexpression functions on the context",
+   "needs": [
+    "input.bar: function",
+    "helpers.foo: function"
+   ]
+  },
+  {
+   "file": "subexpressions.js",
+   "test": "subexpressions > subexpressions can't just be property lookups",
+   "needs": [
+    "helpers.foo: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > should not include anything without the flag",
+   "needs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > should include argument ids",
+   "needs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > should include hash ids",
+   "needs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > should note ../ and ./ references",
+   "needs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > should note @data references",
+   "needs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > should return null for constants",
+   "needs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > should return true for subexpressions",
+   "needs": [
+    "helpers.sub: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > should use block param paths",
+   "needs": [
+    "helpers.doIt: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > builtin helpers > #each > should track contextPath for arrays",
+   "needs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > builtin helpers > #each > should track contextPath for keys",
+   "needs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > builtin helpers > #each > should handle nesting",
+   "needs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > builtin helpers > #each > should handle block params",
+   "needs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > builtin helpers > #with > should track contextPath",
+   "needs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > builtin helpers > #with > should handle nesting",
+   "needs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > builtin helpers > #blockHelperMissing > should track contextPath for arrays",
+   "needs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > builtin helpers > #blockHelperMissing > should track contextPath for keys",
+   "needs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "file": "track-ids.js",
+   "test": "track ids > builtin helpers > #blockHelperMissing > should handle nesting",
+   "needs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  }
+ ]
+}

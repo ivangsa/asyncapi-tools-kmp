@@ -1,0 +1,460 @@
+{
+ "source": "handlebars.js spec/strict.js",
+ "cases": [
+  {
+   "id": "strict.js > strict > strict mode > should error on missing property lookup #1",
+   "test": "strict > strict mode > should error on missing property lookup",
+   "template": "{{hello}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Handlebars.Exception",
+     "message": {
+      "$regex": "\"hello\" not defined in",
+      "flags": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "strict.js > strict > strict mode > should error on missing child #1",
+   "test": "strict > strict mode > should error on missing child",
+   "template": "{{hello.bar}}",
+   "input": {
+    "hello": {
+     "bar": "foo"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo"
+   }
+  },
+  {
+   "id": "strict.js > strict > strict mode > should error on missing child #2",
+   "test": "strict > strict mode > should error on missing child",
+   "template": "{{hello.bar}}",
+   "input": {
+    "hello": {}
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Handlebars.Exception",
+     "message": {
+      "$regex": "\"bar\" not defined in",
+      "flags": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "strict.js > strict > strict mode > should handle explicit undefined #1",
+   "test": "strict > strict mode > should handle explicit undefined",
+   "template": "{{hello.bar}}",
+   "input": {
+    "hello": {
+     "bar": {
+      "$js": "undefined"
+     }
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "strict.js > strict > strict mode > should error on missing property lookup in known helpers mode #1",
+   "test": "strict > strict mode > should error on missing property lookup in known helpers mode",
+   "template": "{{hello}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true,
+    "knownHelpersOnly": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Handlebars.Exception",
+     "message": {
+      "$regex": "\"hello\" not defined in",
+      "flags": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "strict.js > strict > strict mode > should error on missing context #1",
+   "test": "strict > strict mode > should error on missing context",
+   "template": "{{hello}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "strict.js > strict > strict mode > should error on missing data lookup #1",
+   "test": "strict > strict mode > should error on missing data lookup",
+   "template": "{{@hello}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "strict.js > strict > strict mode > should error on missing data lookup #2",
+   "test": "strict > strict mode > should error on missing data lookup",
+   "template": "{{@hello}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {
+    "data": {
+     "hello": "foo"
+    }
+   },
+   "expect": {
+    "output": "foo"
+   }
+  },
+  {
+   "id": "strict.js > strict > strict mode > should not run helperMissing for helper calls #1",
+   "test": "strict > strict mode > should not run helperMissing for helper calls",
+   "template": "{{hello foo}}",
+   "input": {
+    "foo": true
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Handlebars.Exception",
+     "message": {
+      "$regex": "\"hello\" not defined in",
+      "flags": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "strict.js > strict > strict mode > should not run helperMissing for helper calls #2",
+   "test": "strict > strict mode > should not run helperMissing for helper calls",
+   "template": "{{#hello foo}}{{/hello}}",
+   "input": {
+    "foo": true
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Handlebars.Exception",
+     "message": {
+      "$regex": "\"hello\" not defined in",
+      "flags": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "strict.js > strict > strict mode > should throw on ambiguous blocks #1",
+   "test": "strict > strict mode > should throw on ambiguous blocks",
+   "template": "{{#hello}}{{/hello}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Handlebars.Exception",
+     "message": {
+      "$regex": "\"hello\" not defined in",
+      "flags": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "strict.js > strict > strict mode > should throw on ambiguous blocks #2",
+   "test": "strict > strict mode > should throw on ambiguous blocks",
+   "template": "{{^hello}}{{/hello}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Handlebars.Exception",
+     "message": {
+      "$regex": "\"hello\" not defined in",
+      "flags": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "strict.js > strict > strict mode > should throw on ambiguous blocks #3",
+   "test": "strict > strict mode > should throw on ambiguous blocks",
+   "template": "{{#hello.bar}}{{/hello.bar}}",
+   "input": {
+    "hello": {}
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Handlebars.Exception",
+     "message": {
+      "$regex": "\"bar\" not defined in",
+      "flags": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "strict.js > strict > strict mode > should allow undefined parameters when passed to helpers #1",
+   "test": "strict > strict mode > should allow undefined parameters when passed to helpers",
+   "template": "{{#unless foo}}success{{/unless}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "strict.js > strict > strict mode > should allow undefined hash when passed to helpers #1",
+   "test": "strict > strict mode > should allow undefined hash when passed to helpers",
+   "template": "{{helper value=@foo}}",
+   "input": {},
+   "helpers": {
+    "helper": {
+     "$fn": "helper",
+     "src": "function(options) {\r\n            equals('value' in options.hash, true);\r\n            equals(options.hash.value, undefined);\r\n            return 'success';\r\n          }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   },
+   "needsJs": [
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "id": "strict.js > strict > strict mode > should show error location on missing property lookup #1",
+   "test": "strict > strict mode > should show error location on missing property lookup",
+   "template": "\n\n\n   {{hello}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Handlebars.Exception",
+     "message": "\"hello\" not defined in [object Object] - 4:5"
+    }
+   }
+  },
+  {
+   "id": "strict.js > strict > assume objects > should ignore missing property #1",
+   "test": "strict > assume objects > should ignore missing property",
+   "template": "{{hello}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "assumeObjects": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "strict.js > strict > assume objects > should ignore missing child #1",
+   "test": "strict > assume objects > should ignore missing child",
+   "template": "{{hello.bar}}",
+   "input": {
+    "hello": {}
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "assumeObjects": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "strict.js > strict > assume objects > should error on missing object #1",
+   "test": "strict > assume objects > should error on missing object",
+   "template": "{{hello.bar}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "assumeObjects": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "strict.js > strict > assume objects > should error on missing context #1",
+   "test": "strict > assume objects > should error on missing context",
+   "template": "{{hello}}",
+   "input": {
+    "$js": "undefined"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "assumeObjects": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "strict.js > strict > assume objects > should error on missing data lookup #1",
+   "test": "strict > assume objects > should error on missing data lookup",
+   "template": "{{@hello.bar}}",
+   "input": {
+    "$js": "undefined"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "assumeObjects": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "strict.js > strict > assume objects > should execute blockHelperMissing #1",
+   "test": "strict > assume objects > should execute blockHelperMissing",
+   "template": "{{^hello}}foo{{/hello}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "assumeObjects": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo"
+   }
+  }
+ ]
+}

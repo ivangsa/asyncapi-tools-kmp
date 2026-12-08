@@ -1,0 +1,579 @@
+{
+ "source": "handlebars.js spec/track-ids.js",
+ "cases": [
+  {
+   "id": "track-ids.js > track ids > should not include anything without the flag #1",
+   "test": "track ids > should not include anything without the flag",
+   "template": "{{wycats is.a slave.driver}}",
+   "input": {},
+   "helpers": {
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(passiveVoice, noun, options) {\r\n          equal(options.ids, undefined);\r\n          equal(options.hashIds, undefined);\r\n\r\n          return 'success';\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   },
+   "needsJs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > should include argument ids #1",
+   "test": "track ids > should include argument ids",
+   "template": "{{wycats is.a slave.driver}}",
+   "input": {
+    "is": {
+     "a": "foo"
+    },
+    "slave": {
+     "driver": "bar"
+    }
+   },
+   "helpers": {
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(passiveVoice, noun, options) {\r\n          equal(options.ids[0], 'is.a');\r\n          equal(options.ids[1], 'slave.driver');\r\n\r\n          return (\r\n            'HELP ME MY BOSS ' +\r\n            options.ids[0] +\r\n            ':' +\r\n            passiveVoice +\r\n            ' ' +\r\n            options.ids[1] +\r\n            ':' +\r\n            noun\r\n          );\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "HELP ME MY BOSS is.a:foo slave.driver:bar"
+   },
+   "needsJs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > should include hash ids #1",
+   "test": "track ids > should include hash ids",
+   "template": "{{wycats bat=is.a baz=slave.driver}}",
+   "input": {
+    "is": {
+     "a": "foo"
+    },
+    "slave": {
+     "driver": "bar"
+    }
+   },
+   "helpers": {
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(options) {\r\n          equal(options.hashIds.bat, 'is.a');\r\n          equal(options.hashIds.baz, 'slave.driver');\r\n\r\n          return (\r\n            'HELP ME MY BOSS ' +\r\n            options.hashIds.bat +\r\n            ':' +\r\n            options.hash.bat +\r\n            ' ' +\r\n            options.hashIds.baz +\r\n            ':' +\r\n            options.hash.baz\r\n          );\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "HELP ME MY BOSS is.a:foo slave.driver:bar"
+   },
+   "needsJs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > should note ../ and ./ references #1",
+   "test": "track ids > should note ../ and ./ references",
+   "template": "{{wycats ./is.a ../slave.driver this.is.a this}}",
+   "input": {
+    "is": {
+     "a": "foo"
+    },
+    "slave": {
+     "driver": "bar"
+    }
+   },
+   "helpers": {
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(passiveVoice, noun, thiz, thiz2, options) {\r\n          equal(options.ids[0], 'is.a');\r\n          equal(options.ids[1], '../slave.driver');\r\n          equal(options.ids[2], 'is.a');\r\n          equal(options.ids[3], '');\r\n\r\n          return (\r\n            'HELP ME MY BOSS ' +\r\n            options.ids[0] +\r\n            ':' +\r\n            passiveVoice +\r\n            ' ' +\r\n            options.ids[1] +\r\n            ':' +\r\n            noun\r\n          );\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "HELP ME MY BOSS is.a:foo ../slave.driver:undefined"
+   },
+   "needsJs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > should note @data references #1",
+   "test": "track ids > should note @data references",
+   "template": "{{wycats @is.a @slave.driver}}",
+   "input": {},
+   "helpers": {
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(passiveVoice, noun, options) {\r\n          equal(options.ids[0], '@is.a');\r\n          equal(options.ids[1], '@slave.driver');\r\n\r\n          return (\r\n            'HELP ME MY BOSS ' +\r\n            options.ids[0] +\r\n            ':' +\r\n            passiveVoice +\r\n            ' ' +\r\n            options.ids[1] +\r\n            ':' +\r\n            noun\r\n          );\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {
+    "data": {
+     "is": {
+      "a": "foo"
+     },
+     "slave": {
+      "driver": "bar"
+     }
+    }
+   },
+   "expect": {
+    "output": "HELP ME MY BOSS @is.a:foo @slave.driver:bar"
+   },
+   "needsJs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > should return null for constants #1",
+   "test": "track ids > should return null for constants",
+   "template": "{{wycats 1 \"foo\" key=false}}",
+   "input": {
+    "is": {
+     "a": "foo"
+    },
+    "slave": {
+     "driver": "bar"
+    }
+   },
+   "helpers": {
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(passiveVoice, noun, options) {\r\n          equal(options.ids[0], null);\r\n          equal(options.ids[1], null);\r\n          equal(options.hashIds.key, null);\r\n\r\n          return (\r\n            'HELP ME MY BOSS ' +\r\n            passiveVoice +\r\n            ' ' +\r\n            noun +\r\n            ' ' +\r\n            options.hash.key\r\n          );\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "HELP ME MY BOSS 1 foo false"
+   },
+   "needsJs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > should return true for subexpressions #1",
+   "test": "track ids > should return true for subexpressions",
+   "template": "{{wycats (sub)}}",
+   "input": {
+    "is": {
+     "a": "foo"
+    },
+    "slave": {
+     "driver": "bar"
+    }
+   },
+   "helpers": {
+    "sub": {
+     "$fn": "sub",
+     "src": "function() {\r\n          return 1;\r\n        }"
+    },
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(passiveVoice, options) {\r\n          equal(options.ids[0], true);\r\n\r\n          return 'HELP ME MY BOSS ' + passiveVoice;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "HELP ME MY BOSS 1"
+   },
+   "needsJs": [
+    "helpers.sub: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > should use block param paths #1",
+   "test": "track ids > should use block param paths",
+   "template": "{{#doIt as |is|}}{{wycats is.a slave.driver is}}{{/doIt}}",
+   "input": {
+    "is": {
+     "a": "foo"
+    },
+    "slave": {
+     "driver": "bar"
+    }
+   },
+   "helpers": {
+    "doIt": {
+     "$fn": "doIt",
+     "src": "function(options) {\r\n          var blockParams = [this.is];\r\n          blockParams.path = ['zomg'];\r\n          return options.fn(this, { blockParams: blockParams });\r\n        }"
+    },
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(passiveVoice, noun, blah, options) {\r\n          equal(options.ids[0], 'zomg.a');\r\n          equal(options.ids[1], 'slave.driver');\r\n          equal(options.ids[2], 'zomg');\r\n\r\n          return (\r\n            'HELP ME MY BOSS ' +\r\n            options.ids[0] +\r\n            ':' +\r\n            passiveVoice +\r\n            ' ' +\r\n            options.ids[1] +\r\n            ':' +\r\n            noun\r\n          );\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "HELP ME MY BOSS zomg.a:foo slave.driver:bar"
+   },
+   "needsJs": [
+    "helpers.doIt: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > builtin helpers > #each > should track contextPath for arrays #1",
+   "test": "track ids > builtin helpers > #each > should track contextPath for arrays",
+   "template": "{{#each array}}{{wycats name}}{{/each}}",
+   "input": {
+    "array": [
+     {
+      "name": "foo"
+     },
+     {
+      "name": "bar"
+     }
+    ]
+   },
+   "helpers": {
+    "blockParams": {
+     "$fn": "blockParams",
+     "src": "function(name, options) {\r\n        return name + ':' + options.ids[0] + '\\n';\r\n      }"
+    },
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(name, options) {\r\n        return name + ':' + options.data.contextPath + '\\n';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo:array.0\nbar:array.1\n"
+   },
+   "needsJs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > builtin helpers > #each > should track contextPath for keys #1",
+   "test": "track ids > builtin helpers > #each > should track contextPath for keys",
+   "template": "{{#each object}}{{wycats name}}{{/each}}",
+   "input": {
+    "object": {
+     "foo": {
+      "name": "foo"
+     },
+     "bar": {
+      "name": "bar"
+     }
+    }
+   },
+   "helpers": {
+    "blockParams": {
+     "$fn": "blockParams",
+     "src": "function(name, options) {\r\n        return name + ':' + options.ids[0] + '\\n';\r\n      }"
+    },
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(name, options) {\r\n        return name + ':' + options.data.contextPath + '\\n';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo:object.foo\nbar:object.bar\n"
+   },
+   "needsJs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > builtin helpers > #each > should handle nesting #1",
+   "test": "track ids > builtin helpers > #each > should handle nesting",
+   "template": "{{#each .}}{{#each .}}{{wycats name}}{{/each}}{{/each}}",
+   "input": {
+    "array": [
+     {
+      "name": "foo"
+     },
+     {
+      "name": "bar"
+     }
+    ]
+   },
+   "helpers": {
+    "blockParams": {
+     "$fn": "blockParams",
+     "src": "function(name, options) {\r\n        return name + ':' + options.ids[0] + '\\n';\r\n      }"
+    },
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(name, options) {\r\n        return name + ':' + options.data.contextPath + '\\n';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo:.array..0\nbar:.array..1\n"
+   },
+   "needsJs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > builtin helpers > #each > should handle block params #1",
+   "test": "track ids > builtin helpers > #each > should handle block params",
+   "template": "{{#each array as |value|}}{{blockParams value.name}}{{/each}}",
+   "input": {
+    "array": [
+     {
+      "name": "foo"
+     },
+     {
+      "name": "bar"
+     }
+    ]
+   },
+   "helpers": {
+    "blockParams": {
+     "$fn": "blockParams",
+     "src": "function(name, options) {\r\n        return name + ':' + options.ids[0] + '\\n';\r\n      }"
+    },
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(name, options) {\r\n        return name + ':' + options.data.contextPath + '\\n';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo:array.0.name\nbar:array.1.name\n"
+   },
+   "needsJs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > builtin helpers > #with > should track contextPath #1",
+   "test": "track ids > builtin helpers > #with > should track contextPath",
+   "template": "{{#with field}}{{wycats name}}{{/with}}",
+   "input": {
+    "field": {
+     "name": "foo"
+    }
+   },
+   "helpers": {
+    "blockParams": {
+     "$fn": "blockParams",
+     "src": "function(name, options) {\r\n        return name + ':' + options.ids[0] + '\\n';\r\n      }"
+    },
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(name, options) {\r\n        return name + ':' + options.data.contextPath + '\\n';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo:field\n"
+   },
+   "needsJs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > builtin helpers > #with > should handle nesting #1",
+   "test": "track ids > builtin helpers > #with > should handle nesting",
+   "template": "{{#with bat}}{{#with field}}{{wycats name}}{{/with}}{{/with}}",
+   "input": {
+    "bat": {
+     "field": {
+      "name": "foo"
+     }
+    }
+   },
+   "helpers": {
+    "blockParams": {
+     "$fn": "blockParams",
+     "src": "function(name, options) {\r\n        return name + ':' + options.ids[0] + '\\n';\r\n      }"
+    },
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(name, options) {\r\n        return name + ':' + options.data.contextPath + '\\n';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo:bat.field\n"
+   },
+   "needsJs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > builtin helpers > #blockHelperMissing > should track contextPath for arrays #1",
+   "test": "track ids > builtin helpers > #blockHelperMissing > should track contextPath for arrays",
+   "template": "{{#field}}{{wycats name}}{{/field}}",
+   "input": {
+    "field": [
+     {
+      "name": "foo"
+     }
+    ]
+   },
+   "helpers": {
+    "blockParams": {
+     "$fn": "blockParams",
+     "src": "function(name, options) {\r\n        return name + ':' + options.ids[0] + '\\n';\r\n      }"
+    },
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(name, options) {\r\n        return name + ':' + options.data.contextPath + '\\n';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo:field.0\n"
+   },
+   "needsJs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > builtin helpers > #blockHelperMissing > should track contextPath for keys #1",
+   "test": "track ids > builtin helpers > #blockHelperMissing > should track contextPath for keys",
+   "template": "{{#field}}{{wycats name}}{{/field}}",
+   "input": {
+    "field": {
+     "name": "foo"
+    }
+   },
+   "helpers": {
+    "blockParams": {
+     "$fn": "blockParams",
+     "src": "function(name, options) {\r\n        return name + ':' + options.ids[0] + '\\n';\r\n      }"
+    },
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(name, options) {\r\n        return name + ':' + options.data.contextPath + '\\n';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo:field\n"
+   },
+   "needsJs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "track-ids.js > track ids > builtin helpers > #blockHelperMissing > should handle nesting #1",
+   "test": "track ids > builtin helpers > #blockHelperMissing > should handle nesting",
+   "template": "{{#bat}}{{#field}}{{wycats name}}{{/field}}{{/bat}}",
+   "input": {
+    "bat": {
+     "field": {
+      "name": "foo"
+     }
+    }
+   },
+   "helpers": {
+    "blockParams": {
+     "$fn": "blockParams",
+     "src": "function(name, options) {\r\n        return name + ':' + options.ids[0] + '\\n';\r\n      }"
+    },
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(name, options) {\r\n        return name + ':' + options.data.contextPath + '\\n';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "trackIds": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo:bat.field\n"
+   },
+   "needsJs": [
+    "helpers.blockParams: function",
+    "helpers.wycats: function"
+   ]
+  }
+ ]
+}

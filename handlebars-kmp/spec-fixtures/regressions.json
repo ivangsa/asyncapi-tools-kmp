@@ -1,0 +1,725 @@
+{
+ "source": "handlebars.js spec/regressions.js",
+ "cases": [
+  {
+   "id": "regressions.js > Regressions > GH-94: Cannot read property of undefined #1",
+   "test": "Regressions > GH-94: Cannot read property of undefined",
+   "template": "{{#books}}{{title}}{{author.name}}{{/books}}",
+   "input": {
+    "books": [
+     {
+      "title": "The origin of species",
+      "author": {
+       "name": "Charles Darwin"
+      }
+     },
+     {
+      "title": "Lazarillo de Tormes"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "The origin of speciesCharles DarwinLazarillo de Tormes"
+   },
+   "message": "Renders without an undefined property error"
+  },
+  {
+   "id": "regressions.js > Regressions > GH-150: Inverted sections print when they shouldn't #1",
+   "test": "Regressions > GH-150: Inverted sections print when they shouldn't",
+   "template": "{{^set}}not set{{/set}} :: {{#set}}set{{/set}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "not set :: "
+   },
+   "message": "inverted sections run when property isn't present in context"
+  },
+  {
+   "id": "regressions.js > Regressions > GH-150: Inverted sections print when they shouldn't #2",
+   "test": "Regressions > GH-150: Inverted sections print when they shouldn't",
+   "template": "{{^set}}not set{{/set}} :: {{#set}}set{{/set}}",
+   "input": {
+    "set": {
+     "$js": "undefined"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "not set :: "
+   },
+   "message": "inverted sections run when property is undefined"
+  },
+  {
+   "id": "regressions.js > Regressions > GH-150: Inverted sections print when they shouldn't #3",
+   "test": "Regressions > GH-150: Inverted sections print when they shouldn't",
+   "template": "{{^set}}not set{{/set}} :: {{#set}}set{{/set}}",
+   "input": {
+    "set": false
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "not set :: "
+   },
+   "message": "inverted sections run when property is false"
+  },
+  {
+   "id": "regressions.js > Regressions > GH-150: Inverted sections print when they shouldn't #4",
+   "test": "Regressions > GH-150: Inverted sections print when they shouldn't",
+   "template": "{{^set}}not set{{/set}} :: {{#set}}set{{/set}}",
+   "input": {
+    "set": true
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": " :: set"
+   },
+   "message": "inverted sections don't run when property is true"
+  },
+  {
+   "id": "regressions.js > Regressions > GH-158: Using array index twice, breaks the template #1",
+   "test": "Regressions > GH-158: Using array index twice, breaks the template",
+   "template": "{{arr.[0]}}, {{arr.[1]}}",
+   "input": {
+    "arr": [
+     1,
+     2
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "1, 2"
+   },
+   "message": "it works as expected"
+  },
+  {
+   "id": "regressions.js > Regressions > bug reported by @fat where lambdas weren't being properly resolved #1",
+   "test": "Regressions > bug reported by @fat where lambdas weren't being properly resolved",
+   "template": "<strong>This is a slightly more complicated {{thing}}.</strong>.\n{{! Just ignore this business. }}\nCheck this out:\n{{#hasThings}}\n<ul>\n{{#things}}\n<li class={{className}}>{{word}}</li>\n{{/things}}</ul>.\n{{/hasThings}}\n{{^hasThings}}\n\n<small>Nothing to check out...</small>\n{{/hasThings}}",
+   "input": {
+    "thing": {
+     "$fn": "thing",
+     "src": "function() {\r\n        return 'blah';\r\n      }"
+    },
+    "things": [
+     {
+      "className": "one",
+      "word": "@fat"
+     },
+     {
+      "className": "two",
+      "word": "@dhg"
+     },
+     {
+      "className": "three",
+      "word": "@sayrer"
+     }
+    ],
+    "hasThings": {
+     "$fn": "hasThings",
+     "src": "function() {\r\n        return true;\r\n      }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<strong>This is a slightly more complicated blah.</strong>.\nCheck this out:\n<ul>\n<li class=one>@fat</li>\n<li class=two>@dhg</li>\n<li class=three>@sayrer</li>\n</ul>.\n"
+   },
+   "needsJs": [
+    "input.thing: function",
+    "input.hasThings: function"
+   ]
+  },
+  {
+   "id": "regressions.js > Regressions > GH-408: Multiple loops fail #1",
+   "test": "Regressions > GH-408: Multiple loops fail",
+   "template": "{{#.}}{{name}}{{/.}}{{#.}}{{name}}{{/.}}{{#.}}{{name}}{{/.}}",
+   "input": [
+    {
+     "name": "John Doe",
+     "location": {
+      "city": "Chicago"
+     }
+    },
+    {
+     "name": "Jane Doe",
+     "location": {
+      "city": "New York"
+     }
+    }
+   ],
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "John DoeJane DoeJohn DoeJane DoeJohn DoeJane Doe"
+   },
+   "message": "It should output multiple times"
+  },
+  {
+   "id": "regressions.js > Regressions > GS-428: Nested if else rendering #1",
+   "test": "Regressions > GS-428: Nested if else rendering",
+   "template": "{{#inverse}} {{#blk}} Unexpected {{/blk}} {{else}}  {{#blk}} Expected {{/blk}} {{/inverse}}",
+   "input": {},
+   "helpers": {
+    "blk": {
+     "$fn": "blk",
+     "src": "function(block) {\r\n        return block.fn('');\r\n      }"
+    },
+    "inverse": {
+     "$fn": "inverse",
+     "src": "function(block) {\r\n        return block.inverse('');\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "   Expected  "
+   },
+   "needsJs": [
+    "helpers.blk: function",
+    "helpers.inverse: function"
+   ]
+  },
+  {
+   "id": "regressions.js > Regressions > GS-428: Nested if else rendering #2",
+   "test": "Regressions > GS-428: Nested if else rendering",
+   "template": "{{#inverse}} {{#blk}} Unexpected {{/blk}} {{else}} {{#blk}} Expected {{/blk}} {{/inverse}}",
+   "input": {},
+   "helpers": {
+    "blk": {
+     "$fn": "blk",
+     "src": "function(block) {\r\n        return block.fn('');\r\n      }"
+    },
+    "inverse": {
+     "$fn": "inverse",
+     "src": "function(block) {\r\n        return block.inverse('');\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "  Expected  "
+   },
+   "needsJs": [
+    "helpers.blk: function",
+    "helpers.inverse: function"
+   ]
+  },
+  {
+   "id": "regressions.js > Regressions > GH-458: Scoped this identifier #1",
+   "test": "Regressions > GH-458: Scoped this identifier",
+   "template": "{{./foo}}",
+   "input": {
+    "foo": "bar"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   }
+  },
+  {
+   "id": "regressions.js > Regressions > GH-375: Unicode line terminators #1",
+   "test": "Regressions > GH-375: Unicode line terminators",
+   "template": " ",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": " "
+   }
+  },
+  {
+   "id": "regressions.js > Regressions > GH-534: Object prototype aliases #1",
+   "test": "Regressions > GH-534: Object prototype aliases",
+   "template": "{{foo}}",
+   "input": {
+    "foo": "bar"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   }
+  },
+  {
+   "id": "regressions.js > Regressions > GH-437: Matching escaping #1",
+   "test": "Regressions > GH-437: Matching escaping",
+   "template": "{{{a}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": {
+      "$regex": "Parse error on",
+      "flags": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "regressions.js > Regressions > GH-437: Matching escaping #2",
+   "test": "Regressions > GH-437: Matching escaping",
+   "template": "{{a}}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": {
+      "$regex": "Parse error on",
+      "flags": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "regressions.js > Regressions > GH-676: Using array in escaping mustache fails #1",
+   "test": "Regressions > GH-676: Using array in escaping mustache fails",
+   "template": "{{arr}}",
+   "input": {
+    "arr": [
+     1,
+     2
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "1,2"
+   },
+   "message": "it works as expected"
+  },
+  {
+   "id": "regressions.js > Regressions > Mustache man page #1",
+   "test": "Regressions > Mustache man page",
+   "template": "Hello {{name}}. You have just won ${{value}}!{{#in_ca}} Well, ${{taxed_value}}, after taxes.{{/in_ca}}",
+   "input": {
+    "name": "Chris",
+    "value": 10000,
+    "taxed_value": 6000,
+    "in_ca": true
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Hello Chris. You have just won $10000! Well, $6000, after taxes."
+   },
+   "message": "the hello world mustache example works"
+  },
+  {
+   "id": "regressions.js > Regressions > GH-731: zero context rendering #1",
+   "test": "Regressions > GH-731: zero context rendering",
+   "template": "{{#foo}} This is {{bar}} ~ {{/foo}}",
+   "input": {
+    "foo": 0,
+    "bar": "OK"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": " This is  ~ "
+   }
+  },
+  {
+   "id": "regressions.js > Regressions > GH-820: zero pathed rendering #1",
+   "test": "Regressions > GH-820: zero pathed rendering",
+   "template": "{{foo.bar}}",
+   "input": {
+    "foo": 0
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "regressions.js > Regressions > GH-837: undefined values for helpers #1",
+   "test": "Regressions > GH-837: undefined values for helpers",
+   "template": "{{str bar.baz}}",
+   "input": {},
+   "helpers": {
+    "str": {
+     "$fn": "str",
+     "src": "function(value) {\r\n          return value + '';\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "undefined"
+   },
+   "needsJs": [
+    "helpers.str: function"
+   ]
+  },
+  {
+   "id": "regressions.js > Regressions > GH-926: Depths and de-dupe #1",
+   "test": "Regressions > GH-926: Depths and de-dupe",
+   "template": "{{#if dater}}{{#each data}}{{../name}}{{/each}}{{else}}{{#each notData}}{{../name}}{{/each}}{{/if}}",
+   "input": {
+    "name": "foo",
+    "data": [
+     1
+    ],
+    "notData": [
+     1
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo"
+   }
+  },
+  {
+   "id": "regressions.js > Regressions > GH-1021: Each empty string key #1",
+   "test": "Regressions > GH-1021: Each empty string key",
+   "template": "{{#each data}}Key: {{@key}}\n{{/each}}",
+   "input": {
+    "data": {
+     "": "foo",
+     "name": "Chris",
+     "value": 10000
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Key: \nKey: name\nKey: value\n"
+   }
+  },
+  {
+   "id": "regressions.js > Regressions > GH-1054: Should handle simple safe string responses #1",
+   "test": "Regressions > GH-1054: Should handle simple safe string responses",
+   "template": "{{#wrap}}{{>partial}}{{/wrap}}",
+   "input": {},
+   "helpers": {
+    "wrap": {
+     "$fn": "wrap",
+     "src": "function(options) {\r\n          return new Handlebars.SafeString(options.fn());\r\n        }"
+    }
+   },
+   "partials": {
+    "partial": "{{#wrap}}<partial>{{/wrap}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<partial>"
+   },
+   "needsJs": [
+    "helpers.wrap: function"
+   ]
+  },
+  {
+   "id": "regressions.js > Regressions > GH-1065: Sparse arrays #1",
+   "test": "Regressions > GH-1065: Sparse arrays",
+   "template": "{{#each array}}{{@index}}{{.}}{{/each}}",
+   "input": {
+    "array": [
+     null,
+     "foo",
+     null,
+     "bar"
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "1foo3bar"
+   }
+  },
+  {
+   "id": "regressions.js > Regressions > GH-1093: Undefined helper context #1",
+   "test": "Regressions > GH-1093: Undefined helper context",
+   "template": "{{#each obj}}{{{helper}}}{{.}}{{/each}}",
+   "input": {
+    "obj": {
+     "foo": {
+      "$js": "undefined"
+     },
+     "bar": "bat"
+    }
+   },
+   "helpers": {
+    "helper": {
+     "$fn": "helper",
+     "src": "function() {\r\n          // It's valid to execute a block against an undefined context, but\r\n          // helpers can not do so, so we expect to have an empty object here;\r\n          for (var name in this) {\r\n            if (Object.prototype.hasOwnProperty.call(this, name)) {\r\n              return 'found';\r\n            }\r\n          }\r\n          // And to make IE happy, check for the known string as length is not enumerated.\r\n          return this === 'bat' ? 'found' : 'not';\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "notfoundbat"
+   },
+   "needsJs": [
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "id": "regressions.js > Regressions > should support multiple levels of inline partials #1",
+   "test": "Regressions > should support multiple levels of inline partials",
+   "template": "{{#> layout}}{{#*inline \"subcontent\"}}subcontent{{/inline}}{{/layout}}",
+   "input": {},
+   "helpers": {},
+   "partials": {
+    "doctype": "doctype{{> content}}",
+    "layout": "{{#> doctype}}{{#*inline \"content\"}}layout{{> subcontent}}{{/inline}}{{/doctype}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "doctypelayoutsubcontent"
+   }
+  },
+  {
+   "id": "regressions.js > Regressions > GH-1089: should support failover content in multiple levels of inline partials #1",
+   "test": "Regressions > GH-1089: should support failover content in multiple levels of inline partials",
+   "template": "{{#> layout}}{{/layout}}",
+   "input": {},
+   "helpers": {},
+   "partials": {
+    "doctype": "doctype{{> content}}",
+    "layout": "{{#> doctype}}{{#*inline \"content\"}}layout{{#> subcontent}}subcontent{{/subcontent}}{{/inline}}{{/doctype}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "doctypelayoutsubcontent"
+   }
+  },
+  {
+   "id": "regressions.js > Regressions > GH-1099: should support greater than 3 nested levels of inline partials #1",
+   "test": "Regressions > GH-1099: should support greater than 3 nested levels of inline partials",
+   "template": "{{#> layout}}Outer{{/layout}}",
+   "input": {},
+   "helpers": {},
+   "partials": {
+    "layout": "{{#> inner}}Inner{{/inner}}{{> @partial-block }}",
+    "inner": ""
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Outer"
+   }
+  },
+  {
+   "id": "regressions.js > Regressions > GH-1135 : Context handling within each iteration #1",
+   "test": "Regressions > GH-1135 : Context handling within each iteration",
+   "template": "{{#each array}}\n 1. IF: {{#if true}}{{../name}}-{{../../name}}-{{../../../name}}{{/if}}\n 2. MYIF: {{#myif true}}{{../name}}={{../../name}}={{../../../name}}{{/myif}}\n{{/each}}",
+   "input": {
+    "array": [
+     1
+    ],
+    "name": "John"
+   },
+   "helpers": {
+    "myif": {
+     "$fn": "myif",
+     "src": "function(conditional, options) {\r\n          if (conditional) {\r\n            return options.fn(this);\r\n          } else {\r\n            return options.inverse(this);\r\n          }\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": " 1. IF: John--\n 2. MYIF: John==\n"
+   },
+   "needsJs": [
+    "helpers.myif: function"
+   ]
+  },
+  {
+   "id": "regressions.js > Regressions > GH-1186: Support block params for existing programs #1",
+   "test": "Regressions > GH-1186: Support block params for existing programs",
+   "template": "{{#*inline \"test\"}}{{> @partial-block }}{{/inline}}{{#>test }}{{#each listOne as |item|}}{{ item }}{{/each}}{{/test}}{{#>test }}{{#each listTwo as |item|}}{{ item }}{{/each}}{{/test}}",
+   "input": {
+    "listOne": [
+     "a"
+    ],
+    "listTwo": [
+     "b"
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "ab"
+   },
+   "message": ""
+  },
+  {
+   "id": "regressions.js > Regressions > GH-1319: \"unless\" breaks when \"each\" value equals \"null\" #1",
+   "test": "Regressions > GH-1319: \"unless\" breaks when \"each\" value equals \"null\"",
+   "template": "{{#each list}}{{#unless ./prop}}parent={{../value}} {{/unless}}{{/each}}",
+   "input": {
+    "value": "parent",
+    "list": [
+     null,
+     "a"
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "parent=parent parent=parent "
+   },
+   "message": ""
+  },
+  {
+   "id": "regressions.js > Regressions > GH-1341: 4.0.7 release breaks {{#if @partial-block}} usage #1",
+   "test": "Regressions > GH-1341: 4.0.7 release breaks {{#if @partial-block}} usage",
+   "template": "template {{>partial}} template",
+   "input": {},
+   "helpers": {},
+   "partials": {
+    "partialWithBlock": "{{#if @partial-block}} block {{> @partial-block}} block {{/if}}",
+    "partial": "{{#> partialWithBlock}} partial {{/partialWithBlock}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "template  block  partial  block  template"
+   }
+  },
+  {
+   "id": "regressions.js > Regressions > should allow hash with protected array names #1",
+   "test": "Regressions > should allow hash with protected array names",
+   "template": "{{helpa length=\"foo\"}}",
+   "input": {
+    "array": [
+     1
+    ],
+    "name": "John"
+   },
+   "helpers": {
+    "helpa": {
+     "$fn": "helpa",
+     "src": "function(options) {\r\n          return options.hash.length;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo"
+   },
+   "needsJs": [
+    "helpers.helpa: function"
+   ]
+  },
+  {
+   "id": "regressions.js > Regressions > GH-1639: TypeError: Cannot read property 'apply' of undefined\" when handlebars version > 4.6.0 (undocumented, deprecated usage) > should treat undefined helpers like non-existing helpers #1",
+   "test": "Regressions > GH-1639: TypeError: Cannot read property 'apply' of undefined\" when handlebars version > 4.6.0 (undocumented, deprecated usage) > should treat undefined helpers like non-existing helpers",
+   "template": "{{foo}}",
+   "input": {
+    "foo": "bar"
+   },
+   "helpers": {
+    "foo": {
+     "$js": "undefined"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   }
+  }
+ ]
+}

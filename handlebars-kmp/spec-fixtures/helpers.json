@@ -1,0 +1,2146 @@
+{
+ "source": "handlebars.js spec/helpers.js",
+ "cases": [
+  {
+   "id": "helpers.js > helpers > helper with complex lookup$ #1",
+   "test": "helpers > helper with complex lookup$",
+   "template": "{{#goodbyes}}{{{link ../prefix}}}{{/goodbyes}}",
+   "input": {
+    "prefix": "/root",
+    "goodbyes": [
+     {
+      "text": "Goodbye",
+      "url": "goodbye"
+     }
+    ]
+   },
+   "helpers": {
+    "link": {
+     "$fn": "",
+     "src": "function(prefix) {\r\n        return (\r\n          '<a href=\"' + prefix + '/' + this.url + '\">' + this.text + '</a>'\r\n        );\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<a href=\"/root/goodbye\">Goodbye</a>"
+   },
+   "needsJs": [
+    "helpers.link: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > helper for raw block gets raw content #1",
+   "test": "helpers > helper for raw block gets raw content",
+   "template": "{{{{raw}}}} {{test}} {{{{/raw}}}}",
+   "input": {
+    "test": "hello"
+   },
+   "helpers": {
+    "raw": {
+     "$fn": "",
+     "src": "function(options) {\r\n        return options.fn();\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": " {{test}} "
+   },
+   "message": "raw block helper gets raw content",
+   "needsJs": [
+    "helpers.raw: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > helper for raw block gets parameters #1",
+   "test": "helpers > helper for raw block gets parameters",
+   "template": "{{{{raw 1 2 3}}}} {{test}} {{{{/raw}}}}",
+   "input": {
+    "test": "hello"
+   },
+   "helpers": {
+    "raw": {
+     "$fn": "",
+     "src": "function(a, b, c, options) {\r\n        return options.fn() + a + b + c;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": " {{test}} 123"
+   },
+   "message": "raw block helper gets raw content",
+   "needsJs": [
+    "helpers.raw: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > raw block parsing (with identity helper-function) > helper for nested raw block gets raw content #1",
+   "test": "helpers > raw block parsing (with identity helper-function) > helper for nested raw block gets raw content",
+   "template": "{{{{identity}}}} {{{{b}}}} {{{{/b}}}} {{{{/identity}}}}",
+   "input": {},
+   "helpers": {
+    "identity": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return options.fn();\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": " {{{{b}}}} {{{{/b}}}} "
+   },
+   "needsJs": [
+    "helpers.identity: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > raw block parsing (with identity helper-function) > helper for nested raw block works with empty content #1",
+   "test": "helpers > raw block parsing (with identity helper-function) > helper for nested raw block works with empty content",
+   "template": "{{{{identity}}}}{{{{/identity}}}}",
+   "input": {},
+   "helpers": {
+    "identity": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return options.fn();\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   },
+   "needsJs": [
+    "helpers.identity: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > raw block parsing (with identity helper-function) > helper for nested raw block closes after first matching close #1",
+   "test": "helpers > raw block parsing (with identity helper-function) > helper for nested raw block closes after first matching close",
+   "template": "{{{{identity}}}}abc{{{{/identity}}}} {{{{identity}}}}abc{{{{/identity}}}}",
+   "input": {},
+   "helpers": {
+    "identity": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return options.fn();\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "abc abc"
+   },
+   "needsJs": [
+    "helpers.identity: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > raw block parsing (with identity helper-function) > helper for nested raw block throw exception when with missing closing braces #1",
+   "test": "helpers > raw block parsing (with identity helper-function) > helper for nested raw block throw exception when with missing closing braces",
+   "template": "{{{{a}}}} {{{{/a",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": null,
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "helpers.js > helpers > helper block with identical context #1",
+   "test": "helpers > helper block with identical context",
+   "template": "{{#goodbyes}}{{name}}{{/goodbyes}}",
+   "input": {
+    "name": "Alan"
+   },
+   "helpers": {
+    "goodbyes": {
+     "$fn": "",
+     "src": "function(options) {\r\n        var out = '';\r\n        var byes = ['Goodbye', 'goodbye', 'GOODBYE'];\r\n        for (var i = 0, j = byes.length; i < j; i++) {\r\n          out += byes[i] + ' ' + options.fn(this) + '! ';\r\n        }\r\n        return out;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye Alan! goodbye Alan! GOODBYE Alan! "
+   },
+   "needsJs": [
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > helper block with complex lookup expression #1",
+   "test": "helpers > helper block with complex lookup expression",
+   "template": "{{#goodbyes}}{{../name}}{{/goodbyes}}",
+   "input": {
+    "name": "Alan"
+   },
+   "helpers": {
+    "goodbyes": {
+     "$fn": "",
+     "src": "function(options) {\r\n        var out = '';\r\n        var byes = ['Goodbye', 'goodbye', 'GOODBYE'];\r\n        for (var i = 0, j = byes.length; i < j; i++) {\r\n          out += byes[i] + ' ' + options.fn({}) + '! ';\r\n        }\r\n        return out;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye Alan! goodbye Alan! GOODBYE Alan! "
+   },
+   "needsJs": [
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > helper with complex lookup and nested template #1",
+   "test": "helpers > helper with complex lookup and nested template",
+   "template": "{{#goodbyes}}{{#link ../prefix}}{{text}}{{/link}}{{/goodbyes}}",
+   "input": {
+    "prefix": "/root",
+    "goodbyes": [
+     {
+      "text": "Goodbye",
+      "url": "goodbye"
+     }
+    ]
+   },
+   "helpers": {
+    "link": {
+     "$fn": "",
+     "src": "function(prefix, options) {\r\n        return (\r\n          '<a href=\"' +\r\n          prefix +\r\n          '/' +\r\n          this.url +\r\n          '\">' +\r\n          options.fn(this) +\r\n          '</a>'\r\n        );\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<a href=\"/root/goodbye\">Goodbye</a>"
+   },
+   "needsJs": [
+    "helpers.link: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > helper with complex lookup and nested template in VM+Compiler #1",
+   "test": "helpers > helper with complex lookup and nested template in VM+Compiler",
+   "template": "{{#goodbyes}}{{#link ../prefix}}{{text}}{{/link}}{{/goodbyes}}",
+   "input": {
+    "prefix": "/root",
+    "goodbyes": [
+     {
+      "text": "Goodbye",
+      "url": "goodbye"
+     }
+    ]
+   },
+   "helpers": {
+    "link": {
+     "$fn": "",
+     "src": "function(prefix, options) {\r\n        return (\r\n          '<a href=\"' +\r\n          prefix +\r\n          '/' +\r\n          this.url +\r\n          '\">' +\r\n          options.fn(this) +\r\n          '</a>'\r\n        );\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<a href=\"/root/goodbye\">Goodbye</a>"
+   },
+   "needsJs": [
+    "helpers.link: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > helper returning undefined value #1",
+   "test": "helpers > helper returning undefined value",
+   "template": " {{nothere}}",
+   "input": {},
+   "helpers": {
+    "nothere": {
+     "$fn": "nothere",
+     "src": "function() {}"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": " "
+   },
+   "needsJs": [
+    "helpers.nothere: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > helper returning undefined value #2",
+   "test": "helpers > helper returning undefined value",
+   "template": " {{#nothere}}{{/nothere}}",
+   "input": {},
+   "helpers": {
+    "nothere": {
+     "$fn": "nothere",
+     "src": "function() {}"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": " "
+   },
+   "needsJs": [
+    "helpers.nothere: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > block helper #1",
+   "test": "helpers > block helper",
+   "template": "{{#goodbyes}}{{text}}! {{/goodbyes}}cruel {{world}}!",
+   "input": {
+    "world": "world"
+   },
+   "helpers": {
+    "goodbyes": {
+     "$fn": "",
+     "src": "function(options) {\r\n        return options.fn({ text: 'GOODBYE' });\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE! cruel world!"
+   },
+   "message": "Block helper executed",
+   "needsJs": [
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > block helper staying in the same context #1",
+   "test": "helpers > block helper staying in the same context",
+   "template": "{{#form}}<p>{{name}}</p>{{/form}}",
+   "input": {
+    "name": "Yehuda"
+   },
+   "helpers": {
+    "form": {
+     "$fn": "",
+     "src": "function(options) {\r\n        return '<form>' + options.fn(this) + '</form>';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<form><p>Yehuda</p></form>"
+   },
+   "message": "Block helper executed with current context",
+   "needsJs": [
+    "helpers.form: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > block helper should have context in this #1",
+   "test": "helpers > block helper should have context in this",
+   "template": "<ul>{{#people}}<li>{{#link}}{{name}}{{/link}}</li>{{/people}}</ul>",
+   "input": {
+    "people": [
+     {
+      "name": "Alan",
+      "id": 1
+     },
+     {
+      "name": "Yehuda",
+      "id": 2
+     }
+    ]
+   },
+   "helpers": {
+    "link": {
+     "$fn": "link",
+     "src": "function link(options) {\r\n      return '<a href=\"/people/' + this.id + '\">' + options.fn(this) + '</a>';\r\n    }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<ul><li><a href=\"/people/1\">Alan</a></li><li><a href=\"/people/2\">Yehuda</a></li></ul>"
+   },
+   "needsJs": [
+    "helpers.link: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > block helper for undefined value #1",
+   "test": "helpers > block helper for undefined value",
+   "template": "{{#empty}}shouldn't render{{/empty}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "helpers.js > helpers > block helper passing a new context #1",
+   "test": "helpers > block helper passing a new context",
+   "template": "{{#form yehuda}}<p>{{name}}</p>{{/form}}",
+   "input": {
+    "yehuda": {
+     "name": "Yehuda"
+    }
+   },
+   "helpers": {
+    "form": {
+     "$fn": "",
+     "src": "function(context, options) {\r\n        return '<form>' + options.fn(context) + '</form>';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<form><p>Yehuda</p></form>"
+   },
+   "message": "Context variable resolved",
+   "needsJs": [
+    "helpers.form: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > block helper passing a complex path context #1",
+   "test": "helpers > block helper passing a complex path context",
+   "template": "{{#form yehuda/cat}}<p>{{name}}</p>{{/form}}",
+   "input": {
+    "yehuda": {
+     "name": "Yehuda",
+     "cat": {
+      "name": "Harold"
+     }
+    }
+   },
+   "helpers": {
+    "form": {
+     "$fn": "",
+     "src": "function(context, options) {\r\n        return '<form>' + options.fn(context) + '</form>';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<form><p>Harold</p></form>"
+   },
+   "message": "Complex path variable resolved",
+   "needsJs": [
+    "helpers.form: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > nested block helpers #1",
+   "test": "helpers > nested block helpers",
+   "template": "{{#form yehuda}}<p>{{name}}</p>{{#link}}Hello{{/link}}{{/form}}",
+   "input": {
+    "yehuda": {
+     "name": "Yehuda"
+    }
+   },
+   "helpers": {
+    "link": {
+     "$fn": "",
+     "src": "function(options) {\r\n        return '<a href=\"' + this.name + '\">' + options.fn(this) + '</a>';\r\n      }"
+    },
+    "form": {
+     "$fn": "",
+     "src": "function(context, options) {\r\n        return '<form>' + options.fn(context) + '</form>';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<form><p>Yehuda</p><a href=\"Yehuda\">Hello</a></form>"
+   },
+   "message": "Both blocks executed",
+   "needsJs": [
+    "helpers.link: function",
+    "helpers.form: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > block helper inverted sections #1",
+   "test": "helpers > block helper inverted sections",
+   "template": "{{#list people}}{{name}}{{^}}<em>Nobody's here</em>{{/list}}",
+   "input": {
+    "people": [
+     {
+      "name": "Alan"
+     },
+     {
+      "name": "Yehuda"
+     }
+    ]
+   },
+   "helpers": {
+    "list": {
+     "$fn": "list",
+     "src": "function list(context, options) {\r\n      if (context.length > 0) {\r\n        var out = '<ul>';\r\n        for (var i = 0, j = context.length; i < j; i++) {\r\n          out += '<li>';\r\n          out += options.fn(context[i]);\r\n          out += '</li>';\r\n        }\r\n        out += '</ul>';\r\n        return out;\r\n      } else {\r\n        return '<p>' + options.inverse(this) + '</p>';\r\n      }\r\n    }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<ul><li>Alan</li><li>Yehuda</li></ul>"
+   },
+   "message": "an inverse wrapper is passed in as a new context",
+   "needsJs": [
+    "helpers.list: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > block helper inverted sections #2",
+   "test": "helpers > block helper inverted sections",
+   "template": "{{#list people}}{{name}}{{^}}<em>Nobody's here</em>{{/list}}",
+   "input": {
+    "people": []
+   },
+   "helpers": {
+    "list": {
+     "$fn": "list",
+     "src": "function list(context, options) {\r\n      if (context.length > 0) {\r\n        var out = '<ul>';\r\n        for (var i = 0, j = context.length; i < j; i++) {\r\n          out += '<li>';\r\n          out += options.fn(context[i]);\r\n          out += '</li>';\r\n        }\r\n        out += '</ul>';\r\n        return out;\r\n      } else {\r\n        return '<p>' + options.inverse(this) + '</p>';\r\n      }\r\n    }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<p><em>Nobody's here</em></p>"
+   },
+   "message": "an inverse wrapper can be optionally called",
+   "needsJs": [
+    "helpers.list: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > block helper inverted sections #3",
+   "test": "helpers > block helper inverted sections",
+   "template": "{{#list people}}Hello{{^}}{{message}}{{/list}}",
+   "input": {
+    "people": [],
+    "message": "Nobody's here"
+   },
+   "helpers": {
+    "list": {
+     "$fn": "list",
+     "src": "function list(context, options) {\r\n      if (context.length > 0) {\r\n        var out = '<ul>';\r\n        for (var i = 0, j = context.length; i < j; i++) {\r\n          out += '<li>';\r\n          out += options.fn(context[i]);\r\n          out += '</li>';\r\n        }\r\n        out += '</ul>';\r\n        return out;\r\n      } else {\r\n        return '<p>' + options.inverse(this) + '</p>';\r\n      }\r\n    }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<p>Nobody&#x27;s here</p>"
+   },
+   "message": "the context of an inverse is the parent of the block",
+   "needsJs": [
+    "helpers.list: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > pathed lambas with parameters #1",
+   "test": "helpers > pathed lambas with parameters",
+   "template": "{{./helper 1}}",
+   "input": {
+    "helper": {
+     "$fn": "helper",
+     "src": "function() {\r\n        return 'winning';\r\n      }"
+    },
+    "hash": {
+     "$cycle": true
+    }
+   },
+   "helpers": {
+    "./helper": {
+     "$fn": "./helper",
+     "src": "function() {\r\n        return 'fail';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "winning"
+   },
+   "needsJs": [
+    "input.helper: function",
+    "input.hash: cyclic",
+    "helpers../helper: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > pathed lambas with parameters #2",
+   "test": "helpers > pathed lambas with parameters",
+   "template": "{{hash/helper 1}}",
+   "input": {
+    "helper": {
+     "$fn": "helper",
+     "src": "function() {\r\n        return 'winning';\r\n      }"
+    },
+    "hash": {
+     "$cycle": true
+    }
+   },
+   "helpers": {
+    "./helper": {
+     "$fn": "./helper",
+     "src": "function() {\r\n        return 'fail';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "winning"
+   },
+   "needsJs": [
+    "input.helper: function",
+    "input.hash: cyclic",
+    "helpers../helper: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > helpers hash > providing a helpers hash #1",
+   "test": "helpers > helpers hash > providing a helpers hash",
+   "template": "Goodbye {{cruel}} {{world}}!",
+   "input": {
+    "cruel": "cruel"
+   },
+   "helpers": {
+    "world": {
+     "$fn": "world",
+     "src": "function() {\r\n            return 'world';\r\n          }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye cruel world!"
+   },
+   "message": "helpers hash is available",
+   "needsJs": [
+    "helpers.world: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > helpers hash > providing a helpers hash #2",
+   "test": "helpers > helpers hash > providing a helpers hash",
+   "template": "Goodbye {{#iter}}{{cruel}} {{world}}{{/iter}}!",
+   "input": {
+    "iter": [
+     {
+      "cruel": "cruel"
+     }
+    ]
+   },
+   "helpers": {
+    "world": {
+     "$fn": "world",
+     "src": "function() {\r\n            return 'world';\r\n          }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye cruel world!"
+   },
+   "message": "helpers hash is available inside other blocks",
+   "needsJs": [
+    "helpers.world: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > helpers hash > in cases of conflict, helpers win #1",
+   "test": "helpers > helpers hash > in cases of conflict, helpers win",
+   "template": "{{{lookup}}}",
+   "input": {
+    "lookup": "Explicit"
+   },
+   "helpers": {
+    "lookup": {
+     "$fn": "lookup",
+     "src": "function() {\r\n            return 'helpers';\r\n          }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "helpers"
+   },
+   "message": "helpers hash has precedence escaped expansion",
+   "needsJs": [
+    "helpers.lookup: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > helpers hash > in cases of conflict, helpers win #2",
+   "test": "helpers > helpers hash > in cases of conflict, helpers win",
+   "template": "{{lookup}}",
+   "input": {
+    "lookup": "Explicit"
+   },
+   "helpers": {
+    "lookup": {
+     "$fn": "lookup",
+     "src": "function() {\r\n            return 'helpers';\r\n          }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "helpers"
+   },
+   "message": "helpers hash has precedence simple expansion",
+   "needsJs": [
+    "helpers.lookup: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > helpers hash > the helpers hash is available is nested contexts #1",
+   "test": "helpers > helpers hash > the helpers hash is available is nested contexts",
+   "template": "{{#outer}}{{#inner}}{{helper}}{{/inner}}{{/outer}}",
+   "input": {
+    "outer": {
+     "inner": {
+      "unused": []
+     }
+    }
+   },
+   "helpers": {
+    "helper": {
+     "$fn": "helper",
+     "src": "function() {\r\n            return 'helper';\r\n          }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "helper"
+   },
+   "message": "helpers hash is available in nested contexts.",
+   "needsJs": [
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > decimal number literals work #1",
+   "test": "helpers > decimal number literals work",
+   "template": "Message: {{hello -1.2 1.2}}",
+   "input": {},
+   "helpers": {
+    "hello": {
+     "$fn": "",
+     "src": "function(times, times2) {\r\n        if (typeof times !== 'number') {\r\n          times = 'NaN';\r\n        }\r\n        if (typeof times2 !== 'number') {\r\n          times2 = 'NaN';\r\n        }\r\n        return 'Hello ' + times + ' ' + times2 + ' times';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Message: Hello -1.2 1.2 times"
+   },
+   "message": "template with a negative integer literal",
+   "needsJs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > negative number literals work #1",
+   "test": "helpers > negative number literals work",
+   "template": "Message: {{hello -12}}",
+   "input": {},
+   "helpers": {
+    "hello": {
+     "$fn": "",
+     "src": "function(times) {\r\n        if (typeof times !== 'number') {\r\n          times = 'NaN';\r\n        }\r\n        return 'Hello ' + times + ' times';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Message: Hello -12 times"
+   },
+   "message": "template with a negative integer literal",
+   "needsJs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > String literal parameters > simple literals work #1",
+   "test": "helpers > String literal parameters > simple literals work",
+   "template": "Message: {{hello \"world\" 12 true false}}",
+   "input": {},
+   "helpers": {
+    "hello": {
+     "$fn": "",
+     "src": "function(param, times, bool1, bool2) {\r\n          if (typeof times !== 'number') {\r\n            times = 'NaN';\r\n          }\r\n          if (typeof bool1 !== 'boolean') {\r\n            bool1 = 'NaB';\r\n          }\r\n          if (typeof bool2 !== 'boolean') {\r\n            bool2 = 'NaB';\r\n          }\r\n          return (\r\n            'Hello ' + param + ' ' + times + ' times: ' + bool1 + ' ' + bool2\r\n          );\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Message: Hello world 12 times: true false"
+   },
+   "message": "template with a simple String literal",
+   "needsJs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > String literal parameters > using a quote in the middle of a parameter raises an error #1",
+   "test": "helpers > String literal parameters > using a quote in the middle of a parameter raises an error",
+   "template": "Message: {{hello wo\"rld\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "helpers.js > helpers > String literal parameters > escaping a String is possible #1",
+   "test": "helpers > String literal parameters > escaping a String is possible",
+   "template": "Message: {{{hello \"\\\"world\\\"\"}}}",
+   "input": {},
+   "helpers": {
+    "hello": {
+     "$fn": "",
+     "src": "function(param) {\r\n          return 'Hello ' + param;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Message: Hello \"world\""
+   },
+   "message": "template with an escaped String literal",
+   "needsJs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > String literal parameters > it works with ' marks #1",
+   "test": "helpers > String literal parameters > it works with ' marks",
+   "template": "Message: {{{hello \"Alan's world\"}}}",
+   "input": {},
+   "helpers": {
+    "hello": {
+     "$fn": "",
+     "src": "function(param) {\r\n          return 'Hello ' + param;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Message: Hello Alan's world"
+   },
+   "message": "template with a ' mark",
+   "needsJs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > negative number literals work #1",
+   "test": "helpers > negative number literals work",
+   "template": "Message: {{hello -12}}",
+   "input": {},
+   "helpers": {
+    "hello": {
+     "$fn": "",
+     "src": "function(times) {\r\n        if (typeof times !== 'number') {\r\n          times = 'NaN';\r\n        }\r\n        return 'Hello ' + times + ' times';\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Message: Hello -12 times"
+   },
+   "message": "template with a negative integer literal",
+   "needsJs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > multiple parameters > simple multi-params work #1",
+   "test": "helpers > multiple parameters > simple multi-params work",
+   "template": "Message: {{goodbye cruel world}}",
+   "input": {
+    "cruel": "cruel",
+    "world": "world"
+   },
+   "helpers": {
+    "goodbye": {
+     "$fn": "",
+     "src": "function(cruel, world) {\r\n          return 'Goodbye ' + cruel + ' ' + world;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Message: Goodbye cruel world"
+   },
+   "message": "regular helpers with multiple params",
+   "needsJs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > multiple parameters > block multi-params work #1",
+   "test": "helpers > multiple parameters > block multi-params work",
+   "template": "Message: {{#goodbye cruel world}}{{greeting}} {{adj}} {{noun}}{{/goodbye}}",
+   "input": {
+    "cruel": "cruel",
+    "world": "world"
+   },
+   "helpers": {
+    "goodbye": {
+     "$fn": "",
+     "src": "function(cruel, world, options) {\r\n          return options.fn({ greeting: 'Goodbye', adj: cruel, noun: world });\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Message: Goodbye cruel world"
+   },
+   "message": "block helpers with multiple params",
+   "needsJs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > hash > helpers can take an optional hash #1",
+   "test": "helpers > hash > helpers can take an optional hash",
+   "template": "{{goodbye cruel=\"CRUEL\" world=\"WORLD\" times=12}}",
+   "input": {},
+   "helpers": {
+    "goodbye": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return (\r\n            'GOODBYE ' +\r\n            options.hash.cruel +\r\n            ' ' +\r\n            options.hash.world +\r\n            ' ' +\r\n            options.hash.times +\r\n            ' TIMES'\r\n          );\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE CRUEL WORLD 12 TIMES"
+   },
+   "message": "Helper output hash",
+   "needsJs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > hash > helpers can take an optional hash with booleans #1",
+   "test": "helpers > hash > helpers can take an optional hash with booleans",
+   "template": "{{goodbye cruel=\"CRUEL\" world=\"WORLD\" print=true}}",
+   "input": {},
+   "helpers": {
+    "goodbye": {
+     "$fn": "goodbye",
+     "src": "function goodbye(options) {\r\n        if (options.hash.print === true) {\r\n          return 'GOODBYE ' + options.hash.cruel + ' ' + options.hash.world;\r\n        } else if (options.hash.print === false) {\r\n          return 'NOT PRINTING';\r\n        } else {\r\n          return 'THIS SHOULD NOT HAPPEN';\r\n        }\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE CRUEL WORLD"
+   },
+   "message": "Helper output hash",
+   "needsJs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > hash > helpers can take an optional hash with booleans #2",
+   "test": "helpers > hash > helpers can take an optional hash with booleans",
+   "template": "{{goodbye cruel=\"CRUEL\" world=\"WORLD\" print=false}}",
+   "input": {},
+   "helpers": {
+    "goodbye": {
+     "$fn": "goodbye",
+     "src": "function goodbye(options) {\r\n        if (options.hash.print === true) {\r\n          return 'GOODBYE ' + options.hash.cruel + ' ' + options.hash.world;\r\n        } else if (options.hash.print === false) {\r\n          return 'NOT PRINTING';\r\n        } else {\r\n          return 'THIS SHOULD NOT HAPPEN';\r\n        }\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "NOT PRINTING"
+   },
+   "message": "Boolean helper parameter honored",
+   "needsJs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > hash > block helpers can take an optional hash #1",
+   "test": "helpers > hash > block helpers can take an optional hash",
+   "template": "{{#goodbye cruel=\"CRUEL\" times=12}}world{{/goodbye}}",
+   "input": {},
+   "helpers": {
+    "goodbye": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return (\r\n            'GOODBYE ' +\r\n            options.hash.cruel +\r\n            ' ' +\r\n            options.fn(this) +\r\n            ' ' +\r\n            options.hash.times +\r\n            ' TIMES'\r\n          );\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE CRUEL world 12 TIMES"
+   },
+   "message": "Hash parameters output",
+   "needsJs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > hash > block helpers can take an optional hash with single quoted stings #1",
+   "test": "helpers > hash > block helpers can take an optional hash with single quoted stings",
+   "template": "{{#goodbye cruel=\"CRUEL\" times=12}}world{{/goodbye}}",
+   "input": {},
+   "helpers": {
+    "goodbye": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return (\r\n            'GOODBYE ' +\r\n            options.hash.cruel +\r\n            ' ' +\r\n            options.fn(this) +\r\n            ' ' +\r\n            options.hash.times +\r\n            ' TIMES'\r\n          );\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE CRUEL world 12 TIMES"
+   },
+   "message": "Hash parameters output",
+   "needsJs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > hash > block helpers can take an optional hash with booleans #1",
+   "test": "helpers > hash > block helpers can take an optional hash with booleans",
+   "template": "{{#goodbye cruel=\"CRUEL\" print=true}}world{{/goodbye}}",
+   "input": {},
+   "helpers": {
+    "goodbye": {
+     "$fn": "goodbye",
+     "src": "function goodbye(options) {\r\n        if (options.hash.print === true) {\r\n          return 'GOODBYE ' + options.hash.cruel + ' ' + options.fn(this);\r\n        } else if (options.hash.print === false) {\r\n          return 'NOT PRINTING';\r\n        } else {\r\n          return 'THIS SHOULD NOT HAPPEN';\r\n        }\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE CRUEL world"
+   },
+   "message": "Boolean hash parameter honored",
+   "needsJs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > hash > block helpers can take an optional hash with booleans #2",
+   "test": "helpers > hash > block helpers can take an optional hash with booleans",
+   "template": "{{#goodbye cruel=\"CRUEL\" print=false}}world{{/goodbye}}",
+   "input": {},
+   "helpers": {
+    "goodbye": {
+     "$fn": "goodbye",
+     "src": "function goodbye(options) {\r\n        if (options.hash.print === true) {\r\n          return 'GOODBYE ' + options.hash.cruel + ' ' + options.fn(this);\r\n        } else if (options.hash.print === false) {\r\n          return 'NOT PRINTING';\r\n        } else {\r\n          return 'THIS SHOULD NOT HAPPEN';\r\n        }\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "NOT PRINTING"
+   },
+   "message": "Boolean hash parameter honored",
+   "needsJs": [
+    "helpers.goodbye: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > helperMissing > if a context is not found, helperMissing is used #1",
+   "test": "helpers > helperMissing > if a context is not found, helperMissing is used",
+   "template": "{{hello}} {{link_to world}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": {
+      "$regex": "Missing helper: \"link_to\"",
+      "flags": ""
+     },
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "helpers.js > helpers > helperMissing > if a context is not found, custom helperMissing is used #1",
+   "test": "helpers > helperMissing > if a context is not found, custom helperMissing is used",
+   "template": "{{hello}} {{link_to world}}",
+   "input": {
+    "hello": "Hello",
+    "world": "world"
+   },
+   "helpers": {
+    "helperMissing": {
+     "$fn": "",
+     "src": "function(mesg, options) {\r\n          if (options.name === 'link_to') {\r\n            return new Handlebars.SafeString('<a>' + mesg + '</a>');\r\n          }\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Hello <a>world</a>"
+   },
+   "needsJs": [
+    "helpers.helperMissing: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > helperMissing > if a value is not found, custom helperMissing is used #1",
+   "test": "helpers > helperMissing > if a value is not found, custom helperMissing is used",
+   "template": "{{hello}} {{link_to}}",
+   "input": {
+    "hello": "Hello",
+    "world": "world"
+   },
+   "helpers": {
+    "helperMissing": {
+     "$fn": "",
+     "src": "function(options) {\r\n          if (options.name === 'link_to') {\r\n            return new Handlebars.SafeString('<a>winning</a>');\r\n          }\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Hello <a>winning</a>"
+   },
+   "needsJs": [
+    "helpers.helperMissing: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > knownHelpers > Known helper should render helper #1",
+   "test": "helpers > knownHelpers > Known helper should render helper",
+   "template": "{{hello}}",
+   "input": {},
+   "helpers": {
+    "hello": {
+     "$fn": "",
+     "src": "function() {\r\n          return 'foo';\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "knownHelpers": {
+     "hello": true
+    }
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo"
+   },
+   "needsJs": [
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > knownHelpers > Unknown helper in knownHelpers only mode should be passed as undefined #1",
+   "test": "helpers > knownHelpers > Unknown helper in knownHelpers only mode should be passed as undefined",
+   "template": "{{typeof hello}}",
+   "input": {},
+   "helpers": {
+    "typeof": {
+     "$fn": "",
+     "src": "function(arg) {\r\n          return typeof arg;\r\n        }"
+    },
+    "hello": {
+     "$fn": "",
+     "src": "function() {\r\n          return 'foo';\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "knownHelpers": {
+     "typeof": true
+    },
+    "knownHelpersOnly": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "undefined"
+   },
+   "needsJs": [
+    "helpers.typeof: function",
+    "helpers.hello: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > knownHelpers > Builtin helpers available in knownHelpers only mode #1",
+   "test": "helpers > knownHelpers > Builtin helpers available in knownHelpers only mode",
+   "template": "{{#unless foo}}bar{{/unless}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "knownHelpersOnly": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   }
+  },
+  {
+   "id": "helpers.js > helpers > knownHelpers > Field lookup works in knownHelpers only mode #1",
+   "test": "helpers > knownHelpers > Field lookup works in knownHelpers only mode",
+   "template": "{{foo}}",
+   "input": {
+    "foo": "bar"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "knownHelpersOnly": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   }
+  },
+  {
+   "id": "helpers.js > helpers > knownHelpers > Conditional blocks work in knownHelpers only mode #1",
+   "test": "helpers > knownHelpers > Conditional blocks work in knownHelpers only mode",
+   "template": "{{#foo}}bar{{/foo}}",
+   "input": {
+    "foo": "baz"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "knownHelpersOnly": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   }
+  },
+  {
+   "id": "helpers.js > helpers > knownHelpers > Invert blocks work in knownHelpers only mode #1",
+   "test": "helpers > knownHelpers > Invert blocks work in knownHelpers only mode",
+   "template": "{{^foo}}bar{{/foo}}",
+   "input": {
+    "foo": false
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "knownHelpersOnly": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   }
+  },
+  {
+   "id": "helpers.js > helpers > knownHelpers > Functions are bound to the context in knownHelpers only mode #1",
+   "test": "helpers > knownHelpers > Functions are bound to the context in knownHelpers only mode",
+   "template": "{{foo}}",
+   "input": {
+    "foo": {
+     "$fn": "foo",
+     "src": "function() {\r\n            return this.bar;\r\n          }"
+    },
+    "bar": "bar"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "knownHelpersOnly": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   },
+   "needsJs": [
+    "input.foo: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > knownHelpers > Unknown helper call in knownHelpers only mode should throw #1",
+   "test": "helpers > knownHelpers > Unknown helper call in knownHelpers only mode should throw",
+   "template": "{{typeof hello}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "knownHelpersOnly": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "helpers.js > helpers > blockHelperMissing > lambdas are resolved by blockHelperMissing, not handlebars proper #1",
+   "test": "helpers > blockHelperMissing > lambdas are resolved by blockHelperMissing, not handlebars proper",
+   "template": "{{#truthy}}yep{{/truthy}}",
+   "input": {
+    "truthy": {
+     "$fn": "truthy",
+     "src": "function() {\r\n            return true;\r\n          }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "yep"
+   },
+   "needsJs": [
+    "input.truthy: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > blockHelperMissing > lambdas resolved by blockHelperMissing are bound to the context #1",
+   "test": "helpers > blockHelperMissing > lambdas resolved by blockHelperMissing are bound to the context",
+   "template": "{{#truthy}}yep{{/truthy}}",
+   "input": {
+    "truthy": {
+     "$fn": "truthy",
+     "src": "function() {\r\n            return this.truthiness();\r\n          }"
+    },
+    "truthiness": {
+     "$fn": "truthiness",
+     "src": "function() {\r\n            return false;\r\n          }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   },
+   "needsJs": [
+    "input.truthy: function",
+    "input.truthiness: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > name field > should include in ambiguous mustache calls #1",
+   "test": "helpers > name field > should include in ambiguous mustache calls",
+   "template": "{{helper}}",
+   "input": {},
+   "helpers": {
+    "blockHelperMissing": {
+     "$fn": "blockHelperMissing",
+     "src": "function() {\r\n        return 'missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helperMissing": {
+     "$fn": "helperMissing",
+     "src": "function() {\r\n        return 'helper missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helper": {
+     "$fn": "helper",
+     "src": "function() {\r\n        return 'ran: ' + arguments[arguments.length - 1].name;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "ran: helper"
+   },
+   "needsJs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > name field > should include in helper mustache calls #1",
+   "test": "helpers > name field > should include in helper mustache calls",
+   "template": "{{helper 1}}",
+   "input": {},
+   "helpers": {
+    "blockHelperMissing": {
+     "$fn": "blockHelperMissing",
+     "src": "function() {\r\n        return 'missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helperMissing": {
+     "$fn": "helperMissing",
+     "src": "function() {\r\n        return 'helper missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helper": {
+     "$fn": "helper",
+     "src": "function() {\r\n        return 'ran: ' + arguments[arguments.length - 1].name;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "ran: helper"
+   },
+   "needsJs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > name field > should include in ambiguous block calls #1",
+   "test": "helpers > name field > should include in ambiguous block calls",
+   "template": "{{#helper}}{{/helper}}",
+   "input": {},
+   "helpers": {
+    "blockHelperMissing": {
+     "$fn": "blockHelperMissing",
+     "src": "function() {\r\n        return 'missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helperMissing": {
+     "$fn": "helperMissing",
+     "src": "function() {\r\n        return 'helper missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helper": {
+     "$fn": "helper",
+     "src": "function() {\r\n        return 'ran: ' + arguments[arguments.length - 1].name;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "ran: helper"
+   },
+   "needsJs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > name field > should include in simple block calls #1",
+   "test": "helpers > name field > should include in simple block calls",
+   "template": "{{#./helper}}{{/./helper}}",
+   "input": {},
+   "helpers": {
+    "blockHelperMissing": {
+     "$fn": "blockHelperMissing",
+     "src": "function() {\r\n        return 'missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helperMissing": {
+     "$fn": "helperMissing",
+     "src": "function() {\r\n        return 'helper missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helper": {
+     "$fn": "helper",
+     "src": "function() {\r\n        return 'ran: ' + arguments[arguments.length - 1].name;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "missing: ./helper"
+   },
+   "needsJs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > name field > should include in helper block calls #1",
+   "test": "helpers > name field > should include in helper block calls",
+   "template": "{{#helper 1}}{{/helper}}",
+   "input": {},
+   "helpers": {
+    "blockHelperMissing": {
+     "$fn": "blockHelperMissing",
+     "src": "function() {\r\n        return 'missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helperMissing": {
+     "$fn": "helperMissing",
+     "src": "function() {\r\n        return 'helper missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helper": {
+     "$fn": "helper",
+     "src": "function() {\r\n        return 'ran: ' + arguments[arguments.length - 1].name;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "ran: helper"
+   },
+   "needsJs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > name field > should include in known helper calls #1",
+   "test": "helpers > name field > should include in known helper calls",
+   "template": "{{helper}}",
+   "input": {},
+   "helpers": {
+    "blockHelperMissing": {
+     "$fn": "blockHelperMissing",
+     "src": "function() {\r\n        return 'missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helperMissing": {
+     "$fn": "helperMissing",
+     "src": "function() {\r\n        return 'helper missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helper": {
+     "$fn": "helper",
+     "src": "function() {\r\n        return 'ran: ' + arguments[arguments.length - 1].name;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "knownHelpers": {
+     "helper": true
+    },
+    "knownHelpersOnly": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "ran: helper"
+   },
+   "needsJs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > name field > should include full id #1",
+   "test": "helpers > name field > should include full id",
+   "template": "{{#foo.helper}}{{/foo.helper}}",
+   "input": {
+    "foo": {}
+   },
+   "helpers": {
+    "blockHelperMissing": {
+     "$fn": "blockHelperMissing",
+     "src": "function() {\r\n        return 'missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helperMissing": {
+     "$fn": "helperMissing",
+     "src": "function() {\r\n        return 'helper missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helper": {
+     "$fn": "helper",
+     "src": "function() {\r\n        return 'ran: ' + arguments[arguments.length - 1].name;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "missing: foo.helper"
+   },
+   "needsJs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > name field > should include full id if a hash is passed #1",
+   "test": "helpers > name field > should include full id if a hash is passed",
+   "template": "{{#foo.helper bar=baz}}{{/foo.helper}}",
+   "input": {
+    "foo": {}
+   },
+   "helpers": {
+    "blockHelperMissing": {
+     "$fn": "blockHelperMissing",
+     "src": "function() {\r\n        return 'missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helperMissing": {
+     "$fn": "helperMissing",
+     "src": "function() {\r\n        return 'helper missing: ' + arguments[arguments.length - 1].name;\r\n      }"
+    },
+    "helper": {
+     "$fn": "helper",
+     "src": "function() {\r\n        return 'ran: ' + arguments[arguments.length - 1].name;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "helper missing: foo.helper"
+   },
+   "needsJs": [
+    "helpers.blockHelperMissing: function",
+    "helpers.helperMissing: function",
+    "helpers.helper: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > name conflicts > helpers take precedence over same-named context properties #1",
+   "test": "helpers > name conflicts > helpers take precedence over same-named context properties",
+   "template": "{{goodbye}} {{cruel world}}",
+   "input": {
+    "goodbye": "goodbye",
+    "world": "world"
+   },
+   "helpers": {
+    "goodbye": {
+     "$fn": "",
+     "src": "function() {\r\n          return this.goodbye.toUpperCase();\r\n        }"
+    },
+    "cruel": {
+     "$fn": "",
+     "src": "function(world) {\r\n          return 'cruel ' + world.toUpperCase();\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE cruel WORLD"
+   },
+   "message": "Helper executed",
+   "needsJs": [
+    "helpers.goodbye: function",
+    "helpers.cruel: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > name conflicts > helpers take precedence over same-named context properties$ #1",
+   "test": "helpers > name conflicts > helpers take precedence over same-named context properties$",
+   "template": "{{#goodbye}} {{cruel world}}{{/goodbye}}",
+   "input": {
+    "goodbye": "goodbye",
+    "world": "world"
+   },
+   "helpers": {
+    "goodbye": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return this.goodbye.toUpperCase() + options.fn(this);\r\n        }"
+    },
+    "cruel": {
+     "$fn": "",
+     "src": "function(world) {\r\n          return 'cruel ' + world.toUpperCase();\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE cruel WORLD"
+   },
+   "message": "Helper executed",
+   "needsJs": [
+    "helpers.goodbye: function",
+    "helpers.cruel: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > name conflicts > Scoped names take precedence over helpers #1",
+   "test": "helpers > name conflicts > Scoped names take precedence over helpers",
+   "template": "{{this.goodbye}} {{cruel world}} {{cruel this.goodbye}}",
+   "input": {
+    "goodbye": "goodbye",
+    "world": "world"
+   },
+   "helpers": {
+    "goodbye": {
+     "$fn": "",
+     "src": "function() {\r\n          return this.goodbye.toUpperCase();\r\n        }"
+    },
+    "cruel": {
+     "$fn": "",
+     "src": "function(world) {\r\n          return 'cruel ' + world.toUpperCase();\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "goodbye cruel WORLD cruel GOODBYE"
+   },
+   "message": "Helper not executed",
+   "needsJs": [
+    "helpers.goodbye: function",
+    "helpers.cruel: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > name conflicts > Scoped names take precedence over block helpers #1",
+   "test": "helpers > name conflicts > Scoped names take precedence over block helpers",
+   "template": "{{#goodbye}} {{cruel world}}{{/goodbye}} {{this.goodbye}}",
+   "input": {
+    "goodbye": "goodbye",
+    "world": "world"
+   },
+   "helpers": {
+    "goodbye": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return this.goodbye.toUpperCase() + options.fn(this);\r\n        }"
+    },
+    "cruel": {
+     "$fn": "",
+     "src": "function(world) {\r\n          return 'cruel ' + world.toUpperCase();\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE cruel WORLD goodbye"
+   },
+   "message": "Helper executed",
+   "needsJs": [
+    "helpers.goodbye: function",
+    "helpers.cruel: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > block params > should take presedence over context values #1",
+   "test": "helpers > block params > should take presedence over context values",
+   "template": "{{#goodbyes as |value|}}{{value}}{{/goodbyes}}{{value}}",
+   "input": {
+    "value": "foo"
+   },
+   "helpers": {
+    "goodbyes": {
+     "$fn": "",
+     "src": "function(options) {\r\n          equals(options.fn.blockParams, 1);\r\n          return options.fn({ value: 'bar' }, { blockParams: [1, 2] });\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "1foo"
+   },
+   "needsJs": [
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > block params > should take presedence over helper values #1",
+   "test": "helpers > block params > should take presedence over helper values",
+   "template": "{{#goodbyes as |value|}}{{value}}{{/goodbyes}}{{value}}",
+   "input": {},
+   "helpers": {
+    "value": {
+     "$fn": "",
+     "src": "function() {\r\n          return 'foo';\r\n        }"
+    },
+    "goodbyes": {
+     "$fn": "",
+     "src": "function(options) {\r\n          equals(options.fn.blockParams, 1);\r\n          return options.fn({}, { blockParams: [1, 2] });\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "1foo"
+   },
+   "needsJs": [
+    "helpers.value: function",
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > block params > should not take presedence over pathed values #1",
+   "test": "helpers > block params > should not take presedence over pathed values",
+   "template": "{{#goodbyes as |value|}}{{./value}}{{/goodbyes}}{{value}}",
+   "input": {
+    "value": "bar"
+   },
+   "helpers": {
+    "value": {
+     "$fn": "",
+     "src": "function() {\r\n          return 'foo';\r\n        }"
+    },
+    "goodbyes": {
+     "$fn": "",
+     "src": "function(options) {\r\n          equals(options.fn.blockParams, 1);\r\n          return options.fn(this, { blockParams: [1, 2] });\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "barfoo"
+   },
+   "needsJs": [
+    "helpers.value: function",
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > block params > should take presednece over parent block params #1",
+   "test": "helpers > block params > should take presednece over parent block params",
+   "template": "{{#goodbyes as |value|}}{{#goodbyes}}{{value}}{{#goodbyes as |value|}}{{value}}{{/goodbyes}}{{/goodbyes}}{{/goodbyes}}{{value}}",
+   "input": {
+    "value": "foo"
+   },
+   "helpers": {
+    "goodbyes": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return options.fn(\r\n            { value: 'bar' },\r\n            {\r\n              blockParams:\r\n                options.fn.blockParams === 1 ? [value++, value++] : undefined\r\n            }\r\n          );\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "13foo"
+   },
+   "needsJs": [
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > block params > should allow block params on chained helpers #1",
+   "test": "helpers > block params > should allow block params on chained helpers",
+   "template": "{{#if bar}}{{else goodbyes as |value|}}{{value}}{{/if}}{{value}}",
+   "input": {
+    "value": "foo"
+   },
+   "helpers": {
+    "goodbyes": {
+     "$fn": "",
+     "src": "function(options) {\r\n          equals(options.fn.blockParams, 1);\r\n          return options.fn({ value: 'bar' }, { blockParams: [1, 2] });\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "1foo"
+   },
+   "needsJs": [
+    "helpers.goodbyes: function"
+   ]
+  },
+  {
+   "id": "helpers.js > helpers > built-in helpers malformed arguments  > if helper - too few arguments #1",
+   "test": "helpers > built-in helpers malformed arguments  > if helper - too few arguments",
+   "template": "{{#if}}{{/if}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": {
+      "$regex": "#if requires exactly one argument",
+      "flags": ""
+     },
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "helpers.js > helpers > built-in helpers malformed arguments  > if helper - too many arguments, string #1",
+   "test": "helpers > built-in helpers malformed arguments  > if helper - too many arguments, string",
+   "template": "{{#if test \"string\"}}{{/if}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": {
+      "$regex": "#if requires exactly one argument",
+      "flags": ""
+     },
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "helpers.js > helpers > built-in helpers malformed arguments  > if helper - too many arguments, undefined #1",
+   "test": "helpers > built-in helpers malformed arguments  > if helper - too many arguments, undefined",
+   "template": "{{#if test undefined}}{{/if}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": {
+      "$regex": "#if requires exactly one argument",
+      "flags": ""
+     },
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "helpers.js > helpers > built-in helpers malformed arguments  > if helper - too many arguments, null #1",
+   "test": "helpers > built-in helpers malformed arguments  > if helper - too many arguments, null",
+   "template": "{{#if test null}}{{/if}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": {
+      "$regex": "#if requires exactly one argument",
+      "flags": ""
+     },
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "helpers.js > helpers > built-in helpers malformed arguments  > unless helper - too few arguments #1",
+   "test": "helpers > built-in helpers malformed arguments  > unless helper - too few arguments",
+   "template": "{{#unless}}{{/unless}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": {
+      "$regex": "#unless requires exactly one argument",
+      "flags": ""
+     },
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "helpers.js > helpers > built-in helpers malformed arguments  > unless helper - too many arguments #1",
+   "test": "helpers > built-in helpers malformed arguments  > unless helper - too many arguments",
+   "template": "{{#unless test null}}{{/unless}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": {
+      "$regex": "#unless requires exactly one argument",
+      "flags": ""
+     },
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "helpers.js > helpers > built-in helpers malformed arguments  > with helper - too few arguments #1",
+   "test": "helpers > built-in helpers malformed arguments  > with helper - too few arguments",
+   "template": "{{#with}}{{/with}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": {
+      "$regex": "#with requires exactly one argument",
+      "flags": ""
+     },
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "helpers.js > helpers > built-in helpers malformed arguments  > with helper - too many arguments #1",
+   "test": "helpers > built-in helpers malformed arguments  > with helper - too many arguments",
+   "template": "{{#with test \"string\"}}{{/with}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": {
+      "$regex": "#with requires exactly one argument",
+      "flags": ""
+     },
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "helpers.js > helpers > the lookupProperty-option > should be passed to custom helpers #1",
+   "test": "helpers > the lookupProperty-option > should be passed to custom helpers",
+   "template": "{{testHelper}}",
+   "input": {
+    "testProperty": "abc"
+   },
+   "helpers": {
+    "testHelper": {
+     "$fn": "testHelper",
+     "src": "function testHelper(options) {\r\n          return options.lookupProperty(this, 'testProperty');\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "abc"
+   },
+   "needsJs": [
+    "helpers.testHelper: function"
+   ]
+  }
+ ]
+}

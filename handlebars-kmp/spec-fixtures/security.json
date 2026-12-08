@@ -1,0 +1,701 @@
+{
+ "source": "handlebars.js spec/security.js",
+ "cases": [
+  {
+   "id": "security.js > security issues > GH-1495: Prevent Remote Code Execution via constructor > should not allow constructors to be accessed #1",
+   "test": "security issues > GH-1495: Prevent Remote Code Execution via constructor > should not allow constructors to be accessed",
+   "template": "{{lookup (lookup this \"constructor\") \"name\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1495: Prevent Remote Code Execution via constructor > should not allow constructors to be accessed #2",
+   "test": "security issues > GH-1495: Prevent Remote Code Execution via constructor > should not allow constructors to be accessed",
+   "template": "{{constructor.name}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1495: Prevent Remote Code Execution via constructor > GH-1603: should not allow constructors to be accessed (lookup via toString) #1",
+   "test": "security issues > GH-1495: Prevent Remote Code Execution via constructor > GH-1603: should not allow constructors to be accessed (lookup via toString)",
+   "template": "{{lookup (lookup this (list \"constructor\")) \"name\"}}",
+   "input": {},
+   "helpers": {
+    "list": {
+     "$fn": "",
+     "src": "function(element) {\r\n          return [element];\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   },
+   "needsJs": [
+    "helpers.list: function"
+   ]
+  },
+  {
+   "id": "security.js > security issues > GH-1495: Prevent Remote Code Execution via constructor > should allow the \"constructor\" property to be accessed if it is an \"ownProperty\" #1",
+   "test": "security issues > GH-1495: Prevent Remote Code Execution via constructor > should allow the \"constructor\" property to be accessed if it is an \"ownProperty\"",
+   "template": "{{constructor.name}}",
+   "input": {
+    "constructor": {
+     "name": "here we go"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "here we go"
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1495: Prevent Remote Code Execution via constructor > should allow the \"constructor\" property to be accessed if it is an \"ownProperty\" #2",
+   "test": "security issues > GH-1495: Prevent Remote Code Execution via constructor > should allow the \"constructor\" property to be accessed if it is an \"ownProperty\"",
+   "template": "{{lookup (lookup this \"constructor\") \"name\"}}",
+   "input": {
+    "constructor": {
+     "name": "here we go"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "here we go"
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1495: Prevent Remote Code Execution via constructor > should allow the \"constructor\" property to be accessed if it is an \"own property\" #1",
+   "test": "security issues > GH-1495: Prevent Remote Code Execution via constructor > should allow the \"constructor\" property to be accessed if it is an \"own property\"",
+   "template": "{{lookup (lookup this \"constructor\") \"name\"}}",
+   "input": {
+    "constructor": {
+     "name": "here we go"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "here we go"
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1495: Prevent Remote Code Execution via constructor > should not allow constructors to be accessed through prototype objects #1",
+   "test": "security issues > GH-1495: Prevent Remote Code Execution via constructor > should not allow constructors to be accessed through prototype objects",
+   "template": "{{lookup (lookup fn \"__proto__\") \"constructor\"}}",
+   "input": {
+    "fn": {
+     "$fn": "fn",
+     "src": "function() {}"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {
+    "allowProtoMethodsByDefault": true
+   },
+   "expect": {
+    "output": ""
+   },
+   "needsJs": [
+    "input.fn: function"
+   ]
+  },
+  {
+   "id": "security.js > security issues > GH-1495: Prevent Remote Code Execution via constructor > should allow own \"constructor\" data that is not a function #1",
+   "test": "security issues > GH-1495: Prevent Remote Code Execution via constructor > should allow own \"constructor\" data that is not a function",
+   "template": "{{constructor.name}}",
+   "input": {
+    "constructor": {
+     "name": "cyclic",
+     "prototype": {
+      "$cycle": true
+     }
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "cyclic"
+   },
+   "needsJs": [
+    "input.constructor.prototype: cyclic"
+   ]
+  },
+  {
+   "id": "security.js > security issues > GH-1495: Prevent Remote Code Execution via constructor > should allow own \"constructor\" data that is not a function #2",
+   "test": "security issues > GH-1495: Prevent Remote Code Execution via constructor > should allow own \"constructor\" data that is not a function",
+   "template": "{{constructor.name}}",
+   "input": {
+    "constructor": {
+     "name": "guarded"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "guarded"
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1558: Prevent explicit call of helperMissing-helpers > without the option \"allowExplicitCallOfHelperMissing\" > should throw an exception when calling  \"{{helperMissing}}\"  #1",
+   "test": "security issues > GH-1558: Prevent explicit call of helperMissing-helpers > without the option \"allowExplicitCallOfHelperMissing\" > should throw an exception when calling  \"{{helperMissing}}\" ",
+   "template": "{{helperMissing}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1558: Prevent explicit call of helperMissing-helpers > without the option \"allowExplicitCallOfHelperMissing\" > should throw an exception when calling  \"{{#helperMissing}}{{/helperMissing}}\"  #1",
+   "test": "security issues > GH-1558: Prevent explicit call of helperMissing-helpers > without the option \"allowExplicitCallOfHelperMissing\" > should throw an exception when calling  \"{{#helperMissing}}{{/helperMissing}}\" ",
+   "template": "{{#helperMissing}}{{/helperMissing}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1558: Prevent explicit call of helperMissing-helpers > without the option \"allowExplicitCallOfHelperMissing\" > should throw an exception when calling  \"{{#blockHelperMissing .}}{{/blockHelperMissing}}\" #1",
+   "test": "security issues > GH-1558: Prevent explicit call of helperMissing-helpers > without the option \"allowExplicitCallOfHelperMissing\" > should throw an exception when calling  \"{{#blockHelperMissing .}}{{/blockHelperMissing}}\"",
+   "template": "{{#blockHelperMissing .}}{{/blockHelperMissing}}",
+   "input": {
+    "fn": {
+     "$fn": "fn",
+     "src": "function() {\r\n              return 'functionInData';\r\n            }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": null
+    }
+   },
+   "needsJs": [
+    "input.fn: function"
+   ]
+  },
+  {
+   "id": "security.js > security issues > GH-1563 > should not allow to access constructor after overriding via __defineGetter__ #1",
+   "test": "security issues > GH-1563 > should not allow to access constructor after overriding via __defineGetter__",
+   "template": "{{__defineGetter__ \"undefined\" valueOf }}{{#with __lookupGetter__ }}{{__defineGetter__ \"propertyIsEnumerable\" (this.bind (this.bind 1)) }}{{constructor.name}}{{/with}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": {
+      "$regex": "Missing helper: \"__defineGetter__\"",
+      "flags": ""
+     },
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{constructor}} > by default #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{constructor}} > by default",
+   "template": "{{constructor}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{constructor}} >  with proto-access enabled #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{constructor}} >  with proto-access enabled",
+   "template": "{{constructor}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {
+    "allowProtoPropertiesByDefault": true,
+    "allowProtoMethodsByDefault": true
+   },
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{__defineGetter__}} > by default #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{__defineGetter__}} > by default",
+   "template": "{{__defineGetter__}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{__defineGetter__}} >  with proto-access enabled #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{__defineGetter__}} >  with proto-access enabled",
+   "template": "{{__defineGetter__}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {
+    "allowProtoPropertiesByDefault": true,
+    "allowProtoMethodsByDefault": true
+   },
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{__defineSetter__}} > by default #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{__defineSetter__}} > by default",
+   "template": "{{__defineSetter__}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{__defineSetter__}} >  with proto-access enabled #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{__defineSetter__}} >  with proto-access enabled",
+   "template": "{{__defineSetter__}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {
+    "allowProtoPropertiesByDefault": true,
+    "allowProtoMethodsByDefault": true
+   },
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{__lookupGetter__}} > by default #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{__lookupGetter__}} > by default",
+   "template": "{{__lookupGetter__}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{__lookupGetter__}} >  with proto-access enabled #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{__lookupGetter__}} >  with proto-access enabled",
+   "template": "{{__lookupGetter__}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {
+    "allowProtoPropertiesByDefault": true,
+    "allowProtoMethodsByDefault": true
+   },
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{__lookupSetter__}} > by default #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{__lookupSetter__}} > by default",
+   "template": "{{__lookupSetter__}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{__lookupSetter__}} >  with proto-access enabled #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{__lookupSetter__}} >  with proto-access enabled",
+   "template": "{{__lookupSetter__}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {
+    "allowProtoPropertiesByDefault": true,
+    "allowProtoMethodsByDefault": true
+   },
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{__proto__}} > by default #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{__proto__}} > by default",
+   "template": "{{__proto__}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{__proto__}} >  with proto-access enabled #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{__proto__}} >  with proto-access enabled",
+   "template": "{{__proto__}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {
+    "allowProtoPropertiesByDefault": true,
+    "allowProtoMethodsByDefault": true
+   },
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"constructor\"}} > by default #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"constructor\"}} > by default",
+   "template": "{{lookup this \"constructor\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"constructor\"}} >  with proto-access enabled #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"constructor\"}} >  with proto-access enabled",
+   "template": "{{lookup this \"constructor\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {
+    "allowProtoPropertiesByDefault": true,
+    "allowProtoMethodsByDefault": true
+   },
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__defineGetter__\"}} > by default #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__defineGetter__\"}} > by default",
+   "template": "{{lookup this \"__defineGetter__\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__defineGetter__\"}} >  with proto-access enabled #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__defineGetter__\"}} >  with proto-access enabled",
+   "template": "{{lookup this \"__defineGetter__\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {
+    "allowProtoPropertiesByDefault": true,
+    "allowProtoMethodsByDefault": true
+   },
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__defineSetter__\"}} > by default #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__defineSetter__\"}} > by default",
+   "template": "{{lookup this \"__defineSetter__\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__defineSetter__\"}} >  with proto-access enabled #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__defineSetter__\"}} >  with proto-access enabled",
+   "template": "{{lookup this \"__defineSetter__\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {
+    "allowProtoPropertiesByDefault": true,
+    "allowProtoMethodsByDefault": true
+   },
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__lookupGetter__\"}} > by default #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__lookupGetter__\"}} > by default",
+   "template": "{{lookup this \"__lookupGetter__\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__lookupGetter__\"}} >  with proto-access enabled #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__lookupGetter__\"}} >  with proto-access enabled",
+   "template": "{{lookup this \"__lookupGetter__\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {
+    "allowProtoPropertiesByDefault": true,
+    "allowProtoMethodsByDefault": true
+   },
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__lookupSetter__\"}} > by default #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__lookupSetter__\"}} > by default",
+   "template": "{{lookup this \"__lookupSetter__\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__lookupSetter__\"}} >  with proto-access enabled #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__lookupSetter__\"}} >  with proto-access enabled",
+   "template": "{{lookup this \"__lookupSetter__\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {
+    "allowProtoPropertiesByDefault": true,
+    "allowProtoMethodsByDefault": true
+   },
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__proto__\"}} > by default #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__proto__\"}} > by default",
+   "template": "{{lookup this \"__proto__\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__proto__\"}} >  with proto-access enabled #1",
+   "test": "security issues > GH-1595: dangerous properties > access should be denied to {{lookup this \"__proto__\"}} >  with proto-access enabled",
+   "template": "{{lookup this \"__proto__\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {
+    "allowProtoPropertiesByDefault": true,
+    "allowProtoMethodsByDefault": true
+   },
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "security.js > security issues > escapes template variables > in compat mode #1",
+   "test": "security issues > escapes template variables > in compat mode",
+   "template": "{{'a\\b'}}",
+   "input": {
+    "a\\b": "c"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "compat": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "c"
+   }
+  },
+  {
+   "id": "security.js > security issues > escapes template variables > in default mode #1",
+   "test": "security issues > escapes template variables > in default mode",
+   "template": "{{'a\\b'}}",
+   "input": {
+    "a\\b": "c"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "$js": "undefined"
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "c"
+   }
+  },
+  {
+   "id": "security.js > security issues > escapes template variables > in default mode #1",
+   "test": "security issues > escapes template variables > in default mode",
+   "template": "{{'a\\b'}}",
+   "input": {
+    "a\\b": "c"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "strict": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "c"
+   }
+  },
+  {
+   "id": "security.js > security issues > GHSA-442j-39wm-28r2: lookup must return checked value > should use the validated value from lookupProperty() in compat mode #1",
+   "test": "security issues > GHSA-442j-39wm-28r2: lookup must return checked value > should use the validated value from lookupProperty() in compat mode",
+   "template": "{{#with child}}{{unstable}}{{/with}}",
+   "input": {
+    "child": {}
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "compat": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "first-read"
+   },
+   "needsJs": [
+    "input.unstable: accessor"
+   ]
+  }
+ ]
+}

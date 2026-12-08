@@ -1,0 +1,406 @@
+{
+ "source": "handlebars.js spec/builtins.js",
+ "cases": [
+  {
+   "id": "builtins.js > builtin helpers > #if > if #1",
+   "test": "builtin helpers > #if > if",
+   "template": "{{#if goodbye}}GOODBYE {{/if}}cruel {{world}}!",
+   "input": {
+    "goodbye": true,
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE cruel world!"
+   },
+   "message": "if with boolean argument shows the contents when true"
+  },
+  {
+   "id": "builtins.js > builtin helpers > #if > if #2",
+   "test": "builtin helpers > #if > if",
+   "template": "{{#if goodbye}}GOODBYE {{/if}}cruel {{world}}!",
+   "input": {
+    "goodbye": "dummy",
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE cruel world!"
+   },
+   "message": "if with string argument shows the contents"
+  },
+  {
+   "id": "builtins.js > builtin helpers > #if > if #3",
+   "test": "builtin helpers > #if > if",
+   "template": "{{#if goodbye}}GOODBYE {{/if}}cruel {{world}}!",
+   "input": {
+    "goodbye": false,
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "cruel world!"
+   },
+   "message": "if with boolean argument does not show the contents when false"
+  },
+  {
+   "id": "builtins.js > builtin helpers > #if > if #4",
+   "test": "builtin helpers > #if > if",
+   "template": "{{#if goodbye}}GOODBYE {{/if}}cruel {{world}}!",
+   "input": {
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "cruel world!"
+   },
+   "message": "if with undefined does not show the contents"
+  },
+  {
+   "id": "builtins.js > builtin helpers > #if > if #5",
+   "test": "builtin helpers > #if > if",
+   "template": "{{#if goodbye}}GOODBYE {{/if}}cruel {{world}}!",
+   "input": {
+    "goodbye": [
+     "foo"
+    ],
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE cruel world!"
+   },
+   "message": "if with non-empty array shows the contents"
+  },
+  {
+   "id": "builtins.js > builtin helpers > #if > if #6",
+   "test": "builtin helpers > #if > if",
+   "template": "{{#if goodbye}}GOODBYE {{/if}}cruel {{world}}!",
+   "input": {
+    "goodbye": [],
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "cruel world!"
+   },
+   "message": "if with empty array does not show the contents"
+  },
+  {
+   "id": "builtins.js > builtin helpers > #if > if #7",
+   "test": "builtin helpers > #if > if",
+   "template": "{{#if goodbye}}GOODBYE {{/if}}cruel {{world}}!",
+   "input": {
+    "goodbye": 0,
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "cruel world!"
+   },
+   "message": "if with zero does not show the contents"
+  },
+  {
+   "id": "builtins.js > builtin helpers > #if > if #8",
+   "test": "builtin helpers > #if > if",
+   "template": "{{#if goodbye includeZero=true}}GOODBYE {{/if}}cruel {{world}}!",
+   "input": {
+    "goodbye": 0,
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE cruel world!"
+   },
+   "message": "if with zero does not show the contents"
+  },
+  {
+   "id": "builtins.js > builtin helpers > #if > if with function argument #1",
+   "test": "builtin helpers > #if > if with function argument",
+   "template": "{{#if goodbye}}GOODBYE {{/if}}cruel {{world}}!",
+   "input": {
+    "goodbye": {
+     "$fn": "goodbye",
+     "src": "function() {\r\n            return true;\r\n          }"
+    },
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE cruel world!"
+   },
+   "message": "if with function shows the contents when function returns true",
+   "needsJs": [
+    "input.goodbye: function"
+   ]
+  },
+  {
+   "id": "builtins.js > builtin helpers > #if > if with function argument #2",
+   "test": "builtin helpers > #if > if with function argument",
+   "template": "{{#if goodbye}}GOODBYE {{/if}}cruel {{world}}!",
+   "input": {
+    "goodbye": {
+     "$fn": "goodbye",
+     "src": "function() {\r\n            return this.world;\r\n          }"
+    },
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE cruel world!"
+   },
+   "message": "if with function shows the contents when function returns string",
+   "needsJs": [
+    "input.goodbye: function"
+   ]
+  },
+  {
+   "id": "builtins.js > builtin helpers > #if > if with function argument #3",
+   "test": "builtin helpers > #if > if with function argument",
+   "template": "{{#if goodbye}}GOODBYE {{/if}}cruel {{world}}!",
+   "input": {
+    "goodbye": {
+     "$fn": "goodbye",
+     "src": "function() {\r\n            return false;\r\n          }"
+    },
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "cruel world!"
+   },
+   "message": "if with function does not show the contents when returns false",
+   "needsJs": [
+    "input.goodbye: function"
+   ]
+  },
+  {
+   "id": "builtins.js > builtin helpers > #if > if with function argument #4",
+   "test": "builtin helpers > #if > if with function argument",
+   "template": "{{#if goodbye}}GOODBYE {{/if}}cruel {{world}}!",
+   "input": {
+    "goodbye": {
+     "$fn": "goodbye",
+     "src": "function() {\r\n            return this.foo;\r\n          }"
+    },
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "cruel world!"
+   },
+   "message": "if with function does not show the contents when returns undefined",
+   "needsJs": [
+    "input.goodbye: function"
+   ]
+  },
+  {
+   "id": "builtins.js > builtin helpers > #if > should not change the depth list #1",
+   "test": "builtin helpers > #if > should not change the depth list",
+   "template": "{{#with foo}}{{#if goodbye}}GOODBYE cruel {{../world}}!{{/if}}{{/with}}",
+   "input": {
+    "foo": {
+     "goodbye": true
+    },
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE cruel world!"
+   }
+  },
+  {
+   "id": "builtins.js > builtin helpers > #with > with #1",
+   "test": "builtin helpers > #with > with",
+   "template": "{{#with person}}{{first}} {{last}}{{/with}}",
+   "input": {
+    "person": {
+     "first": "Alan",
+     "last": "Johnson"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Alan Johnson"
+   }
+  },
+  {
+   "id": "builtins.js > builtin helpers > #with > with with function argument #1",
+   "test": "builtin helpers > #with > with with function argument",
+   "template": "{{#with person}}{{first}} {{last}}{{/with}}",
+   "input": {
+    "person": {
+     "$fn": "person",
+     "src": "function() {\r\n            return {\r\n              first: 'Alan',\r\n              last: 'Johnson'\r\n            };\r\n          }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Alan Johnson"
+   },
+   "needsJs": [
+    "input.person: function"
+   ]
+  },
+  {
+   "id": "builtins.js > builtin helpers > #with > with with else #1",
+   "test": "builtin helpers > #with > with with else",
+   "template": "{{#with person}}Person is present{{else}}Person is not present{{/with}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Person is not present"
+   }
+  },
+  {
+   "id": "builtins.js > builtin helpers > #with > with provides block parameter #1",
+   "test": "builtin helpers > #with > with provides block parameter",
+   "template": "{{#with person as |foo|}}{{foo.first}} {{last}}{{/with}}",
+   "input": {
+    "person": {
+     "first": "Alan",
+     "last": "Johnson"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Alan Johnson"
+   }
+  },
+  {
+   "id": "builtins.js > builtin helpers > #with > works when data is disabled #1",
+   "test": "builtin helpers > #with > works when data is disabled",
+   "template": "{{#with person as |foo|}}{{foo.first}} {{last}}{{/with}}",
+   "input": {
+    "person": {
+     "first": "Alan",
+     "last": "Johnson"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "data": false
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Alan Johnson"
+   }
+  },
+  {
+   "id": "builtins.js > builtin helpers > #lookup > should lookup arbitrary content #1",
+   "test": "builtin helpers > #lookup > should lookup arbitrary content",
+   "template": "{{#each goodbyes}}{{lookup ../data .}}{{/each}}",
+   "input": {
+    "goodbyes": [
+     0,
+     1
+    ],
+    "data": [
+     "foo",
+     "bar"
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foobar"
+   }
+  },
+  {
+   "id": "builtins.js > builtin helpers > #lookup > should not fail on undefined value #1",
+   "test": "builtin helpers > #lookup > should not fail on undefined value",
+   "template": "{{#each goodbyes}}{{lookup ../bar .}}{{/each}}",
+   "input": {
+    "goodbyes": [
+     0,
+     1
+    ],
+    "data": [
+     "foo",
+     "bar"
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  }
+ ]
+}

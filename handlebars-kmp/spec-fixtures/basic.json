@@ -1,0 +1,1660 @@
+{
+ "source": "handlebars.js spec/basic.js",
+ "cases": [
+  {
+   "id": "basic.js > basic context > most basic #1",
+   "test": "basic context > most basic",
+   "template": "{{foo}}",
+   "input": {
+    "foo": "foo"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo"
+   }
+  },
+  {
+   "id": "basic.js > basic context > escaping #1",
+   "test": "basic context > escaping",
+   "template": "\\{{foo}}",
+   "input": {
+    "foo": "food"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "{{foo}}"
+   }
+  },
+  {
+   "id": "basic.js > basic context > escaping #2",
+   "test": "basic context > escaping",
+   "template": "content \\{{foo}}",
+   "input": {
+    "foo": "food"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "content {{foo}}"
+   }
+  },
+  {
+   "id": "basic.js > basic context > escaping #3",
+   "test": "basic context > escaping",
+   "template": "\\\\{{foo}}",
+   "input": {
+    "foo": "food"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "\\food"
+   }
+  },
+  {
+   "id": "basic.js > basic context > escaping #4",
+   "test": "basic context > escaping",
+   "template": "content \\\\{{foo}}",
+   "input": {
+    "foo": "food"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "content \\food"
+   }
+  },
+  {
+   "id": "basic.js > basic context > escaping #5",
+   "test": "basic context > escaping",
+   "template": "\\\\ {{foo}}",
+   "input": {
+    "foo": "food"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "\\\\ food"
+   }
+  },
+  {
+   "id": "basic.js > basic context > compiling with a basic context #1",
+   "test": "basic context > compiling with a basic context",
+   "template": "Goodbye\n{{cruel}}\n{{world}}!",
+   "input": {
+    "cruel": "cruel",
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye\ncruel\nworld!"
+   },
+   "message": "It works if all the required keys are provided"
+  },
+  {
+   "id": "basic.js > basic context > compiling with a string context #1",
+   "test": "basic context > compiling with a string context",
+   "template": "{{.}}{{length}}",
+   "input": "bye",
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bye3"
+   }
+  },
+  {
+   "id": "basic.js > basic context > compiling with an undefined context #1",
+   "test": "basic context > compiling with an undefined context",
+   "template": "Goodbye\n{{cruel}}\n{{world.bar}}!",
+   "input": {
+    "$js": "undefined"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye\n\n!"
+   }
+  },
+  {
+   "id": "basic.js > basic context > compiling with an undefined context #2",
+   "test": "basic context > compiling with an undefined context",
+   "template": "{{#unless foo}}Goodbye{{../test}}{{test2}}{{/unless}}",
+   "input": {
+    "$js": "undefined"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye"
+   }
+  },
+  {
+   "id": "basic.js > basic context > comments #1",
+   "test": "basic context > comments",
+   "template": "{{! Goodbye}}Goodbye\n{{cruel}}\n{{world}}!",
+   "input": {
+    "cruel": "cruel",
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye\ncruel\nworld!"
+   },
+   "message": "comments are ignored"
+  },
+  {
+   "id": "basic.js > basic context > comments #2",
+   "test": "basic context > comments",
+   "template": "    {{~! comment ~}}      blah",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "blah"
+   }
+  },
+  {
+   "id": "basic.js > basic context > comments #3",
+   "test": "basic context > comments",
+   "template": "    {{~!-- long-comment --~}}      blah",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "blah"
+   }
+  },
+  {
+   "id": "basic.js > basic context > comments #4",
+   "test": "basic context > comments",
+   "template": "    {{! comment ~}}      blah",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "    blah"
+   }
+  },
+  {
+   "id": "basic.js > basic context > comments #5",
+   "test": "basic context > comments",
+   "template": "    {{!-- long-comment --~}}      blah",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "    blah"
+   }
+  },
+  {
+   "id": "basic.js > basic context > comments #6",
+   "test": "basic context > comments",
+   "template": "    {{~! comment}}      blah",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "      blah"
+   }
+  },
+  {
+   "id": "basic.js > basic context > comments #7",
+   "test": "basic context > comments",
+   "template": "    {{~!-- long-comment --}}      blah",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "      blah"
+   }
+  },
+  {
+   "id": "basic.js > basic context > boolean #1",
+   "test": "basic context > boolean",
+   "template": "{{#goodbye}}GOODBYE {{/goodbye}}cruel {{world}}!",
+   "input": {
+    "goodbye": true,
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "GOODBYE cruel world!"
+   },
+   "message": "booleans show the contents when true"
+  },
+  {
+   "id": "basic.js > basic context > boolean #2",
+   "test": "basic context > boolean",
+   "template": "{{#goodbye}}GOODBYE {{/goodbye}}cruel {{world}}!",
+   "input": {
+    "goodbye": false,
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "cruel world!"
+   },
+   "message": "booleans do not show the contents when false"
+  },
+  {
+   "id": "basic.js > basic context > zeros #1",
+   "test": "basic context > zeros",
+   "template": "num1: {{num1}}, num2: {{num2}}",
+   "input": {
+    "num1": 42,
+    "num2": 0
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "num1: 42, num2: 0"
+   }
+  },
+  {
+   "id": "basic.js > basic context > zeros #2",
+   "test": "basic context > zeros",
+   "template": "num: {{.}}",
+   "input": 0,
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "num: 0"
+   }
+  },
+  {
+   "id": "basic.js > basic context > zeros #3",
+   "test": "basic context > zeros",
+   "template": "num: {{num1/num2}}",
+   "input": {
+    "num1": {
+     "num2": 0
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "num: 0"
+   }
+  },
+  {
+   "id": "basic.js > basic context > false #1",
+   "test": "basic context > false",
+   "template": "val1: {{val1}}, val2: {{val2}}",
+   "input": {
+    "val1": false,
+    "val2": {
+     "$instance": "Boolean",
+     "props": {}
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "val1: false, val2: false"
+   },
+   "needsJs": [
+    "input.val2: instance of Boolean"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > false #2",
+   "test": "basic context > false",
+   "template": "val: {{.}}",
+   "input": false,
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "val: false"
+   }
+  },
+  {
+   "id": "basic.js > basic context > false #3",
+   "test": "basic context > false",
+   "template": "val: {{val1/val2}}",
+   "input": {
+    "val1": {
+     "val2": false
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "val: false"
+   }
+  },
+  {
+   "id": "basic.js > basic context > false #4",
+   "test": "basic context > false",
+   "template": "val1: {{{val1}}}, val2: {{{val2}}}",
+   "input": {
+    "val1": false,
+    "val2": {
+     "$instance": "Boolean",
+     "props": {}
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "val1: false, val2: false"
+   },
+   "needsJs": [
+    "input.val2: instance of Boolean"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > false #5",
+   "test": "basic context > false",
+   "template": "val: {{{val1/val2}}}",
+   "input": {
+    "val1": {
+     "val2": false
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "val: false"
+   }
+  },
+  {
+   "id": "basic.js > basic context > should handle undefined and null #1",
+   "test": "basic context > should handle undefined and null",
+   "template": "{{awesome undefined null}}",
+   "input": {
+    "awesome": {
+     "$fn": "awesome",
+     "src": "function(_undefined, _null, options) {\r\n          return (\r\n            (_undefined === undefined) +\r\n            ' ' +\r\n            (_null === null) +\r\n            ' ' +\r\n            typeof options\r\n          );\r\n        }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "true true object"
+   },
+   "needsJs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > should handle undefined and null #2",
+   "test": "basic context > should handle undefined and null",
+   "template": "{{undefined}}",
+   "input": {
+    "undefined": {
+     "$fn": "undefined",
+     "src": "function() {\r\n          return 'undefined!';\r\n        }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "undefined!"
+   },
+   "needsJs": [
+    "input.undefined: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > should handle undefined and null #3",
+   "test": "basic context > should handle undefined and null",
+   "template": "{{null}}",
+   "input": {
+    "null": {
+     "$fn": "null",
+     "src": "function() {\r\n          return 'null!';\r\n        }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "null!"
+   },
+   "needsJs": [
+    "input.null: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > newlines #1",
+   "test": "basic context > newlines",
+   "template": "Alan's\nTest",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Alan's\nTest"
+   }
+  },
+  {
+   "id": "basic.js > basic context > newlines #2",
+   "test": "basic context > newlines",
+   "template": "Alan's\rTest",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Alan's\rTest"
+   }
+  },
+  {
+   "id": "basic.js > basic context > escaping text #1",
+   "test": "basic context > escaping text",
+   "template": "Awesome's",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Awesome's"
+   },
+   "message": "text is escaped so that it doesn't get caught on single quotes"
+  },
+  {
+   "id": "basic.js > basic context > escaping text #2",
+   "test": "basic context > escaping text",
+   "template": "Awesome\\",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Awesome\\"
+   },
+   "message": "text is escaped so that the closing quote can't be ignored"
+  },
+  {
+   "id": "basic.js > basic context > escaping text #3",
+   "test": "basic context > escaping text",
+   "template": "Awesome\\\\ foo",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Awesome\\\\ foo"
+   },
+   "message": "text is escaped so that it doesn't mess up backslashes"
+  },
+  {
+   "id": "basic.js > basic context > escaping text #4",
+   "test": "basic context > escaping text",
+   "template": "Awesome {{foo}}",
+   "input": {
+    "foo": "\\"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Awesome \\"
+   },
+   "message": "text is escaped so that it doesn't mess up backslashes"
+  },
+  {
+   "id": "basic.js > basic context > escaping text #5",
+   "test": "basic context > escaping text",
+   "template": " ' ' ",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": " ' ' "
+   },
+   "message": "double quotes never produce invalid javascript"
+  },
+  {
+   "id": "basic.js > basic context > escaping expressions #1",
+   "test": "basic context > escaping expressions",
+   "template": "{{{awesome}}}",
+   "input": {
+    "awesome": "&'\\<>"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "&'\\<>"
+   },
+   "message": "expressions with 3 handlebars aren't escaped"
+  },
+  {
+   "id": "basic.js > basic context > escaping expressions #2",
+   "test": "basic context > escaping expressions",
+   "template": "{{&awesome}}",
+   "input": {
+    "awesome": "&'\\<>"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "&'\\<>"
+   },
+   "message": "expressions with {{& handlebars aren't escaped"
+  },
+  {
+   "id": "basic.js > basic context > escaping expressions #3",
+   "test": "basic context > escaping expressions",
+   "template": "{{awesome}}",
+   "input": {
+    "awesome": "&\"'`\\<>"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "&amp;&quot;&#x27;&#x60;\\&lt;&gt;"
+   },
+   "message": "by default expressions should be escaped"
+  },
+  {
+   "id": "basic.js > basic context > escaping expressions #4",
+   "test": "basic context > escaping expressions",
+   "template": "{{awesome}}",
+   "input": {
+    "awesome": "Escaped, <b> looks like: &lt;b&gt;"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Escaped, &lt;b&gt; looks like: &amp;lt;b&amp;gt;"
+   },
+   "message": "escaping should properly handle amperstands"
+  },
+  {
+   "id": "basic.js > basic context > functions returning safestrings shouldn't be escaped #1",
+   "test": "basic context > functions returning safestrings shouldn't be escaped",
+   "template": "{{awesome}}",
+   "input": {
+    "awesome": {
+     "$fn": "awesome",
+     "src": "function() {\r\n          return new Handlebars.SafeString(\"&'\\\\<>\");\r\n        }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "&'\\<>"
+   },
+   "message": "functions returning safestrings aren't escaped",
+   "needsJs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > functions #1",
+   "test": "basic context > functions",
+   "template": "{{awesome}}",
+   "input": {
+    "awesome": {
+     "$fn": "awesome",
+     "src": "function() {\r\n          return 'Awesome';\r\n        }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Awesome"
+   },
+   "message": "functions are called and render their output",
+   "needsJs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > functions #2",
+   "test": "basic context > functions",
+   "template": "{{awesome}}",
+   "input": {
+    "awesome": {
+     "$fn": "awesome",
+     "src": "function() {\r\n          return this.more;\r\n        }"
+    },
+    "more": "More awesome"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "More awesome"
+   },
+   "message": "functions are bound to the context",
+   "needsJs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > functions with context argument #1",
+   "test": "basic context > functions with context argument",
+   "template": "{{awesome frank}}",
+   "input": {
+    "awesome": {
+     "$fn": "awesome",
+     "src": "function(context) {\r\n          return context;\r\n        }"
+    },
+    "frank": "Frank"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Frank"
+   },
+   "message": "functions are called with context arguments",
+   "needsJs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > pathed functions with context argument #1",
+   "test": "basic context > pathed functions with context argument",
+   "template": "{{bar.awesome frank}}",
+   "input": {
+    "bar": {
+     "awesome": {
+      "$fn": "awesome",
+      "src": "function(context) {\r\n            return context;\r\n          }"
+     }
+    },
+    "frank": "Frank"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Frank"
+   },
+   "message": "functions are called with context arguments",
+   "needsJs": [
+    "input.bar.awesome: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > depthed functions with context argument #1",
+   "test": "basic context > depthed functions with context argument",
+   "template": "{{#with frank}}{{../awesome .}}{{/with}}",
+   "input": {
+    "awesome": {
+     "$fn": "awesome",
+     "src": "function(context) {\r\n          return context;\r\n        }"
+    },
+    "frank": "Frank"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Frank"
+   },
+   "message": "functions are called with context arguments",
+   "needsJs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > block functions with context argument #1",
+   "test": "basic context > block functions with context argument",
+   "template": "{{#awesome 1}}inner {{.}}{{/awesome}}",
+   "input": {
+    "awesome": {
+     "$fn": "awesome",
+     "src": "function(context, options) {\r\n          return options.fn(context);\r\n        }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "inner 1"
+   },
+   "message": "block functions are called with context and options",
+   "needsJs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > depthed block functions with context argument #1",
+   "test": "basic context > depthed block functions with context argument",
+   "template": "{{#with value}}{{#../awesome 1}}inner {{.}}{{/../awesome}}{{/with}}",
+   "input": {
+    "value": true,
+    "awesome": {
+     "$fn": "awesome",
+     "src": "function(context, options) {\r\n          return options.fn(context);\r\n        }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "inner 1"
+   },
+   "message": "block functions are called with context and options",
+   "needsJs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > block functions without context argument #1",
+   "test": "basic context > block functions without context argument",
+   "template": "{{#awesome}}inner{{/awesome}}",
+   "input": {
+    "awesome": {
+     "$fn": "awesome",
+     "src": "function(options) {\r\n          return options.fn(this);\r\n        }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "inner"
+   },
+   "message": "block functions are called with options",
+   "needsJs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > pathed block functions without context argument #1",
+   "test": "basic context > pathed block functions without context argument",
+   "template": "{{#foo.awesome}}inner{{/foo.awesome}}",
+   "input": {
+    "foo": {
+     "awesome": {
+      "$fn": "awesome",
+      "src": "function() {\r\n            return this;\r\n          }"
+     }
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "inner"
+   },
+   "message": "block functions are called with options",
+   "needsJs": [
+    "input.foo.awesome: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > depthed block functions without context argument #1",
+   "test": "basic context > depthed block functions without context argument",
+   "template": "{{#with value}}{{#../awesome}}inner{{/../awesome}}{{/with}}",
+   "input": {
+    "value": true,
+    "awesome": {
+     "$fn": "awesome",
+     "src": "function() {\r\n          return this;\r\n        }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "inner"
+   },
+   "message": "block functions are called with options",
+   "needsJs": [
+    "input.awesome: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > paths with hyphens #1",
+   "test": "basic context > paths with hyphens",
+   "template": "{{foo-bar}}",
+   "input": {
+    "foo-bar": "baz"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "baz"
+   },
+   "message": "Paths can contain hyphens (-)"
+  },
+  {
+   "id": "basic.js > basic context > paths with hyphens #2",
+   "test": "basic context > paths with hyphens",
+   "template": "{{foo.foo-bar}}",
+   "input": {
+    "foo": {
+     "foo-bar": "baz"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "baz"
+   },
+   "message": "Paths can contain hyphens (-)"
+  },
+  {
+   "id": "basic.js > basic context > paths with hyphens #3",
+   "test": "basic context > paths with hyphens",
+   "template": "{{foo/foo-bar}}",
+   "input": {
+    "foo": {
+     "foo-bar": "baz"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "baz"
+   },
+   "message": "Paths can contain hyphens (-)"
+  },
+  {
+   "id": "basic.js > basic context > nested paths #1",
+   "test": "basic context > nested paths",
+   "template": "Goodbye {{alan/expression}} world!",
+   "input": {
+    "alan": {
+     "expression": "beautiful"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye beautiful world!"
+   },
+   "message": "Nested paths access nested objects"
+  },
+  {
+   "id": "basic.js > basic context > nested paths with empty string value #1",
+   "test": "basic context > nested paths with empty string value",
+   "template": "Goodbye {{alan/expression}} world!",
+   "input": {
+    "alan": {
+     "expression": ""
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye  world!"
+   },
+   "message": "Nested paths access nested objects with empty string"
+  },
+  {
+   "id": "basic.js > basic context > literal paths #1",
+   "test": "basic context > literal paths",
+   "template": "Goodbye {{[@alan]/expression}} world!",
+   "input": {
+    "@alan": {
+     "expression": "beautiful"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye beautiful world!"
+   },
+   "message": "Literal paths can be used"
+  },
+  {
+   "id": "basic.js > basic context > literal paths #2",
+   "test": "basic context > literal paths",
+   "template": "Goodbye {{[foo bar]/expression}} world!",
+   "input": {
+    "foo bar": {
+     "expression": "beautiful"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye beautiful world!"
+   },
+   "message": "Literal paths can be used"
+  },
+  {
+   "id": "basic.js > basic context > literal references #1",
+   "test": "basic context > literal references",
+   "template": "Goodbye {{[foo bar]}} world!",
+   "input": {
+    "foo bar": "beautiful"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye beautiful world!"
+   }
+  },
+  {
+   "id": "basic.js > basic context > literal references #2",
+   "test": "basic context > literal references",
+   "template": "Goodbye {{\"foo bar\"}} world!",
+   "input": {
+    "foo bar": "beautiful"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye beautiful world!"
+   }
+  },
+  {
+   "id": "basic.js > basic context > literal references #3",
+   "test": "basic context > literal references",
+   "template": "Goodbye {{'foo bar'}} world!",
+   "input": {
+    "foo bar": "beautiful"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye beautiful world!"
+   }
+  },
+  {
+   "id": "basic.js > basic context > literal references #4",
+   "test": "basic context > literal references",
+   "template": "Goodbye {{\"foo[bar\"}} world!",
+   "input": {
+    "foo[bar": "beautiful"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye beautiful world!"
+   }
+  },
+  {
+   "id": "basic.js > basic context > literal references #5",
+   "test": "basic context > literal references",
+   "template": "Goodbye {{\"foo'bar\"}} world!",
+   "input": {
+    "foo'bar": "beautiful"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye beautiful world!"
+   }
+  },
+  {
+   "id": "basic.js > basic context > literal references #6",
+   "test": "basic context > literal references",
+   "template": "Goodbye {{'foo\"bar'}} world!",
+   "input": {
+    "foo\"bar": "beautiful"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye beautiful world!"
+   }
+  },
+  {
+   "id": "basic.js > basic context > that current context path ({{.}}) doesn't hit helpers #1",
+   "test": "basic context > that current context path ({{.}}) doesn't hit helpers",
+   "template": "test: {{.}}",
+   "input": null,
+   "helpers": {
+    "helper": "awesome"
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "test: "
+   }
+  },
+  {
+   "id": "basic.js > basic context > complex but empty paths #1",
+   "test": "basic context > complex but empty paths",
+   "template": "{{person/name}}",
+   "input": {
+    "person": {
+     "name": null
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "basic.js > basic context > complex but empty paths #2",
+   "test": "basic context > complex but empty paths",
+   "template": "{{person/name}}",
+   "input": {
+    "person": {}
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "basic.js > basic context > this keyword in paths #1",
+   "test": "basic context > this keyword in paths",
+   "template": "{{#goodbyes}}{{this}}{{/goodbyes}}",
+   "input": {
+    "goodbyes": [
+     "goodbye",
+     "Goodbye",
+     "GOODBYE"
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "goodbyeGoodbyeGOODBYE"
+   },
+   "message": "This keyword in paths evaluates to current context"
+  },
+  {
+   "id": "basic.js > basic context > this keyword in paths #2",
+   "test": "basic context > this keyword in paths",
+   "template": "{{#hellos}}{{this/text}}{{/hellos}}",
+   "input": {
+    "hellos": [
+     {
+      "text": "hello"
+     },
+     {
+      "text": "Hello"
+     },
+     {
+      "text": "HELLO"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "helloHelloHELLO"
+   },
+   "message": "This keyword evaluates in more complex paths"
+  },
+  {
+   "id": "basic.js > basic context > this keyword nested inside path #1",
+   "test": "basic context > this keyword nested inside path",
+   "template": "{{#hellos}}{{text/this/foo}}{{/hellos}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": "Invalid path: text/this - 1:13"
+    }
+   }
+  },
+  {
+   "id": "basic.js > basic context > this keyword nested inside path #2",
+   "test": "basic context > this keyword nested inside path",
+   "template": "{{[this]}}",
+   "input": {
+    "this": "bar"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   }
+  },
+  {
+   "id": "basic.js > basic context > this keyword nested inside path #3",
+   "test": "basic context > this keyword nested inside path",
+   "template": "{{text/[this]}}",
+   "input": {
+    "text": {
+     "this": "bar"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   }
+  },
+  {
+   "id": "basic.js > basic context > this keyword in helpers #1",
+   "test": "basic context > this keyword in helpers",
+   "template": "{{#goodbyes}}{{foo this}}{{/goodbyes}}",
+   "input": {
+    "goodbyes": [
+     "goodbye",
+     "Goodbye",
+     "GOODBYE"
+    ]
+   },
+   "helpers": {
+    "foo": {
+     "$fn": "foo",
+     "src": "function(value) {\r\n        return 'bar ' + value;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar goodbyebar Goodbyebar GOODBYE"
+   },
+   "message": "This keyword in paths evaluates to current context",
+   "needsJs": [
+    "helpers.foo: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > this keyword in helpers #2",
+   "test": "basic context > this keyword in helpers",
+   "template": "{{#hellos}}{{foo this/text}}{{/hellos}}",
+   "input": {
+    "hellos": [
+     {
+      "text": "hello"
+     },
+     {
+      "text": "Hello"
+     },
+     {
+      "text": "HELLO"
+     }
+    ]
+   },
+   "helpers": {
+    "foo": {
+     "$fn": "foo",
+     "src": "function(value) {\r\n        return 'bar ' + value;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar hellobar Hellobar HELLO"
+   },
+   "message": "This keyword evaluates in more complex paths",
+   "needsJs": [
+    "helpers.foo: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > this keyword nested inside helpers param #1",
+   "test": "basic context > this keyword nested inside helpers param",
+   "template": "{{#hellos}}{{foo text/this/foo}}{{/hellos}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": "Invalid path: text/this - 1:17"
+    }
+   }
+  },
+  {
+   "id": "basic.js > basic context > this keyword nested inside helpers param #2",
+   "test": "basic context > this keyword nested inside helpers param",
+   "template": "{{foo [this]}}",
+   "input": {
+    "foo": {
+     "$fn": "foo",
+     "src": "function(value) {\r\n          return value;\r\n        }"
+    },
+    "this": "bar"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   },
+   "needsJs": [
+    "input.foo: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > this keyword nested inside helpers param #3",
+   "test": "basic context > this keyword nested inside helpers param",
+   "template": "{{foo text/[this]}}",
+   "input": {
+    "foo": {
+     "$fn": "foo",
+     "src": "function(value) {\r\n          return value;\r\n        }"
+    },
+    "text": {
+     "this": "bar"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   },
+   "needsJs": [
+    "input.foo: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > pass string literals #1",
+   "test": "basic context > pass string literals",
+   "template": "{{\"foo\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "basic.js > basic context > pass string literals #2",
+   "test": "basic context > pass string literals",
+   "template": "{{\"foo\"}}",
+   "input": {
+    "foo": "bar"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   }
+  },
+  {
+   "id": "basic.js > basic context > pass string literals #3",
+   "test": "basic context > pass string literals",
+   "template": "{{#\"foo\"}}{{.}}{{/\"foo\"}}",
+   "input": {
+    "foo": [
+     "bar",
+     "baz"
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "barbaz"
+   }
+  },
+  {
+   "id": "basic.js > basic context > pass number literals #1",
+   "test": "basic context > pass number literals",
+   "template": "{{12}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "basic.js > basic context > pass number literals #2",
+   "test": "basic context > pass number literals",
+   "template": "{{12}}",
+   "input": {
+    "12": "bar"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   }
+  },
+  {
+   "id": "basic.js > basic context > pass number literals #3",
+   "test": "basic context > pass number literals",
+   "template": "{{12.34}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "basic.js > basic context > pass number literals #4",
+   "test": "basic context > pass number literals",
+   "template": "{{12.34}}",
+   "input": {
+    "12.34": "bar"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   }
+  },
+  {
+   "id": "basic.js > basic context > pass number literals #5",
+   "test": "basic context > pass number literals",
+   "template": "{{12.34 1}}",
+   "input": {
+    "12.34": {
+     "$fn": "12.34",
+     "src": "function(arg) {\r\n          return 'bar' + arg;\r\n        }"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar1"
+   },
+   "needsJs": [
+    "input.12.34: function"
+   ]
+  },
+  {
+   "id": "basic.js > basic context > pass boolean literals #1",
+   "test": "basic context > pass boolean literals",
+   "template": "{{true}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "basic.js > basic context > pass boolean literals #2",
+   "test": "basic context > pass boolean literals",
+   "template": "{{true}}",
+   "input": {
+    "": "foo"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": ""
+   }
+  },
+  {
+   "id": "basic.js > basic context > pass boolean literals #3",
+   "test": "basic context > pass boolean literals",
+   "template": "{{false}}",
+   "input": {
+    "false": "foo"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "foo"
+   }
+  },
+  {
+   "id": "basic.js > basic context > should handle literals in subexpression #1",
+   "test": "basic context > should handle literals in subexpression",
+   "template": "{{foo (false)}}",
+   "input": {
+    "false": {
+     "$fn": "false",
+     "src": "function() {\r\n          return 'bar';\r\n        }"
+    }
+   },
+   "helpers": {
+    "foo": {
+     "$fn": "",
+     "src": "function(arg) {\r\n        return arg;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "bar"
+   },
+   "needsJs": [
+    "input.false: function",
+    "helpers.foo: function"
+   ]
+  }
+ ]
+}
