@@ -90,3 +90,9 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 ## Block 3 (H.004, C.016, C.006, G.003, G.006), 2026-12-08
 - Merged; CLI phase C complete. H.005 on Grok.
 - Review 2: no blockers. High: JS loader Node errors not caught (diagnostics contract); generate models goldens compared by substring. Medium: D9 gaps in generator suspend API; inflate/zip hardening (CRC, Huffman validation, total cap); code duplication (IdentitySet x5, YAML emitter x3, JsonText x2) → deferred (build task); quirk rows that are scope decisions (Q326/Q327 → D28 divergence; Q338 + score:null → OQ). Sent to fix agent (wt/review-fixes-2).
+
+## Block 4 (review fixes 2, H.005, G.004), 2026-12-09
+- Review fixes 2 merged (zip hardening, JS loader errors, Java facades, byte-exact generate models, Q320 oracle patch, OQ29).
+- H.005: suites on by default; handlebars 464 pass/31 excl, mustache 120/74 excl (same as handlebars.js spec.js).
+- G.004 merged: TemplateGenerator (sync), HelperLibrary hook, writer abstraction, built-in options implicit (OQ27(2) resolved). OQ27 new: (7) models dir, (8) force-write git rule → G.007, (9) HTML escaping default for code templates.
+- Next: G.005, G.007 on Grok.
