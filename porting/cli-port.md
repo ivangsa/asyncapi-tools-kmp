@@ -95,11 +95,13 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | `diff <old> <new>` (C.016) | `<old>`, `<new>` | same | same |
 | | `-f, --format` json\|yaml\|yml\|md | same | same |
 | | `-t, --type` breaking\|non-breaking\|unclassified\|all | same | same |
-| | `--markdownSubtype` json\|yaml\|yml | same | same |
-| | `-o, --overrides` | same | same |
+| | `--markdownSubtype` json\|yaml\|yml | same; inapplicable values go to stderr (Q344) | same (fixed) |
+| | `-o, --overrides` | same; non-object JSON rejected (Q346) | same (fixed) |
 | | `--no-error` | same | same |
-| | `-w, --watch` | | TBD (C.016) |
-| | `--[no-]log-diagnostics`, `--diagnostics-format`, `--fail-severity`, `-s, --save-output` | | TBD (C.016) |
+| | `-w, --watch` | error: no watch mode | rejected |
+| | `--[no-]log-diagnostics`, `--diagnostics-format`, `--fail-severity` | diagnostics structural only (D28); `--diagnostics-format` stylish\|json | same (values restricted) |
+| | `-s, --save-output` | same; writes the diff (not diagnostics) | same |
+| | `--proxyHost`, `--proxyPort` | same (D30) | same |
 | `format [spec-file]` (C.007) | `[spec-file]` | same | same |
 | | `-f, --format` yaml\|yml\|json (default json) | same; YAML written in block style (value equal, style free, D31) | same (YAML style differs) |
 | | `-o, --output` | same | same |
@@ -142,8 +144,8 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | `optimize [spec-file]` (C.016) | `[spec-file]` | same | same |
 | | `-p, --optimization` (multiple) remove-components\|reuse-components\|move-duplicates-to-components\|move-all-to-components | same | same |
 | | `-i, --ignore` (multiple) schema | same | same |
-| | `-o, --output` terminal\|new-file\|overwrite | same | same |
-| | `--no-tty` | | TBD (C.016) |
+| | `-o, --output` terminal\|new-file\|overwrite | same; YAML re-emitted from the value | same (YAML style differs) |
+| | `--no-tty` | never interactive: flag defaults always apply | no-op |
 | | `--proxyHost`, `--proxyPort` | same (D30) | same |
 | `pretty <spec-file>` (C.007) | `<spec-file>` | same + `-` (D30); in place only for file/context inputs, URL/stdin need `-o` (Q310) | same (fixed) |
 | | `-o, --output` | same; YAML re-emitted from the value: comments dropped | same (comments differ) |
