@@ -164,10 +164,10 @@ class CliTest {
 
     @Test
     fun `not yet implemented command --json envelope`() = runTest {
-        val r = cli("bundle", "doc.yml", "--json")
+        val r = cli("diff", "doc.yml", "doc.yml", "--json")
         assertEquals(1, r.exitCode)
         assertEquals("INTERNAL_ERROR", r.json.errorCode())
-        assertEquals(JsonPrimitive("C.013"), r.json.getValue("data").jsonObject["task"])
+        assertEquals(JsonPrimitive("C.016"), r.json.getValue("data").jsonObject["task"])
     }
 
     @Test
