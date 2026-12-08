@@ -60,3 +60,4 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - C.002 done: clikt 5.2.1 skeleton, 84 upstream error codes, --json envelope, JVM/Node mains; stubs exit 1; flag table (53 same, 11 TBD, 10 rejected, 6 out, 5 added, 5 alias, 2 no-op). D.001 note: clikt/mordant loads JNA → fat jar needs `Enable-Native-Access: ALL-UNNAMED` or switch to clikt-core.
 - J.002 done: JsLexer (69 tests), Q200–Q203. Phase J re-split into J.002–J.018 (karate-js v2.1.4 file names); test262 green = J.018.
 - C.003 done: input resolution, contexts, auth, proxy (Q300–Q302). Proxy on Node only via env + NODE_USE_ENV_PROXY=1 (flags → exit 42). JSRP gaps (OQ22): withAuthentication no-op for HTTP, no proxy, untyped HTTP errors → sent to JSRP agent.
+- J.004 done: JsParser, Q206–Q218; test262 parse-only 13826/14497 (671 fail: 297 out-of-scope untagged → J.018 skips, 334 regexp → J.014, ~40 open). Flaky :asyncapi-modelina:jvmTest seen once (not reproduced).
