@@ -75,11 +75,11 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 
 | Command | Upstream arg/flag | KMP | Decision |
 |---|---|---|---|
-| `bundle <files...>` (C.013) | `<files...>` (variadic) | same | same |
-| | `-o, --output` | same | same |
-| | `-b, --base` | | TBD (C.013) |
-| | `-d, --baseDir` | | TBD (C.013) |
-| | `-x, --xOrigin` | | TBD (C.013) |
+| `bundle <files...>` (C.013) | `<files...>` (variadic) | same + `-` stdin, URL, context name (D30); empty → CLI_INPUT_REQUIRED | same (fixed) |
+| | `-o, --output` | same; extension case-insensitive (Q332) | same (fixed) |
+| | `-b, --base` | same | same |
+| | `-d, --baseDir` | same; resolved against cwd; every path relative to it (Q336) | same (fixed) |
+| | `-x, --xOrigin` | same | same |
 | `config analytics` (C.004) | `-d, --disable`, `-e, --enable`, `-s, --status` | accepted and ignored, prints "no telemetry collected", exit 0, no file touched (D32); `--json` data `{enabled: false, changed: false}`; no `exclusive` check | no-op |
 | `config auth add <pattern> <token>` (C.004) | `<pattern>`, `<token>` | same, same file (D30); `$VAR` token stored as given and resolved from the env on every fetch, unset → exit 54 `CONFIG_FILE_INVALID` (Q303) | same (fixed) |
 | | `-a, --auth-type` | same | same |

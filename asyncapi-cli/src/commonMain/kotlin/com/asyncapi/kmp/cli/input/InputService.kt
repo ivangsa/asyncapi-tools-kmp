@@ -55,7 +55,13 @@ internal class InputService(private val services: CliServices) {
      * then the platform file loaders. Remote `$ref`s are on by default (D30).
      */
     fun loaders(spec: Specification, proxy: ProxySettings = ProxySettings.NONE): List<DocumentLoader> =
-        listOf(InMemoryLoader(spec.baseUri, spec.text)) + networkLoaders(proxy)
+        listOf(InMemoryLoader(spec.baseUri, spec.text)) + documentLoaders(proxy)
+
+    /**
+     * Auth + proxy HTTP loader plus platform file loaders (no in-memory document). Used when the parser
+     * loads paths itself (`bundle --baseDir`).
+     */
+    fun documentLoaders(proxy: ProxySettings = ProxySettings.NONE): List<DocumentLoader> = networkLoaders(proxy)
 
     /** An [AsyncApiParser] over [spec] whose every fetch uses the run's auth + proxy. */
     fun parser(
@@ -63,6 +69,13 @@ internal class InputService(private val services: CliServices) {
         proxy: ProxySettings = ProxySettings.NONE,
         options: AsyncApiParserOptions = AsyncApiParserOptions(),
     ): AsyncApiParser = AsyncApiParser.fromText(spec.text, spec.baseUri, options).withLoaders(loaders(spec, proxy))
+
+    /** An [AsyncApiParser] that loads [uri] itself (file / URL / `--baseDir` relative path). */
+    fun parserForUri(
+        uri: String,
+        proxy: ProxySettings = ProxySettings.NONE,
+        options: AsyncApiParserOptions = AsyncApiParserOptions(),
+    ): AsyncApiParser = AsyncApiParser(uri, options).withLoaders(documentLoaders(proxy))
 
     private fun networkLoaders(proxy: ProxySettings): List<DocumentLoader> =
         listOf(RemoteLoader(services.loaderFactory, { services.auth.authenticationValues() }, proxy, services.proxyRouting)) +

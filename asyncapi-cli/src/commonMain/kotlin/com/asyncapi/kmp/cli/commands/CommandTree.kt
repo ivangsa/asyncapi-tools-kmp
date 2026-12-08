@@ -46,7 +46,7 @@ private const val STUDIO_ALTERNATIVE =
  * [NotImplemented] stubs naming their task; permanently excluded ones are [OutOfScope] (D25, D40).
  */
 internal fun commandTree(io: CliIo, services: CliServices): AsyncApi = AsyncApi(io).subcommands(
-    NotImplemented("bundle", "Bundle one or multiple AsyncAPI Documents and their references together.", "C.013", io),
+    Bundle(io, services),
     Topic("config", "CLI config settings", io).subcommands(
         ConfigAnalytics(io),
         Topic("auth", "Manage authentication configs for resolving protected \$ref files", io, "config auth").subcommands(
