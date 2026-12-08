@@ -37,11 +37,7 @@ class DiffCommandTest {
             val r = g.run(this)
             g.assertExit(r)
             assertEquals(changeList(g.stdout), changeList(r.stdout), "${g.id} changes")
-            if (g.exitCode == 17) {
-                assertEquals("DiffBreakingChangeError: Breaking changes detected\n", r.stderr)
-            } else {
-                assertEquals(g.stderr, r.stderr, "${g.id} stderr")
-            }
+            assertEquals(g.stderr, r.stderr, "${g.id} stderr")
         }
     }
 
