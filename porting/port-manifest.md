@@ -244,7 +244,7 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 
 | id | task | upstream | deps | status |
 |---|---|---|---|---|
-| G.001 | JSONPath in asyncapi-parser (D35) | ZenWave `dsl-kotlin` `JSONPath` + `JSONPathTest` | - | todo |
+| G.001 | JSONPath in asyncapi-parser (D35) | ZenWave `dsl-kotlin` `JSONPath` + `JSONPathTest` | - | done |
 | G.002 | module `asyncapi-generator`; semantic helpers (role × action, services by tag, operation messages, reply, filters) | ZenWave `AbstractAsyncapiGenerator` | G.001 | todo |
 | G.003 | manifest model, validation, options resolution (D36) | ZenWave `@DocumentedOption` | G.002 | todo |
 | G.004 | slot walker + rendering (`target`, `when`, `overwrite`, non-`.hbs` copy) + `models` via Modelina | ZenWave `generateTemplateOutput` | G.003, H.005, C.005 | todo |
