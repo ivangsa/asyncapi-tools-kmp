@@ -100,7 +100,7 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | | `-w, --watch` | | TBD (C.016) |
 | | `--[no-]log-diagnostics`, `--diagnostics-format`, `--fail-severity`, `-s, --save-output` | | TBD (C.016) |
 | `format [spec-file]` (C.007) | `[spec-file]` | same | same |
-| | `-f, --format` yaml\|yml\|json (default json) | same | same |
+| | `-f, --format` yaml\|yml\|json (default json) | same; YAML written in block style (value equal, style free, D31) | same (YAML style differs) |
 | | `-o, --output` | same | same |
 | `generate client <language> [asyncapi]` | all `generate fromTemplate` flags | exit 127: use `generate fromTemplate <asyncapi> <set>` | out (D25, D40) |
 | `generate fromTemplate [asyncapi] [template]` (G.007) | `[asyncapi]`, `[template]` (template = set: built-in/dir/zip/https/git, D36) | same positions | same |
@@ -133,10 +133,10 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | | `--proxyHost`, `--proxyPort` | same (D30) | same |
 | | `--[no-]log-diagnostics`, `--diagnostics-format`, `--fail-severity`, `-s, --save-output` | | TBD (C.006) |
 | | – | `--config <yaml\|json>`, `--preset name[:k=v,...]` (repeatable), `--option k=v` (repeatable) (D29) | added |
-| `new file` (C.008) | `-n, --file-name` | same | same |
+| `new file` (C.008) | `-n, --file-name` | same (default `asyncapi.yaml`) | same |
 | | `-e, --example` | same | same |
-| | `-s, --studio`, `-y, --yes`, `-p, --port` | open/install Studio: error (Studio out, D25) | rejected |
-| | `--no-tty` | | TBD (C.008) |
+| | `-s, --studio`, `-y, --yes`, `-p, --port` | open/install Studio: error exit 51 `CLI_FLAG_INVALID` (Studio out, D25) | rejected |
+| | `--no-tty` | never interactive: upstream's non-TTY path always applies (defaults), flag accepted | no-op |
 | `new template` (G.007) | `-n, --name`, `-t, --template`, `-f, --file`, `--force-write` | scaffolds a text template set (D40) | TBD (G.007) |
 | `optimize [spec-file]` (C.016) | `[spec-file]` | same | same |
 | | `-p, --optimization` (multiple) remove-components\|reuse-components\|move-duplicates-to-components\|move-all-to-components | same | same |
@@ -144,8 +144,8 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | | `-o, --output` terminal\|new-file\|overwrite | same | same |
 | | `--no-tty` | | TBD (C.016) |
 | | `--proxyHost`, `--proxyPort` | same (D30) | same |
-| `pretty <spec-file>` (C.007) | `<spec-file>` | same | same |
-| | `-o, --output` | same | same |
+| `pretty <spec-file>` (C.007) | `<spec-file>` | same + `-` (D30); in place only for file/context inputs, URL/stdin need `-o` (Q310) | same (fixed) |
+| | `-o, --output` | same; YAML re-emitted from the value: comments dropped | same (comments differ) |
 | `start api` | `-m, --mode`, `-p, --port` | exit 127 | out (D25) |
 | `start preview <spec-file>` | `-p, --port`, `-b, --base`, `-d, --baseDir`, `-x, --xOrigin`, `-l, --suppressLogs`, `-y, --yes`, `-B, --noBrowser` | exit 127 | out (D25) |
 | `start studio [spec-file]` | `-f, --file`, `-p, --port`, `--no-interactive`, `-y, --yes`, `-B, --noBrowser` | exit 127 | out (D25) |

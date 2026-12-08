@@ -19,8 +19,6 @@ import com.github.ajalt.clikt.parameters.options.option
 
 private const val INIT_HINT = "You have no context file configured.\nRun asyncapi config context init to initialize it."
 
-/** Absolute form of [path] (upstream `path.resolve`). */
-private fun CliServices.absolute(path: String): String = fs.resolve(env.cwd, path)
 
 /**
  * Runs a context store [action], mapping the store's missing/empty context file errors to the messages of the

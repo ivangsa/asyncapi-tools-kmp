@@ -11,3 +11,7 @@ internal actual fun createTempDirectory(): String =
 internal actual fun deleteRecursively(path: String) {
     File(path).deleteRecursively()
 }
+
+internal actual fun listDirectory(path: String): List<String> = File(path).list()?.sorted().orEmpty()
+
+internal actual fun isDirectoryPath(path: String): Boolean = File(path).isDirectory

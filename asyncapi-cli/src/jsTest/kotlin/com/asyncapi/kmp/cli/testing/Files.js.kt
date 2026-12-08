@@ -6,6 +6,8 @@ private external object NodeFs {
     fun mkdtempSync(prefix: String): String
     fun realpathSync(path: String): String
     fun rmSync(path: String, options: dynamic)
+    fun readdirSync(path: String): Array<String>
+    fun statSync(path: String): dynamic
 }
 
 @JsModule("node:os")
@@ -26,3 +28,8 @@ internal actual fun createTempDirectory(): String =
 internal actual fun deleteRecursively(path: String) {
     NodeFs.rmSync(path, js("({recursive: true, force: true})"))
 }
+
+internal actual fun isDirectoryPath(path: String): Boolean = NodeFs.statSync(path).isDirectory() as Boolean
+
+internal actual fun listDirectory(path: String): List<String> =
+    if (isDirectoryPath(path)) NodeFs.readdirSync(path).sorted() else emptyList()
