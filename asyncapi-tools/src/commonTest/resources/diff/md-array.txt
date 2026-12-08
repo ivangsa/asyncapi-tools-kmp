@@ -1,0 +1,8 @@
+## Breaking
+
+
+ - **Path**: `/servers/google/variables/port/enum/1`
+     - **Action**: remove
+     - **IsArrayIndex**: true
+     - **Before**: 2
+    

@@ -1,0 +1,2 @@
+- type: unclassified
+  path: /info

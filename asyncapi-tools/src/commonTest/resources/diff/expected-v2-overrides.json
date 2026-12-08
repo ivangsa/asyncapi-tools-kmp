@@ -1,0 +1,87 @@
+{
+  "changes": [
+    {
+      "action": "remove",
+      "path": "/channels/mychannel",
+      "type": "non-breaking",
+      "before": {
+        "publish": {
+          "message": {
+            "headers": {
+              "properties": {
+                "some-common-header": {
+                  "type": "string",
+                  "x-parser-schema-id": "<anonymous-schema-2>"
+                }
+              },
+              "type": "object",
+              "x-parser-schema-id": "<anonymous-schema-1>"
+            },
+            "x-parser-message-name": "channelMessage",
+            "traits": [
+              {
+                "headers": {
+                  "properties": {
+                    "some-common-header": {
+                      "type": "string",
+                      "x-parser-schema-id": "<anonymous-schema-7>"
+                    }
+                  },
+                  "type": "object",
+                  "x-parser-schema-id": "<anonymous-schema-6>"
+                },
+                "x-some-extension": "some extension"
+              }
+            ],
+            "x-some-extension": "some extension"
+          }
+        }
+      }
+    },
+    {
+      "action": "add",
+      "path": "/channels/anotherChannel",
+      "type": "breaking",
+      "after": {
+        "publish": {
+          "message": {
+            "headers": {
+              "properties": {
+                "some-common-header": {
+                  "type": "string",
+                  "x-parser-schema-id": "<anonymous-schema-2>"
+                }
+              },
+              "type": "object",
+              "x-parser-schema-id": "<anonymous-schema-1>"
+            },
+            "x-parser-message-name": "channelMessage",
+            "traits": [
+              {
+                "headers": {
+                  "properties": {
+                    "some-common-header": {
+                      "type": "string",
+                      "x-parser-schema-id": "<anonymous-schema-7>"
+                    }
+                  },
+                  "type": "object",
+                  "x-parser-schema-id": "<anonymous-schema-6>"
+                },
+                "x-some-extension": "some extension"
+              }
+            ],
+            "x-some-extension": "some extension"
+          }
+        }
+      }
+    },
+    {
+      "action": "edit",
+      "path": "/info/version",
+      "type": "unclassified",
+      "after": "1.1.0",
+      "before": "1.0.0"
+    }
+  ]
+}

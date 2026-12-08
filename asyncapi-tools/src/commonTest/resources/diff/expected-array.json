@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "path": "/servers/google/variables/port/enum/1",
+      "type": "breaking",
+      "isArrayIndex": true,
+      "action": "remove",
+      "before": 2
+    }
+  ]
+}

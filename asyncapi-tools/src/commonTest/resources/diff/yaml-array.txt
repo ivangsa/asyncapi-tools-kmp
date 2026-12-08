@@ -1,0 +1,6 @@
+changes:
+  - action: remove
+    path: /servers/google/variables/port/enum/1
+    isArrayIndex: true
+    before: 2
+    type: breaking

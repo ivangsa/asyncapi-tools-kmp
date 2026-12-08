@@ -1,0 +1,40 @@
+[
+  {
+    "action": "add",
+    "path": "/channels/anotherChannel",
+    "type": "non-breaking",
+    "after": {
+      "publish": {
+        "message": {
+          "headers": {
+            "properties": {
+              "some-common-header": {
+                "type": "string",
+                "x-parser-schema-id": "<anonymous-schema-2>"
+              }
+            },
+            "type": "object",
+            "x-parser-schema-id": "<anonymous-schema-1>"
+          },
+          "x-parser-message-name": "channelMessage",
+          "traits": [
+            {
+              "headers": {
+                "properties": {
+                  "some-common-header": {
+                    "type": "string",
+                    "x-parser-schema-id": "<anonymous-schema-7>"
+                  }
+                },
+                "type": "object",
+                "x-parser-schema-id": "<anonymous-schema-6>"
+              },
+              "x-some-extension": "some extension"
+            }
+          ],
+          "x-some-extension": "some extension"
+        }
+      }
+    }
+  }
+]
