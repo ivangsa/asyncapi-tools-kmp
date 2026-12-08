@@ -64,3 +64,4 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - C.004 done: config commands, Q303 ($VAR auth token resolved from env, unset → 54), Q304 (header split at first =). `config versions` repository URL = github.com/asyncapi/asyncapi-tools-kmp (owner to confirm final home).
 - J.005 done: value/object model, Q219–Q225; SlotTable moved to J.007; Engine.current plain var (J.009 must make concurrent-safe on JVM).
 - C.005 done: ModelinaConfig.fromMap + ModelinaRunner + preset registry (23 presets, kebab-case per language, upstream constants as aliases); 30 goldens reproduced from config. No standalone YAML/JSON reader exposed by parser (C.006 uses JSRP).
+- C.007/C.008 done: format, pretty (own YamlEmitter, comments dropped), new file (examples embedded); Q310; CliGolden test helper for oracle/cli cases.
