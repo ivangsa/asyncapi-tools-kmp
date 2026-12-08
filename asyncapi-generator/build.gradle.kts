@@ -39,6 +39,10 @@ kotlin {
             // manifest YAML reader (same one the parser uses)
             implementation(libs.json.schema.ref.parser.kmp)
         }
+        jvmMain.dependencies {
+            // blocking Java facades (runBlocking)
+            implementation(libs.kotlinx.coroutines.core)
+        }
         commonTest {
             kotlin.srcDir(generateTestPaths)
             dependencies {

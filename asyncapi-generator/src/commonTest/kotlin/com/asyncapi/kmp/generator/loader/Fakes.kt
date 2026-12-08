@@ -62,11 +62,12 @@ internal fun storedZip(entries: Map<String, String>): ByteArray {
         val nameB = name.encodeToByteArray()
         val data = text.encodeToByteArray()
         val offset = out.size.toLong()
-        le(0x04034b50, 4, out); le(20, 2, out); le(0, 2, out); le(0, 2, out); le(0, 4, out); le(0, 4, out)
+        val crc = Crc32.of(data).toLong() and 0xffffffffL
+        le(0x04034b50, 4, out); le(20, 2, out); le(0, 2, out); le(0, 2, out); le(0, 4, out); le(crc, 4, out)
         le(data.size.toLong(), 4, out); le(data.size.toLong(), 4, out); le(nameB.size.toLong(), 2, out); le(0, 2, out)
         out.addAll(nameB.toList()); out.addAll(data.toList())
         le(0x02014b50, 4, central); le(20, 2, central); le(20, 2, central); le(0, 2, central); le(0, 2, central)
-        le(0, 4, central); le(0, 4, central); le(data.size.toLong(), 4, central); le(data.size.toLong(), 4, central)
+        le(0, 4, central); le(crc, 4, central); le(data.size.toLong(), 4, central); le(data.size.toLong(), 4, central)
         le(nameB.size.toLong(), 2, central); le(0, 2, central); le(0, 2, central); le(0, 2, central); le(0, 2, central)
         le(0, 4, central); le(offset, 4, central); central.addAll(nameB.toList())
     }

@@ -178,7 +178,8 @@ public class TemplateSetLoader @JvmOverloads constructor(
             diagnostics += loadError(GIT_UNAVAILABLE, "cannot load '$spec': ${if (archive == null) "host '${ref.host}' has no archive download and" else "archive download failed and"} no git client is available")
             return null
         }
-        val tmp = "$cacheDir.clone"
+        // noCache must not touch the cache root: clone next to it instead.
+        val tmp = if (options.noCache) "${cacheRoot.trimEnd('/', '\\')}-tmp/${Sha256.hex(spec)}.clone" else "$cacheDir.clone"
         try {
             fs.deleteRecursively(tmp)
             val error = client.clone(ref.httpsUrl, ref.ref, tmp)

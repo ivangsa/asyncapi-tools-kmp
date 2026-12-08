@@ -29,9 +29,27 @@ internal class Inflate private constructor(private val src: ByteArray, private v
         out[outLen++] = b.toByte()
     }
 
-    private fun build(lengths: IntArray, n: Int): Huffman {
+    /**
+     * Canonical Huffman table. Over-subscribed codes are always rejected; incomplete ones too ([STRICT]), except
+     * (as zlib, [ZLIB]) no codes at all or a single 1-bit code in a literal/length or distance table, and the
+     * fixed distance table ([FIXED]).
+     */
+    private fun build(lengths: IntArray, n: Int, incomplete: Int = STRICT): Huffman {
         val counts = IntArray(16)
         for (i in 0 until n) counts[lengths[i]]++
+        var left = 1
+        var max = 0
+        for (len in 1..15) {
+            left = (left shl 1) - counts[len]
+            if (left < 0) throw ZipFormatException("over-subscribed huffman code")
+            if (counts[len] != 0) max = len
+        }
+        val allowed = when (incomplete) {
+            FIXED -> true
+            ZLIB -> max == 1
+            else -> false
+        }
+        if (left > 0 && max != 0 && !allowed) throw ZipFormatException("incomplete huffman code")
         val offs = IntArray(16)
         for (i in 1 until 15) offs[i + 1] = offs[i] + counts[i]
         val symbols = IntArray(n)
@@ -89,6 +107,7 @@ internal class Inflate private constructor(private val src: ByteArray, private v
         val lengths = IntArray(320)
         for (i in 0 until ncode) lengths[ORDER[i]] = bits(3)
         val lencode = build(lengths, 19)
+        if (lencode.counts[0] == 19) throw ZipFormatException("empty code length code")
         var idx = 0
         val all = IntArray(320)
         while (idx < nlen + ndist) {
@@ -111,8 +130,9 @@ internal class Inflate private constructor(private val src: ByteArray, private v
                 repeat(rep) { all[idx++] = prev }
             }
         }
-        val lit = build(all.copyOfRange(0, nlen).copyOf(320), nlen)
-        val dist = build(all.copyOfRange(nlen, nlen + ndist).copyOf(320), ndist)
+        if (all[256] == 0) throw ZipFormatException("missing end-of-block code")
+        val lit = build(all.copyOfRange(0, nlen).copyOf(320), nlen, incomplete = ZLIB)
+        val dist = build(all.copyOfRange(nlen, nlen + ndist).copyOf(320), ndist, incomplete = ZLIB)
         codes(lit, dist)
     }
 
@@ -137,6 +157,10 @@ internal class Inflate private constructor(private val src: ByteArray, private v
     }
 
     companion object {
+        private const val STRICT = 0
+        private const val ZLIB = 1
+        private const val FIXED = 2
+
         private val ORDER = intArrayOf(16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15)
         private val LEN_BASE = intArrayOf(3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258)
         private val LEN_EXTRA = intArrayOf(0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0)
@@ -154,7 +178,8 @@ internal class Inflate private constructor(private val src: ByteArray, private v
             for (i in 280 until 288) l[i] = 8
             val tmp = Inflate(ByteArray(0), 0, 0)
             FIXED_LIT = tmp.build(l, 288)
-            FIXED_DIST = tmp.build(IntArray(30) { 5 }, 30)
+            // 30 of 32 five-bit codes (RFC 1951 3.2.6): incomplete by definition
+            FIXED_DIST = tmp.build(IntArray(30) { 5 }, 30, incomplete = FIXED)
         }
 
         /** Inflates raw deflate data starting at [offset]; fails when the result exceeds [maxSize] bytes. */

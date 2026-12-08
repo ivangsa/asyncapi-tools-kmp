@@ -1,0 +1,21 @@
+--- a/node_modules/@asyncapi/cli/lib/apps/cli/commands/validate.js
++++ b/node_modules/@asyncapi/cli/lib/apps/cli/commands/validate.js
+@@ -79,7 +79,17 @@
+                 const governanceOnly = !diagnostics.some((diagnostic) => diagnostic.severity === 'error');
+                 let code = error_codes_1.CLI_ERROR_CODES.SCHEMA_VALIDATION_FAILED;
+                 let message = 'The AsyncAPI document failed validation.';
+-                if (hasUnresolvedReference) {
++                // Q320: load errors (`parser`) and a missing/unsupported `asyncapi` are exit 10, not schema validation (11).
++                const loadFailure = diagnostics.find((diagnostic) => diagnostic.severity === 'error' && diagnostic.code === 'parser');
++                const notAsyncApi = diagnostics.some((diagnostic) => diagnostic.severity === 'error' && diagnostic.code === 'asyncapi-is-asyncapi');
++                if (loadFailure) {
++                    code = error_codes_1.CLI_ERROR_CODES.DOCUMENT_PARSE_FAILED;
++                    message = loadFailure.message;
++                }
++                else if (notAsyncApi) {
++                    code = error_codes_1.CLI_ERROR_CODES.ASYNCAPI_DOCUMENT_INVALID;
++                }
++                else if (hasUnresolvedReference) {
+                     code = error_codes_1.CLI_ERROR_CODES.REFERENCE_RESOLUTION_FAILED;
+                     message = 'The AsyncAPI document failed validation: one or more references could not be resolved.';
+                 }

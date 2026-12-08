@@ -230,16 +230,8 @@ private fun bundlerCliCode(code: String): CliErrorCode = when (code) {
 }
 
 /**
- * JS file loaders throw a Node `ENOENT` that is not Kotlin `Exception`, so the parser's `loadRaw` does not
- * turn it into a diagnostic (JVM does). Map missing `$ref` targets to 12, other throws to 10.
+ * Anything the bundler did not already report as a diagnostic (`Bundler.loadRaw` runs inside `completing`, so file and
+ * network failures, JVM and JS, arrive as `BUNDLER_*` diagnostics): unexpected, reported as a parse failure.
  */
-private fun mapBundlerThrow(e: Throwable): ApplicationError {
-    val message = e.message ?: "Bundling failed."
-    val notFound = message.contains("ENOENT") || message.contains("no such file", ignoreCase = true)
-    return ApplicationError(
-        if (notFound) CliErrorCode.REFERENCE_RESOLUTION_FAILED else CliErrorCode.DOCUMENT_PARSE_FAILED,
-        message,
-        displayName = "Error",
-        cause = e,
-    )
-}
+private fun mapBundlerThrow(e: Throwable): ApplicationError =
+    ApplicationError(CliErrorCode.DOCUMENT_PARSE_FAILED, e.message ?: "Bundling failed.", displayName = "Error", cause = e)

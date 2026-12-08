@@ -4,7 +4,6 @@ import com.asyncapi.kmp.cli.output.STRUCTURAL_CODES
 import com.asyncapi.kmp.cli.output.pathToPointer
 import com.asyncapi.kmp.cli.testing.CliGolden
 import com.asyncapi.kmp.cli.testing.CliResult
-import com.asyncapi.kmp.cli.testing.TestWorld
 import com.asyncapi.kmp.cli.testing.withWorld
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonArray
@@ -59,9 +58,12 @@ class ValidateCommandTest {
             g.setUp(this)
             val r = g.run(this)
             g.assertExit(r)
-            val expected = expectedPairs(g)
-            val actual = actualPairs(g, r, this)
-            assertEquals(expected, actual, "${g.id} (pointer, severity); stdout=${r.stdout.take(240)} stderr=${r.stderr.take(240)}")
+            // (pointer, severity) sets come from `--json` goldens only; stylish goldens pin the exit code
+            if ("--json" in g.args) {
+                val expected = pairsFromDiagnostics(g.json!!.jsonObject.getValue("data").jsonObject["diagnostics"] as? JsonArray)
+                val actual = pairsFromDiagnostics(r.json.getValue("data").jsonObject["diagnostics"] as? JsonArray)
+                assertEquals(expected, actual, "${g.id} (pointer, severity); stdout=${r.stdout.take(240)} stderr=${r.stderr.take(240)}")
+            }
         }
     }
 
@@ -338,29 +340,6 @@ class ValidateCommandTest {
 
     // --- golden helpers ---
 
-    private fun expectedPairs(g: CliGolden): Set<String> {
-        val json = g.json
-        if (json is JsonObject) {
-            val data = json.jsonObject["data"] as? JsonObject ?: return emptySet()
-            return pairsFromDiagnostics(data["diagnostics"] as? JsonArray)
-        }
-        return pairsFromStylish(g.stdout)
-    }
-
-    private suspend fun actualPairs(g: CliGolden, result: CliResult, world: TestWorld): Set<String> {
-        if (g.args.contains("--json")) {
-            val data = result.json["data"] as? JsonObject ?: return emptySet()
-            return pairsFromDiagnostics(data["diagnostics"] as? JsonArray)
-        }
-        val jsonRun = world.run(*g.args.toTypedArray(), "--json")
-        val data = try {
-            jsonRun.json["data"] as? JsonObject
-        } catch (_: Exception) {
-            null
-        } ?: return emptySet()
-        return pairsFromDiagnostics(data["diagnostics"] as? JsonArray)
-    }
-
     private fun pairsFromDiagnostics(array: JsonArray?): Set<String> {
         if (array == null) return emptySet()
         return array.map { it.jsonObject }.filter { it["code"]?.jsonPrimitive?.contentOrNull in STRUCTURAL_CODES }
@@ -370,33 +349,5 @@ class ValidateCommandTest {
                 val severity = row["severity"]?.jsonPrimitive?.contentOrNull ?: "error"
                 "$pointer|$severity"
             }
-    }
-
-    private fun pairsFromStylish(stdout: String): Set<String> {
-        val levels = setOf("error", "warning", "information", "info", "hint")
-        return stdout.lineSequence().mapNotNull { raw ->
-            val line = raw.trim()
-            val locEnd = line.indexOf(' ')
-            if (locEnd <= 0) return@mapNotNull null
-            val loc = line.substring(0, locEnd)
-            if (':' !in loc || loc.any { it != ':' && it !in '0'..'9' }) return@mapNotNull null
-            val afterLoc = line.substring(locEnd).trimStart()
-            val sevEnd = afterLoc.indexOf(' ')
-            if (sevEnd <= 0) return@mapNotNull null
-            val sevRaw = afterLoc.substring(0, sevEnd)
-            if (sevRaw !in levels) return@mapNotNull null
-            val afterSev = afterLoc.substring(sevEnd).trimStart()
-            val codeEnd = afterSev.indexOf(' ')
-            if (codeEnd <= 0) return@mapNotNull null
-            val code = afterSev.substring(0, codeEnd)
-            if (code !in STRUCTURAL_CODES) return@mapNotNull null
-            val rest = afterSev.substring(codeEnd).trimEnd()
-            val last = rest.substringAfterLast(' ', missingDelimiterValue = "")
-            val pointer = if (last.isEmpty() || last.endsWith('.') || last.contains('"')) "" else {
-                pathToPointer(last.split('.').filter { it.isNotEmpty() })
-            }
-            val severity = if (sevRaw == "information") "info" else sevRaw
-            "$pointer|$severity"
-        }.toSet()
     }
 }

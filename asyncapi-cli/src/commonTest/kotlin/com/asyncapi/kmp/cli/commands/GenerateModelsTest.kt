@@ -6,6 +6,7 @@ import com.asyncapi.kmp.cli.testing.TestPaths
 import com.asyncapi.kmp.cli.testing.TestWorld
 import com.asyncapi.kmp.cli.testing.readTextFile
 import com.asyncapi.kmp.cli.testing.withWorld
+import com.asyncapi.kmp.modelina.util.FormatHelpers
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
@@ -47,27 +48,29 @@ class GenerateModelsTest {
     }
 
     @Test
-    fun `written files contain the modelina golden models`() = runTest(timeout = 3.minutes) {
+    fun `written files equal the modelina golden models byte for byte`() = runTest(timeout = 3.minutes) {
+        // Each file = the language's complete-model layout (package/imports/export) around the golden `result`.
+        class Case(val golden: String, val language: String, val extra: List<String>, val file: (String) -> String, val content: (GoldenModel) -> String)
         val cases = listOf(
-            "simple-typescript.json" to emptyList(),
-            "simple-java.json" to listOf("--packageName=com.example"),
-            "simple-python.json" to listOf("--packageName=example"),
+            Case("simple-typescript.json", "typescript", emptyList(), { "$it.ts" }) { m ->
+                m.dependencies.joinToString("\n") + "\n" + m.result + "\nexport default ${m.name};\n"
+            },
+            Case("simple-java.json", "java", listOf("--packageName=com.example"), { "$it.java" }) { m ->
+                "package com.example;\n\n" + m.dependencies.joinToString("\n") + "\n" + m.result
+            },
+            Case("simple-python.json", "python", listOf("--packageName=example"), { FormatHelpers.snakeCase(it) + ".py" }) { m ->
+                m.dependencies.joinToString("\n") + "\n\n" + m.result
+            },
         )
-        for ((case, extra) in cases) withWorld {
+        for (case in cases) withWorld {
             write("simple.yml", simple)
-            val models = goldenModels("asyncapi/$case")
-            val language = case.removePrefix("simple-").removeSuffix(".json")
-            val result = run("generate", "models", language, "simple.yml", "-o", "out", *extra.toTypedArray())
+            val models = goldenModels("asyncapi/${case.golden}")
+            val result = run("generate", "models", case.language, "simple.yml", "-o", "out", *case.extra.toTypedArray())
             assertEquals(0, result.exitCode, result.stderr)
             val written = filesUnder("out")
-            assertEquals(models.size, written.size, "$case files ${written.keys}")
-            val used = mutableSetOf<String>()
-            for ((name, body) in models) {
-                assertTrue(body.isNotEmpty(), "$case $name")
-                val hits = written.filterValues { body in it }.keys
-                assertEquals(setOf(1), setOf(hits.size), "$case $name matched ${hits.toList()} in ${written.keys}")
-                assertTrue(hits.single() !in used, "$case $name")
-                used += hits.single()
+            assertEquals(models.map { case.file(it.name) }.sorted(), written.keys.toList().sorted(), case.golden)
+            for (model in models) {
+                assertEquals(case.content(model), written.getValue(case.file(model.name)), "${case.golden} ${model.name}")
             }
         }
     }
@@ -293,12 +296,17 @@ class GenerateModelsTest {
         return out
     }
 
-    private fun goldenModels(case: String): List<Pair<String, String>> {
+    private class GoldenModel(val name: String, val result: String, val dependencies: List<String>)
+
+    private fun goldenModels(case: String): List<GoldenModel> {
         val root = Json.parseToJsonElement(readTextFile("${TestPaths.REPO}/oracle/goldens/$case")).jsonObject
         return root.getValue("models").jsonArray.map { item ->
             val model = item.jsonObject
-            model.getValue("modelName").jsonPrimitive.content to
-                model.getValue("result").jsonPrimitive.content.replace("\r\n", "\n")
+            GoldenModel(
+                model.getValue("modelName").jsonPrimitive.content,
+                model.getValue("result").jsonPrimitive.content.replace("\r\n", "\n"),
+                model.getValue("dependencies").jsonArray.map { it.jsonPrimitive.content },
+            )
         }
     }
 }
