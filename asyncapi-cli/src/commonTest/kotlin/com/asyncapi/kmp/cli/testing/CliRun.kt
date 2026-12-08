@@ -2,6 +2,7 @@ package com.asyncapi.kmp.cli.testing
 
 import com.asyncapi.kmp.cli.AsyncApiCli
 import com.asyncapi.kmp.cli.CliIo
+import com.asyncapi.kmp.cli.CliServices
 import com.asyncapi.kmp.cli.commands.AsyncApiCommand
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
@@ -21,9 +22,13 @@ internal class CliResult(val exitCode: Int, val stdout: String, val stderr: Stri
 }
 
 /** Runs `asyncapi <args>` in-process (full command tree, or [root] built on the capturing io). */
-internal suspend fun cli(vararg args: String, root: ((CliIo) -> AsyncApiCommand)? = null): CliResult {
+internal suspend fun cli(
+    vararg args: String,
+    services: CliServices? = null,
+    root: ((CliIo) -> AsyncApiCommand)? = null,
+): CliResult {
     val io = CapturingIo()
-    val code = if (root == null) AsyncApiCli.run(args.toList(), io) else AsyncApiCli.run(root(io), args.toList(), io)
+    val code = if (services != null) AsyncApiCli.run(args.toList(), io, services) else if (root == null) AsyncApiCli.run(args.toList(), io) else AsyncApiCli.run(root(io), args.toList(), io)
     return CliResult(code, io.stdout.toString(), io.stderr.toString())
 }
 
