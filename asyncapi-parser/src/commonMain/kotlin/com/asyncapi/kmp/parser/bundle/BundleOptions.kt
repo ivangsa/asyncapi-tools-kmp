@@ -43,4 +43,6 @@ internal object BundlerErrorCode {
     const val DOCUMENT_PARSE_FAILED = "BUNDLER_DOCUMENT_PARSE_FAILED"
     const val VERSION_MISMATCH = "BUNDLER_VERSION_MISMATCH"
     const val REFERENCE_RESOLUTION_FAILED = "BUNDLER_REFERENCE_RESOLUTION_FAILED"
+    /** Port-only (Q311): `$ref` cycle through several files. */
+    const val CIRCULAR_REFERENCE = "BUNDLER_CIRCULAR_REFERENCE"
 }

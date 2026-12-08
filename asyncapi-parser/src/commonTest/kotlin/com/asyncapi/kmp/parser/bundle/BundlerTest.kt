@@ -11,6 +11,7 @@ import com.asyncapi.kmp.parser.testing.fileUri
 import com.asyncapi.kmp.parser.testing.parseJson
 import com.asyncapi.kmp.parser.testing.readTextFile
 import io.zenwave360.jsonrefparser.RefParser
+import io.zenwave360.jsonrefparser.io.InMemoryLoader
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -153,6 +154,44 @@ class BundlerTest {
         val node = ((document.effectiveSchema["components"] as Map<*, *>)["schemas"] as Map<*, *>)["Node"] as Map<*, *>
         val child = ((node["properties"] as Map<*, *>)["child"] as Map<*, *>)
         assertEquals("#/components/schemas/Node", child["\$ref"])
+    }
+
+    @Test
+    fun `bundle before parse turns a main document load failure into a parser diagnostic`() = runTest {
+        val document = AsyncApiParser("memory://nowhere/missing.yaml")
+            .withLoaders(InMemoryLoader("memory://other/x.yaml", "a: 1"))
+            .bundle()
+            .getDocument()
+        val diagnostic = document.parserDiagnostics.single()
+        assertEquals("parser", diagnostic.code)
+        assertEquals(AsyncApiDiagnosticSeverity.ERROR, diagnostic.severity)
+    }
+
+    @Test
+    fun `reports a cycle through other files as circular, not as a resolution failure`() = runTest {
+        val main = """
+            asyncapi: 2.6.0
+            info: {title: t, version: '1'}
+            channels: {}
+            components:
+              schemas:
+                A:
+                  ${'$'}ref: 'b.yaml#/B'
+        """.trimIndent()
+        val other = """
+            B:
+              type: object
+              properties:
+                back:
+                  ${'$'}ref: 'main.yaml#/components/schemas/A'
+        """.trimIndent()
+        val document = AsyncApiParser.fromText(main, "memory://cycle/main.yaml")
+            .withLoaders(InMemoryLoader("memory://cycle/main.yaml", main), InMemoryLoader("memory://cycle/b.yaml", other))
+            .bundle()
+            .getDocument()
+        val codes = document.parserDiagnostics.map { it.code }
+        assertTrue(BundlerErrorCode.CIRCULAR_REFERENCE in codes, "codes: $codes")
+        assertFalse(BundlerErrorCode.REFERENCE_RESOLUTION_FAILED in codes, "codes: $codes")
     }
 
     @Test

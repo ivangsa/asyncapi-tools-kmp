@@ -32,10 +32,14 @@ internal object DocumentValidation {
         uri: String,
         options: RefParserOptions,
         delegate: RefParser,
-        loaders: List<DocumentLoader>?,
+        loaders: LoaderConfig?,
     ): List<AsyncApiDiagnostic> {
         var probing = delegate.withOptions(options.copy(onMissing = OnMissing.SKIP))
-        if (loaders != null) probing = probing.withLoaders(loaders.map { ErrorCapturingLoader(it) })
+        // Custom and default loaders alike report failures as MissingRefException so a failing `$ref` is `invalid-ref`.
+        if (loaders != null) {
+            val wrapped = loaders.loaders.map { ErrorCapturingLoader(it) }
+            probing = if (loaders.replaceChain) probing.withLoaders(wrapped) else probing.withDefaultLoaders(wrapped)
+        }
         try {
             completing { probing.parse() }
         } catch (cancelled: CancellationException) {
@@ -281,7 +285,7 @@ internal object DocumentValidation {
 
     private class Mapped(val source: String?, val pointer: String, val uri: String)
 
-    private class ErrorCapturingLoader(private val inner: DocumentLoader) : DocumentLoader {
+    internal class ErrorCapturingLoader(private val inner: DocumentLoader) : DocumentLoader {
         override fun canLoad(uri: String): Boolean = inner.canLoad(uri)
         override suspend fun load(uri: String): String =
             try {
@@ -294,6 +298,9 @@ internal object DocumentValidation {
             }
     }
 }
+
+/** Loaders set on the parser: [replaceChain] true = `withLoaders`, false = `withDefaultLoaders`. */
+internal class LoaderConfig(val loaders: List<DocumentLoader>, val replaceChain: Boolean)
 
 private fun norm(uri: String): String = uri.lowercase().replace('\\', '/')
 

@@ -24,7 +24,7 @@ import kotlin.time.measureTime
 
 /**
  * C.010: [AsyncApiParser.validate] vs `oracle/parser/validate-goldens` on (source, pointer, severity).
- * `own/invalid-yaml` is asserted on its own: parser-js recovers and still validates; KMP reports a load error (D28).
+ * `own/invalid-yaml` is asserted on its own: parser-js recovers and still validates; KMP reports a load error (D28, deviation row Q312).
  */
 class ValidateParityTest {
     @Test

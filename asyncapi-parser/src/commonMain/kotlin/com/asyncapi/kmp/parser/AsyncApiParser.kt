@@ -4,6 +4,7 @@ import com.asyncapi.kmp.parser.bundle.BundleOptions
 import com.asyncapi.kmp.parser.bundle.Bundler
 import com.asyncapi.kmp.parser.bundle.resolveBundlePath
 import com.asyncapi.kmp.parser.validation.DocumentValidation
+import com.asyncapi.kmp.parser.validation.LoaderConfig
 import com.asyncapi.kmp.parser.validation.completing
 import io.zenwave360.jsonrefparser.RefParser
 import io.zenwave360.jsonrefparser.io.DocumentLoader
@@ -32,10 +33,8 @@ class AsyncApiParser private constructor(
     private var version: AsyncApiVersion = AsyncApiVersion.UNKNOWN
     private val diagnostics = mutableListOf<AsyncApiDiagnostic>()
     private var authentication: List<AuthenticationValue> = emptyList()
-    private var customLoaders: List<DocumentLoader>? = null
-    private var defaultLoaderOverrides: List<DocumentLoader>? = null
-    /** Loaders passed to [withLoaders]. Null when the delegate still owns the default chain. */
-    private var configuredLoaders: List<DocumentLoader>? = null
+    /** Last [withLoaders] / [withDefaultLoaders] call (JSRP: the later call replaces the earlier). Null: default chain. */
+    private var loaderConfig: LoaderConfig? = null
 
     fun withAuthentication(vararg auth: AuthenticationValue): AsyncApiParser = configured {
         authentication = auth.toList()
@@ -43,28 +42,22 @@ class AsyncApiParser private constructor(
     }
 
     fun withLoaders(vararg loaders: DocumentLoader): AsyncApiParser = configured {
-        customLoaders = loaders.toList()
-        defaultLoaderOverrides = null
-        configuredLoaders = loaders.toList()
+        loaderConfig = LoaderConfig(loaders.toList(), replaceChain = true)
         delegate = delegate.withLoaders(*loaders)
     }
 
     fun withLoaders(loaders: List<DocumentLoader>): AsyncApiParser = configured {
-        customLoaders = loaders
-        defaultLoaderOverrides = null
-        configuredLoaders = loaders.toList()
+        loaderConfig = LoaderConfig(loaders.toList(), replaceChain = true)
         delegate = delegate.withLoaders(loaders)
     }
 
     fun withDefaultLoaders(vararg loaders: DocumentLoader): AsyncApiParser = configured {
-        defaultLoaderOverrides = loaders.toList()
-        configuredLoaders = null
+        loaderConfig = LoaderConfig(loaders.toList(), replaceChain = false)
         delegate = delegate.withDefaultLoaders(*loaders)
     }
 
     fun withDefaultLoaders(loaders: List<DocumentLoader>): AsyncApiParser = configured {
-        defaultLoaderOverrides = loaders
-        configuredLoaders = null
+        loaderConfig = LoaderConfig(loaders.toList(), replaceChain = false)
         delegate = delegate.withDefaultLoaders(loaders)
     }
 
@@ -141,18 +134,9 @@ class AsyncApiParser private constructor(
      * Upstream: parser-js `packages/parser/src/validate.ts`, `src/ruleset/`.
      */
     suspend fun validate(): AsyncApiParser {
-        if (!parsed) {
-            try {
-                completing { parse() }
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (failed: Throwable) {
-                failLoad(failed)
-                return this
-            }
-        }
+        if (!parsed && !parseOrFail()) return this
         diagnostics.removeAll { it.code in DocumentValidation.CODES }
-        diagnostics += DocumentValidation.collect(uri, options.refParserOptions, delegate, configuredLoaders)
+        diagnostics += DocumentValidation.collect(uri, options.refParserOptions, delegate, loaderConfig)
         return this
     }
 
@@ -181,14 +165,14 @@ class AsyncApiParser private constructor(
      *
      * Upstream: packages/bundler (`@asyncapi/bundler` 1.1.1)
      */
-    @JvmOverloads
     suspend fun bundle(options: BundleOptions = BundleOptions()): AsyncApiParser {
         if (!parsed) {
             val resolved = resolveBundlePath(delegate.uri, options.baseDir)
             if (resolved != delegate.uri) {
                 delegate = newRefParser(resolved)
             }
-            parse()
+            // A main document that fails to load is a `parser` diagnostic, as in validate().
+            if (!parseOrFail()) return this
         }
         val bundled = Bundler(
             options = options,
@@ -214,6 +198,19 @@ class AsyncApiParser private constructor(
             effectiveSchema = root.asStringMap() ?: emptyMap(),
             parserDiagnostics = diagnostics.toList(),
         )
+    }
+
+    /** [parse], turning a load failure into a `parser` diagnostic. False when the document did not load. */
+    private suspend fun parseOrFail(): Boolean {
+        try {
+            completing { parse() }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (failed: Throwable) {
+            failLoad(failed)
+            return false
+        }
+        return true
     }
 
     private fun failLoad(error: Throwable) {
@@ -246,9 +243,8 @@ class AsyncApiParser private constructor(
     private fun newRefParser(uri: String): RefParser {
         var parser = RefParser(uri, options.refParserOptions)
         if (authentication.isNotEmpty()) parser = parser.withAuthentication(*authentication.toTypedArray())
-        customLoaders?.let { return parser.withLoaders(it) }
-        defaultLoaderOverrides?.let { return parser.withDefaultLoaders(it) }
-        return parser
+        val config = loaderConfig ?: return parser
+        return if (config.replaceChain) parser.withLoaders(config.loaders) else parser.withDefaultLoaders(config.loaders)
     }
 
     private fun replaceEffective(root: Any?) {

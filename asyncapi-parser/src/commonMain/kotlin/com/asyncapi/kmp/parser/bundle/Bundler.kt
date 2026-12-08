@@ -7,6 +7,7 @@ import com.asyncapi.kmp.parser.JsonGraphCopier
 import com.asyncapi.kmp.parser.asMutableStringMap
 import com.asyncapi.kmp.parser.asStringMap
 import com.asyncapi.kmp.parser.escapePointerToken
+import com.asyncapi.kmp.parser.validation.completing
 import io.zenwave360.jsonrefparser.JsonPointer
 import io.zenwave360.jsonrefparser.RefParser
 import kotlin.coroutines.cancellation.CancellationException
@@ -35,7 +36,7 @@ internal class Bundler(
 
         for (file in extraFiles) {
             val uri = resolveBundlePath(file, options.baseDir)
-            val loaded = loadRaw(uri) ?: continue
+            val loaded = loadRaw(uri, BundlerErrorCode.DOCUMENT_PARSE_FAILED) ?: continue
             val fileMajor = specMajorVersion(loaded)
             if (!acceptVersion(major, fileMajor, "Unable to bundle specification files of different major versions")) {
                 continue
@@ -46,7 +47,7 @@ internal class Bundler(
         val base = options.base
         if (base != null) {
             val baseUri = resolveBundlePath(base, options.baseDir)
-            val loaded = loadRaw(baseUri)
+            val loaded = loadRaw(baseUri, BundlerErrorCode.DOCUMENT_PARSE_FAILED)
             if (loaded != null) {
                 val baseMajor = specMajorVersion(loaded)
                 if (acceptVersion(major, baseMajor, "Base file has different major version than other specification files")) {
@@ -62,7 +63,12 @@ internal class Bundler(
     private suspend fun bundleDocument(root: Any?, documentUri: String, major: Int): Any? {
         bundledDocs[documentUri] = root
         val ctx = BundleContext(root, documentUri, major)
-        return rewrite(root, ctx, "", IdentitySet())
+        val added = inProgress.add(documentUri)
+        try {
+            return rewrite(root, ctx, "", IdentitySet())
+        } finally {
+            if (added) inProgress.remove(documentUri)
+        }
     }
 
     private suspend fun rewrite(value: Any?, ctx: BundleContext, pointer: String, ancestors: IdentitySet): Any? {
@@ -121,6 +127,7 @@ internal class Bundler(
                 return refMap(ref)
             }
             if (target is Any && ancestors.contains(target)) {
+                // QUIRK Q311 (kept): upstream throws on any circular `$ref`; a local cycle stays a `$ref`.
                 return refMap(ref)
             }
             val rewritten = rewrite(target, ctx, fragmentPointer(fragment), ancestors)
@@ -136,34 +143,71 @@ internal class Bundler(
             missingRef(ref, jsonPointer)
             return refMap(ref)
         }
+        // QUIRK Q311 (fixed): a cycle through other files cannot be inlined: `BUNDLER_CIRCULAR_REFERENCE`, `$ref` kept
+        // (upstream throws on any circular `$ref`, `circular: false`).
+        if (targetUri in inProgress && reachesInProgressDocument(target, targetUri)) {
+            diagnostics += AsyncApiDiagnostic(
+                code = BundlerErrorCode.CIRCULAR_REFERENCE,
+                severity = AsyncApiDiagnosticSeverity.ERROR,
+                message = "Circular \$ref '$ref' (cycle across files)",
+                pointer = jsonPointer,
+            )
+            return refMap(ref)
+        }
         return withOrigin(copyOf(target), ref)
+    }
+
+    /** [value] (living in [docUri], partly rewritten) still holds an external `$ref` into a document being bundled. */
+    private fun reachesInProgressDocument(value: Any?, docUri: String): Boolean {
+        val seen = IdentitySet()
+        fun walk(v: Any?): Boolean {
+            when (v) {
+                is Map<*, *> -> {
+                    if (!seen.add(v)) return false
+                    val ref = v["\$ref"]
+                    if (ref is String) {
+                        val (pathPart, _) = splitRef(ref)
+                        return pathPart.isNotEmpty() && resolveUri(docUri, pathPart) in inProgress
+                    }
+                    return v.values.any { walk(it) }
+                }
+                is List<*> -> {
+                    if (!seen.add(v)) return false
+                    return v.any { walk(it) }
+                }
+                else -> return false
+            }
+        }
+        return walk(value)
     }
 
     private suspend fun loadAndBundle(uri: String, major: Int): Any? {
         bundledDocs[uri]?.let { return it }
-        if (!inProgress.add(uri)) return null
-        return try {
-            val loaded = loadRaw(uri) ?: return null
-            val copy = copyOf(loaded)
-            bundledDocs[uri] = copy
-            val fileMajor = specMajorVersion(copy).let { if (it < 0) major else it }
-            bundleDocument(copy, uri, fileMajor)
-        } finally {
-            inProgress.remove(uri)
-        }
+        val loaded = loadRaw(uri, BundlerErrorCode.REFERENCE_RESOLUTION_FAILED) ?: return null
+        val copy = copyOf(loaded)
+        bundledDocs[uri] = copy
+        val fileMajor = specMajorVersion(copy).let { if (it < 0) major else it }
+        return bundleDocument(copy, uri, fileMajor)
     }
 
-    private suspend fun loadRaw(uri: String): Any? {
+    /**
+     * Loads one document. [code] is structural, not guessed from the message: extra/base files are documents
+     * the user passed (upstream `toJS`: `BUNDLER_DOCUMENT_PARSE_FAILED`); `$ref` targets fail as
+     * upstream `markReferenceError` marks every dereference error (`BUNDLER_REFERENCE_RESOLUTION_FAILED`).
+     */
+    private suspend fun loadRaw(uri: String, code: String): Any? {
         val parser = newParser(uri)
         return try {
-            parser.parse()
-            parser.getParsedDocument().root
+            // JSRP fetch failures on JS are not Throwable: `completing` wraps them.
+            completing {
+                parser.parse()
+                parser.getParsedDocument().root
+            }
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             diagnostics += AsyncApiDiagnostic(
-                code = BundlerErrorCode.DOCUMENT_PARSE_FAILED.takeIf { e.message?.contains("parse", ignoreCase = true) == true }
-                    ?: BundlerErrorCode.REFERENCE_RESOLUTION_FAILED,
+                code = code,
                 severity = AsyncApiDiagnosticSeverity.ERROR,
                 message = e.message ?: "Failed to load $uri",
             )
