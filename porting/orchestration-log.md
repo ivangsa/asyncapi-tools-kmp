@@ -70,3 +70,10 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - H.001 done: handlebars-kmp, pins handlebars.js v4.7.10 + mustache spec v1.4.3; 305 extracted cases, 190 need JS helpers, mustache 168; suites opt-in until H.005.
 - 2026-12-08 D42: js-interpreter-kmp moves to an external repo (io.zenwave360.js:js-interpreter-kmp). Grok J.007 job stopped (no changes yet). J.R removes the module once published.
 - C.009 done: json-schema-validator-objects 0.5.5 OK (own lazy element wrapper, @ExperimentalApi); 248/249 docs match parser-js pointers; schemas 2.0.0–3.1.0 vendored as generated Kotlin in C.010. JSRP JS OnMissing.SKIP throws on http failure (JVM skips) — JSRP bug.
+
+## Block review (H.002, C.014, C.012, C.010, G.002), 2026-12-08
+- Grok outputs merged after GPG unlock. Merge fixed cp1252 `§` in upstream-quirks.md; CLI mocha timeout 60s (flake).
+- Opus review: blocking = H.002 standalone whitespace regex mismatch (blank lines before block tags). High: duplicated loader fields after C.010/C.012 merge; optimizer no Java blocking API (D9); optimizer skips validation. Medium: YAML test weak, no optimize oracle test, bundler cycles w/o quirk, JS error capture in bundler. Sent to fix agent (wt/review-fixes-1).
+- G.002: OQ26 (service name casing, reply w/o messages) provisional.
+- Review fixes merged (cfa5edd, ad3aaf5, 25ad6a1): all fixed except O(n²) identity scans in tools (documented). New quirks Q311 (bundler local cycles kept), Q312 (invalid-yaml parity deviation), Q405 (optimizer stale Move/Reuse); oracle/cli patch mechanism + Q400/Q405 patches, 2 optimize goldens regenerated.
+- TODO on C.015 merge: Grok was told Q405–Q419 → renumber its quirks from Q406.
