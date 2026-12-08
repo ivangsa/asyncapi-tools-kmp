@@ -11,6 +11,8 @@ Generic libraries (D37, D38, D41): extractable later, so nothing AsyncAPI-specif
 
 ## js-interpreter-kmp (D38)
 - Port of karate-v2 `karate-js`: hand-written lexer (upstream JFlex), parser, tree-walking interpreter, builtins. Dates via kotlinx-datetime.
+- Sourcing, not dependency (D38): code migrated from `.upstream/karate` (v2.1.4); never add `io.karatelabs:*` to any build. Module keeps `NOTICE` with karate MIT copyright (add it if missing, J.017 at latest).
+- Shared with ZenWave SDK (JVM, Java callers): public API Java-friendly (`@JvmStatic`/`@JvmOverloads`, no `suspend`, no Kotlin-only types in signatures); host bridge accepts `java.util.Map`/`List` views via Kotlin `Map`/`List`.
 - No Java interop: `JavaBridge` dropped. Host values = live views of Kotlin `Map`/`List`/functions (no copy, cycle-safe).
 - Sandbox by construction: no `require`, modules, I/O, timers, network, `eval` of host code. Optional step/time budget.
 - Public API minimal: engine/context, eval, host-value bridge, JS value types the generator needs. Everything else `internal`.
