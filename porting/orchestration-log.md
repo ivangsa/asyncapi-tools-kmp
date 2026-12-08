@@ -69,3 +69,4 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - G.001 done: JSONPath (public, parser); IdentitySet linear scan → `..` O(n²) on huge docs (watch in generator).
 - H.001 done: handlebars-kmp, pins handlebars.js v4.7.10 + mustache spec v1.4.3; 305 extracted cases, 190 need JS helpers, mustache 168; suites opt-in until H.005.
 - 2026-12-08 D42: js-interpreter-kmp moves to an external repo (io.zenwave360.js:js-interpreter-kmp). Grok J.007 job stopped (no changes yet). J.R removes the module once published.
+- C.009 done: json-schema-validator-objects 0.5.5 OK (own lazy element wrapper, @ExperimentalApi); 248/249 docs match parser-js pointers; schemas 2.0.0–3.1.0 vendored as generated Kotlin in C.010. JSRP JS OnMissing.SKIP throws on http failure (JVM skips) — JSRP bug.
