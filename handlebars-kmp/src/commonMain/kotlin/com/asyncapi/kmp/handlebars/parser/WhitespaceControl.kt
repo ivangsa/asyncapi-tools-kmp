@@ -177,17 +177,14 @@ private fun isNextWhitespace(body: List<Node>, i: Int?, isRoot: Boolean): Boolea
     }
 }
 
-/** `(?:^|\S)[^\S\n]*\n\s*$` */
+/** `(?:^|\S)[^\S\n]*\n\s*$`: true iff the trailing whitespace run contains `\n`. */
 private fun hasTrailingNewlineWs(s: String): Boolean {
-    val lastNl = s.lastIndexOf('\n')
-    if (lastNl < 0) return false
-    for (j in lastNl + 1 until s.length) {
-        if (!isJsSpace(s[j])) return false
+    var k = s.length
+    while (k > 0 && isJsSpace(s[k - 1])) {
+        if (s[k - 1] == '\n') return true
+        k--
     }
-    var k = lastNl
-    while (k > 0 && isJsSpace(s[k - 1]) && s[k - 1] != '\n') k--
-    if (k == 0) return true
-    return !isJsSpace(s[k - 1])
+    return false
 }
 
 /** `/^\s*?\r?\n/` — earliest newline after leading whitespace. */
