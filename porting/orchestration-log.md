@@ -62,3 +62,4 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - C.003 done: input resolution, contexts, auth, proxy (Q300–Q302). Proxy on Node only via env + NODE_USE_ENV_PROXY=1 (flags → exit 42). JSRP gaps (OQ22): withAuthentication no-op for HTTP, no proxy, untyped HTTP errors → sent to JSRP agent.
 - J.004 done: JsParser, Q206–Q218; test262 parse-only 13826/14497 (671 fail: 297 out-of-scope untagged → J.018 skips, 334 regexp → J.014, ~40 open). Flaky :asyncapi-modelina:jvmTest seen once (not reproduced).
 - C.004 done: config commands, Q303 ($VAR auth token resolved from env, unset → 54), Q304 (header split at first =). `config versions` repository URL = github.com/asyncapi/asyncapi-tools-kmp (owner to confirm final home).
+- J.005 done: value/object model, Q219–Q225; SlotTable moved to J.007; Engine.current plain var (J.009 must make concurrent-safe on JVM).
