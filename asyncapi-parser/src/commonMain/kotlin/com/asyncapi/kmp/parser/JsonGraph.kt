@@ -61,6 +61,8 @@ internal class IdentitySet {
         return true
     }
 
+    fun contains(value: Any): Boolean = values.any { it === value }
+
     fun remove(value: Any): Boolean {
         val index = values.indexOfFirst { it === value }
         if (index < 0) return false

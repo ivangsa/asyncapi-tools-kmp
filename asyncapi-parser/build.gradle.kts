@@ -22,8 +22,12 @@ val generateTestPaths by tasks.registering {
             |internal object TestPaths {
             |    /** Upstream test fixtures copied from the pinned schema parsers (D17). */
             |    const val UPSTREAM_TEST: String = "$moduleDir/src/commonTest/resources/upstream"
+            |    /** Copied @asyncapi/bundler 1.1.1 fixtures (C.012). */
+            |    const val BUNDLER_FIXTURES: String = "$moduleDir/src/commonTest/resources/bundler"
             |    /** parser-js goldens (oracle/parser, D10). */
             |    const val PARSER_ORACLE: String = "$repoDir/oracle/parser"
+            |    /** CLI goldens (oracle/cli, D31). */
+            |    const val CLI_ORACLE: String = "$repoDir/oracle/cli"
             |    /** Repository root (oracle inputs referenced by goldens). */
             |    const val REPO: String = "$repoDir"
             |}
