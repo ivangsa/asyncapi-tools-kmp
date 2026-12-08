@@ -229,7 +229,7 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 | C.004 | `config context *`, `config auth add`, `config versions`, `config analytics` no-op (D32) | `src/apps/cli/commands/config/**` | C.003 | done |
 | C.005 | Modelina declarative config + built-in preset registry (asyncapi-modelina, D29) | modelina-cli `generateModels` | - | todo |
 | C.006 | `generate models` (aliases, `--config/--preset/--option`, stdout) | `commands/generate/models.ts`, `flags/generate/models.flags.ts` | C.003, C.005 | todo |
-| C.007 | `format`, `pretty` | `commands/{format,pretty}.ts` | C.003 | todo |
+| C.007 | `format`, `pretty` | `commands/{format,pretty}.ts` | C.003 | done |
 | C.008 | `new file` | `commands/new/file.ts` | C.002 | todo |
 
 ## Phase C2: validate

@@ -69,7 +69,7 @@ internal fun commandTree(io: CliIo, services: CliServices): AsyncApi = AsyncApi(
         "Use the upstream CLI (`npx @asyncapi/cli convert`) or @asyncapi/converter.", io,
     ),
     NotImplemented("diff", "Find diff between two asyncapi files", "C.016", io),
-    NotImplemented("format", "Convert asyncapi documents from any format to yaml, yml or JSON", "C.007", io),
+    Format(io, services),
     Topic("generate", "Generate typed models or other things like clients, applications or docs using template sets.", io).subcommands(
         OutOfScope(
             "generate client", "Generates clients baked-in AsyncAPI Generator.",
@@ -84,7 +84,7 @@ internal fun commandTree(io: CliIo, services: CliServices): AsyncApi = AsyncApi(
         NotImplemented("new template", "Creates a new template", "G.007", io),
     ),
     NotImplemented("optimize", "optimize asyncapi specification file", "C.016", io),
-    NotImplemented("pretty", "Beautify the AsyncAPI spec file (indentation, styling) in place or output the formatted spec to a new file.", "C.007", io),
+    Pretty(io, services),
     Topic("start", "Starts AsyncAPI-related services (not available in this CLI, D25).", io).subcommands(
         OutOfScope("start api", "starts the AsyncAPI server API.", "the server API is a Node web server (D25)", "Use the upstream CLI (`npx @asyncapi/cli start api`).", io),
         OutOfScope("start preview", "starts a new local instance of Studio in preview mode.", "Studio is a Node web app (D25)", STUDIO_ALTERNATIVE, io),
