@@ -1,0 +1,26 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "oracle/parser/validate-cases/own/invalid-yaml.yaml",
+ "input": "oracle/parser/validate-cases/own/invalid-yaml.yaml",
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/info/description",
+   "severity": 0,
+   "message": "\"description\" property type must be string"
+  },
+  {
+   "code": "parser",
+   "pointer": "",
+   "severity": 0,
+   "message": "Invalid mixed usage of block and flow styles"
+  },
+  {
+   "code": "parser",
+   "pointer": "",
+   "severity": 0,
+   "message": "Unexpected end of the stream within a flow collection"
+  }
+ ]
+}

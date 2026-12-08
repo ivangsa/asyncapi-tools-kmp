@@ -1,0 +1,23 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v2/asyncapi2-channel-parameters.spec.ts#channel has not defined definition for one of the parameters",
+ "document": {
+  "asyncapi": "2.0.0",
+  "channels": {
+   "users/{userId}/{anotherParam}/signedUp": {
+    "parameters": {
+     "userId": {}
+    }
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"info\""
+  }
+ ]
+}

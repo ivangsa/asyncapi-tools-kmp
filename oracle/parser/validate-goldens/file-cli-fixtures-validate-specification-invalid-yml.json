@@ -1,0 +1,26 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "oracle/cli/fixtures/validate/specification-invalid.yml",
+ "input": "oracle/cli/fixtures/validate/specification-invalid.yml",
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/description",
+   "severity": 0,
+   "message": "Property \"description\" is not expected to be here"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/info",
+   "severity": 0,
+   "message": "\"info\" property must have required property \"version\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/version",
+   "severity": 0,
+   "message": "Property \"version\" is not expected to be here"
+  }
+ ]
+}

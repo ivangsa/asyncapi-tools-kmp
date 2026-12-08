@@ -1,0 +1,44 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v3/asyncapi3-required-channel-servers-unambiguity.spec.ts#valid case - required channel (under root) server field points to a subset of required servers (under root) from an external doc",
+ "document": {
+  "asyncapi": "3.0.0",
+  "info": {
+   "title": "Account Service",
+   "version": "1.0.0"
+  },
+  "channels": {
+   "UserSignedUp": {
+    "servers": [
+     {
+      "$ref": "http://foo.bar/components/file.yml#/servers/prod"
+     },
+     {
+      "$ref": "http://foo.bar/components/file.yml#/servers/dev"
+     }
+    ]
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/UserSignedUp/servers/0",
+   "severity": 0,
+   "message": "\"0\" property must have required property \"host\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/UserSignedUp/servers/1",
+   "severity": 0,
+   "message": "\"1\" property must have required property \"host\""
+  },
+  {
+   "code": "invalid-ref",
+   "pointer": "/channels/UserSignedUp/servers/0/$ref",
+   "severity": 0,
+   "message": "FetchError: request to http://foo.bar/components/file.yml failed, reason: getaddrinfo ENOTFOUND foo.bar"
+  }
+ ]
+}

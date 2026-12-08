@@ -1,0 +1,14 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "oracle/parser/validate-cases/own/unsupported-version.yaml",
+ "input": "oracle/parser/validate-cases/own/unsupported-version.yaml",
+ "diagnostics": [
+  {
+   "code": "asyncapi-is-asyncapi",
+   "pointer": "",
+   "severity": 0,
+   "message": "Version \"1.2.0\" is not supported. Please use \"3.1.0\" (latest) version of the specification."
+  }
+ ]
+}

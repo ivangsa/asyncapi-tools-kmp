@@ -1,0 +1,68 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "oracle/parser/validate-cases/own/structure-errors-v2.yaml",
+ "input": "oracle/parser/validate-cases/own/structure-errors-v2.yaml",
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/user~1signedup/subscribe/message",
+   "severity": 0,
+   "message": "\"message\" property must have required property \"oneOf\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/user~1signedup/subscribe/message",
+   "severity": 0,
+   "message": "\"message\" property must match \"then\" schema"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/user~1signedup/subscribe/message/contentType",
+   "severity": 0,
+   "message": "\"contentType\" property type must be string"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/user~1signedup/subscribe/message/contentType",
+   "severity": 0,
+   "message": "Property \"contentType\" is not expected to be here"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/user~1signedup/subscribe/message/payload/required",
+   "severity": 0,
+   "message": "\"required\" property type must be array"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/user~1signedup/subscribe/message/payload",
+   "severity": 0,
+   "message": "Property \"payload\" is not expected to be here"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/user~1signedup/subscribe/operationId",
+   "severity": 0,
+   "message": "\"operationId\" property type must be string"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/user~1signedup/unknownChannelKey",
+   "severity": 0,
+   "message": "Property \"unknownChannelKey\" is not expected to be here"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/schemas/t/type",
+   "severity": 0,
+   "message": "\"type\" property must be equal to one of the allowed values: \"array\", \"boolean\", \"integer\", \"null\", \"number\", \"object\", \"string\". Did you mean \"string\"?"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/servers/prod",
+   "severity": 0,
+   "message": "\"prod\" property must have required property \"protocol\""
+  }
+ ]
+}

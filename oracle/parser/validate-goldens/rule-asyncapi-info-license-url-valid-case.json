@@ -1,0 +1,33 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/asyncapi-info-license-url.spec.ts#valid case",
+ "document": {
+  "asyncapi": "2.0.0",
+  "info": {
+   "license": {
+    "url": "https://example.com/LICENSE"
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/info",
+   "severity": 0,
+   "message": "\"info\" property must have required property \"version\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/info/license",
+   "severity": 0,
+   "message": "\"license\" property must have required property \"name\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"channels\""
+  }
+ ]
+}

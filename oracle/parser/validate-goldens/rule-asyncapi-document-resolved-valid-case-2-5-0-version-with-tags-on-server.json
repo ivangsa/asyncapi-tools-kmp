@@ -1,0 +1,45 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/asyncapi-document-resolved.spec.ts#valid case (2.5.0 version - with tags on server)",
+ "document": {
+  "asyncapi": "2.5.0",
+  "info": {
+   "title": "Signup service example (internal)",
+   "version": "0.1.0"
+  },
+  "servers": {
+   "development": {
+    "url": "https://some-server.com/example",
+    "protocol": "kafka",
+    "tags": [
+     {
+      "name": "env:production"
+     },
+     {
+      "name": "e-commerce"
+     }
+    ]
+   }
+  },
+  "channels": {
+   "/user/signedup": {
+    "subscribe": {
+     "message": {
+      "messageId": "messageId",
+      "payload": {
+       "type": "object",
+       "properties": {
+        "email": {
+         "type": "string",
+         "format": "email"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "diagnostics": []
+}

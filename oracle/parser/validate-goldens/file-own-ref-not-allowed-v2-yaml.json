@@ -1,0 +1,14 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "oracle/parser/validate-cases/own/ref-not-allowed-v2.yaml",
+ "input": "oracle/parser/validate-cases/own/ref-not-allowed-v2.yaml",
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-unresolved",
+   "pointer": "/info",
+   "severity": 0,
+   "message": "Referencing in this place is not allowed"
+  }
+ ]
+}

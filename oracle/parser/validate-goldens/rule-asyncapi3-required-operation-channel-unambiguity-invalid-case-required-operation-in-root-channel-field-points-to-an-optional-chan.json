@@ -1,0 +1,47 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v3/asyncapi3-required-operation-channel-unambiguity.spec.ts#invalid case - required operation (in root) channel field points to an optional channel (under components)",
+ "document": {
+  "asyncapi": "3.0.0",
+  "info": {
+   "title": "Account Service",
+   "version": "1.0.0"
+  },
+  "operations": {
+   "UserSignedUp": {
+    "action": "send",
+    "channel": {
+     "$ref": "#/components/channels/UserSignedUp"
+    },
+    "messages": [
+     {
+      "$ref": "#/components/channels/UserSignedUp/messages/UserSignedUp"
+     }
+    ]
+   }
+  },
+  "components": {
+   "channels": {
+    "UserSignedUp": {
+     "messages": {
+      "UserSignedUp": {
+       "payload": {
+        "type": "object",
+        "properties": {
+         "displayName": {
+          "type": "string"
+         },
+         "email": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "diagnostics": []
+}

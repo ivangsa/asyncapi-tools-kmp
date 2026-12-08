@@ -1,0 +1,41 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/asyncapi-document-resolved.spec.ts#valid case (3.0.0 version)",
+ "document": {
+  "asyncapi": "3.0.0",
+  "info": {
+   "title": "Signup service example (internal)",
+   "version": "0.1.0"
+  },
+  "channels": {
+   "user/signedup": {
+    "address": "user/signedup",
+    "messages": {
+     "subscribe.message": {
+      "payload": {}
+     }
+    }
+   }
+  },
+  "operations": {
+   "user/signedup.subscribe": {
+    "action": "send",
+    "channel": {
+     "address": "user/signedup",
+     "messages": {
+      "subscribe.message": {
+       "payload": {}
+      }
+     }
+    },
+    "messages": [
+     {
+      "payload": {}
+     }
+    ]
+   }
+  }
+ },
+ "diagnostics": []
+}

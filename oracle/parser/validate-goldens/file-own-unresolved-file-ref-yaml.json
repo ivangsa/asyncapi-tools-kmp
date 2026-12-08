@@ -1,0 +1,14 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "oracle/parser/validate-cases/own/unresolved-file-ref.yaml",
+ "input": "oracle/parser/validate-cases/own/unresolved-file-ref.yaml",
+ "diagnostics": [
+  {
+   "code": "invalid-ref",
+   "pointer": "/channels/user/messages/signedUp/$ref",
+   "severity": 0,
+   "message": "ENOENT: no such file or directory, open '<repo>/oracle/parser/validate-cases/own/does-not-exist.yaml'"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "oracle/parser/validate-cases/own/circular-v3.yaml",
+ "input": "oracle/parser/validate-cases/own/circular-v3.yaml",
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/schemas/Node",
+   "severity": 0,
+   "message": "\"Node\" property must match \"else\" schema"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/schemas/Node",
+   "severity": 0,
+   "message": "\"payload\" property must match \"else\" schema"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/schemas/Node/properties/bad/type",
+   "severity": 0,
+   "message": "\"type\" property must be equal to one of the allowed values: \"array\", \"boolean\", \"integer\", \"null\", \"number\", \"object\", \"string\""
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "oracle/inputs/asyncapi/streetlights-mqtt.yml",
+ "input": "oracle/inputs/asyncapi/streetlights-mqtt.yml",
+ "diagnostics": []
+}

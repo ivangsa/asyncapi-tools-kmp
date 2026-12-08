@@ -1,0 +1,62 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "oracle/parser/validate-cases/own/structure-errors-v3.yaml",
+ "input": "oracle/parser/validate-cases/own/structure-errors-v3.yaml",
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/user/address",
+   "severity": 0,
+   "message": "\"address\" property type must be string,null"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/user/messages/signedUp/payload",
+   "severity": 0,
+   "message": "\"payload\" property must match \"else\" schema"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/user/messages/signedUp/payload/properties/id/type",
+   "severity": 0,
+   "message": "\"type\" property must be equal to one of the allowed values"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/user/messages/signedUp/payload/properties/id/type",
+   "severity": 0,
+   "message": "\"type\" property must match a schema in anyOf"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/schemas/bad",
+   "severity": 0,
+   "message": "\"bad\" property must match \"else\" schema"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/schemas/bad/minimum",
+   "severity": 0,
+   "message": "\"minimum\" property type must be number"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/info/unknownInfo",
+   "severity": 0,
+   "message": "Property \"unknownInfo\" is not expected to be here"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/info/version",
+   "severity": 0,
+   "message": "\"version\" property type must be string"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/servers/prod",
+   "severity": 0,
+   "message": "\"prod\" property must have required property \"protocol\""
+  }
+ ]
+}

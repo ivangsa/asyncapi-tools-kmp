@@ -1,0 +1,99 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v2/asyncapi2-schemas.spec.ts#invalid schema (oneOf case)",
+ "document": {
+  "asyncapi": "2.0.0",
+  "info": {
+   "title": "Invalid AsyncApi document",
+   "version": "1.0"
+  },
+  "channels": {
+   "channel": {
+    "publish": {
+     "message": {
+      "oneOf": [
+       {
+        "payload": {
+         "oneOf": "this should be an array",
+         "properties": {
+          "name": {
+           "if": "this should be an if"
+          }
+         }
+        }
+       },
+       {
+        "payload": {
+         "oneOf": "this should be an array"
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/channel/publish/message/oneOf/0",
+   "severity": 0,
+   "message": "\"0\" property must have required property \"oneOf\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/channel/publish/message/oneOf/0",
+   "severity": 0,
+   "message": "\"0\" property must match \"then\" schema"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/channel/publish/message/oneOf/0/payload/oneOf",
+   "severity": 0,
+   "message": "\"oneOf\" property type must be array"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/channel/publish/message/oneOf/0/payload/properties/name/if",
+   "severity": 0,
+   "message": "\"if\" property type must be object,boolean"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/channel/publish/message/oneOf/0/payload",
+   "severity": 0,
+   "message": "Property \"payload\" is not expected to be here"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/channel/publish/message/oneOf/1",
+   "severity": 0,
+   "message": "\"1\" property must have required property \"oneOf\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/channel/publish/message/oneOf/1",
+   "severity": 0,
+   "message": "\"1\" property must match \"then\" schema"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/channel/publish/message/oneOf/1/payload/oneOf",
+   "severity": 0,
+   "message": "\"oneOf\" property type must be array"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/channel/publish/message/oneOf/1/payload",
+   "severity": 0,
+   "message": "Property \"payload\" is not expected to be here"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/channel/publish/message/oneOf",
+   "severity": 0,
+   "message": "Property \"oneOf\" is not expected to be here"
+  }
+ ]
+}

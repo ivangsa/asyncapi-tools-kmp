@@ -1,0 +1,25 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/asyncapi-info-contact-properties.spec.ts#contact properties are missing",
+ "document": {
+  "asyncapi": "2.0.0",
+  "info": {
+   "contact": {}
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/info",
+   "severity": 0,
+   "message": "\"info\" property must have required property \"version\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"channels\""
+  }
+ ]
+}

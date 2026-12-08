@@ -1,0 +1,25 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v2/asyncapi2-channel-parameters.spec.ts#channel has redundant paramaters",
+ "document": {
+  "asyncapi": "2.0.0",
+  "channels": {
+   "users/{userId}/signedUp": {
+    "parameters": {
+     "userId": {},
+     "anotherParam1": {},
+     "anotherParam2": {}
+    }
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"info\""
+  }
+ ]
+}

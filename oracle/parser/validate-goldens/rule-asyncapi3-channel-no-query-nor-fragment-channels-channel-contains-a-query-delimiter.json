@@ -1,0 +1,20 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v3/asyncapi3-channel-no-query-nor-fragment.spec.ts#channels.{channel} contains a query delimiter",
+ "document": {
+  "asyncapi": "3.0.0",
+  "channels": {
+   "users/{userId}/signedUp": {},
+   "users/{userId}/signedOut?byMistake={didFatFingerTheSignOutButton}": {}
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"info\""
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v2/asyncapi2-message-messageId-uniqueness.spec.ts#return errors on different messages same id",
+ "document": {
+  "asyncapi": "2.4.0",
+  "channels": {
+   "someChannel1": {
+    "subscribe": {
+     "message": {
+      "messageId": "id1"
+     }
+    }
+   },
+   "someChannel2": {
+    "subscribe": {
+     "message": {
+      "messageId": "id2"
+     }
+    },
+    "publish": {
+     "message": {
+      "messageId": "id1"
+     }
+    }
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"info\""
+  }
+ ]
+}

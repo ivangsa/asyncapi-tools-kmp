@@ -1,0 +1,20 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/asyncapi-is-asyncapi.spec.ts#invalid case",
+ "document": {
+  "openapi": "2.0.0",
+  "info": {
+   "title": "Valid OpenAPI document",
+   "version": "1.0"
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-is-asyncapi",
+   "pointer": "",
+   "severity": 0,
+   "message": "This is not an AsyncAPI document. The \"asyncapi\" field as string is missing."
+  }
+ ]
+}

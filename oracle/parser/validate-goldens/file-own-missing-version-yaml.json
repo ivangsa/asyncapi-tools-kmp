@@ -1,0 +1,14 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "oracle/parser/validate-cases/own/missing-version.yaml",
+ "input": "oracle/parser/validate-cases/own/missing-version.yaml",
+ "diagnostics": [
+  {
+   "code": "asyncapi-is-asyncapi",
+   "pointer": "",
+   "severity": 0,
+   "message": "This is not an AsyncAPI document. The \"asyncapi\" field as string is missing."
+  }
+ ]
+}

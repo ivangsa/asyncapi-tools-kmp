@@ -1,0 +1,22 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/asyncapi-is-asyncapi.spec.ts#unsupported case",
+ "document": {
+  "asyncapi": "2.1.37"
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"info\""
+  },
+  {
+   "code": "asyncapi-is-asyncapi",
+   "pointer": "",
+   "severity": 0,
+   "message": "Version \"2.1.37\" is not supported. Please use \"3.1.0\" (latest) version of the specification."
+  }
+ ]
+}

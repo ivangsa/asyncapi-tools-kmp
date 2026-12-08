@@ -26,6 +26,10 @@ Notes:
 - `examples/asyncapi-avro-schema`: upstream generates Avro payload models by default; KMP needs the Avro opt-in (D3).
 - `FileGenerator.generate` examples (dart/java/python) use the plain generator: same in-memory output.
 
+## Parser validate oracle (`parser/validate.mjs`, D28, C.009)
+
+`npm run parser-validate-goldens [-- <filter>]` (needs `.modelina` and `UPSTREAM_DIR`/`.upstream` for parser-js rule specs): parser-js 3.6.0 `Parser.validate` on `inputs/asyncapi`, `cli/fixtures`, `parser/validate-cases` (`own/` load/ref/structure cases, `mocks/` = copies of parser-js `test/mocks`) and every `document` of parser-js `test/ruleset/rules/**` (embedded in the golden) → `parser/validate-goldens/<case>.json`. Kept: `asyncapi-document-resolved`/`-unresolved`, `asyncapi-is-asyncapi`, non-`asyncapi*` codes (`parser`, `invalid-ref`, ...). ~4 min (Spectral per doc).
+
 ## CLI oracle (`cli/`, D31)
 
 Separate npm project: pinned `@asyncapi/cli` 6.3.1 + npm `overrides` = its own lockfile versions (parser 3.6.4, specs 6.11.1, bundler 1.1.1, optimizer 2.0.1, diff 0.6.1, modelina(-cli) 5.10.1). Needs Node ≥ 24.11 (cli `engines`).

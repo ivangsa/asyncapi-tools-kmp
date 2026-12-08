@@ -1,0 +1,8 @@
+asyncapi: 2.6.0
+info:
+  $ref: '#/components/x-info'
+channels: {}
+components:
+  x-info:
+    title: Ref in info
+    version: 1.0.0

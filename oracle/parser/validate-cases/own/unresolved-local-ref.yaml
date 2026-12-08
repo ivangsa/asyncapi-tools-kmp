@@ -1,0 +1,12 @@
+asyncapi: 3.0.0
+info:
+  title: Unresolved local ref
+  version: 1.0.0
+channels:
+  user:
+    address: user
+    messages:
+      signedUp:
+        $ref: '#/components/messages/missing'
+components:
+  messages: {}

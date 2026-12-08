@@ -1,0 +1,30 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/asyncapi-document-unresolved.spec.ts#invalid case for 3.X.X (reference for info object is not allowed)",
+ "document": {
+  "asyncapi": "3.0.0",
+  "info": {
+   "$ref": "#/components/x-titles/someTitle"
+  },
+  "components": {
+   "x-titles": {
+    "someTitle": "some-title"
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/info",
+   "severity": 0,
+   "message": "\"info\" property type must be object"
+  },
+  {
+   "code": "asyncapi-document-unresolved",
+   "pointer": "/info",
+   "severity": 0,
+   "message": "Referencing in this place is not allowed"
+  }
+ ]
+}
