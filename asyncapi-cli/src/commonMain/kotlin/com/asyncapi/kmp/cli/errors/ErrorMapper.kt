@@ -1,5 +1,9 @@
 package com.asyncapi.kmp.cli.errors
 
+import com.asyncapi.kmp.tools.diff.DiffOverrideInvalidError
+import com.asyncapi.kmp.tools.diff.DiffVersionMismatchError
+import com.asyncapi.kmp.tools.optimizer.OptimizerError
+import com.asyncapi.kmp.tools.optimizer.OptimizerErrorCode
 import com.github.ajalt.clikt.core.Abort
 import com.github.ajalt.clikt.core.BadParameterValue
 import com.github.ajalt.clikt.core.IncorrectArgumentValueCount
@@ -32,10 +36,35 @@ internal object ErrorMapper {
         is UsageError -> mapUsage(error)
         // clikt raises Abort when a prompt is interrupted (Ctrl+C / EOF).
         is Abort -> ApplicationError(CliErrorCode.INTERRUPTED, "The command was interrupted.", cause = error)
+        is OptimizerError -> mapOptimizer(error)
+        // QUIRK Q340 (fixed): upstream rethrows TypeError for version mismatch (`err.name` = TypeError)
+        is DiffVersionMismatchError -> ApplicationError(
+            CliErrorCode.DIFF_VERSION_MISMATCH, error.message ?: "diff between different AsyncAPI version is not allowed",
+            displayName = "DiffVersionMismatchError", cause = error,
+        )
+        is DiffOverrideInvalidError -> ApplicationError(
+            CliErrorCode.DIFF_OVERRIDE_INVALID, error.message ?: "Override data must be an object",
+            displayName = "DiffOverrideInvalidError", cause = error,
+        )
         else -> ApplicationError(
             CliErrorCode.INTERNAL_ERROR,
             error.message ?: "An unknown error occurred",
             displayName = "Error",
+            cause = error,
+        )
+    }
+
+    private fun mapOptimizer(error: OptimizerError): ApplicationError {
+        val code = when (error.code) {
+            OptimizerErrorCode.INPUT_INVALID -> CliErrorCode.DOCUMENT_SYNTAX_INVALID
+            OptimizerErrorCode.DOCUMENT_PARSE_FAILED -> CliErrorCode.DOCUMENT_PARSE_FAILED
+            OptimizerErrorCode.SERIALIZATION_FAILED -> CliErrorCode.FILE_SERIALIZATION_FAILED
+            OptimizerErrorCode.REPORT_NOT_GENERATED -> CliErrorCode.INTERNAL_STATE_ERROR
+        }
+        return ApplicationError(
+            code,
+            error.message ?: "The optimizer failed.",
+            displayName = error::class.simpleName ?: "OptimizerError",
             cause = error,
         )
     }

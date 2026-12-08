@@ -11,6 +11,13 @@ import com.asyncapi.kmp.cli.io.FileSystemException
 /** [path] resolved against cwd (upstream `path.resolve`). */
 internal fun CliServices.absolute(path: String): String = fs.resolve(env.cwd, path)
 
+/** True when [path] is a file; invalid paths are not. */
+internal fun CliServices.isFile(path: String): Boolean = try {
+    fs.isFile(path)
+} catch (_: FileSystemException) {
+    false
+}
+
 /**
  * Writes [text] to [path] (relative to cwd, UTF-8, replacing). Upstream lets the Node error reach the error mapper:
  * ENOENT → 30, EACCES/EPERM → 31; anything else here → 35.
