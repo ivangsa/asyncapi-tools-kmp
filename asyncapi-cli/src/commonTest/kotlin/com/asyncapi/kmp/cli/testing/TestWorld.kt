@@ -1,0 +1,92 @@
+package com.asyncapi.kmp.cli.testing
+
+import com.asyncapi.kmp.cli.CliServices
+import com.asyncapi.kmp.cli.input.LoaderFactory
+import com.asyncapi.kmp.cli.input.ProxyChoice
+import com.asyncapi.kmp.cli.input.ProxySettings
+import com.asyncapi.kmp.cli.io.CliEnvironment
+import com.asyncapi.kmp.cli.io.platformFileSystem
+import com.asyncapi.kmp.cli.io.ProxyRouting
+import io.zenwave360.jsonrefparser.io.DocumentLoader
+import io.zenwave360.jsonrefparser.io.defaultLoaders
+import io.zenwave360.jsonrefparser.model.AuthenticationType
+import io.zenwave360.jsonrefparser.model.AuthenticationValue
+
+/** Injected environment: never the real `~`/cwd/env/stdin. */
+internal class FakeEnvironment(
+    override val cwd: String,
+    override val home: String,
+    val variables: MutableMap<String, String> = mutableMapOf(),
+    var stdin: String = "",
+) : CliEnvironment {
+    override fun variable(name: String): String? = variables[name]
+    override fun readStdin(): String = stdin
+}
+
+/** One recorded HTTP request of [FakeHttp]: URL + the auth headers JSRP would send. */
+internal class FakeRequest(val url: String, val headers: Map<String, String>)
+
+/**
+ * Local fake for HTTP (no network in tests): serves [responses] by URL, records each request with the headers the
+ * JSRP HTTP loaders inject (`AuthenticationValue` of type HEADER matching the URL). Unknown URL → failure.
+ */
+internal class FakeHttp(val responses: MutableMap<String, String> = mutableMapOf()) : LoaderFactory {
+    val requests = mutableListOf<FakeRequest>()
+
+    override fun create(auth: List<AuthenticationValue>): List<DocumentLoader> =
+        listOf(Loader(auth)) + defaultLoaders(emptyList()).filterNot { it.canLoad("https://example.com/") }
+
+    private inner class Loader(private val auth: List<AuthenticationValue>) : DocumentLoader {
+        override fun canLoad(uri: String) = uri.startsWith("http://") || uri.startsWith("https://")
+
+        override suspend fun load(uri: String): String {
+            val headers = auth.filter { it.type == AuthenticationType.HEADER && it.matches(uri) }.associate { it.key to it.value }
+            requests += FakeRequest(uri, headers)
+            return responses[uri] ?: throw RuntimeException("HTTP 404 loading: $uri")
+        }
+    }
+}
+
+/** Records proxy routing per fetched URL instead of touching the platform. */
+internal class RecordingProxyRouting : ProxyRouting {
+    val routed = mutableListOf<Pair<String, ProxyChoice>>()
+    override fun route(url: String, choice: ProxyChoice, settings: ProxySettings) {
+        routed += url to choice
+    }
+}
+
+/** A temp `home` + `work` (cwd) on the real file system, fake HTTP and proxy routing. */
+internal class TestWorld {
+    val root: String = createTempDirectory()
+    val fs = platformFileSystem()
+    val home: String = path("home").also { fs.createDirectories(it) }
+    val cwd: String = path("work").also { fs.createDirectories(it) }
+    val env = FakeEnvironment(cwd, home)
+    val http = FakeHttp()
+    val proxyRouting = RecordingProxyRouting()
+    val services = CliServices(env, fs, http, proxyRouting)
+
+    fun path(relative: String): String = fs.resolve(root, relative)
+
+    /** Writes [text] at [relative] under cwd (or an absolute path), creating parents. Returns the absolute path. */
+    fun write(relative: String, text: String): String {
+        val file = fs.resolve(cwd, relative)
+        fs.parent(file)?.let { fs.createDirectories(it) }
+        fs.writeText(file, text)
+        return file
+    }
+
+    fun read(absolute: String): String = fs.readText(absolute)
+
+    fun close() = deleteRecursively(root)
+}
+
+/** Runs [block] in a fresh [TestWorld], deleting it afterwards. */
+internal inline fun <T> withWorld(block: TestWorld.() -> T): T {
+    val world = TestWorld()
+    try {
+        return world.block()
+    } finally {
+        world.close()
+    }
+}
