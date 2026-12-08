@@ -1,0 +1,561 @@
+{
+ "source": "handlebars.js spec/subexpressions.js",
+ "cases": [
+  {
+   "id": "subexpressions.js > subexpressions > arg-less helper #1",
+   "test": "subexpressions > arg-less helper",
+   "template": "{{foo (bar)}}!",
+   "input": {},
+   "helpers": {
+    "foo": {
+     "$fn": "foo",
+     "src": "function(val) {\r\n          return val + val;\r\n        }"
+    },
+    "bar": {
+     "$fn": "bar",
+     "src": "function() {\r\n          return 'LOL';\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "LOLLOL!"
+   },
+   "needsJs": [
+    "helpers.foo: function",
+    "helpers.bar: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > helper w args #1",
+   "test": "subexpressions > helper w args",
+   "template": "{{blog (equal a b)}}",
+   "input": {
+    "bar": "LOL"
+   },
+   "helpers": {
+    "blog": {
+     "$fn": "blog",
+     "src": "function(val) {\r\n          return 'val is ' + val;\r\n        }"
+    },
+    "equal": {
+     "$fn": "equal",
+     "src": "function(x, y) {\r\n          return x === y;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "val is true"
+   },
+   "needsJs": [
+    "helpers.blog: function",
+    "helpers.equal: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > mixed paths and helpers #1",
+   "test": "subexpressions > mixed paths and helpers",
+   "template": "{{blog baz.bat (equal a b) baz.bar}}",
+   "input": {
+    "bar": "LOL",
+    "baz": {
+     "bat": "foo!",
+     "bar": "bar!"
+    }
+   },
+   "helpers": {
+    "blog": {
+     "$fn": "blog",
+     "src": "function(val, that, theOther) {\r\n          return 'val is ' + val + ', ' + that + ' and ' + theOther;\r\n        }"
+    },
+    "equal": {
+     "$fn": "equal",
+     "src": "function(x, y) {\r\n          return x === y;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "val is foo!, true and bar!"
+   },
+   "needsJs": [
+    "helpers.blog: function",
+    "helpers.equal: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > supports much nesting #1",
+   "test": "subexpressions > supports much nesting",
+   "template": "{{blog (equal (equal true true) true)}}",
+   "input": {
+    "bar": "LOL"
+   },
+   "helpers": {
+    "blog": {
+     "$fn": "blog",
+     "src": "function(val) {\r\n          return 'val is ' + val;\r\n        }"
+    },
+    "equal": {
+     "$fn": "equal",
+     "src": "function(x, y) {\r\n          return x === y;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "val is true"
+   },
+   "needsJs": [
+    "helpers.blog: function",
+    "helpers.equal: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > GH-800 : Complex subexpressions #1",
+   "test": "subexpressions > GH-800 : Complex subexpressions",
+   "template": "{{dash 'abc' (concat a b)}}",
+   "input": {
+    "a": "a",
+    "b": "b",
+    "c": {
+     "c": "c"
+    },
+    "d": "d",
+    "e": {
+     "e": "e"
+    }
+   },
+   "helpers": {
+    "dash": {
+     "$fn": "dash",
+     "src": "function(a, b) {\r\n        return a + '-' + b;\r\n      }"
+    },
+    "concat": {
+     "$fn": "concat",
+     "src": "function(a, b) {\r\n        return a + b;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "abc-ab"
+   },
+   "needsJs": [
+    "helpers.dash: function",
+    "helpers.concat: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > GH-800 : Complex subexpressions #2",
+   "test": "subexpressions > GH-800 : Complex subexpressions",
+   "template": "{{dash d (concat a b)}}",
+   "input": {
+    "a": "a",
+    "b": "b",
+    "c": {
+     "c": "c"
+    },
+    "d": "d",
+    "e": {
+     "e": "e"
+    }
+   },
+   "helpers": {
+    "dash": {
+     "$fn": "dash",
+     "src": "function(a, b) {\r\n        return a + '-' + b;\r\n      }"
+    },
+    "concat": {
+     "$fn": "concat",
+     "src": "function(a, b) {\r\n        return a + b;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "d-ab"
+   },
+   "needsJs": [
+    "helpers.dash: function",
+    "helpers.concat: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > GH-800 : Complex subexpressions #3",
+   "test": "subexpressions > GH-800 : Complex subexpressions",
+   "template": "{{dash c.c (concat a b)}}",
+   "input": {
+    "a": "a",
+    "b": "b",
+    "c": {
+     "c": "c"
+    },
+    "d": "d",
+    "e": {
+     "e": "e"
+    }
+   },
+   "helpers": {
+    "dash": {
+     "$fn": "dash",
+     "src": "function(a, b) {\r\n        return a + '-' + b;\r\n      }"
+    },
+    "concat": {
+     "$fn": "concat",
+     "src": "function(a, b) {\r\n        return a + b;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "c-ab"
+   },
+   "needsJs": [
+    "helpers.dash: function",
+    "helpers.concat: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > GH-800 : Complex subexpressions #4",
+   "test": "subexpressions > GH-800 : Complex subexpressions",
+   "template": "{{dash (concat a b) c.c}}",
+   "input": {
+    "a": "a",
+    "b": "b",
+    "c": {
+     "c": "c"
+    },
+    "d": "d",
+    "e": {
+     "e": "e"
+    }
+   },
+   "helpers": {
+    "dash": {
+     "$fn": "dash",
+     "src": "function(a, b) {\r\n        return a + '-' + b;\r\n      }"
+    },
+    "concat": {
+     "$fn": "concat",
+     "src": "function(a, b) {\r\n        return a + b;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "ab-c"
+   },
+   "needsJs": [
+    "helpers.dash: function",
+    "helpers.concat: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > GH-800 : Complex subexpressions #5",
+   "test": "subexpressions > GH-800 : Complex subexpressions",
+   "template": "{{dash (concat a e.e) c.c}}",
+   "input": {
+    "a": "a",
+    "b": "b",
+    "c": {
+     "c": "c"
+    },
+    "d": "d",
+    "e": {
+     "e": "e"
+    }
+   },
+   "helpers": {
+    "dash": {
+     "$fn": "dash",
+     "src": "function(a, b) {\r\n        return a + '-' + b;\r\n      }"
+    },
+    "concat": {
+     "$fn": "concat",
+     "src": "function(a, b) {\r\n        return a + b;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "ae-c"
+   },
+   "needsJs": [
+    "helpers.dash: function",
+    "helpers.concat: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > provides each nested helper invocation its own options hash #1",
+   "test": "subexpressions > provides each nested helper invocation its own options hash",
+   "template": "{{equal (equal true true) true}}",
+   "input": {},
+   "helpers": {
+    "equal": {
+     "$fn": "equal",
+     "src": "function(x, y, options) {\r\n        if (!options || options === lastOptions) {\r\n          throw new Error('options hash was reused');\r\n        }\r\n        lastOptions = options;\r\n        return x === y;\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "true"
+   },
+   "needsJs": [
+    "helpers.equal: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > with hashes #1",
+   "test": "subexpressions > with hashes",
+   "template": "{{blog (equal (equal true true) true fun='yes')}}",
+   "input": {
+    "bar": "LOL"
+   },
+   "helpers": {
+    "blog": {
+     "$fn": "blog",
+     "src": "function(val) {\r\n          return 'val is ' + val;\r\n        }"
+    },
+    "equal": {
+     "$fn": "equal",
+     "src": "function(x, y) {\r\n          return x === y;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "val is true"
+   },
+   "needsJs": [
+    "helpers.blog: function",
+    "helpers.equal: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > as hashes #1",
+   "test": "subexpressions > as hashes",
+   "template": "{{blog fun=(equal (blog fun=1) 'val is 1')}}",
+   "input": {},
+   "helpers": {
+    "blog": {
+     "$fn": "blog",
+     "src": "function(options) {\r\n          return 'val is ' + options.hash.fun;\r\n        }"
+    },
+    "equal": {
+     "$fn": "equal",
+     "src": "function(x, y) {\r\n          return x === y;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "val is true"
+   },
+   "needsJs": [
+    "helpers.blog: function",
+    "helpers.equal: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > multiple subexpressions in a hash #1",
+   "test": "subexpressions > multiple subexpressions in a hash",
+   "template": "{{input aria-label=(t \"Name\") placeholder=(t \"Example User\")}}",
+   "input": {},
+   "helpers": {
+    "input": {
+     "$fn": "input",
+     "src": "function(options) {\r\n          var hash = options.hash;\r\n          var ariaLabel = Handlebars.Utils.escapeExpression(hash['aria-label']);\r\n          var placeholder = Handlebars.Utils.escapeExpression(hash.placeholder);\r\n          return new Handlebars.SafeString(\r\n            '<input aria-label=\"' +\r\n              ariaLabel +\r\n              '\" placeholder=\"' +\r\n              placeholder +\r\n              '\" />'\r\n          );\r\n        }"
+    },
+    "t": {
+     "$fn": "t",
+     "src": "function(defaultString) {\r\n          return new Handlebars.SafeString(defaultString);\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<input aria-label=\"Name\" placeholder=\"Example User\" />"
+   },
+   "needsJs": [
+    "helpers.input: function",
+    "helpers.t: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > multiple subexpressions in a hash with context #1",
+   "test": "subexpressions > multiple subexpressions in a hash with context",
+   "template": "{{input aria-label=(t item.field) placeholder=(t item.placeholder)}}",
+   "input": {
+    "item": {
+     "field": "Name",
+     "placeholder": "Example User"
+    }
+   },
+   "helpers": {
+    "input": {
+     "$fn": "input",
+     "src": "function(options) {\r\n          var hash = options.hash;\r\n          var ariaLabel = Handlebars.Utils.escapeExpression(hash['aria-label']);\r\n          var placeholder = Handlebars.Utils.escapeExpression(hash.placeholder);\r\n          return new Handlebars.SafeString(\r\n            '<input aria-label=\"' +\r\n              ariaLabel +\r\n              '\" placeholder=\"' +\r\n              placeholder +\r\n              '\" />'\r\n          );\r\n        }"
+    },
+    "t": {
+     "$fn": "t",
+     "src": "function(defaultString) {\r\n          return new Handlebars.SafeString(defaultString);\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<input aria-label=\"Name\" placeholder=\"Example User\" />"
+   },
+   "needsJs": [
+    "helpers.input: function",
+    "helpers.t: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > in string params mode, #1",
+   "test": "subexpressions > in string params mode,",
+   "template": "{{snog (blorg foo x=y) yeah a=b}}",
+   "input": {
+    "foo": {},
+    "yeah": {}
+   },
+   "helpers": {
+    "snog": {
+     "$fn": "snog",
+     "src": "function(a, b, options) {\r\n          equals(a, 'foo');\r\n          equals(\r\n            options.types.length,\r\n            2,\r\n            'string params for outer helper processed correctly'\r\n          );\r\n          equals(\r\n            options.types[0],\r\n            'SubExpression',\r\n            'string params for outer helper processed correctly'\r\n          );\r\n          equals(\r\n            options.types[1],\r\n            'PathExpression',\r\n            'string params for outer helper processed correctly'\r\n          );\r\n          return a + b;\r\n        }"
+    },
+    "blorg": {
+     "$fn": "blorg",
+     "src": "function(a, options) {\r\n          equals(\r\n            options.types.length,\r\n            1,\r\n            'string params for inner helper processed correctly'\r\n          );\r\n          equals(\r\n            options.types[0],\r\n            'PathExpression',\r\n            'string params for inner helper processed correctly'\r\n          );\r\n          return a;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "stringParams": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "fooyeah"
+   },
+   "needsJs": [
+    "helpers.snog: function",
+    "helpers.blorg: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > as hashes in string params mode #1",
+   "test": "subexpressions > as hashes in string params mode",
+   "template": "{{blog fun=(bork)}}",
+   "input": {},
+   "helpers": {
+    "blog": {
+     "$fn": "blog",
+     "src": "function(options) {\r\n          equals(options.hashTypes.fun, 'SubExpression');\r\n          return 'val is ' + options.hash.fun;\r\n        }"
+    },
+    "bork": {
+     "$fn": "bork",
+     "src": "function() {\r\n          return 'BORK';\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "stringParams": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "val is BORK"
+   },
+   "needsJs": [
+    "helpers.blog: function",
+    "helpers.bork: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > subexpression functions on the context #1",
+   "test": "subexpressions > subexpression functions on the context",
+   "template": "{{foo (bar)}}!",
+   "input": {
+    "bar": {
+     "$fn": "bar",
+     "src": "function() {\r\n          return 'LOL';\r\n        }"
+    }
+   },
+   "helpers": {
+    "foo": {
+     "$fn": "foo",
+     "src": "function(val) {\r\n          return val + val;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "LOLLOL!"
+   },
+   "needsJs": [
+    "input.bar: function",
+    "helpers.foo: function"
+   ]
+  },
+  {
+   "id": "subexpressions.js > subexpressions > subexpressions can't just be property lookups #1",
+   "test": "subexpressions > subexpressions can't just be property lookups",
+   "template": "{{foo (bar)}}!",
+   "input": {
+    "bar": "LOL"
+   },
+   "helpers": {
+    "foo": {
+     "$fn": "foo",
+     "src": "function(val) {\r\n          return val + val;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": null,
+     "message": null
+    }
+   },
+   "needsJs": [
+    "helpers.foo: function"
+   ]
+  }
+ ]
+}

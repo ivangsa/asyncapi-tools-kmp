@@ -1,0 +1,824 @@
+{
+ "source": "handlebars.js spec/blocks.js",
+ "cases": [
+  {
+   "id": "blocks.js > blocks > array #1",
+   "test": "blocks > array",
+   "template": "{{#goodbyes}}{{text}}! {{/goodbyes}}cruel {{world}}!",
+   "input": {
+    "goodbyes": [
+     {
+      "text": "goodbye"
+     },
+     {
+      "text": "Goodbye"
+     },
+     {
+      "text": "GOODBYE"
+     }
+    ],
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "goodbye! Goodbye! GOODBYE! cruel world!"
+   },
+   "message": "Arrays iterate over the contents when not empty"
+  },
+  {
+   "id": "blocks.js > blocks > array #2",
+   "test": "blocks > array",
+   "template": "{{#goodbyes}}{{text}}! {{/goodbyes}}cruel {{world}}!",
+   "input": {
+    "goodbyes": [],
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "cruel world!"
+   },
+   "message": "Arrays ignore the contents when empty"
+  },
+  {
+   "id": "blocks.js > blocks > array without data #1",
+   "test": "blocks > array without data",
+   "template": "{{#goodbyes}}{{text}}{{/goodbyes}} {{#goodbyes}}{{text}}{{/goodbyes}}",
+   "input": {
+    "goodbyes": [
+     {
+      "text": "goodbye"
+     },
+     {
+      "text": "Goodbye"
+     },
+     {
+      "text": "GOODBYE"
+     }
+    ],
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "compat": false
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "goodbyeGoodbyeGOODBYE goodbyeGoodbyeGOODBYE"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > array with @index #1",
+   "test": "blocks > array with @index",
+   "template": "{{#goodbyes}}{{@index}}. {{text}}! {{/goodbyes}}cruel {{world}}!",
+   "input": {
+    "goodbyes": [
+     {
+      "text": "goodbye"
+     },
+     {
+      "text": "Goodbye"
+     },
+     {
+      "text": "GOODBYE"
+     }
+    ],
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "0. goodbye! 1. Goodbye! 2. GOODBYE! cruel world!"
+   },
+   "message": "The @index variable is used"
+  },
+  {
+   "id": "blocks.js > blocks > empty block #1",
+   "test": "blocks > empty block",
+   "template": "{{#goodbyes}}{{/goodbyes}}cruel {{world}}!",
+   "input": {
+    "goodbyes": [
+     {
+      "text": "goodbye"
+     },
+     {
+      "text": "Goodbye"
+     },
+     {
+      "text": "GOODBYE"
+     }
+    ],
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "cruel world!"
+   },
+   "message": "Arrays iterate over the contents when not empty"
+  },
+  {
+   "id": "blocks.js > blocks > empty block #2",
+   "test": "blocks > empty block",
+   "template": "{{#goodbyes}}{{/goodbyes}}cruel {{world}}!",
+   "input": {
+    "goodbyes": [],
+    "world": "world"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "cruel world!"
+   },
+   "message": "Arrays ignore the contents when empty"
+  },
+  {
+   "id": "blocks.js > blocks > block with complex lookup #1",
+   "test": "blocks > block with complex lookup",
+   "template": "{{#goodbyes}}{{text}} cruel {{../name}}! {{/goodbyes}}",
+   "input": {
+    "name": "Alan",
+    "goodbyes": [
+     {
+      "text": "goodbye"
+     },
+     {
+      "text": "Goodbye"
+     },
+     {
+      "text": "GOODBYE"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "goodbye cruel Alan! Goodbye cruel Alan! GOODBYE cruel Alan! "
+   },
+   "message": "Templates can access variables in contexts up the stack with relative path syntax"
+  },
+  {
+   "id": "blocks.js > blocks > multiple blocks with complex lookup #1",
+   "test": "blocks > multiple blocks with complex lookup",
+   "template": "{{#goodbyes}}{{../name}}{{../name}}{{/goodbyes}}",
+   "input": {
+    "name": "Alan",
+    "goodbyes": [
+     {
+      "text": "goodbye"
+     },
+     {
+      "text": "Goodbye"
+     },
+     {
+      "text": "GOODBYE"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "AlanAlanAlanAlanAlanAlan"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > block with complex lookup using nested context #1",
+   "test": "blocks > block with complex lookup using nested context",
+   "template": "{{#goodbyes}}{{text}} cruel {{foo/../name}}! {{/goodbyes}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "blocks.js > blocks > block with deep nested complex lookup #1",
+   "test": "blocks > block with deep nested complex lookup",
+   "template": "{{#outer}}Goodbye {{#inner}}cruel {{../sibling}} {{../../omg}}{{/inner}}{{/outer}}",
+   "input": {
+    "omg": "OMG!",
+    "outer": [
+     {
+      "sibling": "sad",
+      "inner": [
+       {
+        "text": "goodbye"
+       }
+      ]
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye cruel sad OMG!"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > works with cached blocks #1",
+   "test": "blocks > works with cached blocks",
+   "template": "{{#each person}}{{#with .}}{{first}} {{last}}{{/with}}{{/each}}",
+   "input": {
+    "person": [
+     {
+      "first": "Alan",
+      "last": "Johnson"
+     },
+     {
+      "first": "Alan",
+      "last": "Johnson"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "data": false
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Alan JohnsonAlan Johnson"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > inverted sections > inverted sections with unset value #1",
+   "test": "blocks > inverted sections > inverted sections with unset value",
+   "template": "{{#goodbyes}}{{this}}{{/goodbyes}}{{^goodbyes}}Right On!{{/goodbyes}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Right On!"
+   },
+   "message": "Inverted section rendered when value isn't set."
+  },
+  {
+   "id": "blocks.js > blocks > inverted sections > inverted section with false value #1",
+   "test": "blocks > inverted sections > inverted section with false value",
+   "template": "{{#goodbyes}}{{this}}{{/goodbyes}}{{^goodbyes}}Right On!{{/goodbyes}}",
+   "input": {
+    "goodbyes": false
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Right On!"
+   },
+   "message": "Inverted section rendered when value is false."
+  },
+  {
+   "id": "blocks.js > blocks > inverted sections > inverted section with empty set #1",
+   "test": "blocks > inverted sections > inverted section with empty set",
+   "template": "{{#goodbyes}}{{this}}{{/goodbyes}}{{^goodbyes}}Right On!{{/goodbyes}}",
+   "input": {
+    "goodbyes": []
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Right On!"
+   },
+   "message": "Inverted section rendered when value is empty set."
+  },
+  {
+   "id": "blocks.js > blocks > inverted sections > block inverted sections #1",
+   "test": "blocks > inverted sections > block inverted sections",
+   "template": "{{#people}}{{name}}{{^}}{{none}}{{/people}}",
+   "input": {
+    "none": "No people"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "No people"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > inverted sections > chained inverted sections #1",
+   "test": "blocks > inverted sections > chained inverted sections",
+   "template": "{{#people}}{{name}}{{else if none}}{{none}}{{/people}}",
+   "input": {
+    "none": "No people"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "No people"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > inverted sections > chained inverted sections #2",
+   "test": "blocks > inverted sections > chained inverted sections",
+   "template": "{{#people}}{{name}}{{else if nothere}}fail{{else unless nothere}}{{none}}{{/people}}",
+   "input": {
+    "none": "No people"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "No people"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > inverted sections > chained inverted sections #3",
+   "test": "blocks > inverted sections > chained inverted sections",
+   "template": "{{#people}}{{name}}{{else if none}}{{none}}{{else}}fail{{/people}}",
+   "input": {
+    "none": "No people"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "No people"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > inverted sections > chained inverted sections with mismatch #1",
+   "test": "blocks > inverted sections > chained inverted sections with mismatch",
+   "template": "{{#people}}{{name}}{{else if none}}{{none}}{{/if}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": null
+    }
+   }
+  },
+  {
+   "id": "blocks.js > blocks > inverted sections > block inverted sections with empty arrays #1",
+   "test": "blocks > inverted sections > block inverted sections with empty arrays",
+   "template": "{{#people}}{{name}}{{^}}{{none}}{{/people}}",
+   "input": {
+    "none": "No people",
+    "people": []
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "No people"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > standalone sections > block standalone else sections #1",
+   "test": "blocks > standalone sections > block standalone else sections",
+   "template": "{{#people}}\n{{name}}\n{{^}}\n{{none}}\n{{/people}}\n",
+   "input": {
+    "none": "No people"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "No people\n"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > standalone sections > block standalone else sections #2",
+   "test": "blocks > standalone sections > block standalone else sections",
+   "template": "{{#none}}\n{{.}}\n{{^}}\n{{none}}\n{{/none}}\n",
+   "input": {
+    "none": "No people"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "No people\n"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > standalone sections > block standalone else sections #3",
+   "test": "blocks > standalone sections > block standalone else sections",
+   "template": "{{#people}}\n{{name}}\n{{^}}\n{{none}}\n{{/people}}\n",
+   "input": {
+    "none": "No people"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "No people\n"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > standalone sections > block standalone else sections can be disabled #1",
+   "test": "blocks > standalone sections > block standalone else sections can be disabled",
+   "template": "{{#people}}\n{{name}}\n{{^}}\n{{none}}\n{{/people}}\n",
+   "input": {
+    "none": "No people"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "ignoreStandalone": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "\nNo people\n\n"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > standalone sections > block standalone else sections can be disabled #2",
+   "test": "blocks > standalone sections > block standalone else sections can be disabled",
+   "template": "{{#none}}\n{{.}}\n{{^}}\nFail\n{{/none}}\n",
+   "input": {
+    "none": "No people"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "ignoreStandalone": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "\nNo people\n\n"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > standalone sections > block standalone chained else sections #1",
+   "test": "blocks > standalone sections > block standalone chained else sections",
+   "template": "{{#people}}\n{{name}}\n{{else if none}}\n{{none}}\n{{/people}}\n",
+   "input": {
+    "none": "No people"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "No people\n"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > standalone sections > block standalone chained else sections #2",
+   "test": "blocks > standalone sections > block standalone chained else sections",
+   "template": "{{#people}}\n{{name}}\n{{else if none}}\n{{none}}\n{{^}}\n{{/people}}\n",
+   "input": {
+    "none": "No people"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "No people\n"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > standalone sections > should handle nesting #1",
+   "test": "blocks > standalone sections > should handle nesting",
+   "template": "{{#data}}\n{{#if true}}\n{{.}}\n{{/if}}\n{{/data}}\nOK.",
+   "input": {
+    "data": [
+     1,
+     3,
+     5
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "1\n3\n5\nOK."
+   }
+  },
+  {
+   "id": "blocks.js > blocks > compat mode > block with deep recursive lookup lookup #1",
+   "test": "blocks > compat mode > block with deep recursive lookup lookup",
+   "template": "{{#outer}}Goodbye {{#inner}}cruel {{omg}}{{/inner}}{{/outer}}",
+   "input": {
+    "omg": "OMG!",
+    "outer": [
+     {
+      "inner": [
+       {
+        "text": "goodbye"
+       }
+      ]
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "compat": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye cruel OMG!"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > compat mode > block with deep recursive pathed lookup #1",
+   "test": "blocks > compat mode > block with deep recursive pathed lookup",
+   "template": "{{#outer}}Goodbye {{#inner}}cruel {{omg.yes}}{{/inner}}{{/outer}}",
+   "input": {
+    "omg": {
+     "yes": "OMG!"
+    },
+    "outer": [
+     {
+      "inner": [
+       {
+        "yes": "no",
+        "text": "goodbye"
+       }
+      ]
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "compat": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye cruel OMG!"
+   }
+  },
+  {
+   "id": "blocks.js > blocks > compat mode > block with missed recursive lookup #1",
+   "test": "blocks > compat mode > block with missed recursive lookup",
+   "template": "{{#outer}}Goodbye {{#inner}}cruel {{omg.yes}}{{/inner}}{{/outer}}",
+   "input": {
+    "omg": {
+     "no": "OMG!"
+    },
+    "outer": [
+     {
+      "inner": [
+       {
+        "yes": "no",
+        "text": "goodbye"
+       }
+      ]
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "compat": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Goodbye cruel "
+   }
+  },
+  {
+   "id": "blocks.js > blocks > decorators > should apply mustache decorators #1",
+   "test": "blocks > decorators > should apply mustache decorators",
+   "template": "{{#helper}}{{*decorator}}{{/helper}}",
+   "input": {},
+   "helpers": {
+    "helper": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return options.fn.run;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {
+    "decorator": {
+     "$fn": "",
+     "src": "function(fn) {\r\n          fn.run = 'success';\r\n          return fn;\r\n        }"
+    }
+   },
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   },
+   "needsJs": [
+    "helpers.helper: function",
+    "decorators.decorator: function"
+   ]
+  },
+  {
+   "id": "blocks.js > blocks > decorators > should apply allow undefined return #1",
+   "test": "blocks > decorators > should apply allow undefined return",
+   "template": "{{#helper}}{{*decorator}}suc{{/helper}}",
+   "input": {},
+   "helpers": {
+    "helper": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return options.fn() + options.fn.run;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {
+    "decorator": {
+     "$fn": "",
+     "src": "function(fn) {\r\n          fn.run = 'cess';\r\n        }"
+    }
+   },
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   },
+   "needsJs": [
+    "helpers.helper: function",
+    "decorators.decorator: function"
+   ]
+  },
+  {
+   "id": "blocks.js > blocks > decorators > should apply block decorators #1",
+   "test": "blocks > decorators > should apply block decorators",
+   "template": "{{#helper}}{{#*decorator}}success{{/decorator}}{{/helper}}",
+   "input": {},
+   "helpers": {
+    "helper": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return options.fn.run;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {
+    "decorator": {
+     "$fn": "",
+     "src": "function(fn, props, container, options) {\r\n          fn.run = options.fn();\r\n          return fn;\r\n        }"
+    }
+   },
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   },
+   "needsJs": [
+    "helpers.helper: function",
+    "decorators.decorator: function"
+   ]
+  },
+  {
+   "id": "blocks.js > blocks > decorators > should support nested decorators #1",
+   "test": "blocks > decorators > should support nested decorators",
+   "template": "{{#helper}}{{#*decorator}}{{#*nested}}suc{{/nested}}cess{{/decorator}}{{/helper}}",
+   "input": {},
+   "helpers": {
+    "helper": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return options.fn.run;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {
+    "decorator": {
+     "$fn": "decorator",
+     "src": "function(fn, props, container, options) {\r\n            fn.run = options.fn.nested + options.fn();\r\n            return fn;\r\n          }"
+    },
+    "nested": {
+     "$fn": "nested",
+     "src": "function(fn, props, container, options) {\r\n            props.nested = options.fn();\r\n          }"
+    }
+   },
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   },
+   "needsJs": [
+    "helpers.helper: function",
+    "decorators.decorator: function",
+    "decorators.nested: function"
+   ]
+  },
+  {
+   "id": "blocks.js > blocks > decorators > should apply multiple decorators #1",
+   "test": "blocks > decorators > should apply multiple decorators",
+   "template": "{{#helper}}{{#*decorator}}suc{{/decorator}}{{#*decorator}}cess{{/decorator}}{{/helper}}",
+   "input": {},
+   "helpers": {
+    "helper": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return options.fn.run;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {
+    "decorator": {
+     "$fn": "",
+     "src": "function(fn, props, container, options) {\r\n          fn.run = (fn.run || '') + options.fn();\r\n          return fn;\r\n        }"
+    }
+   },
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   },
+   "needsJs": [
+    "helpers.helper: function",
+    "decorators.decorator: function"
+   ]
+  },
+  {
+   "id": "blocks.js > blocks > decorators > should access parent variables #1",
+   "test": "blocks > decorators > should access parent variables",
+   "template": "{{#helper}}{{*decorator foo}}{{/helper}}",
+   "input": {
+    "foo": "success"
+   },
+   "helpers": {
+    "helper": {
+     "$fn": "",
+     "src": "function(options) {\r\n          return options.fn.run;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {
+    "decorator": {
+     "$fn": "",
+     "src": "function(fn, props, container, options) {\r\n          fn.run = options.args;\r\n          return fn;\r\n        }"
+    }
+   },
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   },
+   "needsJs": [
+    "helpers.helper: function",
+    "decorators.decorator: function"
+   ]
+  }
+ ]
+}

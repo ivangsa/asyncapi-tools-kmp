@@ -1,0 +1,253 @@
+{
+ "source": "handlebars.js spec/string-params.js",
+ "cases": [
+  {
+   "id": "string-params.js > string params mode > arguments to helpers can be retrieved from options hash in string form #1",
+   "test": "string params mode > arguments to helpers can be retrieved from options hash in string form",
+   "template": "{{wycats is.a slave.driver}}",
+   "input": {},
+   "helpers": {
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(passiveVoice, noun) {\r\n          return 'HELP ME MY BOSS ' + passiveVoice + ' ' + noun;\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "stringParams": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "HELP ME MY BOSS is.a slave.driver"
+   },
+   "message": "String parameters output",
+   "needsJs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "string-params.js > string params mode > when using block form, arguments to helpers can be retrieved from options hash in string form #1",
+   "test": "string params mode > when using block form, arguments to helpers can be retrieved from options hash in string form",
+   "template": "{{#wycats is.a slave.driver}}help :({{/wycats}}",
+   "input": {},
+   "helpers": {
+    "wycats": {
+     "$fn": "wycats",
+     "src": "function(passiveVoice, noun, options) {\r\n          return (\r\n            'HELP ME MY BOSS ' +\r\n            passiveVoice +\r\n            ' ' +\r\n            noun +\r\n            ': ' +\r\n            options.fn(this)\r\n          );\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "stringParams": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "HELP ME MY BOSS is.a slave.driver: help :("
+   },
+   "message": "String parameters output",
+   "needsJs": [
+    "helpers.wycats: function"
+   ]
+  },
+  {
+   "id": "string-params.js > string params mode > when inside a block in String mode, .. passes the appropriate context in the options hash #1",
+   "test": "string params mode > when inside a block in String mode, .. passes the appropriate context in the options hash",
+   "template": "{{#with dale}}{{tomdale ../need dad.joke}}{{/with}}",
+   "input": {
+    "dale": {},
+    "need": "need-a"
+   },
+   "helpers": {
+    "tomdale": {
+     "$fn": "tomdale",
+     "src": "function(desire, noun, options) {\r\n          return (\r\n            'STOP ME FROM READING HACKER NEWS I ' +\r\n            options.contexts[0][desire] +\r\n            ' ' +\r\n            noun\r\n          );\r\n        }"
+    },
+    "with": {
+     "$fn": "with",
+     "src": "function(context, options) {\r\n          return options.fn(options.contexts[0][context]);\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "stringParams": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "STOP ME FROM READING HACKER NEWS I need-a dad.joke"
+   },
+   "message": "Proper context variable output",
+   "needsJs": [
+    "helpers.tomdale: function",
+    "helpers.with: function"
+   ]
+  },
+  {
+   "id": "string-params.js > string params mode > information about the types is passed along #1",
+   "test": "string params mode > information about the types is passed along",
+   "template": "{{tomdale 'need' dad.joke true false}}",
+   "input": {},
+   "helpers": {
+    "tomdale": {
+     "$fn": "tomdale",
+     "src": "function(desire, noun, trueBool, falseBool, options) {\r\n          equal(options.types[0], 'StringLiteral', 'the string type is passed');\r\n          equal(\r\n            options.types[1],\r\n            'PathExpression',\r\n            'the expression type is passed'\r\n          );\r\n          equal(\r\n            options.types[2],\r\n            'BooleanLiteral',\r\n            'the expression type is passed'\r\n          );\r\n          equal(desire, 'need', 'the string form is passed for strings');\r\n          equal(noun, 'dad.joke', 'the string form is passed for expressions');\r\n          equal(trueBool, true, 'raw booleans are passed through');\r\n          equal(falseBool, false, 'raw booleans are passed through');\r\n          return 'Helper called';\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "stringParams": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Helper called"
+   },
+   "needsJs": [
+    "helpers.tomdale: function"
+   ]
+  },
+  {
+   "id": "string-params.js > string params mode > hash parameters get type information #1",
+   "test": "string params mode > hash parameters get type information",
+   "template": "{{tomdale he.says desire='need' noun=dad.joke bool=true}}",
+   "input": {},
+   "helpers": {
+    "tomdale": {
+     "$fn": "tomdale",
+     "src": "function(exclamation, options) {\r\n          equal(exclamation, 'he.says');\r\n          equal(options.types[0], 'PathExpression');\r\n\r\n          equal(options.hashTypes.desire, 'StringLiteral');\r\n          equal(options.hashTypes.noun, 'PathExpression');\r\n          equal(options.hashTypes.bool, 'BooleanLiteral');\r\n          equal(options.hash.desire, 'need');\r\n          equal(options.hash.noun, 'dad.joke');\r\n          equal(options.hash.bool, true);\r\n          return 'Helper called';\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "stringParams": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Helper called"
+   },
+   "needsJs": [
+    "helpers.tomdale: function"
+   ]
+  },
+  {
+   "id": "string-params.js > string params mode > hash parameters get context information #1",
+   "test": "string params mode > hash parameters get context information",
+   "template": "{{#with dale}}{{tomdale he.says desire='need' noun=../dad/joke bool=true}}{{/with}}",
+   "input": {
+    "dale": {}
+   },
+   "helpers": {
+    "tomdale": {
+     "$fn": "tomdale",
+     "src": "function(exclamation, options) {\r\n        equal(exclamation, 'he.says');\r\n        equal(options.types[0], 'PathExpression');\r\n\r\n        equal(options.contexts.length, 1);\r\n        equal(options.hashContexts.noun, context);\r\n        equal(options.hash.desire, 'need');\r\n        equal(options.hash.noun, 'dad.joke');\r\n        equal(options.hash.bool, true);\r\n        return 'Helper called';\r\n      }"
+    },
+    "with": {
+     "$fn": "with",
+     "src": "function(withContext, options) {\r\n        return options.fn(options.contexts[0][withContext]);\r\n      }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "stringParams": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Helper called"
+   },
+   "needsJs": [
+    "helpers.tomdale: function",
+    "helpers.with: function"
+   ]
+  },
+  {
+   "id": "string-params.js > string params mode > when inside a block in String mode, .. passes the appropriate context in the options hash to a block helper #1",
+   "test": "string params mode > when inside a block in String mode, .. passes the appropriate context in the options hash to a block helper",
+   "template": "{{#with dale}}{{#tomdale ../need dad.joke}}wot{{/tomdale}}{{/with}}",
+   "input": {
+    "dale": {},
+    "need": "need-a"
+   },
+   "helpers": {
+    "tomdale": {
+     "$fn": "tomdale",
+     "src": "function(desire, noun, options) {\r\n          return (\r\n            'STOP ME FROM READING HACKER NEWS I ' +\r\n            options.contexts[0][desire] +\r\n            ' ' +\r\n            noun +\r\n            ' ' +\r\n            options.fn(this)\r\n          );\r\n        }"
+    },
+    "with": {
+     "$fn": "with",
+     "src": "function(context, options) {\r\n          return options.fn(options.contexts[0][context]);\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "stringParams": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "STOP ME FROM READING HACKER NEWS I need-a dad.joke wot"
+   },
+   "message": "Proper context variable output",
+   "needsJs": [
+    "helpers.tomdale: function",
+    "helpers.with: function"
+   ]
+  },
+  {
+   "id": "string-params.js > string params mode > with nested block ambiguous #1",
+   "test": "string params mode > with nested block ambiguous",
+   "template": "{{#with content}}{{#view}}{{firstName}} {{lastName}}{{/view}}{{/with}}",
+   "input": {},
+   "helpers": {
+    "with": {
+     "$fn": "with",
+     "src": "function() {\r\n          return 'WITH';\r\n        }"
+    },
+    "view": {
+     "$fn": "view",
+     "src": "function() {\r\n          return 'VIEW';\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "stringParams": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "WITH"
+   },
+   "needsJs": [
+    "helpers.with: function",
+    "helpers.view: function"
+   ]
+  },
+  {
+   "id": "string-params.js > string params mode > should handle DATA #1",
+   "test": "string params mode > should handle DATA",
+   "template": "{{foo @bar}}",
+   "input": {},
+   "helpers": {
+    "foo": {
+     "$fn": "foo",
+     "src": "function(bar, options) {\r\n          equal(bar, '@bar');\r\n          equal(options.types[0], 'PathExpression');\r\n          return 'Foo!';\r\n        }"
+    }
+   },
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {
+    "stringParams": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Foo!"
+   },
+   "needsJs": [
+    "helpers.foo: function"
+   ]
+  }
+ ]
+}
