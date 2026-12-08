@@ -79,17 +79,17 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | | `-b, --base` | | TBD (C.013) |
 | | `-d, --baseDir` | | TBD (C.013) |
 | | `-x, --xOrigin` | | TBD (C.013) |
-| `config analytics` (C.004) | `-d, --disable`, `-e, --enable`, `-s, --status` | accepted, prints "no telemetry collected", exit 0 (D32) | no-op |
-| `config auth add <pattern> <token>` (C.004) | `<pattern>`, `<token>` | same, same file (D30) | same |
+| `config analytics` (C.004) | `-d, --disable`, `-e, --enable`, `-s, --status` | accepted and ignored, prints "no telemetry collected", exit 0, no file touched (D32); `--json` data `{enabled: false, changed: false}`; no `exclusive` check | no-op |
+| `config auth add <pattern> <token>` (C.004) | `<pattern>`, `<token>` | same, same file (D30); `$VAR` token stored as given and resolved from the env on every fetch, unset → exit 54 `CONFIG_FILE_INVALID` (Q303) | same (fixed) |
 | | `-a, --auth-type` | same | same |
-| | `-h, --header` (multiple; `-h` is not help here) | same | same |
+| | `-h, --header` (multiple; `-h` is not help here) | same; value split at the first `=` only (Q304) | same (fixed) |
 | `config context add <context-name> <spec-file-path>` (C.004) | args | same | same |
 | | `-s, --set-current` | same | same |
 | `config context current`, `list` (C.004) | – | same | same |
 | `config context edit <context-name> <new-spec-file-path>` (C.004) | args | same | same |
 | `config context init [context-file-path]` (C.004) | arg | same | same |
 | `config context remove <context-name>`, `use <context-name>` (C.004) | arg | same | same |
-| `config versions` (C.004) | – | cli/parser/modelina versions (D32) | same (output differs) |
+| `config versions` (C.004) | – | cli/parser/modelina versions (D32); `--json` data `{cli, packages, repository, warnings}` (no `node`/`platform`) | same (output differs) |
 | `convert [spec-file]` | `-o`, `-f, --format`, `-t, --target-version`, `-p, --perspective`, `--proxyHost`, `--proxyPort` | exit 127: use upstream CLI / `@asyncapi/converter` | out (D25) |
 | `diff <old> <new>` (C.016) | `<old>`, `<new>` | same | same |
 | | `-f, --format` json\|yaml\|yml\|md | same | same |

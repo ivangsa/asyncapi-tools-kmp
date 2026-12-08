@@ -42,8 +42,8 @@ class AuthStoreTest {
                 """{"pattern":"https://a.com","token":"t"}]}""",
         )
         val store = AuthStore(fs, env)
-        assertEquals(mapOf("Authorization" to "token p", "X-A" to "1"), store.forUrl("https://a.com/private/x")!!.requestHeaders())
-        assertEquals(mapOf("Authorization" to "Bearer t"), store.forUrl("https://a.com/public")!!.requestHeaders())
+        assertEquals(mapOf("Authorization" to "token p", "X-A" to "1"), store.forUrl("https://a.com/private/x")!!.requestHeaders { null })
+        assertEquals(mapOf("Authorization" to "Bearer t"), store.forUrl("https://a.com/public")!!.requestHeaders { null })
         assertNull(store.forUrl("https://b.com/"))
 
         val values = store.authenticationValues()
@@ -56,7 +56,7 @@ class AuthStoreTest {
     @Test
     fun `custom headers override Authorization`() {
         val e = AuthEntry("x", "t", headers = mapOf("Authorization" to "Basic abc"))
-        assertEquals(mapOf("Authorization" to "Basic abc"), e.requestHeaders())
+        assertEquals(mapOf("Authorization" to "Basic abc"), e.requestHeaders { null })
     }
 
     @Test

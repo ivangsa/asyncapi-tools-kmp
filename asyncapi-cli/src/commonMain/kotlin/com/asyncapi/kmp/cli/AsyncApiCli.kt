@@ -29,7 +29,8 @@ import kotlin.coroutines.cancellation.CancellationException
  * Upstream: src/apps/cli/internal/base.ts (`catch`), hooks/command_not_found/myhook.ts
  */
 internal object AsyncApiCli {
-    suspend fun run(argv: List<String>, io: CliIo): Int = run(commandTree(io), argv, io)
+    suspend fun run(argv: List<String>, io: CliIo, services: CliServices = CliServices.platform()): Int =
+        run(commandTree(io, services), argv, io)
 
     suspend fun run(root: AsyncApiCommand, argv: List<String>, io: CliIo): Int {
         val jsonMode = isJsonRequested(argv)

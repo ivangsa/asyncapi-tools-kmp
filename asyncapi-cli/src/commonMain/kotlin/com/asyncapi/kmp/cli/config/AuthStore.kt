@@ -31,8 +31,23 @@ internal class AuthEntry(
     /** Upstream `wildcardToRegex(pattern).test(url)`: prefix match, `**` = anything, `*` = anything but `/`. */
     fun matches(url: String): Boolean = regex.containsMatchIn(url)
 
-    /** Headers sent to a matching URL: `Authorization` first, custom headers merged over it. */
-    fun requestHeaders(): Map<String, String> = linkedMapOf("Authorization" to "${authType ?: "Bearer"} $token") + headers.orEmpty()
+    /** `$VAR` token: the name of the environment variable holding the token. */
+    val tokenVariable: String? get() = tokenVariable(token)
+
+    /**
+     * Headers sent to a matching URL: `Authorization` first, custom headers merged over it. A `$VAR` token is
+     * resolved with [variable]; unset → CONFIG_FILE_INVALID.
+     */
+    fun requestHeaders(variable: (String) -> String?): Map<String, String> {
+        val name = tokenVariable
+        // QUIRK Q303 (fixed): upstream stores `$VAR` as `VAR` and never resolves it; sent as the literal token.
+        val value = if (name == null) token else variable(name)?.takeIf { it.isNotEmpty() } ?: throw ApplicationError(
+            CliErrorCode.CONFIG_FILE_INVALID,
+            "Auth config for \"$pattern\" uses environment variable \"$name\" as token, but it is not set.",
+            details = linkedMapOf("pattern" to pattern, "variable" to name),
+        )
+        return linkedMapOf("Authorization" to "${authType ?: "Bearer"} $value") + headers.orEmpty()
+    }
 
     fun toPlain(): Map<String, Any?> = linkedMapOf<String, Any?>("pattern" to pattern, "token" to token).also {
         if (authType != null) it["authType"] = authType
@@ -40,6 +55,11 @@ internal class AuthEntry(
     }
 
     companion object {
+        private val VARIABLE = Regex("^\\$([A-Za-z_][A-Za-z0-9_]*)$")
+
+        /** Name of the environment variable when [token] is a `$VAR` reference, else null. */
+        fun tokenVariable(token: String): String? = VARIABLE.find(token)?.groupValues?.get(1)
+
         // QUIRK Q301 (fixed): upstream rewrites `**` to `.*`, then every `*` (incl. that one) to `[^/]*`,
         // so `**` = `.[^/]*` (one path segment, at least one char).
         fun wildcardToRegex(pattern: String): Regex = Regex(
@@ -57,7 +77,7 @@ internal class AuthEntry(
  *
  * Upstream: src/domains/services/config.service.ts
  */
-internal class AuthStore(private val fs: FileSystem, env: CliEnvironment) {
+internal class AuthStore(private val fs: FileSystem, private val env: CliEnvironment) {
     val dir: String = fs.resolve(env.home, ".asyncapi")
     val path: String = fs.resolve(dir, "config.json")
 
@@ -102,13 +122,20 @@ internal class AuthStore(private val fs: FileSystem, env: CliEnvironment) {
         val entries = entries()
         if (entries.isEmpty()) return emptyList()
         return entries.flatMap { entry ->
-            entry.requestHeaders().map { (key, value) ->
-                AuthenticationValue(
-                    key = key,
-                    value = value,
-                    type = AuthenticationType.HEADER,
-                    urlMatcher = { url -> entries.firstOrNull { it.matches(url) } === entry },
+            val first = { url: String -> entries.firstOrNull { it.matches(url) } === entry }
+            val variable = entry.tokenVariable
+            if (variable != null && env.variable(variable).isNullOrEmpty()) {
+                // unset `$VAR` (Q303): fails only the fetches this entry applies to, with the auth/config error
+                listOf(
+                    AuthenticationValue(
+                        key = "Authorization", value = "", type = AuthenticationType.HEADER,
+                        urlMatcher = { url -> first(url).also { if (it) entry.requestHeaders(env::variable) } },
+                    ),
                 )
+            } else {
+                entry.requestHeaders(env::variable).map { (key, value) ->
+                    AuthenticationValue(key = key, value = value, type = AuthenticationType.HEADER, urlMatcher = first)
+                }
             }
         }
     }

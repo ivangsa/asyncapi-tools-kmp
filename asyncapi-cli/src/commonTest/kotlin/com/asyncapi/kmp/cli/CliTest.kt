@@ -150,10 +150,7 @@ class CliTest {
     @Test
     fun `not yet implemented commands fail with their task`() = runTest {
         val stubs = mapOf(
-            "bundle" to "C.013", "config analytics" to "C.004", "config auth add" to "C.004",
-            "config context add" to "C.004", "config context current" to "C.004", "config context edit" to "C.004",
-            "config context init" to "C.004", "config context list" to "C.004", "config context remove" to "C.004",
-            "config context use" to "C.004", "config versions" to "C.004", "diff" to "C.016", "format" to "C.007",
+            "bundle" to "C.013", "diff" to "C.016", "format" to "C.007",
             "generate fromTemplate" to "G.007", "generate models" to "C.006", "new file" to "C.008",
             "new template" to "G.007", "optimize" to "C.016", "pretty" to "C.007", "validate" to "C.011",
             "autocomplete" to "D.001",
