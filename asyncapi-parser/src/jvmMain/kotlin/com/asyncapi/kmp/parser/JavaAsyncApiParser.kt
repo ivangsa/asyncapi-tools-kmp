@@ -81,6 +81,12 @@ class JavaAsyncApiParser private constructor(
         return this
     }
 
+    /** See [AsyncApiParser.validate]. */
+    fun validate(): JavaAsyncApiParser {
+        runBlocking { parser.validate() }
+        return this
+    }
+
     fun getDocument(): AsyncApiDocument = parser.getDocument()
 
     companion object {

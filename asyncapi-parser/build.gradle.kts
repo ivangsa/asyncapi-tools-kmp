@@ -3,6 +3,22 @@ plugins {
     id("asyncapi.publish")
 }
 
+// @asyncapi/specs 6.11.1 schemas → commonMain string constants (D28, C.010). No KMP resource API for JVM + Node.
+val specSchemaVersions = listOf("2.0.0", "2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "3.0.0", "3.1.0")
+
+val generateSpecSchemas by tasks.registering {
+    val schemaDir = layout.projectDirectory.dir("schemas").asFile
+    val out = layout.buildDirectory.dir("generated/specSchemas/kotlin")
+    inputs.dir(schemaDir)
+    inputs.property("versions", specSchemaVersions.joinToString(","))
+    outputs.dir(out)
+    doLast {
+        val dest = out.get().asFile.resolve("com/asyncapi/kmp/parser/validation/VendoredSpecSchemas.kt")
+        dest.parentFile.mkdirs()
+        dest.writeText(renderVendoredSpecSchemas(schemaDir, specSchemaVersions))
+    }
+}
+
 // Tests read fixtures/goldens from disk on JVM and Node: expose absolute roots as constants.
 val generateTestPaths by tasks.registering {
     val out = layout.buildDirectory.dir("generated/testPaths/kotlin")
@@ -35,7 +51,7 @@ val generateTestPaths by tasks.registering {
 kotlin {
     js(IR) {
         binaries.executable()
-        // ValidatorSpikeTest (C.009) runs the whole validate corpus in one test: exceeds mocha's 2s default.
+        // ValidateParityTest runs the whole validate corpus in one test: exceeds mocha's 2s default.
         nodejs { testTask { useMocha { timeout = "600s" } } }
         compilations["main"].packageJson {
             customField("name", "@asyncapi/parser-kmp")
@@ -45,9 +61,14 @@ kotlin {
     }
 
     sourceSets {
-        commonMain.dependencies {
-            implementation(libs.json.schema.ref.parser.kmp)
-            implementation(libs.kotlinx.coroutines.core)
+        commonMain {
+            kotlin.srcDir(generateSpecSchemas)
+            dependencies {
+                implementation(libs.json.schema.ref.parser.kmp)
+                implementation(libs.kotlinx.coroutines.core)
+                // D28: structural validation. kotlinx-serialization-json comes transitively (schema JSON).
+                implementation(libs.json.schema.validator.objects)
+            }
         }
         commonTest {
             kotlin.srcDir(generateTestPaths)
@@ -56,9 +77,125 @@ kotlin {
                 implementation(libs.kotlinx.coroutines.test)
                 // test-only: read goldens (JsonElement API)
                 implementation(libs.kotlinx.serialization.json)
-                // test-only: C.009 validator spike (D28, OQ19)
-                implementation(libs.json.schema.validator.objects)
             }
         }
     }
+}
+
+/** Minified JSON, split so each Kotlin string constant stays under the 64 KB UTF-8 class-file limit. */
+fun renderVendoredSpecSchemas(schemaDir: java.io.File, versions: List<String>): String {
+    val objects = versions.joinToString("\n\n") { version -> renderSchemaObject(schemaDir, version) }
+    val arms = versions.joinToString("\n") { version ->
+        "        \"$version\" -> V${version.replace('.', '_')}.json"
+    }
+    val listed = versions.joinToString(", ") { "\"$it\"" }
+    return """
+        |package com.asyncapi.kmp.parser.validation
+        |
+        |/**
+        | * @asyncapi/specs 6.11.1 schemas, generated from `asyncapi-parser/schemas`.
+        | * Upstream: @asyncapi/specs `schemas/`.
+        | */
+        |internal object VendoredSpecSchemas {
+        |    val versions: Set<String> = setOf($listed)
+        |
+        |    fun json(version: String): String = when (version) {
+        |$arms
+        |        else -> throw IllegalArgumentException("No vendored AsyncAPI schema for ${'$'}version")
+        |    }
+        |}
+        |
+        |$objects
+        |
+        """.trimMargin()
+}
+
+private fun renderSchemaObject(schemaDir: java.io.File, version: String): String {
+    val file = schemaDir.resolve("$version.json")
+    require(file.isFile) { "Missing vendored AsyncAPI schema ${file.path}" }
+    val raw = minifyJson(file.readText(Charsets.UTF_8).removePrefix("\uFEFF"))
+    val parts = chunkUtf8(raw, 48_000)
+    val consts = parts.mapIndexed { index, part ->
+        "    private const val P$index = \"${escapeKotlinString(part)}\""
+    }.joinToString("\n")
+    val joined = parts.indices.joinToString(", ") { "P$it" }
+    return """
+        |private object V${version.replace('.', '_')} {
+        |$consts
+        |    val json: String by lazy { arrayOf($joined).joinToString("") }
+        |}
+        """.trimMargin()
+}
+
+private fun minifyJson(text: String): String {
+    val out = StringBuilder(text.length)
+    var index = 0
+    var inString = false
+    while (index < text.length) {
+        val c = text[index]
+        if (inString) {
+            out.append(c)
+            if (c == '\\' && index + 1 < text.length) {
+                out.append(text[index + 1])
+                index += 2
+                continue
+            }
+            if (c == '"') inString = false
+            index++
+        } else if (c == '"') {
+            inString = true
+            out.append(c)
+            index++
+        } else if (!c.isWhitespace()) {
+            out.append(c)
+            index++
+        } else {
+            index++
+        }
+    }
+    return out.toString()
+}
+
+private fun chunkUtf8(raw: String, maxBytes: Int): List<String> {
+    val parts = mutableListOf<String>()
+    var start = 0
+    var index = 0
+    var bytes = 0
+    while (index < raw.length) {
+        val c = raw[index]
+        val surrogate = c.isHighSurrogate() && index + 1 < raw.length && raw[index + 1].isLowSurrogate()
+        val size = when {
+            surrogate -> 4
+            c.code <= 0x7F -> 1
+            c.code <= 0x7FF -> 2
+            else -> 3
+        }
+        if (bytes + size > maxBytes && index > start) {
+            parts += raw.substring(start, index)
+            start = index
+            bytes = 0
+            continue
+        }
+        bytes += size
+        index += if (surrogate) 2 else 1
+    }
+    if (start < raw.length) parts += raw.substring(start)
+    return parts
+}
+
+/** Kotlin regular-string literal contents. `$` is escaped so the generated source does not interpolate. */
+private fun escapeKotlinString(raw: String): String {
+    val out = StringBuilder(raw.length + raw.length / 16)
+    for (c in raw) {
+        when (c) {
+            '\\' -> out.append("\\\\")
+            '"' -> out.append("\\\"")
+            '$' -> out.append('\\').append('$')
+            '\n' -> out.append("\\n")
+            '\r' -> out.append("\\r")
+            '\t' -> out.append("\\t")
+            else -> if (c.code < 0x20) out.append("\\u").append(c.code.toString(16).padStart(4, '0')) else out.append(c)
+        }
+    }
+    return out.toString()
 }

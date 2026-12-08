@@ -54,6 +54,9 @@ private fun exportDocument(document: AsyncApiDocument): Any? {
             "severity" to diagnostic.severity.name,
             "message" to diagnostic.message,
             "pointer" to diagnostic.pointer,
+            "source" to diagnostic.source,
+            "line" to diagnostic.sourceLocation?.line,
+            "column" to diagnostic.sourceLocation?.column,
         )
     })
     output.channels = convertToPlain(document.channels().map(::entryToMap))

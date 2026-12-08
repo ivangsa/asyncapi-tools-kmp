@@ -57,6 +57,8 @@ data class AsyncApiDiagnostic @JvmOverloads constructor(
     val message: String,
     val pointer: String? = null,
     val sourceLocation: SourceLocation? = null,
+    /** Another file, when this diagnostic is not in the main document. Null means the main document. */
+    val source: String? = null,
 )
 
 class AsyncApiTraitException(
