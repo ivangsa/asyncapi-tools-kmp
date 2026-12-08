@@ -803,7 +803,7 @@
    }
   },
   {
-   "id": "partials.js > partials > partial blocks > should render block from partial with context #1",
+   "id": "partials.js > partials > partial blocks > should render block from partial with context (2) #1",
    "test": "partials > partial blocks > should render block from partial with context",
    "template": "{{#> dude}}{{../context/value}}{{/dude}}",
    "input": {

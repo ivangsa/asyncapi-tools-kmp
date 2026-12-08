@@ -659,7 +659,7 @@
    }
   },
   {
-   "id": "security.js > security issues > escapes template variables > in default mode #1",
+   "id": "security.js > security issues > escapes template variables > in default mode (2) #1",
    "test": "security issues > escapes template variables > in default mode",
    "template": "{{'a\\b'}}",
    "input": {

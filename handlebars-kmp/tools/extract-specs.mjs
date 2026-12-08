@@ -170,6 +170,7 @@ for (const f of files) {
 const fixtures = {}; // file -> cases[]
 const stats = { handlebarsJs: hbDir.split(/[\\/]/).pop(), files: {}, totals: { tests: 0, extracted: 0, needsJs: 0, skipped: 0, casesExtracted: 0, casesNeedsJs: 0 }, skipped: [], needsJs: [] };
 
+const seenIds = {};
 for (const t of tests) {
   const fs_ = (stats.files[t.file] ??= { tests: 0, extracted: 0, needsJs: 0, skipped: 0 });
   fs_.tests++; stats.totals.tests++;
@@ -189,7 +190,9 @@ for (const t of tests) {
   if (!calls.length) { skip(state.touched || state.expectUsed ? `no expectTemplate; uses ${state.touched ?? 'chai expect'}` : 'no expectTemplate'); continue; }
   if (state.touched || state.expectUsed) { skip(`also uses ${state.touched ?? 'chai expect'}`); continue; }
   const needs = [...new Set(calls.flatMap(c => c.needsJs ?? []))];
-  const id = `${t.file} > ${full}`;
+  const base = `${t.file} > ${full}`;
+  const dup = (seenIds[base] = (seenIds[base] ?? 0) + 1); // upstream has duplicate test names
+  const id = dup > 1 ? `${base} (${dup})` : base;
   const cases = calls.map((c, i) => ({ id: `${id} #${i + 1}`, test: full, ...c }));
   (fixtures[t.file] ??= []).push(...cases);
   if (needs.length) { fs_.needsJs++; stats.totals.needsJs++; stats.totals.casesNeedsJs += cases.length; stats.needsJs.push({ file: t.file, test: full, needs }); }

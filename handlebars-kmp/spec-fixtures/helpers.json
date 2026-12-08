@@ -915,7 +915,7 @@
    ]
   },
   {
-   "id": "helpers.js > helpers > negative number literals work #1",
+   "id": "helpers.js > helpers > negative number literals work (2) #1",
    "test": "helpers > negative number literals work",
    "template": "Message: {{hello -12}}",
    "input": {},
