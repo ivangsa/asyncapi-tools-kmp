@@ -63,3 +63,4 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - J.004 done: JsParser, Q206–Q218; test262 parse-only 13826/14497 (671 fail: 297 out-of-scope untagged → J.018 skips, 334 regexp → J.014, ~40 open). Flaky :asyncapi-modelina:jvmTest seen once (not reproduced).
 - C.004 done: config commands, Q303 ($VAR auth token resolved from env, unset → 54), Q304 (header split at first =). `config versions` repository URL = github.com/asyncapi/asyncapi-tools-kmp (owner to confirm final home).
 - J.005 done: value/object model, Q219–Q225; SlotTable moved to J.007; Engine.current plain var (J.009 must make concurrent-safe on JVM).
+- C.005 done: ModelinaConfig.fromMap + ModelinaRunner + preset registry (23 presets, kebab-case per language, upstream constants as aliases); 30 goldens reproduced from config. No standalone YAML/JSON reader exposed by parser (C.006 uses JSRP).
