@@ -47,6 +47,14 @@ private object PlatformFileSystem : FileSystem {
         Unit
     }
 
+    override fun children(path: String): List<String> = try {
+        val p = Paths.get(path)
+        if (!Files.isDirectory(p)) emptyList()
+        else Files.list(p).use { stream -> stream.map { it.fileName.toString() }.toList() }
+    } catch (_: Exception) {
+        emptyList()
+    }
+
     private inline fun <T> io(path: String, block: () -> T): T =
         try {
             block()

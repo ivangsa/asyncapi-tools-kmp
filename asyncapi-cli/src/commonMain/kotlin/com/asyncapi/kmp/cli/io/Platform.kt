@@ -26,6 +26,9 @@ internal interface FileSystem {
     fun writeText(path: String, text: String)
     /** `mkdir -p`; throws [FileSystemException]. */
     fun createDirectories(path: String)
+
+    /** Entry names of [path]. Empty when [path] is missing or not a directory. */
+    fun children(path: String): List<String>
 }
 
 /** Process environment: cwd, home (`os.homedir()`), env variables, stdin. Tests inject their own (never the real `~`). */

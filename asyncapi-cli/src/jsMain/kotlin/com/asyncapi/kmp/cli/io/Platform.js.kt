@@ -12,6 +12,7 @@ private external object NodeFs {
     fun writeFileSync(path: String, data: String, encoding: String)
     fun mkdirSync(path: String, options: dynamic)
     fun statSync(path: String, options: dynamic): dynamic
+    fun readdirSync(path: String): Array<String>
 }
 
 @JsModule("node:path")
@@ -62,6 +63,12 @@ private object PlatformFileSystem : FileSystem {
     override fun writeText(path: String, text: String) = io(path) { NodeFs.writeFileSync(path, text, "utf8") }
 
     override fun createDirectories(path: String) = io(path) { NodeFs.mkdirSync(path, js("({recursive: true})")) }
+
+    override fun children(path: String): List<String> = try {
+        if (!isDirectory(path)) emptyList() else NodeFs.readdirSync(path).toList()
+    } catch (_: Throwable) {
+        emptyList()
+    }
 }
 
 private object PlatformEnvironment : CliEnvironment {

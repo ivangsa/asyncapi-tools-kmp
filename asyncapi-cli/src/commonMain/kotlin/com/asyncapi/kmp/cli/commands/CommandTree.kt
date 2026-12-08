@@ -77,7 +77,7 @@ internal fun commandTree(io: CliIo, services: CliServices): AsyncApi = AsyncApi(
             "Use `asyncapi generate fromTemplate <asyncapi> <template-set>`.", io,
         ),
         NotImplemented("generate fromTemplate", "Generates whatever you want using template sets.", "G.007", io),
-        NotImplemented("generate models", "Generates typed models", "C.006", io),
+        GenerateModels(io, services),
     ),
     Topic("new", "Create a new AsyncAPI project, specification files, or templates for clients and applications.", io).subcommands(
         NewFile(io, services),

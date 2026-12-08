@@ -1,0 +1,307 @@
+package com.asyncapi.kmp.cli.commands
+
+import com.asyncapi.kmp.cli.testing.CliGolden
+import com.asyncapi.kmp.cli.testing.CliResult
+import com.asyncapi.kmp.cli.testing.TestPaths
+import com.asyncapi.kmp.cli.testing.TestWorld
+import com.asyncapi.kmp.cli.testing.readTextFile
+import com.asyncapi.kmp.cli.testing.withWorld
+import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.minutes
+
+/**
+ * `generate models` (C.006). `oracle/cli` goldens assert exit codes and the package error only (OQ25).
+ * Written model files are compared with `oracle/goldens` (D10), the same goldens Modelina uses.
+ */
+class GenerateModelsTest {
+    private val simple = readTextFile("${TestPaths.REPO}/oracle/inputs/asyncapi/simple.yml")
+
+    @Test
+    fun `oracle cli goldens check exit codes not file contents`() = runTest(timeout = 3.minutes) {
+        val goldens = CliGolden.all("generate").filter { it.id.substringAfterLast('/').startsWith("models-") }
+        assertTrue(goldens.isNotEmpty())
+        for (golden in goldens) withWorld {
+            golden.setUp(this)
+            val result = golden.run(this)
+            golden.assertExit(result)
+            if (golden.exitCode == 0) {
+                val files = filesUnder("out")
+                assertTrue(files.isNotEmpty(), "${golden.id} wrote no models")
+            }
+            if (golden.id.endsWith("models-java-no-package.json")) {
+                assertEquals(JAVA_PACKAGE, result.stderr)
+                val json = run(*golden.args.toTypedArray(), "--json")
+                assertEquals(21, json.exitCode, json.stderr)
+                assertEquals("MODEL_GENERATION_FAILED", json.errorCode())
+                assertTrue(json.stdout.contains("desired package name"))
+            }
+        }
+    }
+
+    @Test
+    fun `written files contain the modelina golden models`() = runTest(timeout = 3.minutes) {
+        val cases = listOf(
+            "simple-typescript.json" to emptyList(),
+            "simple-java.json" to listOf("--packageName=com.example"),
+            "simple-python.json" to listOf("--packageName=example"),
+        )
+        for ((case, extra) in cases) withWorld {
+            write("simple.yml", simple)
+            val models = goldenModels("asyncapi/$case")
+            val language = case.removePrefix("simple-").removeSuffix(".json")
+            val result = run("generate", "models", language, "simple.yml", "-o", "out", *extra.toTypedArray())
+            assertEquals(0, result.exitCode, result.stderr)
+            val written = filesUnder("out")
+            assertEquals(models.size, written.size, "$case files ${written.keys}")
+            val used = mutableSetOf<String>()
+            for ((name, body) in models) {
+                assertTrue(body.isNotEmpty(), "$case $name")
+                val hits = written.filterValues { body in it }.keys
+                assertEquals(setOf(1), setOf(hits.size), "$case $name matched ${hits.toList()} in ${written.keys}")
+                assertTrue(hits.single() !in used, "$case $name")
+                used += hits.single()
+            }
+        }
+    }
+
+    @Test
+    fun `every language writes a file`() = runTest(timeout = 3.minutes) {
+        val languages = listOf(
+            "typescript" to emptyList(),
+            "csharp" to listOf("--namespace=Example"),
+            "golang" to listOf("--packageName=example"),
+            "go" to listOf("--packageName=example"),
+            "java" to listOf("--packageName=com.example"),
+            "javascript" to emptyList<String>(),
+            "dart" to listOf("--packageName=example"),
+            "python" to listOf("--packageName=example"),
+            "rust" to emptyList(),
+            "kotlin" to listOf("--packageName=example"),
+            "php" to listOf("--namespace=Example"),
+            "cplusplus" to listOf("--namespace=Example"),
+            "scala" to listOf("--packageName=example"),
+        )
+        withWorld {
+            write("simple.yml", simple)
+            for ((language, extra) in languages) {
+                val result = run("generate", "models", language, "simple.yml", "-o", language, *extra.toTypedArray())
+                assertEquals(0, result.exitCode, "$language ${result.stderr}")
+                assertTrue(filesUnder(language).isNotEmpty(), language)
+            }
+        }
+    }
+
+    @Test
+    fun `ts model type matches across alias config and option`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            write("simple.yml", simple)
+            write("cfg.yml", "language: typescript\noptions:\n  modelType: interface\n")
+            val alias = run("generate", "models", "typescript", "simple.yml", "-o", "alias", "--tsModelType=interface")
+            val config = run("generate", "models", "typescript", "simple.yml", "-o", "config", "--config", "cfg.yml")
+            val option = run("generate", "models", "typescript", "simple.yml", "-o", "option", "--option", "modelType=interface")
+            assertEquals(0, alias.exitCode, alias.stderr)
+            assertEquals(0, config.exitCode, config.stderr)
+            assertEquals(0, option.exitCode, option.stderr)
+            val files = filesUnder("alias")
+            assertEquals(files, filesUnder("config"))
+            assertEquals(files, filesUnder("option"))
+            assertTrue(files.values.any { "interface " in it })
+        }
+    }
+
+    @Test
+    fun `description preset and tsIncludeComments add the schema description`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            write("simple.yml", simple)
+            val plain = run("generate", "models", "typescript", "simple.yml", "-o", "plain")
+            val preset = run("generate", "models", "typescript", "simple.yml", "-o", "preset", "--preset", "description")
+            val flag = run("generate", "models", "typescript", "simple.yml", "-o", "flag", "--tsIncludeComments")
+            assertEquals(0, plain.exitCode, plain.stderr)
+            assertEquals(0, preset.exitCode, preset.stderr)
+            assertEquals(0, flag.exitCode, flag.stderr)
+            assertTrue(filesUnder("plain").values.none { "Name of the user" in it })
+            assertTrue(filesUnder("preset").values.any { "Name of the user" in it })
+            assertEquals(filesUnder("preset"), filesUnder("flag"))
+        }
+    }
+
+    @Test
+    fun `csharp hashcode flag reaches the preset`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            write("simple.yml", simple)
+            val result = run(
+                "generate", "models", "csharp", "simple.yml", "-o", "out",
+                "--namespace=Example", "--csharpHashcode",
+            )
+            assertEquals(0, result.exitCode, result.stderr)
+            assertTrue(filesUnder("out").values.any { "GetHashCode" in it })
+        }
+    }
+
+    @Test
+    fun `stdout json has content and directory json has paths`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            write("simple.yml", simple)
+            val stdout = run("generate", "models", "typescript", "simple.yml", "--json")
+            assertEquals(0, stdout.exitCode, stdout.stderr)
+            val stdoutData = stdout.json.getValue("data").jsonObject
+            assertEquals(JsonNull, stdoutData.getValue("outputDirectory"))
+            assertEquals(0, stdoutData.getValue("generatedFiles").jsonArray.size)
+            val stdoutModel = stdoutData.getValue("models").jsonArray.first().jsonObject
+            assertTrue(stdoutModel.getValue("content").jsonPrimitive.content.isNotEmpty())
+            assertEquals(JsonNull, stdoutModel.getValue("path"))
+            assertEquals("typescript", stdoutData.getValue("language").jsonPrimitive.content)
+
+            val files = run("generate", "models", "typescript", "simple.yml", "-o", "out", "--json")
+            assertEquals(0, files.exitCode, files.stderr)
+            val data = files.json.getValue("data").jsonObject
+            assertTrue(data.getValue("outputDirectory").jsonPrimitive.content.endsWith("out"))
+            assertTrue(data.getValue("generatedFiles").jsonArray.isNotEmpty())
+            val model = data.getValue("models").jsonArray.first().jsonObject
+            assertEquals(JsonNull, model.getValue("content"))
+            assertTrue(model.getValue("path").jsonPrimitive.content.endsWith(".ts"))
+            assertEquals(emptyList<String>(), files.stderr.lines().filter { it.isNotEmpty() })
+        }
+    }
+
+    @Test
+    fun `stdout output value is stdout and STDOUT is a directory`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            write("simple.yml", simple)
+            val printed = run("generate", "models", "typescript", "simple.yml", "-o", "stdout")
+            assertEquals(0, printed.exitCode, printed.stderr)
+            assertTrue("AnonymousSchema_1" in printed.stdout)
+            assertTrue(filesUnder("stdout").isEmpty())
+            val directory = run("generate", "models", "typescript", "simple.yml", "-o", "STDOUT")
+            assertEquals(0, directory.exitCode, directory.stderr)
+            assertTrue(filesUnder("STDOUT").isNotEmpty())
+        }
+    }
+
+    @Test
+    fun `package and namespace are required after the file loads`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            write("simple.yml", simple)
+            val missing = run("generate", "models", "java", "missing.yml", "--json")
+            assertEquals(30, missing.exitCode)
+            assertEquals("SPEC_FILE_NOT_FOUND", missing.errorCode())
+
+            val java = run("generate", "models", "java", "simple.yml")
+            assertEquals(21, java.exitCode)
+            assertEquals(JAVA_PACKAGE, java.stderr)
+            val javaJson = run("generate", "models", "java", "simple.yml", "--json")
+            assertEquals("MODEL_GENERATION_FAILED", javaJson.errorCode())
+
+            val python = run("generate", "models", "python", "simple.yml", "--json")
+            assertEquals(21, python.exitCode)
+            assertEquals("MODEL_GENERATION_FAILED", python.errorCode())
+            assertTrue(python.json.getValue("message").jsonPrimitive.content.contains("desired package name"))
+
+            val csharp = run("generate", "models", "csharp", "simple.yml")
+            assertEquals(21, csharp.exitCode)
+            assertTrue(csharp.stderr.contains("desired namespace."))
+            val cpp = run("generate", "models", "cplusplus", "simple.yml")
+            assertEquals(21, cpp.exitCode)
+            assertTrue(cpp.stderr.contains("generate models to C++"))
+        }
+    }
+
+    @Test
+    fun `flag and config errors`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            write("simple.yml", simple)
+            assertEquals(22, run("generate", "models", "cobol", "simple.yml").exitCode)
+            val language = run("generate", "models", "cobol", "simple.yml", "--json")
+            assertEquals("GENERATION_LANGUAGE_UNSUPPORTED", language.errorCode())
+
+            val bin = run("generate", "models", "typescript", "simple.yml", "--tsJsonBinPack", "--json")
+            assertEquals(51, bin.exitCode)
+            assertEquals("CLI_FLAG_INVALID", bin.errorCode())
+
+            assertEquals(50, run("generate", "models").exitCode)
+            assertEquals(50, run("generate", "models", "typescript").exitCode)
+
+            val config = run("generate", "models", "java", "simple.yml", "--config", "missing.yml", "--json")
+            assertEquals(30, config.exitCode)
+            assertEquals("FILE_NOT_FOUND", config.errorCode())
+
+            write("bad.yml", "[\n")
+            val yaml = run("generate", "models", "typescript", "simple.yml", "--config", "bad.yml", "--json")
+            assertEquals(51, yaml.exitCode)
+            assertEquals("CLI_FLAG_VALUE_INVALID", yaml.errorCode())
+
+            write("other.yml", "language: java\ncompleteOptions:\n  packageName: com.example\n")
+            val conflict = run("generate", "models", "typescript", "simple.yml", "--config", "other.yml", "--json")
+            assertEquals(52, conflict.exitCode)
+            assertEquals("CLI_OPTIONS_CONFLICT", conflict.errorCode())
+
+            val fromConfig = run("generate", "models", "java", "simple.yml", "--config", "other.yml", "-o", "from-config")
+            assertEquals(0, fromConfig.exitCode, fromConfig.stderr)
+            assertTrue(filesUnder("from-config").values.any { "package com.example;" in it })
+        }
+    }
+
+    @Test
+    fun `reserved package name fails generation`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            write("simple.yml", simple)
+            val result = run("generate", "models", "java", "simple.yml", "--packageName=com.class", "--json")
+            assertEquals(21, result.exitCode, result.stdout)
+            assertEquals("MODEL_GENERATION_FAILED", result.errorCode())
+            assertTrue(result.json.getValue("message").jsonPrimitive.content.contains("reserved keywords"))
+        }
+    }
+
+    @Test
+    fun `proxy flags are not appended to the input path`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            write("simple.yml", simple)
+            val result = run(
+                "generate", "models", "typescript", "simple.yml", "-o", "out",
+                "--proxyHost=127.0.0.1", "--proxyPort=9",
+            )
+            assertEquals(0, result.exitCode, result.stderr)
+            assertTrue(filesUnder("out").isNotEmpty())
+        }
+    }
+
+    private fun CliResult.errorCode() =
+        json.getValue("errors").jsonArray.single().jsonObject.getValue("code").jsonPrimitive.content
+
+    private fun TestWorld.filesUnder(relative: String): Map<String, String> {
+        val root = fs.resolve(cwd, relative)
+        val out = linkedMapOf<String, String>()
+        fun walk(dir: String, prefix: String) {
+            for (name in fs.children(dir).sorted()) {
+                val child = fs.resolve(dir, name)
+                val rel = if (prefix.isEmpty()) name else "$prefix/$name"
+                when {
+                    fs.isDirectory(child) -> walk(child, rel)
+                    fs.isFile(child) -> out[rel] = read(child).replace("\r\n", "\n")
+                }
+            }
+        }
+        if (fs.isDirectory(root)) walk(root, "")
+        return out
+    }
+
+    private fun goldenModels(case: String): List<Pair<String, String>> {
+        val root = Json.parseToJsonElement(readTextFile("${TestPaths.REPO}/oracle/goldens/$case")).jsonObject
+        return root.getValue("models").jsonArray.map { item ->
+            val model = item.jsonObject
+            model.getValue("modelName").jsonPrimitive.content to
+                model.getValue("result").jsonPrimitive.content.replace("\r\n", "\n")
+        }
+    }
+}
+
+private const val JAVA_PACKAGE =
+    "ApplicationError: In order to generate models to Java, we need to know which package they are under. Add `--packageName=PACKAGENAME` to set the desired package name.\n"
