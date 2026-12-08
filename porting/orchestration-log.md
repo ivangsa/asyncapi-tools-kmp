@@ -86,3 +86,7 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - Next: H.004, C.016, C.006 (Grok); G.003 (opus).
 - G.003 merged (d34a57f). OQ27: option types string/boolean/number/enum only; undeclared `-p` keys = error → G.004 must declare built-in generator options (role, operationIds, ...); semver subset; `parse` suspend because JSRP has no public sync YAML reader (JSRP ask for user).
 - G.006 launched (sonnet, wt/g006).
+
+## Block 3 (H.004, C.016, C.006, G.003, G.006), 2026-12-08
+- Merged; CLI phase C complete. H.005 on Grok.
+- Review 2: no blockers. High: JS loader Node errors not caught (diagnostics contract); generate models goldens compared by substring. Medium: D9 gaps in generator suspend API; inflate/zip hardening (CRC, Huffman validation, total cap); code duplication (IdentitySet x5, YAML emitter x3, JsonText x2) → deferred (build task); quirk rows that are scope decisions (Q326/Q327 → D28 divergence; Q338 + score:null → OQ). Sent to fix agent (wt/review-fixes-2).
