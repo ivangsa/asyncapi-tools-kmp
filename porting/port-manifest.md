@@ -181,7 +181,9 @@ Deferred (D23): not in first delivery.
 
 Same rules: lowest id `todo` with `deps` done; one task per commit `port(<id>): ...` / `feat(<id>): ...`. Phases J ∥ C1, then per D41.
 
-## Phase J: js-interpreter-kmp (D38)
+## Phase J: js-interpreter-kmp (D38) — moved to external project (D42)
+
+J.007–J.018 continue in the external repo (`io.zenwave360.js:js-interpreter-kmp`). J.001–J.006 stay here until it publishes; then task J.R removes the module.
 
 | id | task | upstream | deps | status |
 |---|---|---|---|---|
@@ -191,18 +193,18 @@ Same rules: lowest id `todo` with `deps` done; one task per commit `port(<id>): 
 | J.004 | JS parser: statements/expressions, early errors, strict mode; class/async/generator syntax → SyntaxError (out); untagged template with invalid escape (`cookTemplate` null) → SyntaxError (3.3k) + `JsParserTest`, `ParserExceptionTest` | `parser/JsParser` | J.003 | done |
 | J.005 | value + object model: primitives, `undefined`, property slots (data/accessor, attributes), slot table, prototypes (~3k) + `SimpleObjectTest`, object-model parts of `JsObjectTest` | `js/{JsValue,JsPrimitive,JsUndefined,ObjectLike,JsObject,PropertySlot,DataSlot,AccessorSlot,SlotTable,Prototype,SimpleObject,KeyValue,JsLazy}` (`SlotTable` = frame-slot analysis over the AST: moved to J.007) | J.002 | done |
 | J.006 | conversions + operators (ToPrimitive/ToNumber/ToString, equality, relational, arithmetic, number literal values) and property access (~3k) + `TermsTest`, `TermsKindTest` | `js/{Terms,PropertyAccess}` | J.005 | done |
-| J.007 | contexts, scopes, bindings (TDZ, var/let/const, call info, completions) (~2.2k) + `BindingsTest`, `ContextLocalVariablesTest`, `SlotFrameTest` | `js/{Context,ContextScope,CoreContext,Bindings,BindingSlot,BindingsStore,BindScope,BindType,LexicalScope,ScopeEntry,CallInfo,Args,ExitResult,ExitType,FlowControlSignal,SlotTable}` | J.006 | todo |
-| J.008 | tree-walking interpreter + functions/closures, iteration protocol (~4.9k) + `JsFunctionTest`, `ProgramFrameTest`, `TryFinallyCompletionTest`, `AbruptCompletionShortCircuitTest` | `js/{Interpreter,JsFunction,JsFunctionNode,JsCallable,JsInvokable,JsBuiltinMethod,JsConstructor,JsFunctionWrapper,IterUtils,JsIterator}` | J.004, J.007 | todo |
-| J.009 | engine + global object + errors: `JsEngine` (eval, `errorName`), step/time budget, globals (`parseInt`, URI functions, `isNaN`, ...), Error hierarchy (~2.1k) + `EngineTest`, `EngineExceptionTest`, `EvalTest`, `JsGlobalsTest`, `SpecPinTest` (in-scope parts) | `js/{Engine,EngineException,EngineInterruptedException,EngineTimeoutException,ContextRoot,JsGlobalThis,JsError,JsErrorConstructor,JsErrorPrototype,JsErrorException}` | J.008 | todo |
-| J.010 | builtins Object + Function (+ string-keyed well-known symbol stand-ins) (~1.6k) + `JsObjectTest` | `js/{JsObjectConstructor,JsObjectPrototype,JsFunctionConstructor,JsFunctionPrototype,JsSymbol}` | J.009 | todo |
-| J.011 | builtins Array (+ `groupBy`) (~3.1k) + `JsArrayTest` | `js/{JsArray,JsArrayConstructor,JsArrayPrototype,GroupByImpl}` | J.009 | todo |
-| J.012 | builtins String, Number, Boolean (~1.7k) + `JsStringTest`, `JsNumberTest`, `JsBooleanTest`, `JsScalarsTest` | `js/{JsString,JsStringConstructor,JsStringPrototype,JsNumber,JsNumberConstructor,JsNumberPrototype,JsBoolean,JsBooleanConstructor,JsBooleanPrototype,JsScalars}` | J.009 | todo |
-| J.013 | builtins Math + JSON (own JSON parser) (~1.1k) + `JsMathTest`, `JsJsonTest`, `JsonParserTest`, `JsonParserSpanTest`, `JsonEdgeCaseTest` | `js/{JsMath,JsJson,JsonParser,JsonSpan}` | J.009 | todo |
-| J.014 | builtin RegExp: JS pattern → Kotlin Regex under D15 (same on JVM/JS), flags/`lastIndex`/unicode explicit (~0.7k) + `JsRegexTest` | `js/{JsRegex,JsRegexConstructor,JsRegexPrototype}` | J.012 | todo |
-| J.015 | builtin Date on kotlinx-datetime (~1.5k) + `JsDateTest` | `js/{JsDate,JsDateConstructor,JsDatePrototype,JsDateValue}` | J.009 | todo |
-| J.016 | builtins Map + Set (+ iterators) (~1.1k) + `JsMapSetTest` | `js/{JsMap,JsMapConstructor,JsMapPrototype,JsSet,JsSetConstructor,JsSetPrototype}` | J.009 | todo |
-| J.017 | host bridge: live views of Kotlin maps/lists/functions, cycle-safe, sandbox; public API (replaces Java interop, dropped; behaviors from `ExternalBridgeTest`/`SimpleObjectTest` where host-neutral) | `js/{ExternalBridge,ExternalAccess,JavaCallable,JavaInvokable,JavaObject,JavaType,JavaUtils,JsJava}` (~1.1k, dropped) | J.010, J.011 | todo |
-| J.018 | pinned test262 subset green on JVM + JS (`js-interpreter-kmp/test262-subset.txt`, `-Ptest262.strict` on by default) | `karate-js-test262/` | J.010–J.017 | todo |
+| J.007 | contexts, scopes, bindings (TDZ, var/let/const, call info, completions) (~2.2k) + `BindingsTest`, `ContextLocalVariablesTest`, `SlotFrameTest` | `js/{Context,ContextScope,CoreContext,Bindings,BindingSlot,BindingsStore,BindScope,BindType,LexicalScope,ScopeEntry,CallInfo,Args,ExitResult,ExitType,FlowControlSignal,SlotTable}` | J.006 | moved (D42) |
+| J.008 | tree-walking interpreter + functions/closures, iteration protocol (~4.9k) + `JsFunctionTest`, `ProgramFrameTest`, `TryFinallyCompletionTest`, `AbruptCompletionShortCircuitTest` | `js/{Interpreter,JsFunction,JsFunctionNode,JsCallable,JsInvokable,JsBuiltinMethod,JsConstructor,JsFunctionWrapper,IterUtils,JsIterator}` | J.004, J.007 | moved (D42) |
+| J.009 | engine + global object + errors: `JsEngine` (eval, `errorName`), step/time budget, globals (`parseInt`, URI functions, `isNaN`, ...), Error hierarchy (~2.1k) + `EngineTest`, `EngineExceptionTest`, `EvalTest`, `JsGlobalsTest`, `SpecPinTest` (in-scope parts) | `js/{Engine,EngineException,EngineInterruptedException,EngineTimeoutException,ContextRoot,JsGlobalThis,JsError,JsErrorConstructor,JsErrorPrototype,JsErrorException}` | J.008 | moved (D42) |
+| J.010 | builtins Object + Function (+ string-keyed well-known symbol stand-ins) (~1.6k) + `JsObjectTest` | `js/{JsObjectConstructor,JsObjectPrototype,JsFunctionConstructor,JsFunctionPrototype,JsSymbol}` | J.009 | moved (D42) |
+| J.011 | builtins Array (+ `groupBy`) (~3.1k) + `JsArrayTest` | `js/{JsArray,JsArrayConstructor,JsArrayPrototype,GroupByImpl}` | J.009 | moved (D42) |
+| J.012 | builtins String, Number, Boolean (~1.7k) + `JsStringTest`, `JsNumberTest`, `JsBooleanTest`, `JsScalarsTest` | `js/{JsString,JsStringConstructor,JsStringPrototype,JsNumber,JsNumberConstructor,JsNumberPrototype,JsBoolean,JsBooleanConstructor,JsBooleanPrototype,JsScalars}` | J.009 | moved (D42) |
+| J.013 | builtins Math + JSON (own JSON parser) (~1.1k) + `JsMathTest`, `JsJsonTest`, `JsonParserTest`, `JsonParserSpanTest`, `JsonEdgeCaseTest` | `js/{JsMath,JsJson,JsonParser,JsonSpan}` | J.009 | moved (D42) |
+| J.014 | builtin RegExp: JS pattern → Kotlin Regex under D15 (same on JVM/JS), flags/`lastIndex`/unicode explicit (~0.7k) + `JsRegexTest` | `js/{JsRegex,JsRegexConstructor,JsRegexPrototype}` | J.012 | moved (D42) |
+| J.015 | builtin Date on kotlinx-datetime (~1.5k) + `JsDateTest` | `js/{JsDate,JsDateConstructor,JsDatePrototype,JsDateValue}` | J.009 | moved (D42) |
+| J.016 | builtins Map + Set (+ iterators) (~1.1k) + `JsMapSetTest` | `js/{JsMap,JsMapConstructor,JsMapPrototype,JsSet,JsSetConstructor,JsSetPrototype}` | J.009 | moved (D42) |
+| J.017 | host bridge: live views of Kotlin maps/lists/functions, cycle-safe, sandbox; public API (replaces Java interop, dropped; behaviors from `ExternalBridgeTest`/`SimpleObjectTest` where host-neutral) | `js/{ExternalBridge,ExternalAccess,JavaCallable,JavaInvokable,JavaObject,JavaType,JavaUtils,JsJava}` (~1.1k, dropped) | J.010, J.011 | moved (D42) |
+| J.018 | pinned test262 subset green on JVM + JS (`js-interpreter-kmp/test262-subset.txt`, `-Ptest262.strict` on by default) | `karate-js-test262/` | J.010–J.017 | moved (D42) |
 
 Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = `wc -l`):
 - J.005–J.009 are mutually dependent upstream (Java cycles): port in order, forward references as `internal` stubs filled by the later task.
@@ -260,7 +262,8 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 | G.009 | `sampleOf` = openapi-sampler port + goldens | openapi-sampler | G.005 | todo |
 | G.010 | `markdown` set + goldens on D11 corpus | markdown-template 2.0.0 | G.008, G.009 | todo |
 | G.011 | `html` set + vendored react-component standalone bundle; smoke | html-template 3.5.6 | G.008 | todo |
-| G.012 | script helpers: `helpers/*.js` via js-interpreter-kmp, `--trust-template-scripts` (D38) | | G.008, J.008 | todo |
+| G.012 | script helpers: `helpers/*.js` via external `io.zenwave360.js:js-interpreter-kmp` (D42), `--trust-template-scripts` (D38) | | G.008, published js-interpreter-kmp | todo |
+| J.R | remove module `js-interpreter-kmp` (+ Q200–Q239 rows, test262 pins) once the external artifact is published (D42) | | published js-interpreter-kmp | todo |
 
 ## Phase C3/C4: bundle, optimize, diff
 

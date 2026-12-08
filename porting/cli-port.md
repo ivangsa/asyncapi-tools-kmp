@@ -30,7 +30,7 @@ Upstream command names, positionals, exit-code ranges and `--json` envelope kept
 
 | Module | Content | Depends on |
 |---|---|---|
-| `js-interpreter-kmp` | JS interpreter, port of karate-v2 `karate-js` (D38) | – |
+| `js-interpreter-kmp` | external (D42): `io.zenwave360.js:js-interpreter-kmp`, port of karate-js (D38) | – |
 | `handlebars-kmp` | Handlebars 4.x engine (D37) | – (JS helpers adapter in generator) |
 | `asyncapi-parser` (+) | JSONPath (D35), `validate()` (D28), `bundle()` (D33) | JSRP, json-schema-validator-objects |
 | `asyncapi-modelina` (+) | declarative config + preset registry (D29) | |
@@ -236,7 +236,7 @@ processor:
 ## Phases (D41)
 | Phase | Content | Verified by |
 |---|---|---|
-| J | `js-interpreter-kmp` | test262 subset |
+| J | `js-interpreter-kmp` (external repo, D42) | test262 subset |
 | H | `handlebars-kmp` | handlebars.js + mustache specs |
 | C1 | CLI base, I/O, config, `generate models`, `format`, `pretty`, `new file` | `oracle/cli` |
 | C2 | parser `validate()` + `validate` | parser-js pointer sets |

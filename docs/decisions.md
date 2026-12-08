@@ -225,3 +225,7 @@ CLI + generator (grilling 2026-12-07). Functional spec: `.upstream/cli` (v6.3.1)
 ## D41 — Modules, coordinates, phase order
 - **Decision:** modules `js-interpreter-kmp`, `handlebars-kmp` (generic, named as if independent of AsyncAPI, extractable later), `asyncapi-tools`, `asyncapi-generator`, plus additions to `asyncapi-parser` (JSONPath, `validate()`, `bundle()`), `asyncapi-modelina` (D29) and `asyncapi-cli`. All under groupId `com.asyncapi.kmp`; packages `com.asyncapi.kmp.<module>` (e.g. `com.asyncapi.kmp.jsinterpreter`, `com.asyncapi.kmp.handlebars`). Phases: J (JS interpreter), H (Handlebars), C1, C2, G1 (engine), G2 (markdown), G3 (html), G4 (JS helpers), C3, C4, D (distribution). J and C1 may run in parallel. Build-tool plugins (Maven/Gradle) after the CLI is validated (OQ20).
 - **Why:** owner decisions; start with the JS engine; one groupId already in use.
+
+## D42 — `js-interpreter-kmp` is an external project (amends D38, D41)
+- **Decision:** the JS interpreter (port of karate-js) is developed in its own repository and consumed here as a dependency, like json-schema-ref-parser-kmp. Coordinates `io.zenwave360.js:js-interpreter-kmp` (Gradle KMP; `-jvm`/`-js` variants), package `io.zenwave360.js`. Phase J leaves this repo: J.001–J.006 (already merged here) stay until the external project publishes, then module `js-interpreter-kmp` is removed and G.012 uses the published artifact. Q200–Q239 move with it.
+- **Why:** owner decision; generic library with its own lifecycle (D37/D38 already required it to be AsyncAPI-free and extractable).

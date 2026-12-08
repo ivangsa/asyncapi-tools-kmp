@@ -1,6 +1,6 @@
 # asyncapi-tools-kmp
 
-Kotlin Multiplatform monorepo: `asyncapi-parser`, `asyncapi-modelina`, `asyncapi-cli`; planned (D41): `js-interpreter-kmp`, `handlebars-kmp`, `asyncapi-tools`, `asyncapi-generator`. Context: asyncapi/community#3664.
+Kotlin Multiplatform monorepo: `asyncapi-parser`, `asyncapi-modelina`, `asyncapi-cli`; planned (D41): `handlebars-kmp`, `asyncapi-tools`, `asyncapi-generator`. External deps: json-schema-ref-parser-kmp, `io.zenwave360.js:js-interpreter-kmp` (D42; module here is temporary). Context: asyncapi/community#3664.
 Be concise in commits and docs.
 
 ## Where things are
@@ -32,7 +32,7 @@ Upstream defines WHAT (features, observable output, exit codes); HOW is idiomati
 
 Module rules (binding, read the one for your task):
 - Modelina (phases M, R): below.
-- `js-interpreter-kmp`, `handlebars-kmp` (J, H): [porting/rules/libs.md](porting/rules/libs.md).
+- `handlebars-kmp` (H): [porting/rules/libs.md](porting/rules/libs.md). `js-interpreter-kmp` (J) moved to its own repo (D42): no new J tasks here.
 - `asyncapi-parser` additions (G.001, C.009–C.010, C.012): [porting/rules/parser.md](porting/rules/parser.md).
 - `asyncapi-cli` (C): [porting/rules/cli.md](porting/rules/cli.md).
 - `asyncapi-generator` (G): [porting/rules/generator.md](porting/rules/generator.md).
