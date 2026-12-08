@@ -133,10 +133,10 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | | `--proxyHost`, `--proxyPort` | same (D30) | same |
 | | `--[no-]log-diagnostics`, `--diagnostics-format`, `--fail-severity`, `-s, --save-output` | | TBD (C.006) |
 | | – | `--config <yaml\|json>`, `--preset name[:k=v,...]` (repeatable), `--option k=v` (repeatable) (D29) | added |
-| `new file` (C.008) | `-n, --file-name` | same | same |
+| `new file` (C.008) | `-n, --file-name` | same (default `asyncapi.yaml`) | same |
 | | `-e, --example` | same | same |
-| | `-s, --studio`, `-y, --yes`, `-p, --port` | open/install Studio: error (Studio out, D25) | rejected |
-| | `--no-tty` | | TBD (C.008) |
+| | `-s, --studio`, `-y, --yes`, `-p, --port` | open/install Studio: error exit 51 `CLI_FLAG_INVALID` (Studio out, D25) | rejected |
+| | `--no-tty` | never interactive: upstream's non-TTY path always applies (defaults), flag accepted | no-op |
 | `new template` (G.007) | `-n, --name`, `-t, --template`, `-f, --file`, `--force-write` | scaffolds a text template set (D40) | TBD (G.007) |
 | `optimize [spec-file]` (C.016) | `[spec-file]` | same | same |
 | | `-p, --optimization` (multiple) remove-components\|reuse-components\|move-duplicates-to-components\|move-all-to-components | same | same |

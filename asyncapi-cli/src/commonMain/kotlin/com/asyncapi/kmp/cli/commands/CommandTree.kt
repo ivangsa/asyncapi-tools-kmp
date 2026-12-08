@@ -80,7 +80,7 @@ internal fun commandTree(io: CliIo, services: CliServices): AsyncApi = AsyncApi(
         NotImplemented("generate models", "Generates typed models", "C.006", io),
     ),
     Topic("new", "Create a new AsyncAPI project, specification files, or templates for clients and applications.", io).subcommands(
-        NotImplemented("new file", "Creates a new asyncapi file", "C.008", io),
+        NewFile(io, services),
         NotImplemented("new template", "Creates a new template", "G.007", io),
     ),
     NotImplemented("optimize", "optimize asyncapi specification file", "C.016", io),
