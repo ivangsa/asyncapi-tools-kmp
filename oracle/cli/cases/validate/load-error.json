@@ -1,0 +1,5 @@
+{
+  "description": "validate a document that fails to load (invalid YAML): Q320, upstream exit 11, KMP exit 10",
+  "args": ["validate", "load-error.yml"],
+  "fixtures": ["oracle/cli/fixtures/validate/load-error.yml"]
+}
