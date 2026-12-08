@@ -10,3 +10,11 @@ Spec: D34–D40, `porting/cli-port.md` (generation flow). Not compatible with `@
 - Output deterministic: stable order, LF, no timestamps. File writes through one internal writer (testable, `--no-overwrite`/`--force-write`).
 - Built-in sets: `markdown` byte-exact vs markdown-template 2.0.0 goldens; `sampleOf` vs openapi-sampler goldens; `html` smoke only (D39). Upstream bugs in those fixed + logged as quirks with oracle patches.
 - Commits: `feat(G.0xx): ...` for engine/features, `port(G.0xx): <upstream name>` for ports (JSONPath, openapi-sampler, markdown-template).
+
+## Script-helper contract (D38, G.012; shared with ZenWave SDK)
+Provisional until G.012 lands; any change here = note in the G.012 commit.
+- Files: `helpers/*.js` in the set, evaluated once per set in one sandboxed `js-interpreter-kmp` context (no `require`, I/O, timers).
+- Registration: every top-level `function` declaration not starting with `_` = helper of the same name; name clash with a built-in helper = load error.
+- Call: `name(...params, options)`; `options.hash` = hash args, `options.data.root` = root context; values are live read-only views of the template context (maps/lists/primitives).
+- Return: string inserted escaped (`{{ }}`) or raw (`{{{ }}}`); other values → JS `String()`; `undefined`/`null` → empty.
+- v1: inline helpers only (no `options.fn`/`options.inverse` block helpers).
