@@ -227,7 +227,7 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 | C.002 | clikt skeleton, base command, `ApplicationError` + exit codes, `--json`, JVM/JS mains; full flag mapping table in cli-port.md (D24, D27) | `src/apps/cli/internal/base.ts`, `src/errors/*`, `error-mapper.ts` | C.001 | done |
 | C.003 | input resolution (file/URL/context/fallback/stdin), auth + proxy on all fetches, context/auth stores (D30) | `src/domains/models/{SpecificationFile,Context}.ts`, `utils/proxy.ts`, `services/config.service.ts` | C.002 | done |
 | C.004 | `config context *`, `config auth add`, `config versions`, `config analytics` no-op (D32) | `src/apps/cli/commands/config/**` | C.003 | done |
-| C.005 | Modelina declarative config + built-in preset registry (asyncapi-modelina, D29) | modelina-cli `generateModels` | - | todo |
+| C.005 | Modelina declarative config + built-in preset registry (asyncapi-modelina, D29) | modelina-cli `generateModels` | - | done |
 | C.006 | `generate models` (aliases, `--config/--preset/--option`, stdout) | `commands/generate/models.ts`, `flags/generate/models.flags.ts` | C.003, C.005 | todo |
 | C.007 | `format`, `pretty` | `commands/{format,pretty}.ts` | C.003 | todo |
 | C.008 | `new file` | `commands/new/file.ts` | C.002 | todo |

@@ -169,6 +169,63 @@ Group commands (`config`, `config auth`, `config context`, `generate`, `new`, `s
 - Stubs: exit 1 `INTERNAL_ERROR` "not implemented yet (<task>)"; out-of-scope commands: exit 127 `COMMAND_NOT_FOUND` with the alternative.
 - Run: `./gradlew :asyncapi-cli:jvmRun --args="..."`; Node: `node build/js/packages/asyncapi-tools-kmp-asyncapi-cli/kotlin/asyncapi-tools-kmp-asyncapi-cli.mjs ...` (after `:asyncapi-cli:jsProductionExecutableCompileSync`). Packaging: D.001/D.003.
 
+## Modelina config (D29, C.005)
+
+`com.asyncapi.kmp.modelina.config` (asyncapi-modelina, commonMain). Data only; `ModelinaConfig.fromMap(map)` decodes map-contract values and validates strictly (`ModelinaConfigException`, one `path: message` line per error, e.g. `presets[1].options.marshalling: expected boolean`). `ModelinaRunner.generate|generateToFiles(config, input[, dir])` (+ suspend `*ResolvingRefs`) runs it. Text parsing (YAML/JSON → map) is the CLI's job: asyncapi-modelina and asyncapi-parser expose no standalone YAML/JSON reader (the parser reads text only inside `AsyncApiParser.fromText`, via json-schema-ref-parser-kmp); C.006 must pick one (e.g. `RefParser.fromText(text).root`) and feed the plain map.
+
+Top-level keys (all optional except `language`; unknown keys are errors):
+
+| key | meaning |
+|---|---|
+| `language` | `typescript`, `csharp`, `go` (`golang` accepted), `java`, `javascript`, `dart`, `python`, `rust`, `kotlin`, `php`, `cplusplus`, `scala` |
+| `options` | generator options of the language (table below); `indentation: {type: spaces\|tabs, size: int}` for all |
+| `completeOptions` | complete-model options (table below). Absent = scattered models (`generate`); present, even `{}` = complete models. `generateToFiles` always renders complete models (defaults if absent) |
+| `fileOptions` | `asPackage: bool` (Rust only: crate with `Cargo.toml`, `src/lib.rs`, models in `src/`) |
+| `presets` | list; item = preset name or `{name, options}`; applied in order after the default preset |
+| `processor` | `jsonSchema: {allowInheritance, ignoreAdditionalProperties, ignoreAdditionalItems, interpretSingleEnumAsConst, propertyNameForAdditionalProperties}`, `openapi: {includeComponentSchemas}`, `avro: bool` (opt-in, D22) |
+
+Keys = Kotlin property names. Enum values match case-insensitively ignoring `-`/`_` (`indexedObject`, `indexed-object`). `null` = unset. Defaults = the `<Lang>Options()` data class defaults (decoded on top of the instance, so they cannot drift; tested).
+
+| language | `options` (besides `indentation`) | `completeOptions` | presets (options) |
+|---|---|---|---|
+| typescript | `modelType` class\|interface, `enumType` enum\|union, `mapType` indexedObject\|map\|record, `moduleSystem` esm\|cjs, `useJavascriptReservedKeywords`, `rawPropertyNames` | `exportType` named\|default | `common` (`marshalling`, `example`), `description` |
+| csharp | `collectionType` array\|list, `modelType` class\|record, `autoImplementedProperties`, `handleNullable` | `namespace` | `common` (`equal`, `hash`), `json-serializer`, `newtonsoft-serializer` (`enforceRequired`) |
+| cplusplus | `namespace` | none | none |
+| dart | none | `packageName` | `json-serializable` |
+| go | `unionAnyModelName`, `unionDictModelName`, `unionArrModelName` | `packageName` | `common` (`addJsonTag`), `description` |
+| java | `collectionType` list\|array, `modelType` class\|record, `useModelNameAsConstForDiscriminatorProperty`, `useOptionalForNullableProperties` | `packageName` | `common` (`equal`, `hashCode`, `classToString`, `marshalling`), `constraints` (`useJakarta`), `description`, `jackson` |
+| javascript | `moduleSystem` esm\|cjs | none | `common` (`marshalling`, `example`) |
+| kotlin | `collectionType` list\|array | `packageName` | `constraints` (`useJakarta`), `description` |
+| php | none | `namespace`, `declareStrictTypes` | `description`, `json-serializable` |
+| python | none | `packageName` | `data-class`, `attrs`, `json-serializer`, `pydantic` |
+| rust | none | `supportFiles`, `package: {packageName, packageVersion, authors[], homepage, repository, license, description, edition, packageFeatures[json]}` | `common` (`implementDefault`, `implementNew`) |
+| scala | `collectionType` list\|array | `packageName` | `description` |
+
+**Preset naming (canonical)**: names are scoped by language; name = the Kotlin factory name without the language prefix and the `Preset` suffix, kebab-case (`csharpNewtonsoftSerializerPreset` → `newtonsoft-serializer`, `pythonDataClassPreset` → `data-class`). Matching ignores case, `-`, `_`. The upstream constants are accepted as aliases (`TS_COMMON_PRESET`, `CSHARP_NEWTONSOFT_SERIALIZER_PRESET`, `DART_JSON_PRESET`, `PYTHON_DATACLASS_PRESET`, `JS_COMMON_PRESET`, ...: `<LANG>_<NAME>_PRESET`). API: `ModelinaPresets.names(language)`, `.aliases(language, name)`, `.canonicalName(language, name)`.
+
+Not expressible (callbacks, library-only): `typeMapping`, `constraints`, custom presets, `dependencyManager`, `logger`. Not ported: upstream `--tsJsonBinPack` (`TS_JSONBINPACK_PRESET`, D8), preset option `deriveDefault` (Rust, never read), `importsStyle` (Python, dropped), single-valued `collectionType` (Dart, dropped).
+
+For C.006 (upstream flag → config): `--tsModelType/--tsEnumType/--tsModuleSystem/--tsRawPropertyNames` → `options`; `--tsExportType` → `completeOptions.exportType`; `--tsIncludeComments` → preset `description`; `--tsMarshalling/--tsExampleInstance` → preset `common`; `--packageName` → `completeOptions.packageName` (go, java, kotlin); `--namespace` → `completeOptions.namespace` (csharp, php) / `options.namespace` (cplusplus); `--csharpNewtonsoft/--csharpSystemJson` → presets `newtonsoft-serializer`/`json-serializer`; `--csharpHashcode/--csharpEqual` → preset `common` (`hash`, `equal`).
+
+Example (`--config`):
+
+```yaml
+language: typescript
+options:
+  modelType: interface
+  enumType: union
+  indentation: {type: spaces, size: 4}
+completeOptions:
+  exportType: named
+presets:
+  - description
+  - name: common
+    options: {marshalling: true, example: false}
+processor:
+  jsonSchema: {allowInheritance: true}
+  avro: false
+```
+
 ## Oracle (D31)
 - `oracle/cli`: pinned `@asyncapi/cli@6.3.1` (+ its bundler/optimizer/diff versions); cases `oracle/cli/cases/*.json` → goldens (exit code, `--json` stdout, file tree).
 - Validation: (pointer, severity) sets vs parser-js 3.6.0 (D28).
