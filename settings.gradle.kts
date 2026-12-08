@@ -21,4 +21,5 @@ include(
     ":asyncapi-cli",
     ":js-interpreter-kmp",
     ":handlebars-kmp",
+    ":asyncapi-tools",
 )
