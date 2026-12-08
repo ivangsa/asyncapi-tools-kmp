@@ -6,23 +6,29 @@ import com.asyncapi.kmp.handlebars.testing.listFiles
 import com.asyncapi.kmp.handlebars.testing.parseJson
 import com.asyncapi.kmp.handlebars.testing.readTextFile
 import kotlin.test.Test
-import kotlin.test.assertTrue
 
 /**
- * Mustache spec (JSON files under `specs`, data-driven), run like handlebars.js `spec/spec.js`: `compat: true`, same skips
- * (`~lambdas`, partials `Failed Lookup` / `Standalone Indentation`, set-delimiter `{{=` templates).
- * Off by default until H.005: `./gradlew :handlebars-kmp:jvmTest -Phandlebars.spec --tests '*MustacheSpecTest*'`.
- * Needs `sh porting/tools/fetch-upstream.sh` (or `UPSTREAM_DIR=<checkout>/.upstream`).
+ * Mustache spec (JSON files under `specs`), run like handlebars.js `spec/spec.js`: `compat: true`.
+ * Out-of-scope cases are listed in [exclusionReason] (lambdas, `{{=`, `{{>*`, `{{$`, two partials).
+ * On by default (H.005). If the checkout is missing, this test skips: CI does not need `.upstream`.
+ * `sh porting/tools/fetch-upstream.sh` or `UPSTREAM_DIR=<checkout>/.upstream`.
  * Report: `handlebars-kmp/build/handlebars-spec/mustache-<platform>.txt`.
  */
 class MustacheSpecTest {
     @Test
     fun mustacheSpec() {
         if (!TestPaths.SPEC_ENABLED) {
-            println("mustache spec skipped (enable with -Phandlebars.spec, see MustacheSpecTest KDoc)")
+            println("mustache spec skipped (-Phandlebars.spec=false)")
             return
         }
-        assertTrue(fileExists("${TestPaths.MUSTACHE_DIR}/specs/interpolation.json"), "mustache spec missing at ${TestPaths.MUSTACHE_DIR}: run sh porting/tools/fetch-upstream.sh")
+        val spec = "${TestPaths.MUSTACHE_DIR}/specs/interpolation.json"
+        if (!fileExists(spec)) {
+            println(
+                "mustache spec skipped: checkout missing at ${TestPaths.MUSTACHE_DIR} " +
+                    "(sh porting/tools/fetch-upstream.sh, or set UPSTREAM_DIR)",
+            )
+            return
+        }
         SpecRunner.runSuite("mustache", loadCases())
     }
 
@@ -33,14 +39,9 @@ class MustacheSpecTest {
             (doc["tests"] as List<Map<String, Any?>>).map { t ->
                 val name = t["name"] as String
                 val template = t["template"] as String
-                val partials = (t["partials"] as? Map<String, Any?> ?: emptyMap()).mapValues { it.value as String }
-                val skip = when {
-                    file == "~lambdas.json" -> "lambdas need JS (upstream skips: deviates from optional lambda spec)"
-                    file == "partials.json" && name == "Failed Lookup" -> "upstream throws on missing partials"
-                    file == "partials.json" && name == "Standalone Indentation" -> "upstream nests whole partial response"
-                    "{{=" in template || partials.values.any { "{{=" in it } -> "set-delimiter tags unsupported upstream"
-                    else -> null
-                }
+                val rawPartials = t["partials"] as? Map<*, *> ?: emptyMap<String, Any?>()
+                val partials = LinkedHashMap<String, Any?>()
+                for ((key, value) in rawPartials) if (key is String) partials[key] = value
                 SpecCase(
                     id = "$file - $name",
                     template = template,
@@ -48,7 +49,6 @@ class MustacheSpecTest {
                     partials = partials,
                     compileOptions = mapOf("compat" to true),
                     expectedOutput = t["expected"] as String,
-                    skip = skip,
                 )
             }
         }

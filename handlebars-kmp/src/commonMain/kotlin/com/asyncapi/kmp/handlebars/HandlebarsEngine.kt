@@ -8,25 +8,26 @@ package com.asyncapi.kmp.handlebars
 internal class HandlebarsEngine {
     /**
      * Compiles [template] and renders it with [context] (plain Kotlin `Map`/`List`/primitives).
-     * Helper values are [Helper] instances. [compileOptions]/[runtimeOptions] use handlebars.js
-     * option names (`compat`, `strict`, `knownHelpers`, `data`, ...).
+     * Helper values are [Helper] instances. Non-function helper entries are ignored, matching a
+     * helpers hash in handlebars.js (`helper: 'awesome'` does not shadow `{{.}}`).
+     * [Partial] values in [partials] register as function partials.
+     * [compileOptions]/[runtimeOptions] use handlebars.js option names (`compat`, `strict`, `knownHelpers`, `data`, ...).
      */
     fun render(
         template: String,
         context: Any?,
         helpers: Map<String, Any?> = emptyMap(),
-        partials: Map<String, String> = emptyMap(),
+        partials: Map<String, Any?> = emptyMap(),
         compileOptions: Map<String, Any?> = emptyMap(),
         runtimeOptions: Map<String, Any?> = emptyMap(),
     ): String {
         val env = Handlebars.create()
         for ((name, helper) in helpers) {
-            if (helper !is Helper) throw HandlebarsException("Helper \"$name\" is not a Helper")
-            env.registerHelper(name, helper)
+            if (helper is Helper) env.registerHelper(name, helper)
         }
-        env.registerPartials(partials)
+        registerPartials(env, partials)
         val runtimeHelpers = runtimeMap(runtimeOptions["helpers"])
-        val runtimePartials = stringMap(runtimeOptions["partials"])
+        val runtimePartials = partialMap(runtimeOptions["partials"])
         val data = when (val raw = runtimeOptions["data"]) {
             null -> null
             is DataFrame -> raw
@@ -79,11 +80,23 @@ private fun runtimeMap(value: Any?): Map<String, Helper> {
     return out
 }
 
+private fun registerPartials(env: Handlebars, partials: Map<String, Any?>) {
+    for ((name, partial) in partials) {
+        when (partial) {
+            is String -> env.registerPartial(name, partial)
+            is Partial -> env.registerPartial(name, partial)
+        }
+    }
+}
+
+/** Runtime partials: strings and function partials. Other entries are not partials. */
 @Suppress("UNCHECKED_CAST")
-private fun stringMap(value: Any?): Map<String, String> {
+private fun partialMap(value: Any?): Map<String, Any?> {
     val map = value as? Map<*, *> ?: return emptyMap()
-    val out = LinkedHashMap<String, String>()
-    for ((key, text) in map) if (key is String && text is String) out[key] = text
+    val out = LinkedHashMap<String, Any?>()
+    for ((key, partial) in map) {
+        if (key is String && (partial is String || partial is Partial)) out[key] = partial
+    }
     return out
 }
 

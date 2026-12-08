@@ -10,7 +10,7 @@ Context: [asyncapi/community#3664](https://github.com/asyncapi/community/issues/
 | [asyncapi-modelina](asyncapi-modelina) | `com.asyncapi.kmp:asyncapi-modelina` | `@asyncapi/modelina-kmp` | skeleton |
 | [asyncapi-cli](asyncapi-cli) | `com.asyncapi.kmp:asyncapi-cli` | `@asyncapi/cli-kmp` | skeleton |
 | [js-interpreter-kmp](js-interpreter-kmp) | `com.asyncapi.kmp:js-interpreter-kmp` | - | skeleton (D38); test262 runner: `-Ptest262` |
-| [handlebars-kmp](handlebars-kmp) | `com.asyncapi.kmp:handlebars-kmp` | - | skeleton (D37); spec suites: `-Phandlebars.spec` |
+| [handlebars-kmp](handlebars-kmp) | `com.asyncapi.kmp:handlebars-kmp` | - | D37; spec suites on by default (`-Phandlebars.spec=false` to skip) |
 | [asyncapi-tools](asyncapi-tools) | `com.asyncapi.kmp:asyncapi-tools` | - | optimize (`@asyncapi/optimizer` 2.0.1); diff TBD (C.015) |
 
 Rules:
