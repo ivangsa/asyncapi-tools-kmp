@@ -37,9 +37,9 @@ internal interface CliEnvironment {
     fun readStdin(): String
 }
 
-internal expect object PlatformFileSystem : FileSystem
+internal expect fun platformFileSystem(): FileSystem
 
-internal expect object PlatformEnvironment : CliEnvironment
+internal expect fun platformEnvironment(): CliEnvironment
 
 /** Platform proxy routing for the JSRP HTTP loaders (see `ProxyRouting`, OQ22). */
 internal expect fun platformProxyRouting(): ProxyRouting

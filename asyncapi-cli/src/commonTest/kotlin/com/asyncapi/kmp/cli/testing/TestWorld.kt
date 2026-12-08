@@ -5,7 +5,7 @@ import com.asyncapi.kmp.cli.input.LoaderFactory
 import com.asyncapi.kmp.cli.input.ProxyChoice
 import com.asyncapi.kmp.cli.input.ProxySettings
 import com.asyncapi.kmp.cli.io.CliEnvironment
-import com.asyncapi.kmp.cli.io.PlatformFileSystem
+import com.asyncapi.kmp.cli.io.platformFileSystem
 import com.asyncapi.kmp.cli.io.ProxyRouting
 import io.zenwave360.jsonrefparser.io.DocumentLoader
 import io.zenwave360.jsonrefparser.io.defaultLoaders
@@ -58,7 +58,7 @@ internal class RecordingProxyRouting : ProxyRouting {
 /** A temp `home` + `work` (cwd) on the real file system, fake HTTP and proxy routing. */
 internal class TestWorld {
     val root: String = createTempDirectory()
-    val fs = PlatformFileSystem
+    val fs = platformFileSystem()
     val home: String = path("home").also { fs.createDirectories(it) }
     val cwd: String = path("work").also { fs.createDirectories(it) }
     val env = FakeEnvironment(cwd, home)

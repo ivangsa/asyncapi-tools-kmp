@@ -21,7 +21,7 @@ import java.nio.file.NotDirectoryException
 import java.nio.file.Paths
 import com.asyncapi.kmp.cli.input.ProxySettings
 
-internal actual object PlatformFileSystem : FileSystem {
+private object PlatformFileSystem : FileSystem {
     override fun resolve(base: String, path: String): String =
         io(path) { Paths.get(base).resolve(path).toAbsolutePath().normalize().toString() }
 
@@ -65,7 +65,7 @@ internal actual object PlatformFileSystem : FileSystem {
         }
 }
 
-internal actual object PlatformEnvironment : CliEnvironment {
+private object PlatformEnvironment : CliEnvironment {
     override val cwd: String get() = Paths.get("").toAbsolutePath().toString()
     override val home: String get() = System.getProperty("user.home")
     override fun variable(name: String): String? = System.getenv(name)
@@ -108,6 +108,10 @@ private object JvmProxyRouting : ProxyRouting {
         selector
     }
 }
+
+internal actual fun platformFileSystem(): FileSystem = PlatformFileSystem
+
+internal actual fun platformEnvironment(): CliEnvironment = PlatformEnvironment
 
 internal actual fun platformProxyRouting(): ProxyRouting = JvmProxyRouting
 

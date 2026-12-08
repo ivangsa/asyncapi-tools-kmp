@@ -24,7 +24,7 @@ class JsonTextTest {
     fun `string escapes like JSON stringify`() {
         assertEquals(
             "\"q\\\" b\\\\ \\b\\f\\n\\r\\t \\u0001\\u001f é \uD83D\uDE00 \\ud800\"",
-            JsonText.stringify("q\" b\\ \b\u000C\n\r\t \u0001\u001f é \uD83D\uDE00 \uD800"),
+            JsonText.stringify("q\" b\\ \b\u000C\n\r\t \u0001\u001f é \uD83D\uDE00 " + Char(0xD800)), // lone surrogate built at runtime: Kotlin/JS emits literals as UTF-8 ("?")
         )
     }
 

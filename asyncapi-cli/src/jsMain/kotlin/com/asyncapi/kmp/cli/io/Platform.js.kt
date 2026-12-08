@@ -48,7 +48,7 @@ private inline fun <T> io(path: String, block: () -> T): T =
         throw FileSystemException(failureOf(code), path, e.message ?: e.toString(), e)
     }
 
-internal actual object PlatformFileSystem : FileSystem {
+private object PlatformFileSystem : FileSystem {
     override fun resolve(base: String, path: String): String = NodePath.resolve(base, path)
 
     override fun parent(path: String): String? = NodePath.dirname(path).takeIf { it != path }
@@ -64,7 +64,7 @@ internal actual object PlatformFileSystem : FileSystem {
     override fun createDirectories(path: String) = io(path) { NodeFs.mkdirSync(path, js("({recursive: true})")) }
 }
 
-internal actual object PlatformEnvironment : CliEnvironment {
+private object PlatformEnvironment : CliEnvironment {
     override val cwd: String get() = process.cwd() as String
     override val home: String get() = NodeOs.homedir()
     override fun variable(name: String): String? = process.env[name] as? String
@@ -90,6 +90,10 @@ private val NodeProxyRouting = ProxyRouting { url, choice: ProxyChoice, _: Proxy
         details = linkedMapOf("url" to url, "proxy" to "${choice.host}:${choice.port}"),
     )
 }
+
+internal actual fun platformFileSystem(): FileSystem = PlatformFileSystem
+
+internal actual fun platformEnvironment(): CliEnvironment = PlatformEnvironment
 
 internal actual fun platformProxyRouting(): ProxyRouting = NodeProxyRouting
 

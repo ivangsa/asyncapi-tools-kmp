@@ -6,8 +6,8 @@ import com.asyncapi.kmp.cli.input.InputService
 import com.asyncapi.kmp.cli.input.LoaderFactory
 import com.asyncapi.kmp.cli.io.CliEnvironment
 import com.asyncapi.kmp.cli.io.FileSystem
-import com.asyncapi.kmp.cli.io.PlatformEnvironment
-import com.asyncapi.kmp.cli.io.PlatformFileSystem
+import com.asyncapi.kmp.cli.io.platformEnvironment
+import com.asyncapi.kmp.cli.io.platformFileSystem
 import com.asyncapi.kmp.cli.io.ProxyRouting
 import com.asyncapi.kmp.cli.io.platformProxyRouting
 import io.zenwave360.jsonrefparser.io.defaultLoaders
@@ -27,6 +27,6 @@ internal class CliServices(
     val input: InputService by lazy { InputService(this) }
 
     companion object {
-        fun platform(): CliServices = CliServices(PlatformEnvironment, PlatformFileSystem)
+        fun platform(): CliServices = CliServices(platformEnvironment(), platformFileSystem())
     }
 }
