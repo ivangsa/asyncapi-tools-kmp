@@ -34,6 +34,10 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":asyncapi-parser"))
+            // D29: manifest `models` = ModelinaConfig
+            api(project(":asyncapi-modelina"))
+            // manifest YAML reader (same one the parser uses)
+            implementation(libs.json.schema.ref.parser.kmp)
         }
         commonTest {
             kotlin.srcDir(generateTestPaths)
