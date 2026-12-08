@@ -1,0 +1,7 @@
+# {{asyncapi.info.title}}
+
+Package: {{options.packageName}}
+Operations:
+{{#each asyncapi.operations}}
+- {{@key}} ({{action}})
+{{/each}}

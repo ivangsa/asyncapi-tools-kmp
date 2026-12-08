@@ -30,6 +30,19 @@ public object ModelinaRunner {
     public fun generateToFiles(config: ModelinaConfig, input: Any?, outputDirectory: String): List<OutputModel> =
         plan(config).generateToFiles(input, outputDirectory)
 
+    /**
+     * The files [generateToFiles] would write, in memory and in write order (no I/O): path relative to the output
+     * directory (`/`-separated; Rust crate: `src/...`, `Cargo.toml`) → content.
+     */
+    @JvmStatic
+    public fun generateFileContents(config: ModelinaConfig, input: Any?): List<ModelFile> {
+        val files = ArrayList<ModelFile>()
+        plan(config).generateToFiles(input, "") { directory, relativePath, content ->
+            files += ModelFile(listOf(directory, relativePath).filter { it.isNotEmpty() }.joinToString("/").trimStart('/'), content)
+        }
+        return files
+    }
+
     /** [generateToFiles] resolving JSON Schema `$ref`s first. */
     public suspend fun generateToFilesResolvingRefs(
         config: ModelinaConfig,
@@ -43,4 +56,9 @@ public object ModelinaRunner {
         errors.throwIfAny()
         return plan!!
     }
+}
+
+/** A file of [ModelinaRunner.generateFileContents]: [path] relative to the output directory, `/`-separated. */
+public class ModelFile(public val path: String, public val content: String) {
+    override fun toString(): String = "ModelFile($path)"
 }

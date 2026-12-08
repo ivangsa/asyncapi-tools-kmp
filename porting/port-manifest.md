@@ -249,7 +249,7 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 | G.001 | JSONPath in asyncapi-parser (D35) | ZenWave `dsl-kotlin` `JSONPath` + `JSONPathTest` | - | done |
 | G.002 | module `asyncapi-generator`; semantic helpers (role × action, services by tag, operation messages, reply, filters) | ZenWave `AbstractAsyncapiGenerator` | G.001 | done |
 | G.003 | manifest model, validation, options resolution (D36) | ZenWave `@DocumentedOption` | G.002 | done |
-| G.004 | slot walker + rendering (`target`, `when`, `overwrite`, non-`.hbs` copy) + `models` via Modelina | ZenWave `generateTemplateOutput` | G.003, H.005, C.005 | todo |
+| G.004 | slot walker + rendering (`target`, `when`, `overwrite`, non-`.hbs` copy) + `models` via Modelina | ZenWave `generateTemplateOutput` | G.003, H.005, C.005 | done |
 | G.005 | built-in helper library (casing, JSONPath, imports, Modelina type names) | ZenWave `AsyncapiHandlebarsHelpers` | G.004 | todo |
 | G.006 | set loaders (built-in, dir, zip, https, git) + cache | | G.003, C.003 | done |
 | G.007 | `generate fromTemplate`, `new template`, `generate client` error (D40) | `commands/generate/fromTemplate.ts`, `commands/new/template.ts` | G.004, G.006, C.002 | todo |

@@ -8,6 +8,7 @@ import com.asyncapi.kmp.modelina.metamodel.OpenApiOptions
 import com.asyncapi.kmp.modelina.metamodel.OutputModel
 import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
+import com.asyncapi.kmp.modelina.util.FileWriter
 import com.asyncapi.kmp.modelina.util.IndentationTypes
 
 /** A validated config, ready to run. */
@@ -17,6 +18,8 @@ internal interface ModelinaPlan {
     fun generate(input: Any?): List<OutputModel>
     suspend fun generateResolvingRefs(input: Any?): List<OutputModel>
     fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel>
+    /** [generateToFiles] through [writer] (no file system access unless [writer] does it). */
+    fun generateToFiles(input: Any?, outputDirectory: String, writer: FileWriter): List<OutputModel>
     suspend fun generateToFilesResolvingRefs(input: Any?, outputDirectory: String): List<OutputModel>
 }
 
@@ -48,7 +51,7 @@ internal class LanguageBinding<O : CommonGeneratorOptions<P, DM>, P : Any, DM : 
     val packageWriter: PackageWriter<O, P, DM, CO>? = null,
 ) {
     class PackageWriter<O : CommonGeneratorOptions<P, DM>, P : Any, DM : AbstractDependencyManager, CO>(
-        val write: (AbstractGenerator<O, P, DM, CO>, Any?, String, CO) -> List<OutputModel>,
+        val write: (AbstractGenerator<O, P, DM, CO>, Any?, String, CO, FileWriter) -> List<OutputModel>,
         val writeResolving: suspend (AbstractGenerator<O, P, DM, CO>, Any?, String, CO) -> List<OutputModel>,
     )
 
@@ -105,8 +108,11 @@ internal class LanguageBinding<O : CommonGeneratorOptions<P, DM>, P : Any, DM : 
             if (complete == null) generator.generateResolvingRefs(input) else generator.generateCompleteModelsResolvingRefs(input, complete)
 
         override fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
-            if (asPackage) packageWriter!!.write(generator, input, outputDirectory, completeForFiles)
-            else generator.generateToFiles(input, outputDirectory, completeForFiles)
+            generateToFiles(input, outputDirectory, FileWriter.FILE_SYSTEM)
+
+        override fun generateToFiles(input: Any?, outputDirectory: String, writer: FileWriter): List<OutputModel> =
+            if (asPackage) packageWriter!!.write(generator, input, outputDirectory, completeForFiles, writer)
+            else generator.writeToFiles(generator.generateCompleteModels(input, completeForFiles), outputDirectory, writer)
 
         override suspend fun generateToFilesResolvingRefs(input: Any?, outputDirectory: String): List<OutputModel> =
             if (asPackage) packageWriter!!.writeResolving(generator, input, outputDirectory, completeForFiles)

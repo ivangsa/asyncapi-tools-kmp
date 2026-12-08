@@ -1,0 +1,254 @@
+package com.asyncapi.kmp.generator
+
+import com.asyncapi.kmp.generator.loader.MemoryFileSystem
+import com.asyncapi.kmp.generator.loader.TemplateSet
+import com.asyncapi.kmp.generator.loader.TemplateSetLoader
+import com.asyncapi.kmp.generator.loader.platformTemplateFileSystem
+import com.asyncapi.kmp.generator.testing.CORPUS
+import com.asyncapi.kmp.generator.testing.TestPaths
+import com.asyncapi.kmp.generator.testing.parseAsyncApi
+import com.asyncapi.kmp.generator.testing.parseAsyncApiFile
+import com.asyncapi.kmp.handlebars.Helper
+import kotlinx.coroutines.test.runTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
+import kotlin.test.fail
+
+class TemplateGeneratorTest {
+    private val fixtures = "${TestPaths.REPO}/asyncapi-generator/src/commonTest/resources/generation"
+
+    private suspend fun fixtureSet(): TemplateSet {
+        val result = TemplateSetLoader(platformTemplateFileSystem(), git = null).load("$fixtures/sdk-set")
+        return assertNotNull(result.set, result.diagnostics.toString())
+    }
+
+    private suspend fun memorySet(manifest: String, files: Map<String, String>): TemplateSet {
+        val fs = MemoryFileSystem()
+        fs.put("/set/asyncapi-template.yaml", manifest)
+        for ((path, text) in files) fs.put("/set/$path", text)
+        val result = TemplateSetLoader(fs, git = null).load("/set")
+        return assertNotNull(result.set, result.diagnostics.toString())
+    }
+
+    private fun options(set: TemplateSet, vararg parameters: String): Map<String, Any?> {
+        val resolved = set.manifest.resolveOptions(parameters.toList())
+        return assertNotNull(resolved.values, resolved.diagnostics.toString())
+    }
+
+    private suspend fun streetlights() = parseAsyncApiFile("$CORPUS/streetlights-kafka.yml")
+
+    @Test
+    fun `streetlights-kafka output tree matches the expected files`() = runTest {
+        val set = fixtureSet()
+        val output = MemoryOutput()
+        val result = TemplateGenerator().generate(streetlights(), set, options(set), output)
+        assertEquals(emptyList(), result.diagnostics)
+        assertTrue(result.files.all { it.status == GeneratedFileStatus.WRITTEN })
+
+        val expectedDir = "$fixtures/expected/streetlights-kafka"
+        val fs = platformTemplateFileSystem()
+        if (!fs.exists(expectedDir)) {
+            for ((path, bytes) in output.files) fs.writeBytes("$expectedDir/$path", bytes)
+            fail("expected files written to $expectedDir: review and commit them")
+        }
+        assertEquals(fs.listFiles(expectedDir), output.files.keys.toList())
+        for (path in fs.listFiles(expectedDir)) {
+            assertEquals(fs.readBytes("$expectedDir/$path").decodeToString(), output.readText(path), path)
+        }
+        // order: models first, then manifest order x slot order
+        assertEquals(GeneratedFile.MODELS, result.files.first().source)
+        assertEquals(
+            listOf("index.md", "LICENSE.txt", "producers.md", "api/DefaultServiceEventsProducer.ts", "api/operations/turnOn.ts"),
+            result.files.filter { it.source != GeneratedFile.MODELS }.take(5).map { it.path },
+        )
+    }
+
+    @Test
+    fun `output is deterministic`() = runTest {
+        val set = fixtureSet()
+        val a = MemoryOutput().also { TemplateGenerator().generate(streetlights(), set, options(set), it) }
+        val b = MemoryOutput().also { TemplateGenerator().generate(streetlights(), set, options(set), it) }
+        assertEquals(a.files.mapValues { it.value.decodeToString() }, b.files.mapValues { it.value.decodeToString() })
+    }
+
+    @Test
+    fun `built-in options select role and operations`() = runTest {
+        val set = fixtureSet()
+        val output = MemoryOutput()
+        val result = TemplateGenerator().generate(
+            streetlights(), set, options(set, "role=client", "excludeOperationIds=turnOff", "withServers=false"), output,
+        )
+        assertEquals(emptyList(), result.diagnostics)
+        val paths = output.files.keys
+        // client: send -> EVENT_CONSUMER, receive -> COMMAND_PRODUCER
+        assertTrue("api/DefaultServiceCommandsProducer.ts" in paths, paths.toString())
+        assertTrue("api/operations/receiveLightMeasurement.ts" in paths)
+        assertTrue("channels/lightTurnOn.md" in paths && "channels/lightsDim.md" in paths)
+        assertFalse("channels/lightTurnOff.md" in paths)
+        assertFalse(paths.any { it.startsWith("servers/") })
+        assertTrue(output.readText("index.md")!!.isNotEmpty())
+        assertTrue("(role client)" in output.readText("api/DefaultServiceCommandsProducer.ts")!!)
+
+        val listed = assertNotNull(
+            set.manifest.resolveOptions(config = mapOf("operationIds" to listOf("turnOn", "dimLight"))).values,
+        )
+        val out2 = MemoryOutput()
+        TemplateGenerator().generate(streetlights(), set, listed, out2)
+        assertEquals(
+            listOf("api/operations/dimLight.ts", "api/operations/turnOn.ts"),
+            out2.files.keys.filter { it.startsWith("api/operations/") },
+        )
+    }
+
+    @Test
+    fun `overwrite false, no-overwrite globs and force-write`() = runTest {
+        val set = fixtureSet()
+        val existing = mapOf(
+            "consumers.md" to "mine".encodeToByteArray(),
+            "messages/turnOnOff.md" to "mine".encodeToByteArray(),
+            "index.md" to "old".encodeToByteArray(),
+        )
+        val refused = TemplateGenerator().generate(streetlights(), set, options(set), MemoryOutput(existing))
+        assertEquals(listOf(TemplateGenerator.OUTPUT_NOT_EMPTY), refused.diagnostics.map { it.code })
+        assertTrue(refused.files.isEmpty())
+
+        val output = MemoryOutput(existing)
+        val result = TemplateGenerator().generate(
+            streetlights(), set, options(set), output, GeneratorSettings(forceWrite = true, noOverwrite = listOf("messages/*.md")),
+        )
+        assertTrue(result.isSuccess, result.diagnostics.toString())
+        val status = result.files.associate { it.path to it.status }
+        assertEquals(GeneratedFileStatus.KEPT_EXISTING, status["consumers.md"])
+        assertEquals(GeneratedFileStatus.KEPT_NO_OVERWRITE, status["messages/turnOnOff.md"])
+        assertEquals(GeneratedFileStatus.WRITTEN, status["messages/lightMeasured.md"])
+        assertEquals(GeneratedFileStatus.WRITTEN, status["index.md"])
+        assertEquals("mine", output.readText("consumers.md"))
+        assertEquals("mine", output.readText("messages/turnOnOff.md"))
+        assertTrue(output.readText("index.md")!!.startsWith("# Streetlights Kafka API"))
+    }
+
+    @Test
+    fun `directory output writes through the file system`() = runTest {
+        val set = fixtureSet()
+        val fs = MemoryFileSystem()
+        fs.put("/out/keep.txt", "x")
+        val refused = TemplateGenerator().generate(streetlights(), set, options(set), GeneratorOutput.directory("/out/", fs))
+        assertEquals(listOf(TemplateGenerator.OUTPUT_NOT_EMPTY), refused.diagnostics.map { it.code })
+        val ok = TemplateGenerator().generate(streetlights(), set, options(set), GeneratorOutput.directory("/fresh", fs))
+        assertTrue(ok.isSuccess)
+        assertEquals("Copied verbatim: {{not rendered}}\n", fs.readBytes("/fresh/LICENSE.txt").decodeToString())
+    }
+
+    @Test
+    fun `invalid targets, collisions and render errors are diagnostics and nothing is written`() = runTest {
+        val set = memorySet(
+            """
+            name: bad
+            templates:
+              - {slot: byServer, template: a.hbs, target: "../{{serverName}}"}
+              - {slot: common, template: b.hbs, target: "same.txt"}
+              - {slot: common, template: b.hbs, target: "./same.txt"}
+              - {slot: common, template: broken.hbs, target: "broken.txt"}
+              - {slot: common, template: b.hbs, target: "x.txt", when: "{{#if}}"}
+              - {slot: common, template: b.hbs, target: "/abs.txt"}
+            """.trimIndent(),
+            mapOf("a.hbs" to "A", "b.hbs" to "B", "broken.hbs" to "line one\n{{#each items}}\n{{/with}}\n"),
+        )
+        val output = MemoryOutput()
+        val result = TemplateGenerator().generate(streetlights(), set, options(set), output)
+        assertTrue(output.files.isEmpty())
+        val codes = result.diagnostics.map { it.code }
+        assertEquals(
+            listOf(
+                TemplateGenerator.TARGET_INVALID, TemplateGenerator.TARGET_INVALID,
+                TemplateGenerator.TEMPLATE_FAILED, TemplateGenerator.TEMPLATE_FAILED,
+                TemplateGenerator.TARGET_INVALID, TemplateGenerator.TARGET_COLLISION,
+            ),
+            codes,
+        )
+        val broken = result.diagnostics[2]
+        assertEquals("broken.hbs", broken.source)
+        assertTrue(broken.message.startsWith("broken.hbs:"), broken.message)
+        assertTrue("/templates/3" == broken.pointer)
+        assertTrue(result.diagnostics[0].message.contains("'../scram-connections'"), result.diagnostics[0].message)
+        assertTrue(result.diagnostics[5].message.contains("'same.txt'"))
+    }
+
+    @Test
+    fun `render error from a helper carries the template path and line`() = runTest {
+        val set = memorySet(
+            "name: h\ntemplates:\n  - {slot: common, template: t.hbs, target: t.txt}\n",
+            mapOf("t.hbs" to "ok\n\n  {{boom}}\n"),
+        )
+        val library = HelperLibrary { hb, _ -> hb.registerHelper("boom", Helper { _, _ -> throw IllegalStateException("kaboom") }) }
+        val result = TemplateGenerator(listOf(library)).generate(streetlights(), set, options(set), MemoryOutput())
+        val d = result.diagnostics.single()
+        assertEquals(TemplateGenerator.TEMPLATE_FAILED, d.code)
+        assertEquals("t.hbs", d.source)
+        assertTrue("kaboom" in d.message, d.message)
+    }
+
+    @Test
+    fun `helper libraries see the document semantics`() = runTest {
+        val set = memorySet(
+            "name: h\ntemplates:\n  - {slot: common, template: t.hbs, target: t.txt}\n",
+            mapOf("t.hbs" to "{{opCount}}"),
+        )
+        val library = HelperLibrary { hb, semantics ->
+            hb.registerHelper("opCount", Helper { _, _ -> semantics.operations().size })
+        }
+        val output = MemoryOutput()
+        TemplateGenerator(listOf(library)).generate(streetlights(), set, options(set), output)
+        assertEquals("4", output.readText("t.txt"))
+    }
+
+    @Test
+    fun `rejects 2_x documents and an invalid role`() = runTest {
+        val set = fixtureSet()
+        val v2 = parseAsyncApi("asyncapi: 2.6.0\ninfo: {title: t, version: '1'}\nchannels: {}\n")
+        val r = TemplateGenerator().generate(v2, set, options(set), MemoryOutput())
+        assertEquals(listOf(AsyncApiSemantics.VERSION_UNSUPPORTED), r.diagnostics.map { it.code })
+
+        val bad = TemplateGenerator().generate(streetlights(), set, options(set) + ("role" to "server"), MemoryOutput())
+        assertEquals(listOf(TemplateSetManifest.OPTION_INVALID), bad.diagnostics.map { it.code })
+    }
+
+    @Test
+    fun `built-in options are accepted without declaration`() {
+        val manifest = assertNotNull(TemplateSetManifest.fromMap(mapOf("name" to "n", "templates" to listOf(mapOf("slot" to "common", "template" to "a.hbs", "target" to "a")))).manifest)
+        val r = manifest.resolveOptions(listOf("role=client", "bindingTypes=kafka,mqtt"), mapOf("operationIds" to listOf("a", "b")))
+        assertEquals(mapOf("role" to "client", "operationIds" to "a,b", "bindingTypes" to "kafka,mqtt"), r.values)
+        assertEquals(emptyMap(), manifest.resolveOptions().values)
+        assertEquals(
+            listOf(TemplateSetManifest.OPTION_INVALID),
+            manifest.resolveOptions(listOf("role=server")).diagnostics.map { it.code },
+        )
+    }
+
+    @Test
+    fun `globs`() {
+        assertTrue(Glob("messages/*.md").matches("messages/a.md"))
+        assertFalse(Glob("messages/*.md").matches("messages/x/a.md"))
+        assertFalse(Glob("*.md").matches("messages/a.md"))
+        assertTrue(Glob("**/*.md").matches("a.md"))
+        assertTrue(Glob("**/*.md").matches("x/y/a.md"))
+        assertTrue(Glob("src/**").matches("src/a/b.kt"))
+        assertTrue(Glob("{a,b}.txt").matches("b.txt"))
+        assertTrue(Glob("file[0-9].txt").matches("file3.txt"))
+        assertFalse(Glob("file[!0-9].txt").matches("file3.txt"))
+        assertTrue(Glob("a?c.(x)").matches("abc.(x)"))
+    }
+
+    @Test
+    fun `target normalization`() {
+        assertEquals("a/b.txt", normalizeTarget("./a//b.txt"))
+        assertEquals("a/b.txt", normalizeTarget("a\\b.txt"))
+        assertEquals(null, normalizeTarget("a/../b"))
+        assertEquals(null, normalizeTarget("C:/x"))
+        assertEquals(null, normalizeTarget(""))
+        assertEquals(null, normalizeTarget("./"))
+    }
+}

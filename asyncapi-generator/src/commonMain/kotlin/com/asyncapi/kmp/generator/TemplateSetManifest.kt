@@ -68,12 +68,20 @@ public class TemplateSetManifest internal constructor(
      * Option values of a run (D36 precedence): [parameters] (`-p name=value`, last wins) over [config] (`--config`
      * values, typed or text) over manifest defaults. Text is converted to the option type. Errors: malformed `-p`,
      * unknown option (with a suggestion), wrong type/enum value, required option without value.
+     *
+     * Besides [options], the [BUILT_IN_OPTIONS] of the generator are accepted (OQ27): present in the values only
+     * when given (the engine applies their defaults); a list in [config] for `operationIds`, `excludeOperationIds`,
+     * `bindingTypes` is joined with `,`. A manifest option of the same name replaces the built-in declaration.
      */
     @JvmOverloads
     public fun resolveOptions(parameters: List<String> = emptyList(), config: Map<String, Any?> = emptyMap()): ResolvedOptions {
         val diagnostics = mutableListOf<AsyncApiDiagnostic>()
+        val declared = options + BUILT_IN_OPTIONS.filter { option(it.name) == null }
         val given = LinkedHashMap<String, Any>()
-        for ((key, value) in config) if (value != null) given[key] = value
+        for ((key, value) in config) {
+            if (value == null) continue
+            given[key] = if (value is List<*> && option(key) == null && key in BUILT_IN_LIST_OPTIONS) value.joinToString(",") else value
+        }
         for (parameter in parameters) {
             val eq = parameter.indexOf('=')
             if (eq <= 0) {
@@ -83,12 +91,12 @@ public class TemplateSetManifest internal constructor(
             given[parameter.substring(0, eq)] = parameter.substring(eq + 1)
         }
         for (key in given.keys) {
-            if (option(key) != null) continue
-            val hint = suggestion(key, options.map { it.name })?.let { " (did you mean '$it'?)" }.orEmpty()
+            if (declared.any { it.name == key }) continue
+            val hint = suggestion(key, declared.map { it.name })?.let { " (did you mean '$it'?)" }.orEmpty()
             diagnostics += optionError(OPTION_UNKNOWN, "template set '$name' has no option '$key'$hint")
         }
         val values = LinkedHashMap<String, Any?>()
-        for (option in options) {
+        for (option in declared) {
             val raw = given[option.name]
             if (raw == null) {
                 if (option.defaultValue != null) {
@@ -112,6 +120,32 @@ public class TemplateSetManifest internal constructor(
     override fun toString(): String = "TemplateSetManifest(name=$name)"
 
     public companion object {
+        /** Built-in option `role` (`provider`/`client`; engine default `provider`, D34). */
+        public const val OPTION_ROLE: String = "role"
+
+        /** Built-in option `operationIds`: comma-separated operation ids to include (all when absent). */
+        public const val OPTION_OPERATION_IDS: String = "operationIds"
+
+        /** Built-in option `excludeOperationIds`: comma-separated operation ids to skip. */
+        public const val OPTION_EXCLUDE_OPERATION_IDS: String = "excludeOperationIds"
+
+        /** Built-in option `bindingTypes`: comma-separated binding protocols to keep (all when absent). */
+        public const val OPTION_BINDING_TYPES: String = "bindingTypes"
+
+        /**
+         * Generator options every set accepts without declaring them (OQ27(2), D34 filters): [OPTION_ROLE] (enum) and the
+         * operation filters (strings, comma-separated lists). No defaults here: values only when given.
+         */
+        @JvmStatic
+        public val BUILT_IN_OPTIONS: List<TemplateOption> = listOf(
+            TemplateOption(OPTION_ROLE, TemplateOptionType.ENUM, "Role of the generated code: provider or client (default provider)", null, false, listOf("provider", "client")),
+            TemplateOption(OPTION_OPERATION_IDS, TemplateOptionType.STRING, "Operation ids to include, comma-separated (all when absent)", null, false, emptyList()),
+            TemplateOption(OPTION_EXCLUDE_OPERATION_IDS, TemplateOptionType.STRING, "Operation ids to exclude, comma-separated", null, false, emptyList()),
+            TemplateOption(OPTION_BINDING_TYPES, TemplateOptionType.STRING, "Binding protocols to include, comma-separated (all when absent)", null, false, emptyList()),
+        )
+
+        private val BUILT_IN_LIST_OPTIONS = setOf(OPTION_OPERATION_IDS, OPTION_EXCLUDE_OPERATION_IDS, OPTION_BINDING_TYPES)
+
         /** Manifest file name at the root of a set. */
         public const val FILE_NAME: String = "asyncapi-template.yaml"
 

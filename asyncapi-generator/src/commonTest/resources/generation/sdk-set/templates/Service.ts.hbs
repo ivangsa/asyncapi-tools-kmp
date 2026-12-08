@@ -1,0 +1,7 @@
+{{> header}}
+export interface {{serviceName}}{{serviceSuffix}} {
+{{#each operationIds}}
+  {{this}}(payload: unknown): void;
+{{/each}}
+}
+// messages: {{#each messages}}{{name}}{{#unless @last}}, {{/unless}}{{/each}}

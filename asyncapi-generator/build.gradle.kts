@@ -36,6 +36,8 @@ kotlin {
             api(project(":asyncapi-parser"))
             // D29: manifest `models` = ModelinaConfig
             api(project(":asyncapi-modelina"))
+            // D37: template engine (HelperLibrary exposes Handlebars)
+            api(project(":handlebars-kmp"))
             // manifest YAML reader (same one the parser uses)
             implementation(libs.json.schema.ref.parser.kmp)
         }

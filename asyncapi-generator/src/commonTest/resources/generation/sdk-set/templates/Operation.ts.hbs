@@ -1,0 +1,3 @@
+{{> header}}
+// {{operationRoleType}} {{operationId}} on '{{channel.address}}' (channel {{channelName}})
+export const {{operationId}}Messages = [{{#each messages}}'{{name}}'{{#unless @last}}, {{/unless}}{{/each}}];

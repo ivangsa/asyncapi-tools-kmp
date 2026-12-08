@@ -1,0 +1,19 @@
+name: engine-fixture
+description: G.004 engine test set (slots, when, target, partial, verbatim copy, models)
+asyncapi: ">=3.0.0 <4.0.0"
+options:
+  packageName: {type: string, default: com.example.streetlights}
+  withServers: {type: boolean, default: true}
+models:
+  language: typescript
+templates:
+  - {slot: common, template: templates/Index.md.hbs, target: "index.md"}
+  - {slot: common, template: static/LICENSE.txt, target: "LICENSE.txt"}
+  - {slot: producer, template: templates/Producers.md.hbs, target: "producers.md"}
+  - {slot: producerByService, template: templates/Service.ts.hbs, target: "api/{{serviceName}}{{serviceSuffix}}.ts"}
+  - {slot: producerByOperation, template: templates/Operation.ts.hbs, target: "api/operations/{{operationId}}.ts"}
+  - {slot: consumerByChannel, template: templates/Channel.md.hbs, target: "channels/{{channelName}}.md"}
+  - {slot: byMessage, template: templates/Message.md.hbs, target: "messages/{{messageName}}.md", when: "{{#if message.payload}}true{{/if}}"}
+  - {slot: bySchema, template: templates/Schema.md.hbs, target: "schemas/{{schemaName}}.md", when: "{{#if schema.properties}}true{{/if}}"}
+  - {slot: byServer, template: templates/Server.md.hbs, target: "servers/{{serverName}}.md", when: "{{withServers}}"}
+  - {slot: consumer, template: templates/Consumers.md.hbs, target: "consumers.md", overwrite: false}
