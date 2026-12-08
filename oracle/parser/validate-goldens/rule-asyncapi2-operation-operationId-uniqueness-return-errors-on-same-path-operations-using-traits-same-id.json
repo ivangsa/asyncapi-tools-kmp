@@ -1,0 +1,39 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v2/asyncapi2-operation-operationId-uniqueness.spec.ts#return errors on same path operations (using traits) same id",
+ "document": {
+  "asyncapi": "2.0.0",
+  "channels": {
+   "someChannel1": {
+    "subscribe": {
+     "operationId": "id1"
+    }
+   },
+   "someChannel2": {
+    "subscribe": {
+     "operationId": "id2"
+    },
+    "publish": {
+     "operationId": "id3",
+     "traits": [
+      {
+       "operationId": "id4"
+      },
+      {
+       "operationId": "id2"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"info\""
+  }
+ ]
+}

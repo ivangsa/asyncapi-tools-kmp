@@ -1,0 +1,60 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v2/asyncapi2-message-examples-spectral-v2.spec.ts#handles oneOf processing",
+ "document": {
+  "asyncapi": "2.6.0",
+  "channels": {
+   "someChannel": {
+    "publish": {
+     "message": {
+      "oneOf": [
+       {
+        "schemaFormat": "application/vnd.apache.avro;version=1.9.0",
+        "payload": {
+         "type": "record",
+         "name": "Command",
+         "fields": [
+          {
+           "name": "foo",
+           "default": null,
+           "type": [
+            "null",
+            "string"
+           ]
+          }
+         ]
+        },
+        "examples": [
+         {
+          "payload": {
+           "foo": 1
+          }
+         }
+        ]
+       },
+       {
+        "payload": {
+         "type": "string"
+        },
+        "examples": [
+         {
+          "payload": 1
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"info\""
+  }
+ ]
+}

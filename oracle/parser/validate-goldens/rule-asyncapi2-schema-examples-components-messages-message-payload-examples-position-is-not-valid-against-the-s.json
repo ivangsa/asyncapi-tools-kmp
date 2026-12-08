@@ -1,0 +1,120 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v2/asyncapi2-schema-examples.spec.ts#components.messages.{message}.payload.examples.{position} is not valid against the schema it decorates",
+ "document": {
+  "asyncapi": "2.0.0",
+  "channels": {
+   "users/{userId}/signedUp": {
+    "publish": {
+     "message": {
+      "payload": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "value"
+       ],
+       "examples": [
+        {
+         "value": 17
+        },
+        {
+         "value": 18
+        }
+       ]
+      }
+     }
+    },
+    "subscribe": {
+     "message": {
+      "payload": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "value"
+       ],
+       "examples": [
+        {
+         "value": 17
+        },
+        {
+         "value": 18
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "components": {
+   "messageTraits": {
+    "aTrait": {
+     "payload": {
+      "type": "object",
+      "properties": {
+       "value": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "value"
+      ],
+      "examples": [
+       {
+        "value": 17
+       },
+       {
+        "value": 18
+       }
+      ]
+     }
+    }
+   },
+   "messages": {
+    "aMessage": {
+     "payload": {
+      "type": "object",
+      "properties": {
+       "value": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "value"
+      ],
+      "examples": [
+       {
+        "value": 17
+       },
+       {
+        "seventeen": 18
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/messageTraits/aTrait/payload",
+   "severity": 0,
+   "message": "Property \"payload\" is not expected to be here"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"info\""
+  }
+ ]
+}

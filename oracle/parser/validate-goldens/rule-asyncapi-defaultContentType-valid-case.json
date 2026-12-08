@@ -1,0 +1,15 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/asyncapi-defaultContentType.spec.ts#valid case",
+ "document": {
+  "asyncapi": "2.0.0",
+  "defaultContentType": "application/json",
+  "info": {
+   "title": "Valid AsyncAPI document",
+   "version": "1.0"
+  },
+  "channels": {}
+ },
+ "diagnostics": []
+}

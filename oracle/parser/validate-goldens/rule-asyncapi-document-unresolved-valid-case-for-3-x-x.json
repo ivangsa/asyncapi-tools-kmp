@@ -1,0 +1,35 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/asyncapi-document-unresolved.spec.ts#valid case for 3.X.X",
+ "document": {
+  "asyncapi": "3.0.0",
+  "info": {
+   "title": "Valid AsyncApi document",
+   "version": "1.0"
+  },
+  "channels": {
+   "userSignedup": {
+    "address": "user/signedup",
+    "messages": {
+     "subscribe.message": {
+      "$ref": "#/components/messages/testMessage"
+     }
+    }
+   }
+  },
+  "components": {
+   "messages": {
+    "someMessage": {}
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "invalid-ref",
+   "pointer": "/channels/userSignedup/messages/subscribe.message/$ref",
+   "severity": 0,
+   "message": "'#/components/messages/testMessage' does not exist"
+  }
+ ]
+}

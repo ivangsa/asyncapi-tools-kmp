@@ -1,0 +1,27 @@
+asyncapi: 3.0.0
+info:
+  title: Structure errors
+  version: 1
+  unknownInfo: true
+servers:
+  prod:
+    host: example.com
+channels:
+  user:
+    address: 42
+    messages:
+      signedUp:
+        payload:
+          type: object
+          properties:
+            id:
+              type: [string, 7]
+operations:
+  sendUser:
+    action: push
+    channel:
+      $ref: '#/channels/user'
+components:
+  schemas:
+    bad:
+      minimum: abc

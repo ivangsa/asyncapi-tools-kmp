@@ -24,6 +24,8 @@ val generateTestPaths by tasks.registering {
             |    const val UPSTREAM_TEST: String = "$moduleDir/src/commonTest/resources/upstream"
             |    /** parser-js goldens (oracle/parser, D10). */
             |    const val PARSER_ORACLE: String = "$repoDir/oracle/parser"
+            |    /** Repository root (oracle inputs referenced by goldens). */
+            |    const val REPO: String = "$repoDir"
             |}
             |""".trimMargin(),
         )
@@ -33,6 +35,8 @@ val generateTestPaths by tasks.registering {
 kotlin {
     js(IR) {
         binaries.executable()
+        // ValidatorSpikeTest (C.009) runs the whole validate corpus in one test: exceeds mocha's 2s default.
+        nodejs { testTask { useMocha { timeout = "600s" } } }
         compilations["main"].packageJson {
             customField("name", "@asyncapi/parser-kmp")
             customField("description", "AsyncAPI Parser for Kotlin Multiplatform")
@@ -52,6 +56,8 @@ kotlin {
                 implementation(libs.kotlinx.coroutines.test)
                 // test-only: read goldens (JsonElement API)
                 implementation(libs.kotlinx.serialization.json)
+                // test-only: C.009 validator spike (D28, OQ19)
+                implementation(libs.json.schema.validator.objects)
             }
         }
     }

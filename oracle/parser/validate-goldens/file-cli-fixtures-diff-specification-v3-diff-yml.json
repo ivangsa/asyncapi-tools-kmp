@@ -1,0 +1,7 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "oracle/cli/fixtures/diff/specification-v3-diff.yml",
+ "input": "oracle/cli/fixtures/diff/specification-v3-diff.yml",
+ "diagnostics": []
+}

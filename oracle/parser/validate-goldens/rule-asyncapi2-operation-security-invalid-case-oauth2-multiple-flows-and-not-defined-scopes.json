@@ -1,0 +1,112 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v2/asyncapi2-operation-security.spec.ts#invalid case (oauth2) - multiple flows and not defined scopes",
+ "document": {
+  "asyncapi": "2.4.0",
+  "channels": {
+   "channel": {
+    "publish": {
+     "security": [
+      {
+       "petstore_auth": [
+        "write:pets",
+        "not:defined1",
+        "not:defined2"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "components": {
+   "securitySchemes": {
+    "petstore_auth": {
+     "type": "oauth2",
+     "flows": {
+      "implicit": {
+       "scopes": {
+        "write:pets": "...",
+        "read:pets": "..."
+       }
+      },
+      "password": {
+       "scopes": {
+        "write:dogs": "...",
+        "read:dogs": "..."
+       }
+      },
+      "clientCredentials": {
+       "scopes": {
+        "write:cats": "...",
+        "read:cats": "..."
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/securitySchemes/petstore_auth",
+   "severity": 0,
+   "message": "\"petstore_auth\" property must have required property \"in\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/securitySchemes/petstore_auth",
+   "severity": 0,
+   "message": "\"petstore_auth\" property must have required property \"name\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/securitySchemes/petstore_auth",
+   "severity": 0,
+   "message": "\"petstore_auth\" property must have required property \"openIdConnectUrl\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/securitySchemes/petstore_auth",
+   "severity": 0,
+   "message": "\"petstore_auth\" property must have required property \"scheme\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/securitySchemes/petstore_auth",
+   "severity": 0,
+   "message": "\"petstore_auth\" property must not be valid"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/securitySchemes/petstore_auth/flows/clientCredentials",
+   "severity": 0,
+   "message": "\"clientCredentials\" property must have required property \"tokenUrl\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/securitySchemes/petstore_auth/flows/implicit",
+   "severity": 0,
+   "message": "\"implicit\" property must have required property \"authorizationUrl\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/securitySchemes/petstore_auth/flows/password",
+   "severity": 0,
+   "message": "\"password\" property must have required property \"tokenUrl\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/securitySchemes/petstore_auth/flows",
+   "severity": 0,
+   "message": "Property \"flows\" is not expected to be here"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"info\""
+  }
+ ]
+}

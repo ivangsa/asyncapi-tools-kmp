@@ -1,0 +1,57 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v3/asyncapi3-required-channel-servers-unambiguity.spec.ts#valid case - optional channel (under components) server field points to a subset of optional servers (under components)",
+ "document": {
+  "asyncapi": "3.0.0",
+  "info": {
+   "title": "Account Service",
+   "version": "1.0.0"
+  },
+  "components": {
+   "servers": {
+    "prod": {
+     "host": "my-api.com",
+     "protocol": "ws"
+    },
+    "dev": {
+     "host": "localhost",
+     "protocol": "ws"
+    }
+   },
+   "channels": {
+    "UserSignedUp": {
+     "messages": {
+      "UserSignedUp": {
+       "payload": {
+        "type": "object",
+        "properties": {
+         "displayName": {
+          "type": "string"
+         },
+         "email": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "operations": {
+    "UserSignedUp": {
+     "action": "send",
+     "channel": {
+      "$ref": "#/components/channels/UserSignedUp"
+     },
+     "messages": [
+      {
+       "$ref": "#/components/channels/UserSignedUp/messages/UserSignedUp"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "diagnostics": []
+}

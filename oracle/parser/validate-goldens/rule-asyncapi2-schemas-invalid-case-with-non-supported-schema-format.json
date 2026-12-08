@@ -1,0 +1,25 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v2/asyncapi2-schemas.spec.ts#invalid case with non supported schema format",
+ "document": {
+  "asyncapi": "2.0.0",
+  "info": {
+   "title": "Invalid AsyncApi document",
+   "version": "1.0"
+  },
+  "channels": {
+   "channel": {
+    "publish": {
+     "message": {
+      "schemaFormat": "not existing",
+      "payload": {
+       "type": "object"
+      }
+     }
+    }
+   }
+  }
+ },
+ "diagnostics": []
+}

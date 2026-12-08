@@ -13,6 +13,9 @@ import kotlin.test.fail
 /** Reads a UTF-8 text file by absolute path (JVM: java.io, JS: node:fs). */
 internal expect fun readTextFile(path: String): String
 
+/** File names in directory [path] (absolute), sorted. */
+internal expect fun listFiles(path: String): List<String>
+
 /** JSON text → map-contract values (mutable LinkedHashMap/List, Long for integral numbers, Double). */
 internal fun parseJson(text: String): Any? = Json.parseToJsonElement(text).toPlain()
 

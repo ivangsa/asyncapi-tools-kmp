@@ -1,0 +1,37 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v3/asyncapi3-required-channel-servers-unambiguity.spec.ts#valid case - optional channel (under components) server field points to a subset of required servers (under root)",
+ "document": {
+  "asyncapi": "3.0.0",
+  "info": {
+   "title": "Account Service",
+   "version": "1.0.0"
+  },
+  "servers": {
+   "prod": {
+    "host": "my-api.com",
+    "protocol": "ws"
+   },
+   "dev": {
+    "host": "localhost",
+    "protocol": "ws"
+   }
+  },
+  "components": {
+   "channels": {
+    "UserSignedUp": {
+     "servers": [
+      {
+       "$ref": "#/servers/prod"
+      },
+      {
+       "$ref": "#/servers/dev"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "diagnostics": []
+}

@@ -1,0 +1,14 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "oracle/parser/validate-cases/own/unresolved-local-ref.yaml",
+ "input": "oracle/parser/validate-cases/own/unresolved-local-ref.yaml",
+ "diagnostics": [
+  {
+   "code": "invalid-ref",
+   "pointer": "/channels/user/messages/signedUp/$ref",
+   "severity": 0,
+   "message": "'#/components/messages/missing' does not exist"
+  }
+ ]
+}

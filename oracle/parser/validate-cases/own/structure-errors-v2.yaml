@@ -1,0 +1,23 @@
+asyncapi: 2.6.0
+info:
+  title: Structure errors
+  version: 1.0.0
+servers:
+  prod:
+    url: example.com
+channels:
+  user/signedup:
+    subscribe:
+      operationId: 7
+      message:
+        contentType: 12
+        payload:
+          type: object
+          required: id
+    unknownChannelKey: x
+components:
+  schemas:
+    s:
+      $ref: '#/components/schemas/t'
+    t:
+      type: wrong

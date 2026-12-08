@@ -1,0 +1,57 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v2/asyncapi2-schema-examples.spec.ts#channels.{channel}.parameters.{parameter}.schema.examples.{position} is not valid against the schema it decorates",
+ "document": {
+  "asyncapi": "2.0.0",
+  "channels": {
+   "users/{userId}/signedUp": {
+    "parameters": {
+     "userId": {
+      "schema": {
+       "type": "object",
+       "examples": [
+        17,
+        {},
+        13,
+        "string-is-always-accepted"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "components": {
+   "parameters": {
+    "orphanParameter": {
+     "schema": {
+      "examples": [
+       17,
+       {},
+       13,
+       "string-is-always-accepted"
+      ]
+     }
+    }
+   },
+   "schemas": {
+    "aSchema": {
+     "examples": [
+      17,
+      {},
+      13,
+      "string-is-always-accepted"
+     ]
+    }
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"info\""
+  }
+ ]
+}

@@ -66,7 +66,7 @@ Module rules (binding, read the one for your task):
 
 - `UPSTREAM_DIR=<checkout>/.upstream` lets a worktree build the oracle against the main checkout's pinned sources (never symlink `.upstream`).
 - `oracle/cli` (D31, built by C.001): pinned `@asyncapi/cli@6.3.1` (+ bundler/optimizer/diff) on `oracle/cli/cases/*.json` → goldens (exit code, `--json` stdout, file tree). Equality per command: `generate models` file tree byte-exact; `validate` exit code + (pointer, severity) set; `bundle`/`optimize`/`format`/`pretty` document equal as value incl. key order; `diff` change list + exit code; exit codes identical where flags are shared. Commands (Node ≥ 24.11): `cd oracle/cli && npm ci && npm run cli-goldens [-- <filter>]`; add a case `oracle/cli/cases/<group>/<name>.json` (format in `oracle/cli/run.mjs`), commit case + golden.
-- `validate()` pointer sets vs parser-js `asyncapi-document-resolved`/`-unresolved` (D28): to be filled by C.010.
+- `npm run parser-validate-goldens` (C.009): parser-js 3.6.0 `validate` (@asyncapi/specs 6.11.1) on the D11 corpus (`inputs/asyncapi`, `cli/fixtures`, `parser/validate-cases`, parser-js `test/ruleset/rules` scenarios via `UPSTREAM_DIR`) → `oracle/parser/validate-goldens` (structure, `asyncapi-is-asyncapi`, load/ref diagnostics: code, pointer, severity, source). `validate()` (C.010) compares (source, pointer, severity) sets (D28).
 - markdown-template 2.0.0 + openapi-sampler goldens (D39): to be filled by G.009/G.010 (regeneration needs Node ≥ 24.11).
 - js-interpreter: pinned test262 subset (J.001/J.018); handlebars: handlebars.js `spec/` + mustache spec (H.001/H.005). These run in Gradle, no Node.
 

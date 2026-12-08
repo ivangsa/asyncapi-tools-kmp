@@ -1,0 +1,31 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/asyncapi-unused-component.spec.ts#possible component is unused (extension component) - mixed use case",
+ "document": {
+  "asyncapi": "2.0.0",
+  "channels": {
+   "someChannel": {
+    "publish": {
+     "message": {
+      "$ref": "#/components/x-messages/someMessage"
+     }
+    }
+   }
+  },
+  "components": {
+   "x-messages": {
+    "someMessage": {},
+    "unusedMessage": {}
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"info\""
+  }
+ ]
+}

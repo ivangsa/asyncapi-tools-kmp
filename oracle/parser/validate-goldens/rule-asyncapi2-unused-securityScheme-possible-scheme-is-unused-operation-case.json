@@ -1,0 +1,51 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v2/asyncapi2-unused-securityScheme.spec.ts#possible scheme is unused (operation case)",
+ "document": {
+  "asyncapi": "2.0.0",
+  "channels": {
+   "someChannel": {
+    "publish": {
+     "security": [
+      {
+       "someSchema": []
+      }
+     ]
+    }
+   }
+  },
+  "components": {
+   "securitySchemes": {
+    "someSchema": {},
+    "unusedSchema": {}
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/channels/someChannel/publish/security",
+   "severity": 0,
+   "message": "Property \"security\" is not expected to be here"
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/securitySchemes/someSchema",
+   "severity": 0,
+   "message": "\"someSchema\" property must have required property \"type\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/securitySchemes/unusedSchema",
+   "severity": 0,
+   "message": "\"unusedSchema\" property must have required property \"type\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"info\""
+  }
+ ]
+}

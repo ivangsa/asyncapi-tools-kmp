@@ -1,0 +1,7 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "oracle/inputs/asyncapi/kraken-websocket-request-reply-message-filter-in-reply.yml",
+ "input": "oracle/inputs/asyncapi/kraken-websocket-request-reply-message-filter-in-reply.yml",
+ "diagnostics": []
+}

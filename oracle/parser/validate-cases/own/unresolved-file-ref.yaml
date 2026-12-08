@@ -1,0 +1,10 @@
+asyncapi: 3.0.0
+info:
+  title: Unresolved file ref
+  version: 1.0.0
+channels:
+  user:
+    address: user
+    messages:
+      signedUp:
+        $ref: './does-not-exist.yaml#/components/messages/x'

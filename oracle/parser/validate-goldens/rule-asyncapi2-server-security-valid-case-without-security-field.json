@@ -1,0 +1,36 @@
+{
+ "parser": "3.6.0",
+ "specs": "6.11.1",
+ "origin": "parser-js:test/ruleset/rules/v2/asyncapi2-server-security.spec.ts#valid case (without security field)",
+ "document": {
+  "asyncapi": "2.0.0",
+  "servers": {
+   "production": {}
+  },
+  "components": {
+   "securitySchemes": {
+    "petstore_auth": {}
+   }
+  }
+ },
+ "diagnostics": [
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/components/securitySchemes/petstore_auth",
+   "severity": 0,
+   "message": "\"petstore_auth\" property must have required property \"type\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "/servers/production",
+   "severity": 0,
+   "message": "\"production\" property must have required property \"url\""
+  },
+  {
+   "code": "asyncapi-document-resolved",
+   "pointer": "",
+   "severity": 0,
+   "message": "Object must have required property \"info\""
+  }
+ ]
+}
