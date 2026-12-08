@@ -3,7 +3,9 @@ package com.asyncapi.kmp.tools.optimizer.internal
 /**
  * Identity-keyed set for map-contract graphs (shared nodes and cycles). No structural equals/hashCode.
  *
- * Small list scan: documents are small and this module is commonMain-only (no expect/actual).
+ * Linear scans: common Kotlin has no identity hash, so [IdentityMap]/[IdentitySet] lookups are O(n) and `compareComponents`
+ * (one pairing lookup per container) is O(n^2) in the container count of the compared subtrees. Optimizer documents are small;
+ * a hash-based version needs expect/actual `identityHashCode` and is not worth it here.
  */
 internal class IdentitySet {
     private val values = mutableListOf<Any>()

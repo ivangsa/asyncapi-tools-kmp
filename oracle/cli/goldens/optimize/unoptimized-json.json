@@ -5,7 +5,7 @@
     "parser": "3.6.4",
     "specs": "6.11.1",
     "bundler": "1.1.1",
-    "optimizer": "2.0.1",
+    "optimizer": "2.0.1+Q400+Q405",
     "diff": "0.6.1",
     "modelina": "5.10.1"
   },
@@ -138,17 +138,10 @@
         },
         "channels": {
           "smartylighting/event/{streetlightId}/lighting/measured": {
-            "$ref": "#/components/channels/smartylighting/event/{streetlightId}/lighting/measured",
-            "parameters": {
-              "streetlightId": {
-                "schema": {
-                  "$ref": "#/components/schemas/schema"
-                }
-              }
-            }
+            "$ref": "#/components/channels/smartylighting~1event~1{streetlightId}~1lighting~1measured"
           },
           "smartylighting/action/{streetlightId}/turn/on": {
-            "$ref": "#/components/channels/smartylighting/action/{streetlightId}/turn/on"
+            "$ref": "#/components/channels/smartylighting~1action~1{streetlightId}~1turn~1on"
           }
         },
         "components": {
@@ -160,6 +153,9 @@
             "lumens": {
               "type": "integer",
               "minimum": 0
+            },
+            "schema": {
+              "type": "string"
             },
             "payload": {
               "type": "object",

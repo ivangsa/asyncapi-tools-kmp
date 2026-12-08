@@ -34,7 +34,7 @@ Notes:
 
 Separate npm project: pinned `@asyncapi/cli` 6.3.1 + npm `overrides` = its own lockfile versions (parser 3.6.4, specs 6.11.1, bundler 1.1.1, optimizer 2.0.1, diff 0.6.1, modelina(-cli) 5.10.1). Needs Node ≥ 24.11 (cli `engines`).
 
-- `cd oracle/cli && npm ci && npm run cli-goldens [-- <filter>]` → `cli/goldens/<group>/<name>.json`.
+- `cd oracle/cli && npm ci && npm run cli-goldens [-- <filter>]` → `cli/goldens/<group>/<name>.json`. `cli/patches/<Qn>.patch` (quirk fixes in pinned deps, e.g. `Q400.patch` for the optimizer `$ref`) are applied by `run.mjs` after `npm ci`; the optimizer pin then reads `2.0.1+Q400`.
 - Case format: header of `cli/run.mjs` (`args`, `fixtures`, `env`, `stdin`). Fixtures only from `cli/fixtures/` (copies of `.upstream/cli/test/...`) or `inputs/`; never `.upstream`.
 - Each case: fresh temp cwd + isolated HOME/USERPROFILE (real `~` untouched); telemetry off (`CI=true` + `ASYNCAPI_METRICS_CONFIG_PATH` file with `analyticsEnabled: "false"`).
 - Golden: `pins`, `args`, `exitCode`, `stdout`, `stderr`, `json` (parsed stdout with `--json`), `files` / `homeFiles` (new or changed files, path → content). Normalized: temp dirs → `<cwd>`/`<home>`/`<tmp>`, harness dir → `<oracle-cli>`, CRLF → LF.

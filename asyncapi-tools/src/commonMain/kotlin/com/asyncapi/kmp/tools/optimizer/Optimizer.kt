@@ -1,5 +1,6 @@
 package com.asyncapi.kmp.tools.optimizer
 
+import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
 import com.asyncapi.kmp.parser.AsyncApiParser
 import kotlin.coroutines.cancellation.CancellationException
 import com.asyncapi.kmp.tools.optimizer.internal.InternalReport
@@ -77,6 +78,23 @@ public class Optimizer public constructor(input: Any?) {
                 "Parsing failed.",
                 details = parsed.parserDiagnostics,
             )
+        }
+        // Upstream `parser.parse()` validates and rejects documents with ERROR diagnostics.
+        val validated = try {
+            parser.validate().getDocument().parserDiagnostics
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            throw OptimizerParseError(
+                OptimizerErrorCode.DOCUMENT_PARSE_FAILED,
+                "Parsing failed.",
+                details = e.message,
+                cause = e,
+            )
+        }
+        val errors = validated.filter { it.severity == AsyncApiDiagnosticSeverity.ERROR }
+        if (errors.isNotEmpty()) {
+            throw OptimizerParseError(OptimizerErrorCode.DOCUMENT_PARSE_FAILED, "Parsing failed.", details = errors)
         }
         // parse() without dereference: effectiveRoot still has `$ref`s. `source.root` is a
         // ParsedDocument field and that type is not on this module's classpath (parser uses
@@ -164,14 +182,17 @@ public class Optimizer public constructor(input: Any?) {
         for (change in changes) {
             when (change.action) {
                 Action.Move -> {
-                    val value = pathGet(doc, change.path)
+                    // QUIRK Q405 (fixed): an element whose path was already moved to `components` (an ancestor is now
+                    // a `$ref`) is stale. Upstream overwrites the target with `undefined` and writes beside the `$ref`.
+                    val value = pathGet(doc, change.path) ?: continue
                     val target = change.target ?: continue
                     pathSet(doc, target, value)
                     pathSet(doc, change.path, refObject(target))
                 }
                 Action.Reuse -> {
                     val target = change.target ?: continue
-                    if (pathGet(doc, target) != null) {
+                    // QUIRK Q405 (fixed): stale element, see Move.
+                    if (pathGet(doc, target) != null && pathGet(doc, change.path) != null) {
                         pathSet(doc, change.path, refObject(target))
                     }
                 }

@@ -29,10 +29,24 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '../..');
 const nm = join(here, 'node_modules');
 const pkgVersion = (name) => JSON.parse(readFileSync(join(nm, name, 'package.json'), 'utf8')).version;
+// Quirk fixes (D19) for pinned deps: cli/patches/<Qn>.patch, paths `a/node_modules/...`, re-applied on every run (pristine first) after `npm ci`.
+const patchDir = join(here, 'patches');
+const PATCHES = existsSync(patchDir) ? readdirSync(patchDir).filter((f) => f.endsWith('.patch')).sort() : [];
+const patchRun = (f, ...args) =>
+  spawnSync('patch', ['-d', here, '-p1', '-s', '--no-backup-if-mismatch', '-i', join(patchDir, f), ...args], { encoding: 'utf8' });
+// Start from pristine deps (patches may touch the same file): undo what is applied (last first), then apply in order.
+for (const f of [...PATCHES].reverse()) {
+  if (patchRun(f, '-R', '--dry-run').status === 0) patchRun(f, '-R');
+}
+for (const f of PATCHES) {
+  const r = patchRun(f, '-N');
+  if (r.status !== 0) throw new Error(`patch ${f} does not apply: ${r.stdout}${r.stderr}`);
+}
 const PINS = Object.fromEntries(
   ['@asyncapi/cli', '@asyncapi/parser', '@asyncapi/specs', '@asyncapi/bundler', '@asyncapi/optimizer', '@asyncapi/diff', '@asyncapi/modelina']
     .map((n) => [n.replace('@asyncapi/', ''), pkgVersion(n)]),
 );
+if (PATCHES.length) PINS.optimizer += `+${PATCHES.map((f) => f.replace(/\.patch$/, '')).join('+')}`;
 const BIN = join(nm, '@asyncapi/cli/bin/run_bin');
 const ANALYTICS = '.asyncapi-analytics';
 // Windows noise in the isolated HOME (PowerShell startup cache written by a child process), not CLI state.

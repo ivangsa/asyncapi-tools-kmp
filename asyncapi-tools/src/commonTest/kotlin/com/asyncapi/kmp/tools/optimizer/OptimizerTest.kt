@@ -78,9 +78,7 @@ class OptimizerTest {
         val actual = optimizer.getOptimizedDocumentMap(options)
         assertValueEquals(parseDocument(expectedYaml), actual)
         val text = optimizer.getOptimizedDocument(options)
-        assertValueEquals(parseDocument(if (output == Output.JSON) text else expectedYaml), actual)
-        if (output == Output.JSON) {
-            assertValueEquals(parseDocument(expectedYaml), parseDocument(text))
-        }
+        // Emitted text (YAML via YamlEmitter, or JSON) parsed back must equal the expected document.
+        assertValueEquals(parseDocument(expectedYaml), parseDocument(text))
     }
 }
