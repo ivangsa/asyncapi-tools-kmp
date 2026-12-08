@@ -1,5 +1,7 @@
 package com.asyncapi.kmp.handlebars.parser
 
+import com.asyncapi.kmp.handlebars.HandlebarsException
+
 /**
  * Recursive-descent parser for the jison grammar in `src/handlebars.yy`, including the node
  * builders in `lib/handlebars/compiler/helpers.js`.

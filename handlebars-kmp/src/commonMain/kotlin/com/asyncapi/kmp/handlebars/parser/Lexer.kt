@@ -1,5 +1,7 @@
 package com.asyncapi.kmp.handlebars.parser
 
+import com.asyncapi.kmp.handlebars.HandlebarsException
+
 /**
  * Hand-written lexer equivalent to the jison lexer in `src/handlebars.l` (no flex: first match wins).
  * States: INITIAL, mu, emu, com, raw. Locations are 1-based lines and 0-based columns, computed on the

@@ -28,19 +28,6 @@ internal class ParseOptions(
     val ignoreStandalone: Boolean = false,
 )
 
-/**
- * Upstream: `lib/handlebars/exception.js`. Appends ` - line:column` when [loc] has a start.
- */
-internal class HandlebarsException(message: String) : RuntimeException(message) {
-    constructor(message: String, loc: SourceLocation?) : this(withLoc(message, loc))
-    constructor(message: String, node: Node?) : this(message, node?.loc)
-}
-
-private fun withLoc(message: String, loc: SourceLocation?): String {
-    val start = loc?.start ?: return message
-    return message + " - " + start.line + ":" + start.column
-}
-
 internal sealed class Node {
     abstract val loc: SourceLocation?
 }
