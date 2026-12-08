@@ -22,4 +22,5 @@ include(
     ":js-interpreter-kmp",
     ":handlebars-kmp",
     ":asyncapi-tools",
+    ":asyncapi-generator",
 )
