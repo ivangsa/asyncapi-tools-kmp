@@ -65,3 +65,4 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - J.005 done: value/object model, Q219–Q225; SlotTable moved to J.007; Engine.current plain var (J.009 must make concurrent-safe on JVM).
 - C.005 done: ModelinaConfig.fromMap + ModelinaRunner + preset registry (23 presets, kebab-case per language, upstream constants as aliases); 30 goldens reproduced from config. No standalone YAML/JSON reader exposed by parser (C.006 uses JSRP).
 - C.007/C.008 done: format, pretty (own YamlEmitter, comments dropped), new file (examples embedded); Q310; CliGolden test helper for oracle/cli cases.
+- J.006 done: Terms + PropertyAccess, Q226–Q239; jsDoubleToString expect/actual (JVM copy of Modelina jscompat). Parallel Gradle runs caused transient :asyncapi-parser:jvmTest EOF failures. From 2026-12-08: mechanical tasks via Grok (owner, until 12-14).
