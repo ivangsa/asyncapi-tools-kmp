@@ -34,4 +34,9 @@ internal abstract class AsyncApiCommand(
     protected fun log(text: String) {
         if (!json) io.out(text + "\n")
     }
+
+    /** Like [log] for stderr (`this.logToStderr`); also suppressed with `--json` so the envelope is the only output. */
+    protected fun logErr(text: String) {
+        if (!json) io.err(text + "\n")
+    }
 }

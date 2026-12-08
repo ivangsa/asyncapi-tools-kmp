@@ -93,7 +93,7 @@ internal fun commandTree(io: CliIo, services: CliServices): AsyncApi = AsyncApi(
     Topic("studio", "Manage the optional AsyncAPI Studio installation (not available in this CLI, D25).", io).subcommands(
         OutOfScope("studio install", "Install the optional AsyncAPI Studio package.", "Studio is a Node web app (D25)", STUDIO_ALTERNATIVE, io),
     ),
-    NotImplemented("validate", "validate asyncapi file", "C.011", io),
+    Validate(io, services),
     // @oclif/plugin-autocomplete
     NotImplemented("autocomplete", "Display autocomplete installation instructions.", "D.001", io),
 )

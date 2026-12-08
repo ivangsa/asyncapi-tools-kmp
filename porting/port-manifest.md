@@ -240,7 +240,7 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 |---|---|---|---|---|
 | C.009 | spike: json-schema-validator-objects draft-07 on vendored `@asyncapi/specs` schemas + D11 corpus vs parser-js pointers (OQ19: library OK, 248/249 exact) | parser-js `src/ruleset/` | C.001 | done |
 | C.010 | parser `validate()` (D28, OQ19 plan): `json-schema-validator-objects` 0.5.5 → commonMain dep; schemas 2.0.0–3.1.0 generated into Kotlin (minified, chunked string consts, lazy per version); move spike `SpecSchemaValidator` (lazy cycle-breaking element wrapper, Ajv/Spectral pointer emulation, `$ref` location mapping) to commonMain; load/`invalid-ref`/`is-asyncapi` diagnostics; parity test = `oracle/parser/validate-goldens` (C.009) on (source, pointer, severity) | parser-js `asyncapi-document-resolved/-unresolved`, `validate.ts` | C.009 | done |
-| C.011 | `validate` command (stylish/json, fail-severity, save-output, exit codes) | `commands/validate.ts`, `services/validation.service.ts` | C.003, C.010 | todo |
+| C.011 | `validate` command (stylish/json, fail-severity, save-output, exit codes) | `commands/validate.ts`, `services/validation.service.ts` | C.003, C.010 | done |
 
 ## Phase G1: generator engine
 

@@ -61,7 +61,7 @@ internal class TestWorld {
     val fs = platformFileSystem()
     val home: String = path("home").also { fs.createDirectories(it) }
     val cwd: String = path("work").also { fs.createDirectories(it) }
-    val env = FakeEnvironment(cwd, home)
+    val env = FakeEnvironment(cwd, home, mutableMapOf("NO_COLOR" to "1"))
     val http = FakeHttp()
     val proxyRouting = RecordingProxyRouting()
     val services = CliServices(env, fs, http, proxyRouting)
