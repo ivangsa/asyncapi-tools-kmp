@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import com.asyncapi.kmp.parser.bundle.BundleOptions;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -60,6 +61,11 @@ public class ParserJavaApiTest {
         assertEquals(new TraitRule(List.of("$.channels.*"), "channel", List.of("traits"), java.util.Set.of("address"), false, TraitMode.REJECT), rule);
         assertEquals(rule, rule.toBuilder().build());
         assertEquals(List.of("x-traits"), rule.toBuilder().selectors(List.of("x-traits")).build().getSelectors());
+
+        BundleOptions bundle = BundleOptions.builder().xOrigin(true).addFile("extra.yaml").build();
+        assertEquals(true, bundle.getXOrigin());
+        assertEquals(List.of("extra.yaml"), bundle.getFiles());
+        assertEquals(bundle, bundle.toBuilder().build());
     }
 
     @Test

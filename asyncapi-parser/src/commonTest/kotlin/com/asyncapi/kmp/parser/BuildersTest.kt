@@ -1,5 +1,6 @@
 package com.asyncapi.kmp.parser
 
+import com.asyncapi.kmp.parser.bundle.BundleOptions
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -9,6 +10,7 @@ class BuildersTest {
     fun `builder defaults equal constructor defaults`() {
         assertEquals(AsyncApiParserOptions(), AsyncApiParserOptions.builder().build())
         assertEquals(TraitRule(listOf("$"), "message"), TraitRule.builder(listOf("$"), "message").build())
+        assertEquals(BundleOptions(), BundleOptions.builder().build())
     }
 
     @Test
@@ -17,5 +19,7 @@ class BuildersTest {
         assertEquals(options, options.toBuilder().build())
         val rule = TraitRule(listOf("$"), "message", mode = TraitMode.REJECT)
         assertEquals(rule, rule.toBuilder().build())
+        val bundle = BundleOptions(xOrigin = true, baseDir = "dir")
+        assertEquals(bundle, bundle.toBuilder().build())
     }
 }

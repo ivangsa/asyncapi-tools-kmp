@@ -1,5 +1,8 @@
 package com.asyncapi.kmp.parser
 
+import com.asyncapi.kmp.parser.bundle.BundleOptions
+import com.asyncapi.kmp.parser.bundle.Bundler
+import com.asyncapi.kmp.parser.bundle.resolveBundlePath
 import io.zenwave360.jsonrefparser.RefParser
 import io.zenwave360.jsonrefparser.io.DocumentLoader
 import io.zenwave360.jsonrefparser.model.AuthenticationValue
@@ -8,15 +11,16 @@ import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 
 class AsyncApiParser private constructor(
-    val uri: String,
     private val options: AsyncApiParserOptions,
     private var delegate: RefParser,
 ) {
+    val uri: String get() = delegate.uri
+
     @JvmOverloads
     constructor(
         uri: String,
         options: AsyncApiParserOptions = AsyncApiParserOptions(),
-    ) : this(uri, options, RefParser(uri, options.refParserOptions))
+    ) : this(options, RefParser(uri, options.refParserOptions))
 
     private var parsed = false
     private var sourceDocument: ParsedDocument? = null
@@ -24,24 +28,34 @@ class AsyncApiParser private constructor(
     private var effectiveRoot: Any? = null
     private var version: AsyncApiVersion = AsyncApiVersion.UNKNOWN
     private val diagnostics = mutableListOf<AsyncApiDiagnostic>()
+    private var authentication: List<AuthenticationValue> = emptyList()
+    private var customLoaders: List<DocumentLoader>? = null
+    private var defaultLoaderOverrides: List<DocumentLoader>? = null
 
     fun withAuthentication(vararg auth: AuthenticationValue): AsyncApiParser = configured {
+        authentication = auth.toList()
         delegate = delegate.withAuthentication(*auth)
     }
 
     fun withLoaders(vararg loaders: DocumentLoader): AsyncApiParser = configured {
+        customLoaders = loaders.toList()
+        defaultLoaderOverrides = null
         delegate = delegate.withLoaders(*loaders)
     }
 
     fun withLoaders(loaders: List<DocumentLoader>): AsyncApiParser = configured {
+        customLoaders = loaders
+        defaultLoaderOverrides = null
         delegate = delegate.withLoaders(loaders)
     }
 
     fun withDefaultLoaders(vararg loaders: DocumentLoader): AsyncApiParser = configured {
+        defaultLoaderOverrides = loaders.toList()
         delegate = delegate.withDefaultLoaders(*loaders)
     }
 
     fun withDefaultLoaders(loaders: List<DocumentLoader>): AsyncApiParser = configured {
+        defaultLoaderOverrides = loaders
         delegate = delegate.withDefaultLoaders(loaders)
     }
 
@@ -123,6 +137,36 @@ class AsyncApiParser private constructor(
         return this
     }
 
+    /**
+     * Inlines external `$ref`s (and 2.x local `$ref`s / 3.x local `$ref`s that the spec does not require
+     * to stay as Reference Objects) into the effective document. Extra [BundleOptions.files] are merged
+     * left-to-right; [BundleOptions.base] wins. Circular `$ref`s stay as `$ref`. Document problems go to
+     * [AsyncApiDocument.parserDiagnostics] (D33).
+     *
+     * Upstream: packages/bundler (`@asyncapi/bundler` 1.1.1)
+     */
+    @JvmOverloads
+    suspend fun bundle(options: BundleOptions = BundleOptions()): AsyncApiParser {
+        if (!parsed) {
+            val resolved = resolveBundlePath(delegate.uri, options.baseDir)
+            if (resolved != delegate.uri) {
+                delegate = newRefParser(resolved)
+            }
+            parse()
+        }
+        val bundled = Bundler(
+            options = options,
+            newParser = { uri -> newRefParser(uri) },
+            diagnostics = diagnostics,
+        ).bundle(
+            root = effectiveRoot,
+            documentUri = uri,
+            extraFiles = options.files,
+        )
+        replaceEffective(bundled)
+        return this
+    }
+
     fun getDocument(): AsyncApiDocument {
         check(parsed) { "parse() or dereference() must be called before getDocument()" }
         val root = effectiveRoot
@@ -140,6 +184,40 @@ class AsyncApiParser private constructor(
         check(!parsed) { "Parser configuration cannot change after parsing has started" }
         block()
         return this
+    }
+
+    private fun newRefParser(uri: String): RefParser {
+        var parser = RefParser(uri, options.refParserOptions)
+        if (authentication.isNotEmpty()) parser = parser.withAuthentication(*authentication.toTypedArray())
+        customLoaders?.let { return parser.withLoaders(it) }
+        defaultLoaderOverrides?.let { return parser.withDefaultLoaders(it) }
+        return parser
+    }
+
+    private fun replaceEffective(root: Any?) {
+        val source = sourceDocument ?: return
+        val map = root.asStringMap() ?: emptyMap()
+        effectiveDocument = source.copy(
+            root = root,
+            schema = map,
+            resolvedRefs = emptyList(),
+            originalAllOfs = emptyList(),
+        )
+        effectiveRoot = root
+        version = parseVersionFromRoot(map)
+    }
+
+    private fun parseVersionFromRoot(root: Map<String, Any?>): AsyncApiVersion {
+        val rawValue = root["asyncapi"]
+        if (rawValue !is String) return version
+        val match = VERSION.matchEntire(rawValue) ?: return version
+        return AsyncApiVersion(
+            raw = rawValue,
+            major = match.groupValues[1].toInt(),
+            minor = match.groupValues[2].toInt(),
+            patch = match.groupValues[3].toInt(),
+            suffix = match.groupValues[4].ifEmpty { null },
+        )
     }
 
     private fun refreshEffective(parsedDocument: ParsedDocument) {
@@ -224,7 +302,6 @@ class AsyncApiParser private constructor(
             baseUri: String = "memory://anonymous",
             options: AsyncApiParserOptions = AsyncApiParserOptions(),
         ): AsyncApiParser = AsyncApiParser(
-            uri = baseUri,
             options = options,
             delegate = RefParser.fromText(
                 text = text,

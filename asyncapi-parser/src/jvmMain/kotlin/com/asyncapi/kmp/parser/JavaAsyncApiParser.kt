@@ -1,5 +1,6 @@
 package com.asyncapi.kmp.parser
 
+import com.asyncapi.kmp.parser.bundle.BundleOptions
 import io.zenwave360.jsonrefparser.AuthenticationValue as JavaAuthenticationValue
 import io.zenwave360.jsonrefparser.io.ClasspathLoader
 import io.zenwave360.jsonrefparser.io.DocumentLoader
@@ -7,6 +8,8 @@ import io.zenwave360.jsonrefparser.model.AuthenticationType
 import io.zenwave360.jsonrefparser.model.AuthenticationValue as CoreAuthenticationValue
 import java.io.File
 import java.net.URI
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
 import kotlinx.coroutines.runBlocking
 
 class JavaAsyncApiParser private constructor(
@@ -78,6 +81,13 @@ class JavaAsyncApiParser private constructor(
     /** See [AsyncApiParser.assignParserIds]. */
     fun assignParserIds(): JavaAsyncApiParser {
         parser.assignParserIds()
+        return this
+    }
+
+    /** See [AsyncApiParser.bundle]. */
+    @JvmOverloads
+    fun bundle(options: BundleOptions = BundleOptions()): JavaAsyncApiParser {
+        runBlocking { parser.bundle(options) }
         return this
     }
 

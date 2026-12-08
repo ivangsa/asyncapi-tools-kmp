@@ -1,5 +1,6 @@
 package com.asyncapi.kmp.parser.testing
 
+import io.zenwave360.jsonrefparser.io.DocumentLoader
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -28,6 +29,24 @@ private fun JsonElement.toPlain(): Any? = when (this) {
         booleanOrNull != null -> booleanOrNull
         content.none { it == '.' || it == 'e' || it == 'E' } -> content.toLongOrNull() ?: content.toDouble()
         else -> content.toDouble()
+    }
+}
+
+/** Map-contract equality including object key order; numbers compared as Double. */
+internal fun assertValueEquals(expected: Any?, actual: Any?, path: String = "") {
+    when (expected) {
+        is Map<*, *> -> {
+            val map = actual as? Map<*, *> ?: fail("$path: expected object, was $actual")
+            assertEquals(expected.keys.map { it.toString() }, map.keys.map { it.toString() }, "$path: key order")
+            expected.forEach { (k, v) -> assertValueEquals(v, map[k], "$path/$k") }
+        }
+        is List<*> -> {
+            val list = actual as? List<*> ?: fail("$path: expected array, was $actual")
+            assertEquals(expected.size, list.size, "$path: size")
+            expected.forEachIndexed { i, v -> assertValueEquals(v, list[i], "$path/$i") }
+        }
+        is Number -> assertEquals(expected.toDouble(), (actual as? Number)?.toDouble(), path)
+        else -> assertEquals(expected, actual, path)
     }
 }
 
@@ -99,3 +118,18 @@ internal fun parserGoldenLeaves(name: String): List<String> {
 internal fun upstreamFile(path: String): String = readTextFile("${TestPaths.UPSTREAM_TEST}/$path")
 
 internal fun parserCase(name: String): String = readTextFile("${TestPaths.PARSER_ORACLE}/cases/$name")
+
+/** `file:` URI of an absolute path (`C:/x` → `file:///C:/x`). */
+internal fun fileUri(path: String): String = if (path.startsWith("/")) "file://$path" else "file:///$path"
+
+/** Disk loader for `file:` URIs (JVM + Node), LF-normalized. */
+internal object TestFileLoader : DocumentLoader {
+    override fun canLoad(uri: String): Boolean = uri.startsWith("file:")
+
+    override suspend fun load(uri: String): String {
+        val path = uri.removePrefix("file://").let {
+            if (Regex("^/[A-Za-z]:").containsMatchIn(it)) it.substring(1) else it
+        }
+        return readTextFile(path).replace("\r\n", "\n")
+    }
+}
