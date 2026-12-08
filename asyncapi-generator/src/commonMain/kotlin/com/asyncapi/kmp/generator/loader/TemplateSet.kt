@@ -57,8 +57,16 @@ public class LoadOptions @kotlin.jvm.JvmOverloads constructor(
     /** `--trust-template-scripts` (D38): trust helper scripts of remote sets. */
     public val trustTemplateScripts: Boolean = false,
     /** Extra HTTP headers per URL (auth, D30), e.g. `Authorization`. */
-    public val headers: (String) -> Map<String, String> = { emptyMap() },
+    public val headers: HeaderProvider = HeaderProvider { emptyMap() },
 )
+
+/** Extra HTTP headers for a URL (D30). A `fun interface`, so Java can pass a lambda (D9). */
+public fun interface HeaderProvider {
+    public fun headersFor(url: String): Map<String, String>
+
+    /** `provider(url)` = [headersFor]. */
+    public operator fun invoke(url: String): Map<String, String> = headersFor(url)
+}
 
 /** Outcome of a load: [set] is `null` when [diagnostics] has an error. */
 public class LoadResult internal constructor(public val set: TemplateSet?, public val diagnostics: List<AsyncApiDiagnostic>) {
