@@ -69,6 +69,8 @@ kotlin {
         }
     }
     js(IR) {
+        // First test cold-starts the runtime; mocha 2s default flakes under parallel builds.
+        nodejs { testTask { useMocha { timeout = "60s" } } }
         // Node entry point (`node build/js/packages/asyncapi-tools-kmp-asyncapi-cli/kotlin/asyncapi-tools-kmp-asyncapi-cli.mjs`); npm package = D.003.
         binaries.executable()
     }
