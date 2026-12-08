@@ -9,8 +9,9 @@ import kotlin.test.assertTrue
 
 /**
  * handlebars.js spec JS files as JSON fixtures (`spec-fixtures/`, regenerate with
- * `node handlebars-kmp/tools/extract-specs.mjs`). Off by default until H.005:
- * `./gradlew :handlebars-kmp:jvmTest -Phandlebars.spec [-Phandlebars.spec.filter=basic.js] [-Phandlebars.spec.strict] --tests '*HandlebarsSpecTest*'`
+ * `node handlebars-kmp/tools/extract-specs.mjs`). On by default (H.005), strict unless
+ * `-Phandlebars.spec.strict=false`. Disable with `-Phandlebars.spec=false`.
+ * `./gradlew :handlebars-kmp:jvmTest [-Phandlebars.spec.filter=basic.js] --tests '*HandlebarsSpecTest*'`
  * (`jsNodeTest` for JS). Report: `handlebars-kmp/build/handlebars-spec/handlebars-js-<platform>.txt`.
  */
 class HandlebarsSpecTest {
@@ -26,7 +27,7 @@ class HandlebarsSpecTest {
     @Test
     fun handlebarsJsSpecs() {
         if (!TestPaths.SPEC_ENABLED) {
-            println("handlebars.js specs skipped (enable with -Phandlebars.spec, see HandlebarsSpecTest KDoc)")
+            println("handlebars.js specs skipped (-Phandlebars.spec=false)")
             return
         }
         SpecRunner.runSuite("handlebars-js", loadCases())
@@ -44,7 +45,7 @@ class HandlebarsSpecTest {
                     template = c["template"] as String,
                     input = c["input"],
                     helpers = c["helpers"] as Map<String, Any?>,
-                    partials = (c["partials"] as Map<String, Any?>).mapValues { it.value as? String ?: "" },
+                    partials = c["partials"] as? Map<String, Any?> ?: emptyMap(),
                     compileOptions = c["compileOptions"] as? Map<String, Any?> ?: emptyMap(),
                     runtimeOptions = c["runtimeOptions"] as? Map<String, Any?> ?: emptyMap(),
                     expectedOutput = expect["output"] as String?,

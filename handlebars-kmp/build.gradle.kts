@@ -4,14 +4,29 @@ plugins {
     id("asyncapi.publish")
 }
 
-// Spec suites (H.001): off by default until H.005. Enable with `-Phandlebars.spec` (or env HANDLEBARS_SPEC=1);
-// `-Phandlebars.spec.filter=<id prefix>` narrows the run; `-Phandlebars.spec.strict` fails the build on any FAIL.
-// Suites: handlebars.js `spec/*.js` as committed JSON fixtures (spec-fixtures/, made by tools/extract-specs.mjs)
-// and the mustache spec (`$UPSTREAM_DIR/mustache-spec/specs/*.json`, or <repo>/.upstream/mustache-spec).
-val specEnabled = providers.gradleProperty("handlebars.spec").isPresent ||
-    providers.environmentVariable("HANDLEBARS_SPEC").orNull.let { it != null && it != "0" && it != "false" }
+// Spec suites (H.005): on by default and strict (a non-excluded FAIL fails the build).
+// Disable with `-Phandlebars.spec=false` (or env HANDLEBARS_SPEC=0/false/off).
+// `-Phandlebars.spec.filter=<id prefix>` narrows the run.
+// `-Phandlebars.spec.strict=false` prints FAILs and still passes the test task.
+// handlebars.js fixtures are committed under spec-fixtures/ (no checkout at build time).
+// Mustache is read from `$UPSTREAM_DIR/mustache-spec` or <repo>/.upstream/mustache-spec.
+// A missing checkout skips that test with a message; the suites are not copied into the repo.
+fun tokenOn(raw: String?): Boolean {
+    val t = raw?.trim()?.lowercase() ?: return true
+    return t != "0" && t != "false" && t != "off" && t != "no" && t != "disabled"
+}
+fun flagOn(property: String, env: String? = null, default: Boolean): Boolean {
+    val prop = providers.gradleProperty(property).orNull
+    if (prop != null) return tokenOn(prop)
+    if (env != null) {
+        val value = providers.environmentVariable(env).orNull
+        if (value != null) return tokenOn(value)
+    }
+    return default
+}
+val specEnabled = flagOn("handlebars.spec", "HANDLEBARS_SPEC", default = true)
 val specFilter = providers.gradleProperty("handlebars.spec.filter").orElse("")
-val specStrict = providers.gradleProperty("handlebars.spec.strict").isPresent
+val specStrict = flagOn("handlebars.spec.strict", default = true)
 val upstreamDir = providers.environmentVariable("UPSTREAM_DIR")
     .map { File(it).invariantSeparatorsPath }
     .orElse(rootDir.resolve(".upstream").invariantSeparatorsPath)
