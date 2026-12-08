@@ -1,0 +1,14 @@
+[
+  {
+    "action": "remove",
+    "path": "/servers/production/enum/2",
+    "isArrayIndex": true,
+    "before": 3
+  },
+  {
+    "action": "edit",
+    "path": "/servers/production/name",
+    "before": "production",
+    "after": "production-dev"
+  }
+]

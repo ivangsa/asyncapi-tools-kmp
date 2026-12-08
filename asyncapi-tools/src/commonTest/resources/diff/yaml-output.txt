@@ -1,0 +1,7 @@
+changes:
+  - type: breaking
+    path: /servers
+  - type: non-breaking
+    path: /channels
+  - type: unclassified
+    path: /info

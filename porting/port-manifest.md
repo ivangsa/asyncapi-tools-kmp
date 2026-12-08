@@ -272,7 +272,7 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 | C.012 | parser `bundle()` + oracle | `@asyncapi/bundler` | C.001 | done |
 | C.013 | `bundle` command | `commands/bundle.ts` | C.003, C.012 | done |
 | C.014 | module `asyncapi-tools` + optimize | `@asyncapi/optimizer` | C.001 | done |
-| C.015 | diff (same rule table, overrides) | `@asyncapi/diff` | C.014 | todo |
+| C.015 | diff (same rule table, overrides) | `@asyncapi/diff` | C.014 | done |
 | C.016 | `optimize`, `diff` commands | `commands/{optimize,diff}.ts` | C.003, C.014, C.015 | todo |
 
 ## Phase D: distribution (D26)

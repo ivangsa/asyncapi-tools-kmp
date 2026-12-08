@@ -1,0 +1,82 @@
+[
+  {
+    "action": "remove",
+    "path": "/channels/mychannel",
+    "before": {
+      "publish": {
+        "message": {
+          "headers": {
+            "properties": {
+              "some-common-header": {
+                "type": "string",
+                "x-parser-schema-id": "<anonymous-schema-2>"
+              }
+            },
+            "type": "object",
+            "x-parser-schema-id": "<anonymous-schema-1>"
+          },
+          "traits": [
+            {
+              "headers": {
+                "properties": {
+                  "some-common-header": {
+                    "type": "string",
+                    "x-parser-schema-id": "<anonymous-schema-7>"
+                  }
+                },
+                "type": "object",
+                "x-parser-schema-id": "<anonymous-schema-6>"
+              },
+              "x-some-extension": "some extension"
+            }
+          ],
+          "x-parser-message-name": "channelMessage",
+          "x-some-extension": "some extension"
+        }
+      }
+    }
+  },
+  {
+    "action": "add",
+    "path": "/channels/anotherChannel",
+    "after": {
+      "publish": {
+        "message": {
+          "headers": {
+            "properties": {
+              "some-common-header": {
+                "type": "string",
+                "x-parser-schema-id": "<anonymous-schema-2>"
+              }
+            },
+            "type": "object",
+            "x-parser-schema-id": "<anonymous-schema-1>"
+          },
+          "traits": [
+            {
+              "headers": {
+                "properties": {
+                  "some-common-header": {
+                    "type": "string",
+                    "x-parser-schema-id": "<anonymous-schema-7>"
+                  }
+                },
+                "type": "object",
+                "x-parser-schema-id": "<anonymous-schema-6>"
+              },
+              "x-some-extension": "some extension"
+            }
+          ],
+          "x-parser-message-name": "channelMessage",
+          "x-some-extension": "some extension"
+        }
+      }
+    }
+  },
+  {
+    "action": "edit",
+    "path": "/info/version",
+    "after": "1.1.0",
+    "before": "1.0.0"
+  }
+]
