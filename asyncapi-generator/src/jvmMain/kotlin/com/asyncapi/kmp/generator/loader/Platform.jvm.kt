@@ -17,8 +17,13 @@ private object JvmTemplateFileSystem : TemplateFileSystem {
     override fun readBytes(path: String): ByteArray = File(path).readBytes()
 
     override fun listFiles(dir: String): List<String> {
-        val root = File(dir)
-        return root.walkTopDown().filter { it.isFile }.map { it.relativeTo(root).invariantSeparatorsPath }.sorted().toList()
+        // `Files.walk` does not follow symlinked directories (no cycles); symlinks to files are listed.
+        val root = File(dir).toPath()
+        return java.nio.file.Files.walk(root).use { paths ->
+            paths.filter { java.nio.file.Files.isRegularFile(it) }
+                .map { root.relativize(it).toString().replace(java.io.File.separatorChar, '/') }
+                .toList().sorted()
+        }
     }
 
     override fun writeBytes(path: String, bytes: ByteArray) {
