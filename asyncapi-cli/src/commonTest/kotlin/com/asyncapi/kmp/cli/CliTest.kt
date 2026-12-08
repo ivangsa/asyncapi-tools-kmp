@@ -150,7 +150,7 @@ class CliTest {
     @Test
     fun `not yet implemented commands fail with their task`() = runTest {
         val stubs = mapOf(
-            "generate fromTemplate" to "G.007", "generate models" to "C.006",
+            "generate fromTemplate" to "G.007",
             "new template" to "G.007",
             "autocomplete" to "D.001",
         )

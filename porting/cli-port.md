@@ -122,19 +122,23 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | | – | `--trust-template-scripts` (D38, D40) | added |
 | | – | `--no-cache` (D36, D40) | added |
 | | – | `--config <yaml\|json>` (set options, D36) | added |
-| `generate models <language> <file>` (C.006) | `<language>` typescript\|csharp\|golang\|java\|javascript\|dart\|python\|rust\|kotlin\|php\|cplusplus\|scala | same values | same |
+| `generate models <language> <file>` (C.006) | `<language>` typescript\|csharp\|golang\|java\|javascript\|dart\|python\|rust\|kotlin\|php\|cplusplus\|scala | same values; `go` accepted as `golang` | same |
 | | `<file>` | same + `-` (D30) | same |
-| | `-o, --output` (absent = stdout) | same | same |
-| | `--packageName` | same | same |
-| | `--namespace` | same | same |
-| | `--tsModelType`, `--tsEnumType`, `--tsModuleSystem`, `--tsIncludeComments`, `--tsExportType`, `--tsJsonBinPack`, `--tsMarshalling`, `--tsExampleInstance`, `--tsRawPropertyNames` | → preset/option config (D29) | alias |
-| | `--csharpAutoImplement`, `--csharpNewtonsoft`, `--csharpArrayType`, `--csharpHashcode`, `--csharpEqual`, `--csharpSystemJson` | → preset/option config (D29) | alias |
+| | `-o, --output` (absent = stdout) | same; exact `stdout` prints, any other value is a directory | same |
+| | `--packageName` | same; also required for python, dart, scala (upstream code, not only the flag description) | same |
+| | `--namespace` | same; csharp/php `completeOptions.namespace`, cplusplus `options.namespace` | same |
+| | `--tsModelType`, `--tsEnumType`, `--tsModuleSystem`, `--tsIncludeComments`, `--tsExportType`, `--tsMarshalling`, `--tsExampleInstance`, `--tsRawPropertyNames` | → preset/option config (D29). Booleans only turn the feature on | alias |
+| | `--tsJsonBinPack` | rejected (D8, preset not ported) | rejected |
+| | `--csharpAutoImplement`, `--csharpNewtonsoft`, `--csharpArrayType`, `--csharpHashcode`, `--csharpEqual`, `--csharpSystemJson` | → preset/option config (D29). Hash/equal use `hash`/`equal` (Q315) | alias |
 | | `--goIncludeComments`, `--goIncludeTags` | → preset/option config (D29) | alias |
-| | `--javaIncludeComments`, `--javaJackson`, `--javaConstraints`, `--javaArrayType` | → preset/option config (D29) | alias |
+| | `--javaIncludeComments`, `--javaJackson`, `--javaConstraints`, `--javaArrayType` | → preset/option config (D29). `JAVA_COMMON_PRESET` is not forced | alias |
 | | `--pyDantic` | → preset/option config (D29) | alias |
-| | `--no-interactive` | never interactive | no-op |
+| | `--no-interactive` | never interactive (Q314) | no-op |
 | | `--proxyHost`, `--proxyPort` | same (D30) | same |
-| | `--[no-]log-diagnostics`, `--diagnostics-format`, `--fail-severity`, `-s, --save-output` | | TBD (C.006) |
+| | `--[no-]log-diagnostics` | same names; default off (models flags) | same |
+| | `--diagnostics-format` | `stylish\|json`; other values = error (Q321) | same (values restricted) |
+| | `--fail-severity` error\|warn\|info\|hint | same. Invalid document → exit 10 (`DOCUMENT_PARSE_FAILED` / `ASYNCAPI_DOCUMENT_INVALID`), not validate's 11/12 split | same |
+| | `-s, --save-output` | writes diagnostics (extension case-insensitive, Q325). Upstream models.ts registers the flag and never reads it | same |
 | | – | `--config <yaml\|json>`, `--preset name[:k=v,...]` (repeatable), `--option k=v` (repeatable) (D29) | added |
 | `new file` (C.008) | `-n, --file-name` | same (default `asyncapi.yaml`) | same |
 | | `-e, --example` | same | same |
@@ -208,7 +212,7 @@ Keys = Kotlin property names. Enum values match case-insensitively ignoring `-`/
 
 Not expressible (callbacks, library-only): `typeMapping`, `constraints`, custom presets, `dependencyManager`, `logger`. Not ported: upstream `--tsJsonBinPack` (`TS_JSONBINPACK_PRESET`, D8), preset option `deriveDefault` (Rust, never read), `importsStyle` (Python, dropped), single-valued `collectionType` (Dart, dropped).
 
-For C.006 (upstream flag → config): `--tsModelType/--tsEnumType/--tsModuleSystem/--tsRawPropertyNames` → `options`; `--tsExportType` → `completeOptions.exportType`; `--tsIncludeComments` → preset `description`; `--tsMarshalling/--tsExampleInstance` → preset `common`; `--packageName` → `completeOptions.packageName` (go, java, kotlin); `--namespace` → `completeOptions.namespace` (csharp, php) / `options.namespace` (cplusplus); `--csharpNewtonsoft/--csharpSystemJson` → presets `newtonsoft-serializer`/`json-serializer`; `--csharpHashcode/--csharpEqual` → preset `common` (`hash`, `equal`).
+For C.006 (upstream flag → config): `--tsModelType/--tsEnumType/--tsModuleSystem/--tsRawPropertyNames` → `options`; `--tsExportType` → `completeOptions.exportType`; `--tsIncludeComments` → preset `description`; `--tsMarshalling/--tsExampleInstance` → preset `common` (`marshalling`, `example`); `--packageName` → `completeOptions.packageName` (go, java, kotlin, python, dart, scala); `--namespace` → `completeOptions.namespace` (csharp, php) / `options.namespace` (cplusplus); `--csharpNewtonsoft/--csharpSystemJson` → presets `newtonsoft-serializer`/`json-serializer`; `--csharpHashcode/--csharpEqual` → preset `common` (`hash`, `equal`, Q315); `--csharpAutoImplement` → `options.autoImplementedProperties`; `--csharpArrayType`/`--javaArrayType` → `options.collectionType`; `--goIncludeComments` → preset `description`; `--goIncludeTags` → preset `common` (`addJsonTag`); `--javaIncludeComments` → preset `description`; `--javaJackson` → `jackson`; `--javaConstraints` → `constraints`; `--pyDantic` → `pydantic`. Unset flags are omitted so `--config` values stay. Boolean aliases only enable. `--tsJsonBinPack` is rejected (D8). `processor.avro` defaults to true unless the config sets it (D22). `completeOptions` is at least `{}` so stdout is complete models. Java does not force `JAVA_COMMON_PRESET` (upstream CLI always pushes it); default Java output matches the Modelina goldens (OQ25). File contents: `oracle/goldens` (D10). `oracle/cli` `generate/models-*`: exit code, error code, flags only.
 
 Example (`--config`):
 
@@ -265,4 +269,4 @@ Versions used by `@asyncapi/cli` 6.3.1 (its `package-lock.json`; C.001), = `orac
 | `@asyncapi/diff` | 0.6.1 | `cli/packages/diff` (idem) |
 | `@asyncapi/specs` | 6.11.1 | `spec-json-schemas` @ v6.11.1 (e609fc2); also what parser-js 3.6.x locks (D28) |
 | `@asyncapi/parser` | 3.6.4 | not fetched: `parser-js` stays at 3.6.0 (Modelina pin); 3.6.x patch diffs irrelevant until C.010 |
-| `@asyncapi/modelina` (via modelina-cli) | 5.10.1 | not fetched: `modelina` f8e205b (v5.10.1+139, D10). `oracle/cli` runs npm 5.10.1 unpatched: goldens touched by Modelina quirks (D19) need an `oracle/cli` patch when C.006 consumes them |
+| `@asyncapi/modelina` (via modelina-cli) | 5.10.1 | not fetched: `modelina` f8e205b (v5.10.1+139, D10). `oracle/cli` runs npm 5.10.1 unpatched. C.006 does not consume those file contents (OQ25): no `oracle/cli` patch |
