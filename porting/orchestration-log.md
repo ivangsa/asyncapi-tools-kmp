@@ -67,3 +67,4 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - C.007/C.008 done: format, pretty (own YamlEmitter, comments dropped), new file (examples embedded); Q310; CliGolden test helper for oracle/cli cases.
 - J.006 done: Terms + PropertyAccess, Q226–Q239; jsDoubleToString expect/actual (JVM copy of Modelina jscompat). Parallel Gradle runs caused transient :asyncapi-parser:jvmTest EOF failures. From 2026-12-08: mechanical tasks via Grok (owner, until 12-14).
 - G.001 done: JSONPath (public, parser); IdentitySet linear scan → `..` O(n²) on huge docs (watch in generator).
+- H.001 done: handlebars-kmp, pins handlebars.js v4.7.10 + mustache spec v1.4.3; 305 extracted cases, 190 need JS helpers, mustache 168; suites opt-in until H.005.
