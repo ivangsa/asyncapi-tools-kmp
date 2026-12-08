@@ -2,6 +2,7 @@ package com.asyncapi.kmp.cli.commands
 
 import com.asyncapi.kmp.cli.BuildInfo
 import com.asyncapi.kmp.cli.CliIo
+import com.asyncapi.kmp.cli.CliServices
 import com.github.ajalt.clikt.core.BaseCliktCommand
 import com.github.ajalt.clikt.core.context
 import com.github.ajalt.clikt.core.subcommands
@@ -44,23 +45,23 @@ private const val STUDIO_ALTERNATIVE =
  * The upstream command tree (v6.3.1, `src/apps/cli/commands/`). Commands not ported yet are
  * [NotImplemented] stubs naming their task; permanently excluded ones are [OutOfScope] (D25, D40).
  */
-internal fun commandTree(io: CliIo): AsyncApi = AsyncApi(io).subcommands(
+internal fun commandTree(io: CliIo, services: CliServices): AsyncApi = AsyncApi(io).subcommands(
     NotImplemented("bundle", "Bundle one or multiple AsyncAPI Documents and their references together.", "C.013", io),
     Topic("config", "CLI config settings", io).subcommands(
-        NotImplemented("config analytics", "Enable or disable analytics for metrics collection", "C.004", io),
+        ConfigAnalytics(io),
         Topic("auth", "Manage authentication configs for resolving protected \$ref files", io, "config auth").subcommands(
-            NotImplemented("config auth add", "Add an authentication config for resolving \$ref files requiring HTTP Authorization.", "C.004", io),
+            AuthAdd(io, services),
         ),
         Topic("context", "Manage short aliases for full paths to AsyncAPI documents", io, "config context").subcommands(
-            NotImplemented("config context add", "Add a context to the store", "C.004", io),
-            NotImplemented("config context current", "Shows the current context that is being used", "C.004", io),
-            NotImplemented("config context edit", "Edit a context in the store", "C.004", io),
-            NotImplemented("config context init", "Initialize context", "C.004", io),
-            NotImplemented("config context list", "List all the stored contexts in the store", "C.004", io),
-            NotImplemented("config context remove", "Delete a context from the store", "C.004", io),
-            NotImplemented("config context use", "Set a context as current", "C.004", io),
+            ContextAdd(io, services),
+            ContextCurrent(io, services),
+            ContextEdit(io, services),
+            ContextInit(io, services),
+            ContextList(io, services),
+            ContextRemove(io, services),
+            ContextUse(io, services),
         ),
-        NotImplemented("config versions", "Show versions of AsyncAPI tools used", "C.004", io),
+        ConfigVersions(io),
     ),
     OutOfScope(
         "convert", "Convert asyncapi documents older to newer versions or OpenAPI documents to AsyncAPI",

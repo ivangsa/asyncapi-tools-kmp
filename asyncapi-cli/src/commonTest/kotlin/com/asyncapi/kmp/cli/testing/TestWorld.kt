@@ -66,6 +66,12 @@ internal class TestWorld {
     val proxyRouting = RecordingProxyRouting()
     val services = CliServices(env, fs, http, proxyRouting)
 
+    /** Fresh services (stores cache their paths per run, like a new process) over the same home/cwd/fakes. */
+    fun newServices() = CliServices(env, fs, http, proxyRouting)
+
+    /** Runs `asyncapi <args>` in-process with [newServices]. */
+    suspend fun run(vararg args: String): CliResult = cli(*args, services = newServices())
+
     fun path(relative: String): String = fs.resolve(root, relative)
 
     /** Writes [text] at [relative] under cwd (or an absolute path), creating parents. Returns the absolute path. */
