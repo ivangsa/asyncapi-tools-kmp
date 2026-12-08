@@ -217,7 +217,7 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 |---|---|---|---|---|
 | H.001 | module skeleton; pin handlebars.js 4.x + mustache spec; spec-suite runner | handlebars.js `spec/`, mustache `specs/*.yml` | - | done |
 | H.002 | tokenizer + parser (AST, whitespace control) | `lib/handlebars/compiler/{parser,whitespace-control,helpers}` | H.001 | done |
-| H.003 | runtime: mustaches, blocks, inverse/else, `@data`, partials, subexpressions, escaping | `lib/handlebars/{runtime,compiler/compiler}` | H.002 | todo |
+| H.003 | runtime: mustaches, blocks, inverse/else, `@data`, partials, subexpressions, escaping | `lib/handlebars/{runtime,compiler/compiler}` | H.002 | done |
 | H.004 | built-in helpers `if`, `unless`, `each`, `with`, `lookup`, `log` | `lib/handlebars/helpers/` | H.003 | todo |
 | H.005 | suites green on JVM + JS | | H.004 | todo |
 

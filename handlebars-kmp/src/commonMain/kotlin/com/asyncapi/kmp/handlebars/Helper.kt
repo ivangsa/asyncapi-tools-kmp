@@ -1,0 +1,51 @@
+package com.asyncapi.kmp.handlebars
+
+import kotlin.jvm.JvmOverloads
+
+/**
+ * A helper or a callable context value. [context] is the JS `this` (the current template context).
+ * Parameters, hash, and block programs live on [options].
+ *
+ * Upstream: helper functions invoked by `lib/handlebars/compiler/javascript-compiler.js`.
+ */
+public fun interface Helper {
+    public fun apply(context: Any?, options: HelperOptions): Any?
+}
+
+/**
+ * Arguments after the helper's `this`. Not a data class: values may be cyclic.
+ *
+ * [fn] and [inverse] are null for a plain mustache. When either block is present, both are
+ * non-null (the missing side renders nothing). [types] and [hashTypes] are set only for
+ * `stringParams`.
+ */
+public class HelperOptions(
+    public val name: String,
+    public val params: List<Any?>,
+    public val hash: Map<String, Any?>,
+    public val data: DataFrame?,
+    public val fn: TemplateBlock?,
+    public val inverse: TemplateBlock?,
+    public val types: List<String>? = null,
+    public val hashTypes: Map<String, String>? = null,
+)
+
+/** Passed to [TemplateBlock.apply] when a helper renders its body. */
+public class BlockOptions @JvmOverloads constructor(
+    public val data: DataFrame? = null,
+    public val blockParams: List<Any?>? = null,
+)
+
+/** A block body or inverse. [options] overrides the data frame and block params captured at the call. */
+public fun interface TemplateBlock {
+    public fun apply(context: Any?, options: BlockOptions?): String
+}
+
+/**
+ * A partial registered as a function. Return null to signal "no output" (a render error).
+ *
+ * Upstream: `lib/handlebars/runtime.js` `invokePartial` function partials.
+ */
+public fun interface Partial {
+    public fun render(context: Any?): String?
+}
