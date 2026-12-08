@@ -3,10 +3,13 @@ package com.asyncapi.kmp.parser
 import com.asyncapi.kmp.parser.bundle.BundleOptions
 import com.asyncapi.kmp.parser.bundle.Bundler
 import com.asyncapi.kmp.parser.bundle.resolveBundlePath
+import com.asyncapi.kmp.parser.validation.DocumentValidation
+import com.asyncapi.kmp.parser.validation.completing
 import io.zenwave360.jsonrefparser.RefParser
 import io.zenwave360.jsonrefparser.io.DocumentLoader
 import io.zenwave360.jsonrefparser.model.AuthenticationValue
 import io.zenwave360.jsonrefparser.model.ParsedDocument
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 
@@ -31,6 +34,8 @@ class AsyncApiParser private constructor(
     private var authentication: List<AuthenticationValue> = emptyList()
     private var customLoaders: List<DocumentLoader>? = null
     private var defaultLoaderOverrides: List<DocumentLoader>? = null
+    /** Loaders passed to [withLoaders]. Null when the delegate still owns the default chain. */
+    private var configuredLoaders: List<DocumentLoader>? = null
 
     fun withAuthentication(vararg auth: AuthenticationValue): AsyncApiParser = configured {
         authentication = auth.toList()
@@ -40,22 +45,26 @@ class AsyncApiParser private constructor(
     fun withLoaders(vararg loaders: DocumentLoader): AsyncApiParser = configured {
         customLoaders = loaders.toList()
         defaultLoaderOverrides = null
+        configuredLoaders = loaders.toList()
         delegate = delegate.withLoaders(*loaders)
     }
 
     fun withLoaders(loaders: List<DocumentLoader>): AsyncApiParser = configured {
         customLoaders = loaders
         defaultLoaderOverrides = null
+        configuredLoaders = loaders.toList()
         delegate = delegate.withLoaders(loaders)
     }
 
     fun withDefaultLoaders(vararg loaders: DocumentLoader): AsyncApiParser = configured {
         defaultLoaderOverrides = loaders.toList()
+        configuredLoaders = null
         delegate = delegate.withDefaultLoaders(*loaders)
     }
 
     fun withDefaultLoaders(loaders: List<DocumentLoader>): AsyncApiParser = configured {
         defaultLoaderOverrides = loaders
+        configuredLoaders = null
         delegate = delegate.withDefaultLoaders(loaders)
     }
 
@@ -121,6 +130,33 @@ class AsyncApiParser private constructor(
     }
 
     /**
+     * Structural validation (D28). Opt-in: load errors, missing or unsupported `asyncapi`
+     * (`asyncapi-is-asyncapi`), unresolved `$ref` (`invalid-ref`), and JSON Schema against the vendored
+     * `@asyncapi/specs` schema of the document version (`asyncapi-document-resolved` /
+     * `asyncapi-document-unresolved`). Results are added to [AsyncApiDocument.parserDiagnostics].
+     * The effective graph is not modified. Document problems are diagnostics; this does not throw for them.
+     *
+     * Call on its own, or after [parse]. Idempotent for the validation codes above.
+     *
+     * Upstream: parser-js `packages/parser/src/validate.ts`, `src/ruleset/`.
+     */
+    suspend fun validate(): AsyncApiParser {
+        if (!parsed) {
+            try {
+                completing { parse() }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failed: Throwable) {
+                failLoad(failed)
+                return this
+            }
+        }
+        diagnostics.removeAll { it.code in DocumentValidation.CODES }
+        diagnostics += DocumentValidation.collect(uri, options.refParserOptions, delegate, configuredLoaders)
+        return this
+    }
+
+    /**
      * Writes the parser-js ids into the effective graph (D2), as parser-js does at the end of parsing:
      * `x-parser-message-name` on messages, `x-parser-schema-id` on schemas (component key, 2.x parameter key,
      * `$id`, or `<anonymous-schema-N>`) and, for 3.x, `x-parser-unique-object-id` on channels, operations and messages.
@@ -177,6 +213,27 @@ class AsyncApiParser private constructor(
             effectiveRoot = root,
             effectiveSchema = root.asStringMap() ?: emptyMap(),
             parserDiagnostics = diagnostics.toList(),
+        )
+    }
+
+    private fun failLoad(error: Throwable) {
+        val emptyRoot = emptyMap<String, Any?>()
+        val empty = ParsedDocument(root = emptyRoot, schema = emptyMap(), locations = emptyMap())
+        sourceDocument = empty
+        effectiveDocument = empty
+        effectiveRoot = emptyRoot
+        version = AsyncApiVersion.UNKNOWN
+        parsed = true
+        diagnostics.clear()
+        val message = generateSequence(error) { it.cause }
+            .mapNotNull { it.message?.takeIf { text -> text.isNotBlank() } }
+            .firstOrNull()
+            ?: "failed to load document"
+        diagnostics += AsyncApiDiagnostic(
+            code = "parser",
+            severity = AsyncApiDiagnosticSeverity.ERROR,
+            message = message.take(500),
+            pointer = "",
         )
     }
 

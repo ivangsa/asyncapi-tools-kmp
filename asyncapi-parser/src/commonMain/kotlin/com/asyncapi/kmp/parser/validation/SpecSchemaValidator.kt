@@ -2,8 +2,6 @@
 
 package com.asyncapi.kmp.parser.validation
 
-import com.asyncapi.kmp.parser.testing.TestPaths
-import com.asyncapi.kmp.parser.testing.readTextFile
 import io.github.optimumcode.json.schema.ErrorCollector
 import io.github.optimumcode.json.schema.ExperimentalApi
 import io.github.optimumcode.json.schema.JsonSchema
@@ -21,10 +19,9 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
 
 /**
- * C.009 spike (OQ19, D28): `@asyncapi/specs` 6.11.1 schemas on `io.github.optimumcode:json-schema-validator`,
- * errors mapped to parser-js `asyncapi-document-resolved`/`-unresolved` pointers.
+ * `@asyncapi/specs` 6.11.1 schemas on `io.github.optimumcode:json-schema-validator`, errors mapped to
+ * parser-js `asyncapi-document-resolved` / `asyncapi-document-unresolved` pointers.
  * Upstream: parser-js `src/ruleset/functions/documentStructure.ts`, spectral-functions `schema`, better-ajv-errors.
- * Test-only; C.010 moves the useful parts to commonMain.
  */
 internal object SpecSchemaValidator {
     /** Versions with a schema in @asyncapi/specs 6.11.1 (= parser-js 3.6.0 `specVersions`). */
@@ -34,13 +31,12 @@ internal object SpecSchemaValidator {
 
     /** parser-js `getSchema`: `major.minor.0` of a `major.minor.patch` version, if bundled. */
     fun schemaVersion(asyncapi: Any?): String? {
-        val m = (asyncapi as? String)?.let { Regex("""(\d+)\.(\d+)\.(0|[1-9][0-9]*)""").matchEntire(it) } ?: return null
-        return "${m.groupValues[1]}.${m.groupValues[2]}.0".takeIf { it in VERSIONS }
+        val match = (asyncapi as? String)?.let { VERSION.matchEntire(it) } ?: return null
+        return "${match.groupValues[1]}.${match.groupValues[2]}.0".takeIf { it in VERSIONS }
     }
 
     fun schema(version: String, resolved: Boolean): JsonSchema = cache.getOrPut("$version-$resolved") {
-        val text = readTextFile("${TestPaths.UPSTREAM_TEST}/spec-json-schemas/schemas/$version.json")
-        val root = Json.parseToJsonElement(text).jsonObject
+        val root = Json.parseToJsonElement(VendoredSpecSchemas.json(version)).jsonObject
         val prepared = if (resolved && version.startsWith("3.")) prepareV3Resolved(root, version) else root
         JsonSchemaLoader.create().fromJsonElement(prepared)
     }
@@ -87,9 +83,9 @@ internal object SpecSchemaValidator {
             fun walk(unit: OutputUnit) {
                 if (unit.valid) return
                 unit.errors.forEach(::walk)
-                val kw = unit.keywordLocation.toString()
-                if (unit.error != null || kw.substringAfterLast('/') in SYNTHESIZED) {
-                    out += RawError(unit.instanceLocation.toString(), kw, unit.error)
+                val keyword = unit.keywordLocation.toString()
+                if (unit.error != null || keyword.substringAfterLast('/') in SYNTHESIZED) {
+                    out += RawError(unit.instanceLocation.toString(), keyword, unit.error)
                 }
             }
             walk(root)
@@ -102,9 +98,9 @@ internal object SpecSchemaValidator {
         nodesOf.forEachIndexed { i, nodes -> nodes.forEach { lastLeaf["${it.keywordLocation}|${it.instance}"] = i to it } }
         leaves.forEachIndexed { i, leaf ->
             out += leaf
-            nodesOf[i].asReversed().forEach { n ->
-                val key = "${n.keywordLocation}|${n.instance}"
-                if (lastLeaf[key]?.first == i && out.none { it.keywordLocation == n.keywordLocation && it.instance == n.instance }) out += n
+            nodesOf[i].asReversed().forEach { node ->
+                val key = "${node.keywordLocation}|${node.instance}"
+                if (lastLeaf[key]?.first == i && out.none { it.keywordLocation == node.keywordLocation && it.instance == node.instance }) out += node
             }
         }
         return out
@@ -128,7 +124,7 @@ internal object SpecSchemaValidator {
                 "anyOf", "oneOf" -> { nodes += RawError(at(depth), prefix(i + 1), null); i += 2 }
                 "then", "else" -> { nodes += RawError(at(depth), prefix(i + 1), null); i++ }
                 "propertyNames" -> return nodes
-                else -> i++ // \$ref, if, not
+                else -> i++ // $ref, if, not
             }
         }
         return nodes
@@ -137,20 +133,21 @@ internal object SpecSchemaValidator {
     fun isValid(schema: JsonSchema, document: Any?): Boolean = schema.validate(wrap(document), OutputCollector.flag()).valid
 
     private val SYNTHESIZED = setOf("then", "else", "oneOf", "anyOf")
+    private val VERSION = Regex("""(\d+)\.(\d+)\.(0|[1-9][0-9]*)""")
 
     /** Ajv-shaped error: instancePath as Ajv reports it, Ajv keyword. */
     private class AjvError(val instancePath: String, val keyword: String, val refError: Boolean)
 
-    private fun toAjv(e: RawError): AjvError {
-        val segments = e.keywordLocation.split('/')
+    private fun toAjv(error: RawError): AjvError {
+        val segments = error.keywordLocation.split('/')
         // errors inside `propertyNames` are reported by Ajv on the object, not on the property
         val inPropertyNames = segments.dropLast(1).contains("propertyNames")
-        val instance = if (inPropertyNames) e.instance.substringBeforeLast('/', "") else e.instance
-        val keyword = when (e.keyword) {
+        val instance = if (inPropertyNames) error.instance.substringBeforeLast('/', "") else error.instance
+        val keyword = when (error.keyword) {
             "then", "else" -> "if"
-            else -> e.keyword
+            else -> error.keyword
         }
-        val refError = e.keyword == "additionalProperties" && e.instance.substringAfterLast('/') == "\$ref"
+        val refError = error.keyword == "additionalProperties" && error.instance.substringAfterLast('/') == "\$ref"
         return AjvError(instance, keyword, refError)
     }
 
@@ -159,28 +156,27 @@ internal object SpecSchemaValidator {
      * `prepareResults`, then better-ajv-errors `makeTree` + `filterRedundantErrors`, then `filterRefErrors(resolved)`.
      */
     fun resolvedPointers(errors: List<RawError>): Set<String> {
-        val ajv = errors.filterNot { e -> e.keyword == "required" && missingOnlyRef(e.message) }.map(::toAjv).toMutableList()
+        val ajv = errors.filterNot { error -> error.keyword == "required" && missingOnlyRef(error.message) }.map(::toAjv).toMutableList()
         // prepareResults: drop consecutive duplicates of a path and oneOf errors preceded by an error below them
         var i = 0
         while (i < ajv.size) {
-            val e = ajv[i]
-            if (i + 1 < ajv.size && ajv[i + 1].instancePath == e.instancePath) {
+            val error = ajv[i]
+            if (i + 1 < ajv.size && ajv[i + 1].instancePath == error.instancePath) {
                 ajv.removeAt(i + 1)
-            } else if (i > 0 && e.keyword == "oneOf" && ajv[i - 1].instancePath.startsWith(e.instancePath)) {
+            } else if (i > 0 && error.keyword == "oneOf" && ajv[i - 1].instancePath.startsWith(error.instancePath)) {
                 ajv.removeAt(i)
                 i--
             } else {
                 i++
             }
         }
-        // better-ajv-errors
         val tree = TreeNode()
-        for (e in ajv) {
-            val parts = if (e.instancePath.isEmpty()) listOf("") else POINTER_PARTS.findAll(e.instancePath).map { it.value }.toList()
+        for (error in ajv) {
+            val parts = if (error.instancePath.isEmpty()) listOf("") else POINTER_PARTS.findAll(error.instancePath).map { it.value }.toList()
             if (parts.isEmpty()) continue
             var node = tree
-            for (p in parts) node = node.children.getOrPut(p) { TreeNode() }
-            node.errors += e
+            for (part in parts) node = node.children.getOrPut(part) { TreeNode() }
+            node.errors += error
         }
         filterRedundant(tree, null, null)
         val out = LinkedHashSet<String>()
@@ -205,7 +201,7 @@ internal object SpecSchemaValidator {
         if (node.errors.isNotEmpty() && node.errors.all { it.keyword == "enum" } && parent != null) {
             if (parent.children.keys.any { it != key }) parent.children.remove(key)
         }
-        node.children.toList().forEach { (k, child) -> filterRedundant(child, node, k) }
+        node.children.toList().forEach { (childKey, child) -> filterRedundant(child, node, childKey) }
     }
 
     /** parser-js pointers of the unresolved rule: objects holding a `$ref` where none is allowed. */
@@ -218,8 +214,6 @@ internal object SpecSchemaValidator {
         return list.split(',').map { it.trim() }.all { it == "\$ref" }
     }
 
-    // ---- map contract → library elements (lazy, cycle-breaking) --------------------------------------------
-
     fun wrap(value: Any?): AbstractElement = wrap(value, null, "")
 
     private fun wrap(value: Any?, parent: Node?, key: String): AbstractElement = when (value) {
@@ -231,10 +225,10 @@ internal object SpecSchemaValidator {
 
     /** A value already on the ancestor chain becomes `{"$ref": "#<ancestor pointer>"}` (Spectral keeps circular `$ref`s). */
     private fun cycleRef(value: Any, parent: Node?, key: String): AbstractElement? {
-        var n = parent
-        while (n != null) {
-            if (n.value === value) return MapNode(mapOf("\$ref" to "#${n.pointer()}"), parent, key)
-            n = n.parent
+        var node = parent
+        while (node != null) {
+            if (node.value === value) return MapNode(mapOf("\$ref" to "#${node.pointer()}"), parent, key)
+            node = node.parent
         }
         return null
     }
@@ -251,7 +245,7 @@ internal object SpecSchemaValidator {
         override fun contains(key: String): Boolean = map.containsKey(key)
         override val size: Int get() = map.size
         override fun iterator(): Iterator<Pair<String, AbstractElement>> =
-            map.keys.asSequence().map { k -> (k as String) to get(k)!! }.iterator()
+            map.keys.asSequence().map { key -> (key as String) to get(key)!! }.iterator()
         override fun toString(): String = "{...}"
     }
 
