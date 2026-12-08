@@ -9,7 +9,7 @@ import com.asyncapi.kmp.handlebars.RuntimeOptions
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/** Upstream: `spec/data.js`. The `@root` case that nests `if` waits for H.004. */
+/** Upstream: `spec/data.js`. */
 class DataRuntimeTest {
     @Test
     fun `passing in data to a compiled function that expects data - works with helpers`() {
@@ -28,6 +28,23 @@ class DataRuntimeTest {
                 helpers = mapOf("hello" to hello),
                 options = CompileOptions(data = true),
                 runtime = RuntimeOptions(data = data),
+            ),
+        )
+    }
+
+    @Test
+    fun `deep @foo triggers automatic top-level data`() {
+        val let = Helper { context, options ->
+            val frame = Handlebars.createFrame(options.data)
+            for ((key, value) in options.hash) frame[key] = value
+            options.fn!!.apply(context, BlockOptions(data = frame))
+        }
+        assertEquals(
+            "Hello world",
+            render(
+                "{{#let world=\"world\"}}{{#if foo}}{{#if foo}}Hello {{@world}}{{/if}}{{/if}}{{/let}}",
+                mapOf("foo" to true),
+                helpers = mapOf("let" to let),
             ),
         )
     }

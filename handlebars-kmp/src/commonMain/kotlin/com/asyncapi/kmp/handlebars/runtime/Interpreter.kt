@@ -49,6 +49,12 @@ internal class Interpreter(
     private val partials: MutableMap<String, Any?>,
     private val knownHelpers: Set<String>,
 ) {
+    private val partialFrames: ArrayDeque<MutableMap<String, Any?>> = ArrayDeque()
+
+    init {
+        partialFrames.addLast(partials)
+    }
+
     fun render(template: Template, context: Any?, data: DataFrame?): String =
         renderTemplate(template, context, data, null, partial = false)
 
@@ -76,7 +82,8 @@ internal class Interpreter(
             depths,
             listOf(ExecFrame(template.program.blockParams, null)),
         )
-        return exec(template.program, scope)
+        val extras = collectInline(template.program, scope)
+        return withPartials(extras) { exec(template.program, scope) }
     }
 
     private fun exec(program: Program, scope: Scope): String {
@@ -103,8 +110,7 @@ internal class Interpreter(
             is PartialBlockStatement -> buf.append(
                 renderPartial(scope, stmt.name, stmt.params, stmt.hash, stmt.program, "", stmt.loc),
             )
-            is Decorator -> throw HandlebarsException("Missing decorator: \"${decoratorName(stmt.path)}\"")
-            is DecoratorBlock -> throw HandlebarsException("Missing decorator: \"${decoratorName(stmt.path)}\"")
+            is Decorator, is DecoratorBlock -> Unit
             else -> throw HandlebarsException("Unexpected statement", stmt)
         }
     }
@@ -380,12 +386,12 @@ internal class Interpreter(
                 isNullish(value) || (value is String && value.isEmpty()) -> name = stringify(value).ifEmpty { "undefined" }
                 else -> {
                     name = stringify(value)
-                    partial = partials[name]
+                    partial = findPartial(name)
                 }
             }
         } else {
             name = staticPartialName(nameNode)
-            partial = partials[name]
+            partial = findPartial(name)
             if (partial == null && name == "@partial-block") partial = readPartialBlock(scope)
         }
         var data = scope.data
@@ -400,7 +406,8 @@ internal class Interpreter(
         if (partial == null) {
             throw HandlebarsException("The partial ${name ?: "undefined"} could not be found")
         }
-        val rendered = invokePartial(partial, name, context, data, scope.depths)
+        val extras = closure?.block?.inlinePartials ?: emptyMap()
+        val rendered = withPartials(extras) { invokePartial(partial, name, context, data, scope.depths) }
         val pad = if (compile.preventIndent) "" else indent
         if (compile.preventIndent && indent.isNotEmpty()) {
             return indent + applyIndent(rendered, pad)
@@ -412,7 +419,7 @@ internal class Interpreter(
         val resolved = when (partial) {
             is String -> {
                 val compiled = env.compile(partial, compile)
-                if (name != null) partials[name] = compiled
+                if (name != null) replacePartial(name, compiled)
                 compiled
             }
             else -> partial
@@ -434,6 +441,7 @@ internal class Interpreter(
                 }
                 resolved.block.apply(context, BlockOptions(frame, null))
             }
+            is BlockClosure -> invokeClosure(resolved, context, BlockOptions(data, null))
             else -> throw HandlebarsException(
                 "The partial ${name ?: "undefined"} could not be compiled: partials must be strings or functions returning strings",
             )
@@ -446,11 +454,72 @@ internal class Interpreter(
         return text ?: ""
     }
 
-    private fun makeBlock(program: Program, scope: Scope): TemplateBlock = TemplateBlock { ctx, opts ->
-        val data = opts?.data ?: scope.data
-        val frames = listOf(ExecFrame(program.blockParams, opts?.blockParams)) + scope.frames
-        val depths = adjustDepths(scope.depths, ctx)
-        exec(program, Scope(ctx, data, depths, frames))
+    private fun makeBlock(program: Program, scope: Scope): BlockClosure {
+        val extras = collectInline(program, scope)
+        return BlockClosure(program, scope, extras)
+    }
+
+    private fun invokeClosure(block: BlockClosure, context: Any?, options: BlockOptions?): String =
+        withPartials(block.inlinePartials) {
+            val data = options?.data ?: block.scope.data
+            val frames = listOf(ExecFrame(block.program.blockParams, options?.blockParams)) + block.scope.frames
+            val depths = adjustDepths(block.scope.depths, context)
+            exec(block.program, Scope(context, data, depths, frames))
+        }
+
+    /**
+     * `*inline` decorators on this program only (not nested helper bodies).
+     * Unknown decorator names throw here, when the program is wrapped, so an untaken branch still fails.
+     *
+     * Upstream: `lib/handlebars/decorators/inline.js`, `runtime.js` `executeDecorators`.
+     */
+    private fun collectInline(program: Program, scope: Scope): Map<String, BlockClosure> {
+        val map = LinkedHashMap<String, BlockClosure>()
+        for (stmt in program.body) {
+            val (path, params, child) = when (stmt) {
+                is Decorator -> Triple(stmt.path, stmt.params, null)
+                is DecoratorBlock -> Triple(stmt.path, stmt.params, stmt.program)
+                else -> continue
+            }
+            val name = decoratorName(path)
+            if (name != "inline") throw HandlebarsException("Missing decorator: \"$name\"", stmt)
+            val arg = if (params.isEmpty()) Undefined else eval(scope, params[0])
+            val partialName = if (arg is String) arg else jsPropertyName(arg)
+            val body = child ?: emptyProgram()
+            map[partialName] = BlockClosure(body, scope, collectInline(body, scope))
+        }
+        return map
+    }
+
+    private fun findPartial(name: String): Any? {
+        for (i in partialFrames.lastIndex downTo 0) {
+            val frame = partialFrames[i]
+            if (frame.containsKey(name)) return frame[name]
+        }
+        return null
+    }
+
+    private fun replacePartial(name: String, value: Any?) {
+        for (i in partialFrames.lastIndex downTo 0) {
+            val frame = partialFrames[i]
+            if (frame.containsKey(name)) {
+                frame[name] = value
+                return
+            }
+        }
+        partialFrames.last()[name] = value
+    }
+
+    private inline fun <T> withPartials(extra: Map<String, BlockClosure>, body: () -> T): T {
+        if (extra.isEmpty()) return body()
+        val frame = LinkedHashMap<String, Any?>(extra.size)
+        for ((key, value) in extra) frame[key] = value
+        partialFrames.addLast(frame)
+        try {
+            return body()
+        } finally {
+            partialFrames.removeLast()
+        }
     }
 
     private fun helperOptions(
@@ -525,6 +594,19 @@ internal class Interpreter(
         frame["root"] = context
         return frame
     }
+
+    private inner class BlockClosure(
+        val program: Program,
+        val scope: Scope,
+        val inlinePartials: Map<String, BlockClosure>,
+    ) : TemplateBlock, ProgramBlock {
+        override val declaredBlockParams: Int
+            get() = program.blockParams?.size ?: 0
+
+        override fun apply(context: Any?, options: BlockOptions?): String = invokeClosure(this, context, options)
+    }
+
+    private class PartialBlockClosure(val block: BlockClosure, val previous: Any?)
 }
 
 private enum class SexprKind { HELPER, AMBIGUOUS, SIMPLE }
@@ -542,7 +624,12 @@ private class ParamPack(val values: List<Any?>, val types: List<String>?)
 
 private class HashPack(val values: Map<String, Any?>, val types: Map<String, String>?)
 
-private class PartialBlockClosure(val block: TemplateBlock, val previous: Any?)
+/** Block program produced by the interpreter. [declaredBlockParams] is the `as |…|` count. */
+internal interface ProgramBlock : TemplateBlock {
+    public val declaredBlockParams: Int
+}
+
+private fun emptyProgram(): Program = Program(mutableListOf())
 
 private object NotFound
 
@@ -566,7 +653,11 @@ private fun callThis(context: Any?): Any? = if (context == null || context === U
 
 private fun adjustDepths(depths: List<Any?>?, context: Any?): List<Any?>? {
     if (depths == null) return null
-    return if (sameContext(context, depths.firstOrNull())) depths else listOf(context) + depths
+    val top = depths.firstOrNull()
+    if (sameContext(context, top)) return depths
+    // wrapProgram: `nullContext` against a null depth0 is the same frame.
+    if (context === NullContext && top == null) return depths
+    return listOf(context) + depths
 }
 
 private fun appendText(value: Any?): String = if (isNullish(value)) "" else stringify(value)

@@ -6,7 +6,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 /**
- * Upstream: `spec/basic.js`. Cases that need `if`/`unless`/`each`/`with` are left for H.004.
+ * Upstream: `spec/basic.js`.
  */
 class BasicRuntimeTest {
     @Test
@@ -39,6 +39,7 @@ class BasicRuntimeTest {
     @Test
     fun `compiling with an undefined context`() {
         assertEquals("Goodbye\n\n!", render("Goodbye\n{{cruel}}\n{{world.bar}}!", null))
+        assertEquals("Goodbye", render("{{#unless foo}}Goodbye{{../test}}{{test2}}{{/unless}}", null))
     }
 
     @Test
@@ -156,11 +157,29 @@ class BasicRuntimeTest {
     }
 
     @Test
+    fun `depthed functions with context argument`() {
+        val ctx = mapOf<String, Any?>(
+            "frank" to "Frank",
+            "awesome" to Helper { _, options -> options.params[0] },
+        )
+        assertEquals("Frank", render("{{#with frank}}{{../awesome .}}{{/with}}", ctx))
+    }
+
+    @Test
     fun `block functions with context argument`() {
         val ctx = mapOf<String, Any?>(
             "awesome" to Helper { _, options -> options.fn!!.apply(options.params[0], null) },
         )
         assertEquals("inner 1", render("{{#awesome 1}}inner {{.}}{{/awesome}}", ctx))
+    }
+
+    @Test
+    fun `depthed block functions with context argument`() {
+        val ctx = mapOf<String, Any?>(
+            "value" to true,
+            "awesome" to Helper { _, options -> options.fn!!.apply(options.params[0], null) },
+        )
+        assertEquals("inner 1", render("{{#with value}}{{#../awesome 1}}inner {{.}}{{/../awesome}}{{/with}}", ctx))
     }
 
     @Test
@@ -177,6 +196,15 @@ class BasicRuntimeTest {
             "foo" to mapOf("awesome" to Helper { context, _ -> context }),
         )
         assertEquals("inner", render("{{#foo.awesome}}inner{{/foo.awesome}}", ctx))
+    }
+
+    @Test
+    fun `depthed block functions without context argument`() {
+        val ctx = mapOf<String, Any?>(
+            "value" to true,
+            "awesome" to Helper { context, _ -> context },
+        )
+        assertEquals("inner", render("{{#with value}}{{#../awesome}}inner{{/../awesome}}{{/with}}", ctx))
     }
 
     @Test

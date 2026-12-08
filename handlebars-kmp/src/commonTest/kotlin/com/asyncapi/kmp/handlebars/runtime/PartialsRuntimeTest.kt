@@ -8,7 +8,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
 
-/** Upstream: `spec/partials.js`. Array `#dudes` / `each` / `with` / inline partials wait for later tasks. */
+/** Upstream: `spec/partials.js`. */
 class PartialsRuntimeTest {
     @Test
     fun `dynamic partials`() {
@@ -293,21 +293,356 @@ class PartialsRuntimeTest {
     }
 
     @Test
-    fun `indented partials`() {
+    fun `should propagate block parameters to default block`() {
         assertEquals(
-            "Dudes:\n  Yehuda\n",
-            render("Dudes:\n  {{> dude}}\n", partials = mapOf("dude" to "Yehuda\n")),
+            "success",
+            render(
+                "{{#with context as |me|}}{{#> dude}}{{me.value}}{{/dude}}{{/with}}",
+                mapOf("context" to mapOf("value" to "success")),
+            ),
+        )
+    }
+
+    @Test
+    fun `should render block from partial with context`() {
+        assertEquals(
+            "success",
+            render(
+                "{{#> dude}}{{value}}{{/dude}}",
+                mapOf("context" to mapOf("value" to "success")),
+                partials = mapOf("dude" to "{{#with context}}{{> @partial-block }}{{/with}}"),
+            ),
+        )
+        assertEquals(
+            "success",
+            render(
+                "{{#> dude}}{{../context/value}}{{/dude}}",
+                mapOf("context" to mapOf("value" to "success")),
+                partials = mapOf("dude" to "{{#with context}}{{> @partial-block }}{{/with}}"),
+            ),
+        )
+    }
+
+    @Test
+    fun `should allow the #each-helper to be used along with partial-blocks`() {
+        assertEquals(
+            "<template><list><item>value = a</item><item>value = b</item><item>value = c</item></list></template>",
+            render(
+                "<template>{{#> list value}}value = {{.}}{{/list}}</template>",
+                mapOf("value" to listOf("a", "b", "c")),
+                partials = mapOf("list" to "<list>{{#each .}}<item>{{> @partial-block}}</item>{{/each}}</list>"),
+            ),
+        )
+    }
+
+    @Test
+    fun `should render block from partial with context (twice)`() {
+        assertEquals(
+            "success success",
+            render(
+                "{{#> dude}}{{value}}{{/dude}}",
+                mapOf("context" to mapOf("value" to "success")),
+                partials = mapOf("dude" to "{{#with context}}{{> @partial-block }} {{> @partial-block }}{{/with}}"),
+            ),
+        )
+    }
+
+    @Test
+    fun `should render block from partial with block params`() {
+        assertEquals(
+            "success",
+            render(
+                "{{#with context as |me|}}{{#> dude}}{{me.value}}{{/dude}}{{/with}}",
+                mapOf("context" to mapOf("value" to "success")),
+                partials = mapOf("dude" to "{{> @partial-block }}"),
+            ),
+        )
+    }
+
+    @Test
+    fun `should render nested partial blocks at different nesting levels (twice)`() {
+        assertEquals(
+            "<template><outer><nested><outer-block>success success</outer-block></nested>success+success</outer></template>",
+            render(
+                "<template>{{#> outer}}{{value}}{{/outer}}</template>",
+                mapOf("value" to "success"),
+                partials = mapOf(
+                    "outer" to "<outer>{{#> nested}}<outer-block>{{> @partial-block}} {{> @partial-block}}</outer-block>{{/nested}}{{> @partial-block}}+{{> @partial-block}}</outer>",
+                    "nested" to "<nested>{{> @partial-block}}</nested>",
+                ),
+            ),
+        )
+    }
+
+    @Test
+    fun `should render nested partial blocks (twice at each level)`() {
+        assertEquals(
+            "<template><outer><nested><outer-block>success success</outer-block><outer-block>success success</outer-block></nested></outer></template>",
+            render(
+                "<template>{{#> outer}}{{value}}{{/outer}}</template>",
+                mapOf("value" to "success"),
+                partials = mapOf(
+                    "outer" to "<outer>{{#> nested}}<outer-block>{{> @partial-block}} {{> @partial-block}}</outer-block>{{/nested}}</outer>",
+                    "nested" to "<nested>{{> @partial-block}}{{> @partial-block}}</nested>",
+                ),
+            ),
+        )
+    }
+
+    @Test
+    fun `should define inline partials for template`() {
+        assertEquals("success", render("{{#*inline \"myPartial\"}}success{{/inline}}{{> myPartial}}"))
+    }
+
+    @Test
+    fun `should support recursively invoked inline partials`() {
+        val node = mapOf(
+            "name" to "root",
+            "children" to listOf(
+                mapOf("name" to "child", "children" to listOf(mapOf("name" to "leaf"))),
+            ),
+        )
+        assertEquals(
+            "root<child<leaf>>",
+            render(
+                "{{#*inline \"node\"}}{{name}}{{#if children}}<{{#each children}}{{> node}}{{/each}}>{{/if}}{{/inline}}{{> node}}",
+                node,
+            ),
+        )
+    }
+
+    @Test
+    fun `should overwrite multiple partials in the same template`() {
+        assertEquals(
+            "success",
+            render("{{#*inline \"myPartial\"}}fail{{/inline}}{{#*inline \"myPartial\"}}success{{/inline}}{{> myPartial}}"),
+        )
+    }
+
+    @Test
+    fun `should define inline partials for block`() {
+        assertEquals(
+            "success",
+            render("{{#with .}}{{#*inline \"myPartial\"}}success{{/inline}}{{> myPartial}}{{/with}}"),
+        )
+        assertMessage("myPartial could not") {
+            render("{{#with .}}{{#*inline \"myPartial\"}}success{{/inline}}{{/with}}{{> myPartial}}")
+        }
+    }
+
+    @Test
+    fun `should override global partials`() {
+        assertEquals(
+            "success",
+            render(
+                "{{#*inline \"myPartial\"}}success{{/inline}}{{> myPartial}}",
+                partialFns = mapOf("myPartial" to Partial { "fail" }),
+            ),
+        )
+    }
+
+    @Test
+    fun `should override template partials`() {
+        assertEquals(
+            "success",
+            render(
+                "{{#*inline \"myPartial\"}}fail{{/inline}}{{#with .}}{{#*inline \"myPartial\"}}success{{/inline}}{{> myPartial}}{{/with}}",
+            ),
+        )
+    }
+
+    @Test
+    fun `should override partials down the entire stack`() {
+        assertEquals(
+            "success",
+            render(
+                "{{#with .}}{{#*inline \"myPartial\"}}success{{/inline}}{{#with .}}{{#with .}}{{> myPartial}}{{/with}}{{/with}}{{/with}}",
+            ),
+        )
+    }
+
+    @Test
+    fun `should define inline partials for partial call`() {
+        assertEquals(
+            "success",
+            render(
+                "{{#*inline \"myPartial\"}}success{{/inline}}{{> dude}}",
+                partials = mapOf("dude" to "{{> myPartial }}"),
+            ),
+        )
+    }
+
+    @Test
+    fun `should define inline partials in partial block call`() {
+        assertEquals(
+            "success",
+            render(
+                "{{#> dude}}{{#*inline \"myPartial\"}}success{{/inline}}{{/dude}}",
+                partials = mapOf("dude" to "{{> myPartial }}"),
+            ),
+        )
+    }
+
+    @Test
+    fun `should render nested inline partials`() {
+        val template = "{{#*inline \"outer\"}}{{#>inner}}<outer-block>{{>@partial-block}}</outer-block>{{/inner}}{{/inline}}" +
+            "{{#*inline \"inner\"}}<inner>{{>@partial-block}}</inner>{{/inline}}" +
+            "{{#>outer}}{{value}}{{/outer}}"
+        assertEquals(
+            "<inner><outer-block>success</outer-block></inner>",
+            render(template, mapOf("value" to "success")),
+        )
+    }
+
+    @Test
+    fun `should render nested inline partials with partial-blocks on different nesting levels`() {
+        val template = "{{#*inline \"outer\"}}{{#>inner}}<outer-block>{{>@partial-block}}</outer-block>{{/inner}}{{>@partial-block}}{{/inline}}" +
+            "{{#*inline \"inner\"}}<inner>{{>@partial-block}}</inner>{{/inline}}" +
+            "{{#>outer}}{{value}}{{/outer}}"
+        assertEquals(
+            "<inner><outer-block>success</outer-block></inner>success",
+            render(template, mapOf("value" to "success")),
+        )
+    }
+
+    @Test
+    fun `should render nested inline partials (twice at each level)`() {
+        val template = "{{#*inline \"outer\"}}{{#>inner}}<outer-block>{{>@partial-block}} {{>@partial-block}}</outer-block>{{/inner}}{{/inline}}" +
+            "{{#*inline \"inner\"}}<inner>{{>@partial-block}}{{>@partial-block}}</inner>{{/inline}}" +
+            "{{#>outer}}{{value}}{{/outer}}"
+        assertEquals(
+            "<inner><outer-block>success success</outer-block><outer-block>success success</outer-block></inner>",
+            render(template, mapOf("value" to "success")),
+        )
+    }
+
+    @Test
+    fun `indented partials`() {
+        val dudes = mapOf(
+            "dudes" to listOf(
+                mapOf("name" to "Yehuda", "url" to "http://yehuda"),
+                mapOf("name" to "Alan", "url" to "http://alan"),
+            ),
+        )
+        assertEquals(
+            "Dudes:\n  Yehuda\n  Alan\n",
+            render("Dudes:\n{{#dudes}}\n  {{>dude}}\n{{/dudes}}", dudes, partials = mapOf("dude" to "{{name}}\n")),
+        )
+    }
+
+    @Test
+    fun `nested indented partials`() {
+        val dudes = mapOf(
+            "dudes" to listOf(
+                mapOf("name" to "Yehuda", "url" to "http://yehuda"),
+                mapOf("name" to "Alan", "url" to "http://alan"),
+            ),
+        )
+        assertEquals(
+            "Dudes:\n  Yehuda\n   http://yehuda!\n  Alan\n   http://alan!\n",
+            render(
+                "Dudes:\n{{#dudes}}\n  {{>dude}}\n{{/dudes}}",
+                dudes,
+                partials = mapOf("dude" to "{{name}}\n {{> url}}", "url" to "{{url}}!\n"),
+            ),
         )
     }
 
     @Test
     fun `prevent nested indented partials`() {
+        val dudes = mapOf(
+            "dudes" to listOf(
+                mapOf("name" to "Yehuda", "url" to "http://yehuda"),
+                mapOf("name" to "Alan", "url" to "http://alan"),
+            ),
+        )
         assertEquals(
-            "Dudes:\n  Yehuda\n",
+            "Dudes:\n  Yehuda\n http://yehuda!\n  Alan\n http://alan!\n",
             render(
-                "Dudes:\n  {{> dude}}\n",
-                partials = mapOf("dude" to "Yehuda\n"),
+                "Dudes:\n{{#dudes}}\n  {{>dude}}\n{{/dudes}}",
+                dudes,
+                partials = mapOf("dude" to "{{name}}\n {{> url}}", "url" to "{{url}}!\n"),
                 options = CompileOptions(preventIndent = true),
+            ),
+        )
+    }
+
+    @Test
+    fun `partials can access parents`() {
+        val ctx = mapOf(
+            "root" to "yes",
+            "dudes" to listOf(
+                mapOf("name" to "Yehuda", "url" to "http://yehuda"),
+                mapOf("name" to "Alan", "url" to "http://alan"),
+            ),
+        )
+        assertEquals(
+            "Dudes: Yehuda (http://yehuda) yes Alan (http://alan) yes ",
+            render(
+                "Dudes: {{#dudes}}{{> dude}}{{/dudes}}",
+                ctx,
+                partials = mapOf("dude" to "{{name}} ({{url}}) {{root}} "),
+                options = CompileOptions(compat = true),
+            ),
+        )
+    }
+
+    @Test
+    fun `partials can access parents with custom context`() {
+        val ctx = mapOf(
+            "root" to "yes",
+            "dudes" to listOf(
+                mapOf("name" to "Yehuda", "url" to "http://yehuda"),
+                mapOf("name" to "Alan", "url" to "http://alan"),
+            ),
+        )
+        assertEquals(
+            "Dudes: Yehuda (http://yehuda) yes Alan (http://alan) yes ",
+            render(
+                "Dudes: {{#dudes}}{{> dude \"test\"}}{{/dudes}}",
+                ctx,
+                partials = mapOf("dude" to "{{name}} ({{url}}) {{root}} "),
+                options = CompileOptions(compat = true),
+            ),
+        )
+    }
+
+    @Test
+    fun `partials can access parents without data`() {
+        val ctx = mapOf(
+            "root" to "yes",
+            "dudes" to listOf(
+                mapOf("name" to "Yehuda", "url" to "http://yehuda"),
+                mapOf("name" to "Alan", "url" to "http://alan"),
+            ),
+        )
+        assertEquals(
+            "Dudes: Yehuda (http://yehuda) yes Alan (http://alan) yes ",
+            render(
+                "Dudes: {{#dudes}}{{> dude}}{{/dudes}}",
+                ctx,
+                partials = mapOf("dude" to "{{name}} ({{url}}) {{root}} "),
+                options = CompileOptions(data = false, compat = true),
+            ),
+        )
+    }
+
+    @Test
+    fun `partials inherit compat`() {
+        val ctx = mapOf(
+            "root" to "yes",
+            "dudes" to listOf(
+                mapOf("name" to "Yehuda", "url" to "http://yehuda"),
+                mapOf("name" to "Alan", "url" to "http://alan"),
+            ),
+        )
+        assertEquals(
+            "Dudes: Yehuda (http://yehuda) yes Alan (http://alan) yes ",
+            render(
+                "Dudes: {{> dude}}",
+                ctx,
+                partials = mapOf("dude" to "{{#dudes}}{{name}} ({{url}}) {{root}} {{/dudes}}"),
+                options = CompileOptions(compat = true),
             ),
         )
     }

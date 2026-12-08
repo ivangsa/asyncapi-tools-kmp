@@ -106,6 +106,30 @@ internal fun escapeExpression(value: Any?): String {
     return out.toString()
 }
 
+/** `utils.isEmpty`: falsy except numeric 0; empty lists; empty maps are not empty. */
+internal fun isEmpty(value: Any?): Boolean {
+    if (isJsFalsy(value) && !isZero(value)) return true
+    if (value is List<*> && value.isEmpty()) return true
+    return false
+}
+
+private fun isZero(value: Any?): Boolean = value is Number && value.toDouble() == 0.0
+
+/** JS property key: `null`/`undefined` spell themselves, numbers use [jsNumberToString]. */
+internal fun jsPropertyName(value: Any?): String = when {
+    value == null -> "null"
+    value === Undefined -> "undefined"
+    value is String -> value
+    value is Number -> jsNumberToString(value.toDouble())
+    value is Boolean -> if (value) "true" else "false"
+    value is Char -> value.toString()
+    value is List<*> -> value.joinToString(",") { stringify(it) }
+    else -> "[object Object]"
+}
+
+/** Own-key read used by `lookup` and [com.asyncapi.kmp.handlebars.HelperOptions.lookupProperty]. */
+internal fun lookupProperty(base: Any?, property: Any?): Any? = lookupOwn(base, jsPropertyName(property))
+
 /** Own property. Missing is [Undefined]; an explicit null stays null. No prototype walk. */
 internal fun lookupOwn(base: Any?, name: String): Any? {
     if (base == null || base === Undefined || base === NullContext) return Undefined
