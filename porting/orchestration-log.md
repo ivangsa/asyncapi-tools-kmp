@@ -84,3 +84,5 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - OQ25 decided by orchestrator (to report): `generate models` file contents vs oracle/goldens (D10); oracle/cli generate goldens only for exit codes/flags. C.006 launched with it.
 - Grok tends to fill quirk ranges with marginal rows (Q320–Q339): prompts now say not to invent rows.
 - Next: H.004, C.016, C.006 (Grok); G.003 (opus).
+- G.003 merged (d34a57f). OQ27: option types string/boolean/number/enum only; undeclared `-p` keys = error → G.004 must declare built-in generator options (role, operationIds, ...); semver subset; `parse` suspend because JSRP has no public sync YAML reader (JSRP ask for user).
+- G.006 launched (sonnet, wt/g006).
