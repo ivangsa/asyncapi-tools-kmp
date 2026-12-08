@@ -1,0 +1,189 @@
+package com.asyncapi.kmp.generator
+
+import com.asyncapi.kmp.modelina.config.ModelinaConfig
+import com.asyncapi.kmp.parser.AsyncApiDiagnostic
+import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
+import kotlin.coroutines.cancellation.CancellationException
+import kotlin.jvm.JvmOverloads
+import kotlin.jvm.JvmStatic
+
+/**
+ * **Manifest** of a **Template set** (D36): `asyncapi-template.yaml`.
+ *
+ * ```yaml
+ * name: my-sdk                       # required
+ * description: Java SDK
+ * asyncapi: ">=3.0.0 <4.0.0"         # accepted document versions (npm-semver subset, OQ27); absent = any 3.x
+ * options:                           # documented, typed options (-p name=value, --config)
+ *   packageName: {type: string, description: Java package, required: true}
+ *   style: {type: enum, values: [imperative, reactive], default: imperative}
+ * models: {language: java}           # optional Modelina config (D29)
+ * templates:
+ *   - {slot: producerByService, template: Producer.java.hbs, target: "{{serviceName}}.java", when: "...", overwrite: true}
+ * ```
+ * Read with [parse] (YAML/JSON text) or [fromMap]; problems are diagnostics, never exceptions. Unknown keys are
+ * warnings. Template files, `partials/` and `helpers/` are checked when the set is loaded/rendered, not here.
+ *
+ * @property name set name
+ * @property description help text
+ * @property asyncapi accepted `asyncapi` version range, `null` = any version the generator supports (3.x)
+ * @property options declared options, in manifest order
+ * @property templates `templates[]`, in manifest order
+ * @property models Modelina config generated with the set, `null` = no models
+ *
+ * Upstream: zenwave-sdk `templating.sets.TemplateSetManifest`, `TemplateSetManifestParser` (`zenwave-templates.yml`);
+ * generator `lib/templates/config/validator.js` (required/unknown params)
+ */
+public class TemplateSetManifest internal constructor(
+    public val name: String,
+    public val description: String,
+    public val asyncapi: String?,
+    public val options: List<TemplateOption>,
+    public val templates: List<TemplateEntry>,
+    public val models: ModelinaConfig?,
+) {
+    private val range: VersionRange? = asyncapi?.let { VersionRange.parse(it) }
+
+    /** Declared option named [name], `null` when not declared. */
+    public fun option(name: String): TemplateOption? = options.firstOrNull { it.name == name }
+
+    /**
+     * `null` when the set accepts [document]: AsyncAPI 3.x ([AsyncApiSemantics.check]) inside the [asyncapi] range;
+     * else the reason ([AsyncApiSemantics.VERSION_UNSUPPORTED] or [VERSION_OUT_OF_RANGE]).
+     */
+    public fun checkDocument(document: Map<String, Any?>): AsyncApiDiagnostic? {
+        AsyncApiSemantics.check(document)?.let { return it }
+        val version = document["asyncapi"] as String
+        val parsed = VersionRange.Version.parse(version)
+        if (range == null || (parsed != null && range.matches(parsed))) return null
+        return AsyncApiDiagnostic(
+            code = VERSION_OUT_OF_RANGE,
+            severity = AsyncApiDiagnosticSeverity.ERROR,
+            message = "AsyncAPI version '$version' is not accepted by template set '$name' (asyncapi: '$asyncapi')",
+            pointer = "/asyncapi",
+        )
+    }
+
+    /**
+     * Option values of a run (D36 precedence): [parameters] (`-p name=value`, last wins) over [config] (`--config`
+     * values, typed or text) over manifest defaults. Text is converted to the option type. Errors: malformed `-p`,
+     * unknown option (with a suggestion), wrong type/enum value, required option without value.
+     */
+    @JvmOverloads
+    public fun resolveOptions(parameters: List<String> = emptyList(), config: Map<String, Any?> = emptyMap()): ResolvedOptions {
+        val diagnostics = mutableListOf<AsyncApiDiagnostic>()
+        val given = LinkedHashMap<String, Any>()
+        for ((key, value) in config) if (value != null) given[key] = value
+        for (parameter in parameters) {
+            val eq = parameter.indexOf('=')
+            if (eq <= 0) {
+                diagnostics += optionError(OPTION_INVALID, "invalid parameter '$parameter': expected name=value")
+                continue
+            }
+            given[parameter.substring(0, eq)] = parameter.substring(eq + 1)
+        }
+        for (key in given.keys) {
+            if (option(key) != null) continue
+            val hint = suggestion(key, options.map { it.name })?.let { " (did you mean '$it'?)" }.orEmpty()
+            diagnostics += optionError(OPTION_UNKNOWN, "template set '$name' has no option '$key'$hint")
+        }
+        val values = LinkedHashMap<String, Any?>()
+        for (option in options) {
+            val raw = given[option.name]
+            if (raw == null) {
+                if (option.defaultValue != null) {
+                    values[option.name] = option.defaultValue
+                } else if (option.required) {
+                    diagnostics += optionError(OPTION_REQUIRED, "template set '$name' requires option '${option.name}'")
+                }
+                continue
+            }
+            val coerced = option.coerce(raw)
+            if (coerced.error != null) {
+                diagnostics += optionError(OPTION_INVALID, "option '${option.name}': ${coerced.error}")
+            } else {
+                values[option.name] = coerced.value
+            }
+        }
+        val failed = diagnostics.any { it.severity == AsyncApiDiagnosticSeverity.ERROR }
+        return ResolvedOptions(if (failed) null else values, diagnostics)
+    }
+
+    override fun toString(): String = "TemplateSetManifest(name=$name)"
+
+    public companion object {
+        /** Manifest file name at the root of a set. */
+        public const val FILE_NAME: String = "asyncapi-template.yaml"
+
+        /** Diagnostic code: the manifest is not valid (pointer = manifest location). */
+        public const val MANIFEST_INVALID: String = "TEMPLATE_MANIFEST_INVALID"
+
+        /** Diagnostic code (warning): unknown manifest key, ignored. */
+        public const val MANIFEST_UNKNOWN_KEY: String = "TEMPLATE_MANIFEST_UNKNOWN_KEY"
+
+        /** Diagnostic code: the document's `asyncapi` version is outside the manifest range ([checkDocument]). */
+        public const val VERSION_OUT_OF_RANGE: String = "ASYNCAPI_VERSION_OUT_OF_RANGE"
+
+        /** Diagnostic code: malformed `-p` or a value not of the option's type ([resolveOptions]). */
+        public const val OPTION_INVALID: String = "TEMPLATE_OPTION_INVALID"
+
+        /** Diagnostic code: option not declared by the manifest ([resolveOptions]). */
+        public const val OPTION_UNKNOWN: String = "TEMPLATE_OPTION_UNKNOWN"
+
+        /** Diagnostic code: required option without value ([resolveOptions]). */
+        public const val OPTION_REQUIRED: String = "TEMPLATE_OPTION_REQUIRED"
+
+        /**
+         * Reads a manifest from YAML (or JSON) [text]. [source] names the file in diagnostics
+         * ([AsyncApiDiagnostic.source]). Suspend: the YAML reader is (no I/O is done). Java: [fromMap].
+         */
+        public suspend fun parse(text: String, source: String = FILE_NAME): ManifestResult {
+            val value = try {
+                parseYaml(text, source)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                return ManifestResult(null, listOf(manifestError("", "cannot parse YAML: ${e.message}", source)))
+            }
+            return ManifestDecoder(source).decode(value)
+        }
+
+        /** Reads a manifest from map-contract values (parsed YAML/JSON). [source] names the file in diagnostics. */
+        @JvmStatic
+        @JvmOverloads
+        public fun fromMap(value: Any?, source: String = FILE_NAME): ManifestResult = ManifestDecoder(source).decode(value)
+    }
+}
+
+/** Outcome of reading a manifest: [manifest] is `null` when [diagnostics] has an error. */
+public class ManifestResult internal constructor(
+    public val manifest: TemplateSetManifest?,
+    public val diagnostics: List<AsyncApiDiagnostic>,
+) {
+    /** `true` when no diagnostic is an error. */
+    public val isValid: Boolean get() = manifest != null
+}
+
+internal fun manifestError(pointer: String, message: String, source: String, code: String = TemplateSetManifest.MANIFEST_INVALID) =
+    AsyncApiDiagnostic(code, AsyncApiDiagnosticSeverity.ERROR, message, pointer, source = source)
+
+private fun optionError(code: String, message: String) = AsyncApiDiagnostic(code, AsyncApiDiagnosticSeverity.ERROR, message)
+
+/** Closest of [candidates] to [name] (upstream generator `getParamSuggestion`: Levenshtein), `null` if none is close. */
+private fun suggestion(name: String, candidates: List<String>): String? =
+    candidates.map { levenshtein(name.lowercase(), it.lowercase()) to it }
+        .filter { (d, c) -> d <= maxOf(2, c.length / 3) }
+        .minByOrNull { it.first }?.second
+
+private fun levenshtein(a: String, b: String): Int {
+    var prev = IntArray(b.length + 1) { it }
+    for (i in 1..a.length) {
+        val cur = IntArray(b.length + 1)
+        cur[0] = i
+        for (j in 1..b.length) {
+            cur[j] = minOf(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + if (a[i - 1] == b[j - 1]) 0 else 1)
+        }
+        prev = cur
+    }
+    return prev[b.length]
+}
