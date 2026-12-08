@@ -50,6 +50,10 @@ val generateTestPaths by tasks.registering {
             |internal object TestPaths {
             |    /** oracle/cli goldens (D31). */
             |    const val CLI_GOLDENS: String = "$repoDir/oracle/cli/goldens"
+            |    /** Repository root (golden fixtures are repo-relative, e.g. `oracle/inputs/...`). */
+            |    const val REPO: String = "$repoDir"
+            |    /** oracle/cli cases (D31). */
+            |    const val CLI_CASES: String = "$repoDir/oracle/cli/cases"
             |}
             |""".trimMargin(),
         )

@@ -64,3 +64,7 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - C.004 done: config commands, Q303 ($VAR auth token resolved from env, unset → 54), Q304 (header split at first =). `config versions` repository URL = github.com/asyncapi/asyncapi-tools-kmp (owner to confirm final home).
 - J.005 done: value/object model, Q219–Q225; SlotTable moved to J.007; Engine.current plain var (J.009 must make concurrent-safe on JVM).
 - C.005 done: ModelinaConfig.fromMap + ModelinaRunner + preset registry (23 presets, kebab-case per language, upstream constants as aliases); 30 goldens reproduced from config. No standalone YAML/JSON reader exposed by parser (C.006 uses JSRP).
+- C.007/C.008 done: format, pretty (own YamlEmitter, comments dropped), new file (examples embedded); Q310; CliGolden test helper for oracle/cli cases.
+- J.006 done: Terms + PropertyAccess, Q226–Q239; jsDoubleToString expect/actual (JVM copy of Modelina jscompat). Parallel Gradle runs caused transient :asyncapi-parser:jvmTest EOF failures. From 2026-12-08: mechanical tasks via Grok (owner, until 12-14).
+- G.001 done: JSONPath (public, parser); IdentitySet linear scan → `..` O(n²) on huge docs (watch in generator).
+- H.001 done: handlebars-kmp, pins handlebars.js v4.7.10 + mustache spec v1.4.3; 305 extracted cases, 190 need JS helpers, mustache 168; suites opt-in until H.005.

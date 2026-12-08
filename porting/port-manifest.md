@@ -190,7 +190,7 @@ Same rules: lowest id `todo` with `deps` done; one task per commit `port(<id>): 
 | J.003 | parser infra + AST: nodes, node types, base parser (token cursor, ASI, line-terminator checks), recoverable errors, hints (~1.3k) | `parser/{Node,NodeType,BaseParser,SyntaxError,AsiHint,StrayQuoteHint}` | J.002 | done |
 | J.004 | JS parser: statements/expressions, early errors, strict mode; class/async/generator syntax → SyntaxError (out); untagged template with invalid escape (`cookTemplate` null) → SyntaxError (3.3k) + `JsParserTest`, `ParserExceptionTest` | `parser/JsParser` | J.003 | done |
 | J.005 | value + object model: primitives, `undefined`, property slots (data/accessor, attributes), slot table, prototypes (~3k) + `SimpleObjectTest`, object-model parts of `JsObjectTest` | `js/{JsValue,JsPrimitive,JsUndefined,ObjectLike,JsObject,PropertySlot,DataSlot,AccessorSlot,SlotTable,Prototype,SimpleObject,KeyValue,JsLazy}` (`SlotTable` = frame-slot analysis over the AST: moved to J.007) | J.002 | done |
-| J.006 | conversions + operators (ToPrimitive/ToNumber/ToString, equality, relational, arithmetic, number literal values) and property access (~3k) + `TermsTest`, `TermsKindTest` | `js/{Terms,PropertyAccess}` | J.005 | todo |
+| J.006 | conversions + operators (ToPrimitive/ToNumber/ToString, equality, relational, arithmetic, number literal values) and property access (~3k) + `TermsTest`, `TermsKindTest` | `js/{Terms,PropertyAccess}` | J.005 | done |
 | J.007 | contexts, scopes, bindings (TDZ, var/let/const, call info, completions) (~2.2k) + `BindingsTest`, `ContextLocalVariablesTest`, `SlotFrameTest` | `js/{Context,ContextScope,CoreContext,Bindings,BindingSlot,BindingsStore,BindScope,BindType,LexicalScope,ScopeEntry,CallInfo,Args,ExitResult,ExitType,FlowControlSignal,SlotTable}` | J.006 | todo |
 | J.008 | tree-walking interpreter + functions/closures, iteration protocol (~4.9k) + `JsFunctionTest`, `ProgramFrameTest`, `TryFinallyCompletionTest`, `AbruptCompletionShortCircuitTest` | `js/{Interpreter,JsFunction,JsFunctionNode,JsCallable,JsInvokable,JsBuiltinMethod,JsConstructor,JsFunctionWrapper,IterUtils,JsIterator}` | J.004, J.007 | todo |
 | J.009 | engine + global object + errors: `JsEngine` (eval, `errorName`), step/time budget, globals (`parseInt`, URI functions, `isNaN`, ...), Error hierarchy (~2.1k) + `EngineTest`, `EngineExceptionTest`, `EvalTest`, `JsGlobalsTest`, `SpecPinTest` (in-scope parts) | `js/{Engine,EngineException,EngineInterruptedException,EngineTimeoutException,ContextRoot,JsGlobalThis,JsError,JsErrorConstructor,JsErrorPrototype,JsErrorException}` | J.008 | todo |
@@ -213,7 +213,7 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 
 | id | task | upstream | deps | status |
 |---|---|---|---|---|
-| H.001 | module skeleton; pin handlebars.js 4.x + mustache spec; spec-suite runner | handlebars.js `spec/`, mustache `specs/*.yml` | - | todo |
+| H.001 | module skeleton; pin handlebars.js 4.x + mustache spec; spec-suite runner | handlebars.js `spec/`, mustache `specs/*.yml` | - | done |
 | H.002 | tokenizer + parser (AST, whitespace control) | `lib/handlebars/compiler/{parser,whitespace-control,helpers}` | H.001 | todo |
 | H.003 | runtime: mustaches, blocks, inverse/else, `@data`, partials, subexpressions, escaping | `lib/handlebars/{runtime,compiler/compiler}` | H.002 | todo |
 | H.004 | built-in helpers `if`, `unless`, `each`, `with`, `lookup`, `log` | `lib/handlebars/helpers/` | H.003 | todo |
@@ -229,8 +229,8 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 | C.004 | `config context *`, `config auth add`, `config versions`, `config analytics` no-op (D32) | `src/apps/cli/commands/config/**` | C.003 | done |
 | C.005 | Modelina declarative config + built-in preset registry (asyncapi-modelina, D29) | modelina-cli `generateModels` | - | done |
 | C.006 | `generate models` (aliases, `--config/--preset/--option`, stdout) | `commands/generate/models.ts`, `flags/generate/models.flags.ts` | C.003, C.005 | todo |
-| C.007 | `format`, `pretty` | `commands/{format,pretty}.ts` | C.003 | todo |
-| C.008 | `new file` | `commands/new/file.ts` | C.002 | todo |
+| C.007 | `format`, `pretty` | `commands/{format,pretty}.ts` | C.003 | done |
+| C.008 | `new file` | `commands/new/file.ts` | C.002 | done |
 
 ## Phase C2: validate
 
@@ -244,7 +244,7 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 
 | id | task | upstream | deps | status |
 |---|---|---|---|---|
-| G.001 | JSONPath in asyncapi-parser (D35) | ZenWave `dsl-kotlin` `JSONPath` + `JSONPathTest` | - | todo |
+| G.001 | JSONPath in asyncapi-parser (D35) | ZenWave `dsl-kotlin` `JSONPath` + `JSONPathTest` | - | done |
 | G.002 | module `asyncapi-generator`; semantic helpers (role × action, services by tag, operation messages, reply, filters) | ZenWave `AbstractAsyncapiGenerator` | G.001 | todo |
 | G.003 | manifest model, validation, options resolution (D36) | ZenWave `@DocumentedOption` | G.002 | todo |
 | G.004 | slot walker + rendering (`target`, `when`, `overwrite`, non-`.hbs` copy) + `models` via Modelina | ZenWave `generateTemplateOutput` | G.003, H.005, C.005 | todo |

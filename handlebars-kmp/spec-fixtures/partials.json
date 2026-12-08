@@ -1,0 +1,1348 @@
+{
+ "source": "handlebars.js spec/partials.js",
+ "cases": [
+  {
+   "id": "partials.js > partials > basic partials #1",
+   "test": "partials > basic partials",
+   "template": "Dudes: {{#dudes}}{{> dude}}{{/dudes}}",
+   "input": {
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{name}} ({{url}}) "
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Yehuda (http://yehuda) Alan (http://alan) "
+   }
+  },
+  {
+   "id": "partials.js > partials > basic partials #2",
+   "test": "partials > basic partials",
+   "template": "Dudes: {{#dudes}}{{> dude}}{{/dudes}}",
+   "input": {
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{name}} ({{url}}) "
+   },
+   "decorators": {},
+   "compileOptions": {
+    "data": false
+   },
+   "runtimeOptions": {
+    "data": false
+   },
+   "expect": {
+    "output": "Dudes: Yehuda (http://yehuda) Alan (http://alan) "
+   }
+  },
+  {
+   "id": "partials.js > partials > dynamic partials #1",
+   "test": "partials > dynamic partials",
+   "template": "Dudes: {{#dudes}}{{> (partial)}}{{/dudes}}",
+   "input": {
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {
+    "partial": {
+     "$fn": "partial",
+     "src": "function() {\r\n        return 'dude';\r\n      }"
+    }
+   },
+   "partials": {
+    "dude": "{{name}} ({{url}}) "
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Yehuda (http://yehuda) Alan (http://alan) "
+   },
+   "needsJs": [
+    "helpers.partial: function"
+   ]
+  },
+  {
+   "id": "partials.js > partials > dynamic partials #2",
+   "test": "partials > dynamic partials",
+   "template": "Dudes: {{#dudes}}{{> (partial)}}{{/dudes}}",
+   "input": {
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {
+    "partial": {
+     "$fn": "partial",
+     "src": "function() {\r\n        return 'dude';\r\n      }"
+    }
+   },
+   "partials": {
+    "dude": "{{name}} ({{url}}) "
+   },
+   "decorators": {},
+   "compileOptions": {
+    "data": false
+   },
+   "runtimeOptions": {
+    "data": false
+   },
+   "expect": {
+    "output": "Dudes: Yehuda (http://yehuda) Alan (http://alan) "
+   },
+   "needsJs": [
+    "helpers.partial: function"
+   ]
+  },
+  {
+   "id": "partials.js > partials > failing dynamic partials #1",
+   "test": "partials > failing dynamic partials",
+   "template": "Dudes: {{#dudes}}{{> (partial)}}{{/dudes}}",
+   "input": {
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {
+    "partial": {
+     "$fn": "",
+     "src": "function() {\r\n        return 'missing';\r\n      }"
+    }
+   },
+   "partials": {
+    "dude": "{{name}} ({{url}}) "
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Handlebars.Exception",
+     "message": "The partial missing could not be found"
+    }
+   },
+   "needsJs": [
+    "helpers.partial: function"
+   ]
+  },
+  {
+   "id": "partials.js > partials > partials with context #1",
+   "test": "partials > partials with context",
+   "template": "Dudes: {{>dude dudes}}",
+   "input": {
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{#this}}{{name}} ({{url}}) {{/this}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Yehuda (http://yehuda) Alan (http://alan) "
+   },
+   "message": "Partials can be passed a context"
+  },
+  {
+   "id": "partials.js > partials > partials with no context #1",
+   "test": "partials > partials with no context",
+   "template": "Dudes: {{#dudes}}{{>dude}}{{/dudes}}",
+   "input": {
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{name}} ({{url}}) "
+   },
+   "decorators": {},
+   "compileOptions": {
+    "explicitPartialContext": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes:  ()  () "
+   }
+  },
+  {
+   "id": "partials.js > partials > partials with no context #2",
+   "test": "partials > partials with no context",
+   "template": "Dudes: {{#dudes}}{{>dude name=\"foo\"}}{{/dudes}}",
+   "input": {
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{name}} ({{url}}) "
+   },
+   "decorators": {},
+   "compileOptions": {
+    "explicitPartialContext": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: foo () foo () "
+   }
+  },
+  {
+   "id": "partials.js > partials > partials with string context #1",
+   "test": "partials > partials with string context",
+   "template": "Dudes: {{>dude \"dudes\"}}",
+   "input": {},
+   "helpers": {},
+   "partials": {
+    "dude": "{{.}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: dudes"
+   }
+  },
+  {
+   "id": "partials.js > partials > partials with undefined context #1",
+   "test": "partials > partials with undefined context",
+   "template": "Dudes: {{>dude dudes}}",
+   "input": {},
+   "helpers": {},
+   "partials": {
+    "dude": "{{foo}} Empty"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes:  Empty"
+   }
+  },
+  {
+   "id": "partials.js > partials > partials with duplicate parameters #1",
+   "test": "partials > partials with duplicate parameters",
+   "template": "Dudes: {{>dude dudes foo bar=baz}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": "Unsupported number of partial arguments: 2 - 1:7"
+    }
+   }
+  },
+  {
+   "id": "partials.js > partials > partials with parameters #1",
+   "test": "partials > partials with parameters",
+   "template": "Dudes: {{#dudes}}{{> dude others=..}}{{/dudes}}",
+   "input": {
+    "foo": "bar",
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{others.foo}}{{name}} ({{url}}) "
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: barYehuda (http://yehuda) barAlan (http://alan) "
+   },
+   "message": "Basic partials output based on current context."
+  },
+  {
+   "id": "partials.js > partials > partial in a partial #1",
+   "test": "partials > partial in a partial",
+   "template": "Dudes: {{#dudes}}{{>dude}}{{/dudes}}",
+   "input": {
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{name}} {{> url}} ",
+    "url": "<a href=\"{{url}}\">{{url}}</a>"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Yehuda <a href=\"http://yehuda\">http://yehuda</a> Alan <a href=\"http://alan\">http://alan</a> "
+   },
+   "message": "Partials are rendered inside of other partials"
+  },
+  {
+   "id": "partials.js > partials > rendering undefined partial throws an exception #1",
+   "test": "partials > rendering undefined partial throws an exception",
+   "template": "{{> whatever}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Handlebars.Exception",
+     "message": "The partial whatever could not be found"
+    }
+   }
+  },
+  {
+   "id": "partials.js > partials > rendering template partial in vm mode throws an exception #1",
+   "test": "partials > rendering template partial in vm mode throws an exception",
+   "template": "{{> whatever}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Handlebars.Exception",
+     "message": "The partial whatever could not be found"
+    }
+   }
+  },
+  {
+   "id": "partials.js > partials > rendering function partial in vm mode #1",
+   "test": "partials > rendering function partial in vm mode",
+   "template": "Dudes: {{#dudes}}{{> dude}}{{/dudes}}",
+   "input": {
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": {
+     "$fn": "partial",
+     "src": "function partial(context) {\r\n      return context.name + ' (' + context.url + ') ';\r\n    }"
+    }
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Yehuda (http://yehuda) Alan (http://alan) "
+   },
+   "message": "Function partials output based in VM.",
+   "needsJs": [
+    "partials.dude: function"
+   ]
+  },
+  {
+   "id": "partials.js > partials > GH-14: a partial preceding a selector #1",
+   "test": "partials > GH-14: a partial preceding a selector",
+   "template": "Dudes: {{>dude}} {{anotherDude}}",
+   "input": {
+    "name": "Jeepers",
+    "anotherDude": "Creepers"
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{name}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Jeepers Creepers"
+   },
+   "message": "Regular selectors can follow a partial"
+  },
+  {
+   "id": "partials.js > partials > Partials with slash paths #1",
+   "test": "partials > Partials with slash paths",
+   "template": "Dudes: {{> shared/dude}}",
+   "input": {
+    "name": "Jeepers",
+    "anotherDude": "Creepers"
+   },
+   "helpers": {},
+   "partials": {
+    "shared/dude": "{{name}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Jeepers"
+   },
+   "message": "Partials can use literal paths"
+  },
+  {
+   "id": "partials.js > partials > Partials with slash and point paths #1",
+   "test": "partials > Partials with slash and point paths",
+   "template": "Dudes: {{> shared/dude.thing}}",
+   "input": {
+    "name": "Jeepers",
+    "anotherDude": "Creepers"
+   },
+   "helpers": {},
+   "partials": {
+    "shared/dude.thing": "{{name}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Jeepers"
+   },
+   "message": "Partials can use literal with points in paths"
+  },
+  {
+   "id": "partials.js > partials > Partials with integer path #1",
+   "test": "partials > Partials with integer path",
+   "template": "Dudes: {{> 404}}",
+   "input": {
+    "name": "Jeepers",
+    "anotherDude": "Creepers"
+   },
+   "helpers": {},
+   "partials": {
+    "404": "{{name}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Jeepers"
+   },
+   "message": "Partials can use literal paths"
+  },
+  {
+   "id": "partials.js > partials > Partials with complex path #1",
+   "test": "partials > Partials with complex path",
+   "template": "Dudes: {{> 404/asdf?.bar}}",
+   "input": {
+    "name": "Jeepers",
+    "anotherDude": "Creepers"
+   },
+   "helpers": {},
+   "partials": {
+    "404/asdf?.bar": "{{name}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Jeepers"
+   },
+   "message": "Partials can use literal paths"
+  },
+  {
+   "id": "partials.js > partials > Partials with escaped #1",
+   "test": "partials > Partials with escaped",
+   "template": "Dudes: {{> [+404/asdf?.bar]}}",
+   "input": {
+    "name": "Jeepers",
+    "anotherDude": "Creepers"
+   },
+   "helpers": {},
+   "partials": {
+    "+404/asdf?.bar": "{{name}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Jeepers"
+   },
+   "message": "Partials can use literal paths"
+  },
+  {
+   "id": "partials.js > partials > Partials with string #1",
+   "test": "partials > Partials with string",
+   "template": "Dudes: {{> '+404/asdf?.bar'}}",
+   "input": {
+    "name": "Jeepers",
+    "anotherDude": "Creepers"
+   },
+   "helpers": {},
+   "partials": {
+    "+404/asdf?.bar": "{{name}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Jeepers"
+   },
+   "message": "Partials can use literal paths"
+  },
+  {
+   "id": "partials.js > partials > should handle empty partial #1",
+   "test": "partials > should handle empty partial",
+   "template": "Dudes: {{#dudes}}{{> dude}}{{/dudes}}",
+   "input": {
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": ""
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: "
+   }
+  },
+  {
+   "id": "partials.js > partials > throws on a function partial that returns no output #1",
+   "test": "partials > throws on a function partial that returns no output",
+   "template": "{{> dude}}",
+   "input": {},
+   "helpers": {},
+   "partials": {
+    "dude": {
+     "$fn": "dude",
+     "src": "function() {\r\n          return null;\r\n        }"
+    }
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": "The partial dude returned no output: partials must return a string"
+    }
+   },
+   "needsJs": [
+    "partials.dude: function"
+   ]
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should render partial block as default #1",
+   "test": "partials > partial blocks > should render partial block as default",
+   "template": "{{#> dude}}success{{/dude}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should execute default block with proper context #1",
+   "test": "partials > partial blocks > should execute default block with proper context",
+   "template": "{{#> dude context}}{{value}}{{/dude}}",
+   "input": {
+    "context": {
+     "value": "success"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should propagate block parameters to default block #1",
+   "test": "partials > partial blocks > should propagate block parameters to default block",
+   "template": "{{#with context as |me|}}{{#> dude}}{{me.value}}{{/dude}}{{/with}}",
+   "input": {
+    "context": {
+     "value": "success"
+    }
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should not use partial block if partial exists #1",
+   "test": "partials > partial blocks > should not use partial block if partial exists",
+   "template": "{{#> dude}}fail{{/dude}}",
+   "input": {},
+   "helpers": {},
+   "partials": {
+    "dude": "success"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should render block from partial #1",
+   "test": "partials > partial blocks > should render block from partial",
+   "template": "{{#> dude}}success{{/dude}}",
+   "input": {},
+   "helpers": {},
+   "partials": {
+    "dude": "{{> @partial-block }}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should be able to render the partial-block twice #1",
+   "test": "partials > partial blocks > should be able to render the partial-block twice",
+   "template": "{{#> dude}}success{{/dude}}",
+   "input": {},
+   "helpers": {},
+   "partials": {
+    "dude": "{{> @partial-block }} {{> @partial-block }}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success success"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should render block from partial with context #1",
+   "test": "partials > partial blocks > should render block from partial with context",
+   "template": "{{#> dude}}{{value}}{{/dude}}",
+   "input": {
+    "context": {
+     "value": "success"
+    }
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{#with context}}{{> @partial-block }}{{/with}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should be able to access the @data frame from a partial-block #1",
+   "test": "partials > partial blocks > should be able to access the @data frame from a partial-block",
+   "template": "{{#> dude}}in-block: {{@root/value}}{{/dude}}",
+   "input": {
+    "value": "success"
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "<code>before-block: {{@root/value}} {{>   @partial-block }}</code>"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<code>before-block: success in-block: success</code>"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should allow the #each-helper to be used along with partial-blocks #1",
+   "test": "partials > partial blocks > should allow the #each-helper to be used along with partial-blocks",
+   "template": "<template>{{#> list value}}value = {{.}}{{/list}}</template>",
+   "input": {
+    "value": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "list": "<list>{{#each .}}<item>{{> @partial-block}}</item>{{/each}}</list>"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<template><list><item>value = a</item><item>value = b</item><item>value = c</item></list></template>"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should render block from partial with context (twice) #1",
+   "test": "partials > partial blocks > should render block from partial with context (twice)",
+   "template": "{{#> dude}}{{value}}{{/dude}}",
+   "input": {
+    "context": {
+     "value": "success"
+    }
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{#with context}}{{> @partial-block }} {{> @partial-block }}{{/with}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success success"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should render block from partial with context (2) #1",
+   "test": "partials > partial blocks > should render block from partial with context",
+   "template": "{{#> dude}}{{../context/value}}{{/dude}}",
+   "input": {
+    "context": {
+     "value": "success"
+    }
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{#with context}}{{> @partial-block }}{{/with}}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should render block from partial with block params #1",
+   "test": "partials > partial blocks > should render block from partial with block params",
+   "template": "{{#with context as |me|}}{{#> dude}}{{me.value}}{{/dude}}{{/with}}",
+   "input": {
+    "context": {
+     "value": "success"
+    }
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{> @partial-block }}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should render nested partial blocks #1",
+   "test": "partials > partial blocks > should render nested partial blocks",
+   "template": "<template>{{#> outer}}{{value}}{{/outer}}</template>",
+   "input": {
+    "value": "success"
+   },
+   "helpers": {},
+   "partials": {
+    "outer": "<outer>{{#> nested}}<outer-block>{{> @partial-block}}</outer-block>{{/nested}}</outer>",
+    "nested": "<nested>{{> @partial-block}}</nested>"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<template><outer><nested><outer-block>success</outer-block></nested></outer></template>"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should render nested partial blocks at different nesting levels #1",
+   "test": "partials > partial blocks > should render nested partial blocks at different nesting levels",
+   "template": "<template>{{#> outer}}{{value}}{{/outer}}</template>",
+   "input": {
+    "value": "success"
+   },
+   "helpers": {},
+   "partials": {
+    "outer": "<outer>{{#> nested}}<outer-block>{{> @partial-block}}</outer-block>{{/nested}}{{> @partial-block}}</outer>",
+    "nested": "<nested>{{> @partial-block}}</nested>"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<template><outer><nested><outer-block>success</outer-block></nested>success</outer></template>"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should render nested partial blocks at different nesting levels (twice) #1",
+   "test": "partials > partial blocks > should render nested partial blocks at different nesting levels (twice)",
+   "template": "<template>{{#> outer}}{{value}}{{/outer}}</template>",
+   "input": {
+    "value": "success"
+   },
+   "helpers": {},
+   "partials": {
+    "outer": "<outer>{{#> nested}}<outer-block>{{> @partial-block}} {{> @partial-block}}</outer-block>{{/nested}}{{> @partial-block}}+{{> @partial-block}}</outer>",
+    "nested": "<nested>{{> @partial-block}}</nested>"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<template><outer><nested><outer-block>success success</outer-block></nested>success+success</outer></template>"
+   }
+  },
+  {
+   "id": "partials.js > partials > partial blocks > should render nested partial blocks (twice at each level) #1",
+   "test": "partials > partial blocks > should render nested partial blocks (twice at each level)",
+   "template": "<template>{{#> outer}}{{value}}{{/outer}}</template>",
+   "input": {
+    "value": "success"
+   },
+   "helpers": {},
+   "partials": {
+    "outer": "<outer>{{#> nested}}<outer-block>{{> @partial-block}} {{> @partial-block}}</outer-block>{{/nested}}</outer>",
+    "nested": "<nested>{{> @partial-block}}{{> @partial-block}}</nested>"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<template><outer><nested><outer-block>success success</outer-block><outer-block>success success</outer-block></nested></outer></template>"
+   }
+  },
+  {
+   "id": "partials.js > partials > inline partials > should define inline partials for template #1",
+   "test": "partials > inline partials > should define inline partials for template",
+   "template": "{{#*inline \"myPartial\"}}success{{/inline}}{{> myPartial}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > inline partials > should support recursively invoked inline partials #1",
+   "test": "partials > inline partials > should support recursively invoked inline partials",
+   "template": "{{#*inline \"node\"}}{{name}}{{#if children}}<{{#each children}}{{> node}}{{/each}}>{{/if}}{{/inline}}{{> node}}",
+   "input": {
+    "name": "root",
+    "children": [
+     {
+      "name": "child",
+      "children": [
+       {
+        "name": "leaf"
+       }
+      ]
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "root<child<leaf>>"
+   }
+  },
+  {
+   "id": "partials.js > partials > inline partials > should overwrite multiple partials in the same template #1",
+   "test": "partials > inline partials > should overwrite multiple partials in the same template",
+   "template": "{{#*inline \"myPartial\"}}fail{{/inline}}{{#*inline \"myPartial\"}}success{{/inline}}{{> myPartial}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > inline partials > should define inline partials for block #1",
+   "test": "partials > inline partials > should define inline partials for block",
+   "template": "{{#with .}}{{#*inline \"myPartial\"}}success{{/inline}}{{> myPartial}}{{/with}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > inline partials > should define inline partials for block #2",
+   "test": "partials > inline partials > should define inline partials for block",
+   "template": "{{#with .}}{{#*inline \"myPartial\"}}success{{/inline}}{{/with}}{{> myPartial}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "throws": {
+     "type": "Error",
+     "message": {
+      "$regex": "myPartial could not",
+      "flags": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "partials.js > partials > inline partials > should override global partials #1",
+   "test": "partials > inline partials > should override global partials",
+   "template": "{{#*inline \"myPartial\"}}success{{/inline}}{{> myPartial}}",
+   "input": {},
+   "helpers": {},
+   "partials": {
+    "myPartial": {
+     "$fn": "myPartial",
+     "src": "function() {\r\n            return 'fail';\r\n          }"
+    }
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   },
+   "needsJs": [
+    "partials.myPartial: function"
+   ]
+  },
+  {
+   "id": "partials.js > partials > inline partials > should override template partials #1",
+   "test": "partials > inline partials > should override template partials",
+   "template": "{{#*inline \"myPartial\"}}fail{{/inline}}{{#with .}}{{#*inline \"myPartial\"}}success{{/inline}}{{> myPartial}}{{/with}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > inline partials > should override partials down the entire stack #1",
+   "test": "partials > inline partials > should override partials down the entire stack",
+   "template": "{{#with .}}{{#*inline \"myPartial\"}}success{{/inline}}{{#with .}}{{#with .}}{{> myPartial}}{{/with}}{{/with}}{{/with}}",
+   "input": {},
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > inline partials > should define inline partials for partial call #1",
+   "test": "partials > inline partials > should define inline partials for partial call",
+   "template": "{{#*inline \"myPartial\"}}success{{/inline}}{{> dude}}",
+   "input": {},
+   "helpers": {},
+   "partials": {
+    "dude": "{{> myPartial }}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > inline partials > should define inline partials in partial block call #1",
+   "test": "partials > inline partials > should define inline partials in partial block call",
+   "template": "{{#> dude}}{{#*inline \"myPartial\"}}success{{/inline}}{{/dude}}",
+   "input": {},
+   "helpers": {},
+   "partials": {
+    "dude": "{{> myPartial }}"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "success"
+   }
+  },
+  {
+   "id": "partials.js > partials > inline partials > should render nested inline partials #1",
+   "test": "partials > inline partials > should render nested inline partials",
+   "template": "{{#*inline \"outer\"}}{{#>inner}}<outer-block>{{>@partial-block}}</outer-block>{{/inner}}{{/inline}}{{#*inline \"inner\"}}<inner>{{>@partial-block}}</inner>{{/inline}}{{#>outer}}{{value}}{{/outer}}",
+   "input": {
+    "value": "success"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<inner><outer-block>success</outer-block></inner>"
+   }
+  },
+  {
+   "id": "partials.js > partials > inline partials > should render nested inline partials with partial-blocks on different nesting levels #1",
+   "test": "partials > inline partials > should render nested inline partials with partial-blocks on different nesting levels",
+   "template": "{{#*inline \"outer\"}}{{#>inner}}<outer-block>{{>@partial-block}}</outer-block>{{/inner}}{{>@partial-block}}{{/inline}}{{#*inline \"inner\"}}<inner>{{>@partial-block}}</inner>{{/inline}}{{#>outer}}{{value}}{{/outer}}",
+   "input": {
+    "value": "success"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<inner><outer-block>success</outer-block></inner>success"
+   }
+  },
+  {
+   "id": "partials.js > partials > inline partials > should render nested inline partials (twice at each level) #1",
+   "test": "partials > inline partials > should render nested inline partials (twice at each level)",
+   "template": "{{#*inline \"outer\"}}{{#>inner}}<outer-block>{{>@partial-block}} {{>@partial-block}}</outer-block>{{/inner}}{{/inline}}{{#*inline \"inner\"}}<inner>{{>@partial-block}}{{>@partial-block}}</inner>{{/inline}}{{#>outer}}{{value}}{{/outer}}",
+   "input": {
+    "value": "success"
+   },
+   "helpers": {},
+   "partials": {},
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "<inner><outer-block>success success</outer-block><outer-block>success success</outer-block></inner>"
+   }
+  },
+  {
+   "id": "partials.js > partials > standalone partials > indented partials #1",
+   "test": "partials > standalone partials > indented partials",
+   "template": "Dudes:\n{{#dudes}}\n  {{>dude}}\n{{/dudes}}",
+   "input": {
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{name}}\n"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes:\n  Yehuda\n  Alan\n"
+   }
+  },
+  {
+   "id": "partials.js > partials > standalone partials > nested indented partials #1",
+   "test": "partials > standalone partials > nested indented partials",
+   "template": "Dudes:\n{{#dudes}}\n  {{>dude}}\n{{/dudes}}",
+   "input": {
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{name}}\n {{> url}}",
+    "url": "{{url}}!\n"
+   },
+   "decorators": {},
+   "compileOptions": {},
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes:\n  Yehuda\n   http://yehuda!\n  Alan\n   http://alan!\n"
+   }
+  },
+  {
+   "id": "partials.js > partials > standalone partials > prevent nested indented partials #1",
+   "test": "partials > standalone partials > prevent nested indented partials",
+   "template": "Dudes:\n{{#dudes}}\n  {{>dude}}\n{{/dudes}}",
+   "input": {
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{name}}\n {{> url}}",
+    "url": "{{url}}!\n"
+   },
+   "decorators": {},
+   "compileOptions": {
+    "preventIndent": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes:\n  Yehuda\n http://yehuda!\n  Alan\n http://alan!\n"
+   }
+  },
+  {
+   "id": "partials.js > partials > compat mode > partials can access parents #1",
+   "test": "partials > compat mode > partials can access parents",
+   "template": "Dudes: {{#dudes}}{{> dude}}{{/dudes}}",
+   "input": {
+    "root": "yes",
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{name}} ({{url}}) {{root}} "
+   },
+   "decorators": {},
+   "compileOptions": {
+    "compat": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Yehuda (http://yehuda) yes Alan (http://alan) yes "
+   }
+  },
+  {
+   "id": "partials.js > partials > compat mode > partials can access parents with custom context #1",
+   "test": "partials > compat mode > partials can access parents with custom context",
+   "template": "Dudes: {{#dudes}}{{> dude \"test\"}}{{/dudes}}",
+   "input": {
+    "root": "yes",
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{name}} ({{url}}) {{root}} "
+   },
+   "decorators": {},
+   "compileOptions": {
+    "compat": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Yehuda (http://yehuda) yes Alan (http://alan) yes "
+   }
+  },
+  {
+   "id": "partials.js > partials > compat mode > partials can access parents without data #1",
+   "test": "partials > compat mode > partials can access parents without data",
+   "template": "Dudes: {{#dudes}}{{> dude}}{{/dudes}}",
+   "input": {
+    "root": "yes",
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{name}} ({{url}}) {{root}} "
+   },
+   "decorators": {},
+   "compileOptions": {
+    "data": false,
+    "compat": true
+   },
+   "runtimeOptions": {
+    "data": false
+   },
+   "expect": {
+    "output": "Dudes: Yehuda (http://yehuda) yes Alan (http://alan) yes "
+   }
+  },
+  {
+   "id": "partials.js > partials > compat mode > partials inherit compat #1",
+   "test": "partials > compat mode > partials inherit compat",
+   "template": "Dudes: {{> dude}}",
+   "input": {
+    "root": "yes",
+    "dudes": [
+     {
+      "name": "Yehuda",
+      "url": "http://yehuda"
+     },
+     {
+      "name": "Alan",
+      "url": "http://alan"
+     }
+    ]
+   },
+   "helpers": {},
+   "partials": {
+    "dude": "{{#dudes}}{{name}} ({{url}}) {{root}} {{/dudes}}"
+   },
+   "decorators": {},
+   "compileOptions": {
+    "compat": true
+   },
+   "runtimeOptions": {},
+   "expect": {
+    "output": "Dudes: Yehuda (http://yehuda) yes Alan (http://alan) yes "
+   }
+  }
+ ]
+}
