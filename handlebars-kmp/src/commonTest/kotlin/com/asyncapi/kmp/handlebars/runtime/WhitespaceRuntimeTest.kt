@@ -3,7 +3,7 @@ package com.asyncapi.kmp.handlebars.runtime
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/** Upstream: `spec/whitespace-control.js`. Block cases use `if` and wait for H.004. */
+/** Upstream: `spec/whitespace-control.js`. */
 class WhitespaceRuntimeTest {
     @Test
     fun `should strip whitespace around mustache calls`() {
@@ -14,6 +14,44 @@ class WhitespaceRuntimeTest {
         assertEquals("bar<", render(" {{~&foo~}} ", hash))
         assertEquals("bar<", render(" {{~{foo}~}} ", hash))
         assertEquals("1\n23\n4", render("1\n{{foo~}} \n\n 23\n{{bar}}4"))
+    }
+
+    @Test
+    fun `should strip whitespace around simple block calls`() {
+        val hash = mapOf("foo" to "bar<")
+        assertEquals("bar", render(" {{~#if foo~}} bar {{~/if~}} ", hash))
+        assertEquals(" bar ", render(" {{#if foo~}} bar {{/if~}} ", hash))
+        assertEquals(" bar ", render(" {{~#if foo}} bar {{~/if}} ", hash))
+        assertEquals("  bar  ", render(" {{#if foo}} bar {{/if}} ", hash))
+        assertEquals("bar", render(" \n\n{{~#if foo~}} \n\nbar \n\n{{~/if~}}\n\n ", hash))
+        assertEquals(" abara ", render(" a\n\n{{~#if foo~}} \n\nbar \n\n{{~/if~}}\n\na ", hash))
+    }
+
+    @Test
+    fun `should strip whitespace around inverse block calls`() {
+        assertEquals("bar", render(" {{~^if foo~}} bar {{~/if~}} "))
+        assertEquals(" bar ", render(" {{^if foo~}} bar {{/if~}} "))
+        assertEquals(" bar ", render(" {{~^if foo}} bar {{~/if}} "))
+        assertEquals("  bar  ", render(" {{^if foo}} bar {{/if}} "))
+        assertEquals("bar", render(" \n\n{{~^if foo~}} \n\nbar \n\n{{~/if~}}\n\n "))
+    }
+
+    @Test
+    fun `should strip whitespace around complex block calls`() {
+        val hash = mapOf("foo" to "bar<")
+        assertEquals("bar", render("{{#if foo~}} bar {{~^~}} baz {{~/if}}", hash))
+        assertEquals("bar ", render("{{#if foo~}} bar {{^~}} baz {{/if}}", hash))
+        assertEquals(" bar", render("{{#if foo}} bar {{~^~}} baz {{~/if}}", hash))
+        assertEquals(" bar ", render("{{#if foo}} bar {{^~}} baz {{/if}}", hash))
+        assertEquals("bar", render("{{#if foo~}} bar {{~else~}} baz {{~/if}}", hash))
+        assertEquals("bar", render("\n\n{{~#if foo~}} \n\nbar \n\n{{~^~}} \n\nbaz \n\n{{~/if~}}\n\n", hash))
+        assertEquals("bar<", render("\n\n{{~#if foo~}} \n\n{{{foo}}} \n\n{{~^~}} \n\nbaz \n\n{{~/if~}}\n\n", hash))
+        assertEquals("baz", render("{{#if foo~}} bar {{~^~}} baz {{~/if}}"))
+        assertEquals("baz ", render("{{#if foo}} bar {{~^~}} baz {{/if}}"))
+        assertEquals(" baz", render("{{#if foo~}} bar {{~^}} baz {{~/if}}"))
+        assertEquals(" baz ", render("{{#if foo~}} bar {{~^}} baz {{/if}}"))
+        assertEquals("baz", render("{{#if foo~}} bar {{~else~}} baz {{~/if}}"))
+        assertEquals("baz", render("\n\n{{~#if foo~}} \n\nbar \n\n{{~^~}} \n\nbaz \n\n{{~/if~}}\n\n"))
     }
 
     @Test

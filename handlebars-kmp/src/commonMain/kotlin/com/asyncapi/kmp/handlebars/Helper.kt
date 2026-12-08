@@ -28,7 +28,16 @@ public class HelperOptions(
     public val inverse: TemplateBlock?,
     public val types: List<String>? = null,
     public val hashTypes: Map<String, String>? = null,
-)
+) {
+    /**
+     * Own-key read. Missing is undefined (empty output). Property names follow JS
+     * (`null` → `"null"`, numbers via their JS string).
+     *
+     * Upstream: `lib/handlebars/runtime.js` `lookupProperty` (own keys only; no prototype walk).
+     */
+    public fun lookupProperty(base: Any?, property: Any?): Any? =
+        com.asyncapi.kmp.handlebars.runtime.lookupProperty(base, property)
+}
 
 /** Passed to [TemplateBlock.apply] when a helper renders its body. */
 public class BlockOptions @JvmOverloads constructor(

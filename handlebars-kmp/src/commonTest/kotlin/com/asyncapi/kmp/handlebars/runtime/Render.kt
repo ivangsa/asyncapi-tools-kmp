@@ -2,6 +2,7 @@ package com.asyncapi.kmp.handlebars.runtime
 
 import com.asyncapi.kmp.handlebars.CompileOptions
 import com.asyncapi.kmp.handlebars.Handlebars
+import com.asyncapi.kmp.handlebars.HandlebarsLogger
 import com.asyncapi.kmp.handlebars.Helper
 import com.asyncapi.kmp.handlebars.Partial
 import com.asyncapi.kmp.handlebars.RuntimeOptions
@@ -16,8 +17,10 @@ internal fun render(
     partialFns: Map<String, Partial> = emptyMap(),
     options: CompileOptions = CompileOptions(),
     runtime: RuntimeOptions = RuntimeOptions(),
+    logger: HandlebarsLogger? = null,
 ): String {
     val env = Handlebars.create()
+    if (logger != null) env.logger = logger
     env.registerHelpers(helpers)
     env.registerPartials(partials)
     for ((name, partial) in partialFns) env.registerPartial(name, partial)

@@ -5,9 +5,11 @@ import com.asyncapi.kmp.handlebars.parser.ParseOptions
 import com.asyncapi.kmp.handlebars.parser.PathExpression
 import com.asyncapi.kmp.handlebars.parser.Program
 import com.asyncapi.kmp.handlebars.parser.parse
+import com.asyncapi.kmp.handlebars.runtime.BUILTIN_HELPER_NAMES
 import com.asyncapi.kmp.handlebars.runtime.Interpreter
 import com.asyncapi.kmp.handlebars.runtime.blockHelperMissingHook
 import com.asyncapi.kmp.handlebars.runtime.helperMissingHook
+import com.asyncapi.kmp.handlebars.runtime.installBuiltins
 import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 
@@ -21,6 +23,10 @@ import kotlin.jvm.JvmStatic
 public class Handlebars {
     private val helpers: MutableMap<String, Helper> = LinkedHashMap()
     private val partials: MutableMap<String, Any?> = LinkedHashMap()
+    private val disabledBuiltins: MutableSet<String> = LinkedHashSet()
+
+    /** `log` helper output. Read at render time. Default sink is a no-op. */
+    public var logger: HandlebarsLogger = FilteringHandlebarsLogger()
 
     @JvmOverloads
     public fun compile(template: String, options: CompileOptions = CompileOptions()): Template {
@@ -36,14 +42,16 @@ public class Handlebars {
 
     public fun registerHelper(name: String, helper: Helper) {
         helpers[name] = helper
+        disabledBuiltins.remove(name)
     }
 
     public fun registerHelpers(helpers: Map<String, Helper>) {
-        for ((name, helper) in helpers) this.helpers[name] = helper
+        for ((name, helper) in helpers) registerHelper(name, helper)
     }
 
     public fun unregisterHelper(name: String) {
         helpers.remove(name)
+        if (name in BUILTIN_HELPER_NAMES) disabledBuiltins.add(name)
     }
 
     /** Throws when [partial] is null (Java callers can pass null). */
@@ -69,6 +77,8 @@ public class Handlebars {
     internal fun helpersView(): Map<String, Helper> = helpers
 
     internal fun partialsView(): Map<String, Any?> = partials
+
+    internal fun disabledBuiltinsView(): Set<String> = disabledBuiltins
 
     public companion object {
         @JvmStatic
@@ -96,6 +106,8 @@ public class Template internal constructor(
     @JvmOverloads
     public fun apply(context: Any? = null, runtime: RuntimeOptions = RuntimeOptions()): String {
         val merged = LinkedHashMap<String, Helper>()
+        installBuiltins(merged, env)
+        for (name in env.disabledBuiltinsView()) merged.remove(name)
         merged.putAll(env.helpersView())
         merged.putAll(runtime.helpers)
         val hooks = LinkedHashMap<String, Helper>()
