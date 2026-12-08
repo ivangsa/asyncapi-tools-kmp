@@ -77,3 +77,10 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - G.002: OQ26 (service name casing, reply w/o messages) provisional.
 - Review fixes merged (cfa5edd, ad3aaf5, 25ad6a1): all fixed except O(n²) identity scans in tools (documented). New quirks Q311 (bundler local cycles kept), Q312 (invalid-yaml parity deviation), Q405 (optimizer stale Move/Reuse); oracle/cli patch mechanism + Q400/Q405 patches, 2 optimize goldens regenerated.
 - TODO on C.015 merge: Grok was told Q405–Q419 → renumber its quirks from Q406.
+
+## Block 2 (C.011, C.013, H.003, C.015), 2026-12-08
+- Merged. Integration fixes: bundle CLI maps `parser`/`BUNDLER_CIRCULAR_REFERENCE` codes; tools TestPaths generators merged; Q400 row deduped; C.015 quirks renumbered Q406–Q413.
+- H.003 deferred inline partials/@partial-block → added to H.004 prompt (D37 "partials").
+- OQ25 decided by orchestrator (to report): `generate models` file contents vs oracle/goldens (D10); oracle/cli generate goldens only for exit codes/flags. C.006 launched with it.
+- Grok tends to fill quirk ranges with marginal rows (Q320–Q339): prompts now say not to invent rows.
+- Next: H.004, C.016, C.006 (Grok); G.003 (opus).
