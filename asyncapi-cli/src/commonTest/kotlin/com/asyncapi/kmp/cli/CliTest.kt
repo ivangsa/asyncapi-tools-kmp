@@ -152,7 +152,7 @@ class CliTest {
         val stubs = mapOf(
             "bundle" to "C.013", "diff" to "C.016",
             "generate fromTemplate" to "G.007", "generate models" to "C.006",
-            "new template" to "G.007", "optimize" to "C.016", "validate" to "C.011",
+            "new template" to "G.007", "optimize" to "C.016",
             "autocomplete" to "D.001",
         )
         for ((path, task) in stubs) {
@@ -164,10 +164,10 @@ class CliTest {
 
     @Test
     fun `not yet implemented command --json envelope`() = runTest {
-        val r = cli("validate", "doc.yml", "--json")
+        val r = cli("bundle", "doc.yml", "--json")
         assertEquals(1, r.exitCode)
         assertEquals("INTERNAL_ERROR", r.json.errorCode())
-        assertEquals(JsonPrimitive("C.011"), r.json.getValue("data").jsonObject["task"])
+        assertEquals(JsonPrimitive("C.013"), r.json.getValue("data").jsonObject["task"])
     }
 
     @Test
