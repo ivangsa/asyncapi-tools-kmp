@@ -38,6 +38,7 @@ Upstream command names, positionals, exit-code ranges and `--json` envelope kept
 | `asyncapi-generator` | manifest, slot walker, semantic + built-in helpers, `sampleOf`, set loaders, built-in sets | parser, modelina, handlebars-kmp, js-interpreter-kmp |
 | `asyncapi-cli` | clikt commands, errors/exit codes, `--json`, I/O, distribution | all of the above |
 
+- C.014 optimize: map contract (not parser-js `AsyncAPIDocument`); report paths are lodash-style from JSON-pointer segments; YAML via a copy of cli `YamlEmitter` + JSON via a copy of `JsonText` (no tools→cli dependency). Q400–Q404.
 - groupId `com.asyncapi.kmp`, packages `com.asyncapi.kmp.<module>` (D41). `js-interpreter-kmp`/`handlebars-kmp` stay AsyncAPI-free (extractable).
 - All commonMain; platform code only for `main`, file system, HTTP (via JSRP loaders), resources.
 - Runtime targets: JVM, Node.js (D23). Distribution: fat jar, GraalVM native-image, npm, Docker, jbang (D26).
