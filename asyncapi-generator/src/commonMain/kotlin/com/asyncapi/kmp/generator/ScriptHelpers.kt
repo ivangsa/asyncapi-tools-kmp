@@ -58,7 +58,6 @@ internal object ScriptHelpers {
             )
             return false
         }
-        warmUp
         val engine = JsEngine()
         engine.maxSteps = maxSteps
         engine.timeoutMillis = timeoutMillis
@@ -110,16 +109,6 @@ internal object ScriptHelpers {
         // Handlebars prints a Double with Kotlin toString: on the JVM `1.0E21` / `1.0E-4` instead of JS `1e+21` /
         // `0.0001`. Only those (exponent form) become JS `String()`; other numbers stay numbers.
         if (result is Double && 'E' in result.toString()) engine.call("String", result) else result
-    }
-
-    /**
-     * Engine gap (js-interpreter-kmp 0.1.0-SNAPSHOT): the engine's JS error class is initialized on first use; when
-     * that first use is a stack overflow, its initializer fails and every later JS error in the JVM is a
-     * `NoClassDefFoundError`. A caught `TypeError` on a shallow stack initializes it first.
-     */
-    private val warmUp: Unit by lazy {
-        JsEngine().eval("try { null.x; } catch (e) {}", "warm-up")
-        Unit
     }
 
     /** Handlebars' `undefined` → `null`; a [SafeString] → its text; anything else as is (maps/lists become views). */
