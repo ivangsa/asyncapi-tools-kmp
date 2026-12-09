@@ -255,14 +255,17 @@ public class TemplateGenerator @JvmOverloads constructor(
             null
         }
 
+        /** Same path, or paths equal ignoring case (one file on Windows/macOS file systems). */
         fun checkCollisions() {
             val seen = LinkedHashMap<String, Pending>()
             for (p in pending) {
-                val first = seen[p.path]
+                val key = p.path.lowercase()
+                val first = seen[key]
                 if (first == null) {
-                    seen[p.path] = p
+                    seen[key] = p
                 } else {
-                    diagnostics += error(TARGET_COLLISION, "'${p.path}' is generated twice: by ${first.label} (${first.source}) and by ${p.label} (${p.source})")
+                    val what = if (first.path == p.path) "'${p.path}' is generated twice" else "'${first.path}' and '${p.path}' differ only in case"
+                    diagnostics += error(TARGET_COLLISION, "$what: by ${first.label} (${first.source}) and by ${p.label} (${p.source})")
                 }
             }
         }
@@ -297,7 +300,7 @@ public class TemplateGenerator @JvmOverloads constructor(
         /** Diagnostic code: a rendered `target` is empty, absolute, leaves the output (`..`) or has an unsafe segment (`.git`, `:`, device names). */
         public const val TARGET_INVALID: String = "TEMPLATE_TARGET_INVALID"
 
-        /** Diagnostic code: two renderings produce the same output path. */
+        /** Diagnostic code: two renderings produce the same output path (compared ignoring case). */
         public const val TARGET_COLLISION: String = "TEMPLATE_TARGET_COLLISION"
 
         /** Diagnostic code: the manifest `models` entry failed (Modelina). */

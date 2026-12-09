@@ -178,6 +178,24 @@ class TemplateGeneratorTest {
     }
 
     @Test
+    fun `targets differing only in case collide`() = runTest {
+        val set = memorySet(
+            """
+            name: case
+            templates:
+              - {slot: common, template: b.hbs, target: "api/Readme.md"}
+              - {slot: common, template: b.hbs, target: "API/README.md"}
+            """.trimIndent(),
+            mapOf("b.hbs" to "B"),
+        )
+        val output = MemoryOutput()
+        val result = TemplateGenerator().generate(streetlights(), set, options(set), output)
+        assertTrue(output.files.isEmpty())
+        assertEquals(listOf(TemplateGenerator.TARGET_COLLISION), result.diagnostics.map { it.code })
+        assertTrue(result.diagnostics[0].message.contains("'api/Readme.md' and 'API/README.md' differ only in case"), result.diagnostics[0].message)
+    }
+
+    @Test
     fun `render error from a helper carries the template path and line`() = runTest {
         val set = memorySet(
             "name: h\ntemplates:\n  - {slot: common, template: t.hbs, target: t.txt}\n",
