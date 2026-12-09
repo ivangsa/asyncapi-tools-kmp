@@ -422,20 +422,7 @@ internal class GenerateModels(io: CliIo, private val services: CliServices) :
         )
     }
 
-    private fun listFiles(dir: String): List<String> {
-        val out = mutableListOf<String>()
-        fun walk(path: String) {
-            for (name in services.fs.children(path)) {
-                val child = services.fs.resolve(path, name)
-                when {
-                    services.fs.isDirectory(child) -> walk(child)
-                    services.fs.isFile(child) -> out += child
-                }
-            }
-        }
-        walk(dir)
-        return out.sorted()
-    }
+    private fun listFiles(dir: String): List<String> = services.listTree(dir)
 
     private fun fileName(language: ModelinaLanguage, modelName: String): String = when (language) {
         ModelinaLanguage.TYPESCRIPT -> "$modelName.ts"

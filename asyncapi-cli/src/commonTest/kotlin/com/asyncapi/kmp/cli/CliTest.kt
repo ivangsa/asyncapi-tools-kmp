@@ -150,8 +150,6 @@ class CliTest {
     @Test
     fun `not yet implemented commands fail with their task`() = runTest {
         val stubs = mapOf(
-            "generate fromTemplate" to "G.007",
-            "new template" to "G.007",
             "autocomplete" to "D.001",
         )
         for ((path, task) in stubs) {
@@ -163,10 +161,10 @@ class CliTest {
 
     @Test
     fun `not yet implemented command --json envelope`() = runTest {
-        val r = cli("generate", "fromTemplate", "doc.yml", "set", "--json")
+        val r = cli("autocomplete", "--json")
         assertEquals(1, r.exitCode)
         assertEquals("INTERNAL_ERROR", r.json.errorCode())
-        assertEquals(JsonPrimitive("G.007"), r.json.getValue("data").jsonObject["task"])
+        assertEquals(JsonPrimitive("D.001"), r.json.getValue("data").jsonObject["task"])
     }
 
     @Test

@@ -10,6 +10,10 @@ import com.asyncapi.kmp.cli.io.platformEnvironment
 import com.asyncapi.kmp.cli.io.platformFileSystem
 import com.asyncapi.kmp.cli.io.ProxyRouting
 import com.asyncapi.kmp.cli.io.platformProxyRouting
+import com.asyncapi.kmp.cli.io.ProcessRunner
+import com.asyncapi.kmp.cli.io.TemplateTransport
+import com.asyncapi.kmp.cli.io.platformProcessRunner
+import com.asyncapi.kmp.cli.io.platformTemplateTransport
 import io.zenwave360.jsonrefparser.io.defaultLoaders
 
 /**
@@ -20,6 +24,10 @@ internal class CliServices(
     val env: CliEnvironment,
     val fs: FileSystem,
     val loaderFactory: LoaderFactory = LoaderFactory { defaultLoaders(it) },
+    /** `git` for the `--force-write` rule (OQ27(8)); tests inject a fake. */
+    val processes: ProcessRunner = platformProcessRunner(),
+    /** Template-set downloads (OQ28); tests inject a fake. */
+    val templateTransport: TemplateTransport = platformTemplateTransport(),
     val proxyRouting: ProxyRouting = platformProxyRouting(),
 ) {
     val contexts: ContextStore by lazy { ContextStore(fs, env) }

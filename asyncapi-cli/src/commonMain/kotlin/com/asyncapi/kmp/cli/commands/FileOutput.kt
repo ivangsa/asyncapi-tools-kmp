@@ -11,6 +11,23 @@ import com.asyncapi.kmp.cli.io.FileSystemException
 /** [path] resolved against cwd (upstream `path.resolve`). */
 internal fun CliServices.absolute(path: String): String = fs.resolve(env.cwd, path)
 
+/** Every file under [dir], absolute, sorted. A missing directory is empty. */
+internal fun CliServices.listTree(dir: String): List<String> {
+    if (!fs.isDirectory(dir)) return emptyList()
+    val out = mutableListOf<String>()
+    fun walk(path: String) {
+        for (name in fs.children(path)) {
+            val child = fs.resolve(path, name)
+            when {
+                fs.isDirectory(child) -> walk(child)
+                fs.isFile(child) -> out += child
+            }
+        }
+    }
+    walk(dir)
+    return out.sorted()
+}
+
 /** True when [path] is a file; invalid paths are not. */
 internal fun CliServices.isFile(path: String): Boolean = try {
     fs.isFile(path)
