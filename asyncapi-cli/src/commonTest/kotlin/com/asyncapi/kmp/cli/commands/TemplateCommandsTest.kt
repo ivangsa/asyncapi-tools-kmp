@@ -236,6 +236,22 @@ class TemplateCommandsTest {
     }
 
     @Test
+    fun `git is run on the output with -C, hardened config and a neutral cwd`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            fixture()
+            write("out/keep.txt", "mine")
+            git("status --porcelain=v1 --untracked-files=normal" to ProcessResult(0, "", ""))
+            assertEquals(0, run("generate", "fromTemplate", "doc.yml", "sdk", "-o", "out").exitCode)
+            assertTrue(processes.calls.isNotEmpty())
+            val out = path("work/out")
+            for (call in processes.calls) {
+                assertEquals(listOf("git", "-C", out, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null"), call.take(7))
+            }
+            assertEquals(setOf(home), processes.cwds.toSet())
+        }
+    }
+
+    @Test
     fun `OQ27(8) unstaged changes in a git work tree exit 25`() = runTest {
         withWorld {
             fixture()

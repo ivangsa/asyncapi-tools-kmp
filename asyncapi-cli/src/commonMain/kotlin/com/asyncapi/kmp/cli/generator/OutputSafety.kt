@@ -7,6 +7,7 @@ import com.asyncapi.kmp.cli.io.FileSystem
 import com.asyncapi.kmp.cli.io.FileSystemException
 import com.asyncapi.kmp.cli.io.ProcessResult
 import com.asyncapi.kmp.cli.io.ProcessRunner
+import com.asyncapi.kmp.cli.io.hardenedGitArgs
 
 /**
  * Upstream `verifyTargetDir` (OQ27(8)), which [com.asyncapi.kmp.generator.GeneratorOutput.directory] does not apply
@@ -15,10 +16,16 @@ import com.asyncapi.kmp.cli.io.ProcessRunner
  * A directory inside a git work tree may be written when `git status` has no unstaged or untracked changes, or when
  * the output directory itself is gitignored. Anything else that is not empty is refused. `--force-write` skips this.
  * Staged-only changes are allowed. `git` missing is treated as "not a repository" (the empty-directory rule remains).
+ * `git` comes from PATH only and runs from [neutralCwd] with `-C <dir>` and [hardenedGitArgs]: the output directory
+ * may hold a planted `git.exe` or a repository config that runs commands (fsmonitor, hooks).
  *
  * Upstream: generator `lib/generator.js` `verifyTargetDir`.
  */
-internal class OutputSafety(private val fs: FileSystem, private val processes: ProcessRunner) {
+internal class OutputSafety(
+    private val fs: FileSystem,
+    private val processes: ProcessRunner,
+    private val neutralCwd: String,
+) {
     /**
      * `null` when [dir] (absolute) may be written. [display] is the path shown in the error (the `-o` value).
      * Creates [dir] when it is missing (upstream `mkdirp` before the check).
@@ -76,9 +83,9 @@ internal class OutputSafety(private val fs: FileSystem, private val processes: P
         }
     }
 
-    /** `null` when `git` cannot be started. */
-    private fun git(cwd: String, args: List<String>): ProcessResult? {
-        val result = processes.run("git", args, cwd)
+    /** `git` on [dir]; `null` when `git` cannot be started. */
+    private fun git(dir: String, args: List<String>): ProcessResult? {
+        val result = processes.run("git", hardenedGitArgs(dir, args), neutralCwd)
         return result.takeIf { it.exitCode >= 0 }
     }
 

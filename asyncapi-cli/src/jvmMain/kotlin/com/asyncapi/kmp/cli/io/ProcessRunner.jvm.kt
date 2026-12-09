@@ -5,8 +5,15 @@ import java.io.File
 import java.io.IOException
 
 internal actual fun platformProcessRunner(): ProcessRunner = ProcessRunner { command, args, cwd ->
+    val executable = findExecutable(
+        command,
+        System.getenv("PATH"),
+        System.getenv("PATHEXT"),
+        File.separatorChar == '\\',
+    ) { File(it).isFile }
+        ?: return@ProcessRunner ProcessResult(-1, "", "cannot run $command: not found on PATH")
     try {
-        val process = ProcessBuilder(listOf(command) + args)
+        val process = ProcessBuilder(listOf(executable) + args)
             .directory(File(cwd))
             .redirectErrorStream(false)
             .start()

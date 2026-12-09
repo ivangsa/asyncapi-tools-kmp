@@ -6,10 +6,16 @@ private external object NodeChildProcess {
 }
 
 internal actual fun platformProcessRunner(): ProcessRunner = ProcessRunner { command, args, cwd ->
+    val env = platformEnvironment()
+    val fs = platformFileSystem()
+    val windows = js("process.platform") as String == "win32"
+    // libuv searches the cwd before PATH on Windows: always spawn an absolute path.
+    val executable = findExecutable(command, env.variable("PATH"), env.variable("PATHEXT"), windows) { fs.isFile(it) }
+        ?: return@ProcessRunner ProcessResult(-1, "", "cannot run $command: not found on PATH")
     val options = js("({})")
     options.encoding = "utf8"
     options.cwd = cwd
-    val result = NodeChildProcess.spawnSync(command, args.toTypedArray(), options)
+    val result = NodeChildProcess.spawnSync(executable, args.toTypedArray(), options)
     val error = result.error
     if (error != null) {
         val message = error.message as? String

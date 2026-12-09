@@ -59,12 +59,19 @@ internal class RecordingProxyRouting : ProxyRouting {
     }
 }
 
-/** Scripted `git`: [answers] by joined args; unknown commands behave like a missing executable (exit -1). */
+/**
+ * Scripted `git`: [answers] by joined args after the leading `-C dir` / `-c k=v` pairs; unknown commands behave like
+ * a missing executable (exit -1). [calls] keep the full command line and [cwds] the working directories.
+ */
 internal class FakeProcesses(val answers: MutableMap<String, ProcessResult> = mutableMapOf()) : ProcessRunner {
     val calls = mutableListOf<List<String>>()
+    val cwds = mutableListOf<String>()
     override fun run(command: String, args: List<String>, cwd: String): ProcessResult {
         calls += listOf(command) + args
-        return answers[args.joinToString(" ")] ?: ProcessResult(-1, "", "cannot run $command")
+        cwds += cwd
+        var rest = args
+        while (rest.size >= 2 && (rest[0] == "-C" || rest[0] == "-c")) rest = rest.drop(2)
+        return answers[rest.joinToString(" ")] ?: ProcessResult(-1, "", "cannot run $command")
     }
 }
 

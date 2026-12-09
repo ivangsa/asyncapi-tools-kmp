@@ -121,7 +121,7 @@ internal class GenerateFromTemplate(io: CliIo, private val services: CliServices
         val display = output?.takeIf { it.isNotEmpty() } ?: "."
         val directory = services.absolute(display)
         if (!forceWrite) {
-            OutputSafety(services.fs, services.processes).rejection(directory, display)?.let { message ->
+            OutputSafety(services.fs, services.processes, services.env.home).rejection(directory, display)?.let { message ->
                 throw ApplicationError(CliErrorCode.GENERATION_OUTPUT_UNSAFE, message, linkedMapOf("path" to directory))
             }
         }
