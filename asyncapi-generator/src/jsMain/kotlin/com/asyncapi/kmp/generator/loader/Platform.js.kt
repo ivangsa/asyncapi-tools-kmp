@@ -20,6 +20,7 @@ private external object NodeFs {
 @JsModule("node:os")
 private external object NodeOs {
     fun homedir(): String
+    fun tmpdir(): String
 }
 
 @JsModule("node:path")
@@ -131,10 +132,13 @@ private suspend fun awaitPromise(promise: dynamic): dynamic = suspendCoroutine {
 }
 
 public actual fun platformGitClient(): GitClient = GitClient { url, ref, dir ->
-    val args = mutableListOf("clone", "--depth", "1", "--quiet")
-    if (ref != null) args += listOf("--branch", ref)
-    args += listOf(url, dir)
-    val result = NodeChildProcess.spawnSync("git", args.toTypedArray(), js("({encoding: 'utf8'})"))
+    val env: dynamic = js("process.env")
+    val windows = js("process.platform") == "win32"
+    val git = findGit(env.PATH as String?, env.PATHEXT as String?, windows) { p -> node { NodeFs.statSync(p, js("({throwIfNoEntry: false})"))?.isFile() == true } }
+        ?: return@GitClient "cannot run git: not found on PATH"
+    val opts: dynamic = js("({encoding: 'utf8'})")
+    opts.cwd = NodeOs.tmpdir() // neutral cwd
+    val result = NodeChildProcess.spawnSync(git, gitCloneArgs(url, ref, dir).toTypedArray(), opts)
     when {
         result.error != null -> "cannot run git: ${result.error.message}"
         (result.status as Number?)?.toInt() != 0 -> ((result.stderr as String?)?.trim()).orEmpty().ifEmpty { "git exited with an error" }

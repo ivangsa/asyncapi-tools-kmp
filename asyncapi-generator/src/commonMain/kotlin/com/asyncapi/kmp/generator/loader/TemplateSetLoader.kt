@@ -312,6 +312,10 @@ internal class GitSpec(val host: String, val path: String, val ref: String?, val
     }
 
     companion object {
+        private val HOST = Regex("^[A-Za-z0-9][A-Za-z0-9.-]*(:[0-9]{1,5})?$")
+        private val SEGMENT = Regex("^[A-Za-z0-9_.~][A-Za-z0-9_.~-]*$")
+        private val REF = Regex("^[A-Za-z0-9_.][A-Za-z0-9_./-]*$")
+
         fun parse(spec: String): GitSpec? {
             val rest = spec.removePrefix("git+").removePrefix("https://")
             if (rest == spec.removePrefix("git+")) return null
@@ -323,6 +327,9 @@ internal class GitSpec(val host: String, val path: String, val ref: String?, val
             val ref = frag.substringBefore(':').ifEmpty { null }
             val subdir = frag.substringAfter(':', "").trim('/').ifEmpty { null }
             if (subdir != null && subdir.split('/').any { it == ".." }) return null
+            // Values reach `git clone` arguments and archive URLs: no option-like (`-…`) or exotic values.
+            if (!HOST.matches(host) || path.split('/').any { !SEGMENT.matches(it) }) return null
+            if (ref != null && (!REF.matches(ref) || ".." in ref)) return null
             return GitSpec(host, path, ref, subdir)
         }
     }

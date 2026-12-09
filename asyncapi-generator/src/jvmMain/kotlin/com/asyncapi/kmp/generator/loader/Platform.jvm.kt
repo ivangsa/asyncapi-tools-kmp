@@ -52,11 +52,14 @@ public actual fun platformTemplateHttp(): TemplateHttp = TemplateHttp { url, hea
 }
 
 public actual fun platformGitClient(): GitClient = GitClient { url, ref, dir ->
-    val command = mutableListOf("git", "clone", "--depth", "1", "--quiet")
-    if (ref != null) command += listOf("--branch", ref)
-    command += listOf(url, dir)
+    val windows = System.getProperty("os.name").orEmpty().startsWith("Windows", ignoreCase = true)
+    val git = findGit(System.getenv("PATH"), System.getenv("PATHEXT"), windows) { File(it).isFile }
+        ?: return@GitClient "cannot run git: not found on PATH"
+    val command = listOf(git) + gitCloneArgs(url, ref, dir)
     try {
-        val process = ProcessBuilder(command).redirectErrorStream(true).start()
+        // Neutral cwd: never the output or a user directory.
+        val process = ProcessBuilder(command).directory(File(System.getProperty("java.io.tmpdir")))
+            .redirectErrorStream(true).start()
         val output = process.inputStream.readBytes().decodeToString().trim()
         if (process.waitFor() != 0) {
             output.ifEmpty { "git exited with an error" }
