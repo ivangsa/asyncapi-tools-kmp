@@ -150,7 +150,7 @@ class CliTest {
     @Test
     fun `not yet implemented commands fail with their task`() = runTest {
         val stubs = mapOf(
-            "autocomplete" to "D.001",
+            "autocomplete" to "OQ30",
         )
         for ((path, task) in stubs) {
             val r = cli(*path.split(' ').toTypedArray(), "doc.yml", "-o", "out", "--unknown-flag")
@@ -164,7 +164,7 @@ class CliTest {
         val r = cli("autocomplete", "--json")
         assertEquals(1, r.exitCode)
         assertEquals("INTERNAL_ERROR", r.json.errorCode())
-        assertEquals(JsonPrimitive("D.001"), r.json.getValue("data").jsonObject["task"])
+        assertEquals(JsonPrimitive("OQ30"), r.json.getValue("data").jsonObject["task"])
     }
 
     @Test

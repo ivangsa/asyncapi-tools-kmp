@@ -279,7 +279,7 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 
 | id | task | deps | status |
 |---|---|---|---|
-| D.001 | fat jar + jbang catalog | C.016, G.012 | todo |
+| D.001 | fat jar (`:asyncapi-cli:shadowJar`, `asyncapi.fat-jar`) + jbang catalog (`jbang-catalog.json`); `autocomplete` → OQ30 | C.016, G.012 | done |
 | D.002 | GraalVM native-image (linux-x64/arm64, macos-arm64, windows-x64) | D.001 | todo |
 | D.003 | npm package (`@asyncapi/cli-kmp`) | C.016, G.012 | todo |
 | D.004 | Docker image | D.002 | todo |

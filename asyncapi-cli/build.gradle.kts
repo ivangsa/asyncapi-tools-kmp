@@ -3,6 +3,7 @@ import java.util.Properties
 
 plugins {
     id("asyncapi.kmp-library")
+    id("asyncapi.fat-jar")
 }
 
 // `--version` / `config versions` (D32): own version + parser + modelina, read from each module's gradle.properties.
@@ -62,7 +63,7 @@ val generateTestPaths by tasks.registering {
 
 kotlin {
     jvm {
-        // `./gradlew :asyncapi-cli:jvmRun --args="validate x.yml"`; fat jar = D.001.
+        // `./gradlew :asyncapi-cli:jvmRun --args="validate x.yml"`; fat jar: `:asyncapi-cli:shadowJar` (D.001).
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         mainRun {
             mainClass.set("com.asyncapi.kmp.cli.MainKt")
@@ -102,3 +103,7 @@ kotlin {
         }
     }
 }
+
+
+// `java -jar build/libs/asyncapi-cli-<version>-all.jar <command>` (D.001).
+fatJar { mainClass.set("com.asyncapi.kmp.cli.MainKt") }

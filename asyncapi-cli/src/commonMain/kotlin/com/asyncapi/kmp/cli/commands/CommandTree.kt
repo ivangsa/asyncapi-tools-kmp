@@ -95,7 +95,7 @@ internal fun commandTree(io: CliIo, services: CliServices): AsyncApi = AsyncApi(
     ),
     Validate(io, services),
     // @oclif/plugin-autocomplete
-    NotImplemented("autocomplete", "Display autocomplete installation instructions.", "D.001", io),
+    NotImplemented("autocomplete", "Display autocomplete installation instructions.", "OQ30", io),
 )
 
 /** Space-separated ids of every command below [command] (e.g. `config context add`), for suggestions. */

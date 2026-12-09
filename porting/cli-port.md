@@ -69,7 +69,7 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | all with input | `--proxyHost`/`--proxyPort` (main doc only, `<input>+<proxy>` suffix, Q300) | same names, shared clikt group `ProxyOptions`; both or neither (else exit 42 `PROXY_CONFIGURATION_INVALID`, oclif `dependsOn` message); port must be 1–65535 (exit 42); flags win over env; + `HTTPS_PROXY`/`HTTP_PROXY`/`NO_PROXY` env (upper or lower case); every fetch incl. remote `$ref` (D30). JVM: JVM-wide `ProxySelector`, no proxy credentials; Node: only env proxies with `NODE_USE_ENV_PROXY=1`, else exit 42 (OQ22) | same (C.003) |
 | all with input | auth (`~/.asyncapi/config.json`, `https` `$ref`s of `validate` only) | first matching entry → `Authorization: <authType> <token>` + headers, on every http(s) fetch incl. main document (D30); `**` fixed (Q301); no "No valid auth array" warning | same (C.003) |
 | all with input | fallback to `asyncapi.{json,yml,yaml}` also when an explicit input fails | only without input (Q302) | same (C.003, fixed) |
-| `autocomplete [shell]` (@oclif/plugin-autocomplete) | `-r, --refresh-cache` | stub | TBD (D.001) |
+| `autocomplete [shell]` (@oclif/plugin-autocomplete) | `-r, --refresh-cache` | stub | TBD (OQ30) |
 
 ### Commands
 
@@ -176,7 +176,7 @@ Group commands (`config`, `config auth`, `config context`, `generate`, `new`, `s
 - clikt usage errors (upstream oclif parse errors → `mapError` regexes): missing argument/required option → 50 `CLI_ARGUMENT_REQUIRED`; unknown flag, unexpected argument → 51 `CLI_FLAG_INVALID`; bad value / missing option value → 51 `CLI_FLAG_VALUE_INVALID`; mutually exclusive → 52 `CLI_OPTIONS_CONFLICT`; unknown command (and unknown flag on the root, like oclif) → 127 `COMMAND_NOT_FOUND` with `data {command, suggestion}`; interrupted (Abort, SIGINT) → 130; anything else → 1 `INTERNAL_ERROR`.
 - Library exceptions (parser, Modelina, I/O) are mapped by the task wiring them (typed, no message regexes, D20).
 - Stubs: exit 1 `INTERNAL_ERROR` "not implemented yet (<task>)"; out-of-scope commands: exit 127 `COMMAND_NOT_FOUND` with the alternative.
-- Run: `./gradlew :asyncapi-cli:jvmRun --args="..."`; Node: `node build/js/packages/asyncapi-tools-kmp-asyncapi-cli/kotlin/asyncapi-tools-kmp-asyncapi-cli.mjs ...` (after `:asyncapi-cli:jsProductionExecutableCompileSync`). Packaging: D.001/D.003.
+- Run: `./gradlew :asyncapi-cli:jvmRun --args="..."`; Node: `node build/js/packages/asyncapi-tools-kmp-asyncapi-cli/kotlin/asyncapi-tools-kmp-asyncapi-cli.mjs ...` (after `:asyncapi-cli:jsProductionExecutableCompileSync`). Fat jar (D.001): `./gradlew :asyncapi-cli:shadowJar` → `java -jar asyncapi-cli/build/libs/asyncapi-cli-<v>-all.jar ...` (Java 17+); jbang: `jbang asyncapi@asyncapi/asyncapi-tools-kmp ...` (`jbang-catalog.json`, release asset). npm: D.003.
 
 ## Modelina config (D29, C.005)
 

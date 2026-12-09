@@ -1,0 +1,10 @@
+{
+  "catalogs": {},
+  "aliases": {
+    "asyncapi": {
+      "script-ref": "https://github.com/asyncapi/asyncapi-tools-kmp/releases/download/asyncapi-cli%2Fv0.1.0/asyncapi-cli-0.1.0-all.jar",
+      "description": "AsyncAPI CLI (Kotlin Multiplatform, JVM fat jar): validate, bundle, optimize, diff, format, generate models / fromTemplate.",
+      "java": "17+"
+    }
+  }
+}

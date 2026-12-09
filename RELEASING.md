@@ -22,4 +22,6 @@ Each module is versioned and released independently.
 - Release workflow parametrized by `module` input (the old one used
   `ZenWave360/release-workflows`, single-module; not usable here as-is).
 - Snapshot workflow per changed module.
+- CLI release (`asyncapi-cli/v<VERSION>`): attach `asyncapi-cli-<VERSION>-all.jar` (`:asyncapi-cli:shadowJar`)
+  and bump the `script-ref` URL in `jbang-catalog.json` to that asset.
 - Maven Central namespace `com.asyncapi` and npm scope `@asyncapi` access for the AsyncAPI org.
