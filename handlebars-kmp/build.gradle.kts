@@ -68,6 +68,8 @@ val generateTestPaths by tasks.registering {
 
 kotlin {
     explicitApi()
+    // Spec suites run ~500 cases in one test; mocha 2s default times out under parallel builds.
+    js { nodejs { testTask { useMocha { timeout = "120s" } } } }
     sourceSets {
         commonTest {
             kotlin.srcDir(generateTestPaths)
