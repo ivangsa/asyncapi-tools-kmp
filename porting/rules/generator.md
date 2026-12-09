@@ -2,7 +2,7 @@
 
 Spec: D34–D40, `porting/cli-port.md` (generation flow). Not compatible with `@asyncapi/generator` (no React engine, npm, hooks, `AsyncAPIDocument`). Model: ZenWave `AbstractAsyncapiGenerator`.
 
-- Package `com.asyncapi.kmp.generator`; depends on parser, modelina, handlebars-kmp, js-interpreter-kmp (G.012 only).
+- Package `com.asyncapi.kmp.generator`; depends on parser, modelina, handlebars-kmp, external `io.zenwave360.js:js-interpreter-kmp` (D42; G.012 script helpers only, `implementation`).
 - Built-in `html` set: module `asyncapi-generator-html` (package `com.asyncapi.kmp.generator.html`), registered via `BuiltInTemplateSets.withLazy` + the `HelperLibrary` hook; `asyncapi-generator` stays free of the bundle.
 - AsyncAPI 3.x only; 2.x and documents outside the manifest `asyncapi` range rejected with a diagnostic.
 - Template input (D35) = resolved map (parser ids) + per-slot context + JSONPath + semantic helpers. AsyncAPI 3 semantics (role × action → producer/consumer, services by tag, operation messages ⊆ channel messages, reply, filters) only in semantic helpers, each tested on the D11 corpus. No typed document layer.
@@ -13,9 +13,11 @@ Spec: D34–D40, `porting/cli-port.md` (generation flow). Not compatible with `@
 - Commits: `feat(G.0xx): ...` for engine/features, `port(G.0xx): <upstream name>` for ports (JSONPath, openapi-sampler, markdown-template).
 
 ## Script-helper contract (D38, G.012; shared with ZenWave SDK)
-Provisional until G.012 lands; any change here = note in the G.012 commit.
-- Files: `helpers/*.js` in the set, evaluated once per set in one sandboxed `js-interpreter-kmp` context (no `require`, I/O, timers).
-- Registration: every top-level `function` declaration not starting with `_` = helper of the same name; name clash with a built-in helper = load error.
-- Call: `name(...params, options)`; `options.hash` = hash args, `options.data.root` = root context; values are live read-only views of the template context (maps/lists/primitives).
-- Return: string inserted escaped (`{{ }}`) or raw (`{{{ }}}`); other values → JS `String()`; `undefined`/`null` → empty.
-- v1: inline helpers only (no `options.fn`/`options.inverse` block helpers).
+Final (G.012). Engine: `io.zenwave360.js:js-interpreter-kmp` (D42), `JsEngine.callHelper`; same rules as its `docs/host-contract.md`.
+- Files: `helpers/*.js` (not subdirectories) in the set, evaluated once per run, in path order, in one sandboxed `js-interpreter-kmp` context (no `require`, I/O, timers, `console`). Eval error (syntax, throw, budget) = `TEMPLATE_SCRIPT_FAILED` (source = script path).
+- Registration: every top-level `function` declaration not starting with `_` = helper of the same name (`_name` = private, callable from other scripts); name clash with a built-in helper (`TemplateGenerator.builtInHelperNames` or Handlebars core `each`/`if`/`unless`/`with`/`log`/`lookup`/`helperMissing`/`blockHelperMissing`) = `TEMPLATE_SCRIPT_HELPER_CLASH`, nothing rendered.
+- Call: `name(...params, options)`; `options.hash` = hash args, `options.data.root` = root context, `options.name` = helper name; `this` not passed. Values are live read-only views of the template context (maps/lists/primitives; lazy, by identity, never copied: cyclic documents OK; writes throw `TypeError`). A missing path = `null`.
+- Return: string inserted escaped (`{{ }}`) or raw (`{{{ }}}`); boolean/number kept as values (so `{{#if (fn)}}` works; rendered like JS `String()`); other values → JS `String()`; `undefined`/`null` → empty.
+- Limits: 10,000,000 steps (loop iterations + calls) and 10 s wall clock per eval and per helper call; deep recursion = `RangeError`. A failing call = `TEMPLATE_RENDER_FAILED`.
+- Trust: scripts of remote sets (https, git) run only with `--trust-template-scripts` (`LoadOptions.trustTemplateScripts`); otherwise the run fails with `TEMPLATE_SCRIPTS_UNTRUSTED` (CLI exit 21). Local, zip and built-in sets are trusted.
+- v1: inline helpers only (block use `{{#name}}` = render error; no `options.fn`/`options.inverse`).

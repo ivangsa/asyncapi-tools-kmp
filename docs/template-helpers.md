@@ -1,6 +1,6 @@
 # Template helpers (G.005)
 
-Built-in Handlebars helpers of every template set (D35, D37). Source: `AsyncApiHelpers` in `asyncapi-generator`. Registered by `TemplateGenerator` on every run, before extra `HelperLibrary` instances (G.012 script helpers, user code), which may override names.
+Built-in Handlebars helpers of every template set (D35, D37). Source: `AsyncApiHelpers` in `asyncapi-generator`. Registered by `TemplateGenerator` on every run, before extra `HelperLibrary` instances (user code). Script helpers (`helpers/*.js`, G.012, contract in `porting/rules/generator.md`) may not reuse a built-in or Handlebars core name (`TEMPLATE_SCRIPT_HELPER_CLASH`).
 
 ## Conventions
 - Arguments are map-contract values (maps, lists, primitives). Document nodes are compared by identity.

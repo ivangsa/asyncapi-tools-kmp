@@ -55,6 +55,8 @@ kotlin {
             api(project(":asyncapi-modelina"))
             // D37: template engine (HelperLibrary exposes Handlebars)
             api(project(":handlebars-kmp"))
+            // D38/D42: set `helpers/*.js` script helpers (G.012); internal, not exposed
+            implementation(libs.js.interpreter.kmp)
             // manifest YAML reader (same one the parser uses)
             implementation(libs.json.schema.ref.parser.kmp)
         }

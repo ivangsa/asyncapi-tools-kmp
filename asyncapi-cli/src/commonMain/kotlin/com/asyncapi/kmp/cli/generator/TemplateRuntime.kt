@@ -29,7 +29,7 @@ import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
 internal class TemplateRuntime(private val services: CliServices) {
     /**
      * Helper libraries registered on every run besides the generator's own `AsyncApiHelpers`: the `html` set's embed
-     * helpers. G.012 script helpers come per set, not from here.
+     * helpers. Script helpers (G.012) come per set from its `helpers/` scripts (`.js`), not from here.
      */
     fun helperLibraries(): List<HelperLibrary> = listOf(HtmlTemplateSet.HELPERS)
 

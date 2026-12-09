@@ -7,6 +7,7 @@ import com.asyncapi.kmp.cli.testing.CliResult
 import com.asyncapi.kmp.cli.testing.TestPaths
 import com.asyncapi.kmp.cli.testing.TestWorld
 import com.asyncapi.kmp.cli.testing.readTextFile
+import com.asyncapi.kmp.cli.testing.storedZip
 import com.asyncapi.kmp.cli.testing.withWorld
 import com.asyncapi.kmp.generator.loader.platformTemplateFileSystem
 import kotlinx.coroutines.test.runTest
@@ -447,6 +448,35 @@ class TemplateCommandsTest {
         }
     }
 
+    @Test
+    fun `remote set scripts run only with trust-template-scripts`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            write("doc.yml", streetlights)
+            val url = "https://templates.example.com/scripted.zip"
+            transport.responses[url] = TransportResponse(
+                200,
+                storedZip(
+                    mapOf(
+                        "asyncapi-template.yaml" to "name: scripted\ntemplates:\n  - {slot: common, template: t.hbs, target: t.txt}\n",
+                        "t.hbs" to "{{hi asyncapi.info.title}}",
+                        "helpers/hi.js" to "function hi(title) { return 'Hi ' + title; }",
+                    ),
+                ),
+            )
+            val refused = run("generate", "fromTemplate", "doc.yml", url, "-o", "out", "--json")
+            assertEquals(21, refused.exitCode, refused.stdout)
+            assertEquals("GENERATION_FAILED", refused.errorCode())
+            assertTrue("--trust-template-scripts" in refused.stdout, refused.stdout)
+            assertFalse(fs.isFile(path("work/out/t.txt")))
+
+            val trusted = run("generate", "fromTemplate", "doc.yml", url, "-o", "out", "--trust-template-scripts")
+            assertEquals(0, trusted.exitCode, trusted.stderr)
+            assertEquals("Hi Streetlights Kafka API", read(path("work/out/t.txt")))
+            // the second run used the cache: trust is per run, not cached
+            assertEquals(1, transport.calls.size)
+        }
+    }
+
     // --- generate client (D40) ---
 
     @Test
@@ -477,6 +507,8 @@ class TemplateCommandsTest {
             assertEquals(0, gen.exitCode, gen.stderr)
             assertEquals(listOf("index.md"), tree("out").keys.toList())
             assertTrue(read(path("work/out/index.md")).contains("# Streetlights Kafka API"))
+            // the sample script helper runs (local sets are trusted)
+            assertTrue(read(path("work/out/index.md")).contains("Hello Streetlights Kafka API"))
         }
     }
 

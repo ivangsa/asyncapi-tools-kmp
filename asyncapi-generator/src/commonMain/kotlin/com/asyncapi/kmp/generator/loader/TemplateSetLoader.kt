@@ -266,7 +266,10 @@ public class TemplateSetLoader @JvmOverloads constructor(
         public const val MANIFEST_MISSING: String = "TEMPLATE_SET_MANIFEST_MISSING"
         /** Diagnostic code: a `templates[].template` file is not in the set (pointer `/templates/<i>/template`). */
         public const val FILE_MISSING: String = "TEMPLATE_SET_FILE_MISSING"
-        /** Diagnostic code (warning): remote helper scripts not trusted (D38). */
+        /**
+         * Diagnostic code: remote helper scripts not trusted (D38). A warning from the loader; an error from
+         * [com.asyncapi.kmp.generator.TemplateGenerator], which does not run such a set.
+         */
         public const val SCRIPTS_UNTRUSTED: String = "TEMPLATE_SCRIPTS_UNTRUSTED"
         /** Diagnostic code (warning): cache entry not written. */
         public const val CACHE_WRITE_FAILED: String = "TEMPLATE_CACHE_WRITE_FAILED"

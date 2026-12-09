@@ -262,7 +262,7 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 | G.009 | `sampleOf` = openapi-sampler port + goldens | openapi-sampler | G.005 | done |
 | G.010 | `markdown` set + goldens on D11 corpus | markdown-template 2.0.0 | G.008, G.009 | done |
 | G.011 | `html` set + vendored react-component standalone bundle; smoke (own module `asyncapi-generator-html`: `HtmlTemplateSet.register` + `HELPERS`, keeps the ~3 MB bundle out of `asyncapi-generator`) | html-template 3.5.6 | G.008 | done |
-| G.012 | script helpers: `helpers/*.js` via external `io.zenwave360.js:js-interpreter-kmp` (D42), `--trust-template-scripts` (D38) | | G.008, published js-interpreter-kmp | todo |
+| G.012 | script helpers: `helpers/*.js` via external `io.zenwave360.js:js-interpreter-kmp` (D42), `--trust-template-scripts` (D38) | | G.008, published js-interpreter-kmp | done |
 | J.R | remove module `js-interpreter-kmp` (+ Q200–Q239 rows, test262 pins) once the external artifact is published (D42) | | published js-interpreter-kmp | todo |
 
 ## Phase C3/C4: bundle, optimize, diff

@@ -10,8 +10,8 @@ public enum class TemplateSetOrigin(public val remote: Boolean) {
 }
 
 /**
- * A `helpers/` scripts (`.js`) script (D38). [trusted] is only recorded here; running scripts is G.012, which must skip
- * untrusted ones.
+ * A `.js` script in `helpers/` (D38). [trusted] = local/built-in set, or remote with `--trust-template-scripts`;
+ * [com.asyncapi.kmp.generator.TemplateGenerator] refuses to run a set with an untrusted script (G.012).
  */
 public class HelperScript(public val path: String, public val source: String, public val trusted: Boolean) {
     override fun toString(): String = "HelperScript($path, trusted=$trusted)"

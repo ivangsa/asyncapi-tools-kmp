@@ -121,12 +121,20 @@ internal class NewTemplate(io: CliIo, private val services: CliServices) :
             |# {{asyncapi.info.title}}
             |
             |Version: {{asyncapi.info.version}}
+            |
+            |{{greeting asyncapi.info.title}}
             |""".trimMargin(),
         "partials/header.hbs" to "<!-- {{asyncapi.info.title}} -->\n",
         "helpers/greeting.js" to """
-            |// Sample helper. Remote sets need --trust-template-scripts (D38). Execution is G.012.
-            |function greeting(name) {
-            |  return "Hello " + name;
+            |// Helpers: every top-level function not starting with _ is a template helper of the same name,
+            |// called as name(...params, options) (options.hash, options.data.root). Sandboxed: no require, I/O or timers.
+            |// Remote sets run scripts only with --trust-template-scripts (D38).
+            |function greeting(name, options) {
+            |  return _hello() + " " + name;
+            |}
+            |
+            |function _hello() {
+            |  return "Hello";
             |}
             |""".trimMargin(),
     )

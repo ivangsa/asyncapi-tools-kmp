@@ -17,7 +17,7 @@ import kotlin.jvm.JvmOverloads
  *
  * Helper names must be unique: a library must not reuse a name of [AsyncApiHelpers.NAMES] or of another library.
  * [helperNames] declares them; [TemplateGenerator.builtInHelperNames] is their union. A set's script helper (G.012)
- * whose name is in that union is a load error.
+ * whose name is in that union is an error ([TemplateGenerator.SCRIPT_HELPER_CLASH]).
  */
 public fun interface HelperLibrary {
     public fun register(handlebars: Handlebars, semantics: AsyncApiSemantics)
@@ -87,6 +87,11 @@ public class GenerationResult internal constructor(
  * `templates[]` entry, in manifest order, once per item of its **Slot** ([SlotWalker] documents items and keys):
  * `when` → `target` → template (`.hbs` rendered with the set's partials; other files copied verbatim).
  *
+ * Script helpers (D38, G.012): the set's `helpers/` scripts (`.js`) are evaluated once per run in a sandboxed JS engine and their
+ * public top-level functions registered as helpers (contract: `porting/rules/generator.md`). Untrusted (remote, without
+ * `--trust-template-scripts`) scripts, script errors and names clashing with [builtInHelperNames] or a Handlebars core
+ * helper are diagnostics, and nothing is rendered.
+ *
  * Template context (D35): option values at the top level and under `options`, `asyncapi` (the document), `role`,
  * then the slot keys. Built-in options (OQ27): `role` (default `provider`), `operationIds`, `excludeOperationIds`,
  * `bindingTypes` (comma-separated) select the **Services**. `when` and `target` are rendered without HTML escaping;
@@ -150,6 +155,9 @@ public class TemplateGenerator @JvmOverloads constructor(
             handlebars.registerPartials(set.partials)
             AsyncApiHelpers(manifest.models).register(handlebars, semantics)
             for (library in helperLibraries) library.register(handlebars, semantics, set)
+            if (!ScriptHelpers.register(handlebars, set.helpers, builtInHelperNames + ScriptHelpers.HANDLEBARS_CORE, diagnostics)) {
+                return GenerationResult(emptyList(), diagnostics.toList())
+            }
 
             renderModels()
             val base = LinkedHashMap<String, Any?>()
@@ -322,6 +330,12 @@ public class TemplateGenerator @JvmOverloads constructor(
 
         /** Diagnostic code: the manifest `models` entry failed (Modelina). */
         public const val MODELS_FAILED: String = "TEMPLATE_MODELS_FAILED"
+
+        /** Diagnostic code: a `.js` script in `helpers/` failed to evaluate (syntax error, throw, budget); source = script path. */
+        public const val SCRIPT_FAILED: String = "TEMPLATE_SCRIPT_FAILED"
+
+        /** Diagnostic code: a script helper is named like a built-in helper ([builtInHelperNames], Handlebars core). */
+        public const val SCRIPT_HELPER_CLASH: String = "TEMPLATE_SCRIPT_HELPER_CLASH"
 
         /** Diagnostic code: the output is not empty and `forceWrite` is off. */
         public const val OUTPUT_NOT_EMPTY: String = "OUTPUT_NOT_EMPTY"

@@ -43,7 +43,8 @@ import kotlin.coroutines.cancellation.CancellationException
  * an error (upstream prompts unless `--no-interactive` or `--json`).
  *
  * npm flags (`--install`, registry, hooks, `--map-base-url`, `--debug`, `--watch`) are rejected (D40).
- * `--trust-template-scripts` is accepted; scripts are not run until G.012. Helper libraries come from
+ * `--trust-template-scripts` lets a remote set's `helpers/` scripts (`.js`) run (D38, G.012); without it such a set fails
+ * (`TEMPLATE_SCRIPTS_UNTRUSTED`, exit 21). Helper libraries come from
  * [TemplateRuntime.helperLibraries]. `--config` failures use the same codes as `generate models` ([loadConfigFile]).
  * `--json` `generatedFiles` = files written by this run; `keptFiles` = existing files left as they were.
  *
@@ -69,7 +70,7 @@ internal class GenerateFromTemplate(io: CliIo, private val services: CliServices
     private val configPath by option("--config", help = "YAML or JSON file of template options. -p overrides it.")
     private val trustScripts by option(
         "--trust-template-scripts",
-        help = "Trust helper scripts shipped by a remote template set (D38). Running them is G.012.",
+        help = "Run helper scripts (helpers/*.js) shipped by a remote (https, git) template set (D38).",
     ).flag()
     private val noCache by option("--no-cache", help = "Do not read or write the template cache (D36).").flag()
     private val noInteractive by option("--no-interactive", help = "Disable interactive mode (no-op: this CLI never prompts).").flag()

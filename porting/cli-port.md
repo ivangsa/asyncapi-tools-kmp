@@ -114,7 +114,7 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | | `--proxyHost`, `--proxyPort` | same (D30) | same |
 | | `-i, --install`, `--debug`, `-w, --watch`, `-d, --disable-hook`, `--map-base-url`, `--registry-url`, `--registry-auth`, `--registry-token` | npm/hook/watch features: exit 51 `CLI_FLAG_INVALID` with explanation (D40) | rejected |
 | | `--no-interactive` | never interactive (missing document or set: exit 50 `CLI_ARGUMENT_REQUIRED`) | no-op |
-| | – | `--config <yaml\|json>` template options (`-p` wins), `--trust-template-scripts` (accepted, scripts G.012), `--no-cache` (D36, OQ28) | added |
+| | – | `--config <yaml\|json>` template options (`-p` wins), `--trust-template-scripts` (remote `helpers/*.js` run only with it, else exit 21, G.012), `--no-cache` (D36, OQ28) | added |
 | | `--registry-url`, `--registry-auth`, `--registry-token` | npm registry: error (D40) | rejected |
 | | `-d, --disable-hook` (multiple) | no hooks: error (D40) | rejected |
 | | `--map-base-url` | error (cli-port table) | rejected |
