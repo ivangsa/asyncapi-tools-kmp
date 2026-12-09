@@ -2,10 +2,10 @@ package com.asyncapi.kmp.cli.commands
 
 import com.asyncapi.kmp.cli.CliIo
 import com.asyncapi.kmp.cli.CliServices
-import com.asyncapi.kmp.cli.document.DocumentText
 import com.asyncapi.kmp.cli.errors.ApplicationError
 import com.asyncapi.kmp.cli.errors.CliErrorCode
 import com.asyncapi.kmp.cli.errors.CliSignal
+import com.asyncapi.kmp.cli.generator.OutputFileSystem
 import com.asyncapi.kmp.cli.generator.OutputSafety
 import com.asyncapi.kmp.cli.generator.TemplateRuntime
 import com.asyncapi.kmp.cli.generator.toPlain
@@ -13,14 +13,15 @@ import com.asyncapi.kmp.cli.input.ProxyOptions
 import com.asyncapi.kmp.cli.input.ProxySettings
 import com.asyncapi.kmp.cli.input.Specification
 import com.asyncapi.kmp.cli.input.applicationErrorCause
-import com.asyncapi.kmp.cli.io.FileFailure
 import com.asyncapi.kmp.cli.io.FileSystemException
 import com.asyncapi.kmp.cli.output.StructuredOutput
 import com.asyncapi.kmp.generator.AsyncApiSemantics
+import com.asyncapi.kmp.generator.GeneratedFileStatus
 import com.asyncapi.kmp.generator.GeneratorOutput
 import com.asyncapi.kmp.generator.GeneratorSettings
 import com.asyncapi.kmp.generator.TemplateGenerator
 import com.asyncapi.kmp.generator.TemplateSetManifest
+import com.asyncapi.kmp.generator.loader.platformTemplateFileSystem
 import com.asyncapi.kmp.parser.AsyncApiDiagnostic
 import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
 import com.github.ajalt.clikt.parameters.arguments.argument
@@ -40,7 +41,8 @@ import kotlin.coroutines.cancellation.CancellationException
  *
  * npm flags (`--install`, registry, hooks, `--map-base-url`, `--debug`, `--watch`) are rejected (D40).
  * `--trust-template-scripts` is accepted; scripts are not run until G.012. Helper libraries come from
- * [TemplateRuntime.helperLibraries] (G.005 plugs in there).
+ * [TemplateRuntime.helperLibraries]. `--config` failures use the same codes as `generate models` ([loadConfigFile]).
+ * `--json` `generatedFiles` = files written by this run; `keptFiles` = existing files left as they were.
  *
  * Upstream: src/apps/cli/commands/generate/fromTemplate.ts, internal/base/BaseGeneratorCommand.ts
  */
@@ -131,7 +133,7 @@ internal class GenerateFromTemplate(io: CliIo, private val services: CliServices
                 document,
                 set,
                 optionValues,
-                GeneratorOutput.directory(directory),
+                GeneratorOutput.directory(directory, OutputFileSystem(services.fs, platformTemplateFileSystem())),
                 GeneratorSettings(forceWrite = true, noOverwrite = noOverwrite),
             )
         } catch (e: CliSignal) {
@@ -148,7 +150,10 @@ internal class GenerateFromTemplate(io: CliIo, private val services: CliServices
                 "source" to describeSource(services, documentInput, spec),
                 "template" to setSpec,
                 "outputDirectory" to directory,
-                "generatedFiles" to services.listTree(directory),
+                "generatedFiles" to result.files.filter { it.status == GeneratedFileStatus.WRITTEN }.map { services.fs.resolve(directory, it.path) }.sorted(),
+                "keptFiles" to result.files.filter { it.status != GeneratedFileStatus.WRITTEN }.map {
+                    linkedMapOf("path" to services.fs.resolve(directory, it.path), "status" to it.status.name.lowercase())
+                },
                 "logs" to listOf(line),
                 "watching" to false,
                 "diagnostics" to (loaded.diagnostics + result.diagnostics).map { it.toPlain() },
@@ -191,32 +196,8 @@ internal class GenerateFromTemplate(io: CliIo, private val services: CliServices
 
     private suspend fun loadConfig(): Map<String, Any?> {
         val path = configPath ?: return emptyMap()
-        val absolute = services.absolute(path)
-        val text = try {
-            services.fs.readText(absolute)
-        } catch (e: FileSystemException) {
-            val code = if (e.failure == FileFailure.NOT_FOUND) CliErrorCode.FILE_NOT_FOUND else CliErrorCode.FILE_READ_FAILED
-            throw ApplicationError(code, "Could not read config file $path: ${e.message}", linkedMapOf("path" to absolute), cause = e)
-        }
-        val value = try {
-            DocumentText.load(text)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Throwable) {
-            throw ApplicationError(
-                CliErrorCode.CLI_FLAG_VALUE_INVALID,
-                "Invalid config file $path: ${e.message}",
-                linkedMapOf("path" to absolute),
-                cause = e,
-            )
-        }
-        val map = value as? Map<*, *> ?: throw ApplicationError(
-            CliErrorCode.CLI_FLAG_VALUE_INVALID,
-            "Config file $path must be an object.",
-            linkedMapOf("path" to absolute),
-        )
         val copy = linkedMapOf<String, Any?>()
-        map.forEach { (key, item) -> if (key is String) copy[key] = item }
+        services.loadConfigFile(path).forEach { (key, item) -> if (key is String) copy[key] = item }
         return copy
     }
 

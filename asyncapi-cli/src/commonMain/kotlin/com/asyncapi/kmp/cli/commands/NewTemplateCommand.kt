@@ -46,19 +46,11 @@ internal class NewTemplate(io: CliIo, private val services: CliServices) :
                 services.writeOutput(target, text)
             }
         } catch (e: FileSystemException) {
-            throw ApplicationError(
-                CliErrorCode.TEMPLATE_COPY_FAILED,
-                "Unable to create the project. ${e.message}",
-                linkedMapOf("path" to directory),
-                cause = e,
-            )
+            val code = if (e.failure == FileFailure.PERMISSION_DENIED) CliErrorCode.FILE_PERMISSION_DENIED else CliErrorCode.TEMPLATE_COPY_FAILED
+            throw ApplicationError(code, "Unable to create the project. ${e.message}", linkedMapOf("path" to directory), cause = e)
         } catch (e: ApplicationError) {
-            throw ApplicationError(
-                CliErrorCode.TEMPLATE_COPY_FAILED,
-                "Unable to create the project. ${e.message}",
-                linkedMapOf("path" to directory),
-                cause = e,
-            )
+            // keep the write failure's code (30/31/35, `writeOutput`)
+            throw ApplicationError(e.code, "Unable to create the project. ${e.message}", linkedMapOf("path" to directory), cause = e)
         }
         log("Template set '$manifestName' created at $projectName")
         log("Next: asyncapi generate fromTemplate <asyncapi> $projectName")

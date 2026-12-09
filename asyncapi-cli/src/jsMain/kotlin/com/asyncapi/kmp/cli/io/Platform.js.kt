@@ -10,6 +10,7 @@ import com.asyncapi.kmp.cli.input.ProxySource
 private external object NodeFs {
     fun readFileSync(path: dynamic, encoding: String): String
     fun writeFileSync(path: String, data: String, encoding: String)
+    fun writeFileSync(path: String, data: dynamic)
     fun mkdirSync(path: String, options: dynamic)
     fun statSync(path: String, options: dynamic): dynamic
     fun readdirSync(path: String): Array<String>
@@ -61,6 +62,11 @@ private object PlatformFileSystem : FileSystem {
     override fun readText(path: String): String = io(path) { NodeFs.readFileSync(path, "utf8") }
 
     override fun writeText(path: String, text: String) = io(path) { NodeFs.writeFileSync(path, text, "utf8") }
+
+    override fun writeBytes(path: String, bytes: ByteArray) = io(path) {
+        val data = bytes.unsafeCast<org.khronos.webgl.Int8Array>()
+        NodeFs.writeFileSync(path, org.khronos.webgl.Uint8Array(data.buffer, data.byteOffset, data.length))
+    }
 
     override fun createDirectories(path: String) = io(path) { NodeFs.mkdirSync(path, js("({recursive: true})")) }
 

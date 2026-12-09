@@ -82,6 +82,40 @@ class TemplateCommandsTest {
     }
 
     @Test
+    fun `json generatedFiles lists only the files this run wrote`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            fixture()
+            write("out/unrelated.txt", "not generated")
+            val r = run("generate", "fromTemplate", "doc.yml", "sdk", "-o", "out", "--force-write", "-n", "index.md", "--json")
+            assertEquals(0, r.exitCode, r.stdout)
+            val files = r.data().getValue("generatedFiles").jsonArray.map { it.jsonPrimitive.content }
+            assertTrue(files.none { it.endsWith("unrelated.txt") }, files.toString())
+            assertTrue(files.any { it.endsWith("consumers.md") }, files.toString())
+            assertEquals(files.size, tree("out").size - 1)
+            val again = run("generate", "fromTemplate", "doc.yml", "sdk", "-o", "out", "--force-write", "-n", "index.md", "--json")
+            val written = again.data().getValue("generatedFiles").jsonArray.map { it.jsonPrimitive.content }
+            assertTrue(written.none { it.endsWith("index.md") }, written.toString())
+            val kept = again.data().getValue("keptFiles").jsonArray.map { it.jsonObject }
+            val status = kept.associate { it.getValue("path").jsonPrimitive.content to it.getValue("status").jsonPrimitive.content }
+            assertEquals("kept_no_overwrite", status[path("work/out/index.md")], status.toString())
+            // consumers.md is an `overwrite: false` entry of the fixture
+            assertEquals("kept_existing", status[path("work/out/consumers.md")], status.toString())
+        }
+    }
+
+    @Test
+    fun `write failure exits 35`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            fixture()
+            // a file where the generator needs a directory
+            write("out/channels", "in the way")
+            val r = run("generate", "fromTemplate", "doc.yml", "sdk", "-o", "out", "--force-write", "--json")
+            assertEquals(35, r.exitCode, r.stdout)
+            assertEquals("FILE_WRITE_FAILED", r.errorCode())
+        }
+    }
+
+    @Test
     fun `output defaults to the current directory`() = runTest(timeout = 3.minutes) {
         withWorld {
             fixture()
@@ -101,6 +135,16 @@ class TemplateCommandsTest {
             assertTrue(tree("out").keys.any { it.startsWith("servers/") })
             val bad = run("generate", "fromTemplate", "doc.yml", "sdk", "-o", "out2", "--config", "missing.yaml", "--json")
             assertEquals(30, bad.exitCode, bad.stdout)
+            assertEquals("FILE_NOT_FOUND", bad.errorCode())
+            // same codes as generate models --config
+            write("bad.yaml", "a: [1\n")
+            val invalid = run("generate", "fromTemplate", "doc.yml", "sdk", "-o", "out2", "--config", "bad.yaml", "--json")
+            assertEquals(51, invalid.exitCode, invalid.stdout)
+            assertEquals("CLI_FLAG_VALUE_INVALID", invalid.errorCode())
+            write("list.yaml", "- a\n")
+            val notObject = run("generate", "fromTemplate", "doc.yml", "sdk", "-o", "out2", "--config", "list.yaml", "--json")
+            assertEquals(51, notObject.exitCode, notObject.stdout)
+            assertEquals("CLI_FLAG_VALUE_INVALID", notObject.errorCode())
         }
     }
 
@@ -320,8 +364,38 @@ class TemplateCommandsTest {
             transport.calls.clear()
             transport.responses[first] = TransportResponse(302, ByteArray(0), "http://evil.example.com/x.zip")
             val refused = run("generate", "fromTemplate", "doc.yml", first, "-o", "out", "--json")
-            assertTrue(refused.exitCode != 0)
+            assertEquals(43, refused.exitCode, refused.stdout)
+            assertEquals("HTTP_RESPONSE_ERROR", refused.errorCode())
             assertEquals(1, transport.calls.size)
+        }
+    }
+
+    @Test
+    fun `too many redirects exit 43`() = runTest {
+        withWorld {
+            fixture()
+            val loop = "https://templates.example.com/loop.zip"
+            transport.responses[loop] = TransportResponse(302, ByteArray(0), loop)
+            val r = run("generate", "fromTemplate", "doc.yml", loop, "-o", "out", "--json")
+            assertEquals(43, r.exitCode, r.stdout)
+            assertEquals("HTTP_RESPONSE_ERROR", r.errorCode())
+            assertEquals(11, transport.calls.size)
+        }
+    }
+
+    @Test
+    fun `auth for host A is not sent after a redirect to host B`() = runTest {
+        withWorld {
+            fixture()
+            services.auth.add(AuthEntry("https://a.example.com/**", "secret-a", authType = "Token"))
+            val first = "https://a.example.com/sdk.zip"
+            val second = "https://b.example.com/sdk.zip"
+            transport.responses[first] = TransportResponse(302, ByteArray(0), second)
+            run("generate", "fromTemplate", "doc.yml", first, "-o", "out", "--json")
+            assertEquals(listOf(first, second), transport.calls.map { it.url })
+            assertEquals("Token secret-a", transport.calls[0].headers["Authorization"])
+            assertTrue(transport.calls[1].headers.values.none { "secret-a" in it }, transport.calls[1].headers.toString())
+            assertEquals(null, transport.calls[1].headers["Authorization"])
         }
     }
 
@@ -330,7 +404,8 @@ class TemplateCommandsTest {
         withWorld {
             fixture()
             val r = run("generate", "fromTemplate", "doc.yml", "http://example.com/sdk.zip", "--json")
-            assertTrue(r.exitCode != 0, r.stdout)
+            assertEquals(40, r.exitCode, r.stdout)
+            assertEquals("URL_FETCH_FAILED", r.errorCode())
             assertTrue(transport.calls.isEmpty())
         }
     }
@@ -390,6 +465,17 @@ class TemplateCommandsTest {
             assertEquals(0, r.exitCode, r.stderr)
             assertEquals(streetlights.replace("\r\n", "\n"), read(path("work/withdoc/asyncapi.yaml")))
             assertTrue(read(path("work/withdoc/asyncapi-template.yaml")).contains("name: \"Named\""))
+        }
+    }
+
+    @Test
+    fun `new template keeps the code of a write failure`() = runTest {
+        withWorld {
+            // the manifest path is a directory: the write fails with 31 or 35 depending on the platform, never 21
+            fs.createDirectories(path("work/project/asyncapi-template.yaml"))
+            val r = run("new", "template", "--force-write", "--json")
+            assertTrue(r.exitCode == 31 || r.exitCode == 35, r.stdout)
+            assertTrue(r.errorCode() == "FILE_PERMISSION_DENIED" || r.errorCode() == "FILE_WRITE_FAILED", r.stdout)
         }
     }
 

@@ -4,6 +4,7 @@ import com.asyncapi.kmp.cli.CliServices
 import com.asyncapi.kmp.cli.errors.ApplicationError
 import com.asyncapi.kmp.cli.errors.CliErrorCode
 import com.asyncapi.kmp.cli.errors.CliSignal
+import com.asyncapi.kmp.cli.commands.redactUrl
 import com.asyncapi.kmp.cli.input.ProxySettings
 import com.asyncapi.kmp.generator.HelperLibrary
 import com.asyncapi.kmp.generator.html.HtmlTemplateSet
@@ -56,7 +57,9 @@ internal class TemplateRuntime(private val services: CliServices) {
 
     /**
      * Binary GET used by [TemplateSetLoader]. Redirects (max 10) are followed here so each hop is proxied and
-     * authenticated. An https → http redirect is refused. Proxy and auth [ApplicationError]s leave as [CliSignal].
+     * authenticated for its own URL (auth of one host is never sent to another). Proxy/auth errors keep their codes;
+     * more than 10 redirects or an https → non-https redirect abort with `HTTP_RESPONSE_ERROR` (43); all leave as
+     * [CliSignal]. Status and network failures are the loader's diagnostics (a git set then falls back to `git`).
      */
     fun templateHttp(proxy: ProxySettings): TemplateHttp = TemplateHttp { url, headers -> download(proxy, url, headers) }
 
@@ -75,10 +78,12 @@ internal class TemplateRuntime(private val services: CliServices) {
             val response = services.templateTransport.get(current, hopHeaders, proxy.proxyFor(current))
             val location = response.location
             if (response.status in 300..399 && response.status != 304 && !location.isNullOrBlank()) {
-                if (++redirects > MAX_REDIRECTS) throw RuntimeException("too many redirects: $url")
+                if (++redirects > MAX_REDIRECTS) {
+                    throw httpFailure(CliErrorCode.HTTP_RESPONSE_ERROR, "Too many redirects (more than $MAX_REDIRECTS) downloading template set ${redactUrl(url)}.", url)
+                }
                 val next = resolveRedirect(current, location)
                 if (current.startsWith("https://") && !next.startsWith("https://")) {
-                    throw RuntimeException("refusing redirect from https to non-https: $next")
+                    throw httpFailure(CliErrorCode.HTTP_RESPONSE_ERROR, "Refusing redirect from https to non-https: ${redactUrl(next)}.", next)
                 }
                 current = next
                 hopHeaders = try {
@@ -92,14 +97,17 @@ internal class TemplateRuntime(private val services: CliServices) {
         }
     }
 
+    private fun httpFailure(code: CliErrorCode, message: String, url: String) =
+        CliSignal(ApplicationError(code, message, linkedMapOf("url" to redactUrl(url))))
+
     /** Load failure → CLI error. Callers unwrap [CliSignal] around [TemplateSetLoader.load]. */
     fun loadError(diagnostics: List<AsyncApiDiagnostic>): ApplicationError {
         val errors = diagnostics.filter { it.severity == AsyncApiDiagnosticSeverity.ERROR }
         val first = errors.firstOrNull()
         val code = when (first?.code) {
             TemplateSetLoader.NOT_FOUND -> CliErrorCode.TEMPLATE_NOT_FOUND
-            TemplateSetLoader.FETCH_FAILED ->
-                if (first.message.contains("HTTP ")) CliErrorCode.HTTP_RESPONSE_ERROR else CliErrorCode.URL_FETCH_FAILED
+            TemplateSetLoader.HTTP_STATUS -> CliErrorCode.HTTP_RESPONSE_ERROR
+            TemplateSetLoader.FETCH_FAILED, TemplateSetLoader.INSECURE_URL -> CliErrorCode.URL_FETCH_FAILED
             else -> CliErrorCode.GENERATION_FAILED
         }
         return ApplicationError(

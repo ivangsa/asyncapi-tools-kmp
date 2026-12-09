@@ -176,7 +176,7 @@ class TemplateSetLoaderTest {
 
     @Test
     fun `http failures are diagnostics`() = runTest {
-        assertEquals(TemplateSetLoader.FETCH_FAILED, loader().load(url).diagnostics.single().code)
+        assertEquals(TemplateSetLoader.HTTP_STATUS, loader().load(url).diagnostics.single().code)
         http.failing += url
         val failed = loader().load(url).diagnostics.single()
         assertEquals(TemplateSetLoader.FETCH_FAILED, failed.code)

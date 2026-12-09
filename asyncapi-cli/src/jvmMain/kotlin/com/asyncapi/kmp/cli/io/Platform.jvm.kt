@@ -42,6 +42,11 @@ private object PlatformFileSystem : FileSystem {
         Unit
     }
 
+    override fun writeBytes(path: String, bytes: ByteArray) = io(path) {
+        Files.write(Paths.get(path), bytes)
+        Unit
+    }
+
     override fun createDirectories(path: String) = io(path) {
         Files.createDirectories(Paths.get(path))
         Unit

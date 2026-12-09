@@ -2,14 +2,11 @@ package com.asyncapi.kmp.cli.commands
 
 import com.asyncapi.kmp.cli.CliIo
 import com.asyncapi.kmp.cli.CliServices
-import com.asyncapi.kmp.cli.document.DocumentText
 import com.asyncapi.kmp.cli.errors.ApplicationError
 import com.asyncapi.kmp.cli.errors.CliErrorCode
 import com.asyncapi.kmp.cli.input.ProxyOptions
 import com.asyncapi.kmp.cli.input.ProxySettings
 import com.asyncapi.kmp.cli.input.Specification
-import com.asyncapi.kmp.cli.io.FileFailure
-import com.asyncapi.kmp.cli.io.FileSystemException
 import com.asyncapi.kmp.cli.output.CliDiagnostic
 import com.asyncapi.kmp.cli.output.DiagnosticLevel
 import com.asyncapi.kmp.cli.output.DiagnosticsFormat
@@ -191,32 +188,8 @@ internal class GenerateModels(io: CliIo, private val services: CliServices) :
 
     private suspend fun loadConfig(): MutableMap<String, Any?> {
         val path = configPath ?: return linkedMapOf()
-        val absolute = services.absolute(path)
-        val text = try {
-            services.fs.readText(absolute)
-        } catch (error: FileSystemException) {
-            val code = if (error.failure == FileFailure.NOT_FOUND) CliErrorCode.FILE_NOT_FOUND else CliErrorCode.FILE_READ_FAILED
-            throw ApplicationError(code, "Could not read config file $path: ${error.message}", linkedMapOf("path" to absolute), cause = error)
-        }
-        val value = try {
-            DocumentText.load(text)
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (error: Throwable) {
-            throw ApplicationError(
-                CliErrorCode.CLI_FLAG_VALUE_INVALID,
-                "Invalid config file $path: ${error.message}",
-                linkedMapOf("path" to absolute),
-                cause = error,
-            )
-        }
-        val map = value as? Map<*, *> ?: throw ApplicationError(
-            CliErrorCode.CLI_FLAG_VALUE_INVALID,
-            "Config file $path must be an object.",
-            linkedMapOf("path" to absolute),
-        )
         @Suppress("UNCHECKED_CAST")
-        return copyPlain(map) as MutableMap<String, Any?>
+        return copyPlain(services.loadConfigFile(path)) as MutableMap<String, Any?>
     }
 
     /** KMP effective root (parser ids included). [AsyncApiParser.validate] does not replace it. */

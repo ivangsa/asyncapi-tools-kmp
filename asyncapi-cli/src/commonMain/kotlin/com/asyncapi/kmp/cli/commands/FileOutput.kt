@@ -2,11 +2,13 @@ package com.asyncapi.kmp.cli.commands
 
 import com.asyncapi.kmp.cli.CliServices
 import com.asyncapi.kmp.cli.errors.ApplicationError
+import com.asyncapi.kmp.cli.document.DocumentText
 import com.asyncapi.kmp.cli.errors.CliErrorCode
 import com.asyncapi.kmp.cli.input.SpecSource
 import com.asyncapi.kmp.cli.input.Specification
 import com.asyncapi.kmp.cli.io.FileFailure
 import com.asyncapi.kmp.cli.io.FileSystemException
+import kotlin.coroutines.cancellation.CancellationException
 
 /** [path] resolved against cwd (upstream `path.resolve`). */
 internal fun CliServices.absolute(path: String): String = fs.resolve(env.cwd, path)
@@ -50,6 +52,32 @@ internal fun CliServices.writeOutput(path: String, text: String) {
         }
         throw ApplicationError(code, "Could not write ${path}: ${e.message}", linkedMapOf("path" to absolute(path)), cause = e)
     }
+}
+
+/**
+ * `--config` file of `generate models` / `generate fromTemplate` as a YAML/JSON object. Missing → `FILE_NOT_FOUND`
+ * (30), unreadable → `FILE_READ_FAILED` (34), not YAML/JSON or not an object → `CLI_FLAG_VALUE_INVALID` (51).
+ */
+internal suspend fun CliServices.loadConfigFile(path: String): Map<*, *> {
+    val absolute = absolute(path)
+    val text = try {
+        fs.readText(absolute)
+    } catch (e: FileSystemException) {
+        val code = if (e.failure == FileFailure.NOT_FOUND) CliErrorCode.FILE_NOT_FOUND else CliErrorCode.FILE_READ_FAILED
+        throw ApplicationError(code, "Could not read config file $path: ${e.message}", linkedMapOf("path" to absolute), cause = e)
+    }
+    val value = try {
+        DocumentText.load(text)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Throwable) {
+        throw ApplicationError(CliErrorCode.CLI_FLAG_VALUE_INVALID, "Invalid config file $path: ${e.message}", linkedMapOf("path" to absolute), cause = e)
+    }
+    return value as? Map<*, *> ?: throw ApplicationError(
+        CliErrorCode.CLI_FLAG_VALUE_INVALID,
+        "Config file $path must be an object.",
+        linkedMapOf("path" to absolute),
+    )
 }
 
 private val SENSITIVE_QUERY_KEY = Regex("token|key|secret|password|auth", RegexOption.IGNORE_CASE)

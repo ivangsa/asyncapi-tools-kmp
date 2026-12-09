@@ -24,6 +24,8 @@ internal interface FileSystem {
     fun readText(path: String): String
     /** UTF-8 text, replacing the file; throws [FileSystemException]. */
     fun writeText(path: String, text: String)
+    /** Bytes, replacing the file; throws [FileSystemException]. */
+    fun writeBytes(path: String, bytes: ByteArray)
     /** `mkdir -p`; throws [FileSystemException]. */
     fun createDirectories(path: String)
 

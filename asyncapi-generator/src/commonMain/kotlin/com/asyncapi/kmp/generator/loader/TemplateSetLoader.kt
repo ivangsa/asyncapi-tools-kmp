@@ -149,7 +149,7 @@ public class TemplateSetLoader @JvmOverloads constructor(
             return null
         }
         if (response.status !in 200..299) {
-            diagnostics += loadError(FETCH_FAILED, "cannot download template set '$url': HTTP ${response.status}")
+            diagnostics += loadError(HTTP_STATUS, "cannot download template set '$url': HTTP ${response.status}")
             return null
         }
         val files = unzip(spec, response.body, diagnostics) ?: return null
@@ -250,8 +250,10 @@ public class TemplateSetLoader @JvmOverloads constructor(
         public const val FAILED: String = "TEMPLATE_SET_LOAD_FAILED"
         /** Diagnostic code: `http://` URL. */
         public const val INSECURE_URL: String = "TEMPLATE_SET_INSECURE_URL"
-        /** Diagnostic code: download failed (network or HTTP status). */
+        /** Diagnostic code: download failed (network error). */
         public const val FETCH_FAILED: String = "TEMPLATE_SET_FETCH_FAILED"
+        /** Diagnostic code: download answered with a non-2xx HTTP status. */
+        public const val HTTP_STATUS: String = "TEMPLATE_SET_HTTP_STATUS"
         /** Diagnostic code: malformed or unsafe zip. */
         public const val INVALID_ARCHIVE: String = "TEMPLATE_SET_INVALID_ARCHIVE"
         /** Diagnostic code: malformed `git+https://` spec. */
