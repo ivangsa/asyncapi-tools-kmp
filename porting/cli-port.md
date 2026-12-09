@@ -262,6 +262,8 @@ J ∥ C1. Tasks: `porting/port-manifest.md` (J.xxx, H.xxx, C.xxx, G.xxx, D.xxx).
 ## Upstream sources to pin (`porting/tools/fetch-upstream.sh`)
 cli v6.3.1, generator 3.5.2, karate v2.1.4 (`karate-js`), test262 d5e73fc8 (done); handlebars.js 4.x, mustache spec, markdown-template 2.0.0, html-template 3.5.6, openapi-sampler 1.3.1 (commit d143da1, untagged; = markdown-template 2.0.0 `package-lock.json`, `package.json` `^1.3.0`) (G.009); the rest pin in their first task.
 
+html-template 3.5.6 (G.011, commit 2cc121a, tag v3.5.6; `.upstream/html-template`): its `package-lock.json` locks `@asyncapi/react-component` **3.0.3** (Apache-2.0). Vendored in `asyncapi-generator/builtin-sets/html/vendor/` (see its `NOTICE`): `browser/standalone/index.js` (2971174 B, with parser; html-template itself uses `without-parser.js`) and `styles/default.min.css` (23311 B). Embedded via Gradle-generated Kotlin (`generateBuiltInHtmlSet`, chunked string constants).
+
 Versions used by `@asyncapi/cli` 6.3.1 (its `package-lock.json`; C.001), = `oracle/cli` (npm `overrides`):
 
 | Package | Version | Source (`.upstream/`) |

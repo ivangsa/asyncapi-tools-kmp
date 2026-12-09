@@ -248,12 +248,7 @@ class TemplateSetLoaderTest {
         val set = assertNotNull(l.load("markdown").set)
         assertEquals(TemplateSetOrigin.BUILT_IN, set.origin)
         assertTrue(set.helpers.isEmpty())
-        // reserved but unregistered
-        val html = loader().load("html")
-        assertNull(html.set)
-        assertEquals(TemplateSetLoader.NOT_FOUND, html.diagnostics.single().code)
-        assertTrue("not available yet" in html.diagnostics.single().message)
-        assertEquals(emptyList(), BuiltInTemplateSets.DEFAULT.names)
+        assertTrue("html" in BuiltInTemplateSets.DEFAULT.names)
         assertEquals(listOf("markdown", "html"), BuiltInTemplateSets.RESERVED)
     }
 }

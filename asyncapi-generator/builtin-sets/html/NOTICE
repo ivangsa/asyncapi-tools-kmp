@@ -1,0 +1,20 @@
+Built-in `html` template set (D39), ported from asyncapi/html-template 3.5.6 (Apache-2.0).
+
+Vendored, unmodified (Apache-2.0):
+- vendor/asyncapi-ui.min.js  = @asyncapi/react-component 3.0.3 browser/standalone/index.js (2971174 bytes,
+  sha256 4f8b8dfea6043b34d9fbe04317fd9b92789fea8dc5abbc3957f852eb4cb052c4); bundled third-party licenses in
+  vendor/asyncapi-ui.min.js.LICENSE.txt
+- vendor/asyncapi.min.css    = @asyncapi/react-component 3.0.3 styles/default.min.css (23311 bytes,
+  sha256 5f92412766aad0fdc31ad4238c28893779f9bd3e6c5b69ed7fb430983864e685)
+- vendor/LICENSE-react-component.txt = its LICENSE (Apache-2.0)
+- vendor/global.min.css, assets/asyncapi-favicon.ico.base64 = html-template 3.5.6 template/css/global.min.css,
+  assets/asyncapi-favicon.ico (base64)
+
+Version: html-template 3.5.6 locks @asyncapi/react-component 3.0.3 (package-lock.json). It ships
+`browser/standalone/without-parser.js`; we use `index.js` (with parser) because the document is embedded as plain
+JSON, not parser-js stringified output.
+
+Update: `npm pack @asyncapi/react-component@<version>`, copy the files above, update this notice and
+porting/cli-port.md.
+
+Copyright 2016-2025 AsyncAPI Initiative
