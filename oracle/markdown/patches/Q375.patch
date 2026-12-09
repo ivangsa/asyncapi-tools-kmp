@@ -1,0 +1,13 @@
+--- a/node_modules/@asyncapi/markdown-template/components/Schema.js
++++ b/node_modules/@asyncapi/markdown-template/components/Schema.js
+@@ -279,8 +279,8 @@
+   if (!schema) return null;
+   const values = [];
+ 
+-  if (schema.default()) values.push(`default (\`${SchemaHelpers.prettifyValue(schema.default())}\`)`);
+-  if (schema.const()) values.push(`const (\`${SchemaHelpers.prettifyValue(schema.const())}\`)`);
++  if (schema.default() !== undefined) values.push(`default (\`${SchemaHelpers.prettifyValue(schema.default())}\`)`);
++  if (schema.const() !== undefined) values.push(`const (\`${SchemaHelpers.prettifyValue(schema.const())}\`)`);
+   if (schema.enum()) {
+     const allowed = schema.enum().map(v => `\`${SchemaHelpers.prettifyValue(v)}\``).join(', ');
+     values.push(`allowed (${allowed})`);

@@ -5,7 +5,9 @@ import kotlin.jvm.JvmStatic
 
 /**
  * Registry of built-in template sets (embedded resources, D36): name → files (path → text).
- * Names [RESERVED] are for G.010 (`markdown`) and G.011 (`html`, module `asyncapi-generator-html`).
+ * [DEFAULT] holds the sets shipped in `asyncapi-generator`: `markdown` (G.010, D39: port of markdown-template 2.0.0,
+ * from `asyncapi-generator/template-sets/`), embedded at build time. `html` (G.011) lives in module
+ * `asyncapi-generator-html`: `HtmlTemplateSet.register(DEFAULT)`. [RESERVED] names the built-in sets.
  */
 public class BuiltInTemplateSets private constructor(private val sets: Map<String, Lazy<Map<String, ByteArray>>>) {
     /** Registered names, sorted. */
@@ -29,14 +31,12 @@ public class BuiltInTemplateSets private constructor(private val sets: Map<Strin
         @JvmField
         public val RESERVED: List<String> = listOf("markdown", "html")
 
-        /**
-         * Sets shipped in `asyncapi-generator` itself (`markdown` joins with G.010). `html` lives in module
-         * `asyncapi-generator-html`: `HtmlTemplateSet.register(DEFAULT)`.
-         */
+        /** The sets shipped in `asyncapi-generator` (`markdown`, G.010). `html`: `HtmlTemplateSet.register(DEFAULT)`. */
         @JvmField
-        public val DEFAULT: BuiltInTemplateSets = BuiltInTemplateSets(emptyMap())
+        public val DEFAULT: BuiltInTemplateSets = BuiltInSetFiles.sets.entries
+            .fold(BuiltInTemplateSets(emptyMap())) { r, (name, files) -> r.with(name, files) }
 
-        /** A registry with no set. */
+        /** A registry without sets. */
         @JvmStatic
         public fun empty(): BuiltInTemplateSets = BuiltInTemplateSets(emptyMap())
     }

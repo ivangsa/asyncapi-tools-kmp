@@ -1,5 +1,6 @@
 package com.asyncapi.kmp.generator
 
+import com.asyncapi.kmp.generator.markdown.MarkdownHelpers
 import com.asyncapi.kmp.generator.sampler.OpenApiSampler
 import com.asyncapi.kmp.generator.sampler.SamplerOptions
 import com.asyncapi.kmp.handlebars.BlockOptions
@@ -52,7 +53,7 @@ public class AsyncApiHelpers @JvmOverloads constructor(
             "operationChannel", "operationService", "roleTypeOf", "operationIdOf", "channelIdOf",
             "messageNameOf", "matchingServices",
             "initVisited", "isVisited",
-        )
+        ) + MarkdownHelpers.NAMES
     }
 }
 
@@ -115,6 +116,7 @@ private class Library(
         add("matchingServices") { ctx, o -> matchingServices(ctx, o) }
         add("initVisited") { _, o -> textArg(o.params.firstOrNull())?.let { visited[it] = IdentityList() }; null }
         add("isVisited") { _, o -> isVisited(o) }
+        out.putAll(MarkdownHelpers(semantics.document).helpers)
         check(out.keys == AsyncApiHelpers.NAMES) {
             "helper names: extra ${out.keys - AsyncApiHelpers.NAMES}, missing ${AsyncApiHelpers.NAMES - out.keys}"
         }

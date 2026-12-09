@@ -2,6 +2,7 @@ package com.asyncapi.kmp.cli.commands
 
 import com.asyncapi.kmp.cli.CliIo
 import com.asyncapi.kmp.cli.CliServices
+import com.asyncapi.kmp.cli.document.DocumentText
 import com.asyncapi.kmp.cli.errors.ApplicationError
 import com.asyncapi.kmp.cli.errors.CliErrorCode
 import com.asyncapi.kmp.cli.errors.CliSignal
@@ -13,6 +14,7 @@ import com.asyncapi.kmp.cli.input.ProxyOptions
 import com.asyncapi.kmp.cli.input.ProxySettings
 import com.asyncapi.kmp.cli.input.Specification
 import com.asyncapi.kmp.cli.input.applicationErrorCause
+import com.asyncapi.kmp.cli.io.FileFailure
 import com.asyncapi.kmp.cli.io.FileSystemException
 import com.asyncapi.kmp.cli.output.StructuredOutput
 import com.asyncapi.kmp.generator.AsyncApiSemantics
@@ -20,6 +22,7 @@ import com.asyncapi.kmp.generator.GeneratedFileStatus
 import com.asyncapi.kmp.generator.GeneratorOutput
 import com.asyncapi.kmp.generator.GeneratorSettings
 import com.asyncapi.kmp.generator.TemplateGenerator
+import com.asyncapi.kmp.generator.TemplateOptionType
 import com.asyncapi.kmp.generator.TemplateSetManifest
 import com.asyncapi.kmp.generator.loader.platformTemplateFileSystem
 import com.asyncapi.kmp.parser.AsyncApiDiagnostic
@@ -116,7 +119,7 @@ internal class GenerateFromTemplate(io: CliIo, private val services: CliServices
         if (set == null) throw runtime.loadError(loaded.diagnostics)
         val config = loadConfig()
         val resolved = set.manifest.resolveOptions(params, config)
-        val optionValues = resolved.values ?: throw optionError(resolved.diagnostics)
+        val optionValues = readFileOptions(set.manifest, resolved.values ?: throw optionError(resolved.diagnostics))
         // QUIRK Q352 (fixed): upstream turns every load failure into SPEC_FILE_NOT_FOUND unless the message looks like a parse error
         val spec = services.input.load(documentInput, proxySettings)
         val document = parseDocument(spec, proxySettings)
@@ -192,6 +195,38 @@ internal class GenerateFromTemplate(io: CliIo, private val services: CliServices
                 "or a git+https URL. Pass options with -p name=value or --config.",
             linkedMapOf("flags" to rejected),
         )
+    }
+
+    /**
+     * `file` options (OQ27): the value is a path (relative to the working directory); the generator gets the parsed
+     * JSON/YAML content instead. Values that are already content (from `--config`) stay.
+     */
+    private suspend fun readFileOptions(manifest: TemplateSetManifest, values: Map<String, Any?>): Map<String, Any?> {
+        val out = LinkedHashMap(values)
+        for (option in manifest.options) {
+            if (option.type != TemplateOptionType.FILE) continue
+            val path = out[option.name] as? String ?: continue
+            val absolute = services.absolute(path)
+            val text = try {
+                services.fs.readText(absolute)
+            } catch (e: FileSystemException) {
+                val code = if (e.failure == FileFailure.NOT_FOUND) CliErrorCode.FILE_NOT_FOUND else CliErrorCode.FILE_READ_FAILED
+                throw ApplicationError(code, "Could not read file $path of option '${option.name}': ${e.message}", linkedMapOf("path" to absolute), cause = e)
+            }
+            out[option.name] = try {
+                DocumentText.load(text)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                throw ApplicationError(
+                    CliErrorCode.CLI_FLAG_VALUE_INVALID,
+                    "Invalid JSON/YAML file $path of option '${option.name}': ${e.message}",
+                    linkedMapOf("path" to absolute),
+                    cause = e,
+                )
+            }
+        }
+        return out
     }
 
     private suspend fun loadConfig(): Map<String, Any?> {

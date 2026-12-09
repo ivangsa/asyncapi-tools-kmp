@@ -42,3 +42,5 @@ fetch mustache-spec         https://github.com/mustache/spec.git                
 fetch openapi-sampler       https://github.com/Redocly/openapi-sampler.git         d143da1
 # html template (G.011, D39): 3.5.6; locks @asyncapi/react-component (see porting/cli-port.md).
 fetch html-template         https://github.com/asyncapi/html-template.git          v3.5.6
+# markdown-template (G.010, D39): v2.0.0 = 814fbe5; oracle/markdown runs it with @asyncapi/generator 3.5.2.
+fetch markdown-template     https://github.com/asyncapi/markdown-template.git     v2.0.0

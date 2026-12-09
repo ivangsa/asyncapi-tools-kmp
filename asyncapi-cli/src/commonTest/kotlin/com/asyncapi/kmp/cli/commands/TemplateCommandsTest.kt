@@ -148,6 +148,43 @@ class TemplateCommandsTest {
         }
     }
 
+    // --- built-in markdown set (G.010): oracle/markdown goldens ---
+
+    private val markdownGoldens = "${TestPaths.REPO}/oracle/markdown/goldens"
+
+    private fun markdownGolden(case: String) = readTextFile("$markdownGoldens/$case.md").replace("\r\n", "\n")
+
+    @Test
+    fun `built-in markdown set generates the golden`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            write("doc.yml", streetlights)
+            val r = run("generate", "fromTemplate", "doc.yml", "markdown", "-o", "out")
+            assertEquals(0, r.exitCode, r.stderr)
+            assertEquals(listOf("asyncapi.md"), tree("out").keys.toList())
+            assertEquals(markdownGolden("streetlights-kafka"), tree("out").getValue("asyncapi.md"))
+        }
+    }
+
+    @Test
+    fun `markdown set params outFilename toc and frontMatter file`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            write("doc.yml", streetlights)
+            write("fm.yaml", readTextFile("${TestPaths.REPO}/oracle/markdown/frontmatter.yaml"))
+            val renamed = run("generate", "fromTemplate", "doc.yml", "markdown", "-o", "a", "-p", "outFilename=streetlights.md")
+            assertEquals(0, renamed.exitCode, renamed.stderr)
+            assertEquals(markdownGolden("streetlights-kafka--out-filename"), tree("a").getValue("streetlights.md"))
+            val noToc = run("generate", "fromTemplate", "doc.yml", "markdown", "-o", "b", "-p", "toc=false")
+            assertEquals(0, noToc.exitCode, noToc.stderr)
+            assertEquals(markdownGolden("streetlights-kafka--toc-false"), tree("b").getValue("asyncapi.md"))
+            val front = run("generate", "fromTemplate", "doc.yml", "markdown", "-o", "c", "-p", "frontMatter=fm.yaml", "-p", "version=9.9.9")
+            assertEquals(0, front.exitCode, front.stderr)
+            assertEquals(markdownGolden("streetlights-kafka--front-matter-version"), tree("c").getValue("asyncapi.md"))
+            val missing = run("generate", "fromTemplate", "doc.yml", "markdown", "-o", "d", "-p", "frontMatter=nope.yaml", "--json")
+            assertEquals(30, missing.exitCode, missing.stdout)
+            assertEquals("FILE_NOT_FOUND", missing.errorCode())
+        }
+    }
+
     @Test
     fun `missing document or set exits 50`() = runTest {
         withWorld {

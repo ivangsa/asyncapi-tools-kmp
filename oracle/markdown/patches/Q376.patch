@@ -1,0 +1,10 @@
+--- a/node_modules/@asyncapi/markdown-template/helpers/message.js
++++ b/node_modules/@asyncapi/markdown-template/helpers/message.js
+@@ -52,6 +52,6 @@
+   }
+ 
+   static generateExample(value, options) {
+-    return JSON.stringify(sample(value, options || {}) || '', null, 2);
++    return JSON.stringify(sample(value, options || {}) ?? '', null, 2);
+   }
+ }
