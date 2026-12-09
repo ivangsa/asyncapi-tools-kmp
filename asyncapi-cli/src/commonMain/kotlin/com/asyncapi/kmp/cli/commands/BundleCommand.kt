@@ -230,7 +230,7 @@ private fun bundlerCliCode(code: String): CliErrorCode = when (code) {
 }
 
 /**
- * Anything the bundler did not already report as a diagnostic (`Bundler.loadRaw` runs inside `completing`, so file and
+ * Anything the bundler did not already report as a diagnostic (`Bundler.loadRaw` catches loader failures, so file and
  * network failures, JVM and JS, arrive as `BUNDLER_*` diagnostics): unexpected, reported as a parse failure.
  */
 private fun mapBundlerThrow(e: Throwable): ApplicationError =

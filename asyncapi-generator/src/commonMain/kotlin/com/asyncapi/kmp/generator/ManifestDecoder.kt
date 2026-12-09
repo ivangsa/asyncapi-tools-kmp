@@ -4,14 +4,13 @@ import com.asyncapi.kmp.modelina.config.ModelinaConfig
 import com.asyncapi.kmp.modelina.config.ModelinaConfigException
 import com.asyncapi.kmp.parser.AsyncApiDiagnostic
 import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
-import io.zenwave360.jsonrefparser.RefParser
+import io.zenwave360.jsonrefparser.SchemaText
 
 /**
- * YAML/JSON text → map-contract values, with the YAML reader of the AsyncAPI parser (json-schema-ref-parser-kmp; its
- * only public text entry point is suspend). `$ref`s are kept as is.
+ * YAML/JSON text → map-contract values, with the YAML reader of the AsyncAPI parser (json-schema-ref-parser-kmp `SchemaText.parse`).
+ * `$ref`s are kept as is.
  */
-internal suspend fun parseYaml(text: String, source: String): Any? =
-    RefParser.fromText(text, "memory://$source").also { it.parse() }.getParsedDocument().root
+internal fun parseYaml(text: String, source: String): Any? = SchemaText.parse(text, "memory://$source")
 
 /**
  * Decodes and validates a manifest map, collecting every problem as a diagnostic (pointer into the manifest).

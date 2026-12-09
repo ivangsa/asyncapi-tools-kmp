@@ -12,6 +12,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class InputServiceTest {
@@ -261,8 +262,8 @@ class InputServiceTest {
 
             assertEquals(listOf("https://example.com/asyncapi.yml", "https://schemas.example.com/a.json"), http.requests.map { it.url })
             http.requests.forEach { assertEquals(mapOf("Authorization" to "Token tok"), it.headers) }
-            assertEquals(http.requests.map { it.url }, proxyRouting.routed.map { it.first })
-            proxyRouting.routed.forEach { (_, choice) ->
+            http.requests.forEach {
+                val choice = assertNotNull(it.proxy)
                 assertEquals("proxy.local", choice.host)
                 assertEquals(3128, choice.port)
                 assertEquals(ProxySource.ENV, choice.source)
@@ -283,16 +284,17 @@ class InputServiceTest {
             services.input.parser(spec, proxy).parse().dereference()
 
             assertEquals(listOf("https://schemas.example.com/a.json"), http.requests.map { it.url })
-            assertTrue(proxyRouting.routed.isEmpty(), "NO_PROXY bypass")
+            assertTrue(http.requests.all { it.proxy == null }, "NO_PROXY bypass")
         }
     }
 
     @Test
     fun `a proxy refusal keeps its error code`() = runTest {
         withWorld {
-            val refusing = com.asyncapi.kmp.cli.CliServices(env, fs, http) { _, _, _ ->
-                throw ApplicationError(CliErrorCode.PROXY_ERROR, "no proxy here")
-            }
+            val refusing = com.asyncapi.kmp.cli.CliServices(env, fs, { _, proxy ->
+                if (proxy != null) throw ApplicationError(CliErrorCode.PROXY_ERROR, "no proxy here")
+                http.create(emptyList(), null)
+            })
             val e = assertFailsWith<ApplicationError> {
                 refusing.input.load("https://example.com/a.yml", ProxySettings.resolve("h", "1", env))
             }

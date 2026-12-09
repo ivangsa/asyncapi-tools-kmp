@@ -5,7 +5,6 @@ import com.asyncapi.kmp.parser.bundle.Bundler
 import com.asyncapi.kmp.parser.bundle.resolveBundlePath
 import com.asyncapi.kmp.parser.validation.DocumentValidation
 import com.asyncapi.kmp.parser.validation.LoaderConfig
-import com.asyncapi.kmp.parser.validation.completing
 import io.zenwave360.jsonrefparser.RefParser
 import io.zenwave360.jsonrefparser.io.DocumentLoader
 import io.zenwave360.jsonrefparser.model.AuthenticationValue
@@ -203,7 +202,7 @@ class AsyncApiParser private constructor(
     /** [parse], turning a load failure into a `parser` diagnostic. False when the document did not load. */
     private suspend fun parseOrFail(): Boolean {
         try {
-            completing { parse() }
+            parse()
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (failed: Throwable) {

@@ -1,6 +1,9 @@
 package com.asyncapi.kmp.cli.io
 
 import com.asyncapi.kmp.cli.errors.CliErrorCode
+import com.asyncapi.kmp.cli.input.ProxyChoice
+import io.zenwave360.jsonrefparser.io.DocumentLoader
+import io.zenwave360.jsonrefparser.model.AuthenticationValue
 
 /** Why a [FileSystem] operation failed (Node `err.code` / JVM `java.nio.file` exception type). */
 internal enum class FileFailure { NOT_FOUND, PERMISSION_DENIED, IS_DIRECTORY, OTHER }
@@ -46,8 +49,14 @@ internal expect fun platformFileSystem(): FileSystem
 
 internal expect fun platformEnvironment(): CliEnvironment
 
-/** Platform proxy routing for the JSRP HTTP loaders (see `ProxyRouting`, OQ22). */
+/** Platform proxy routing for template downloads (see `ProxyRouting`). */
 internal expect fun platformProxyRouting(): ProxyRouting
+
+/**
+ * JSRP default loaders for [auth]; with a [proxy] the HTTP loader goes through it (JVM `HttpLoader.withProxy`, Node
+ * `FetchLoader.withDispatcher`; OQ22). Throws `ApplicationError` PROXY_ERROR when the platform cannot apply it.
+ */
+internal expect fun platformLoaders(auth: List<AuthenticationValue>, proxy: ProxyChoice?): List<DocumentLoader>
 
 /**
  * Error code of a failed HTTP fetch from its platform error types (upstream `classifyFetchError`):

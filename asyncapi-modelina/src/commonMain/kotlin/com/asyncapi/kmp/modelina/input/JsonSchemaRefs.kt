@@ -1,6 +1,5 @@
 package com.asyncapi.kmp.modelina.input
 
-import com.asyncapi.kmp.modelina.jscompat.jsonStringify
 import com.asyncapi.kmp.modelina.util.IdentitySet
 import com.asyncapi.kmp.modelina.util.ModelLogger
 import io.zenwave360.jsonrefparser.RefParser
@@ -77,12 +76,10 @@ internal suspend fun dereferenceInputs(input: Any?, logger: ModelLogger, baseUri
 internal suspend fun dereferenceDocument(input: Any?, baseUri: String, excludeExamples: Boolean = false): Any? {
     val excluded = ExcludedValues(excludeExamples)
     val resolved = try {
-        val parser = RefParser.fromText(jsonStringify(excluded.mask(input, "#")), baseUri, RefParserOptions(onCircular = OnCircular.RESOLVE))
+        val parser = RefParser.fromValue(excluded.mask(input, "#"), baseUri, RefParserOptions(onCircular = OnCircular.RESOLVE))
         parser.parse()
         parser.dereference()
-        val root = parser.getParsedDocument().root
-        CircularRefs(root).link()
-        root
+        parser.getParsedDocument().root
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
@@ -140,92 +137,5 @@ private class ExcludedValues(private val enabled: Boolean) {
             }
         }
         walk(root)
-    }
-}
-
-/**
- * json-schema-ref-parser-kmp 0.9.24 leaves a `$ref` to a schema still being resolved (a cycle) in place, even with
- * `OnCircular.RESOLVE`. Replace those local refs by their (resolved) target, so cycles become references to the same
- * instance like upstream `circular: true`. Siblings are merged like the ref parser does (siblings first, target wins).
- */
-private class CircularRefs(private val root: Any?) {
-    private val visited = IdentitySet<Any>()
-
-    fun link() = walk(root)
-
-    private fun walk(value: Any?) {
-        when (value) {
-            is MutableMap<*, *> -> {
-                if (!visited.add(value)) return
-                @Suppress("UNCHECKED_CAST")
-                val map = value as MutableMap<String, Any?>
-                for (k in map.keys.toList()) map[k] = linked(map[k])
-            }
-            is MutableList<*> -> {
-                if (!visited.add(value)) return
-                @Suppress("UNCHECKED_CAST")
-                val list = value as MutableList<Any?>
-                for (i in list.indices) list[i] = linked(list[i])
-            }
-        }
-    }
-
-    private fun linked(value: Any?): Any? {
-        val target = resolve(value, 0)
-        walk(target)
-        return target
-    }
-
-    /** [value] itself, or the target of a leftover `$ref` map. */
-    private fun resolve(value: Any?, depth: Int): Any? {
-        val map = value as? Map<*, *> ?: return value
-        val ref = map["\$ref"] as? String ?: return value
-        check(depth < MAX_DEPTH) { "Circular \$ref chain at $ref" }
-        require(ref.startsWith("#")) { "Cannot resolve circular \$ref $ref" }
-        var node: Any? = root
-        for (token in ref.substring(1).split('/').drop(1)) {
-            val key = decodeToken(token)
-            node = when (val current = resolve(node, depth + 1)) {
-                is Map<*, *> -> if (current.containsKey(key)) current[key] else null
-                is List<*> -> key.toIntOrNull()?.let { current.getOrNull(it) }
-                else -> null
-            } ?: throw IllegalArgumentException("Pointer $ref not found")
-        }
-        val target = resolve(node, depth + 1)
-        val siblings = map.filterKeys { it != "\$ref" }
-        if (siblings.isEmpty()) return target
-        val merged = LinkedHashMap<String, Any?>()
-        siblings.forEach { (k, v) -> merged[k as String] = v }
-        (target as? Map<*, *>)?.forEach { (k, v) -> merged[k as String] = v }
-        return merged
-    }
-
-    private companion object {
-        const val MAX_DEPTH = 64
-
-        fun decodeToken(token: String): String = percentDecode(token).replace("~1", "/").replace("~0", "~")
-
-        fun percentDecode(s: String): String {
-            if ('%' !in s) return s
-            val bytes = ArrayList<Byte>()
-            val out = StringBuilder()
-            var i = 0
-            fun flush() {
-                if (bytes.isNotEmpty()) out.append(bytes.toByteArray().decodeToString()).also { bytes.clear() }
-            }
-            while (i < s.length) {
-                val hex = if (s[i] == '%' && i + 2 < s.length) s.substring(i + 1, i + 3).toIntOrNull(16) else null
-                if (hex != null) {
-                    bytes.add(hex.toByte())
-                    i += 3
-                } else {
-                    flush()
-                    out.append(s[i])
-                    i++
-                }
-            }
-            flush()
-            return out.toString()
-        }
     }
 }

@@ -5,6 +5,13 @@ import com.asyncapi.kmp.cli.errors.CliErrorCode
 import com.asyncapi.kmp.cli.input.ProxyChoice
 import com.asyncapi.kmp.cli.input.ProxySettings
 import com.asyncapi.kmp.cli.input.ProxySource
+import io.zenwave360.jsonrefparser.io.DocumentLoader
+import io.zenwave360.jsonrefparser.io.FetchLoader
+import io.zenwave360.jsonrefparser.io.defaultLoaders
+import io.zenwave360.jsonrefparser.model.AuthenticationValue
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
+import kotlin.coroutines.suspendCoroutine
 
 @JsModule("node:fs")
 private external object NodeFs {
@@ -85,23 +92,57 @@ private object PlatformEnvironment : CliEnvironment {
 }
 
 /**
- * JSRP `FetchLoader` calls global `fetch` with no dispatcher/agent option (OQ22): a proxy can only be honoured by
- * Node itself, for env proxies with `NODE_USE_ENV_PROXY=1` (Node ≥ 24.5, reads the same `HTTPS_PROXY`/`HTTP_PROXY`/
- * `NO_PROXY`). Anything else is refused (exit 42) instead of silently fetching directly.
+ * Template downloads use global `fetch` without dispatcher: a proxy can only be honoured by Node itself, for env
+ * proxies with `NODE_USE_ENV_PROXY=1` (Node >= 24.5, reads the same `HTTPS_PROXY`/`HTTP_PROXY`/`NO_PROXY`).
+ * Anything else is refused (exit 42) instead of silently fetching directly.
  */
 private val NodeProxyRouting = ProxyRouting { url, choice: ProxyChoice, _: ProxySettings ->
-    val nodeEnvProxy = (process.env["NODE_USE_ENV_PROXY"] as? String) == "1"
-    if (choice.source == ProxySource.ENV && nodeEnvProxy) return@ProxyRouting
+    if (nodeEnvProxy(choice)) return@ProxyRouting
+    throw proxyRefused(url, choice)
+}
+
+private fun nodeEnvProxy(choice: ProxyChoice): Boolean =
+    choice.source == ProxySource.ENV && (process.env["NODE_USE_ENV_PROXY"] as? String) == "1"
+
+private fun proxyRefused(url: String?, choice: ProxyChoice, cause: Throwable? = null): ApplicationError {
     val hint = if (choice.source == ProxySource.ENV) {
-        "set NODE_USE_ENV_PROXY=1 (Node >= 24.5) to let Node use HTTPS_PROXY/HTTP_PROXY, or use the JVM build"
+        "set NODE_USE_ENV_PROXY=1 (Node >= 24.5) to let Node use HTTPS_PROXY/HTTP_PROXY, install the `undici` package, or use the JVM build"
     } else {
-        "use HTTPS_PROXY/HTTP_PROXY with NODE_USE_ENV_PROXY=1 (Node >= 24.5), or the JVM build"
+        "install the `undici` package (ProxyAgent), use HTTPS_PROXY/HTTP_PROXY with NODE_USE_ENV_PROXY=1 (Node >= 24.5), or the JVM build"
     }
-    throw ApplicationError(
+    return ApplicationError(
         CliErrorCode.PROXY_ERROR,
-        "Proxy ${choice.host}:${choice.port} cannot be applied on Node.js to $url: $hint (OQ22).",
+        "Proxy ${choice.host}:${choice.port} cannot be applied on Node.js${url?.let { " to $it" } ?: ""}: $hint.",
         details = linkedMapOf("url" to url, "proxy" to "${choice.host}:${choice.port}"),
+        cause = cause,
     )
+}
+
+/**
+ * [FetchLoader] with an undici `ProxyAgent` dispatcher (OQ22). `undici` is loaded on first fetch (optional peer: Node does
+ * not expose its bundled one); missing -> `NODE_USE_ENV_PROXY=1` env proxy if applicable, else PROXY_ERROR (never direct).
+ */
+private class ProxiedFetchLoader(private val auth: List<AuthenticationValue>, private val choice: ProxyChoice) : DocumentLoader {
+    private var delegate: FetchLoader? = null
+
+    override fun canLoad(uri: String): Boolean = FetchLoader(auth).canLoad(uri)
+
+    override suspend fun load(uri: String): String {
+        val loader = delegate ?: createLoader(uri).also { delegate = it }
+        return loader.load(uri)
+    }
+
+    private suspend fun createLoader(uri: String): FetchLoader {
+        val agent = try {
+            val undici: dynamic = awaitPromise(js("import('undici')"))
+            val create = js("(function(u, url) { return new u.ProxyAgent(url); })")
+            create(undici, choice.url)
+        } catch (e: Throwable) {
+            if (nodeEnvProxy(choice)) return FetchLoader(auth)
+            throw proxyRefused(uri, choice, e)
+        }
+        return FetchLoader(auth).withDispatcher(agent)
+    }
 }
 
 internal actual fun platformFileSystem(): FileSystem = PlatformFileSystem
@@ -109,6 +150,19 @@ internal actual fun platformFileSystem(): FileSystem = PlatformFileSystem
 internal actual fun platformEnvironment(): CliEnvironment = PlatformEnvironment
 
 internal actual fun platformProxyRouting(): ProxyRouting = NodeProxyRouting
+
+internal actual fun platformLoaders(auth: List<AuthenticationValue>, proxy: ProxyChoice?): List<DocumentLoader> {
+    val loaders = defaultLoaders(auth)
+    if (proxy == null) return loaders
+    return loaders.map { if (it is FetchLoader) ProxiedFetchLoader(auth, proxy) else it }
+}
+
+private suspend fun awaitPromise(promise: dynamic): dynamic = suspendCoroutine { continuation ->
+    promise.then(
+        { value: dynamic -> continuation.resume(value) },
+        { error: dynamic -> continuation.resumeWithException(Exception(error?.message?.toString() ?: error.toString())) },
+    )
+}
 
 private val TIMEOUT_CODES = setOf(
     "ETIMEDOUT", "ESOCKETTIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_HEADERS_TIMEOUT", "UND_ERR_BODY_TIMEOUT",

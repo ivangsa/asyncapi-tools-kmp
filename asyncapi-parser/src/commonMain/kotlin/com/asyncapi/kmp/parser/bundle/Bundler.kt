@@ -7,7 +7,6 @@ import com.asyncapi.kmp.parser.JsonGraphCopier
 import com.asyncapi.kmp.parser.asMutableStringMap
 import com.asyncapi.kmp.parser.asStringMap
 import com.asyncapi.kmp.parser.escapePointerToken
-import com.asyncapi.kmp.parser.validation.completing
 import io.zenwave360.jsonrefparser.JsonPointer
 import io.zenwave360.jsonrefparser.RefParser
 import kotlin.coroutines.cancellation.CancellationException
@@ -198,11 +197,8 @@ internal class Bundler(
     private suspend fun loadRaw(uri: String, code: String): Any? {
         val parser = newParser(uri)
         return try {
-            // JSRP fetch failures on JS are not Throwable: `completing` wraps them.
-            completing {
-                parser.parse()
-                parser.getParsedDocument().root
-            }
+            parser.parse()
+            parser.getParsedDocument().root
         } catch (e: CancellationException) {
             throw e
         } catch (e: Throwable) {

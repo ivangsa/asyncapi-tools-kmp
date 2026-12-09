@@ -41,7 +41,7 @@ internal object DocumentValidation {
             probing = if (loaders.replaceChain) probing.withLoaders(wrapped) else probing.withDefaultLoaders(wrapped)
         }
         try {
-            completing { probing.parse() }
+            probing.parse()
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (failed: Throwable) {
@@ -69,7 +69,7 @@ internal object DocumentValidation {
 
         val refs = collectRefs(root)
         val resolved = try {
-            completing { probing.dereference() }
+            probing.dereference()
             probing.getParsedDocument()
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -289,7 +289,7 @@ internal object DocumentValidation {
         override fun canLoad(uri: String): Boolean = inner.canLoad(uri)
         override suspend fun load(uri: String): String =
             try {
-                completing { inner.load(uri) }
+                inner.load(uri)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (failed: Throwable) {

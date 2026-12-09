@@ -28,7 +28,7 @@ internal class FakeEnvironment(
 }
 
 /** One recorded HTTP request of [FakeHttp]: URL + the auth headers JSRP would send. */
-internal class FakeRequest(val url: String, val headers: Map<String, String>)
+internal class FakeRequest(val url: String, val headers: Map<String, String>, val proxy: ProxyChoice? = null)
 
 /**
  * Local fake for HTTP (no network in tests): serves [responses] by URL, records each request with the headers the
@@ -37,15 +37,15 @@ internal class FakeRequest(val url: String, val headers: Map<String, String>)
 internal class FakeHttp(val responses: MutableMap<String, String> = mutableMapOf()) : LoaderFactory {
     val requests = mutableListOf<FakeRequest>()
 
-    override fun create(auth: List<AuthenticationValue>): List<DocumentLoader> =
-        listOf(Loader(auth)) + defaultLoaders(emptyList()).filterNot { it.canLoad("https://example.com/") }
+    override fun create(auth: List<AuthenticationValue>, proxy: ProxyChoice?): List<DocumentLoader> =
+        listOf(Loader(auth, proxy)) + defaultLoaders(emptyList()).filterNot { it.canLoad("https://example.com/") }
 
-    private inner class Loader(private val auth: List<AuthenticationValue>) : DocumentLoader {
+    private inner class Loader(private val auth: List<AuthenticationValue>, private val proxy: ProxyChoice?) : DocumentLoader {
         override fun canLoad(uri: String) = uri.startsWith("http://") || uri.startsWith("https://")
 
         override suspend fun load(uri: String): String {
             val headers = auth.filter { it.type == AuthenticationType.HEADER && it.matches(uri) }.associate { it.key to it.value }
-            requests += FakeRequest(uri, headers)
+            requests += FakeRequest(uri, headers, proxy)
             return responses[uri] ?: throw RuntimeException("HTTP 404 loading: $uri")
         }
     }

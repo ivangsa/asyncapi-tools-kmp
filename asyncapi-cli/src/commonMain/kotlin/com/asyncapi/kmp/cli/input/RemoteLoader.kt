@@ -1,32 +1,35 @@
 package com.asyncapi.kmp.cli.input
 
-import com.asyncapi.kmp.cli.io.ProxyRouting
 import io.zenwave360.jsonrefparser.io.DocumentLoader
 import io.zenwave360.jsonrefparser.model.AuthenticationValue
 
-/** Builds the JSRP loader chain for the given auth values (default: platform `defaultLoaders(auth)`; tests: fakes). */
+/**
+ * Builds the JSRP loader chain for the given auth values and, for http(s) loaders, the [proxy] of the fetch (null = direct).
+ * Default: platform `defaultLoaders(auth)` with proxied HTTP loader (JSRP `withProxy` / `withDispatcher`, OQ22); tests: fakes.
+ * May throw `ApplicationError` (PROXY_ERROR) when the platform cannot route the proxy: never fetches directly instead.
+ */
 internal fun interface LoaderFactory {
-    fun create(auth: List<AuthenticationValue>): List<DocumentLoader>
+    fun create(auth: List<AuthenticationValue>, proxy: ProxyChoice?): List<DocumentLoader>
 }
 
 /**
  * The http(s) loader of one run (D30): every fetch, main document and remote `$ref`s, goes through it.
  * Auth values are read from the auth store on the first fetch only (a broken `config.json` does not break
- * local-only runs, like upstream); the proxy for each URL is routed by [routing] before the fetch.
+ * local-only runs, like upstream); the proxy for each URL comes from [proxy]; one loader chain per distinct proxy.
  */
 internal class RemoteLoader(
     private val factory: LoaderFactory,
     private val auth: () -> List<AuthenticationValue>,
     private val proxy: ProxySettings,
-    private val routing: ProxyRouting,
 ) : DocumentLoader {
-    private val delegates: List<DocumentLoader> by lazy { factory.create(auth()) }
+    private val authValues: List<AuthenticationValue> by lazy { auth() }
+    private val chains = HashMap<String?, List<DocumentLoader>>()
 
     override fun canLoad(uri: String): Boolean = isHttpUrl(uri)
 
     override suspend fun load(uri: String): String {
-        proxy.proxyFor(uri)?.let { routing.route(uri, it, proxy) }
-        val loader = delegates.firstOrNull { it.canLoad(uri) }
+        val choice = proxy.proxyFor(uri)
+        val loader = chains.getOrPut(choice?.url) { factory.create(authValues, choice) }.firstOrNull { it.canLoad(uri) }
             ?: throw IllegalStateException("No HTTP loader available for $uri")
         return loader.load(uri)
     }

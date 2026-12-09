@@ -78,8 +78,8 @@ internal class InputService(private val services: CliServices) {
     ): AsyncApiParser = AsyncApiParser(uri, options).withLoaders(documentLoaders(proxy))
 
     private fun networkLoaders(proxy: ProxySettings): List<DocumentLoader> =
-        listOf(RemoteLoader(services.loaderFactory, { services.auth.authenticationValues() }, proxy, services.proxyRouting)) +
-            services.loaderFactory.create(emptyList()).filterNot { it.canLoad("https://example.com/") }
+        listOf(RemoteLoader(services.loaderFactory, { services.auth.authenticationValues() }, proxy)) +
+            services.loaderFactory.create(emptyList(), null).filterNot { it.canLoad("https://example.com/") }
 
     /** Upstream `fileExists` (lstat + isFile), relative to cwd; invalid paths (e.g. URLs on Windows) are not files. */
     private fun isFile(path: String): Boolean =

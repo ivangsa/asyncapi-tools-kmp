@@ -5,13 +5,9 @@ import com.asyncapi.kmp.cli.errors.CliErrorCode
 import com.asyncapi.kmp.cli.input.ProxyChoice
 import java.io.IOException
 import java.net.ConnectException
-import java.net.InetSocketAddress
 import java.net.NoRouteToHostException
-import java.net.Proxy
-import java.net.ProxySelector
-import java.net.SocketAddress
 import java.net.SocketTimeoutException
-import java.net.URI
+import java.net.URLDecoder
 import java.net.UnknownHostException
 import java.net.http.HttpTimeoutException
 import java.nio.file.AccessDeniedException
@@ -20,6 +16,11 @@ import java.nio.file.NoSuchFileException
 import java.nio.file.NotDirectoryException
 import java.nio.file.Paths
 import com.asyncapi.kmp.cli.input.ProxySettings
+import io.zenwave360.jsonrefparser.io.HttpLoader
+import io.zenwave360.jsonrefparser.io.HttpProxy
+import io.zenwave360.jsonrefparser.io.defaultLoaders
+import io.zenwave360.jsonrefparser.io.DocumentLoader
+import io.zenwave360.jsonrefparser.model.AuthenticationValue
 
 private object PlatformFileSystem : FileSystem {
     override fun resolve(base: String, path: String): String =
@@ -86,39 +87,18 @@ private object PlatformEnvironment : CliEnvironment {
 }
 
 /**
- * JSRP `HttpLoader` uses `HttpURLConnection` with no proxy parameter (OQ22), so the proxy is routed through the
- * JVM-wide default [ProxySelector]: installed on the first proxied fetch, it asks the run's [ProxySettings] for
- * every URL (redirects included) and delegates direct ones to the previous default (`-Dhttps.proxyHost`, `java.net.useSystemProxies`).
- * Proxy credentials (`user:pass@`) are refused: they would need a JVM-wide `Authenticator`.
+ * Template downloads use an explicit per-request proxy but send no proxy credentials: refuse `user:pass@` proxies.
+ * (JSRP document loaders take credentials through `HttpProxy`, see [platformLoaders].)
  */
 private object JvmProxyRouting : ProxyRouting {
-    @Volatile
-    private var settings: ProxySettings = ProxySettings.NONE
-
-    private val selector: ProxySelector by lazy {
-        val fallback: ProxySelector? = ProxySelector.getDefault()
-        object : ProxySelector() {
-            override fun select(uri: URI): List<Proxy> =
-                settings.proxyFor(uri.toString())
-                    ?.let { listOf(Proxy(Proxy.Type.HTTP, InetSocketAddress.createUnresolved(it.host, it.port))) }
-                    ?: fallback?.select(uri) ?: listOf(Proxy.NO_PROXY)
-
-            override fun connectFailed(uri: URI, sa: SocketAddress, ioe: IOException) {
-                fallback?.connectFailed(uri, sa, ioe)
-            }
-        }.also { ProxySelector.setDefault(it) }
-    }
-
     override fun route(url: String, choice: ProxyChoice, settings: ProxySettings) {
         if (choice.userInfo != null) {
             throw ApplicationError(
                 CliErrorCode.PROXY_CONFIGURATION_INVALID,
-                "Proxy credentials are not supported (proxy ${choice.host}:${choice.port}); see OQ22.",
+                "Proxy credentials are not supported for template downloads (proxy ${choice.host}:${choice.port}).",
                 details = linkedMapOf("url" to url),
             )
         }
-        this.settings = settings
-        selector
     }
 }
 
@@ -127,6 +107,18 @@ internal actual fun platformFileSystem(): FileSystem = PlatformFileSystem
 internal actual fun platformEnvironment(): CliEnvironment = PlatformEnvironment
 
 internal actual fun platformProxyRouting(): ProxyRouting = JvmProxyRouting
+
+internal actual fun platformLoaders(auth: List<AuthenticationValue>, proxy: ProxyChoice?): List<DocumentLoader> {
+    val loaders = defaultLoaders(auth)
+    if (proxy == null) return loaders
+    val credentials = proxy.userInfo?.split(':', limit = 2)
+    val httpProxy = HttpProxy(
+        proxy.host, proxy.port,
+        credentials?.getOrNull(0)?.let { URLDecoder.decode(it, "UTF-8") },
+        credentials?.getOrNull(1)?.let { URLDecoder.decode(it, "UTF-8") },
+    )
+    return loaders.map { if (it is HttpLoader) it.withProxy(httpProxy) else it }
+}
 
 internal actual fun classifyFetchError(error: Throwable): CliErrorCode {
     val chain = generateSequence(error) { it.cause }.take(16).toList()
