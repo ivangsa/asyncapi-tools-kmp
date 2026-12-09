@@ -26,29 +26,12 @@ val generateTestPaths by tasks.registering {
     }
 }
 
-// Built-in `html` set (G.011, D39): `builtin-sets/html/**` -> commonMain string constants (no KMP resource API for
-// JVM + Node). Strings are chunked below the 64 KB class-file constant limit; the ~3 MB bundle is ~60 chunks.
-val generateBuiltInHtmlSet by tasks.registering {
-    val setDir = layout.projectDirectory.dir("builtin-sets/html").asFile
-    val out = layout.buildDirectory.dir("generated/builtInSets/kotlin")
-    inputs.dir(setDir)
-    outputs.dir(out)
-    doLast {
-        val dest = out.get().asFile.resolve("com/asyncapi/kmp/generator/loader/BuiltInHtmlSet.kt")
-        dest.parentFile.mkdirs()
-        dest.writeText(renderBuiltInSet("BuiltInHtmlSet", "html", setDir))
-    }
-}
-
 kotlin {
     explicitApi()
     js(IR) {
         nodejs { testTask { useMocha { timeout = "60s" } } }
     }
     sourceSets {
-        commonMain {
-            kotlin.srcDir(generateBuiltInHtmlSet)
-        }
         commonMain.dependencies {
             api(project(":asyncapi-parser"))
             // D29: manifest `models` = ModelinaConfig
@@ -72,79 +55,4 @@ kotlin {
             }
         }
     }
-}
-
-/** Kotlin source with every file of [setDir] (UTF-8 text, sorted `/` paths) as chunked string constants. */
-fun renderBuiltInSet(objectName: String, setName: String, setDir: java.io.File): String {
-    val files = setDir.walkTopDown().filter { it.isFile }
-        .map { it.relativeTo(setDir).invariantSeparatorsPath to it }.sortedBy { it.first }.toList()
-    val entries = files.mapIndexed { i, (path, _) -> "        \"${escapeKotlinString(path)}\" to F$i.text," }.joinToString("\n")
-    val objects = files.mapIndexed { i, (_, file) ->
-        val text = file.readText(Charsets.UTF_8).removePrefix("\uFEFF")
-        val parts = chunkUtf8(text, 48_000)
-        val consts = parts.mapIndexed { n, part -> "    private const val P$n = \"${escapeKotlinString(part)}\"" }.joinToString("\n")
-        val joined = parts.indices.joinToString(", ") { "P$it" }
-        "private object F$i {\n$consts\n    val text: String get() = arrayOf($joined).joinToString(\"\")\n}"
-    }.joinToString("\n\n")
-    return """
-        |package com.asyncapi.kmp.generator.loader
-        |
-        |/** Files of the built-in `$setName` template set, generated from `asyncapi-generator/builtin-sets/$setName`. */
-        |internal object $objectName {
-        |    /** Path to UTF-8 text, sorted by path. */
-        |    fun files(): Map<String, String> = linkedMapOf(
-        |$entries
-        |    )
-        |}
-        |
-        |$objects
-        |
-        """.trimMargin()
-}
-
-/** Chunks of at most [maxBytes] modified-UTF-8 bytes (JVM constant limit is 65535), never splitting a surrogate pair. */
-private fun chunkUtf8(raw: String, maxBytes: Int): List<String> {
-    if (raw.isEmpty()) return listOf("")
-    val parts = mutableListOf<String>()
-    var start = 0
-    var index = 0
-    var bytes = 0
-    while (index < raw.length) {
-        val c = raw[index]
-        val surrogate = c.isHighSurrogate() && index + 1 < raw.length && raw[index + 1].isLowSurrogate()
-        val size = when {
-            surrogate -> 6
-            c.code == 0 -> 2
-            c.code <= 0x7F -> 1
-            c.code <= 0x7FF -> 2
-            else -> 3
-        }
-        if (bytes + size > maxBytes && index > start) {
-            parts += raw.substring(start, index)
-            start = index
-            bytes = 0
-            continue
-        }
-        bytes += size
-        index += if (surrogate) 2 else 1
-    }
-    if (start < raw.length) parts += raw.substring(start)
-    return parts
-}
-
-/** Kotlin regular-string literal contents. `$` is escaped so the generated source does not interpolate. */
-private fun escapeKotlinString(raw: String): String {
-    val out = StringBuilder(raw.length + raw.length / 16)
-    for (c in raw) {
-        when (c) {
-            '\\' -> out.append("\\\\")
-            '"' -> out.append("\\\"")
-            '$' -> out.append('\\').append('$')
-            '\n' -> out.append("\\n")
-            '\r' -> out.append("\\r")
-            '\t' -> out.append("\\t")
-            else -> if (c.code < 0x20) out.append("\\u").append(c.code.toString(16).padStart(4, '0')) else out.append(c)
-        }
-    }
-    return out.toString()
 }

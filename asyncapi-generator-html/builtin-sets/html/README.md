@@ -7,6 +7,6 @@ is embedded as JSON in `<script id="asyncapi-document" type="application/json">`
 Params: html-template 3.5.6 names (`baseHref`, `singleFile`, `outFilename`, `favicon`, `config`, `version`,
 `sidebarOrganization`). Differences: no `pdf`/`pdfTimeout`, no server-side rendering (empty `#root`), `favicon` is
 an href (not fetched or inlined unless default), `config` is JSON text only (no file path), `sidebarOrganization`
-is an enum. Helpers: `EmbedHelpers` (engine).
+is an enum. Helpers: `EmbedHelpers` (`HtmlTemplateSet.HELPERS`).
 
-Embedded into `asyncapi-generator` by the Gradle task `generateBuiltInHtmlSet` (`build.gradle.kts`).
+Embedded into module `asyncapi-generator-html` by the Gradle task `generateBuiltInHtmlSet` (`build.gradle.kts`).

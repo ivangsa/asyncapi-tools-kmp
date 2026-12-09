@@ -1,11 +1,14 @@
-package com.asyncapi.kmp.generator
+package com.asyncapi.kmp.generator.html
 
+import com.asyncapi.kmp.generator.AsyncApiHelpers
+import com.asyncapi.kmp.generator.MemoryOutput
+import com.asyncapi.kmp.generator.TemplateGenerator
+import com.asyncapi.kmp.generator.html.testing.CORPUS
+import com.asyncapi.kmp.generator.html.testing.parseAsyncApiFile
+import com.asyncapi.kmp.generator.loader.BuiltInTemplateSets
 import com.asyncapi.kmp.generator.loader.TemplateSet
 import com.asyncapi.kmp.generator.loader.TemplateSetLoader
 import com.asyncapi.kmp.generator.loader.TemplateSetOrigin
-import com.asyncapi.kmp.generator.testing.CORPUS
-import com.asyncapi.kmp.generator.testing.parseAsyncApiFile
-import com.asyncapi.kmp.generator.testing.parseJson
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertContains
@@ -22,8 +25,12 @@ import kotlin.time.Duration.Companion.minutes
 class HtmlTemplateSetTest {
     private val documents = listOf("streetlights-kafka.yml", "simple.yml", "kraken-websocket-request-reply-multiple-channels.yml")
 
+    private val generator = TemplateGenerator(listOf(HtmlTemplateSet.HELPERS))
+
+    private fun parseJson(text: String): Any? = MiniJson.parse(text)
+
     private suspend fun htmlSet(): TemplateSet {
-        val result = TemplateSetLoader(git = null).load("html")
+        val result = TemplateSetLoader(git = null, builtIns = HtmlTemplateSet.register(BuiltInTemplateSets.DEFAULT)).load("html")
         return assertNotNull(result.set, result.diagnostics.toString())
     }
 
@@ -31,7 +38,7 @@ class HtmlTemplateSetTest {
         val s = set ?: htmlSet()
         val options = s.manifest.resolveOptions(params.toList())
         val output = MemoryOutput()
-        val result = TemplateGenerator().generate(parseAsyncApiFile("$CORPUS/$doc"), s, assertNotNull(options.values, options.diagnostics.toString()), output)
+        val result = generator.generate(parseAsyncApiFile("$CORPUS/$doc"), s, assertNotNull(options.values, options.diagnostics.toString()), output)
         assertEquals(emptyList(), result.diagnostics, doc)
         return output
     }
@@ -43,9 +50,9 @@ class HtmlTemplateSetTest {
         return html.substring(start + open.length, html.indexOf("</script>", start))
     }
 
-    /** JSON numbers read as Long/Double; the document holds Int/Long/Double. */
+    /** Key order kept (maps become entry lists); JSON numbers read as Long/Double, the document holds Int/Long/Double. */
     private fun normalize(v: Any?): Any? = when (v) {
-        is Map<*, *> -> v.entries.associate { it.key.toString() to normalize(it.value) }
+        is Map<*, *> -> v.entries.map { it.key.toString() to normalize(it.value) }
         is List<*> -> v.map { normalize(it) }
         is Number -> v.toDouble()
         else -> v
@@ -98,7 +105,7 @@ class HtmlTemplateSetTest {
             "sidebarOrganization=byTags", """config={"show":{"sidebar":false,"info":true},"extra":1}""",
         )
         val html = out.readText("api.html")!!
-        assertFalse(out.exists("index.html"))
+        assertFalse("index.html" in out.files)
         assertContains(html, "<base href=\"/docs/\">")
         assertContains(html, "href=\"https://example.com/f.ico\"")
         assertFalse("data:image/x-icon" in html)
@@ -138,7 +145,7 @@ class HtmlTemplateSetTest {
             "info" to mapOf("title" to "</script><script>alert(1)</script> <!-- & \u2028", "version" to "1"),
         )
         val output = MemoryOutput()
-        val result = TemplateGenerator().generate(doc, set, assertNotNull(set.manifest.resolveOptions(emptyList()).values), output)
+        val result = generator.generate(doc, set, assertNotNull(set.manifest.resolveOptions(emptyList()).values), output)
         assertEquals(emptyList(), result.diagnostics)
         val html = output.readText("index.html")!!
         assertFalse("<script>alert" in html)
@@ -153,7 +160,7 @@ class HtmlTemplateSetTest {
         a["self"] = a
         val doc = mapOf<String, Any?>("asyncapi" to "3.0.0", "info" to mapOf("title" to "t", "version" to "1"), "components" to mapOf("schemas" to mapOf("A" to a)))
         val output = MemoryOutput()
-        val result = TemplateGenerator().generate(doc, set, assertNotNull(set.manifest.resolveOptions(emptyList()).values), output)
+        val result = generator.generate(doc, set, assertNotNull(set.manifest.resolveOptions(emptyList()).values), output)
         assertEquals(emptyList(), result.diagnostics)
         val schemas = ((parseJson(script(output.readText("index.html")!!, "asyncapi-document")) as Map<*, *>)["components"] as Map<*, *>)["schemas"] as Map<*, *>
         assertEquals(mapOf("name" to "a", "self" to mapOf("\$ref" to "#/components/schemas/A")), schemas["A"])
@@ -165,8 +172,14 @@ class HtmlTemplateSetTest {
         assertFalse(set.manifest.resolveOptions(listOf("sidebarOrganization=nope")).isValid)
         assertFalse(set.manifest.resolveOptions(listOf("singleFile=maybe")).isValid)
         val options = assertNotNull(set.manifest.resolveOptions(listOf("config=[1]")).values)
-        val result = TemplateGenerator().generate(parseAsyncApiFile("$CORPUS/simple.yml"), set, options, MemoryOutput())
+        val result = generator.generate(parseAsyncApiFile("$CORPUS/simple.yml"), set, options, MemoryOutput())
         assertFalse(result.isSuccess)
         assertContains(result.diagnostics.first().message, "must be a JSON object")
+    }
+
+    @Test
+    fun `html helper names are disjoint from the built-in library`() {
+        assertEquals(emptySet(), HtmlTemplateSet.HELPER_NAMES intersect AsyncApiHelpers.NAMES)
+        assertEquals(AsyncApiHelpers.NAMES + HtmlTemplateSet.HELPER_NAMES, generator.builtInHelperNames)
     }
 }

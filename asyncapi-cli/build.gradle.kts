@@ -83,6 +83,8 @@ kotlin {
                 implementation(project(":asyncapi-modelina"))
                 implementation(project(":asyncapi-tools"))
                 implementation(project(":asyncapi-generator"))
+                // built-in `html` set (G.011): bundle + embed helpers
+                implementation(project(":asyncapi-generator-html"))
                 implementation(libs.clikt)
                 // loaders/auth types for input resolution (D30); context/auth JSON files
                 implementation(libs.json.schema.ref.parser.kmp)

@@ -11,12 +11,23 @@ import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
 import kotlin.jvm.JvmOverloads
 
 /**
- * Registers helpers on the [Handlebars] environment of a run (G.012 script helpers, user code). The built-in
- * [AsyncApiHelpers] library (G.005) is always registered first; extra libraries may override its names. Called once
- * per run, after the set's partials, with the document's [AsyncApiSemantics].
+ * Registers helpers on the [Handlebars] environment of a run: built-in sets shipped in other modules (e.g. the `html`
+ * set's embed helpers) and user code. Called once per run, after the set's partials and the built-in
+ * [AsyncApiHelpers] library (G.005), with the document's [AsyncApiSemantics] and the run's [TemplateSet].
+ *
+ * Helper names must be unique: a library must not reuse a name of [AsyncApiHelpers.NAMES] or of another library.
+ * [helperNames] declares them; [TemplateGenerator.builtInHelperNames] is their union. A set's script helper (G.012)
+ * whose name is in that union is a load error.
  */
 public fun interface HelperLibrary {
     public fun register(handlebars: Handlebars, semantics: AsyncApiSemantics)
+
+    /** What [TemplateGenerator] calls. Override to read files of [set]; default = the two-argument form. */
+    public fun register(handlebars: Handlebars, semantics: AsyncApiSemantics, set: TemplateSet): Unit =
+        register(handlebars, semantics)
+
+    /** Names of the helpers this library installs (for clash checks). */
+    public val helperNames: Set<String> get() = emptySet()
 }
 
 /**
@@ -95,6 +106,13 @@ public class TemplateGenerator @JvmOverloads constructor(
     private val helperLibraries: List<HelperLibrary> = emptyList(),
 ) {
     /**
+     * Built-in helper names of this generator: [AsyncApiHelpers.NAMES] plus each library's
+     * [HelperLibrary.helperNames]. A script helper (G.012) may not use any of them.
+     */
+    public val builtInHelperNames: Set<String>
+        get() = LinkedHashSet(AsyncApiHelpers.NAMES).apply { for (library in helperLibraries) addAll(library.helperNames) }
+
+    /**
      * Generates [set] for [document] (resolved map: `dereference()`, traits, schema formats, parser ids) with
      * [options] (resolved values, [TemplateSetManifest.resolveOptions]) into [output].
      */
@@ -131,8 +149,7 @@ public class TemplateGenerator @JvmOverloads constructor(
             )
             handlebars.registerPartials(set.partials)
             AsyncApiHelpers(manifest.models).register(handlebars, semantics)
-            EmbedHelpers(set).register(handlebars)
-            for (library in helperLibraries) library.register(handlebars, semantics)
+            for (library in helperLibraries) library.register(handlebars, semantics, set)
 
             renderModels()
             val base = LinkedHashMap<String, Any?>()

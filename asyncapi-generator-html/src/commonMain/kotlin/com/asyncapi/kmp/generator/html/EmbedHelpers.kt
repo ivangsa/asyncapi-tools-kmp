@@ -1,5 +1,7 @@
-package com.asyncapi.kmp.generator
+package com.asyncapi.kmp.generator.html
 
+import com.asyncapi.kmp.generator.AsyncApiSemantics
+import com.asyncapi.kmp.generator.HelperLibrary
 import com.asyncapi.kmp.generator.loader.TemplateSet
 import com.asyncapi.kmp.handlebars.Handlebars
 import com.asyncapi.kmp.handlebars.Helper
@@ -8,12 +10,12 @@ import kotlin.math.abs
 import kotlin.math.floor
 
 /**
- * Engine helpers for sets that embed assets and the document into text output (G.011, the `html` set, D39).
- * Registered on every run, before extra [HelperLibrary]s. All results are meant for `{{{ }}}` (raw).
+ * Helpers that embed assets and the document into text output (G.011, the `html` set, D39). Registered through the
+ * [HelperLibrary] hook ([HtmlTemplateSet.HELPERS]). All results are meant for `{{{ }}}` (raw).
  *
  * - `includeFile "path"`: text of a set file, verbatim. Missing file = render error.
- * - `inlineScript "path"` / `inlineStyle "path"`: same, escaped so it cannot close the surrounding `<script>` / `<style>`
- *   (`</script` becomes `<\/script`, `<!--` becomes `<\!--`; both denote the same JS text in strings and regexes).
+ * - `inlineScript "path"` / `inlineStyle "path"`: same, escaped so it cannot close or alter the surrounding
+ *   `<script>` / `<style>` (`</script` becomes `<\/script`, `<!--` becomes `<\!--`).
  * - `documentJson doc [version=..]`: the document as compact JSON for a `<script>` tag or a JS expression: `<`, `>`,
  *   `&`, U+2028/9 as `\uXXXX` (no `</script>` break-out). A cycle becomes `{"$ref":"#/<pointer of the ancestor>"}`.
  *   `version=` (non-blank) replaces `info.version` (html-template `version` param).
@@ -22,13 +24,27 @@ import kotlin.math.floor
  *   `prepareConfiguration`): defaults `{show:{sidebar:true},sidebar:{showOperations:"byDefault"}}`, then the `config`
  *   JSON text merged (JSON Merge Patch, objects deep-merged, other values replaced), then `sidebarOrganization`
  *   `byTags` / `byTagsNoRoot`. A `config` that is not a JSON object is a render error (no file reads here).
+ *
+ * Registered without a set (two-argument [register]), the file helpers fail at render time.
  */
-internal class EmbedHelpers(private val set: TemplateSet) {
-    fun register(handlebars: Handlebars) {
-        handlebars.registerHelpers(helpers)
+internal object EmbedHelpers : HelperLibrary {
+    /** Every helper name this library installs. */
+    val NAMES: Set<String> = linkedSetOf("includeFile", "inlineScript", "inlineStyle", "documentJson", "documentVersion", "reactConfig")
+
+    override val helperNames: Set<String> get() = NAMES
+
+    override fun register(handlebars: Handlebars, semantics: AsyncApiSemantics) {
+        handlebars.registerHelpers(Embed(null).helpers)
     }
 
-    private val helpers: Map<String, Helper> = linkedMapOf(
+    override fun register(handlebars: Handlebars, semantics: AsyncApiSemantics, set: TemplateSet) {
+        handlebars.registerHelpers(Embed(set).helpers)
+    }
+
+}
+
+private class Embed(private val set: TemplateSet?) {
+    val helpers: Map<String, Helper> = linkedMapOf(
         "includeFile" to Helper { _, o -> file(o) },
         "inlineScript" to Helper { _, o -> file(o).replace("</script", "<\\/script", ignoreCase = true).replace("<!--", "<\\!--") },
         "inlineStyle" to Helper { _, o -> file(o).replace("</style", "<\\/style", ignoreCase = true) },
@@ -39,6 +55,7 @@ internal class EmbedHelpers(private val set: TemplateSet) {
 
     private fun file(o: HelperOptions): String {
         val path = textArg(o.params.firstOrNull()) ?: throw IllegalArgumentException("${o.name}: file path expected")
+        val set = set ?: throw IllegalArgumentException("${o.name}: no template set (register the library with the run's set)")
         return set.readText(path) ?: throw IllegalArgumentException("${o.name}: file '$path' not found in set '${set.manifest.name}'")
     }
 
@@ -92,11 +109,6 @@ internal class EmbedHelpers(private val set: TemplateSet) {
                 to[key] = value
             }
         }
-    }
-
-    companion object {
-        /** Every helper name this class installs (a script helper, G.012, must not reuse them). */
-        val NAMES: Set<String> = setOf("includeFile", "inlineScript", "inlineStyle", "documentJson", "documentVersion", "reactConfig")
     }
 }
 
@@ -303,3 +315,13 @@ internal object MiniJson {
         }
     }
 }
+
+/** Text argument: a string, or a number/boolean as text; else `null`. */
+private fun textArg(value: Any?): String? = when (value) {
+    is String -> value
+    is Number, is Boolean -> value.toString()
+    else -> null
+}
+
+@Suppress("UNCHECKED_CAST")
+private fun asNode(value: Any?): Map<String, Any?>? = value as? Map<String, Any?>

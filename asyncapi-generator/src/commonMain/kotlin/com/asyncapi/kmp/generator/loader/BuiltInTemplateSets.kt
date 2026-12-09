@@ -5,7 +5,7 @@ import kotlin.jvm.JvmStatic
 
 /**
  * Registry of built-in template sets (embedded resources, D36): name → files (path → text).
- * Names [RESERVED] are for G.010 (`markdown`) and G.011 (`html`); sets are generated from `asyncapi-generator/builtin-sets/`.
+ * Names [RESERVED] are for G.010 (`markdown`) and G.011 (`html`, module `asyncapi-generator-html`).
  */
 public class BuiltInTemplateSets private constructor(private val sets: Map<String, Lazy<Map<String, ByteArray>>>) {
     /** Registered names, sorted. */
@@ -21,7 +21,7 @@ public class BuiltInTemplateSets private constructor(private val sets: Map<Strin
         withLazy(name) { files }
 
     /** Like [with]; [files] runs on first use (large sets are not decoded at startup). */
-    internal fun withLazy(name: String, files: () -> Map<String, String>): BuiltInTemplateSets =
+    public fun withLazy(name: String, files: () -> Map<String, String>): BuiltInTemplateSets =
         BuiltInTemplateSets(sets + (name to lazy { files().entries.sortedBy { it.key }.associate { it.key to it.value.encodeToByteArray() } }))
 
     public companion object {
@@ -29,12 +29,15 @@ public class BuiltInTemplateSets private constructor(private val sets: Map<Strin
         @JvmField
         public val RESERVED: List<String> = listOf("markdown", "html")
 
-        /** The default registry: `html` (G.011); `markdown` joins with G.010. */
+        /**
+         * Sets shipped in `asyncapi-generator` itself (`markdown` joins with G.010). `html` lives in module
+         * `asyncapi-generator-html`: `HtmlTemplateSet.register(DEFAULT)`.
+         */
         @JvmField
         public val DEFAULT: BuiltInTemplateSets = BuiltInTemplateSets(emptyMap())
-            .withLazy("html") { BuiltInHtmlSet.files() }
 
+        /** A registry with no set. */
         @JvmStatic
-        public fun empty(): BuiltInTemplateSets = DEFAULT
+        public fun empty(): BuiltInTemplateSets = BuiltInTemplateSets(emptyMap())
     }
 }

@@ -33,6 +33,8 @@ public class AsyncApiHelpers @JvmOverloads constructor(
         handlebars.registerHelpers(Library(semantics, models).helpers)
     }
 
+    override val helperNames: Set<String> get() = NAMES
+
     public companion object {
         /**
          * Every helper name [register] installs. A script helper (G.012) using one of these names clashes with the

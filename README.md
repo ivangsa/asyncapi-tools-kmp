@@ -12,10 +12,12 @@ Context: [asyncapi/community#3664](https://github.com/asyncapi/community/issues/
 | [js-interpreter-kmp](js-interpreter-kmp) | `com.asyncapi.kmp:js-interpreter-kmp` | - | skeleton (D38); test262 runner: `-Ptest262` |
 | [handlebars-kmp](handlebars-kmp) | `com.asyncapi.kmp:handlebars-kmp` | - | D37; spec suites on by default (`-Phandlebars.spec=false` to skip) |
 | [asyncapi-tools](asyncapi-tools) | `com.asyncapi.kmp:asyncapi-tools` | - | optimize (`@asyncapi/optimizer` 2.0.1); diff TBD (C.015) |
+| [asyncapi-generator](asyncapi-generator) | `com.asyncapi.kmp:asyncapi-generator` | - | template-set SDK generator (D34–D40) |
+| [asyncapi-generator-html](asyncapi-generator-html) | `com.asyncapi.kmp:asyncapi-generator-html` | - | built-in `html` set (D39; ~3 MB react-component bundle): `HtmlTemplateSet.register(...)` + `HtmlTemplateSet.HELPERS` |
 
 Rules:
 - `asyncapi-modelina` does not depend on `asyncapi-parser`. Both share the resolved map-of-maps contract.
-- `asyncapi-cli` orchestrates parser + modelina.
+- `asyncapi-cli` orchestrates parser + modelina + generator (+ `asyncapi-generator-html`).
 
 ## Usage from Java
 

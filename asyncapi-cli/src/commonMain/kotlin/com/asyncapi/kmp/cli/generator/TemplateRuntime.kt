@@ -6,6 +6,8 @@ import com.asyncapi.kmp.cli.errors.CliErrorCode
 import com.asyncapi.kmp.cli.errors.CliSignal
 import com.asyncapi.kmp.cli.input.ProxySettings
 import com.asyncapi.kmp.generator.HelperLibrary
+import com.asyncapi.kmp.generator.html.HtmlTemplateSet
+import com.asyncapi.kmp.generator.loader.BuiltInTemplateSets
 import com.asyncapi.kmp.generator.loader.HeaderProvider
 import com.asyncapi.kmp.generator.loader.HttpResponse
 import com.asyncapi.kmp.generator.loader.LoadOptions
@@ -25,10 +27,10 @@ import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
  */
 internal class TemplateRuntime(private val services: CliServices) {
     /**
-     * Helper libraries registered on every run. G.005 (default helper library) plugs in HERE: add it to this list
-     * (e.g. `listOf(DefaultHelperLibrary())`). G.012 script helpers come per set, not from here.
+     * Helper libraries registered on every run besides the generator's own `AsyncApiHelpers`: the `html` set's embed
+     * helpers. G.012 script helpers come per set, not from here.
      */
-    fun helperLibraries(): List<HelperLibrary> = emptyList()
+    fun helperLibraries(): List<HelperLibrary> = listOf(HtmlTemplateSet.HELPERS)
 
     fun loader(proxy: ProxySettings, noCache: Boolean, trustScripts: Boolean): Pair<TemplateSetLoader, LoadOptions> {
         val options = LoadOptions(
@@ -46,6 +48,7 @@ internal class TemplateRuntime(private val services: CliServices) {
             fs = platformTemplateFileSystem(),
             http = templateHttp(proxy),
             git = platformGitClient(),
+            builtIns = BUILT_IN_SETS,
             cacheRoot = services.fs.resolve(services.env.home, ".asyncapi/templates"),
         )
         return loader to options
@@ -132,3 +135,6 @@ internal fun resolveRedirect(base: String, location: String): String {
 }
 
 private const val MAX_REDIRECTS = 10
+
+/** Built-in sets of the CLI: the generator's own plus `html` (module `asyncapi-generator-html`). */
+private val BUILT_IN_SETS: BuiltInTemplateSets = HtmlTemplateSet.register(BuiltInTemplateSets.DEFAULT)

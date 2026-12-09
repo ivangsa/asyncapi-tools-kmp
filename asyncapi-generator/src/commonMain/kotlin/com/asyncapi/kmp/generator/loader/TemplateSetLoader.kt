@@ -67,7 +67,7 @@ public class TemplateSetLoader @JvmOverloads constructor(
                 build(spec, TemplateSetOrigin.ZIP, normalizeRoot(files, null, stripTop = true), true, false, diagnostics)
             }
             else -> {
-                val hint = if (spec in BuiltInTemplateSets.RESERVED) " (built-in set '$spec' is not available yet)" else ""
+                val hint = if (spec in BuiltInTemplateSets.RESERVED) " (built-in set '$spec' is not registered)" else ""
                 diagnostics += loadError(NOT_FOUND, "template set '$spec' not found: not a built-in set, directory or .zip file$hint")
                 null
             }

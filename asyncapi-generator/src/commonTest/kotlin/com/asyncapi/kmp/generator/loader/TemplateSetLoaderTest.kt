@@ -248,7 +248,9 @@ class TemplateSetLoaderTest {
         val set = assertNotNull(l.load("markdown").set)
         assertEquals(TemplateSetOrigin.BUILT_IN, set.origin)
         assertTrue(set.helpers.isEmpty())
-        assertTrue("html" in BuiltInTemplateSets.DEFAULT.names)
+        // html is in asyncapi-generator-html; empty() is empty
+        assertFalse("html" in BuiltInTemplateSets.DEFAULT.names)
+        assertEquals(emptyList(), BuiltInTemplateSets.empty().names)
         assertEquals(listOf("markdown", "html"), BuiltInTemplateSets.RESERVED)
     }
 }

@@ -23,4 +23,5 @@ include(
     ":handlebars-kmp",
     ":asyncapi-tools",
     ":asyncapi-generator",
+    ":asyncapi-generator-html",
 )
