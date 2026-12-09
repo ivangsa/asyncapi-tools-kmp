@@ -10,7 +10,7 @@
     <link rel="icon" type="image/x-icon" href="{{#if favicon}}{{favicon}}{{else}}data:image/x-icon;base64,{{{includeFile "assets/asyncapi-favicon.ico.base64"}}}{{/if}}" />
 {{#if singleFile}}
     <style type="text/css">
-{{{includeFile "vendor/global.min.css"}}}
+{{{inlineStyle "vendor/global.min.css"}}}
 {{{inlineStyle "vendor/asyncapi.min.css"}}}
     </style>
 {{else}}

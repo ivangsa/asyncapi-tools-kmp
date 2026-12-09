@@ -6,8 +6,6 @@ import com.asyncapi.kmp.generator.loader.TemplateSet
 import com.asyncapi.kmp.handlebars.Handlebars
 import com.asyncapi.kmp.handlebars.Helper
 import com.asyncapi.kmp.handlebars.HelperOptions
-import kotlin.math.abs
-import kotlin.math.floor
 
 /**
  * Helpers that embed assets and the document into text output (G.011, the `html` set, D39). Registered through the
@@ -15,10 +13,11 @@ import kotlin.math.floor
  *
  * - `includeFile "path"`: text of a set file, verbatim. Missing file = render error.
  * - `inlineScript "path"` / `inlineStyle "path"`: same, escaped so it cannot close or alter the surrounding
- *   `<script>` / `<style>` (`</script` becomes `<\/script`, `<!--` becomes `<\!--`).
+ *   `<script>` / `<style>` ([escapeScript], [escapeStyle]).
  * - `documentJson doc [version=..]`: the document as compact JSON for a `<script>` tag or a JS expression: `<`, `>`,
  *   `&`, U+2028/9 as `\uXXXX` (no `</script>` break-out). A cycle becomes `{"$ref":"#/<pointer of the ancestor>"}`.
- *   `version=` (non-blank) replaces `info.version` (html-template `version` param).
+ *   Numbers as JS `JSON.stringify` writes them, on every platform. `version=` (non-blank) replaces `info.version`
+ *   (html-template `version` param).
  * - `documentVersion doc [version=..]`: `version=` when non-blank, else `info.version`.
  * - `reactConfig [config=..] [sidebarOrganization=..]`: JSON config of `@asyncapi/react-component` (html-template
  *   `prepareConfiguration`): defaults `{show:{sidebar:true},sidebar:{showOperations:"byDefault"}}`, then the `config`
@@ -41,13 +40,27 @@ internal object EmbedHelpers : HelperLibrary {
         handlebars.registerHelpers(Embed(set).helpers)
     }
 
+    private val SCRIPT_CLOSE = Regex("</(script)", RegexOption.IGNORE_CASE)
+    private val STYLE_CLOSE = Regex("</(style)", RegexOption.IGNORE_CASE)
+
+    /**
+     * JS text for an inline `<script>`: `</script` (any case, kept) → `<\/script`, `<!--` → `<\x21--`. Both escapes
+     * denote the original characters in JS strings, template literals and regexes, including `u`-flag regexes (where
+     * `\!` is a syntax error) and character classes. `<` itself is never escaped, so a `\` before it keeps its meaning.
+     * In code position neither sequence can occur in working code (HTML parsing would end or comment the script).
+     */
+    fun escapeScript(text: String): String =
+        text.replace(SCRIPT_CLOSE) { "<\\/" + it.groupValues[1] }.replace("<!--", "<\\x21--")
+
+    /** CSS text for an inline `<style>`: `</style` (any case, kept) → `<\/style` (a CSS escape of `/`). */
+    fun escapeStyle(text: String): String = text.replace(STYLE_CLOSE) { "<\\/" + it.groupValues[1] }
 }
 
 private class Embed(private val set: TemplateSet?) {
     val helpers: Map<String, Helper> = linkedMapOf(
         "includeFile" to Helper { _, o -> file(o) },
-        "inlineScript" to Helper { _, o -> file(o).replace("</script", "<\\/script", ignoreCase = true).replace("<!--", "<\\!--") },
-        "inlineStyle" to Helper { _, o -> file(o).replace("</style", "<\\/style", ignoreCase = true) },
+        "inlineScript" to Helper { _, o -> EmbedHelpers.escapeScript(file(o)) },
+        "inlineStyle" to Helper { _, o -> EmbedHelpers.escapeStyle(file(o)) },
         "documentJson" to Helper { _, o -> documentJson(o) },
         "documentVersion" to Helper { _, o -> version(o) ?: "" },
         "reactConfig" to Helper { _, o -> reactConfig(o) },
@@ -131,7 +144,8 @@ internal object MiniJson {
                 null -> sb.append("null")
                 is String -> string(v)
                 is Boolean -> sb.append(v)
-                is Int, is Long, is Short, is Byte -> sb.append(v.toString())
+                // Long: exact digits; other numbers (also Int: on JS any number, NaN included, is an Int) via JS rules
+                is Long -> sb.append(v.toString())
                 is Number -> number(v.toDouble())
                 is Map<*, *> -> container(v, path) {
                     sb.append('{')
@@ -175,8 +189,7 @@ internal object MiniJson {
         fun number(d: Double) {
             when {
                 d.isNaN() || d.isInfinite() -> sb.append("null")
-                d == floor(d) && abs(d) < 1e15 -> sb.append(d.toLong().toString())
-                else -> sb.append(d.toString())
+                else -> sb.append(jsNumberText(d))
             }
         }
 

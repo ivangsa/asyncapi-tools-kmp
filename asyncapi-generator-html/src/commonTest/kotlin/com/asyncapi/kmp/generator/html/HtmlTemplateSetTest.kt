@@ -134,6 +134,8 @@ class HtmlTemplateSetTest {
         // inlined code cannot close its script tag
         // document + config + two inline scripts: nothing in the inlined code closes a script tag
         assertEquals(4, Regex("</script", RegexOption.IGNORE_CASE).findAll(html).count())
+        assertFalse("<!--" in html)
+        assertFalse("</style" in html.substringBefore("</style>").substringAfter("<style type=\"text/css\">"))
         assertEquals(normalize(parseAsyncApiFile("$CORPUS/streetlights-kafka.yml")), normalize(parseJson(script(html, "asyncapi-document"))))
     }
 
@@ -175,6 +177,22 @@ class HtmlTemplateSetTest {
         val result = generator.generate(parseAsyncApiFile("$CORPUS/simple.yml"), set, options, MemoryOutput())
         assertFalse(result.isSuccess)
         assertContains(result.diagnostics.first().message, "must be a JSON object")
+    }
+
+    @Test
+    fun `script and style escapes keep the text and its case`() {
+        assertEquals("a<\\/script>b<\\/SCRIPT x<\\/Script", EmbedHelpers.escapeScript("a</script>b</SCRIPT x</Script"))
+        // `<!--` → `<\x21--`: valid in u-flag regexes and strings; a `\` before `<` keeps its meaning
+        assertEquals("/<\\x21--/u; \"<\\x21--\"; '\\<\\x21--'", EmbedHelpers.escapeScript("/<!--/u; \"<!--\"; '\\<!--'"))
+        assertEquals("x<\\/style><\\/STYLE", EmbedHelpers.escapeStyle("x</style></STYLE"))
+        assertEquals("no change <script> <!- ->", EmbedHelpers.escapeScript("no change <script> <!- ->"))
+    }
+
+    @Test
+    fun `numbers are written as JS JSON stringify does`() {
+        val sb = StringBuilder()
+        MiniJson.write(sb, listOf(1, 2L, 100.0, 0.1, 1.5e-7, 1e21, 123456789012345680000.0, -0.0, 1.0 / 3, 2.5f, Double.NaN), null)
+        assertEquals("[1,2,100,0.1,1.5e-7,1e+21,123456789012345680000,0,0.3333333333333333,2.5,null]", sb.toString())
     }
 
     @Test
