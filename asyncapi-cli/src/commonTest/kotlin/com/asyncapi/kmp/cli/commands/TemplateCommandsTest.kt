@@ -137,6 +137,23 @@ class TemplateCommandsTest {
     }
 
     @Test
+    fun `example typescript-sdk set as client matches the engine expected tree`() = runTest(timeout = 3.minutes) {
+        // G.008 example set + expected tree (asyncapi-generator TypeScriptSdkTemplateSetTest, case kraken-client)
+        withWorld {
+            val sets = "${TestPaths.REPO}/asyncapi-generator/src/commonTest/resources/template-sets"
+            val fs = platformTemplateFileSystem()
+            for (rel in fs.listFiles("$sets/typescript-sdk")) write("ts-sdk/$rel", fs.readBytes("$sets/typescript-sdk/$rel").decodeToString())
+            write("kraken.yml", readTextFile("${TestPaths.REPO}/oracle/inputs/asyncapi/kraken-websocket-request-reply-multiple-channels.yml"))
+            val r = run("generate", "fromTemplate", "kraken.yml", "ts-sdk", "-o", "out", "-p", "role=client")
+            assertEquals(0, r.exitCode, r.stderr)
+            val expected = "$sets/expected/kraken-client"
+            val actual = tree("out")
+            assertEquals(fs.listFiles(expected), actual.keys.sorted())
+            for (path in actual.keys) assertEquals(fs.readBytes("$expected/$path").decodeToString(), actual.getValue(path), path)
+        }
+    }
+
+    @Test
     fun `asyncapi 2 document exits 23`() = runTest {
         withWorld {
             fixture()

@@ -1,0 +1,25 @@
+{{> header}}
+{{#imports}}
+import type { MessageHeaders } from './transport';
+{{#each operations}}
+{{> message-imports messages=(operationMessages this) api='.'}}
+{{> message-imports messages=(replyMessages this) api='.'}}
+{{/each}}
+{{/imports}}
+
+
+{{#if docComments}}
+/** {{operationRoleType}} of service '{{serviceName}}': handles {{#each operationIds}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}. Implement it and register it with subscribe{{serviceName}}{{serviceSuffix}}. */
+{{/if}}
+export interface {{serviceName}}{{serviceSuffix}} {
+{{#each operations}}
+{{#if @root.docComments}}
+{{#if summary}}
+  /** {{{summary}}}{{#if reply}} Resolves with the reply.{{/if}} */
+{{else if reply}}
+  /** Resolves with the reply. */
+{{/if}}
+{{/if}}
+  {{> consumer-signature}};
+{{/each}}
+}

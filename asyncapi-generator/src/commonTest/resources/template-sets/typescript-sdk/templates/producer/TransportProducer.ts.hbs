@@ -1,0 +1,28 @@
+{{> header}}
+{{#imports}}
+import type { MessageHeaders, Transport } from './transport';
+import type { {{serviceName}}{{serviceSuffix}} } from './{{serviceName}}{{serviceSuffix}}';
+{{#each operations}}
+import { {{instanceName (operationIdOf this)}}Operation } from './operations/{{operationIdOf this}}';
+{{> message-imports messages=(operationMessages this) api='.'}}
+{{> message-imports messages=(replyMessages this) api='.'}}
+{{/each}}
+{{/imports}}
+
+
+{{#if docComments}}
+/** {{serviceName}}{{serviceSuffix}} sending through a {@link Transport}. */
+{{/if}}
+export class Transport{{serviceName}}{{serviceSuffix}} implements {{serviceName}}{{serviceSuffix}} {
+  constructor(private readonly transport: Transport, private readonly timeoutMs: number = {{requestTimeoutMs}}) {}
+{{#each operations}}
+
+  async {{> producer-signature}} {
+{{#if reply}}
+    return (await this.transport.request({{instanceName (operationIdOf this)}}Operation, payload, this.timeoutMs, headers{{#if channel.parameters}}, params{{/if}})) as {{> payload-type messages=(replyMessages this)}};
+{{else}}
+    await this.transport.send({{instanceName (operationIdOf this)}}Operation, payload, headers{{#if channel.parameters}}, params{{/if}});
+{{/if}}
+  }
+{{/each}}
+}

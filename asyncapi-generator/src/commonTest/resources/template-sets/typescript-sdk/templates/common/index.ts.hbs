@@ -1,0 +1,22 @@
+{{initVisited 'index'}}{{> header}}
+{{#if docComments}}
+/** SDK of '{{{asyncapi.info.title}}}'{{#if (jsonPath asyncapi '$.servers[*].protocol')}} (protocols: {{#joinWithTemplate (jsonPath asyncapi '$.servers[*].protocol') delimiter=', ' removeDuplicates=true}}{{this}}{{/joinWithTemplate}}){{/if}}. */
+{{/if}}
+export * from './transport';
+{{#each (matchingServices)}}
+{{#if isProducer}}
+{{#unless (isVisited 'index' 'producers' register=true)}}
+export * from './producers';
+{{/unless}}
+export * from './Transport{{serviceName}}{{serviceSuffix}}';
+{{#if @root.inMemory}}
+export * from './InMemory{{serviceName}}{{serviceSuffix}}';
+{{/if}}
+{{else}}
+{{#unless (isVisited 'index' 'consumers' register=true)}}
+export * from './consumers';
+{{/unless}}
+export * from './{{serviceName}}{{serviceSuffix}}Adapter';
+{{/if}}
+export type { {{serviceName}}{{serviceSuffix}} } from './{{serviceName}}{{serviceSuffix}}';
+{{/each}}

@@ -1,0 +1,24 @@
+{{> header}}
+import type { Transport } from './transport';
+{{#each services}}
+import type { {{serviceName}}{{serviceSuffix}} } from './{{serviceName}}{{serviceSuffix}}';
+import { subscribe{{serviceName}}{{serviceSuffix}} } from './{{serviceName}}{{serviceSuffix}}Adapter';
+{{/each}}
+
+{{#if docComments}}
+/** One handler per consumer service of the SDK. */
+{{/if}}
+export interface ConsumerHandlers {
+{{#each services}}
+  readonly {{instanceName serviceName}}{{serviceSuffix}}: {{serviceName}}{{serviceSuffix}};
+{{/each}}
+}
+
+{{#if docComments}}
+/** Subscribes every handler of [handlers] through [transport]. */
+{{/if}}
+export async function subscribeAll(transport: Transport, handlers: ConsumerHandlers): Promise<void> {
+{{#each services}}
+  await subscribe{{serviceName}}{{serviceSuffix}}(transport, handlers.{{instanceName serviceName}}{{serviceSuffix}});
+{{/each}}
+}

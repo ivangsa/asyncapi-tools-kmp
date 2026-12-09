@@ -1,0 +1,15 @@
+{{> header}}
+
+{{#if docComments}}
+/** Headers of message '{{{messageNameOf message}}}'{{#if message.summary}}: {{{message.summary}}}{{/if}} */
+{{/if}}
+export type {{pascalCase (messageNameOf message)}}Headers = {
+{{#each message.headers.properties}}
+{{#if @root.docComments}}
+{{#if description}}
+  /** {{{description}}} */
+{{/if}}
+{{/if}}
+  '{{{@key}}}'?: {{> ts-type schema=this}};
+{{/each}}
+};

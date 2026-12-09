@@ -1,0 +1,1 @@
+{{#if channel.parameters}}params: { {{#each channel.parameters}}'{{{@key}}}': string{{#unless @last}}; {{/unless}}{{/each}} }, {{/if}}

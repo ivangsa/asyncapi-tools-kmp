@@ -253,7 +253,7 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 | G.005 | built-in helper library (casing, JSONPath, imports, Modelina type names) | ZenWave `AsyncapiHandlebarsHelpers` | G.004 | done |
 | G.006 | set loaders (built-in, dir, zip, https, git) + cache | | G.003, C.003 | done |
 | G.007 | `generate fromTemplate`, `new template`, `generate client` error (D40) | `commands/generate/fromTemplate.ts`, `commands/new/template.ts` | G.004, G.006, C.002 | done |
-| G.008 | example SDK template set (test fixture) + end-to-end tests | ZenWave `SpringCloudStreamTemplates` | G.005, G.007 | todo |
+| G.008 | example SDK template set (test fixture) + end-to-end tests | ZenWave `SpringCloudStreamTemplates` | G.005, G.007 | done |
 
 ## Phase G2/G3/G4: built-in sets, script helpers
 
