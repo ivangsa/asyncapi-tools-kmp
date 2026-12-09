@@ -1,0 +1,8 @@
+{{#each messages}}
+{{#if payload}}
+import type { {{typeName this}} } from '../{{typeName this}}';
+{{/if}}
+{{#if headers.properties}}
+import type { {{pascalCase (messageNameOf this)}}Headers } from '{{../api}}/headers/{{pascalCase (messageNameOf this)}}Headers';
+{{/if}}
+{{/each}}

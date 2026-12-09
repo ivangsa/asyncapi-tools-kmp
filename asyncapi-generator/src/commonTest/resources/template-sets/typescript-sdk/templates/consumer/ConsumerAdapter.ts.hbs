@@ -1,0 +1,26 @@
+{{> header}}
+{{#imports}}
+import type { MessageHeaders, Transport } from './transport';
+import type { {{serviceName}}{{serviceSuffix}} } from './{{serviceName}}{{serviceSuffix}}';
+{{#each operations}}
+import { {{instanceName (operationIdOf this)}}Operation } from './operations/{{operationIdOf this}}';
+{{> message-imports messages=(operationMessages this) api='.'}}
+{{/each}}
+{{/imports}}
+
+
+{{#if docComments}}
+/** Subscribes [handler] to every operation of {{serviceName}}{{serviceSuffix}}. */
+{{/if}}
+export async function subscribe{{serviceName}}{{serviceSuffix}}(transport: Transport, handler: {{serviceName}}{{serviceSuffix}}): Promise<void> {
+{{#each operations}}
+  await transport.subscribe({{instanceName (operationIdOf this)}}Operation, async (payload, headers) => {
+{{#if reply}}
+    const reply = await handler.{{instanceName (operationIdOf this)}}(payload as {{> payload-type messages=(operationMessages this)}}, headers as {{> headers-type messages=(operationMessages this)}});
+    await transport.reply({{instanceName (operationIdOf this)}}Operation, reply, headers);
+{{else}}
+    await handler.{{instanceName (operationIdOf this)}}(payload as {{> payload-type messages=(operationMessages this)}}, headers as {{> headers-type messages=(operationMessages this)}});
+{{/if}}
+  });
+{{/each}}
+}

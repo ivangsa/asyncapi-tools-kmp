@@ -1,0 +1,162 @@
+# Tagged operations (Services) + message headers. No D11 corpus document tags its operations; reduced from
+# ZenWave `customer-order-asyncapi.yml` (zenwave-sdk-test-resources), made valid AsyncAPI 3.0.
+asyncapi: 3.0.0
+info:
+  title: Customer Orders API
+  version: 1.2.0
+defaultContentType: application/json
+servers:
+  production:
+    host: kafka.example.com:9092
+    protocol: kafka
+tags:
+  - name: customer
+  - name: customer-order
+channels:
+  customerRequests:
+    address: customer.requests
+    messages:
+      customerRequest:
+        $ref: '#/components/messages/customerRequest'
+  customerEvents:
+    address: customer.events
+    messages:
+      customerCreated:
+        $ref: '#/components/messages/customerCreated'
+      customerDeleted:
+        $ref: '#/components/messages/customerDeleted'
+  orderEvents:
+    address: 'customers/{customerId}/orders'
+    parameters:
+      customerId:
+        description: Id of the customer owning the order.
+    messages:
+      orderPlaced:
+        $ref: '#/components/messages/orderPlaced'
+operations:
+  doCustomerRequest:
+    action: receive
+    summary: Customer commands (create, delete).
+    channel:
+      $ref: '#/channels/customerRequests'
+    tags:
+      - name: customer
+  onCustomerEvent:
+    action: send
+    summary: Customer domain events.
+    channel:
+      $ref: '#/channels/customerEvents'
+    tags:
+      - name: customer
+  onOrderPlaced:
+    action: send
+    summary: An order was placed.
+    channel:
+      $ref: '#/channels/orderEvents'
+    tags:
+      - name: customer-order
+    bindings:
+      kafka:
+        clientId:
+          type: string
+components:
+  messages:
+    customerRequest:
+      summary: Request to change a customer.
+      traits:
+        - $ref: '#/components/messageTraits/commonHeaders'
+      payload:
+        $ref: '#/components/schemas/CustomerRequest'
+    customerCreated:
+      summary: A customer was created.
+      traits:
+        - $ref: '#/components/messageTraits/commonHeaders'
+      headers:
+        type: object
+        properties:
+          tracingId:
+            type: string
+            description: Tracing id, propagated.
+          producedAt:
+            type: string
+            format: date-time
+            description: When the event was produced.
+          retries:
+            type: integer
+      payload:
+        $ref: '#/components/schemas/Customer'
+    customerDeleted:
+      summary: A customer was deleted.
+      payload:
+        $ref: '#/components/schemas/CustomerDeleted'
+    orderPlaced:
+      summary: Order placed by a customer.
+      payload:
+        $ref: '#/components/schemas/Order'
+  messageTraits:
+    commonHeaders:
+      headers:
+        type: object
+        properties:
+          tracingId:
+            type: string
+            description: Tracing id, propagated.
+          kafka_messageKey:
+            type: string
+            description: Record key (the customer id).
+  schemas:
+    CustomerRequest:
+      type: object
+      required: [action, customer]
+      properties:
+        action:
+          type: string
+          enum: [create, delete]
+        customer:
+          $ref: '#/components/schemas/Customer'
+    Customer:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        address:
+          $ref: '#/components/schemas/Address'
+    Address:
+      type: object
+      properties:
+        street:
+          type: string
+        city:
+          type: string
+    CustomerDeleted:
+      type: object
+      required: [id]
+      properties:
+        id:
+          type: string
+    Order:
+      type: object
+      required: [orderId, customerId, total]
+      properties:
+        orderId:
+          type: string
+        customerId:
+          type: string
+        total:
+          type: number
+        lines:
+          type: array
+          items:
+            type: object
+            title: OrderLine
+            properties:
+              sku:
+                type: string
+              quantity:
+                type: integer

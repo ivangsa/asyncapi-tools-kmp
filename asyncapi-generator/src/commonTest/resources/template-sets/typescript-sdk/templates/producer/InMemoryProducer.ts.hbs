@@ -1,0 +1,32 @@
+{{> header}}
+{{#imports}}
+import type { MessageHeaders, SentMessage } from './transport';
+import type { {{serviceName}}{{serviceSuffix}} } from './{{serviceName}}{{serviceSuffix}}';
+{{#each operations}}
+{{> message-imports messages=(operationMessages this) api='.'}}
+{{> message-imports messages=(replyMessages this) api='.'}}
+{{/each}}
+{{/imports}}
+
+
+{{#if docComments}}
+/** Test double of {{serviceName}}{{serviceSuffix}}: records sent messages; request/reply methods answer from {@link replies}. */
+{{/if}}
+export class InMemory{{serviceName}}{{serviceSuffix}} implements {{serviceName}}{{serviceSuffix}} {
+  readonly sent: SentMessage[] = [];
+  readonly replies: Record<string, unknown> = {};
+
+  clear(): void {
+    this.sent.length = 0;
+  }
+{{#each operations}}
+
+  async {{> producer-signature}} {
+    this.sent.push({ operationId: '{{{operationIdOf this}}}', payload, headers{{#if channel.parameters}}, params{{/if}} });
+{{#if reply}}
+    if (!('{{{operationIdOf this}}}' in this.replies)) throw new Error("no reply stubbed for '{{{operationIdOf this}}}'");
+    return this.replies['{{{operationIdOf this}}}'] as {{> payload-type messages=(replyMessages this)}};
+{{/if}}
+  }
+{{/each}}
+}

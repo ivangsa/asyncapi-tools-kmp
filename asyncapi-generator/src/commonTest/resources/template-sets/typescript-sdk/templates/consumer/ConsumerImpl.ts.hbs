@@ -1,0 +1,28 @@
+{{> header-editable}}
+{{#imports}}
+import type { MessageHeaders } from '../api/transport';
+import type { {{serviceName}}{{serviceSuffix}} } from '../api/{{serviceName}}{{serviceSuffix}}';
+{{#each operations}}
+{{> message-imports messages=(operationMessages this) api='../api'}}
+{{> message-imports messages=(replyMessages this) api='../api'}}
+{{/each}}
+{{/imports}}
+
+
+export class {{serviceName}}{{serviceSuffix}}Impl implements {{serviceName}}{{serviceSuffix}} {
+{{#each operations}}
+{{#unless @first}}
+
+{{/unless}}
+  async {{> consumer-signature}} {
+{{#if (eq @root.implStub 'log')}}
+    console.log('{{{operationIdOf this}}}', payload, headers);
+{{#if reply}}
+    throw new Error('{{{operationIdOf this}}}: reply not implemented');
+{{/if}}
+{{else}}
+    throw new Error('{{@root.serviceName}}{{@root.serviceSuffix}}Impl.{{instanceName (operationIdOf this)}}: not implemented');
+{{/if}}
+  }
+{{/each}}
+}

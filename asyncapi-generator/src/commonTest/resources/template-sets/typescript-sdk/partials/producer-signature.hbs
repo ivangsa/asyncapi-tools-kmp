@@ -1,0 +1,1 @@
+{{instanceName (operationIdOf this)}}(payload: {{> payload-type messages=(operationMessages this)}}, {{> params-arg}}headers?: {{> headers-type messages=(operationMessages this)}}): Promise<{{#if reply}}{{> payload-type messages=(replyMessages this)}}{{else}}void{{/if}}>

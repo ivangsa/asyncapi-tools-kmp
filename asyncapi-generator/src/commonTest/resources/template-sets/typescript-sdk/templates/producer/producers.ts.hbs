@@ -1,0 +1,26 @@
+{{> header}}
+import type { Transport } from './transport';
+{{#each services}}
+import type { {{serviceName}}{{serviceSuffix}} } from './{{serviceName}}{{serviceSuffix}}';
+import { Transport{{serviceName}}{{serviceSuffix}} } from './Transport{{serviceName}}{{serviceSuffix}}';
+{{/each}}
+
+{{#if docComments}}
+/** Every producer service of the SDK. */
+{{/if}}
+export interface Producers {
+{{#each services}}
+  readonly {{instanceName serviceName}}{{serviceSuffix}}: {{serviceName}}{{serviceSuffix}};
+{{/each}}
+}
+
+{{#if docComments}}
+/** Producers sending through [transport]; [timeoutMs] = reply timeout of request/reply methods. */
+{{/if}}
+export function createProducers(transport: Transport, timeoutMs: number = {{requestTimeoutMs}}): Producers {
+  return {
+{{#each services}}
+    {{instanceName serviceName}}{{serviceSuffix}}: new Transport{{serviceName}}{{serviceSuffix}}(transport, timeoutMs),
+{{/each}}
+  };
+}

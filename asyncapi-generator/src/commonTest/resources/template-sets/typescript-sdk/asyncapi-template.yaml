@@ -1,0 +1,53 @@
+name: typescript-sdk
+description: >-
+  Example SDK template set (G.008, test fixture): TypeScript producer/consumer APIs over a pluggable transport,
+  message headers, in-memory test doubles and Modelina models. No framework.
+asyncapi: ">=3.0.0 <4.0.0"
+options:
+  sdkName:
+    type: string
+    default: AsyncAPI SDK
+    description: Name shown in the header comment of every generated file.
+  docComments:
+    type: boolean
+    default: true
+    description: Emit JSDoc comments from operation/message summaries and header descriptions.
+  inMemory:
+    type: boolean
+    default: true
+    description: Generate in-memory producer test doubles (api/InMemory<Service>.ts).
+  requestTimeoutMs:
+    type: number
+    default: 30000
+    description: Default reply timeout of request/reply producer methods, in milliseconds.
+  implStub:
+    type: enum
+    values: [throw, log]
+    default: throw
+    description: Body of the generated (user-editable) consumer implementation methods.
+models:
+  language: typescript
+  options:
+    modelType: interface
+    enumType: union
+  completeOptions:
+    exportType: named
+templates:
+  # once per run
+  - {slot: common, template: static/transport.ts, target: api/transport.ts}
+  - {slot: common, template: static/tsconfig.json, target: tsconfig.json}
+  - {slot: common, template: templates/common/index.ts.hbs, target: api/index.ts}
+  # producer side: once, per service, per operation
+  - {slot: producer, template: templates/producer/producers.ts.hbs, target: api/producers.ts}
+  - {slot: producerByService, template: templates/producer/Producer.ts.hbs, target: "api/{{serviceName}}{{serviceSuffix}}.ts"}
+  - {slot: producerByService, template: templates/producer/TransportProducer.ts.hbs, target: "api/Transport{{serviceName}}{{serviceSuffix}}.ts"}
+  - {slot: producerByService, template: templates/producer/InMemoryProducer.ts.hbs, target: "api/InMemory{{serviceName}}{{serviceSuffix}}.ts", when: "{{inMemory}}"}
+  - {slot: producerByOperation, template: templates/common/Operation.ts.hbs, target: "api/operations/{{operationId}}.ts"}
+  # consumer side: once, per service, per operation
+  - {slot: consumer, template: templates/consumer/consumers.ts.hbs, target: api/consumers.ts}
+  - {slot: consumerByService, template: templates/consumer/Consumer.ts.hbs, target: "api/{{serviceName}}{{serviceSuffix}}.ts"}
+  - {slot: consumerByService, template: templates/consumer/ConsumerAdapter.ts.hbs, target: "api/{{serviceName}}{{serviceSuffix}}Adapter.ts"}
+  - {slot: consumerByService, template: templates/consumer/ConsumerImpl.ts.hbs, target: "src/{{serviceName}}{{serviceSuffix}}Impl.ts", overwrite: false}
+  - {slot: consumerByOperation, template: templates/common/Operation.ts.hbs, target: "api/operations/{{operationId}}.ts"}
+  # per message with headers
+  - {slot: byMessage, template: templates/message/Headers.ts.hbs, target: "api/headers/{{pascalCase (messageNameOf message)}}Headers.ts", when: "{{#if message.headers.properties}}true{{/if}}"}

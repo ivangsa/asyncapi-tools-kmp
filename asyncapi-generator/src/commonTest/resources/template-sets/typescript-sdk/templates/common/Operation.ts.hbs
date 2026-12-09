@@ -1,0 +1,17 @@
+{{> header}}
+import type { OperationInfo } from '../transport';
+
+{{#if docComments}}
+/** {{operationRoleType}} '{{{operationId}}}'{{#if operation.summary}}: {{{operation.summary}}}{{/if}} */
+{{/if}}
+export const {{instanceName operationId}}Operation: OperationInfo = {
+  id: '{{{operationId}}}',
+  action: '{{operation.action}}',
+  channel: '{{{channelName}}}',
+  address: {{#if channel.address}}'{{{channel.address}}}'{{else}}null{{/if}},
+  messages: [{{#each messages}}'{{{messageNameOf this}}}'{{#unless @last}}, {{/unless}}{{/each}}],
+{{#if operation.reply}}
+  replyAddress: {{#with (replyChannel operation)}}{{#if address}}'{{{address}}}'{{else}}null{{/if}}{{else}}null{{/with}},
+  replyMessages: [{{#each (replyMessages operation)}}'{{{messageNameOf this}}}'{{#unless @last}}, {{/unless}}{{/each}}],
+{{/if}}
+};
