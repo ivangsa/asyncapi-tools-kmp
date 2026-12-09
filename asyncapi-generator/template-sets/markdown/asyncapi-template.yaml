@@ -1,0 +1,24 @@
+name: markdown
+description: >-
+  Markdown documentation of an AsyncAPI 3 document: info, table of contents, servers, operations with their messages,
+  schema tables and examples. Port of @asyncapi/markdown-template 2.0.0 (D39), byte-exact with it (oracle/markdown).
+asyncapi: ">=3.0.0 <4.0.0"
+options:
+  frontMatter:
+    type: file
+    description: >-
+      JSON or YAML file with the YAML front matter for static-site or documentation generators. It may contain
+      {{title}} and {{version}} tags.
+  outFilename:
+    type: string
+    default: asyncapi.md
+    description: The name of the output markdown file.
+  toc:
+    type: boolean
+    default: true
+    description: Include a Table of Contents in the output markdown.
+  version:
+    type: string
+    description: Override the version of your application provided under `info.version` in the document.
+templates:
+  - {slot: common, template: templates/asyncapi.md.hbs, target: "{{outFilename}}"}

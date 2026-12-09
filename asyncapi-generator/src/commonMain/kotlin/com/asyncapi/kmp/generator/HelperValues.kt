@@ -21,8 +21,12 @@ internal fun textArg(value: Any?): String? = when (value) {
  * ZenWave `String.valueOf` for [eq]/[neq], without walking a document: null → `"null"`; maps and lists are not
  * converted (callers compare them by identity).
  */
-internal fun eqText(value: Any?): String = when (value) {
-    null -> "null"
+internal fun eqText(value: Any?): String = when {
+    value == null || HelperOptions.isUndefined(value) -> "null"
+    else -> eqTextOf(value)
+}
+
+private fun eqTextOf(value: Any): String = when (value) {
     is String -> value
     is Number, is Boolean, is Char -> value.toString()
     else -> ""
@@ -31,9 +35,14 @@ internal fun eqText(value: Any?): String = when (value) {
 /**
  * ZenWave truth: null, blank text and the string `false` (any case) are false; booleans are themselves; a number is
  * true even when `0` (it is not the string `false`). Maps and lists are true. Never calls [toString] on a container.
+ * A missing path (Handlebars `undefined`) is false, like null.
  */
-internal fun isHelperTruthy(value: Any?): Boolean = when (value) {
-    null -> false
+internal fun isHelperTruthy(value: Any?): Boolean = when {
+    value == null || HelperOptions.isUndefined(value) -> false
+    else -> isTruthyValue(value)
+}
+
+private fun isTruthyValue(value: Any): Boolean = when (value) {
     is Boolean -> value
     is String -> value.isNotBlank() && !value.equals("false", ignoreCase = true)
     is Map<*, *>, is List<*> -> true

@@ -1,0 +1,8 @@
+title: '{{title}}'
+version: '{{version}}'
+layout: api
+weight: 10
+draft: false
+tags:
+  - asyncapi
+  - '{{title}} docs'

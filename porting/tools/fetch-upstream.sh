@@ -40,3 +40,5 @@ fetch handlebars            https://github.com/handlebars-lang/handlebars.js.git
 fetch mustache-spec         https://github.com/mustache/spec.git                  v1.4.3
 # openapi-sampler (G.009, D39): 1.3.1 (commit d143da1 "chore: v1.3.1", untagged) = markdown-template 2.0.0 package-lock.json (`^1.3.0`).
 fetch openapi-sampler       https://github.com/Redocly/openapi-sampler.git         d143da1
+# markdown-template (G.010, D39): v2.0.0 = 814fbe5; oracle/markdown runs it with @asyncapi/generator 3.5.2.
+fetch markdown-template     https://github.com/asyncapi/markdown-template.git     v2.0.0

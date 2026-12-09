@@ -1,0 +1,9 @@
+{{#if frontMatter}}
+{{{mdFrontMatter frontMatter asyncapi.info version}~}}
+{{/if}}
+{{> info}}
+{{#if toc}}
+{{> toc}}
+{{/if}}
+{{> servers}}
+{{> operations}}

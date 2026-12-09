@@ -171,7 +171,7 @@ class TemplateSetManifestTest {
         )
         assertEquals(
             listOf<Pair<String?, String>>(
-                "/options/a/type" to "unknown type 'int' (expected one of: string, boolean, number, enum)",
+                "/options/a/type" to "unknown type 'int' (expected one of: string, boolean, number, enum, file)",
                 "/options/b/values" to "required (non-empty) for enum options",
                 "/options/c/default" to "expected boolean (true or false), got 'maybe'",
                 "/options/d/default" to "expected one of: x, y; got 'z'",
@@ -258,6 +258,15 @@ class TemplateSetManifestTest {
             mapOf("packageName" to "b", "style" to "reactive", "useLombok" to true, "maxRetries" to 7L, "header" to "1"),
             r.values,
         )
+    }
+
+    @Test
+    fun `file options pass values through`() {
+        val m = valid(minimal("options" to mapOf("fm" to mapOf("type" to "file"))))
+        assertEquals(TemplateOptionType.FILE, m.options.single().type)
+        assertEquals("a.yaml", m.resolveOptions(listOf("fm=a.yaml")).values!!["fm"])
+        val parsed = mapOf("title" to "x")
+        assertEquals(parsed, m.resolveOptions(config = mapOf("fm" to parsed)).values!!["fm"])
     }
 
     @Test

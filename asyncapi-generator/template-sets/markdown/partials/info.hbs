@@ -1,0 +1,36 @@
+{{#with asyncapi.info}}
+# {{{this.title}}} {{#if @root.version}}{{{@root.version}}}{{else}}{{{this.version}}}{{/if}} documentation
+
+{{#if this.[x-logo]}}
+![{{{this.title}}} logo]({{{this.[x-logo]}}})
+{{/if}}
+{{#if (or @root.asyncapi.id this.license this.termsOfService @root.asyncapi.defaultContentType this.contact.url this.contact.email)}}
+{{#if @root.asyncapi.id}}
+* Specification ID: `{{{@root.asyncapi.id}}}`
+{{/if}}
+{{#if this.license}}
+* License: {{#if this.license.url}}[{{{this.license.name}}}]({{{this.license.url}}}){{else}}{{{this.license.name}}}{{/if}}
+{{/if}}
+{{#if this.termsOfService}}
+* Terms of service: [{{{this.termsOfService}}}]({{{this.termsOfService}}})
+{{/if}}
+{{#if @root.asyncapi.defaultContentType}}
+* Default content type: [{{{@root.asyncapi.defaultContentType}}}](https://www.iana.org/assignments/media-types/{{{@root.asyncapi.defaultContentType}}})
+{{/if}}
+{{#if this.contact.url}}
+* Support: [{{#if this.contact.name}}{{{this.contact.name}}}{{else}}Link{{/if}}]({{{this.contact.url}}})
+{{/if}}
+{{#if this.contact.email}}
+* Email support: [{{{this.contact.email}}}](mailto:{{{this.contact.email}}})
+{{/if}}
+
+{{/if}}
+{{#if this.externalDocs}}
+[{{#if this.externalDocs.description}}{{{this.externalDocs.description}}}{{else}}Find more info here.{{/if}}]({{{this.externalDocs.url}}})
+
+{{/if}}
+{{#if this.description}}
+{{{this.description}}}
+{{/if}}
+{{{mdTags this 'Specification tags'}}}
+{{/with}}
