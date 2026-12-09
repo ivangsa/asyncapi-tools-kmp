@@ -9,6 +9,15 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
+        // js-interpreter-kmp (D42) is published only here for now; JSRP releases are mirrored too.
+        maven("https://www.zenwave360.io/maven-releases/") {
+            name = "zenwaveReleases"
+            mavenContent { releasesOnly(); includeGroupByRegex("io\\.zenwave360(\\..*)?") }
+        }
+        maven("https://www.zenwave360.io/maven-snapshots/") {
+            name = "zenwaveSnapshots"
+            mavenContent { snapshotsOnly(); includeGroupByRegex("io\\.zenwave360(\\..*)?") }
+        }
         mavenLocal()
     }
 }
