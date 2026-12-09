@@ -96,3 +96,9 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - H.005: suites on by default; handlebars 464 pass/31 excl, mustache 120/74 excl (same as handlebars.js spec.js).
 - G.004 merged: TemplateGenerator (sync), HelperLibrary hook, writer abstraction, built-in options implicit (OQ27(2) resolved). OQ27 new: (7) models dir, (8) force-write git rule → G.007, (9) HTML escaping default for code templates.
 - Next: G.005, G.007 on Grok.
+
+## Block 5 (G.005, G.007, G.009, G.008), 2026-12-09
+- Grok quota exhausted (HTTP 402) mid G.005/G.007 → finished by sonnet agents from the partial clones. Claude agents from here on.
+- G.005 helpers (~45; Java/Spring ones dropped), G.007 fromTemplate/new template (OQ27(8) git rule, OQ28 proxy/auth per redirect hop; Q350–Q352), G.009 openapi-sampler 1.3.1 (99 tests, 504-sample oracle, Q370–Q372, oracle/sampler patch Q371), G.008 TS SDK example set (7 expected trees, tsc --strict clean via README script).
+- OQ27 new: (10) byMessage ignores role/filters. Template-author gaps: `{{#imports}}` eats trailing newline; no string-literal escape helper.
+- Running: G.010 markdown (opus), G.011 html (sonnet).
