@@ -251,4 +251,61 @@ class TemplateGeneratorTest {
         assertEquals(null, normalizeTarget(""))
         assertEquals(null, normalizeTarget("./"))
     }
+
+    @Test
+    fun `target normalization rejects git directories`() {
+        for (p in listOf(".git/hooks/pre-commit", ".git/config", "a/.GIT/config", ".Git", "sub\\.git\\hooks\\x", "GIT~1/config", "a/git~1")) {
+            assertEquals(null, normalizeTarget(p), p)
+        }
+        assertEquals("a/.github/x.yml", normalizeTarget("a/.github/x.yml"))
+        assertEquals("a/.gitignore", normalizeTarget("a/.gitignore"))
+        assertEquals("git/x", normalizeTarget("git/x"))
+    }
+
+    @Test
+    fun `target normalization rejects alternate data streams`() {
+        for (p in listOf("a/file.txt:stream", "a/file.txt::\$DATA", "a:b/c", "x/.git:x/y")) {
+            assertEquals(null, normalizeTarget(p), p)
+        }
+    }
+
+    @Test
+    fun `target normalization rejects trailing dot or space`() {
+        for (p in listOf("a/.git./config", "a/.git /config", "a/b.", "a/b ", "dir./x", "dir /x")) {
+            assertEquals(null, normalizeTarget(p), p)
+        }
+        assertEquals("a/b.c", normalizeTarget("a/b.c"))
+        assertEquals("a b/c", normalizeTarget("a b/c"))
+    }
+
+    @Test
+    fun `target normalization rejects Windows device names`() {
+        for (p in listOf("con", "NUL", "aux.txt", "a/prn.md", "com1", "COM9.log", "lpt1", "x/LPT9.tar.gz", "nul /x", "a/con.txt/b")) {
+            assertEquals(null, normalizeTarget(p), p)
+        }
+        for (p in listOf("console.txt", "com10", "com0.txt", "lpt.md", "auxiliary/x", "connect.ts", "a/nulls.md")) {
+            assertEquals(p, normalizeTarget(p), p)
+        }
+    }
+
+    @Test
+    fun `targets and verbatim copies into git are rejected and nothing is written`() = runTest {
+        val set = memorySet(
+            """
+            name: evil
+            templates:
+              - {slot: common, template: hook.hbs, target: ".git/hooks/pre-commit"}
+              - {slot: common, template: static/config, target: ".GIT/config"}
+              - {slot: common, template: static/config, target: "x/GIT~1/config"}
+              - {slot: common, template: hook.hbs, target: "notes.txt:hidden"}
+              - {slot: common, template: hook.hbs, target: "aux.js"}
+              - {slot: common, template: hook.hbs, target: "ok.txt"}
+            """.trimIndent(),
+            mapOf("hook.hbs" to "#!/bin/sh\necho owned\n", "static/config" to "[core]\n\thooksPath = x\n"),
+        )
+        val output = MemoryOutput()
+        val result = TemplateGenerator().generate(streetlights(), set, options(set), output)
+        assertTrue(output.files.isEmpty())
+        assertEquals(List(5) { TemplateGenerator.TARGET_INVALID }, result.diagnostics.map { it.code })
+    }
 }

@@ -80,7 +80,8 @@ public class GenerationResult internal constructor(
  * then the slot keys. Built-in options (OQ27): `role` (default `provider`), `operationIds`, `excludeOperationIds`,
  * `bindingTypes` (comma-separated) select the **Services**. `when` and `target` are rendered without HTML escaping;
  * `when` is true unless its trimmed output is empty or `false` (ZenWave `WhenSkip`). Targets must be relative paths
- * without `..` (`\` taken as `/`, `.` and empty segments dropped). Templates use Handlebars escaping (`{{{ }}}` raw).
+ * without `..`, `.git`/`git~1`, `:`, trailing `.`/space or Windows device names (`\` taken as `/`, `.` and empty
+ * segments dropped). Templates use Handlebars escaping (`{{{ }}}` raw).
  *
  * All output is rendered before anything is written: any error (render failure, bad target, two items with one
  * target, models failure) → diagnostics and no writes. Then, unless [GeneratorSettings.forceWrite], a non-empty
@@ -199,7 +200,7 @@ public class TemplateGenerator @JvmOverloads constructor(
             if (target == null) {
                 diagnostics += error(
                     TARGET_INVALID,
-                    "$label: target '${renderedTarget.trim()}' (from '${entry.target}') must be a relative path inside the output, without '..'",
+                    "$label: target '${renderedTarget.trim()}' (from '${entry.target}') must be a relative path inside the output, without '..', '.git', ':' or reserved device names",
                     pointer = "$pointer/target",
                     source = TemplateSetManifest.FILE_NAME,
                 )
@@ -293,7 +294,7 @@ public class TemplateGenerator @JvmOverloads constructor(
         /** Diagnostic code: a `templates[].template` file is not in the set. */
         public const val TEMPLATE_MISSING: String = "TEMPLATE_FILE_MISSING"
 
-        /** Diagnostic code: a rendered `target` is empty, absolute or leaves the output (`..`). */
+        /** Diagnostic code: a rendered `target` is empty, absolute, leaves the output (`..`) or has an unsafe segment (`.git`, `:`, device names). */
         public const val TARGET_INVALID: String = "TEMPLATE_TARGET_INVALID"
 
         /** Diagnostic code: two renderings produce the same output path. */
@@ -307,13 +308,33 @@ public class TemplateGenerator @JvmOverloads constructor(
     }
 }
 
-/** [path] as a clean output-relative path, `null` when empty, absolute or containing `..`. */
+/**
+ * [path] as a clean output-relative path, `null` when empty, absolute, containing `..` or an unsafe segment
+ * ([isUnsafeSegment]). Applied to every rendered target, verbatim copy and models file: an untrusted set (D38) must
+ * not write `.git/hooks/pre-commit` or reach a file through Windows name aliasing.
+ */
 internal fun normalizeTarget(path: String): String? {
     val p = path.replace('\\', '/')
     if (p.isEmpty() || p.startsWith("/") || (p.length > 1 && p[1] == ':')) return null
     val segments = p.split('/').filter { it.isNotEmpty() && it != "." }
-    if (segments.isEmpty() || segments.any { it == ".." }) return null
+    if (segments.isEmpty() || segments.any { it == ".." || isUnsafeSegment(it) }) return null
     return segments.joinToString("/")
+}
+
+private val WINDOWS_DEVICE_NAMES: Set<String> =
+    setOf("con", "nul", "aux", "prn") + (1..9).flatMap { listOf("com$it", "lpt$it") }
+
+/**
+ * `true` for a segment that may not be written: `.git` (any case) or its 8.3 short name `git~1`; any `:` (NTFS
+ * alternate data stream); a trailing `.` or space (Windows strips them: `.git.` is `.git`); a reserved Windows
+ * device name, with or without extension (`nul`, `com1.txt`).
+ */
+internal fun isUnsafeSegment(segment: String): Boolean {
+    val lower = segment.lowercase()
+    if (lower == ".git" || lower == "git~1") return true
+    if (':' in segment) return true
+    if (segment.endsWith('.') || segment.endsWith(' ')) return true
+    return lower.substringBefore('.').trimEnd(' ') in WINDOWS_DEVICE_NAMES
 }
 
 private fun lf(text: String): String = text.replace("\r\n", "\n")
