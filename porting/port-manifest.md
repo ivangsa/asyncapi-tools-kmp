@@ -259,7 +259,7 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 
 | id | task | upstream | deps | status |
 |---|---|---|---|---|
-| G.009 | `sampleOf` = openapi-sampler port + goldens | openapi-sampler | G.005 | todo |
+| G.009 | `sampleOf` = openapi-sampler port + goldens | openapi-sampler | G.005 | done |
 | G.010 | `markdown` set + goldens on D11 corpus | markdown-template 2.0.0 | G.008, G.009 | todo |
 | G.011 | `html` set + vendored react-component standalone bundle; smoke | html-template 3.5.6 | G.008 | todo |
 | G.012 | script helpers: `helpers/*.js` via external `io.zenwave360.js:js-interpreter-kmp` (D42), `--trust-template-scripts` (D38) | | G.008, published js-interpreter-kmp | todo |

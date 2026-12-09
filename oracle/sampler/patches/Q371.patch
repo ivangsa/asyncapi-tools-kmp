@@ -1,0 +1,29 @@
+diff --git a/node_modules/openapi-sampler/dist/openapi-sampler.js b/node_modules/openapi-sampler/dist/openapi-sampler.js
+index 50a6b5f..1239c00 100644
+--- a/node_modules/openapi-sampler/dist/openapi-sampler.js
++++ b/node_modules/openapi-sampler/dist/openapi-sampler.js
+@@ -301,9 +301,9 @@ function allOfSample(into, children, options, spec, context) {
+     for (_iterator.s(); !(_step = _iterator.n()).done;) {
+       var subSchema = _step.value;
+ 
+-      var _traverse = (0, _traverse2.traverse)(_objectSpread({
++      var _traverse = (0, _traverse2.traverse)(_objectSpread(res.type ? {
+         type: res.type
+-      }, subSchema), options, spec, context),
++      } : {}, subSchema), options, spec, context),
+           type = _traverse.type,
+           readOnly = _traverse.readOnly,
+           writeOnly = _traverse.writeOnly,
+diff --git a/node_modules/openapi-sampler/src/allOf.js b/node_modules/openapi-sampler/src/allOf.js
+index 83c4f80..c693c83 100644
+--- a/node_modules/openapi-sampler/src/allOf.js
++++ b/node_modules/openapi-sampler/src/allOf.js
+@@ -6,7 +6,7 @@ export function allOfSample(into, children, options, spec, context) {
+   const subSamples = [];
+ 
+   for (let subSchema of children) {
+-    const { type, readOnly, writeOnly, value } = traverse({ type: res.type, ...subSchema }, options, spec, context);
++    const { type, readOnly, writeOnly, value } = traverse({ ...(res.type ? { type: res.type } : {}), ...subSchema }, options, spec, context);
+     if (res.type && type && type !== res.type) {
+       console.warn('allOf: schemas with different types can\'t be merged');
+       res.type = type;

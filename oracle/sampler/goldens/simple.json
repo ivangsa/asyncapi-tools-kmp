@@ -1,0 +1,5 @@
+{"openapi-sampler": "1.3.1+Q371", "parser": "3.6.0", "document": "inputs/asyncapi/simple.yml", "samples": [
+  {"pointer":"/channels/userSignedup/messages/UserSignedUp/payload","options":{},"sample":{"displayName":"string","email":"user@example.com"}},
+  {"pointer":"/channels/userSignedup/messages/UserSignedUp/payload","options":{"skipNonRequired":true},"sample":{}},
+  {"pointer":"/channels/userSignedup/messages/UserSignedUp/payload","options":{"skipReadOnly":true,"skipWriteOnly":true},"sample":{"displayName":"string","email":"user@example.com"}}
+]}

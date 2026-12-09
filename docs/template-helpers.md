@@ -62,6 +62,12 @@ Built-in Handlebars helpers of every template set (D35, D37). Source: `AsyncApiH
 | `typeName` | schema or message | `{{typeName s}}` | `OrderEvent` |
 | `schemaId` | schema | `{{schemaId s}}` | `$id` / `x-parser-schema-id` |
 
+## Example values (`sampleOf`, D39)
+Port of openapi-sampler 1.3.1 (`com.asyncapi.kmp.generator.sampler`; goldens `oracle/sampler`). Example payload of a schema from `const`, first `examples`/`enum`, `default`, else by type/format (deterministic: `'string'`, `0`, `true`, `user@example.com`, `2019-08-24T14:15:22Z`, hashed uuid), `allOf` merged, first `oneOf`/`anyOf` member merged into the parent, cycles cut by identity and depth.
+| helper | params | example | result |
+|---|---|---|---|
+| `sampleOf` | schema or message (payload), `skipNonRequired=`, `skipReadOnly=`, `skipWriteOnly=`, `maxSampleDepth=` (15) | `{{#with (sampleOf s)}}{{name}}{{/with}}` | the sample: map, list or primitive; empty for a missing/non-schema argument or an unresolvable `$ref` |
+
 ## Semantics (`AsyncApiSemantics`)
 | helper | params | result |
 |---|---|---|

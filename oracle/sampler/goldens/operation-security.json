@@ -1,0 +1,17 @@
+{"openapi-sampler": "1.3.1+Q371", "parser": "3.6.0", "document": "inputs/asyncapi/operation-security.yml", "samples": [
+  {"pointer":"/channels/authRevoke/messages/message/payload","options":{},"sample":{"metadata":{"topic":"string","schemaVersion":"string","deprecated":"false"},"notification":{"notificationId":"string","eventDate":"string","publishDate":"string","publishAttemptCount":0,"data":{"username":"string","userId":"string","eiasToken":"string","revokeReason":"REVOKED_BY_APP","revocationDate":"string"}}}},
+  {"pointer":"/channels/authRevoke/messages/message/payload","options":{"skipNonRequired":true},"sample":{}},
+  {"pointer":"/channels/authRevoke/messages/message/payload","options":{"skipReadOnly":true,"skipWriteOnly":true},"sample":{"metadata":{"topic":"string","schemaVersion":"string","deprecated":"false"},"notification":{"notificationId":"string","eventDate":"string","publishDate":"string","publishAttemptCount":0,"data":{"username":"string","userId":"string","eiasToken":"string","revokeReason":"REVOKED_BY_APP","revocationDate":"string"}}}},
+  {"pointer":"/channels/authRevoke/messages/message/headers","options":{},"sample":{"X-SIGNATURE":"string","Content-Type":"application/json"}},
+  {"pointer":"/channels/authRevoke/messages/message/headers","options":{"skipNonRequired":true},"sample":{}},
+  {"pointer":"/channels/authRevoke/messages/message/headers","options":{"skipReadOnly":true,"skipWriteOnly":true},"sample":{"X-SIGNATURE":"string","Content-Type":"application/json"}},
+  {"pointer":"/components/schemas/MetaData","options":{},"sample":{"topic":"string","schemaVersion":"string","deprecated":"false"}},
+  {"pointer":"/components/schemas/MetaData","options":{"skipNonRequired":true},"sample":{}},
+  {"pointer":"/components/schemas/MetaData","options":{"skipReadOnly":true,"skipWriteOnly":true},"sample":{"topic":"string","schemaVersion":"string","deprecated":"false"}},
+  {"pointer":"/components/schemas/Notification","options":{},"sample":{"notificationId":"string","eventDate":"string","publishDate":"string","publishAttemptCount":0,"data":{"username":"string","userId":"string","eiasToken":"string","revokeReason":"REVOKED_BY_APP","revocationDate":"string"}}},
+  {"pointer":"/components/schemas/Notification","options":{"skipNonRequired":true},"sample":{}},
+  {"pointer":"/components/schemas/Notification","options":{"skipReadOnly":true,"skipWriteOnly":true},"sample":{"notificationId":"string","eventDate":"string","publishDate":"string","publishAttemptCount":0,"data":{"username":"string","userId":"string","eiasToken":"string","revokeReason":"REVOKED_BY_APP","revocationDate":"string"}}},
+  {"pointer":"/components/schemas/AuthorizationRevocationData","options":{},"sample":{"username":"string","userId":"string","eiasToken":"string","revokeReason":"REVOKED_BY_APP","revocationDate":"string"}},
+  {"pointer":"/components/schemas/AuthorizationRevocationData","options":{"skipNonRequired":true},"sample":{}},
+  {"pointer":"/components/schemas/AuthorizationRevocationData","options":{"skipReadOnly":true,"skipWriteOnly":true},"sample":{"username":"string","userId":"string","eiasToken":"string","revokeReason":"REVOKED_BY_APP","revocationDate":"string"}}
+]}
