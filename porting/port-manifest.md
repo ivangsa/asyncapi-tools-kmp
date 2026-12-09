@@ -2,7 +2,7 @@
 
 Generated from `.upstream/modelina` @ `f8e205b` (5.10.1+139) by `porting/tools/gen_manifest.py`; from now on edited by hand (status, assignments, splits).
 
-- Status: `todo` | `wip` | `done` | `blocked`. One task = one commit `port(<id>): <summary>`.
+- Status: `todo` | `wip` | `done` | `blocked` | `deferred` | `out`. One task = one commit `port(<id>): <summary>`.
 - Order inside a phase = dependency order. `deps` = tasks of the same phase that must be `done` first; earlier phases are implicitly required.
 - Files that import each other upstream (TS allows import cycles) are merged into one task.
 - `index.ts` re-export files are not tasks.
@@ -280,10 +280,10 @@ Phase J notes (karate v2.1.4, `karate-js/src/main/java/io/karatelabs/`; sizes = 
 | id | task | deps | status |
 |---|---|---|---|
 | D.001 | fat jar (`:asyncapi-cli:shadowJar`, `asyncapi.fat-jar`) + jbang catalog (`jbang-catalog.json`); `autocomplete` → OQ30 | C.016, G.012 | done |
-| D.002 | GraalVM native-image (linux-x64/arm64, macos-arm64, windows-x64) | D.001 | todo |
+| D.002 | GraalVM native-image (linux-x64/arm64, macos-arm64, windows-x64) | D.001 | deferred (owner: JVM + Node first) |
 | D.003 | npm package (`@asyncapi/cli-kmp`): `:asyncapi-cli:npmPackage` → `asyncapi-cli/build/npm` (bin `asyncapi`, Kotlin/JS ES modules, Node >= 18) | C.016, G.012 | done |
-| D.004 | Docker image | D.002 | todo |
-| D.005 | release workflow per module + CLI artifacts (RELEASING.md TODO) | D.001..D.004 | todo |
+| D.004 | Docker image | D.002 | deferred (with D.002) |
+| D.005 | release workflow per module + CLI artifacts (RELEASING.md TODO) | D.001..D.004 | out (written in the asyncapi org) |
 
 ## Excluded src
 

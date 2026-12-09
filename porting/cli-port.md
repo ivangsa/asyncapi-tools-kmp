@@ -120,7 +120,7 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | | `--map-base-url` | error (cli-port table) | rejected |
 | | `--debug` | error (cli-port table) | rejected |
 | | `-w, --watch` | error (cli-port table) | rejected |
-| | `--no-interactive` | | TBD (G.007) |
+| | `--no-interactive` | accepted, no-op (never prompts; G.007) | same |
 | | – | `--trust-template-scripts` (D38, D40) | added |
 | | – | `--no-cache` (D36, D40) | added |
 | | – | `--config <yaml\|json>` (set options, D36) | added |
