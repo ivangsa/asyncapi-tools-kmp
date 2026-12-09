@@ -220,17 +220,6 @@ public class AsyncApiGeneratorException(
     public val diagnostic: AsyncApiDiagnostic,
 ) : IllegalArgumentException(diagnostic.message)
 
-/** ZenWave `NamingUtils.asJavaTypeName`: words split on whitespace, `.`, `-`; all-caps words lowered; capitalized. */
-internal fun serviceTypeName(name: String): String =
-    name.replace(SEPARATORS, " ").split(" ").joinToString("") { word ->
-        val w = if (word.isNotEmpty() && word.all { it.isUpperCase() }) word.lowercase() else word
-        w.replaceFirstChar { it.uppercaseChar() }
-    }.replace(LEADING_DIGITS, "")
-
-// Explicit class: Java `\s` (D15).
-private val SEPARATORS = Regex("[ \\t\\n\\u000B\\f\\r.-]")
-private val LEADING_DIGITS = Regex("^\\d+")
-
 @Suppress("UNCHECKED_CAST")
 private fun asMap(value: Any?): Map<String, Any?>? = value as? Map<String, Any?>
 
