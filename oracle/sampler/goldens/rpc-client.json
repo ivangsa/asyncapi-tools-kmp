@@ -1,0 +1,8 @@
+{"openapi-sampler": "1.3.1+Q371", "parser": "3.6.0", "document": "inputs/asyncapi/rpc-client.yml", "samples": [
+  {"pointer":"/channels/queue/messages/receiveSumResult/payload","options":{},"sample":{"result":7}},
+  {"pointer":"/channels/queue/messages/receiveSumResult/payload","options":{"skipNonRequired":true},"sample":{}},
+  {"pointer":"/channels/queue/messages/receiveSumResult/payload","options":{"skipReadOnly":true,"skipWriteOnly":true},"sample":{"result":7}},
+  {"pointer":"/channels/rpc_queue/messages/requestSum/payload","options":{},"sample":{"numbers":[4,3]}},
+  {"pointer":"/channels/rpc_queue/messages/requestSum/payload","options":{"skipNonRequired":true},"sample":{}},
+  {"pointer":"/channels/rpc_queue/messages/requestSum/payload","options":{"skipReadOnly":true,"skipWriteOnly":true},"sample":{"numbers":[4,3]}}
+]}

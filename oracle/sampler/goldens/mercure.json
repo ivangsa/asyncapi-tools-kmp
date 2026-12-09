@@ -1,0 +1,5 @@
+{"openapi-sampler": "1.3.1+Q371", "parser": "3.6.0", "document": "inputs/asyncapi/mercure.yml", "samples": [
+  {"pointer":"/channels/books/messages/book/payload","options":{},"sample":{"@id":"/entity/1","@type":"/entity/1","name":"string","isbn":"string","abstract":"string"}},
+  {"pointer":"/channels/books/messages/book/payload","options":{"skipNonRequired":true},"sample":{}},
+  {"pointer":"/channels/books/messages/book/payload","options":{"skipReadOnly":true,"skipWriteOnly":true},"sample":{"@id":"/entity/1","@type":"/entity/1","name":"string","isbn":"string","abstract":"string"}}
+]}

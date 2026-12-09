@@ -1,5 +1,7 @@
 package com.asyncapi.kmp.generator
 
+import com.asyncapi.kmp.generator.sampler.OpenApiSampler
+import com.asyncapi.kmp.generator.sampler.SamplerOptions
 import com.asyncapi.kmp.handlebars.BlockOptions
 import com.asyncapi.kmp.handlebars.DataFrame
 import com.asyncapi.kmp.handlebars.Handlebars
@@ -43,7 +45,7 @@ public class AsyncApiHelpers @JvmOverloads constructor(
             "concat", "path", "eq", "neq", "startsWith", "endsWith", "contains",
             "ifTruthy", "not", "or", "and", "isTruthy", "isFalsy", "size", "indent", "assign", "joinWithTemplate",
             "import", "imports",
-            "modelName", "typeName", "schemaId",
+            "modelName", "typeName", "schemaId", "sampleOf",
             "operationMessages", "replyMessages", "operationReply", "replyChannel", "channelMessages",
             "operationChannel", "operationService", "roleTypeOf", "operationIdOf", "channelIdOf",
             "messageNameOf", "matchingServices",
@@ -95,6 +97,7 @@ private class Library(
         add("imports") { ctx, o -> emitImports(ctx, o) }
         add("modelName") { _, o -> typeNames.resolve(schemaArg(o.params.firstOrNull()))?.modelName }
         add("typeName") { _, o -> typeNames.resolve(schemaArg(o.params.firstOrNull()))?.typeName }
+        add("sampleOf") { _, o -> sampleOf(o) }
         add("schemaId") { _, o -> schemaArg(o.params.firstOrNull())?.let(::schemaIdOf) }
         add("operationMessages") { _, o -> operation(o.params.firstOrNull())?.let { semantics.operationMessages(it) }.orEmpty() }
         add("replyMessages") { _, o -> operation(o.params.firstOrNull())?.let { semantics.replyMessages(it) }.orEmpty() }
@@ -118,6 +121,22 @@ private class Library(
 
     private fun MutableMap<String, Helper>.add(name: String, block: Helper) {
         put(name, block)
+    }
+
+    /** openapi-sampler on the schema (a message unwraps to its payload); `$ref`s resolve in the document. */
+    private fun sampleOf(options: HelperOptions): Any? {
+        val schema = schemaArg(options.params.firstOrNull()) ?: return null
+        val sampling = SamplerOptions(
+            skipNonRequired = hashFlag(options, "skipNonRequired"),
+            skipReadOnly = hashFlag(options, "skipReadOnly"),
+            skipWriteOnly = hashFlag(options, "skipWriteOnly"),
+            maxSampleDepth = intHash(options, "maxSampleDepth", SamplerOptions().maxSampleDepth),
+        )
+        return try {
+            OpenApiSampler.sample(schema, sampling, semantics.document)
+        } catch (e: IllegalArgumentException) {
+            null // unresolvable $ref
+        }
     }
 
     private fun jsonPath(options: HelperOptions): Any? {

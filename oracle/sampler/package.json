@@ -1,0 +1,13 @@
+{
+  "name": "asyncapi-tools-kmp-oracle-sampler",
+  "private": true,
+  "description": "sampleOf oracle (D39, G.009): pinned openapi-sampler (markdown-template 2.0.0 lockfile) on the D11 corpus schemas. Node only to regenerate goldens.",
+  "type": "module",
+  "scripts": {
+    "sampler-goldens": "node run.mjs"
+  },
+  "dependencies": {
+    "@asyncapi/parser": "3.6.0",
+    "openapi-sampler": "1.3.1"
+  }
+}

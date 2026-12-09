@@ -65,3 +65,11 @@ D31 equality per command (consumed from C.002 on, Kotlin tests in-process, no No
 `cli/fixtures/` = copies of `.upstream/cli` v6.3.1 test files: `bundle/{first-asyncapiv3,channels}.yaml` ← `test/integration/bundle/`; `optimize/unoptimizedSpec.yml` ← `test/fixtures/dummyspec/`; `diff/specification-v3{,-diff}.yml`, `validate/specification-invalid.yml`, `generate/specification-v2.yml` (= `specification.yml`) ← `test/fixtures/`.
 
 Upstream notes: stdout of `generate models` carries clack spinner ANSI codes (kept raw); `generate models` with `-o` on a 3.x doc writes nothing and exits 0 (OQ25); `java`/`python` require `--packageName` (exit 21); `diff` with breaking changes exits 17.
+
+## sampleOf oracle (`sampler/`, D39, G.009)
+
+Separate npm project: pinned `openapi-sampler` 1.3.1 (= markdown-template 2.0.0 lockfile) + `@asyncapi/parser` 3.6.0 (parse and resolve the corpus). Node 18+.
+
+- `cd oracle/sampler && npm ci && npm run sampler-goldens [-- <filter>]` → `sampler/goldens/<document>.json` (`social-media-<service>` for the multi-file documents). `sampler/patches/<Qn>.patch` (quirk fixes in `node_modules/openapi-sampler`, e.g. `Q371.patch`) are applied by `run.mjs` after `npm ci`; the golden pin then reads `1.3.1+Q371`.
+- Input: the D11 corpus `inputs/asyncapi` (19 documents + 5 `social-media` services): schemas of `channels/*/messages/*/{payload,headers}`, `components/messages/*/{payload,headers}`, `components/schemas/*`; a schema object reachable twice is sampled once. Each schema is sampled with 3 option sets: default, `skipNonRequired`, `skipReadOnly`+`skipWriteOnly`.
+- Golden: `{openapi-sampler, parser, document, samples: [{pointer, options, sample}]}`. Kotlin (`SamplerGoldensTest`) resolves `pointer` in the KMP-parsed document and compares `sampleOf` as value including key order (numbers by value). No exceptions.

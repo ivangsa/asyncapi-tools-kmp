@@ -238,7 +238,7 @@ processor:
 ## Oracle (D31)
 - `oracle/cli`: pinned `@asyncapi/cli@6.3.1` (+ its bundler/optimizer/diff versions); cases `oracle/cli/cases/*.json` → goldens (exit code, `--json` stdout, file tree).
 - Validation: (pointer, severity) sets vs parser-js 3.6.0 (D28).
-- Markdown set: goldens from markdown-template 2.0.0 run by `@asyncapi/generator` 3.5.2 (needs Node ≥ 24.11 to regenerate). `sampleOf`: goldens from openapi-sampler.
+- Markdown set: goldens from markdown-template 2.0.0 run by `@asyncapi/generator` 3.5.2 (needs Node ≥ 24.11 to regenerate). `sampleOf`: goldens from openapi-sampler 1.3.1 (`oracle/sampler`, G.009; Node ≥ 18).
 - Libraries: `js-interpreter-kmp` = pinned test262 subset; `handlebars-kmp` = handlebars.js `spec/` + mustache spec.
 - No Node at test time; `./gradlew build` verifies everything.
 
@@ -260,7 +260,7 @@ processor:
 J ∥ C1. Tasks: `porting/port-manifest.md` (J.xxx, H.xxx, C.xxx, G.xxx, D.xxx). CLI is user-tested only after D.
 
 ## Upstream sources to pin (`porting/tools/fetch-upstream.sh`)
-cli v6.3.1, generator 3.5.2, karate v2.1.4 (`karate-js`), test262 d5e73fc8 (done); handlebars.js 4.x, mustache spec, markdown-template 2.0.0, html-template 3.5.6, openapi-sampler (pins in their first task).
+cli v6.3.1, generator 3.5.2, karate v2.1.4 (`karate-js`), test262 d5e73fc8 (done); handlebars.js 4.x, mustache spec, markdown-template 2.0.0, html-template 3.5.6, openapi-sampler 1.3.1 (commit d143da1, untagged; = markdown-template 2.0.0 `package-lock.json`, `package.json` `^1.3.0`) (G.009); the rest pin in their first task.
 
 Versions used by `@asyncapi/cli` 6.3.1 (its `package-lock.json`; C.001), = `oracle/cli` (npm `overrides`):
 

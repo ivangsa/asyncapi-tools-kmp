@@ -1,0 +1,14 @@
+{"openapi-sampler": "1.3.1+Q371", "parser": "3.6.0", "document": "inputs/asyncapi/application-headers.yml", "samples": [
+  {"pointer":"/channels/lightingMeasured/messages/lightMeasured/payload","options":{},"sample":{"lumens":0,"sentAt":"2019-08-24T14:15:22Z"}},
+  {"pointer":"/channels/lightingMeasured/messages/lightMeasured/payload","options":{"skipNonRequired":true},"sample":{}},
+  {"pointer":"/channels/lightingMeasured/messages/lightMeasured/payload","options":{"skipReadOnly":true,"skipWriteOnly":true},"sample":{"lumens":0,"sentAt":"2019-08-24T14:15:22Z"}},
+  {"pointer":"/channels/lightingMeasured/messages/lightMeasured/headers","options":{},"sample":{"MQMD":{"CorrelId":"stringstringstringstring"},"applicationInstanceId":"string"}},
+  {"pointer":"/channels/lightingMeasured/messages/lightMeasured/headers","options":{"skipNonRequired":true},"sample":{}},
+  {"pointer":"/channels/lightingMeasured/messages/lightMeasured/headers","options":{"skipReadOnly":true,"skipWriteOnly":true},"sample":{"MQMD":{"CorrelId":"stringstringstringstring"},"applicationInstanceId":"string"}},
+  {"pointer":"/components/schemas/sentAt","options":{},"sample":"2019-08-24T14:15:22Z"},
+  {"pointer":"/components/schemas/sentAt","options":{"skipNonRequired":true},"sample":"2019-08-24T14:15:22Z"},
+  {"pointer":"/components/schemas/sentAt","options":{"skipReadOnly":true,"skipWriteOnly":true},"sample":"2019-08-24T14:15:22Z"},
+  {"pointer":"/components/schemas/applicationInstanceId","options":{},"sample":"string"},
+  {"pointer":"/components/schemas/applicationInstanceId","options":{"skipNonRequired":true},"sample":"string"},
+  {"pointer":"/components/schemas/applicationInstanceId","options":{"skipReadOnly":true,"skipWriteOnly":true},"sample":"string"}
+]}
