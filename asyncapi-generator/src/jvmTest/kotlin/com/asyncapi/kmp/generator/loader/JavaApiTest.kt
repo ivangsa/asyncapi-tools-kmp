@@ -36,7 +36,7 @@ class JavaApiTest {
             assertEquals(listOf(mapOf("Authorization" to "Bearer t")), seen)
             assertFalse(File(dir, "cache").exists(), "noCache must not write")
             val missing = loader.load("https://example.com/other.zip")
-            assertEquals(listOf(TemplateSetLoader.FETCH_FAILED), missing.diagnostics.map { it.code })
+            assertEquals(listOf(TemplateSetLoader.HTTP_STATUS), missing.diagnostics.map { it.code })
         } finally {
             dir.deleteRecursively()
         }
