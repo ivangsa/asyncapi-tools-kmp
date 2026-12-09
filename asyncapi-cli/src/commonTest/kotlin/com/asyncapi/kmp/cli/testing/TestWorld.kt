@@ -7,6 +7,10 @@ import com.asyncapi.kmp.cli.input.ProxySettings
 import com.asyncapi.kmp.cli.io.CliEnvironment
 import com.asyncapi.kmp.cli.io.platformFileSystem
 import com.asyncapi.kmp.cli.io.ProxyRouting
+import com.asyncapi.kmp.cli.io.ProcessResult
+import com.asyncapi.kmp.cli.io.ProcessRunner
+import com.asyncapi.kmp.cli.io.TemplateTransport
+import com.asyncapi.kmp.cli.io.TransportResponse
 import io.zenwave360.jsonrefparser.io.DocumentLoader
 import io.zenwave360.jsonrefparser.io.defaultLoaders
 import io.zenwave360.jsonrefparser.model.AuthenticationType
@@ -55,6 +59,25 @@ internal class RecordingProxyRouting : ProxyRouting {
     }
 }
 
+/** Scripted `git`: [answers] by joined args; unknown commands behave like a missing executable (exit -1). */
+internal class FakeProcesses(val answers: MutableMap<String, ProcessResult> = mutableMapOf()) : ProcessRunner {
+    val calls = mutableListOf<List<String>>()
+    override fun run(command: String, args: List<String>, cwd: String): ProcessResult {
+        calls += listOf(command) + args
+        return answers[args.joinToString(" ")] ?: ProcessResult(-1, "", "cannot run $command")
+    }
+}
+
+/** Scripted template downloads: [responses] by URL (unknown URL: 404); records url, headers and proxy. */
+internal class FakeTransport(val responses: MutableMap<String, TransportResponse> = mutableMapOf()) : TemplateTransport {
+    class Call(val url: String, val headers: Map<String, String>, val proxy: ProxyChoice?)
+    val calls = mutableListOf<Call>()
+    override suspend fun get(url: String, headers: Map<String, String>, proxy: ProxyChoice?): TransportResponse {
+        calls += Call(url, headers, proxy)
+        return responses[url] ?: TransportResponse(404, ByteArray(0))
+    }
+}
+
 /** A temp `home` + `work` (cwd) on the real file system, fake HTTP and proxy routing. */
 internal class TestWorld {
     val root: String = createTempDirectory()
@@ -64,10 +87,12 @@ internal class TestWorld {
     val env = FakeEnvironment(cwd, home, mutableMapOf("NO_COLOR" to "1"))
     val http = FakeHttp()
     val proxyRouting = RecordingProxyRouting()
-    val services = CliServices(env, fs, http, proxyRouting)
+    val processes = FakeProcesses()
+    val transport = FakeTransport()
+    val services = CliServices(env, fs, http, processes, transport, proxyRouting)
 
     /** Fresh services (stores cache their paths per run, like a new process) over the same home/cwd/fakes. */
-    fun newServices() = CliServices(env, fs, http, proxyRouting)
+    fun newServices() = CliServices(env, fs, http, processes, transport, proxyRouting)
 
     /** Runs `asyncapi <args>` in-process with [newServices]. */
     suspend fun run(vararg args: String): CliResult = cli(*args, services = newServices())

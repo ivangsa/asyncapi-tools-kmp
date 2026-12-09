@@ -82,6 +82,7 @@ kotlin {
                 implementation(project(":asyncapi-parser"))
                 implementation(project(":asyncapi-modelina"))
                 implementation(project(":asyncapi-tools"))
+                implementation(project(":asyncapi-generator"))
                 implementation(libs.clikt)
                 // loaders/auth types for input resolution (D30); context/auth JSON files
                 implementation(libs.json.schema.ref.parser.kmp)

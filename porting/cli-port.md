@@ -112,7 +112,9 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | | `--force-write` | same | same |
 | | `-n, --no-overwrite` (multiple, glob) | same | same |
 | | `--proxyHost`, `--proxyPort` | same (D30) | same |
-| | `-i, --install` | npm install: error with explanation (D40) | rejected |
+| | `-i, --install`, `--debug`, `-w, --watch`, `-d, --disable-hook`, `--map-base-url`, `--registry-url`, `--registry-auth`, `--registry-token` | npm/hook/watch features: exit 51 `CLI_FLAG_INVALID` with explanation (D40) | rejected |
+| | `--no-interactive` | never interactive (missing document or set: exit 50 `CLI_ARGUMENT_REQUIRED`) | no-op |
+| | – | `--config <yaml\|json>` template options (`-p` wins), `--trust-template-scripts` (accepted, scripts G.012), `--no-cache` (D36, OQ28) | added |
 | | `--registry-url`, `--registry-auth`, `--registry-token` | npm registry: error (D40) | rejected |
 | | `-d, --disable-hook` (multiple) | no hooks: error (D40) | rejected |
 | | `--map-base-url` | error (cli-port table) | rejected |
@@ -144,7 +146,7 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | | `-e, --example` | same | same |
 | | `-s, --studio`, `-y, --yes`, `-p, --port` | open/install Studio: error exit 51 `CLI_FLAG_INVALID` (Studio out, D25) | rejected |
 | | `--no-tty` | never interactive: upstream's non-TTY path always applies (defaults), flag accepted | no-op |
-| `new template` (G.007) | `-n, --name`, `-t, --template`, `-f, --file`, `--force-write` | scaffolds a text template set (D40) | TBD (G.007) |
+| `new template` (G.007) | `-n, --name`, `-t, --template`, `-f, --file`, `--force-write` | scaffolds a text template set (D40): manifest, `templates/index.md.hbs`, `partials/`, `helpers/`; `-t` = manifest name (default: `-n`); `-f` copies the document as `asyncapi.yaml` (Q350); `--force-write` writes into an existing directory (Q351) | changed (not an npm React template) |
 | `optimize [spec-file]` (C.016) | `[spec-file]` | same | same |
 | | `-p, --optimization` (multiple) remove-components\|reuse-components\|move-duplicates-to-components\|move-all-to-components | same | same |
 | | `-i, --ignore` (multiple) schema | same | same |
