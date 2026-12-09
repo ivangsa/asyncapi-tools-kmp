@@ -222,7 +222,7 @@ private class Library(
                 "serviceSuffix" to service.roleType.serviceSuffix,
                 "isProducer" to service.isProducer,
                 "operations" to service.operations,
-                "operationIds" to service.operations.map { semantics.operationId(it) },
+                "serviceOperationIds" to service.operations.map { semantics.operationId(it) },
             )
         }
     }

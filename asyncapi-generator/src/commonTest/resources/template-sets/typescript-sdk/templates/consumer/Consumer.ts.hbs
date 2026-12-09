@@ -9,7 +9,7 @@ import type { MessageHeaders } from './transport';
 
 
 {{#if docComments}}
-/** {{operationRoleType}} of service '{{serviceName}}': handles {{#each operationIds}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}. Implement it and register it with subscribe{{serviceName}}{{serviceSuffix}}. */
+/** {{operationRoleType}} of service '{{serviceName}}': handles {{#each serviceOperationIds}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}. Implement it and register it with subscribe{{serviceName}}{{serviceSuffix}}. */
 {{/if}}
 export interface {{serviceName}}{{serviceSuffix}} {
 {{#each operations}}

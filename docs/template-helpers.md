@@ -9,6 +9,7 @@ Built-in Handlebars helpers of every template set (D35, D37). Source: `AsyncApiH
 - Examples use `streetlights-kafka.yml` (`asyncapi` = the document).
 - `{{ }}` HTML-escapes; use `{{{ }}}` for code.
 - Helper names never equal slot context keys (`operationRoleType`, `serviceName`, `operation`, ...): a helper would shadow the key. A set option named like a helper is shadowed by the helper.
+- Slot context keys never reuse option names (they sit above the options): a service's / channel's operation ids are `serviceOperationIds` / `channelOperationIds`, so `operationIds` is always the filter option. A manifest option named like a context key (`asyncapi`, `options`, `role`, any slot key; `TemplateSetManifest.RESERVED_OPTION_NAMES`) is a manifest error.
 - Operation arguments accept an operation node or an operation id string; channel arguments a channel node or channel key.
 
 ## Casing (ZenWave `NamingUtils`)
@@ -101,7 +102,7 @@ Port of markdown-template 2.0.0 components (`com.asyncapi.kmp.generator.markdown
 | `roleTypeOf` | operation, role? | `EVENT_PRODUCER`, ... or empty (role defaults to the `role` option) |
 | `operationIdOf` / `channelIdOf` | node | id |
 | `messageNameOf` | message | `name`, else `x-parser-message-name` |
-| `matchingServices` | role? | list of service contexts (`serviceName`, `operationRoleType`, `serviceSuffix`, `isProducer`, `operations`, `operationIds`), filtered by `operationIds`, `excludeOperationIds`, `bindingTypes` options |
+| `matchingServices` | role? | list of service contexts (`serviceName`, `operationRoleType`, `serviceSuffix`, `isProducer`, `operations`, `serviceOperationIds`), filtered by `operationIds`, `excludeOperationIds`, `bindingTypes` options |
 
 Example: `{{#each (matchingServices 'provider')}}{{serviceName}} {{/each}}`.
 

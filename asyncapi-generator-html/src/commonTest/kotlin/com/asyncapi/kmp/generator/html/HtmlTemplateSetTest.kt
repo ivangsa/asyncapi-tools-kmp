@@ -3,6 +3,7 @@ package com.asyncapi.kmp.generator.html
 import com.asyncapi.kmp.generator.AsyncApiHelpers
 import com.asyncapi.kmp.generator.MemoryOutput
 import com.asyncapi.kmp.generator.TemplateGenerator
+import com.asyncapi.kmp.generator.TemplateSetManifest
 import com.asyncapi.kmp.generator.html.testing.CORPUS
 import com.asyncapi.kmp.generator.html.testing.parseAsyncApiFile
 import com.asyncapi.kmp.generator.loader.BuiltInTemplateSets
@@ -197,7 +198,11 @@ class HtmlTemplateSetTest {
 
     @Test
     fun `html helper names are disjoint from the built-in library`() {
+        // AsyncApiHelpers.NAMES includes the markdown set's md* helpers (G.010)
         assertEquals(emptySet(), HtmlTemplateSet.HELPER_NAMES intersect AsyncApiHelpers.NAMES)
+        assertEquals(emptySet(), HtmlTemplateSet.HELPER_NAMES intersect TemplateSetManifest.RESERVED_OPTION_NAMES)
+        assertEquals(emptySet(), AsyncApiHelpers.NAMES intersect TemplateSetManifest.RESERVED_OPTION_NAMES)
+        assertTrue(AsyncApiHelpers.NAMES.any { it.startsWith("md") })
         assertEquals(AsyncApiHelpers.NAMES + HtmlTemplateSet.HELPER_NAMES, generator.builtInHelperNames)
     }
 }

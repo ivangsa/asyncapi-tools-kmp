@@ -10,15 +10,20 @@ internal class SlotItem(val label: String, val values: Map<String, Any?>)
  * |---|---|---|
  * | `common` | run | – |
  * | `producer`, `consumer` | run, if any producer/consumer **Service** | `services` (list of service contexts) |
- * | `*ByService` | **Service** | service context: `serviceName`, `operationRoleType`, `serviceSuffix`, `isProducer`, `operations`, `operationIds`, `messages` |
- * | `*ByOperation` | operation of a **Service** | service keys but `operations`/`operationIds`; `operation`, `operationId`, `channel`, `channelName`, `messages` (operation's) |
- * | `*ByChannel` | channel × **Service** (first-use order) | service keys; `channel`, `channelName`, `operations`, `operationIds`, `messages` (of those operations) |
+ * | `*ByService` | **Service** | service context: `serviceName`, `operationRoleType`, `serviceSuffix`, `isProducer`, `operations`, `serviceOperationIds`, `messages` |
+ * | `*ByOperation` | operation of a **Service** | service keys but `operations`/`serviceOperationIds`; `operation`, `operationId`, `channel`, `channelName`, `messages` (operation's) |
+ * | `*ByChannel` | channel × **Service** (first-use order) | service keys; `channel`, `channelName`, `operations`, `channelOperationIds`, `messages` (of those operations) |
  * | `byMessage` | message (channel messages in document order, then unused `components.messages`; no filters) | `message`, `messageName` (`components.messages` key, else channel key) |
  * | `bySchema` | `components.schemas` entry | `schema`, `schemaName` |
  * | `byServer` | `servers` entry | `server`, `serverName` |
  *
  * `operationRoleType` = [OperationRoleType] name (`EVENT_PRODUCER`, ...). Services come from
  * [AsyncApiSemantics.services] with the run's role and filters.
+ *
+ * Slot keys sit above the options in the template context, so they never reuse an option name: the ids of a
+ * service's / channel's operations are `serviceOperationIds` / `channelOperationIds`, not `operationIds` (the
+ * built-in filter option). [CONTEXT_KEYS] lists every key; manifest options may not use them
+ * ([TemplateSetManifest.RESERVED_OPTION_NAMES]).
  *
  * Upstream: zenwave-sdk `AbstractAsyncapiGenerator.generate`, `processServiceOperations` (keys `serviceName`,
  * `operations`, `operation`, `messages`, `channel`, `channelName`, `operationRoleType`, `services`).
@@ -85,7 +90,7 @@ internal class SlotWalker(
             values["channel"] = channel
             values["channelName"] = name
             values["operations"] = operations
-            values["operationIds"] = operations.map { semantics.operationId(it) }
+            values["channelOperationIds"] = operations.map { semantics.operationId(it) }
             values["messages"] = semantics.operationMessages(operations)
             SlotItem("${serviceLabel(service)} channel '$name'", values)
         }
@@ -119,11 +124,20 @@ internal class SlotWalker(
 
     private fun serviceContext(service: Service): Map<String, Any?> = serviceKeys(service).apply {
         put("operations", service.operations)
-        put("operationIds", service.operations.map { semantics.operationId(it) })
+        put("serviceOperationIds", service.operations.map { semantics.operationId(it) })
         put("messages", semantics.operationMessages(service.operations))
     }
 
     private fun serviceLabel(service: Service) = "service '${service.name}${service.roleType.serviceSuffix}'"
+
+    companion object {
+        /** Every slot context key (see the table above). */
+        val CONTEXT_KEYS: Set<String> = linkedSetOf(
+            "services", "serviceName", "operationRoleType", "serviceSuffix", "isProducer", "operations",
+            "serviceOperationIds", "messages", "operation", "operationId", "channel", "channelName",
+            "channelOperationIds", "message", "messageName", "schema", "schemaName", "server", "serverName",
+        )
+    }
 }
 
 @Suppress("UNCHECKED_CAST")

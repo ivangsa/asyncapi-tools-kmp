@@ -1,4 +1,4 @@
 # Producers
 {{#each services}}
-- {{serviceName}}{{serviceSuffix}}: {{#each operationIds}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+- {{serviceName}}{{serviceSuffix}}: {{#each serviceOperationIds}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
 {{/each}}

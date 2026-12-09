@@ -53,6 +53,10 @@ internal class ManifestDecoder(private val source: String) {
             error(pointer, "invalid option name '$name' (non-empty, no '=')")
             return null
         }
+        if (name in TemplateSetManifest.RESERVED_OPTION_NAMES) {
+            error(pointer, "option name '$name' is reserved: it is a template context key set by the generator")
+            return null
+        }
         val spec = obj(value ?: emptyMap<String, Any?>(), pointer) ?: return null
         unknownKeys(spec, pointer, OPTION_KEYS)
         val typeText = string(spec, "type", pointer, required = false)

@@ -346,4 +346,18 @@ class TemplateSetManifestTest {
             assertEquals("/asyncapi", errors(minimal("asyncapi" to range)).single().first, range)
         }
     }
+
+    @Test
+    fun `option names equal to context keys are rejected`() {
+        val r = TemplateSetManifest.fromMap(
+            mapOf(
+                "name" to "x",
+                "options" to mapOf("serviceName" to mapOf("type" to "string"), "role" to emptyMap<String, Any?>(), "asyncapi" to emptyMap<String, Any?>(), "ok" to emptyMap<String, Any?>()),
+                "templates" to listOf(mapOf("slot" to "common", "template" to "a.hbs", "target" to "a")),
+            ),
+        )
+        assertEquals(null, r.manifest)
+        assertEquals(listOf("/options/serviceName", "/options/role", "/options/asyncapi"), r.diagnostics.map { it.pointer })
+        assertTrue(r.diagnostics.all { "reserved" in it.message })
+    }
 }

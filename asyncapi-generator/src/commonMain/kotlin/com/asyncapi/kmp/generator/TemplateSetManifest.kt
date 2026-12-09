@@ -71,7 +71,8 @@ public class TemplateSetManifest internal constructor(
      *
      * Besides [options], the [BUILT_IN_OPTIONS] of the generator are accepted (OQ27): present in the values only
      * when given (the engine applies their defaults); a list in [config] for `operationIds`, `excludeOperationIds`,
-     * `bindingTypes` is joined with `,`. A manifest option of the same name replaces the built-in declaration.
+     * `bindingTypes` is joined with `,`. A manifest option named like a built-in filter replaces its declaration
+     * (`role` is reserved, [RESERVED_OPTION_NAMES]).
      */
     @JvmOverloads
     public fun resolveOptions(parameters: List<String> = emptyList(), config: Map<String, Any?> = emptyMap()): ResolvedOptions {
@@ -145,6 +146,13 @@ public class TemplateSetManifest internal constructor(
         )
 
         private val BUILT_IN_LIST_OPTIONS = setOf(OPTION_OPERATION_IDS, OPTION_EXCLUDE_OPERATION_IDS, OPTION_BINDING_TYPES)
+
+        /**
+         * Names a manifest option may not have (manifest error): template-context keys the engine sets above the
+         * options (`asyncapi`, `options`, `role`) and every slot context key (`serviceName`, `channelOperationIds`, ...).
+         */
+        @JvmStatic
+        public val RESERVED_OPTION_NAMES: Set<String> = linkedSetOf("asyncapi", "options", OPTION_ROLE) + SlotWalker.CONTEXT_KEYS
 
         /** Manifest file name at the root of a set. */
         public const val FILE_NAME: String = "asyncapi-template.yaml"

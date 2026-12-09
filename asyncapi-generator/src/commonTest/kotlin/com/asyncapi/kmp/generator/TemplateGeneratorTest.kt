@@ -178,6 +178,35 @@ class TemplateGeneratorTest {
     }
 
     @Test
+    fun `slot keys do not shadow the operationIds option`() = runTest {
+        val set = memorySet(
+            """
+            name: keys
+            templates:
+              - {slot: producerByService, template: s.hbs, target: "{{serviceName}}.txt"}
+              - {slot: producerByChannel, template: c.hbs, target: "c-{{channelName}}.txt"}
+            """.trimIndent(),
+            mapOf(
+                "s.hbs" to "option={{operationIds}} service={{#each serviceOperationIds}}{{this}},{{/each}}",
+                "c.hbs" to "option={{operationIds}} channel={{#each channelOperationIds}}{{this}},{{/each}}",
+            ),
+        )
+        val output = MemoryOutput()
+        val result = TemplateGenerator().generate(streetlights(), set, options(set, "operationIds=turnOn,dimLight"), output)
+        assertEquals(emptyList(), result.diagnostics)
+        val texts = output.files.values.map { it.decodeToString() }
+        assertTrue(texts.isNotEmpty())
+        for (text in texts) assertTrue(text.startsWith("option=turnOn,dimLight "), text)
+        assertTrue(texts.any { it.contains("service=turnOn,dimLight,") || it.contains("service=dimLight,turnOn,") }, texts.toString())
+    }
+
+    @Test
+    fun `helper names, slot keys and reserved option names are disjoint`() {
+        assertEquals(emptySet(), AsyncApiHelpers.NAMES intersect TemplateSetManifest.RESERVED_OPTION_NAMES)
+        assertEquals(emptySet(), TemplateSetManifest.BUILT_IN_OPTIONS.map { it.name }.toSet() intersect SlotWalker.CONTEXT_KEYS)
+    }
+
+    @Test
     fun `targets differing only in case collide`() = runTest {
         val set = memorySet(
             """

@@ -1,6 +1,6 @@
 {{> header}}
 export interface {{serviceName}}{{serviceSuffix}} {
-{{#each operationIds}}
+{{#each serviceOperationIds}}
   {{this}}(payload: unknown): void;
 {{/each}}
 }
