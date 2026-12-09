@@ -11,8 +11,9 @@ import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
 import kotlin.jvm.JvmOverloads
 
 /**
- * Registers helpers on the [Handlebars] environment of a run (G.005 built-in library, G.012 script helpers, user
- * code). Called once per run, after the set's partials, with the document's [AsyncApiSemantics].
+ * Registers helpers on the [Handlebars] environment of a run (G.012 script helpers, user code). The built-in
+ * [AsyncApiHelpers] library (G.005) is always registered first; extra libraries may override its names. Called once
+ * per run, after the set's partials, with the document's [AsyncApiSemantics].
  */
 public fun interface HelperLibrary {
     public fun register(handlebars: Handlebars, semantics: AsyncApiSemantics)
@@ -128,6 +129,7 @@ public class TemplateGenerator @JvmOverloads constructor(
                 bindingTypes = listOption(TemplateSetManifest.OPTION_BINDING_TYPES),
             )
             handlebars.registerPartials(set.partials)
+            AsyncApiHelpers(manifest.models).register(handlebars, semantics)
             for (library in helperLibraries) library.register(handlebars, semantics)
 
             renderModels()
