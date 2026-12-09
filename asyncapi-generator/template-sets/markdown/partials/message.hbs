@@ -1,0 +1,41 @@
+#### {{{headerName}}}
+
+{{#if message.summary}}
+*{{{message.summary}}}*
+
+{{/if}}
+{{#if (or (mdContentType message) message.externalDocs)}}
+{{#if messageId}}
+* Message ID: `{{{messageId}}}`
+{{/if}}
+{{#with (mdContentType message)}}
+* Content type: [{{{this}}}](https://www.iana.org/assignments/media-types/{{{this}}})
+{{/with}}
+{{#if message.correlationId}}
+* Correlation ID: `{{{message.correlationId.location}}}`
+{{#if message.correlationId.description}}
+
+  {{{message.correlationId.description}}}
+{{/if}}
+{{/if}}
+
+{{/if}}
+{{#if message.description}}
+{{{message.description}}}
+
+{{/if}}
+{{#if message.externalDocs}}
+[{{#if message.externalDocs.description}}{{{message.externalDocs.description}}}{{else}}Find more info here.{{/if}}]({{{message.externalDocs.url}}})
+
+{{/if}}
+{{#if message.headers}}
+##### Headers
+
+{{{mdSchema message.headers hideTitle=true}}}{{{mdExamples message 'headers'}~}}
+{{/if}}
+{{#if message.payload}}
+##### Payload
+
+{{{mdSchema message.payload hideTitle=true}}}{{{mdExamples message 'payload'}~}}
+{{/if}}
+{{{mdBindings message 'Message specific information'}}}{{{mdExtensions message 'Message extensions'}}}{{{mdTags message 'Message tags'}~}}

@@ -1,0 +1,21 @@
+#### {{#if (eq operation.action 'send')}}Request{{else if (eq operation.action 'receive')}}Response{{else}}undefined{{/if}} information
+
+{{#if operation.reply.channel.address}}
+* {{{mdOperationType operation}}} will be provided via this designated address: `{{{operation.reply.channel.address}}}`
+{{else if operation.reply.address}}
+{{#with operation.reply.address}}
+#### Operation reply address information
+
+{{#if this.description}}
+{{{this.description}}}
+
+{{/if}}
+* Operation reply address location: `{{{this.location}}}`
+{{{mdExtensions this 'Operation reply address extensions'}}}
+{{/with}}
+{{/if}}
+{{{mdMessagesIntro operation reply=true}~}}
+{{#each (mdReplyMessages operation)}}
+{{> message}}
+{{/each}}
+{{{mdExtensions operation.reply 'Operation reply extensions'}}}

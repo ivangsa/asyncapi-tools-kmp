@@ -13,6 +13,13 @@ public enum class TemplateOptionType(public val id: String) {
     NUMBER("number"),
     /** One of [TemplateOption.values] (exact text). */
     ENUM("enum"),
+    /**
+     * A JSON or YAML file (OQ27): given as a path; the caller that reads files (the CLI, relative to its working
+     * directory) replaces it with the parsed content before generation. API callers may pass the content directly
+     * (a map, list or scalar from `--config`/code). The generator itself does no I/O: a path that reaches a template
+     * is still text.
+     */
+    FILE("file"),
     ;
 
     public companion object {
@@ -59,6 +66,7 @@ public class TemplateOption internal constructor(
             val text = if (raw is String || raw is Boolean || raw is Number) scalarText(raw) else null
             if (text != null && text in values) Coerced(text) else Coerced(error = "expected one of: ${values.joinToString(", ")}; got ${shown(raw)}")
         }
+        TemplateOptionType.FILE -> Coerced(raw)
     }
 
     internal class Coerced(val value: Any? = null, val error: String? = null)

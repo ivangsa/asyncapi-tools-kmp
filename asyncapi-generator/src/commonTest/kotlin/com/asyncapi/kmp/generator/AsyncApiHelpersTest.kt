@@ -70,6 +70,20 @@ class AsyncApiHelpersTest {
     }
 
     @Test
+    fun `missing paths are falsy and empty`() = runTest {
+        assertEquals("false false true", render("{{or missing a.b}} {{isTruthy missing}} {{isFalsy missing}}"))
+        assertEquals("true false", render("{{eq missing nothing}} {{eq missing 'x'}}"))
+    }
+
+    @Test
+    fun `markdown helpers`() = runTest {
+        assertEquals("hello-world", render("{{mdSlug 'Hello World'}}"))
+        assertEquals("null undefined", render("{{mdText n 'k'}} {{mdText n 'z'}}", mapOf("n" to mapOf("k" to null))))
+        assertEquals("SEND", render("{{mdOperationType (jsonPath asyncapi 'operations.turnOn') upper=true}}"))
+        assertTrue(AsyncApiHelpers.NAMES.containsAll(listOf("mdSchema", "mdSecurity", "mdFrontMatter")))
+    }
+
+    @Test
     fun `eq compares document nodes by identity`() = runTest {
         val a = mapOf("k" to "v")
         val b = mapOf("k" to "v")

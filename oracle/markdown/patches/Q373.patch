@@ -1,0 +1,11 @@
+--- a/node_modules/@asyncapi/markdown-template/components/Schema.js
++++ b/node_modules/@asyncapi/markdown-template/components/Schema.js
+@@ -219,7 +219,7 @@
+   const schemaType = renderType && SchemaHelpers.toSchemaType(schema);
+ 
+   // eslint-disable-next-line no-control-regex, no-useless-escape
+-  let description = (schema.description() || '').replace(new RegExp('\S*\r?\n','g'), ' ');
++  let description = (schema.description() || '').replace(new RegExp('\\r?\\n','g'), ' ');
+   const externalDocs = schema.externalDocs();
+   // eslint-disable-next-line sonarjs/no-nested-template-literals
+   description = externalDocs ? `${!description.endsWith('.') ? `${description}.` : description} [${externalDocs.description() || 'Documentation'}](${externalDocs.url()})` : description;

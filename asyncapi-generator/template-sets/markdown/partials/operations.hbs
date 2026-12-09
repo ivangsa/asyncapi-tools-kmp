@@ -1,0 +1,9 @@
+{{#if (size asyncapi.channels)}}
+## Operations
+
+{{#each asyncapi.channels}}
+{{#each (mdChannelOperations this)}}
+{{> operation channel=../this}}
+{{/each}}
+{{/each}}
+{{/if}}

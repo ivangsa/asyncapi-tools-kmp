@@ -1,0 +1,11 @@
+--- a/node_modules/@asyncapi/markdown-template/components/Schema.js
++++ b/node_modules/@asyncapi/markdown-template/components/Schema.js
+@@ -271,7 +271,7 @@
+ }
+ 
+ function buildPath(path = '', field = '') {
+-  if (!path) return field;
++  if (!path) return String(field);
+   return `${path}.${field}`;
+ }
+ 

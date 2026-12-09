@@ -1,0 +1,16 @@
+{{#if (size asyncapi.servers)}}
+## Servers
+
+{{#each asyncapi.servers}}
+### `{{{@key}}}` Server
+
+* URL: `{{{mdServerUrl this}}}`
+* Protocol: `{{{this.protocol}}}{{#if this.protocolVersion}} {{{this.protocolVersion}}}{{/if}}`
+
+{{#if this.description}}
+{{{this.description}}}
+{{/if}}
+
+{{{mdServerVariables this}}}{{{mdSecurity this.security protocol=this.protocol}}}{{{mdTags this 'Server tags'}}}{{{mdBindings this 'Server specific information'}}}{{{mdExtensions this 'Server extensions'}}}
+{{/each}}
+{{/if}}

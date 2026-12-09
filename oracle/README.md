@@ -66,6 +66,14 @@ D31 equality per command (consumed from C.002 on, Kotlin tests in-process, no No
 
 Upstream notes: stdout of `generate models` carries clack spinner ANSI codes (kept raw); `generate models` with `-o` on a 3.x doc writes nothing and exits 0 (OQ25); `java`/`python` require `--packageName` (exit 21); `diff` with breaking changes exits 17.
 
+## Markdown oracle (`markdown/`, D39, G.010)
+
+Separate npm project: `@asyncapi/generator` 3.5.2 + `@asyncapi/markdown-template` 2.0.0 (overrides: `@asyncapi/parser` 3.6.0, openapi-sampler 1.3.1). Node ≥ 24.11.
+
+- `cd oracle/markdown && npm ci && npm run markdown-goldens [-- <filter>]` → `markdown/goldens/<case>.md` + `goldens/index.json` (pins; cases `{case, document, params, file}`). `run.mjs` applies `../sampler/patches` and `markdown/patches/<Qn>.patch` (Q373–Q376) to `node_modules`; the pin reads `2.0.0+Q373+Q374+Q375+Q376`.
+- Documents: `inputs/asyncapi/*.yml`, `social-media-<service>`, 3.x `cli/fixtures` (`cli-<dir>-<name>`, `validate/` excluded). Variants (`<doc>--<variant>`): `toc-false`, `front-matter` (`frontmatter.yaml`), `front-matter-version`, `out-filename`, `version`. 33 goldens.
+- Kotlin: `MarkdownTemplateSetTest` renders each case with the built-in `markdown` set, byte-exact after LF; CLI `TemplateCommandsTest` checks `generate fromTemplate <doc> markdown`.
+
 ## sampleOf oracle (`sampler/`, D39, G.009)
 
 Separate npm project: pinned `openapi-sampler` 1.3.1 (= markdown-template 2.0.0 lockfile) + `@asyncapi/parser` 3.6.0 (parse and resolve the corpus). Node 18+.

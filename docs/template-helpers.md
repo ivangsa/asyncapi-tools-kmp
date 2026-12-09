@@ -4,7 +4,8 @@ Built-in Handlebars helpers of every template set (D35, D37). Source: `AsyncApiH
 
 ## Conventions
 - Arguments are map-contract values (maps, lists, primitives). Document nodes are compared by identity.
-- Missing / null / wrong-kind argument: empty result (text, list) or `false`; helpers never throw.
+- Missing / null / wrong-kind argument: empty result (text, list) or `false`; helpers never throw (except `mdFrontMatter` given a path).
+- A missing path (`{{or missing}}`) is null for `eq`/`neq` and false for the truth helpers.
 - Examples use `streetlights-kafka.yml` (`asyncapi` = the document).
 - `{{ }}` HTML-escapes; use `{{{ }}}` for code.
 - Helper names never equal slot context keys (`operationRoleType`, `serviceName`, `operation`, ...): a helper would shadow the key. A set option named like a helper is shadowed by the helper.
@@ -67,6 +68,26 @@ Port of openapi-sampler 1.3.1 (`com.asyncapi.kmp.generator.sampler`; goldens `or
 | helper | params | example | result |
 |---|---|---|---|
 | `sampleOf` | schema or message (payload), `skipNonRequired=`, `skipReadOnly=`, `skipWriteOnly=`, `maxSampleDepth=` (15) | `{{#with (sampleOf s)}}{{name}}{{/with}}` | the sample: map, list or primitive; empty for a missing/non-schema argument or an unresolvable `$ref` |
+
+## Markdown (G.010)
+Port of markdown-template 2.0.0 components (`com.asyncapi.kmp.generator.markdown`; built-in set `markdown`; goldens `oracle/markdown`). Each returns markdown text (use `{{{ }}}`; `}~}}` strips the following newline) or a value for `#each`/`#if`. Nodes are resolved AsyncAPI 3 nodes.
+| helper | params | result |
+|---|---|---|
+| `mdSchema` | schema, `name=`, `hideTitle=` | schema table (`Schema.js`: rows, constraints, values, notes) |
+| `mdBindings` / `mdExtensions` / `mdTags` | node, header | bindings / `x-*` extensions / tags section |
+| `mdServerVariables` / `mdServerUrl` | server | URL variables table / `protocol://host/path` |
+| `mdSecurity` | security list, `protocol=`, `header=` (`Security`) | security requirements section |
+| `mdParameters` | channel | parameters table |
+| `mdOperationType` | operation, `upper=` | `send`, `receive`, `request` or `reply` |
+| `mdOperationMessages` / `mdReplyMessages` | operation | list of `{message, messageId, headerName}` |
+| `mdMessagesIntro` | operation, `reply=` | "one of the following messages" line when > 1 message |
+| `mdChannelOperations` | channel | list of `{operation, operationId}` |
+| `mdServerLinks` | operation | links to the operation's servers |
+| `mdExamples` | message, `'headers'` or `'payload'` | example blocks (`examples`, else `sampleOf`) |
+| `mdFrontMatter` | parsed front matter, info, version | YAML front matter (`{{title}}`/`{{version}}` replaced; yaml 1.10 style) |
+| `mdSlug` | text | heading anchor (`Hello World` → `hello-world`) |
+| `mdText` | node, key (or value) | JS text of the value (`null`, `undefined`, numbers as JS) |
+| `mdTrim` / `mdContentType` | text / message | trimmed text / message or default content type |
 
 ## Semantics (`AsyncApiSemantics`)
 | helper | params | result |

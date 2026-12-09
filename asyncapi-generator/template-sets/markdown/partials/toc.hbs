@@ -1,0 +1,15 @@
+## Table of Contents
+
+{{#if (size asyncapi.servers)}}
+* [Servers](#servers)
+{{#each asyncapi.servers}}
+  * [{{{@key}}}](#{{{mdSlug @key}}}-server)
+{{/each}}
+{{/if}}
+{{#if (size asyncapi.operations)}}
+* [Operations](#operations)
+{{#each asyncapi.operations}}
+  * [{{{mdOperationType this upper=true}}} {{{this.channel.address}}}](#{{{mdOperationType this}}}-{{{mdSlug this.channel.address}}}-operation)
+{{/each}}
+{{/if}}
+

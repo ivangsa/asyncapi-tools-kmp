@@ -37,6 +37,15 @@ public class HelperOptions(
      */
     public fun lookupProperty(base: Any?, property: Any?): Any? =
         com.asyncapi.kmp.handlebars.runtime.lookupProperty(base, property)
+
+    public companion object {
+        /**
+         * True for the JS `undefined` a helper receives for a missing path or the `undefined` literal (distinct from
+         * an explicit null). Lets helper libraries treat a missing value as absent.
+         */
+        @kotlin.jvm.JvmStatic
+        public fun isUndefined(value: Any?): Boolean = value === com.asyncapi.kmp.handlebars.runtime.Undefined
+    }
 }
 
 /** Passed to [TemplateBlock.apply] when a helper renders its body. */

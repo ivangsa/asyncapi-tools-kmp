@@ -244,11 +244,13 @@ class TemplateSetLoaderTest {
 
     @Test
     fun `built-in registry`() = runTest {
-        val l = loader(BuiltInTemplateSets.DEFAULT.with("markdown", mapOf("asyncapi-template.yaml" to MANIFEST, "a.hbs" to "A")))
+        val l = loader(BuiltInTemplateSets.empty().with("markdown", mapOf("asyncapi-template.yaml" to MANIFEST, "a.hbs" to "A")))
         val set = assertNotNull(l.load("markdown").set)
         assertEquals(TemplateSetOrigin.BUILT_IN, set.origin)
         assertTrue(set.helpers.isEmpty())
         assertTrue("html" in BuiltInTemplateSets.DEFAULT.names)
+        assertTrue("markdown" in BuiltInTemplateSets.DEFAULT.names)
+        assertEquals(emptyList(), BuiltInTemplateSets.empty().names)
         assertEquals(listOf("markdown", "html"), BuiltInTemplateSets.RESERVED)
     }
 }
