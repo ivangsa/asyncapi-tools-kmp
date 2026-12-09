@@ -102,3 +102,10 @@ Running notes for the final report to the owner (unattended mode since 2026-12-0
 - G.005 helpers (~45; Java/Spring ones dropped), G.007 fromTemplate/new template (OQ27(8) git rule, OQ28 proxy/auth per redirect hop; Q350–Q352), G.009 openapi-sampler 1.3.1 (99 tests, 504-sample oracle, Q370–Q372, oracle/sampler patch Q371), G.008 TS SDK example set (7 expected trees, tsc --strict clean via README script).
 - OQ27 new: (10) byMessage ignores role/filters. Template-author gaps: `{{#imports}}` eats trailing newline; no string-literal escape helper.
 - Running: G.010 markdown (opus), G.011 html (sonnet).
+
+## Block 6 + stop point (G.010, G.011, review 3), 2026-12-09
+- G.010 markdown (33 byte-exact goldens, Q373–Q376 + oracle/markdown patches, `file` option type → OQ27(11)); G.011 html (react-component 3.0.3 vendored).
+- Review 3 blockers fixed: target paths into `.git/`, ADS, device names; git resolved from PATH only with fsmonitor/hooks off (OutputSafety + loader clone, follow-up 0e3f2d1: `--`, validated git specs). html moved to module `asyncapi-generator-html` (generator jar 971→295 KB pre-markdown; JS 9.6→0.4 MB). Exit codes aligned; reserved option names; case-insensitive collisions.
+- Full `./gradlew build` green at a2eb589 (+ generator/cli after 0e3f2d1).
+- Remaining tasks all blocked on published `io.zenwave360.js:js-interpreter-kmp` (G.012, J.R → D.001..D.005).
+- Deferred: shared utilities across modules (IdentitySet x5, YAML emitter x3, JsonText x2) need a sharing design (opt-in internal API in parser vs common module).
