@@ -31,10 +31,6 @@ fetch generator             https://github.com/asyncapi/generator.git           
 # @asyncapi/specs 6.11.1 = cli 6.3.1 lockfile (also parser-js 3.6.x). bundler 1.1.1, optimizer 2.0.1, diff 0.6.1
 # live in the cli monorepo (cli/packages/*, same sources as their npm gitHead 4348318): no separate fetch.
 fetch spec-json-schemas     https://github.com/asyncapi/spec-json-schemas.git     v6.11.1
-# js-interpreter-kmp (D38, J.001): karate-v2 = karatelabs/karate v2.x (karate-js, karate-js-test262);
-# v2.1.4 = d90cc1b; test262 SHA = karate-js-test262/etc/fetch-test262.sh at that tag.
-fetch karate                https://github.com/karatelabs/karate.git              v2.1.4
-fetch_sparse test262        https://github.com/tc39/test262.git                   d5e73fc8d2c663554fb72e2380a8c2bc1a318a33 harness test/language test/built-ins
 # handlebars-kmp (D37, H.001): handlebars.js latest 4.x (spec/*.js mocha tests) + mustache spec (specs/*.json|yml).
 fetch handlebars            https://github.com/handlebars-lang/handlebars.js.git  v4.7.10
 fetch mustache-spec         https://github.com/mustache/spec.git                  v1.4.3

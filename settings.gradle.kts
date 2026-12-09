@@ -19,7 +19,6 @@ include(
     ":asyncapi-parser",
     ":asyncapi-modelina",
     ":asyncapi-cli",
-    ":js-interpreter-kmp",
     ":handlebars-kmp",
     ":asyncapi-tools",
     ":asyncapi-generator",
