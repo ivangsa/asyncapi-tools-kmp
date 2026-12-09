@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+{{#if baseHref}}
+    <base href="{{baseHref}}">
+{{/if}}
+    <title>{{asyncapi.info.title}} {{documentVersion asyncapi version=version}} documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="{{#if favicon}}{{favicon}}{{else}}data:image/x-icon;base64,{{{includeFile "assets/asyncapi-favicon.ico.base64"}}}{{/if}}" />
+{{#if singleFile}}
+    <style type="text/css">
+{{{includeFile "vendor/global.min.css"}}}
+{{{inlineStyle "vendor/asyncapi.min.css"}}}
+    </style>
+{{else}}
+    <link href="css/global.min.css" rel="stylesheet">
+    <link href="css/asyncapi.min.css" rel="stylesheet">
+{{/if}}
+  </head>
+  <body>
+    <div id="root"></div>
+    <script id="asyncapi-document" type="application/json">{{{documentJson asyncapi version=version}}}</script>
+    <script id="asyncapi-config" type="application/json">{{{reactConfig config=config sidebarOrganization=sidebarOrganization}}}</script>
+{{#if singleFile}}
+    <script type="text/javascript">
+{{{inlineScript "vendor/asyncapi-ui.min.js"}}}
+    </script>
+    <script type="text/javascript">
+{{{inlineScript "assets/app.js"}}}
+    </script>
+{{else}}
+    <script src="js/asyncapi-ui.min.js" type="application/javascript"></script>
+    <script src="js/app.js" type="application/javascript"></script>
+{{/if}}
+  </body>
+</html>

@@ -130,6 +130,7 @@ public class TemplateGenerator @JvmOverloads constructor(
             )
             handlebars.registerPartials(set.partials)
             AsyncApiHelpers(manifest.models).register(handlebars, semantics)
+            EmbedHelpers(set).register(handlebars)
             for (library in helperLibraries) library.register(handlebars, semantics)
 
             renderModels()

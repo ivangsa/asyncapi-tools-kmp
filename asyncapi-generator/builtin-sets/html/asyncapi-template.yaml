@@ -1,0 +1,19 @@
+name: html
+description: >-
+  HTML documentation (D39): index.html with the embedded AsyncAPI document and a vendored standalone bundle of
+  @asyncapi/react-component, rendered client-side. Params follow html-template 3.5.6 (no pdf, no server-side rendering).
+asyncapi: ">=3.0.0 <4.0.0"
+options:
+  baseHref: {type: string, description: "Base URL for links and forms (<base href>)."}
+  singleFile: {type: boolean, default: false, description: "Inline scripts, styles and favicon into the HTML file."}
+  outFilename: {type: string, default: index.html, description: "Name of the output HTML file."}
+  favicon: {type: string, default: "", description: "URL/path of the favicon, used as href (not fetched). Default: the AsyncAPI icon, inlined."}
+  config: {type: string, default: "", description: "Stringified JSON object merged (JSON Merge Patch) into the react-component config. File paths are not read."}
+  version: {type: string, description: "Overrides info.version of the document."}
+  sidebarOrganization: {type: enum, values: [byTags, byTagsNoRoot], description: "byTags: operations by root tags; byTagsNoRoot: by operation tags."}
+templates:
+  - {slot: common, template: templates/index.html.hbs, target: "{{outFilename}}"}
+  - {slot: common, template: assets/app.js, target: "js/app.js", when: "{{#unless singleFile}}true{{/unless}}"}
+  - {slot: common, template: vendor/asyncapi-ui.min.js, target: "js/asyncapi-ui.min.js", when: "{{#unless singleFile}}true{{/unless}}"}
+  - {slot: common, template: vendor/asyncapi.min.css, target: "css/asyncapi.min.css", when: "{{#unless singleFile}}true{{/unless}}"}
+  - {slot: common, template: vendor/global.min.css, target: "css/global.min.css", when: "{{#unless singleFile}}true{{/unless}}"}
