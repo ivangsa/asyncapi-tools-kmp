@@ -148,23 +148,15 @@ class CliTest {
     // --- stubs and out-of-scope commands ---
 
     @Test
-    fun `not yet implemented commands fail with their task`() = runTest {
-        val stubs = mapOf(
-            "autocomplete" to "OQ30",
-        )
-        for ((path, task) in stubs) {
-            val r = cli(*path.split(' ').toTypedArray(), "doc.yml", "-o", "out", "--unknown-flag")
-            assertEquals(1, r.exitCode, path)
-            assertEquals("ApplicationError: `asyncapi $path` is not implemented yet ($task).\n", r.stderr, path)
-        }
-    }
-
-    @Test
-    fun `not yet implemented command --json envelope`() = runTest {
-        val r = cli("autocomplete", "--json")
-        assertEquals(1, r.exitCode)
-        assertEquals("INTERNAL_ERROR", r.json.errorCode())
-        assertEquals(JsonPrimitive("OQ30"), r.json.getValue("data").jsonObject["task"])
+    fun `autocomplete prints the completion script of the shell`() = runTest {
+        val bash = cli("autocomplete", "-r")
+        assertEquals(0, bash.exitCode, bash.stderr)
+        assertTrue("asyncapi" in bash.stdout && "complete" in bash.stdout, bash.stdout)
+        assertTrue("generate" in bash.stdout, bash.stdout)
+        val fish = cli("autocomplete", "fish", "--json")
+        assertEquals(0, fish.exitCode)
+        assertEquals(JsonPrimitive("fish"), fish.json.getValue("data").jsonObject["shell"])
+        assertEquals(51, cli("autocomplete", "powershell").exitCode)
     }
 
     @Test

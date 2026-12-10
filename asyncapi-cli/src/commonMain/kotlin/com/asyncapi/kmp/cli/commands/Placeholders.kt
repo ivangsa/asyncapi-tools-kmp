@@ -9,7 +9,7 @@ import com.github.ajalt.clikt.parameters.arguments.multiple
 
 /**
  * A command that accepts any arguments/flags and always fails: registered so the upstream command tree
- * is complete (help, suggestions) before each command is implemented.
+ * is complete (help, suggestions).
  */
 internal abstract class Placeholder(name: String, description: String, io: CliIo) :
     AsyncApiCommand(name, description, io) {
@@ -21,20 +21,6 @@ internal abstract class Placeholder(name: String, description: String, io: CliIo
     abstract fun failure(): ApplicationError
 
     final override suspend fun execute(): StructuredOutput = throw failure()
-}
-
-/** Upstream command not ported yet: exit 1, "not implemented yet (<task>)". */
-internal class NotImplemented(
-    private val path: String,
-    description: String,
-    private val task: String,
-    io: CliIo,
-) : Placeholder(path.substringAfterLast(' '), description, io) {
-    override fun failure() = ApplicationError(
-        CliErrorCode.INTERNAL_ERROR,
-        "`asyncapi $path` is not implemented yet ($task).",
-        details = linkedMapOf("command" to path, "task" to task),
-    )
 }
 
 /** Upstream command permanently out of scope (D25, D40): exit 127 with the alternative. */

@@ -42,8 +42,8 @@ private const val STUDIO_ALTERNATIVE =
     "Use AsyncAPI Studio online (https://studio.asyncapi.com) or the upstream CLI (`npx @asyncapi/cli`)."
 
 /**
- * The upstream command tree (v6.3.1, `src/apps/cli/commands/`). Commands not ported yet are
- * [NotImplemented] stubs naming their task; permanently excluded ones are [OutOfScope] (D25, D40).
+ * The upstream command tree (v6.3.1, `src/apps/cli/commands/`). Permanently excluded commands are
+ * [OutOfScope] (D25, D40).
  */
 internal fun commandTree(io: CliIo, services: CliServices): AsyncApi = AsyncApi(io).subcommands(
     Bundle(io, services),
@@ -95,7 +95,7 @@ internal fun commandTree(io: CliIo, services: CliServices): AsyncApi = AsyncApi(
     ),
     Validate(io, services),
     // @oclif/plugin-autocomplete
-    NotImplemented("autocomplete", "Display autocomplete installation instructions.", "OQ30", io),
+    Autocomplete(io),
 )
 
 /** Space-separated ids of every command below [command] (e.g. `config context add`), for suggestions. */
