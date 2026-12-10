@@ -11,6 +11,7 @@ import com.asyncapi.kmp.parser.AsyncApiParser
 import com.asyncapi.kmp.parser.AsyncApiParserOptions
 import io.zenwave360.jsonrefparser.RefParser
 import io.zenwave360.jsonrefparser.io.DocumentLoader
+import io.zenwave360.jsonrefparser.io.HttpStatusException
 import io.zenwave360.jsonrefparser.io.InMemoryLoader
 import kotlin.coroutines.cancellation.CancellationException
 
@@ -137,6 +138,13 @@ internal class InputService(private val services: CliServices) {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Throwable) {
+            e.httpStatusCause()?.let { status ->
+                throw ApplicationError(
+                    CliErrorCode.HTTP_RESPONSE_ERROR, "Failed to download $url.",
+                    details = linkedMapOf("url" to url, "status" to status.status, "statusText" to status.statusText),
+                    displayName = URL_ERROR, cause = e,
+                )
+            }
             throw e.applicationErrorCause() ?: ApplicationError(
                 classifyFetchError(e), "Failed to download $url.",
                 details = linkedMapOf("url" to url), displayName = URL_ERROR, cause = e,
@@ -144,6 +152,10 @@ internal class InputService(private val services: CliServices) {
         }
         return Specification(text, SpecSource.Url(url), url)
     }
+
+    /** JSRP [HttpStatusException] in the cause chain: upstream `HTTP_RESPONSE_ERROR` (43, OQ22). */
+    private fun Throwable.httpStatusCause(): HttpStatusException? =
+        generateSequence(this) { it.cause.takeIf { c -> c !== it } }.take(16).filterIsInstance<HttpStatusException>().firstOrNull()
 
     private fun fileNotFound(path: String, cause: Throwable? = null) =
         ApplicationError(CliErrorCode.SPEC_FILE_NOT_FOUND, "$path file does not exist.", displayName = FILE_ERROR, cause = cause)

@@ -46,7 +46,7 @@ internal class FakeHttp(val responses: MutableMap<String, String> = mutableMapOf
         override suspend fun load(uri: String): String {
             val headers = auth.filter { it.type == AuthenticationType.HEADER && it.matches(uri) }.associate { it.key to it.value }
             requests += FakeRequest(uri, headers, proxy)
-            return responses[uri] ?: throw RuntimeException("HTTP 404 loading: $uri")
+            return responses[uri] ?: throw io.zenwave360.jsonrefparser.io.HttpStatusException(404, "Not Found", uri)
         }
     }
 }

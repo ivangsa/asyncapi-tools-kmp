@@ -105,14 +105,14 @@ class InputServiceTest {
     }
 
     @Test
-    fun `failed download exits 40`() = runTest {
+    fun `http error status exits 43`() = runTest {
         withWorld {
             write("asyncapi.yaml", doc)
-            val e = loadFails("https://example.com/missing.yml", CliErrorCode.URL_FETCH_FAILED)
-            assertEquals(40, e.exitCode)
+            val e = loadFails("https://example.com/missing.yml", CliErrorCode.HTTP_RESPONSE_ERROR)
+            assertEquals(43, e.exitCode)
             assertEquals("error loading AsyncAPI document from url", e.displayName)
             assertEquals("Failed to download https://example.com/missing.yml.", e.message)
-            assertEquals(mapOf<String, Any?>("url" to "https://example.com/missing.yml"), e.details)
+            assertEquals(mapOf<String, Any?>("url" to "https://example.com/missing.yml", "status" to 404, "statusText" to "Not Found"), e.details)
         }
     }
 
