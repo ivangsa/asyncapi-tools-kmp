@@ -34,7 +34,7 @@ class JavaApiTest {
             val result = loader.load("https://example.com/set.zip", options)
             assertTrue(result.isValid, result.diagnostics.toString())
             assertEquals(listOf(mapOf("Authorization" to "Bearer t")), seen)
-            assertFalse(File(dir, "cache").exists(), "noCache must not write")
+            assertTrue(File(dir, "cache").exists(), "noCache refreshes the cache entry (OQ28)")
             val missing = loader.load("https://example.com/other.zip")
             assertEquals(listOf(TemplateSetLoader.HTTP_STATUS), missing.diagnostics.map { it.code })
         } finally {

@@ -137,14 +137,14 @@ class TemplateSetLoaderTest {
     }
 
     @Test
-    fun `no-cache bypasses and does not write the cache`() = runTest {
+    fun `no-cache downloads again and refreshes the cache entry`() = runTest { // OQ28
         http.responses[url] = remoteZip
         val l = loader()
-        assertNotNull(l.load(url, LoadOptions(noCache = true)).set)
-        assertFalse(fs.exists(l.cacheDirectory(url)))
-        l.load(url)
-        l.load(url, LoadOptions(noCache = true))
-        assertEquals(3, http.calls.size)
+        assertFalse(assertNotNull(l.load(url, LoadOptions(noCache = true)).set).fromCache)
+        assertTrue(fs.exists("${l.cacheDirectory(url)}/.complete"))
+        assertTrue(assertNotNull(l.load(url).set).fromCache)
+        assertFalse(assertNotNull(l.load(url, LoadOptions(noCache = true)).set).fromCache)
+        assertEquals(2, http.calls.size)
     }
 
     @Test

@@ -178,6 +178,22 @@ class TemplateGeneratorTest {
     }
 
     @Test
+    fun `byMessage keeps only messages of the selected operations when filtered`() = runTest { // OQ27 (10)
+        val set = memorySet(
+            "name: msgs\ntemplates:\n  - {slot: byMessage, template: m.hbs, target: \"{{messageName}}.txt\"}\n",
+            mapOf("m.hbs" to "x"),
+        )
+        suspend fun names(vararg parameters: String): Set<String> {
+            val output = MemoryOutput()
+            val result = TemplateGenerator().generate(streetlights(), set, options(set, *parameters), output)
+            assertEquals(emptyList(), result.diagnostics)
+            return output.files.keys
+        }
+        assertEquals(setOf("lightMeasured.txt", "turnOnOff.txt", "dimLight.txt"), names())
+        assertEquals(setOf("dimLight.txt"), names("operationIds=dimLight"))
+    }
+
+    @Test
     fun `slot keys do not shadow the operationIds option`() = runTest {
         val set = memorySet(
             """

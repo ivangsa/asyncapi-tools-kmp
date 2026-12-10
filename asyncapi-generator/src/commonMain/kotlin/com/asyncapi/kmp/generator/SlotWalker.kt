@@ -13,7 +13,7 @@ internal class SlotItem(val label: String, val values: Map<String, Any?>)
  * | `*ByService` | **Service** | service context: `serviceName`, `operationRoleType`, `serviceSuffix`, `isProducer`, `operations`, `serviceOperationIds`, `messages` |
  * | `*ByOperation` | operation of a **Service** | service keys but `operations`/`serviceOperationIds`; `operation`, `operationId`, `channel`, `channelName`, `messages` (operation's) |
  * | `*ByChannel` | channel × **Service** (first-use order) | service keys; `channel`, `channelName`, `operations`, `channelOperationIds`, `messages` (of those operations) |
- * | `byMessage` | message (channel messages in document order, then unused `components.messages`; no filters) | `message`, `messageName` (`components.messages` key, else channel key) |
+ * | `byMessage` | message (channel messages in document order, then unused `components.messages`; with operation filters only messages (incl. reply messages) of the selected operations, OQ27) | `message`, `messageName` (`components.messages` key, else channel key) |
  * | `bySchema` | `components.schemas` entry | `schema`, `schemaName` |
  * | `byServer` | `servers` entry | `server`, `serverName` |
  *
@@ -31,7 +31,7 @@ internal class SlotItem(val label: String, val values: Map<String, Any?>)
 internal class SlotWalker(
     private val semantics: AsyncApiSemantics,
     role: AsyncApiRole,
-    filters: OperationFilters,
+    private val filters: OperationFilters,
 ) {
     private val services = semantics.services(role, filters)
     private val cache = LinkedHashMap<TemplateSlot, List<SlotItem>>()
@@ -107,6 +107,11 @@ internal class SlotWalker(
             for ((key, message) in asMap(asMap(channel)?.get("messages")).orEmpty()) asMap(message)?.let { add(key, it) }
         }
         for ((key, message) in components) asMap(message)?.let { add(key, it) }
+        if (filters != OperationFilters()) {
+            val operations = services.flatMap { it.operations }
+            val used = semantics.operationMessages(operations) + operations.flatMap { semantics.replyMessages(it) }
+            found.retainAll { (_, message) -> used.any { it === message } }
+        }
         return found.map { (name, message) -> SlotItem("message '$name'", mapOf("message" to message, "messageName" to name)) }
     }
 

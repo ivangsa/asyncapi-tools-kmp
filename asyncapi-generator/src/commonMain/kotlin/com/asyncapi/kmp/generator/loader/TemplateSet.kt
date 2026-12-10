@@ -52,7 +52,7 @@ public class TemplateSet internal constructor(
 
 /** Options of a load. */
 public class LoadOptions @kotlin.jvm.JvmOverloads constructor(
-    /** `--no-cache`: ignore and refresh the cache entry of remote sets. */
+    /** `--no-cache`: skip the cache entry of remote sets, download again and replace it (OQ28). */
     public val noCache: Boolean = false,
     /** `--trust-template-scripts` (D38): trust helper scripts of remote sets. */
     public val trustTemplateScripts: Boolean = false,

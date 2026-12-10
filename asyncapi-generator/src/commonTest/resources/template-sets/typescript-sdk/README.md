@@ -85,7 +85,7 @@ types (payloads and headers).
 | `consumerByService` | `ConsumerAdapter.ts.hbs` | `api/{{serviceName}}{{serviceSuffix}}Adapter.ts` | |
 | `consumerByService` | `ConsumerImpl.ts.hbs` | `src/{{serviceName}}{{serviceSuffix}}Impl.ts` | `overwrite: false` |
 | `consumerByOperation` | `Operation.ts.hbs` | `api/operations/{{operationId}}.ts` | |
-| `byMessage` | `Headers.ts.hbs` | `api/headers/{{pascalCase (messageNameOf message)}}Headers.ts` | `when: "{{#if message.headers.properties}}true{{/if}}"`; all messages, not filtered |
+| `byMessage` | `Headers.ts.hbs` | `api/headers/{{pascalCase (messageNameOf message)}}Headers.ts` | `when: "{{#if message.headers.properties}}true{{/if}}"`; all messages, or only the selected operations' ones with operation filters |
 
 Slot context keys: `docs/template-helpers.md` and `SlotWalker`. Every template also sees the options, `options`,
 `asyncapi` and `role` at the root (`@root.x` inside `#each`).
@@ -111,16 +111,15 @@ always match a generated file (the tests check every relative import).
 
 ## Notes for template authors
 
-- **Escaping (OQ27(9))**: `{{ }}` HTML-escapes (`'` → `&#x27;`, `&`, `<`, `>`, `"`, `` ` ``, `=`). In code use triple-stash
-  `{{{ }}}` for any document text: summaries, descriptions, addresses, ids, names. `target` and `when` are never
-  escaped. Text is inserted raw: a `'` in an address or `*/` in a summary would break the generated code (no
+- **Escaping (OQ27(9))**: `{{ }}` HTML-escapes only in HTML targets (`.html`, `.htm`, `.xhtml`); `.ts` targets are
+  unescaped, so `{{ }}` and `{{{ }}}` are the same here (this set keeps triple-stash). Text is inserted raw: a `'` in an address or `*/` in a summary would break the generated code (no
   string-escaping helper yet).
 - **Imports**: `{{#imports}}...{{/imports}}` keeps unique non-empty lines and drops the trailing newline: leave two
   line breaks after `{{/imports}}` for one blank line.
 - **Partials**: hash arguments extend the current context (`{{> payload-type messages=(operationMessages this)}}`);
   inside `#each` of the partial `../x` reaches them. Inline partials must not end with a newline.
 - **Header types** are type aliases, not interfaces, so they are assignable to `Record<string, unknown>`.
-- `byMessage` covers every message of the document, whatever the role and filters.
+- `byMessage` covers every message of the document; with `operationIds`/`excludeOperationIds`/`bindingTypes` only the messages (and reply messages) of the selected operations.
 
 ## Type-checking a generated tree
 

@@ -5,6 +5,7 @@ import com.asyncapi.kmp.modelina.util.ModelLogger
 import io.zenwave360.jsonrefparser.RefParser
 import io.zenwave360.jsonrefparser.model.OnCircular
 import io.zenwave360.jsonrefparser.model.RefParserOptions
+import io.zenwave360.jsonrefparser.model.RefSiblingPrecedence
 import kotlin.coroutines.cancellation.CancellationException
 
 // Upstream: src/processors/JsonSchemaInputProcessor.ts `dereferenceInputs` (@apidevtools/json-schema-ref-parser,
@@ -70,13 +71,14 @@ internal suspend fun dereferenceInputs(input: Any?, logger: ModelLogger, baseUri
 
 /**
  * Dereference all `$ref` instances of [input]; circular references become cyclic references (same instance).
+ * `$ref` siblings win over target keys, as @apidevtools/json-schema-ref-parser (OQ2).
  * With [excludeExamples], values at excluded paths (examples) are kept as they are.
  * Throws [IllegalArgumentException] if a reference cannot be resolved.
  */
 internal suspend fun dereferenceDocument(input: Any?, baseUri: String, excludeExamples: Boolean = false): Any? {
     val excluded = ExcludedValues(excludeExamples)
     val resolved = try {
-        val parser = RefParser.fromValue(excluded.mask(input, "#"), baseUri, RefParserOptions(onCircular = OnCircular.RESOLVE))
+        val parser = RefParser.fromValue(excluded.mask(input, "#"), baseUri, RefParserOptions(onCircular = OnCircular.RESOLVE, refSiblingPrecedence = RefSiblingPrecedence.SIBLINGS_WIN))
         parser.parse()
         parser.dereference()
         parser.getParsedDocument().root

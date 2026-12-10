@@ -14,7 +14,7 @@ import kotlin.test.assertTrue
 
 /** G.012 script helpers (`.js` files in `helpers/`, D38): contract in `porting/rules/generator.md`. */
 class ScriptHelpersTest {
-    private val manifest = "name: s\ntemplates:\n  - {slot: common, template: t.hbs, target: t.txt}\n"
+    private val manifest = "name: s\ntemplates:\n  - {slot: common, template: t.hbs, target: '{{#if html}}t.html{{else}}t.txt{{/if}}'}\n"
     private val document: Map<String, Any?> = linkedMapOf("asyncapi" to "3.0.0", "info" to linkedMapOf("title" to "Lights", "version" to "1"))
 
     private suspend fun set(template: String, scripts: Map<String, String>): TemplateSet {
@@ -28,6 +28,7 @@ class ScriptHelpersTest {
 
     private class Run(val result: GenerationResult, val output: MemoryOutput) {
         val text: String get() = output.readText("t.txt") ?: error("no output: ${result.diagnostics}")
+        val html: String get() = output.readText("t.html") ?: error("no output: ${result.diagnostics}")
         val error get() = result.diagnostics.single()
     }
 
@@ -108,9 +109,11 @@ class ScriptHelpersTest {
     }
 
     @Test
-    fun `strings are escaped in double and raw in triple mustaches`() = runTest {
+    fun `strings are escaped in double and raw in triple mustaches of HTML targets only`() = runTest { // OQ27
         val r = run("{{tag}} {{{tag}}} {{echo safe}}", "function tag() { return '<b>&</b>'; }\nfunction echo(s) { return s; }", mapOf("safe" to "a<b"))
-        assertEquals("&lt;b&gt;&amp;&lt;/b&gt; <b>&</b> a&lt;b", r.text)
+        assertEquals("<b>&</b> <b>&</b> a<b", r.text)
+        val h = run("{{tag}} {{{tag}}} {{echo safe}}", "function tag() { return '<b>&</b>'; }\nfunction echo(s) { return s; }", mapOf("safe" to "a<b", "html" to true))
+        assertEquals("&lt;b&gt;&amp;&lt;/b&gt; <b>&</b> a&lt;b", h.html)
     }
 
     @Test

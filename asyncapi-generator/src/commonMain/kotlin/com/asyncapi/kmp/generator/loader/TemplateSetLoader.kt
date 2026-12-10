@@ -18,7 +18,8 @@ import kotlin.jvm.JvmOverloads
  * | `git+https://host/org/repo.git#ref[:subdir]` | [TemplateSetOrigin.GIT]: archive download for github.com, gitlab.com, bitbucket.org; other hosts or a failed download: `git clone --depth 1` through [GitClient] |
  *
  * Remote sets (https, git) are cached in `<home>/.asyncapi/templates/<sha256 of spec>` (extracted files + `.complete`
- * marker, written only after a valid load); [LoadOptions.noCache] neither reads nor writes the cache. Helper scripts of
+ * marker, written only after a valid load). Entries never expire: [LoadOptions.noCache] skips the cached entry, downloads
+ * again and replaces it (explicit refresh of floating refs such as `HEAD` or a branch, OQ28). Helper scripts of
  * remote sets are untrusted unless [LoadOptions.trustTemplateScripts] (D38); local and built-in ones are trusted.
  * Files, partials, helpers and diagnostics are in deterministic (sorted) order. Problems are diagnostics, never exceptions.
  *
@@ -118,7 +119,7 @@ public class TemplateSetLoader @JvmOverloads constructor(
         val files = (if (origin == TemplateSetOrigin.GIT) fetchGit(spec, options, cacheDir, diagnostics) else fetchZip(spec, spec, options, diagnostics))
             ?: return null
         val set = build(spec, origin, files, trusted, false, diagnostics) ?: return null
-        if (!options.noCache && diagnostics.none { it.severity == AsyncApiDiagnosticSeverity.ERROR }) {
+        if (diagnostics.none { it.severity == AsyncApiDiagnosticSeverity.ERROR }) {
             try {
                 fs.deleteRecursively(cacheDir)
                 for ((path, bytes) in files) fs.writeBytes("$cacheDir/$path", bytes)
@@ -178,8 +179,7 @@ public class TemplateSetLoader @JvmOverloads constructor(
             diagnostics += loadError(GIT_UNAVAILABLE, "cannot load '$spec': ${if (archive == null) "host '${ref.host}' has no archive download and" else "archive download failed and"} no git client is available")
             return null
         }
-        // noCache must not touch the cache root: clone next to it instead.
-        val tmp = if (options.noCache) "${cacheRoot.trimEnd('/', '\\')}-tmp/${Sha256.hex(spec)}.clone" else "$cacheDir.clone"
+        val tmp = "$cacheDir.clone"
         try {
             fs.deleteRecursively(tmp)
             val error = client.clone(ref.httpsUrl, ref.ref, tmp)

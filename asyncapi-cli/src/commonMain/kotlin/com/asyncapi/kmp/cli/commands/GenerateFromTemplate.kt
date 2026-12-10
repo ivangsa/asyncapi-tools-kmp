@@ -72,7 +72,7 @@ internal class GenerateFromTemplate(io: CliIo, private val services: CliServices
         "--trust-template-scripts",
         help = "Run helper scripts (helpers/*.js) shipped by a remote (https, git) template set (D38).",
     ).flag()
-    private val noCache by option("--no-cache", help = "Do not read or write the template cache (D36).").flag()
+    private val noCache by option("--no-cache", help = "Download remote template sets again and refresh the template cache (D36).").flag()
     private val noInteractive by option("--no-interactive", help = "Disable interactive mode (no-op: this CLI never prompts).").flag()
 
     private val install by option("-i", "--install", help = "Not supported (no npm install, D40).").flag()

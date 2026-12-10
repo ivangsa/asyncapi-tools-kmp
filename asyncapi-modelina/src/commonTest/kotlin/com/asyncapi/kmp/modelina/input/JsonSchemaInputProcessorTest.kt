@@ -116,6 +116,19 @@ class JsonSchemaInputProcessorTest {
     }
 
     @Test
+    fun `$ref siblings win over target keys`() = runTest { // OQ2: @apidevtools precedence
+        val inputSchema = obj(
+            "\$id" to "Root",
+            "type" to "object",
+            "properties" to obj("a" to obj("\$ref" to "#/definitions/A", "description" to "local")),
+            "definitions" to obj("A" to obj("type" to "string", "description" to "target")),
+        )
+        val model = assertIs<ObjectModel>(JsonSchemaInputProcessor().processResolvingRefs(inputSchema).models["Root"])
+        val a = model.properties["a"]!!.property.originalInput as Map<*, *>
+        assertEquals("local", a["description"])
+    }
+
+    @Test
     fun `dereferencing keeps null values in examples`() = runTest {
         val inputSchema = obj(
             "\$id" to "Root",

@@ -97,7 +97,8 @@ public class GenerationResult internal constructor(
  * `bindingTypes` (comma-separated) select the **Services**. `when` and `target` are rendered without HTML escaping;
  * `when` is true unless its trimmed output is empty or `false` (ZenWave `WhenSkip`). Targets must be relative paths
  * without `..`, `.git`/`git~1`, `:`, trailing `.`/space or Windows device names (`\` taken as `/`, `.` and empty
- * segments dropped). Templates use Handlebars escaping (`{{{ }}}` raw).
+ * segments dropped). Templates are HTML-escaped (`{{{ }}}` raw) only when the target is HTML (`.html`, `.htm`, `.xhtml`);
+ * other targets render `{{ }}` unescaped (OQ27).
  *
  * All output is rendered before anything is written: any error (render failure, bad target, two items with one
  * target, models failure) → diagnostics and no writes. Then, unless [GeneratorSettings.forceWrite], a non-empty
@@ -232,7 +233,7 @@ public class TemplateGenerator @JvmOverloads constructor(
                 return
             }
             val content: ByteArray = if (entry.template.endsWith(".hbs")) {
-                val template = template(entry.template, pointer) ?: return
+                val template = template(entry.template, pointer, escape = isHtmlTarget(target)) ?: return
                 val text = try {
                     template.apply(context)
                 } catch (e: Exception) {
@@ -249,22 +250,23 @@ public class TemplateGenerator @JvmOverloads constructor(
             pending += Pending(target, entry.template, content, entry.overwrite, label)
         }
 
-        /** Compiled template [path] (once per run), `null` (diagnostic added once) when missing or not parseable. */
-        fun template(path: String, pointer: String): Template? {
-            if (path in compiled) return compiled[path]
+        /** Compiled template [path] (once per run and [escape] mode), `null` (diagnostic added once) when missing or not parseable. */
+        fun template(path: String, pointer: String, escape: Boolean): Template? {
+            val key = if (escape) "html:$path" else path
+            if (key in compiled) return compiled[key]
             val text = set.readText(path)
             val template = if (text == null) {
                 diagnostics += missing(path, pointer)
                 null
             } else {
                 try {
-                    handlebars.compile(text, CompileOptions(srcName = path))
+                    handlebars.compile(text, CompileOptions(srcName = path, noEscape = !escape))
                 } catch (e: Exception) {
                     diagnostics += renderError(e, path, null, pointer)
                     null
                 }
             }
-            compiled[path] = template
+            compiled[key] = template
             return template
         }
 
@@ -372,6 +374,12 @@ internal fun isUnsafeSegment(segment: String): Boolean {
 }
 
 private fun lf(text: String): String = text.replace("\r\n", "\n")
+
+/** HTML escaping applies to HTML targets only (OQ27). */
+internal fun isHtmlTarget(target: String): Boolean =
+    target.substringAfterLast('/').substringAfterLast('.', "").lowercase() in HTML_EXTENSIONS
+
+private val HTML_EXTENSIONS = setOf("html", "htm", "xhtml")
 
 private fun renderError(e: Exception, path: String, label: String?, pointer: String): AsyncApiDiagnostic {
     val line = (e as? HandlebarsException)?.lineNumber
