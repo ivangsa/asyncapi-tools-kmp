@@ -105,10 +105,7 @@ internal object ScriptHelpers {
         val args = arrayOfNulls<Any?>(options.params.size + 1)
         options.params.forEachIndexed { i, value -> args[i] = hostValue(value) }
         args[options.params.size] = jsOptions
-        val result = engine.callHelper(name, *args)
-        // Handlebars prints a Double with Kotlin toString: on the JVM `1.0E21` / `1.0E-4` instead of JS `1e+21` /
-        // `0.0001`. Only those (exponent form) become JS `String()`; other numbers stay numbers.
-        if (result is Double && 'E' in result.toString()) engine.call("String", result) else result
+        engine.callHelper(name, *args) // numbers print as JS `String(n)` (handlebars-kmp)
     }
 
     /** Handlebars' `undefined` → `null`; a [SafeString] → its text; anything else as is (maps/lists become views). */

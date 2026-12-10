@@ -214,20 +214,29 @@ internal fun simpleId(path: PathExpression): Boolean =
 internal fun isAsciiWord(c: Char): Boolean =
     c in 'A'..'Z' || c in 'a'..'z' || c in '0'..'9' || c == '_'
 
+/** JS `Number::toString` (`String(n)`): `1` not `1.0`, `1e+21`, `0.0001`, `1e-7`; same text on JVM and JS. */
+internal fun jsNumberToString(n: Double): String = jsDoubleToString(n)
+
+internal expect fun jsDoubleToString(value: Double): String
+
 /**
- * JS `Number` → string for the printer (`1` not `1.0`). Spec literals are small and simple;
- * integers in the safe range print without a fraction, everything else uses [Double.toString].
+ * ECMAScript Number::toString(x) layout, given the shortest round-trip decimal digits of |x| and exponent n such
+ * that |x| = 0.digits × 10^n.
  */
-internal fun jsNumberToString(n: Double): String {
-    if (n.isNaN()) return "NaN"
-    if (n == Double.POSITIVE_INFINITY) return "Infinity"
-    if (n == Double.NEGATIVE_INFINITY) return "-Infinity"
-    if (n == 0.0) return "0"
-    val asLong = n.toLong()
-    if (asLong.toDouble() == n && asLong in -9007199254740991L..9007199254740991L) {
-        return asLong.toString()
+internal fun formatJsNumber(negative: Boolean, digits: String, n: Int): String {
+    val k = digits.length
+    val body = when {
+        n in k..21 -> digits + "0".repeat(n - k)
+        n in 1..21 -> digits.substring(0, n) + "." + digits.substring(n)
+        n in -5..0 -> "0." + "0".repeat(-n) + digits
+        else -> {
+            val e = n - 1
+            val sign = if (e < 0) "-" else "+"
+            val mantissa = if (k == 1) digits else digits.substring(0, 1) + "." + digits.substring(1)
+            "${mantissa}e$sign${kotlin.math.abs(e)}"
+        }
     }
-    return n.toString()
+    return if (negative) "-$body" else body
 }
 
 /** Value used by the partial printer (`name.original`) and by mismatch messages. */
