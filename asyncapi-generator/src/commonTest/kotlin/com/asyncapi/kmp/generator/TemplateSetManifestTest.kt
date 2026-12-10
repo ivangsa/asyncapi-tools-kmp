@@ -201,6 +201,14 @@ class TemplateSetManifestTest {
     }
 
     @Test
+    fun `models target is not part of the Modelina config`() { // OQ27 (7)
+        val m = valid(minimal("models" to mapOf("target" to "src/{{dotPath pkg}}", "language" to "java")))
+        assertEquals("src/{{dotPath pkg}}", m.modelsTarget)
+        assertEquals(ModelinaLanguage.JAVA, m.models?.language)
+        assertEquals("/models/target", errors(minimal("models" to mapOf("target" to 1, "language" to "java"))).single().first)
+    }
+
+    @Test
     fun `unknown keys are warnings`() {
         val result = TemplateSetManifest.fromMap(
             minimal(

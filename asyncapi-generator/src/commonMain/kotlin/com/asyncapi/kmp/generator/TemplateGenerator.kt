@@ -5,6 +5,8 @@ import com.asyncapi.kmp.handlebars.CompileOptions
 import com.asyncapi.kmp.handlebars.Handlebars
 import com.asyncapi.kmp.handlebars.HandlebarsException
 import com.asyncapi.kmp.handlebars.Template
+import com.asyncapi.kmp.modelina.config.ModelinaConfig
+import com.asyncapi.kmp.modelina.config.ModelinaConfigException
 import com.asyncapi.kmp.modelina.config.ModelinaRunner
 import com.asyncapi.kmp.parser.AsyncApiDiagnostic
 import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
@@ -83,7 +85,8 @@ public class GenerationResult internal constructor(
  * Generation engine (D34–D36): renders a [TemplateSet] over a resolved AsyncAPI 3 document into a [GeneratorOutput].
  *
  * Flow (`porting/cli-port.md` generation flow): check the document against the manifest (3.x, `asyncapi` range);
- * manifest `models` → Modelina (D29, [ModelinaRunner.generateFileContents]) at the output root; then each
+ * manifest `models` → Modelina (D29, [ModelinaRunner.generateFileContents]) into `models.target` (default: output root; `models`
+ * string values and `target` are expressions rendered with the options, OQ27); then each
  * `templates[]` entry, in manifest order, once per item of its **Slot** ([SlotWalker] documents items and keys):
  * `when` → `target` → template (`.hbs` rendered with the set's partials; other files copied verbatim).
  *
@@ -153,19 +156,20 @@ public class TemplateGenerator @JvmOverloads constructor(
                 excludeOperationIds = listOption(TemplateSetManifest.OPTION_EXCLUDE_OPERATION_IDS),
                 bindingTypes = listOption(TemplateSetManifest.OPTION_BINDING_TYPES),
             )
-            handlebars.registerPartials(set.partials)
-            AsyncApiHelpers(manifest.models).register(handlebars, semantics)
-            for (library in helperLibraries) library.register(handlebars, semantics, set)
-            if (!ScriptHelpers.register(handlebars, set.helpers, builtInHelperNames + ScriptHelpers.HANDLEBARS_CORE, diagnostics)) {
-                return GenerationResult(emptyList(), diagnostics.toList())
-            }
-
-            renderModels()
             val base = LinkedHashMap<String, Any?>()
             base.putAll(options)
             base["options"] = options
             base["asyncapi"] = document
             base[TemplateSetManifest.OPTION_ROLE] = role.value
+            val models = resolveModels(semantics, base)
+            handlebars.registerPartials(set.partials)
+            AsyncApiHelpers(models?.config ?: manifest.models).register(handlebars, semantics)
+            for (library in helperLibraries) library.register(handlebars, semantics, set)
+            if (!ScriptHelpers.register(handlebars, set.helpers, builtInHelperNames + ScriptHelpers.HANDLEBARS_CORE, diagnostics)) {
+                return GenerationResult(emptyList(), diagnostics.toList())
+            }
+
+            models?.let { renderModels(it) }
             val walker = SlotWalker(semantics, role, filters)
             manifest.templates.forEachIndexed { index, entry ->
                 for (item in walker.items(entry.slot)) renderEntry(index, entry, item, base)
@@ -194,8 +198,50 @@ public class TemplateGenerator @JvmOverloads constructor(
             else -> value.toString().split(',').map { it.trim() }.filter { it.isNotEmpty() }
         }
 
-        fun renderModels() {
-            val config = manifest.models ?: return
+        /**
+         * The run's models: `models` string values and `target` rendered with [base] (no HTML escaping; AsyncAPI
+         * helpers, no script helpers), then decoded. `null` without `models` or on error (diagnostic added).
+         */
+        fun resolveModels(semantics: AsyncApiSemantics, base: Map<String, Any?>): ResolvedModels? {
+            val source = manifest.modelsSource ?: return null
+            val engine = Handlebars()
+            AsyncApiHelpers(manifest.models).register(engine, semantics)
+            fun render(value: Any?): Any? = when {
+                value is String && "{{" in value -> engine.compile(value, CompileOptions(noEscape = true)).apply(base)
+                value is Map<*, *> -> value.entries.associate { (k, v) -> k.toString() to render(v) }
+                value is List<*> -> value.map { render(it) }
+                else -> value
+            }
+            val modelsError = { message: String, pointer: String ->
+                diagnostics += error(MODELS_FAILED, message, pointer = pointer, source = TemplateSetManifest.FILE_NAME)
+                null
+            }
+            val rendered = try {
+                render(source)
+            } catch (e: Exception) {
+                return modelsError("models: ${e.message ?: e}", "/models")
+            }
+            val config = try {
+                ModelinaConfig.fromMap(rendered).also { it.validate() }
+            } catch (e: ModelinaConfigException) {
+                return modelsError("models: ${e.message ?: e}", "/models")
+            }
+            val target = manifest.modelsTarget?.let { expression ->
+                val text = try {
+                    engine.compile(expression, CompileOptions(noEscape = true)).apply(base).trim()
+                } catch (e: Exception) {
+                    return modelsError("models: target: ${e.message ?: e}", "/models/target")
+                }
+                if (text.isEmpty()) null else normalizeTarget(text) ?: return modelsError(
+                    "models: target '$text' (from '$expression') must be a relative path inside the output, without '..', '.git', ':' or reserved device names",
+                    "/models/target",
+                )
+            }
+            return ResolvedModels(config, target)
+        }
+
+        fun renderModels(models: ResolvedModels) {
+            val config = models.config
             val files = try {
                 ModelinaRunner.generateFileContents(config, document)
             } catch (e: Exception) {
@@ -203,7 +249,7 @@ public class TemplateGenerator @JvmOverloads constructor(
                 return
             }
             for (file in files) {
-                val path = normalizeTarget(file.path)
+                val path = normalizeTarget(models.target?.let { "$it/${file.path}" } ?: file.path)
                 if (path == null) {
                     diagnostics += error(TARGET_INVALID, "models: invalid file path '${file.path}'", pointer = "/models", source = TemplateSetManifest.FILE_NAME)
                     continue
@@ -314,6 +360,8 @@ public class TemplateGenerator @JvmOverloads constructor(
         fun missing(path: String, pointer: String) =
             error(TEMPLATE_MISSING, "template file '$path' not found in set '${manifest.name}'", pointer = "$pointer/template", source = TemplateSetManifest.FILE_NAME)
     }
+
+    private class ResolvedModels(val config: ModelinaConfig, val target: String?)
 
     private class Pending(val path: String, val source: String, val content: ByteArray, val overwrite: Boolean, val label: String)
 

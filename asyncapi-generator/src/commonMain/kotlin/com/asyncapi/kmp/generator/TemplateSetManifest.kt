@@ -17,7 +17,10 @@ import kotlin.jvm.JvmStatic
  * options:                           # documented, typed options (-p name=value, --config)
  *   packageName: {type: string, description: Java package, required: true}
  *   style: {type: enum, values: [imperative, reactive], default: imperative}
- * models: {language: java}           # optional Modelina config (D29)
+ * models:                           # optional Modelina config (D29)
+ *   target: "src/main/java/{{dotPath packageName}}/model"   # optional output directory (expression), default: output root
+ *   language: java
+ *   completeOptions: {packageName: "{{packageName}}.model"} # string values may use {{ }} expressions (OQ27)
  * templates:
  *   - {slot: producerByService, template: Producer.java.hbs, target: "{{serviceName}}.java", when: "...", overwrite: true}
  * ```
@@ -29,7 +32,9 @@ import kotlin.jvm.JvmStatic
  * @property asyncapi accepted `asyncapi` version range, `null` = any version the generator supports (3.x)
  * @property options declared options, in manifest order
  * @property templates `templates[]`, in manifest order
- * @property models Modelina config generated with the set, `null` = no models
+ * @property models Modelina config generated with the set (as written, expressions not rendered), `null` = no models
+ * @property modelsTarget `models.target`: output directory of the models (expression rendered with the options),
+ * `null` = output root
  *
  * Upstream: zenwave-sdk `templating.sets.TemplateSetManifest`, `TemplateSetManifestParser` (`zenwave-templates.yml`);
  * generator `lib/templates/config/validator.js` (required/unknown params)
@@ -41,6 +46,9 @@ public class TemplateSetManifest internal constructor(
     public val options: List<TemplateOption>,
     public val templates: List<TemplateEntry>,
     public val models: ModelinaConfig?,
+    public val modelsTarget: String? = null,
+    /** `models` map without `target`: rendered per run (string values may hold `{{ }}` expressions), then decoded. */
+    internal val modelsSource: Map<String, Any?>? = null,
 ) {
     private val range: VersionRange? = asyncapi?.let { VersionRange.parse(it) }
 

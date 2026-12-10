@@ -178,6 +178,33 @@ class TemplateGeneratorTest {
     }
 
     @Test
+    fun `models target and models values are rendered with the options`() = runTest { // OQ27 (7)
+        val set = memorySet(
+            """
+            name: java-models
+            options:
+              basePackage: {type: string, default: com.acme}
+            models:
+              target: "src/main/java/{{dotPath basePackage}}/model"
+              language: java
+              completeOptions: {packageName: "{{basePackage}}.model"}
+            """.trimIndent(),
+            emptyMap(),
+        )
+        val output = MemoryOutput()
+        val result = TemplateGenerator().generate(streetlights(), set, options(set, "basePackage=org.example"), output)
+        assertEquals(emptyList(), result.diagnostics)
+        assertTrue(output.files.isNotEmpty())
+        for (path in output.files.keys) {
+            assertTrue(path.startsWith("src/main/java/org/example/model/"), path)
+            assertTrue(output.readText(path)!!.startsWith("package org.example.model;"), path)
+        }
+        val escaping = memorySet("name: m\noptions:\n  dir: {type: string}\nmodels: {target: \"{{dir}}\", language: java}\n", emptyMap())
+        val bad = TemplateGenerator().generate(streetlights(), escaping, options(escaping, "dir=../out"), MemoryOutput())
+        assertEquals(listOf(TemplateGenerator.MODELS_FAILED to "/models/target"), bad.diagnostics.map { it.code to it.pointer })
+    }
+
+    @Test
     fun `byMessage keeps only messages of the selected operations when filtered`() = runTest { // OQ27 (10)
         val set = memorySet(
             "name: msgs\ntemplates:\n  - {slot: byMessage, template: m.hbs, target: \"{{messageName}}.txt\"}\n",

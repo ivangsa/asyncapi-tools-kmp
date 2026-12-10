@@ -31,12 +31,15 @@ internal class ManifestDecoder(private val source: String) {
         }
         val options = options(root["options"])
         val templates = templates(root["templates"])
-        val models = root["models"]?.let { models(it) }
+        val modelsMap = root["models"]?.let { obj(it, "/models") }
+        val modelsTarget = modelsMap?.let { string(it, MODELS_TARGET, "/models", required = false) }
+        val modelsSource = modelsMap?.filterKeys { it != MODELS_TARGET }
+        val models = modelsSource?.let { models(it) }
         if (templates.isEmpty() && root["models"] == null && diagnostics.none { it.pointer == "/templates" }) {
             error("", "template set declares no templates and no models")
         }
         val failed = diagnostics.any { it.severity == AsyncApiDiagnosticSeverity.ERROR }
-        return result(if (failed || name == null) null else TemplateSetManifest(name, description, asyncapi, options, templates, models))
+        return result(if (failed || name == null) null else TemplateSetManifest(name, description, asyncapi, options, templates, models, modelsTarget, modelsSource))
     }
 
     private fun result(manifest: TemplateSetManifest?) = ManifestResult(manifest, diagnostics.toList())
@@ -176,6 +179,9 @@ internal class ManifestDecoder(private val source: String) {
     }
 
     private companion object {
+        /** `models.target`: output directory of the models (expression); the other `models` keys are the Modelina config. */
+        const val MODELS_TARGET = "target"
+
         val ROOT_KEYS = linkedSetOf("name", "description", "asyncapi", "options", "models", "templates")
         val OPTION_KEYS = linkedSetOf("type", "description", "default", "required", "values")
         val TEMPLATE_KEYS = linkedSetOf("slot", "template", "target", "when", "overwrite")
