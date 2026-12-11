@@ -88,6 +88,10 @@ kotlin {
                 implementation(libs.kotlinx.serialization.json)
             }
         }
+        jvmMain.dependencies {
+            // blocking facade of the generation API (Maven plugin)
+            implementation(libs.kotlinx.coroutines.core)
+        }
         commonTest {
             kotlin.srcDir(generateTestPaths)
             dependencies {

@@ -4,6 +4,12 @@ import com.asyncapi.kmp.cli.CliServices
 import com.asyncapi.kmp.cli.errors.ApplicationError
 import com.asyncapi.kmp.cli.errors.CliErrorCode
 import com.asyncapi.kmp.cli.errors.CliSignal
+import com.asyncapi.kmp.cli.commands.absolute
+import com.asyncapi.kmp.cli.io.FileSystemException
+import com.asyncapi.kmp.cli.io.absoluteArchiveUri
+import com.asyncapi.kmp.cli.io.platformTemplateSetLocations
+import com.asyncapi.kmp.parser.isArchiveUri
+import com.asyncapi.kmp.generator.loader.LoadResult
 import com.asyncapi.kmp.cli.commands.redactUrl
 import com.asyncapi.kmp.cli.input.ProxySettings
 import com.asyncapi.kmp.generator.HelperLibrary
@@ -51,6 +57,7 @@ internal class TemplateRuntime(private val services: CliServices) {
             git = platformGitClient(),
             builtIns = BUILT_IN_SETS,
             cacheRoot = services.fs.resolve(services.env.home, ".asyncapi/templates"),
+            locations = platformTemplateSetLocations(),
         )
         return loader to options
     }
@@ -99,6 +106,33 @@ internal class TemplateRuntime(private val services: CliServices) {
 
     private fun httpFailure(code: CliErrorCode, message: String, url: String) =
         CliSignal(ApplicationError(code, message, linkedMapOf("url" to redactUrl(url))))
+
+    /**
+     * Loads [spec] (built-in name, directory, zip, https, git, `classpath:` / `jar:` on the JVM); a relative local path
+     * or `jar:file:` archive resolves against the run's cwd. Failure → [loadError]; the result has a set.
+     */
+    suspend fun load(spec: String, proxy: ProxySettings, noCache: Boolean, trustScripts: Boolean): LoadResult {
+        val (loader, options) = loader(proxy, noCache, trustScripts)
+        val loaded = try {
+            loader.load(localSpec(spec), options)
+        } catch (e: CliSignal) {
+            throw e.error
+        }
+        if (loaded.set == null) throw loadError(loaded.diagnostics)
+        return loaded
+    }
+
+    /** A local directory or zip is resolved against the run's cwd (the loader uses the process cwd). */
+    private fun localSpec(spec: String): String {
+        if (spec.startsWith("git+") || spec.startsWith("https://") || spec.startsWith("http://")) return spec
+        if (isArchiveUri(spec)) return absoluteArchiveUri(spec, services.env.cwd)
+        val absolute = try {
+            services.absolute(spec)
+        } catch (e: FileSystemException) {
+            return spec
+        }
+        return if (services.fs.isDirectory(absolute) || services.fs.isFile(absolute)) absolute else spec
+    }
 
     /** Load failure → CLI error. Callers unwrap [CliSignal] around [TemplateSetLoader.load]. */
     fun loadError(diagnostics: List<AsyncApiDiagnostic>): ApplicationError {

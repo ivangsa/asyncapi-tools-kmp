@@ -66,6 +66,7 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | root | `--version`, `--v` | prints `asyncapi-cli/<v>`, `asyncapi-parser/<v>`, `asyncapi-modelina/<v>` (D32) | same (output differs, D32) |
 | root | `@file` argv expansion | none (clikt `@argfile` disabled, like oclif) | same |
 | all with input | – | `-` = stdin (D30); relative `$ref`s resolve against cwd | added (C.003) |
+| all with input | – | JVM: `classpath:<path>` (context class loader) and `jar:file:<jar\|zip>!/<path>` (relative to cwd); relative `$ref`s resolve against the URI (parser `ArchiveDocumentLoader`); Node: exit 30 "supported on the JVM only" | added |
 | all with input | `--proxyHost`/`--proxyPort` (main doc only, `<input>+<proxy>` suffix, Q300) | same names, shared clikt group `ProxyOptions`; both or neither (else exit 42 `PROXY_CONFIGURATION_INVALID`, oclif `dependsOn` message); port must be 1–65535 (exit 42); flags win over env; + `HTTPS_PROXY`/`HTTP_PROXY`/`NO_PROXY` env (upper or lower case); every fetch incl. remote `$ref` (D30). JVM: JVM-wide `ProxySelector`, no proxy credentials; Node: only env proxies with `NODE_USE_ENV_PROXY=1`, else exit 42 (OQ22) | same (C.003) |
 | all with input | auth (`~/.asyncapi/config.json`, `https` `$ref`s of `validate` only) | first matching entry → `Authorization: <authType> <token>` + headers, on every http(s) fetch incl. main document (D30); `**` fixed (Q301); no "No valid auth array" warning | same (C.003) |
 | all with input | fallback to `asyncapi.{json,yml,yaml}` also when an explicit input fails | only without input (Q302) | same (C.003, fixed) |
@@ -107,6 +108,7 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | | `-o, --output` | same | same |
 | `generate client <language> [asyncapi]` | all `generate fromTemplate` flags | exit 127: use `generate fromTemplate <asyncapi> <set>` | out (D25, D40) |
 | `generate fromTemplate [asyncapi] [template]` (G.007) | `[asyncapi]`, `[template]` (template = set: built-in/dir/zip/https/git, D36) | same positions | same |
+| | – | JVM: set `classpath:<dir>` / `jar:file:<jar\|zip>!/<dir>`, read in place, trusted like local sets (`TemplateSetLocation` hook); Node: load error | added |
 | | `-o, --output` | same | same |
 | | `-p, --param` (multiple, `k=v`) | same | same |
 | | `--force-write` | same | same |
