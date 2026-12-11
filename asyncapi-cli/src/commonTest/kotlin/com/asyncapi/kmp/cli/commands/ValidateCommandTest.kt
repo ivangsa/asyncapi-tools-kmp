@@ -83,7 +83,7 @@ class ValidateCommandTest {
             val d = j.data()
             assertEquals(listOf("source", "valid", "score", "failSeverity", "diagnostics", "summary", "output", "warnings"), d.keys.toList())
             assertEquals(JsonPrimitive(true), d["valid"])
-            assertEquals(JsonNull, d["score"])
+            assertEquals(JsonPrimitive(0), d["score"])
             assertEquals("error", d.getValue("failSeverity").jsonPrimitive.content)
             assertEquals(JsonNull, d["output"])
             assertEquals(listOf("errors", "warnings", "info", "hints"), d.getValue("summary").jsonObject.keys.toList())
@@ -255,6 +255,35 @@ class ValidateCommandTest {
         }
     }
 
+    @Test
+    fun `score follows upstream weights and is null without a document`() = runTest {
+        withWorld {
+            write("full.yml", """
+                asyncapi: 3.0.0
+                info:
+                  title: T
+                  version: 1.0.0
+                  description: d
+                  license:
+                    name: MIT
+                servers:
+                  s:
+                    host: localhost
+                    protocol: kafka
+                channels:
+                  c:
+                    address: c
+            """.trimIndent() + "\n")
+            val r = run("validate", "full.yml", "--score")
+            assertEquals(0, r.exitCode, r.stderr)
+            assertTrue("The score of the asyncapi document is 100\n" in r.stdout, r.stdout)
+            assertEquals(JsonPrimitive(100), run("validate", "full.yml", "--json").data()["score"])
+            write("doc.yml", invalidYaml)
+            val invalid = run("validate", "doc.yml", "--score", "--json")
+            assertEquals(JsonNull, invalid.json.getValue("data").jsonObject["score"]) // QUIRK Q327 (fixed): upstream 60
+        }
+    }
+
     // --- flags ---
 
     @Test
@@ -263,7 +292,6 @@ class ValidateCommandTest {
             write("doc.yml", validYaml)
             for (args in listOf(
                 listOf("validate", "doc.yml", "--watch"),
-                listOf("validate", "doc.yml", "--score"),
                 listOf("validate", "doc.yml", "--suppressAllWarnings"),
                 listOf("validate", "doc.yml", "--suppressWarnings", "asyncapi-id"),
             )) {

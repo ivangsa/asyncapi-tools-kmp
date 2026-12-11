@@ -166,7 +166,7 @@ State today (C.002, C.003): only the tree, `--json`, `--help`, `--version` and t
 | | `-s, --save-output` | same names; writes even with `--no-log-diagnostics` (Q324); extension case-insensitive (Q325) | same (bugs fixed) |
 | | `--proxyHost`, `--proxyPort` | same (D30) | same |
 | | `-w, --watch` | error: no watch mode (D28) | rejected |
-| | `--score` | error: no semantic rules (D28); `--json` `data.score` is always `null` (Q326) | rejected |
+| | `--score` | prints the score; `--json` `data.score` = upstream weights (Q326), `null` without a document (Q327 fixed) | same (OQ29) |
 | | `--suppressWarnings` (multiple), `--suppressAllWarnings` | error: no semantic rules (D28) | rejected |
 
 Group commands (`config`, `config auth`, `config context`, `generate`, `new`, `start`, `studio`, bare `asyncapi`) without a subcommand: help, exit 0; `--json` → `{topic, help, warnings: []}` like upstream (`config auth` has no upstream index command: treated as a topic).

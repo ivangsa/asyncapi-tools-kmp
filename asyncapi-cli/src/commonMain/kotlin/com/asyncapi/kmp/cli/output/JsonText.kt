@@ -46,7 +46,7 @@ internal object JsonText {
     }
 
     /** JS `Number#toString` for doubles: plain decimal for 1e-6 ≤ |d| < 1e21, else `<m>e±<x>`. */
-    private fun number(d: Double): String {
+    fun number(d: Double): String {
         if (d.isNaN() || d.isInfinite()) return "null"
         if (d == 0.0) return "0"
         if (d == kotlin.math.floor(d) && kotlin.math.abs(d) < 1e15) return d.toLong().toString()

@@ -9,6 +9,7 @@ import com.asyncapi.kmp.cli.output.CliDiagnostic
 import com.asyncapi.kmp.cli.output.DiagnosticLevel
 import com.asyncapi.kmp.cli.output.DiagnosticsFormat
 import com.asyncapi.kmp.cli.output.FailSeverity
+import com.asyncapi.kmp.cli.output.JsonText
 import com.asyncapi.kmp.cli.output.StructuredOutput
 import com.asyncapi.kmp.cli.output.diagnosticSummary
 import com.asyncapi.kmp.cli.output.formatDiagnostics
@@ -29,10 +30,10 @@ import kotlin.coroutines.cancellation.CancellationException
 /**
  * `asyncapi validate [spec-file]`: structural validation via parser `validate()` (D28).
  * `--diagnostics-format stylish|json`, `--fail-severity`, `--log-diagnostics` / `--no-log-diagnostics`,
- * `-s/--save-output`, `--proxyHost/--proxyPort`. `--watch`, `--score`, `--suppress*` are rejected.
+ * `-s/--save-output`, `--proxyHost/--proxyPort`, `--score`. `--watch`, `--suppress*` are rejected.
  *
  * Upstream: src/apps/cli/commands/validate.ts, flags/validate.flags.ts, flags/parser.flags.ts,
- * domains/services/validation.service.ts
+ * domains/services/validation.service.ts, utils/scoreCalculator.ts
  */
 internal class Validate(io: CliIo, private val services: CliServices) :
     AsyncApiCommand("validate", "validate asyncapi file", io) {
@@ -49,7 +50,10 @@ internal class Validate(io: CliIo, private val services: CliServices) :
     private val saveOutput by option("-s", "--save-output", help = "The output file name. Omitting this flag the result will be printed in the console.")
     private val proxy by ProxyOptions()
     private val watch by option("-w", "--watch", help = "not available (no watch mode)").flag()
-    private val score by option("--score", help = "not available (no semantic rules)").flag()
+    private val score by option(
+        "--score",
+        help = "Compute the score of the AsyncAPI document. Scoring is based on whether the document has description, license, server and/or channels.",
+    ).flag()
     // QUIRK Q322/Q323 (fixed): suppress* dropped the default Spectral ruleset / error codes; flags rejected (D28)
     private val suppressWarnings by option("--suppressWarnings", help = "not available (no semantic rules)").multiple()
     private val suppressAllWarnings by option("--suppressAllWarnings", help = "not available (no semantic rules)").flag()
@@ -66,7 +70,11 @@ internal class Validate(io: CliIo, private val services: CliServices) :
         parser.validate()
         collectTraitAndSchemaDiagnostics(parser)
         val defaultSource = spec.location ?: "-"
-        val diagnostics = parser.getDocument().parserDiagnostics.map { CliDiagnostic.from(it, defaultSource) }
+        val document = parser.getDocument()
+        val diagnostics = document.parserDiagnostics.map { CliDiagnostic.from(it, defaultSource) }
+        // QUIRK Q327 (fixed): no score without a document (upstream scores a missing one 60)
+        val documentScore = if (diagnostics.any { it.severity == DiagnosticLevel.ERROR }) null else score(document.effectiveSchema)
+        if (score && documentScore != null) log("The score of the asyncapi document is ${JsonText.number(documentScore)}")
         val fail = FailSeverity.of(failSeverity)
         val format = DiagnosticsFormat.of(diagnosticsFormat) ?: DiagnosticsFormat.STYLISH
         val invalid = diagnostics.any { it.severity.rank <= fail.rank }
@@ -77,7 +85,7 @@ internal class Validate(io: CliIo, private val services: CliServices) :
         val data = linkedMapOf(
             "source" to describeSource(services, specFile, spec),
             "valid" to !invalid,
-            "score" to null, // QUIRK Q326 (fixed): no semantic score
+            "score" to documentScore,
             "failSeverity" to fail.id,
             "diagnostics" to diagnostics.map { it.toEnvelope() },
             "summary" to diagnosticSummary(diagnostics),
@@ -88,10 +96,30 @@ internal class Validate(io: CliIo, private val services: CliServices) :
         return StructuredOutput.success("The AsyncAPI document is valid.", data)
     }
 
+    /**
+     * Upstream `calculateScore`: description 15, license 25, servers 25, channels 35 (same
+     * floating-point sums, so e.g. JSON prints the same numbers). Parser-js `has*`/`isEmpty` = JS truthiness.
+     */
+    private fun score(root: Map<String, Any?>): Double {
+        val info = root["info"] as? Map<*, *>
+        var sum = 0.0
+        if (truthy(info?.get("description"))) sum += 0.15
+        if (truthy(info?.get("license"))) sum += 0.25
+        if ((root["servers"] as? Map<*, *>).orEmpty().isNotEmpty()) sum += 0.25
+        if ((root["channels"] as? Map<*, *>).orEmpty().isNotEmpty()) sum += 0.35
+        return sum / 1 * 100
+    }
+
+    private fun truthy(value: Any?): Boolean = when (value) {
+        null, false -> false
+        is String -> value.isNotEmpty()
+        is Number -> value.toDouble().let { it != 0.0 && !it.isNaN() }
+        else -> true
+    }
+
     private fun rejectUnsupported() {
         val rejected = buildList {
             if (watch) add("--watch")
-            if (score) add("--score")
             if (suppressAllWarnings) add("--suppressAllWarnings")
             if (suppressWarnings.isNotEmpty()) add("--suppressWarnings")
         }
@@ -99,7 +127,7 @@ internal class Validate(io: CliIo, private val services: CliServices) :
         throw ApplicationError(
             CliErrorCode.CLI_FLAG_INVALID,
             "${rejected.joinToString(", ")} not supported: validate is structural only (D28). " +
-                "No watch mode, score, or Spectral/semantic rules.",
+                "No watch mode or Spectral/semantic rules.",
             linkedMapOf("flags" to rejected),
         )
     }
