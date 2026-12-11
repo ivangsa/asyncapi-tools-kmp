@@ -6,7 +6,22 @@ import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
 
 /** Where a [TemplateSet] came from. Remote origins ([HTTPS], [GIT]) are untrusted for scripts (D38). */
 public enum class TemplateSetOrigin(public val remote: Boolean) {
-    BUILT_IN(false), DIRECTORY(false), ZIP(false), HTTPS(true), GIT(true)
+    BUILT_IN(false), DIRECTORY(false), ZIP(false), HTTPS(true), GIT(true),
+
+    /** A [TemplateSetLocation] plugged into the loader; trusted like a local set. */
+    LOCATION(false),
+}
+
+/**
+ * Extension hook of [TemplateSetLoader]: an extra location kind (e.g. JVM `classpath:` / `jar:` sets, asyncapi-cli).
+ * Its sets are trusted like local ones (D38).
+ */
+public interface TemplateSetLocation {
+    /** `true` when [spec] belongs to this location kind. */
+    public fun accepts(spec: String): Boolean
+
+    /** Every file of the set (`/`-separated path relative to the set root → bytes); `null` = not found. Failures throw. */
+    public suspend fun files(spec: String): Map<String, ByteArray>?
 }
 
 /**

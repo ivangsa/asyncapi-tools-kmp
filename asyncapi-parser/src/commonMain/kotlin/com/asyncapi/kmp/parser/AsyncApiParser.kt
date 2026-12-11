@@ -7,6 +7,8 @@ import com.asyncapi.kmp.parser.validation.DocumentValidation
 import com.asyncapi.kmp.parser.validation.LoaderConfig
 import io.zenwave360.jsonrefparser.RefParser
 import io.zenwave360.jsonrefparser.io.DocumentLoader
+import io.zenwave360.jsonrefparser.io.InMemoryLoader
+import io.zenwave360.jsonrefparser.io.defaultLoaders
 import io.zenwave360.jsonrefparser.model.AuthenticationValue
 import io.zenwave360.jsonrefparser.model.ParsedDocument
 import kotlin.coroutines.cancellation.CancellationException
@@ -32,32 +34,61 @@ class AsyncApiParser private constructor(
     private var version: AsyncApiVersion = AsyncApiVersion.UNKNOWN
     private val diagnostics = mutableListOf<AsyncApiDiagnostic>()
     private var authentication: List<AuthenticationValue> = emptyList()
-    /** Last [withLoaders] / [withDefaultLoaders] call (JSRP: the later call replaces the earlier). Null: default chain. */
+    /** Chain set on [delegate] (JSRP: a later call replaces an earlier one). Null: JSRP default chain (non-JVM only). */
     private var loaderConfig: LoaderConfig? = null
+
+    /** Last [withLoaders] / [withDefaultLoaders] call as given; [loaderConfig] is the chain actually set. */
+    private var userLoaders: LoaderConfig? = null
+    /** Root document loader of [fromText] (kept first in the chain). */
+    private var inMemory: DocumentLoader? = null
+
+    init {
+        applyArchiveChain()
+    }
 
     fun withAuthentication(vararg auth: AuthenticationValue): AsyncApiParser = configured {
         authentication = auth.toList()
         delegate = delegate.withAuthentication(*auth)
+        applyArchiveChain()
     }
 
-    fun withLoaders(vararg loaders: DocumentLoader): AsyncApiParser = configured {
-        loaderConfig = LoaderConfig(loaders.toList(), replaceChain = true)
-        delegate = delegate.withLoaders(*loaders)
-    }
+    fun withLoaders(vararg loaders: DocumentLoader): AsyncApiParser = withLoaders(loaders.toList())
 
     fun withLoaders(loaders: List<DocumentLoader>): AsyncApiParser = configured {
-        loaderConfig = LoaderConfig(loaders.toList(), replaceChain = true)
-        delegate = delegate.withLoaders(loaders)
+        configureLoaders(LoaderConfig(loaders.toList(), replaceChain = true))
     }
 
-    fun withDefaultLoaders(vararg loaders: DocumentLoader): AsyncApiParser = configured {
-        loaderConfig = LoaderConfig(loaders.toList(), replaceChain = false)
-        delegate = delegate.withDefaultLoaders(*loaders)
-    }
+    fun withDefaultLoaders(vararg loaders: DocumentLoader): AsyncApiParser = withDefaultLoaders(loaders.toList())
 
     fun withDefaultLoaders(loaders: List<DocumentLoader>): AsyncApiParser = configured {
-        loaderConfig = LoaderConfig(loaders.toList(), replaceChain = false)
-        delegate = delegate.withDefaultLoaders(loaders)
+        configureLoaders(LoaderConfig(loaders.toList(), replaceChain = false))
+    }
+
+    private fun configureLoaders(config: LoaderConfig) {
+        userLoaders = config
+        if (applyArchiveChain()) return
+        loaderConfig = config
+        delegate = if (config.replaceChain) delegate.withLoaders(config.loaders) else delegate.withDefaultLoaders(config.loaders)
+    }
+
+    /**
+     * JVM: puts the `classpath:`/`jar:` loaders ([archiveDocumentLoaders]) right after the root in-memory loader, before
+     * JSRP's file loader (which would claim `jar:` URIs). Same chain JSRP builds otherwise: defaults (with
+     * [authentication]), custom default loaders replacing a default of the same class. `false` (nothing done) when
+     * the platform has no archive loaders.
+     */
+    private fun applyArchiveChain(): Boolean {
+        val archives = archiveDocumentLoaders()
+        if (archives.isEmpty()) return false
+        val user = userLoaders
+        val chain = when {
+            user == null -> listOfNotNull(inMemory) + archives + defaultLoaders(authentication)
+            user.replaceChain -> user.loaders.filterIsInstance<InMemoryLoader>() + archives + user.loaders.filterNot { it is InMemoryLoader }
+            else -> listOfNotNull(inMemory) + archives + mergeDefaultLoaders(defaultLoaders(authentication), user.loaders)
+        }
+        loaderConfig = LoaderConfig(chain, replaceChain = true)
+        delegate = delegate.withLoaders(chain)
+        return true
     }
 
     suspend fun parse(): AsyncApiParser {
@@ -360,7 +391,10 @@ class AsyncApiParser private constructor(
                 baseUri = baseUri,
                 options = options.refParserOptions,
             ),
-        )
+        ).apply {
+            inMemory = InMemoryLoader(baseUri, text)
+            applyArchiveChain()
+        }
     }
 }
 
@@ -385,4 +419,14 @@ private fun copyDocumentGraph(document: ParsedDocument): ParsedDocument {
             )
         },
     )
+}
+
+/** JSRP `withDefaultLoaders` merge: a custom loader replaces the default of the same class, others are appended. */
+private fun mergeDefaultLoaders(defaults: List<DocumentLoader>, custom: List<DocumentLoader>): List<DocumentLoader> {
+    val out = defaults.toMutableList()
+    for (loader in custom) {
+        val index = out.indexOfFirst { it::class == loader::class }
+        if (index >= 0) out[index] = loader else out += loader
+    }
+    return out
 }

@@ -7,7 +7,11 @@ import com.asyncapi.kmp.cli.errors.CliErrorCode
 import com.asyncapi.kmp.cli.io.FileFailure
 import com.asyncapi.kmp.cli.io.FileSystemException
 import com.asyncapi.kmp.cli.io.classifyFetchError
+import com.asyncapi.kmp.cli.io.ARCHIVE_JVM_ONLY
+import com.asyncapi.kmp.cli.io.absoluteArchiveUri
 import com.asyncapi.kmp.parser.AsyncApiParser
+import com.asyncapi.kmp.parser.archiveDocumentLoaders
+import com.asyncapi.kmp.parser.isArchiveUri
 import com.asyncapi.kmp.parser.AsyncApiParserOptions
 import io.zenwave360.jsonrefparser.RefParser
 import io.zenwave360.jsonrefparser.io.DocumentLoader
@@ -20,7 +24,7 @@ import kotlin.coroutines.cancellation.CancellationException
  * (`generate models`, `format`, `pretty`, `validate`, `bundle`, `optimize`, `diff`, `generate fromTemplate`).
  *
  * [load] resolution order (upstream `load()` + `-`):
- * 0. `-` → stdin;
+ * 0. `-` → stdin; `classpath:` / `jar:` URI → class path resource / archive entry (JVM only);
  * 1. `.`-prefixed path or existing file → file (missing → 30 SPEC_FILE_NOT_FOUND);
  * 2. http(s) URL → fetch with auth + proxy (40/41/42);
  * 3. anything else → context name (no context file → 30 "error locating AsyncAPI document"; unknown → 55);
@@ -41,6 +45,7 @@ internal class InputService(private val services: CliServices) {
     suspend fun load(input: String?, proxy: ProxySettings = ProxySettings.NONE): Specification {
         if (input == STDIN) return readStdin()
         if (input.isNullOrEmpty()) return loadDefault()
+        if (isArchiveUri(input)) return readArchive(absoluteArchiveUri(input, env.cwd))
         return when {
             input.startsWith(".") || isFile(input) -> {
                 if (!isFile(input)) throw fileNotFound(input)
@@ -116,6 +121,25 @@ internal class InputService(private val services: CliServices) {
             throw fileReadError(path, e)
         }
         return Specification(text, SpecSource.File(path, absolute), RefParser.normalizeUri(absolute))
+    }
+
+    /** `classpath:` / `jar:` input: relative `$ref`s resolve against the URI (OQ17). */
+    private suspend fun readArchive(uri: String): Specification {
+        val loader = archiveDocumentLoaders().firstOrNull { it.canLoad(uri) }
+            ?: throw ApplicationError(CliErrorCode.SPEC_FILE_NOT_FOUND, "$uri: $ARCHIVE_JVM_ONLY.", displayName = FILE_ERROR)
+        val text = try {
+            loader.load(uri)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            val notFound = e::class.simpleName == "FileNotFoundException"
+            throw ApplicationError(
+                if (notFound) CliErrorCode.SPEC_FILE_NOT_FOUND else CliErrorCode.FILE_READ_FAILED,
+                "$uri could not be read: ${e.message}",
+                details = linkedMapOf("path" to uri), displayName = FILE_ERROR, cause = e,
+            )
+        }
+        return Specification(text, SpecSource.Url(uri), uri)
     }
 
     private fun readStdin(): Specification {

@@ -16,6 +16,7 @@ import kotlin.jvm.JvmOverloads
  * | local `*.zip` | [TemplateSetOrigin.ZIP] |
  * | `https://...` zip | [TemplateSetOrigin.HTTPS] |
  * | `git+https://host/org/repo.git#ref[:subdir]` | [TemplateSetOrigin.GIT]: archive download for github.com, gitlab.com, bitbucket.org; other hosts or a failed download: `git clone --depth 1` through [GitClient] |
+ * | spec accepted by one of [locations] (e.g. the CLI's JVM `classpath:` / `jar:` sets) | [TemplateSetOrigin.LOCATION] (trusted) |
  *
  * Remote sets (https, git) are cached in `<home>/.asyncapi/templates/<sha256 of spec>` (extracted files + `.complete`
  * marker, written only after a valid load). Entries never expire: [LoadOptions.noCache] skips the cached entry, downloads
@@ -32,6 +33,8 @@ public class TemplateSetLoader @JvmOverloads constructor(
     private val builtIns: BuiltInTemplateSets = BuiltInTemplateSets.DEFAULT,
     /** Cache directory; default `<home>/.asyncapi/templates`. */
     public val cacheRoot: String = fs.home.trimEnd('/', '\\') + "/.asyncapi/templates",
+    /** Extra location kinds ([TemplateSetLocation]), tried after built-in names and before URLs and paths. */
+    private val locations: List<TemplateSetLocation> = emptyList(),
 ) {
     /** Cache directory of a remote [spec] (`<cacheRoot>/<sha256(spec)>`). */
     public fun cacheDirectory(spec: String): String = "$cacheRoot/${Sha256.hex(spec)}"
@@ -55,6 +58,14 @@ public class TemplateSetLoader @JvmOverloads constructor(
             return null
         }
         builtIns.files(spec)?.let { return build(spec, TemplateSetOrigin.BUILT_IN, it, trusted = true, fromCache = false, diagnostics) }
+        locations.firstOrNull { it.accepts(spec) }?.let { location ->
+            val files = location.files(spec)
+            if (files == null) {
+                diagnostics += loadError(NOT_FOUND, "template set '$spec' not found")
+                return null
+            }
+            return build(spec, TemplateSetOrigin.LOCATION, normalizeRoot(files, null, stripTop = true), true, false, diagnostics)
+        }
         return when {
             spec.startsWith("git+") -> loadRemote(spec, TemplateSetOrigin.GIT, options, diagnostics)
             spec.startsWith("https://") -> loadRemote(spec, TemplateSetOrigin.HTTPS, options, diagnostics)
