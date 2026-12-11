@@ -9,6 +9,10 @@ clikt = "5.2.1"
 json-schema-validator = "0.5.5"
 js-interpreter-kmp = "0.1.0-SNAPSHOT"
 shadow = "9.6.1"
+maven = "3.9.11"
+maven-plugin-annotations = "3.15.1"
+maven-plugin-development = "1.0.3"
+junit-jupiter = "5.14.0"
 
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
@@ -18,9 +22,17 @@ json-schema-ref-parser-kmp = { module = "io.zenwave360.jsonrefparser:json-schema
 json-schema-validator-objects = { module = "io.github.optimumcode:json-schema-validator-objects", version.ref = "json-schema-validator" }
 js-interpreter-kmp = { module = "io.zenwave360.js:js-interpreter-kmp", version.ref = "js-interpreter-kmp" }
 clikt = { module = "com.github.ajalt.clikt:clikt", version.ref = "clikt" }
+# asyncapi-maven-plugin (provided by Maven at runtime)
+maven-plugin-api = { module = "org.apache.maven:maven-plugin-api", version.ref = "maven" }
+maven-core = { module = "org.apache.maven:maven-core", version.ref = "maven" }
+maven-plugin-annotations = { module = "org.apache.maven.plugin-tools:maven-plugin-annotations", version.ref = "maven-plugin-annotations" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 
 # Gradle plugins as libraries, for build-logic convention plugins
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 vanniktech-maven-publish-plugin = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "maven-publish" }
 kotlinx-kover-plugin = { module = "org.jetbrains.kotlinx:kover-gradle-plugin", version.ref = "kover" }
 shadow-plugin = { module = "com.gradleup.shadow:shadow-gradle-plugin", version.ref = "shadow" }
+# Maven plugin descriptor from Gradle (asyncapi-maven-plugin)
+maven-plugin-development-plugin = { module = "org.gradlex.maven-plugin-development:org.gradlex.maven-plugin-development.gradle.plugin", version.ref = "maven-plugin-development" }

@@ -32,4 +32,5 @@ include(
     ":asyncapi-tools",
     ":asyncapi-generator",
     ":asyncapi-generator-html",
+    ":asyncapi-maven-plugin",
 )

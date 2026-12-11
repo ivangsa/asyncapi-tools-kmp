@@ -19,6 +19,11 @@ publishing {
             name = "localStaging"
             url = uri(layout.buildDirectory.dir("staging-deploy"))
         }
+        // asyncapi-maven-plugin integration test: every module in one repository
+        maven {
+            name = "integrationTest"
+            url = uri(rootProject.layout.buildDirectory.dir("it-repo"))
+        }
     }
 }
 

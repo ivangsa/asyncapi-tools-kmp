@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example</groupId>
+  <artifactId>asyncapi-maven-plugin-it</artifactId>
+  <version>1.0.0</version>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <pluginRepositories>
+    <pluginRepository>
+      <id>it-repo</id>
+      <url>@IT_REPO@</url>
+      <snapshots><enabled>true</enabled></snapshots>
+    </pluginRepository>
+    <pluginRepository>
+      <id>zenwave-snapshots</id>
+      <url>https://www.zenwave360.io/maven-snapshots/</url>
+      <releases><enabled>false</enabled></releases>
+      <snapshots><enabled>true</enabled></snapshots>
+    </pluginRepository>
+    <pluginRepository>
+      <id>zenwave-releases</id>
+      <url>https://www.zenwave360.io/maven-releases/</url>
+    </pluginRepository>
+  </pluginRepositories>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>com.asyncapi.kmp</groupId>
+        <artifactId>asyncapi-maven-plugin</artifactId>
+        <version>@PLUGIN_VERSION@</version>
+        <executions>
+          <execution>
+            <id>models</id>
+            <goals><goal>models</goal></goals>
+            <configuration>
+              <inputSpec>src/main/asyncapi/asyncapi.yml</inputSpec>
+              <outputDirectory>${project.build.directory}/generated-sources/asyncapi-models</outputDirectory>
+              <models>
+                <language>java</language>
+                <packageName>com.example.model</packageName>
+              </models>
+            </configuration>
+          </execution>
+          <execution>
+            <id>docs</id>
+            <goals><goal>generate</goal></goals>
+            <configuration>
+              <inputSpec>src/main/asyncapi/asyncapi.yml</inputSpec>
+              <templateSet>markdown</templateSet>
+              <outputDirectory>${project.build.directory}/generated-docs</outputDirectory>
+              <options>
+                <toc>false</toc>
+              </options>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
