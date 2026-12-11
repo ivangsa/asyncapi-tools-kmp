@@ -1,22 +1,18 @@
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import java.util.Properties
 
 plugins {
     id("asyncapi.kmp-library")
     id("asyncapi.fat-jar")
 }
 
-// `--version` / `config versions` (D32): own version + parser + modelina, read from each module's gradle.properties.
+// `--version` / `config versions` (D32): own version + parser + modelina (one version for all modules, RELEASING.md).
 val generateBuildInfo by tasks.registering {
     val out = layout.buildDirectory.dir("generated/buildInfo/kotlin")
-    val propFiles = listOf("asyncapi-cli", "asyncapi-parser", "asyncapi-modelina")
-        .map { rootDir.resolve("$it/gradle.properties") }
-    inputs.files(propFiles)
+    val buildVersion = version.toString()
+    inputs.property("version", buildVersion)
     outputs.dir(out)
     doLast {
-        val (cli, parser, modelina) = propFiles.map { f ->
-            Properties().apply { f.reader().use { load(it) } }.getProperty("version")
-        }
+        val (cli, parser, modelina) = List(3) { buildVersion }
         val f = out.get().file("com/asyncapi/kmp/cli/BuildInfo.kt").asFile
         f.parentFile.mkdirs()
         f.writeText(

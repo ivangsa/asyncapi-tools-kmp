@@ -9,3 +9,6 @@ local.properties
 .DS_Store
 node_modules/
 .upstream/
+
+# semantic-release (release.yml)
+.release-version

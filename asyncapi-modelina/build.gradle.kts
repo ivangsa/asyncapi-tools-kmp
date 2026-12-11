@@ -1,6 +1,7 @@
 // Does NOT depend on asyncapi-parser (main; tests do, for end-to-end goldens): consumes the resolved map-of-maps contract (docs/map-contract.md).
 plugins {
     id("asyncapi.kmp-library")
+    id("asyncapi.publish")
 }
 
 // Tests read fixtures/goldens from disk on JVM and Node: expose absolute roots as constants.

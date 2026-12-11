@@ -45,8 +45,8 @@ ModelinaBlocking.generateCompleteModelsResolvingRefsBlocking(generator, schema, 
 ```
 build-logic/              convention plugins: asyncapi.kmp-library, asyncapi.publish
 gradle/libs.versions.toml shared version catalog
-<module>/gradle.properties  module version + POM metadata
-<module>/release-notes/   per-module release notes
+gradle.properties         version of every module (one release train, RELEASING.md)
+<module>/gradle.properties  POM metadata
 ```
 
 ## Build

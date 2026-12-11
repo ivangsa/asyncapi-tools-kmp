@@ -1,5 +1,5 @@
 // Convention for publishing a library to Maven Central with its own version.
-// Each module sets: version (in its gradle.properties), POM_NAME, POM_DESCRIPTION.
+// Version: root gradle.properties (one for all modules). Each module sets POM_NAME, POM_DESCRIPTION.
 plugins {
     id("com.vanniktech.maven.publish")
 }
