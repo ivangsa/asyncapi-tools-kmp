@@ -29,11 +29,12 @@ Workflows run only in `asyncapi/*` or when the repo variable `RELEASE_ENABLED=tr
 
 ## Published
 
-- Maven Central (`com.asyncapi.kmp`): `asyncapi-parser`, `asyncapi-modelina`, `asyncapi-tools`, `handlebars-kmp`
-  (convention plugin `asyncapi.publish`).
+- Maven Central (`com.asyncapi.kmp`): `asyncapi-parser`, `asyncapi-modelina`, `asyncapi-tools`, `handlebars-kmp`,
+  `asyncapi-generator`, `asyncapi-generator-html`, `asyncapi-cli` (library; also the jbang/Gradle entry point) and
+  `asyncapi-maven-plugin` (convention plugin `asyncapi.publish`).
+- External dependencies that must be on Maven Central: json-schema-ref-parser-kmp, `io.zenwave360.js:js-interpreter-kmp`
+  (D42), clikt, kotlinx libraries.
 - npm: `@asyncapi/cli-kmp` (Node CLI). GitHub release asset: `asyncapi-cli-<VERSION>-all.jar` (jbang alias `asyncapi`).
-- Not on Maven Central yet: `asyncapi-generator`, `asyncapi-generator-html` (depend on
-  `io.zenwave360.js:js-interpreter-kmp`, only on the ZenWave repositories), `asyncapi-cli` (distributed as jar/npm).
 
 ## Setup (AsyncAPI org)
 
@@ -47,4 +48,3 @@ Workflows run only in `asyncapi/*` or when the repo variable `RELEASE_ENABLED=tr
 
 - Snapshot workflow (`-SNAPSHOT` builds to a snapshot repository).
 - Pin actions by full SHA (dependabot keeps them current).
-- js-interpreter-kmp on Maven Central, then publish `asyncapi-generator` and `asyncapi-generator-html`.

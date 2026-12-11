@@ -2,6 +2,7 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
 plugins {
     id("asyncapi.kmp-library")
+    id("asyncapi.publish")
     id("asyncapi.fat-jar")
 }
 
