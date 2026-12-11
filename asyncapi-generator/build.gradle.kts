@@ -1,6 +1,7 @@
 // SDK generator (D34–D40): template sets over the resolved map + semantic helpers (porting/rules/generator.md).
 plugins {
     id("asyncapi.kmp-library")
+    id("asyncapi.publish")
 }
 
 // Built-in template sets (D36, D39): template-sets/<name>/** → commonMain string constants. No KMP resource API for

@@ -2,6 +2,7 @@
 // asyncapi-generator consumer. Register with `HtmlTemplateSet.register(...)` + `HtmlTemplateSet.HELPERS`.
 plugins {
     id("asyncapi.kmp-library")
+    id("asyncapi.publish")
 }
 
 // Tests read the D11 corpus (oracle/inputs) from disk on JVM and Node.
