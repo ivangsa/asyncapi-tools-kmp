@@ -18,7 +18,8 @@ public abstract class AbstractInputProcessor {
      * Like [process], but `$ref`s of [input] are dereferenced first (json-schema-ref-parser-kmp) where the processor
      * supports it; default: [process].
      *
-     * @param baseUri base URI of [input], used to resolve relative external references (e.g. a `file:` URI)
+     * @param baseUri URI of the file [input] was read from (e.g. a `file:` URI); relative external references resolve
+     *   against it. Default [DEFAULT_BASE_URI]: local and absolute references only (never the current directory, OQ17)
      */
     public open suspend fun processResolvingRefs(
         input: Any?,

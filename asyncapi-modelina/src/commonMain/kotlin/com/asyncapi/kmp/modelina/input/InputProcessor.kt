@@ -24,9 +24,15 @@ public class InputProcessor @JvmOverloads constructor(
     public fun process(input: Any?, options: ProcessorOptions? = null): InputMetaModel =
         processorFor(input).process(input, options)
 
-    /** Like [process], but the input gets its `$ref`s resolved first ([AbstractInputProcessor.processResolvingRefs], D5/D8). */
-    public suspend fun processResolvingRefs(input: Any?, options: ProcessorOptions? = null): InputMetaModel =
-        processorFor(input).processResolvingRefs(input, options)
+    /**
+     * Like [process], but the input gets its `$ref`s resolved first ([AbstractInputProcessor.processResolvingRefs], D5/D8).
+     * [baseUri]: URI of the file [input] was read from; relative `$ref`s resolve against it (OQ17).
+     */
+    public suspend fun processResolvingRefs(
+        input: Any?,
+        options: ProcessorOptions? = null,
+        baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI,
+    ): InputMetaModel = processorFor(input).processResolvingRefs(input, options, baseUri)
 
     private fun processorFor(input: Any?): AbstractInputProcessor =
         processors.firstOrNull { it.shouldProcess(input) } ?: defaultProcessor

@@ -3,6 +3,7 @@ package com.asyncapi.kmp.modelina.generators.cplusplus
 import com.asyncapi.kmp.modelina.constrain.ConstrainContext
 import com.asyncapi.kmp.modelina.constrain.constrainMetaModel
 import com.asyncapi.kmp.modelina.generators.AbstractGenerator
+import com.asyncapi.kmp.modelina.input.AbstractInputProcessor
 import com.asyncapi.kmp.modelina.input.InputProcessor
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedArrayModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedDictionaryModel
@@ -42,16 +43,19 @@ public class CplusplusGenerator @JvmOverloads constructor(
     public fun generateCompleteModels(input: Any?): List<OutputModel> = generateCompleteModels(input, Unit)
 
     /** [generateCompleteModelsResolvingRefs] (C++ has no complete-model options). */
-    public suspend fun generateCompleteModelsResolvingRefs(input: Any?): List<OutputModel> =
-        generateCompleteModelsResolvingRefs(input, Unit)
+    public suspend fun generateCompleteModelsResolvingRefs(input: Any?, baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI): List<OutputModel> =
+        generateCompleteModelsResolvingRefs(input, Unit, baseUri)
 
     /** [generateToFiles] (C++ has no complete-model options). */
     public fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
         generateToFiles(input, outputDirectory, Unit)
 
     /** [generateToFilesResolvingRefs] (C++ has no complete-model options). */
-    public suspend fun generateToFilesResolvingRefs(input: Any?, outputDirectory: String): List<OutputModel> =
-        generateToFilesResolvingRefs(input, outputDirectory, Unit)
+    public suspend fun generateToFilesResolvingRefs(
+        input: Any?,
+        outputDirectory: String,
+        baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI,
+    ): List<OutputModel> = generateToFilesResolvingRefs(input, outputDirectory, Unit, baseUri)
 
     /** Upstream: src/generators/cplusplus/CplusplusFileGenerator.ts. */
     override fun outputFileName(modelName: String): String = "$modelName.hpp"

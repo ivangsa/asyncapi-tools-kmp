@@ -1,0 +1,1 @@
+{"$id":"Pet","type":"object","properties":{"owner":{"$ref":"./defs/owner.json"}}}

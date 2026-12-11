@@ -153,7 +153,7 @@ internal class GenerateModels(io: CliIo, private val services: CliServices) :
         val config = buildConfig(language, configMap)
         val toFiles = output != null && output != "stdout"
         val directory = if (toFiles) services.absolute(output!!) else null
-        val generated = generate(config, document.effectiveRoot, directory)
+        val generated = generate(config, document.effectiveRoot, directory, spec.baseUri)
         val written = if (directory != null) listFiles(directory) else emptyList()
         val summary = if (toFiles) {
             generated.joinToString(", ") { it.modelName }
@@ -340,10 +340,11 @@ internal class GenerateModels(io: CliIo, private val services: CliServices) :
         }
     }
 
-    private suspend fun generate(config: ModelinaConfig, input: Any?, directory: String?): List<OutputModel> =
+    /** [baseUri] = the input file: `$ref`s left in the document resolve relative to it, never the cwd (OQ17). */
+    private suspend fun generate(config: ModelinaConfig, input: Any?, directory: String?, baseUri: String): List<OutputModel> =
         try {
-            if (directory == null) ModelinaRunner.generateResolvingRefs(config, input)
-            else ModelinaRunner.generateToFilesResolvingRefs(config, input, directory)
+            if (directory == null) ModelinaRunner.generateResolvingRefs(config, input, baseUri)
+            else ModelinaRunner.generateToFilesResolvingRefs(config, input, directory, baseUri)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: ModelinaConfigException) {

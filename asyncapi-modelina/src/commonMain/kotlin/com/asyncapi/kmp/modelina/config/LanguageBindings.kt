@@ -373,7 +373,7 @@ internal object LanguageBindings {
         newGenerator = { RustGenerator(it) },
         packageWriter = LanguageBinding.PackageWriter(
             write = { g, input, dir, co, writer -> (g as RustGenerator).writeToPackage(input, dir, co, writer) },
-            writeResolving = { g, input, dir, co -> (g as RustGenerator).generateToPackageResolvingRefs(input, dir, co) },
+            writeResolving = { g, input, dir, co, base -> (g as RustGenerator).generateToPackageResolvingRefs(input, dir, co, base) },
         ),
     )
 

@@ -1,5 +1,6 @@
 package com.asyncapi.kmp.modelina.generators
 
+import com.asyncapi.kmp.modelina.input.AbstractInputProcessor
 import com.asyncapi.kmp.modelina.input.InputProcessor
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedMetaModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedUnionModel
@@ -119,9 +120,12 @@ public abstract class AbstractGenerator<O : CommonGeneratorOptions<P, DM>, P : A
     /** Process any supported input format into an [InputMetaModel]. */
     public fun process(input: Any?): InputMetaModel = inputProcessor.process(input, processorOptions())
 
-    /** Like [process], resolving JSON Schema `$ref`s first. */
-    public suspend fun processResolvingRefs(input: Any?): InputMetaModel =
-        inputProcessor.processResolvingRefs(input, processorOptions())
+    /**
+     * Like [process], resolving JSON Schema `$ref`s first. [baseUri]: URI of the file [input] was read from (relative
+     * `$ref`s), see [AbstractInputProcessor.processResolvingRefs]; the same in every `*ResolvingRefs` function.
+     */
+    public suspend fun processResolvingRefs(input: Any?, baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI): InputMetaModel =
+        inputProcessor.processResolvingRefs(input, processorOptions(), baseUri)
 
     /**
      * Generates a scattered model where dependencies and rendered results are separated.
@@ -148,12 +152,16 @@ public abstract class AbstractGenerator<O : CommonGeneratorOptions<P, DM>, P : A
     }
 
     /** [generate] resolving JSON Schema `$ref`s first. */
-    public suspend fun generateResolvingRefs(input: Any?): List<OutputModel> =
-        generate(if (input is InputMetaModel) input else processResolvingRefs(input))
+    public suspend fun generateResolvingRefs(input: Any?, baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI): List<OutputModel> =
+        generate(if (input is InputMetaModel) input else processResolvingRefs(input, baseUri))
 
     /** [generateCompleteModels] resolving JSON Schema `$ref`s first. */
-    public suspend fun generateCompleteModelsResolvingRefs(input: Any?, completeOptions: CO): List<OutputModel> =
-        generateCompleteModels(if (input is InputMetaModel) input else processResolvingRefs(input), completeOptions)
+    public suspend fun generateCompleteModelsResolvingRefs(
+        input: Any?,
+        completeOptions: CO,
+        baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI,
+    ): List<OutputModel> =
+        generateCompleteModels(if (input is InputMetaModel) input else processResolvingRefs(input, baseUri), completeOptions)
 
     /**
      * Generates all the models to [outputDirectory], each model in its own file (overwriting existing files; missing
@@ -169,8 +177,13 @@ public abstract class AbstractGenerator<O : CommonGeneratorOptions<P, DM>, P : A
         writeToFiles(generateCompleteModels(input, completeOptions), outputDirectory)
 
     /** [generateToFiles] resolving JSON Schema `$ref`s first. */
-    public suspend fun generateToFilesResolvingRefs(input: Any?, outputDirectory: String, completeOptions: CO): List<OutputModel> =
-        writeToFiles(generateCompleteModelsResolvingRefs(input, completeOptions), outputDirectory)
+    public suspend fun generateToFilesResolvingRefs(
+        input: Any?,
+        outputDirectory: String,
+        completeOptions: CO,
+        baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI,
+    ): List<OutputModel> =
+        writeToFiles(generateCompleteModelsResolvingRefs(input, completeOptions, baseUri), outputDirectory)
 
     /** File name of a model named [modelName], relative to the output directory (e.g. `<modelName>.java`). */
     internal abstract fun outputFileName(modelName: String): String

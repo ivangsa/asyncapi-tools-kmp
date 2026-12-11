@@ -5,7 +5,9 @@ import com.asyncapi.kmp.modelina.generators.java.JavaGenerator
 import com.asyncapi.kmp.modelina.generators.java.JavaOptions
 import com.asyncapi.kmp.modelina.testing.createTempDirectory
 import com.asyncapi.kmp.modelina.testing.deleteRecursively
+import com.asyncapi.kmp.modelina.testing.TestPaths
 import com.asyncapi.kmp.modelina.testing.fileExists
+import com.asyncapi.kmp.modelina.testing.fileUri
 import com.asyncapi.kmp.modelina.testing.listFiles
 import com.asyncapi.kmp.modelina.testing.parseJson
 import com.asyncapi.kmp.modelina.testing.readTextFileLf
@@ -34,6 +36,16 @@ class ModelinaRunnerTest {
         assertEquals(direct.generateCompleteModels(input, JavaCompleteModelOptions("my.pkg")).map { it.result }, complete.map { it.result })
         assertTrue(complete.all { "package my.pkg;" in it.result })
         assertTrue(scattered.none { "package my.pkg;" in it.result })
+    }
+
+    @Test
+    fun `relative refs resolve against the baseUri of the input file`() = runTest {
+        val path = "${TestPaths.REPO_DIR}/oracle/inputs/jsonschema/relative-refs/pet.json"
+        val pet = parseJson(readTextFileLf(path))
+        val models = ModelinaRunner.generateResolvingRefs(ModelinaConfig(ModelinaLanguage.JAVA), pet, fileUri(path))
+        assertEquals(listOf("Pet", "Owner"), models.map { it.modelName })
+        // no baseUri: never the current directory (OQ17)
+        assertFailsWith<IllegalArgumentException> { ModelinaRunner.generateResolvingRefs(ModelinaConfig(ModelinaLanguage.JAVA), pet) }
     }
 
     @Test

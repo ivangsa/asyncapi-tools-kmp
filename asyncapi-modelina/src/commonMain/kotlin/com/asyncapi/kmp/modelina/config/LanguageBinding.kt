@@ -16,11 +16,11 @@ internal interface ModelinaPlan {
     /** The decoded `<Lang>Options` (with presets and processor options). */
     val options: Any
     fun generate(input: Any?): List<OutputModel>
-    suspend fun generateResolvingRefs(input: Any?): List<OutputModel>
+    suspend fun generateResolvingRefs(input: Any?, baseUri: String): List<OutputModel>
     fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel>
     /** [generateToFiles] through [writer] (no file system access unless [writer] does it). */
     fun generateToFiles(input: Any?, outputDirectory: String, writer: FileWriter): List<OutputModel>
-    suspend fun generateToFilesResolvingRefs(input: Any?, outputDirectory: String): List<OutputModel>
+    suspend fun generateToFilesResolvingRefs(input: Any?, outputDirectory: String, baseUri: String): List<OutputModel>
 }
 
 /** A built-in preset: canonical [name] (D29), upstream constant [aliases], and its options decoder. */
@@ -52,7 +52,7 @@ internal class LanguageBinding<O : CommonGeneratorOptions<P, DM>, P : Any, DM : 
 ) {
     class PackageWriter<O : CommonGeneratorOptions<P, DM>, P : Any, DM : AbstractDependencyManager, CO>(
         val write: (AbstractGenerator<O, P, DM, CO>, Any?, String, CO, FileWriter) -> List<OutputModel>,
-        val writeResolving: suspend (AbstractGenerator<O, P, DM, CO>, Any?, String, CO) -> List<OutputModel>,
+        val writeResolving: suspend (AbstractGenerator<O, P, DM, CO>, Any?, String, CO, String) -> List<OutputModel>,
     )
 
     /** Canonical preset names, in registration order. */
@@ -104,8 +104,9 @@ internal class LanguageBinding<O : CommonGeneratorOptions<P, DM>, P : Any, DM : 
         override fun generate(input: Any?): List<OutputModel> =
             if (complete == null) generator.generate(input) else generator.generateCompleteModels(input, complete)
 
-        override suspend fun generateResolvingRefs(input: Any?): List<OutputModel> =
-            if (complete == null) generator.generateResolvingRefs(input) else generator.generateCompleteModelsResolvingRefs(input, complete)
+        override suspend fun generateResolvingRefs(input: Any?, baseUri: String): List<OutputModel> =
+            if (complete == null) generator.generateResolvingRefs(input, baseUri)
+            else generator.generateCompleteModelsResolvingRefs(input, complete, baseUri)
 
         override fun generateToFiles(input: Any?, outputDirectory: String): List<OutputModel> =
             generateToFiles(input, outputDirectory, FileWriter.FILE_SYSTEM)
@@ -114,9 +115,9 @@ internal class LanguageBinding<O : CommonGeneratorOptions<P, DM>, P : Any, DM : 
             if (asPackage) packageWriter!!.write(generator, input, outputDirectory, completeForFiles, writer)
             else generator.writeToFiles(generator.generateCompleteModels(input, completeForFiles), outputDirectory, writer)
 
-        override suspend fun generateToFilesResolvingRefs(input: Any?, outputDirectory: String): List<OutputModel> =
-            if (asPackage) packageWriter!!.writeResolving(generator, input, outputDirectory, completeForFiles)
-            else generator.generateToFilesResolvingRefs(input, outputDirectory, completeForFiles)
+        override suspend fun generateToFilesResolvingRefs(input: Any?, outputDirectory: String, baseUri: String): List<OutputModel> =
+            if (asPackage) packageWriter!!.writeResolving(generator, input, outputDirectory, completeForFiles, baseUri)
+            else generator.generateToFilesResolvingRefs(input, outputDirectory, completeForFiles, baseUri)
     }
 }
 

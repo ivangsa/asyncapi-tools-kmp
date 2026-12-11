@@ -21,33 +21,44 @@ import kotlin.coroutines.startCoroutine
 // Stdlib only (`startCoroutine` + `CompletableFuture`): kotlinx-coroutines is not a dependency of this module.
 
 /** [AbstractGenerator.processResolvingRefs], blocking the calling thread. */
-public fun AbstractGenerator<*, *, *, *>.processResolvingRefsBlocking(input: Any?): InputMetaModel =
-    blocking { processResolvingRefs(input) }
+@JvmOverloads
+public fun AbstractGenerator<*, *, *, *>.processResolvingRefsBlocking(input: Any?, baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI): InputMetaModel =
+    blocking { processResolvingRefs(input, baseUri) }
 
 /** [AbstractGenerator.generateResolvingRefs], blocking the calling thread. */
-public fun AbstractGenerator<*, *, *, *>.generateResolvingRefsBlocking(input: Any?): List<OutputModel> =
-    blocking { generateResolvingRefs(input) }
+@JvmOverloads
+public fun AbstractGenerator<*, *, *, *>.generateResolvingRefsBlocking(input: Any?, baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI): List<OutputModel> =
+    blocking { generateResolvingRefs(input, baseUri) }
 
 /** [AbstractGenerator.generateCompleteModelsResolvingRefs], blocking the calling thread. */
+@JvmOverloads
 public fun <CO> AbstractGenerator<*, *, *, CO>.generateCompleteModelsResolvingRefsBlocking(
     input: Any?,
     completeOptions: CO,
-): List<OutputModel> = blocking { generateCompleteModelsResolvingRefs(input, completeOptions) }
+    baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI,
+): List<OutputModel> = blocking { generateCompleteModelsResolvingRefs(input, completeOptions, baseUri) }
 
 /** [AbstractGenerator.generateToFilesResolvingRefs], blocking the calling thread. */
+@JvmOverloads
 public fun <CO> AbstractGenerator<*, *, *, CO>.generateToFilesResolvingRefsBlocking(
     input: Any?,
     outputDirectory: String,
     completeOptions: CO,
-): List<OutputModel> = blocking { generateToFilesResolvingRefs(input, outputDirectory, completeOptions) }
+    baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI,
+): List<OutputModel> = blocking { generateToFilesResolvingRefs(input, outputDirectory, completeOptions, baseUri) }
 
 /** [CplusplusGenerator.generateCompleteModelsResolvingRefs] (no complete-model options), blocking the calling thread. */
-public fun CplusplusGenerator.generateCompleteModelsResolvingRefsBlocking(input: Any?): List<OutputModel> =
-    blocking { generateCompleteModelsResolvingRefs(input) }
+@JvmOverloads
+public fun CplusplusGenerator.generateCompleteModelsResolvingRefsBlocking(input: Any?, baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI): List<OutputModel> =
+    blocking { generateCompleteModelsResolvingRefs(input, baseUri) }
 
 /** [CplusplusGenerator.generateToFilesResolvingRefs] (no complete-model options), blocking the calling thread. */
-public fun CplusplusGenerator.generateToFilesResolvingRefsBlocking(input: Any?, outputDirectory: String): List<OutputModel> =
-    blocking { generateToFilesResolvingRefs(input, outputDirectory) }
+@JvmOverloads
+public fun CplusplusGenerator.generateToFilesResolvingRefsBlocking(
+    input: Any?,
+    outputDirectory: String,
+    baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI,
+): List<OutputModel> = blocking { generateToFilesResolvingRefs(input, outputDirectory, baseUri) }
 
 /** [RustGenerator.generateToPackageResolvingRefs], blocking the calling thread. */
 @JvmOverloads
@@ -55,12 +66,16 @@ public fun RustGenerator.generateToPackageResolvingRefsBlocking(
     input: Any?,
     outputDirectory: String,
     completeOptions: RustCompleteModelOptions = RustCompleteModelOptions(),
-): List<OutputModel> = blocking { generateToPackageResolvingRefs(input, outputDirectory, completeOptions) }
+    baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI,
+): List<OutputModel> = blocking { generateToPackageResolvingRefs(input, outputDirectory, completeOptions, baseUri) }
 
 /** [InputProcessor.processResolvingRefs], blocking the calling thread. */
 @JvmOverloads
-public fun InputProcessor.processResolvingRefsBlocking(input: Any?, options: ProcessorOptions? = null): InputMetaModel =
-    blocking { processResolvingRefs(input, options) }
+public fun InputProcessor.processResolvingRefsBlocking(
+    input: Any?,
+    options: ProcessorOptions? = null,
+    baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI,
+): InputMetaModel = blocking { processResolvingRefs(input, options, baseUri) }
 
 /** [AbstractInputProcessor.processResolvingRefs], blocking the calling thread. */
 @JvmOverloads

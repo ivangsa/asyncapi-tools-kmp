@@ -3,6 +3,7 @@ package com.asyncapi.kmp.modelina.generators.rust
 import com.asyncapi.kmp.modelina.constrain.ConstrainContext
 import com.asyncapi.kmp.modelina.constrain.constrainMetaModel
 import com.asyncapi.kmp.modelina.generators.AbstractGenerator
+import com.asyncapi.kmp.modelina.input.AbstractInputProcessor
 import com.asyncapi.kmp.modelina.input.InputProcessor
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedAnyModel
 import com.asyncapi.kmp.modelina.metamodel.ConstrainedArrayModel
@@ -158,8 +159,9 @@ public class RustGenerator @JvmOverloads constructor(
         input: Any?,
         outputDirectory: String,
         completeOptions: RustCompleteModelOptions = RustCompleteModelOptions(),
+        baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI,
     ): List<OutputModel> =
-        generateToPackage(if (input is InputMetaModel) input else processResolvingRefs(input), outputDirectory, completeOptions)
+        generateToPackage(if (input is InputMetaModel) input else processResolvingRefs(input, baseUri), outputDirectory, completeOptions)
 
     internal fun writeToPackage(
         input: Any?,
