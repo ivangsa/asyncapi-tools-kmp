@@ -1,0 +1,8 @@
+title: UserSignedUp
+type: object
+properties:
+  displayName:
+    type: string
+  email:
+    type: string
+    format: email

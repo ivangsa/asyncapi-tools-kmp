@@ -13,6 +13,7 @@ Context: [asyncapi/community#3664](https://github.com/asyncapi/community/issues/
 | [asyncapi-tools](asyncapi-tools) | `com.asyncapi.kmp:asyncapi-tools` | - | optimize (`@asyncapi/optimizer` 2.0.1); diff TBD (C.015) |
 | [asyncapi-generator](asyncapi-generator) | `com.asyncapi.kmp:asyncapi-generator` | - | template-set SDK generator (D34–D40) |
 | [asyncapi-generator-html](asyncapi-generator-html) | `com.asyncapi.kmp:asyncapi-generator-html` | - | built-in `html` set (D39; ~3 MB react-component bundle): `HtmlTemplateSet.register(...)` + `HtmlTemplateSet.HELPERS` |
+| [asyncapi-maven-plugin](asyncapi-maven-plugin) | `com.asyncapi.kmp:asyncapi-maven-plugin` | - | Maven goals `models`, `generate` (asyncapi-cli generation API) |
 
 Rules:
 - `asyncapi-modelina` does not depend on `asyncapi-parser`. Both share the resolved map-of-maps contract.
