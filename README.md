@@ -41,6 +41,33 @@ ModelinaBlocking.generateCompleteModelsResolvingRefsBlocking(generator, schema, 
 
 `schema` is a map-contract value (`Map`/`List`/scalars), e.g. an AsyncAPI document: `JavaAsyncApiParser.fromText(yaml).dereference().applyTraits().convertSchemaFormats().assignParserIds().getDocument().getEffectiveRoot()`.
 
+## Usage from Gradle (jbang)
+
+No native Gradle plugin: run the CLI through the jbang alias `asyncapi` of this repository's
+[jbang-catalog.json](jbang-catalog.json) with the [jbang Gradle plugin](https://github.com/jbangdev/jbang-gradle-plugin)
+(`dev.jbang`, task type `JBangTask`; uses `jbang` from PATH or downloads it).
+
+```kotlin
+plugins {
+    java
+    id("dev.jbang") version "0.4.0"
+}
+
+val asyncapiModels by tasks.registering(dev.jbang.gradle.tasks.JBangTask::class) {
+    script.set("asyncapi@asyncapi/asyncapi-tools-kmp")
+    args.set(listOf(
+        "generate", "models", "java", "src/main/asyncapi/asyncapi.yml",
+        "-o", "build/generated/asyncapi", "--packageName", "com.example.model",
+    ))
+    trusts.set(listOf("https://github.com/asyncapi/"))
+}
+
+sourceSets.main { java.srcDir(layout.buildDirectory.dir("generated/asyncapi")) }
+tasks.compileJava { dependsOn(asyncapiModels) }
+```
+
+Same for `generate fromTemplate <file> <set> -o <dir>`. Maven: [asyncapi-maven-plugin](asyncapi-maven-plugin).
+
 ## Layout
 
 ```
