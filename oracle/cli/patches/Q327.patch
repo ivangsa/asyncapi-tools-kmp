@@ -1,0 +1,13 @@
+--- a/node_modules/@asyncapi/cli/lib/utils/scoreCalculator.js
++++ b/node_modules/@asyncapi/cli/lib/utils/scoreCalculator.js
+@@ -4,6 +4,10 @@
+ const tslib_1 = require("tslib");
+ function calculateScore(document) {
+     return tslib_1.__awaiter(this, void 0, void 0, function* () {
++        // Q327: no document (parse errors) has no score (upstream scored it 60).
++        if (!document) {
++            return null;
++        }
+         let scoreEvaluate = 0;
+         if (document === null || document === void 0 ? void 0 : document.info().hasDescription()) {
+             scoreEvaluate += 0.15;

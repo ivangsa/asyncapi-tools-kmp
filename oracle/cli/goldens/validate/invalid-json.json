@@ -5,7 +5,7 @@
     "parser": "3.6.4",
     "specs": "6.11.1",
     "bundler": "1.1.1",
-    "optimizer": "2.0.1",
+    "optimizer": "2.0.1+Q320+Q327+Q400+Q405",
     "diff": "0.6.1",
     "modelina": "5.10.1"
   },
@@ -26,7 +26,7 @@
         "resolved": "<cwd>/specification-invalid.yml"
       },
       "valid": false,
-      "score": 60,
+      "score": null,
       "failSeverity": "error",
       "diagnostics": [
         {
