@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: asyncapi-playground
+  profiles:
+    # flavor config: application-spring-kafka.yml (default) or application-spring-cloud-stream.yml
+    default: spring-kafka
+  kafka:
+    bootstrap-servers: localhost:9092

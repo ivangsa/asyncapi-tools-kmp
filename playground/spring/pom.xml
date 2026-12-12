@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.2.0</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>io.example</groupId>
+  <artifactId>asyncapi-playground</artifactId>
+  <version>1.0.0</version>
+
+  <properties>
+    <java.version>21</java.version>
+    <asyncapi-tools.version>1.0.0-SNAPSHOT</asyncapi-tools.version>
+    <templateSet>${project.basedir}/../../examples/spring</templateSet>
+    <!-- template set flavor, set by the profiles below -->
+    <flavor>spring-kafka</flavor>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-kafka</artifactId>
+    </dependency>
+  </dependencies>
+
+  <!-- js-interpreter-kmp (asyncapi-generator dependency) is not on Maven Central yet. -->
+  <pluginRepositories>
+    <pluginRepository>
+      <id>zenwave-snapshots</id>
+      <url>https://www.zenwave360.io/maven-snapshots/</url>
+      <releases><enabled>false</enabled></releases>
+      <snapshots><enabled>true</enabled></snapshots>
+    </pluginRepository>
+  </pluginRepositories>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>com.asyncapi.kmp</groupId>
+        <artifactId>asyncapi-maven-plugin</artifactId>
+        <version>${asyncapi-tools.version}</version>
+        <configuration>
+          <inputSpec>apis/asyncapi.yml</inputSpec>
+          <templateSet>${templateSet}</templateSet>
+          <options>
+            <flavor>${flavor}</flavor>
+          </options>
+        </configuration>
+        <executions>
+          <!-- provider side: sends the events of the contract -->
+          <execution>
+            <id>provider</id>
+            <goals><goal>generate</goal></goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/generated-sources/asyncapi-provider</outputDirectory>
+              <options>
+                <role>provider</role>
+                <producerApiPackage>io.example.playground.producer</producerApiPackage>
+                <modelPackage>io.example.playground.producer.model</modelPackage>
+              </options>
+            </configuration>
+          </execution>
+          <!-- client side: receives the same events, with its own DTOs -->
+          <execution>
+            <id>client</id>
+            <goals><goal>generate</goal></goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/generated-sources/asyncapi-client</outputDirectory>
+              <options>
+                <role>client</role>
+                <consumerApiPackage>io.example.playground.consumer</consumerApiPackage>
+                <modelPackage>io.example.playground.consumer.model</modelPackage>
+              </options>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <!-- default: KafkaTemplate producer, @KafkaListener consumer -->
+    <profile>
+      <id>spring-kafka</id>
+      <activation><activeByDefault>true</activeByDefault></activation>
+      <properties>
+        <flavor>spring-kafka</flavor>
+      </properties>
+    </profile>
+    <!-- -Pspring-cloud-stream: StreamBridge producer, functional Consumer bean (Kafka binder) -->
+    <profile>
+      <id>spring-cloud-stream</id>
+      <properties>
+        <flavor>spring-cloud-stream</flavor>
+        <spring-boot.run.profiles>spring-cloud-stream</spring-boot.run.profiles>
+      </properties>
+      <dependencyManagement>
+        <dependencies>
+          <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-dependencies</artifactId>
+            <version>2026.0.0</version>
+            <type>pom</type>
+            <scope>import</scope>
+          </dependency>
+        </dependencies>
+      </dependencyManagement>
+      <dependencies>
+        <dependency>
+          <groupId>org.springframework.cloud</groupId>
+          <artifactId>spring-cloud-stream-binder-kafka</artifactId>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+</project>

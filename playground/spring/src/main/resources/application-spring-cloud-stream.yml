@@ -1,0 +1,22 @@
+# Spring profile of the spring-cloud-stream flavor (mvn -Pspring-cloud-stream activates it).
+# Binder brokers: spring.kafka.bootstrap-servers (application.yml).
+spring:
+  kafka:
+    producer:
+      # record key = kafka_messageKey header (orderId), a String; values stay byte[] (binder converts JSON)
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+  cloud:
+    function:
+      # consumer: the generated functional bean @Component("orders")
+      definition: orders
+    stream:
+      default:
+        content-type: application/json
+      bindings:
+        # generated producer: StreamBridge.send("orders-out", ...)
+        orders-out:
+          destination: orders
+        # generated consumer: function "orders", input 0
+        orders-in-0:
+          destination: orders
+          group: asyncapi-playground
