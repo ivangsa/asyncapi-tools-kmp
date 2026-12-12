@@ -30,7 +30,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
       - name: Build and test (JVM + JS)
         # Maven plugin IT (real mvn) on ubuntu only
         run: ./gradlew build ${{ matrix.os != 'ubuntu-latest' && '-PskipMavenIT' || '' }}

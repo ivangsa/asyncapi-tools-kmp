@@ -34,7 +34,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
       # Maven plugin IT (real mvn) on ubuntu only
       - run: ./gradlew build ${{ matrix.os != 'ubuntu-latest' && '-PskipMavenIT' || '' }}
         shell: bash
@@ -83,7 +83,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
       - name: Stage Maven artifacts, fat jar and npm package (no credentials)
         run: ./gradlew -Pversion="$VERSION" publishAllPublicationsToLocalStagingRepository :asyncapi-cli:shadowJar :asyncapi-cli:npmPackage
       - name: Collect
