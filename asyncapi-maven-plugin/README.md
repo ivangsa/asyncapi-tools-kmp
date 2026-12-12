@@ -1,6 +1,6 @@
 # asyncapi-maven-plugin
 
-Maven goals over the asyncapi-cli generation API (`com.asyncapi.kmp.cli.api.AsyncApiGeneration`): same flow as
+Maven goals over the asyncapi-engine generation API (`com.asyncapi.kmp.engine.api.AsyncApiGeneration`): same flow as
 `asyncapi generate models` and `asyncapi generate fromTemplate`.
 
 | Goal | CLI equivalent | Source roots added |

@@ -1,16 +1,16 @@
 package com.asyncapi.kmp.cli.testing
 
-import com.asyncapi.kmp.cli.CliServices
-import com.asyncapi.kmp.cli.input.LoaderFactory
-import com.asyncapi.kmp.cli.input.ProxyChoice
-import com.asyncapi.kmp.cli.input.ProxySettings
-import com.asyncapi.kmp.cli.io.CliEnvironment
-import com.asyncapi.kmp.cli.io.platformFileSystem
-import com.asyncapi.kmp.cli.io.ProxyRouting
-import com.asyncapi.kmp.cli.io.ProcessResult
-import com.asyncapi.kmp.cli.io.ProcessRunner
-import com.asyncapi.kmp.cli.io.TemplateTransport
-import com.asyncapi.kmp.cli.io.TransportResponse
+import com.asyncapi.kmp.engine.CliServices
+import com.asyncapi.kmp.engine.input.LoaderFactory
+import com.asyncapi.kmp.engine.input.ProxyChoice
+import com.asyncapi.kmp.engine.input.ProxySettings
+import com.asyncapi.kmp.engine.io.CliEnvironment
+import com.asyncapi.kmp.engine.io.platformFileSystem
+import com.asyncapi.kmp.engine.io.ProxyRouting
+import com.asyncapi.kmp.engine.io.ProcessResult
+import com.asyncapi.kmp.engine.io.ProcessRunner
+import com.asyncapi.kmp.engine.io.TemplateTransport
+import com.asyncapi.kmp.engine.io.TransportResponse
 import io.zenwave360.jsonrefparser.io.DocumentLoader
 import io.zenwave360.jsonrefparser.io.defaultLoaders
 import io.zenwave360.jsonrefparser.model.AuthenticationType

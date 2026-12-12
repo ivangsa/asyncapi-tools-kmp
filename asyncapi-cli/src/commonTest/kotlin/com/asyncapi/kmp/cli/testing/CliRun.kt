@@ -2,7 +2,7 @@ package com.asyncapi.kmp.cli.testing
 
 import com.asyncapi.kmp.cli.AsyncApiCli
 import com.asyncapi.kmp.cli.CliIo
-import com.asyncapi.kmp.cli.CliServices
+import com.asyncapi.kmp.engine.CliServices
 import com.asyncapi.kmp.cli.commands.AsyncApiCommand
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement

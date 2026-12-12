@@ -1,8 +1,8 @@
 package com.asyncapi.kmp.maven;
 
-import com.asyncapi.kmp.cli.api.BlockingAsyncApiGeneration;
-import com.asyncapi.kmp.cli.api.GenerationException;
-import com.asyncapi.kmp.cli.api.GenerationReport;
+import com.asyncapi.kmp.engine.api.BlockingAsyncApiGeneration;
+import com.asyncapi.kmp.engine.api.GenerationException;
+import com.asyncapi.kmp.engine.api.GenerationReport;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

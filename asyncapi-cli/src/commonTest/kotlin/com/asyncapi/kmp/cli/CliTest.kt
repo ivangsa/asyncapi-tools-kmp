@@ -1,8 +1,8 @@
 package com.asyncapi.kmp.cli
 
 import com.asyncapi.kmp.cli.commands.AsyncApiCommand
-import com.asyncapi.kmp.cli.errors.ApplicationError
-import com.asyncapi.kmp.cli.errors.CliErrorCode
+import com.asyncapi.kmp.engine.errors.ApplicationError
+import com.asyncapi.kmp.engine.errors.CliErrorCode
 import com.asyncapi.kmp.cli.output.StructuredOutput
 import com.asyncapi.kmp.cli.testing.cli
 import com.asyncapi.kmp.cli.testing.envelopeShape

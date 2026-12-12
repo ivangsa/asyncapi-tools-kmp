@@ -1,15 +1,18 @@
 package com.asyncapi.kmp.cli.commands
 
+import com.asyncapi.kmp.engine.absolute
+import com.asyncapi.kmp.engine.describeSource
+import com.asyncapi.kmp.engine.writeOutput
 import com.asyncapi.kmp.cli.CliIo
-import com.asyncapi.kmp.cli.CliServices
-import com.asyncapi.kmp.cli.errors.ApplicationError
-import com.asyncapi.kmp.cli.errors.CliErrorCode
+import com.asyncapi.kmp.engine.CliServices
+import com.asyncapi.kmp.engine.errors.ApplicationError
+import com.asyncapi.kmp.engine.errors.CliErrorCode
 import com.asyncapi.kmp.cli.input.ProxyOptions
 import com.asyncapi.kmp.cli.output.CliDiagnostic
 import com.asyncapi.kmp.cli.output.DiagnosticLevel
 import com.asyncapi.kmp.cli.output.DiagnosticsFormat
 import com.asyncapi.kmp.cli.output.FailSeverity
-import com.asyncapi.kmp.cli.output.JsonText
+import com.asyncapi.kmp.engine.output.JsonText
 import com.asyncapi.kmp.cli.output.StructuredOutput
 import com.asyncapi.kmp.cli.output.diagnosticSummary
 import com.asyncapi.kmp.cli.output.formatDiagnostics

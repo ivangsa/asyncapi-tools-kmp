@@ -27,6 +27,7 @@ rootProject.name = "asyncapi-tools-kmp"
 include(
     ":asyncapi-parser",
     ":asyncapi-modelina",
+    ":asyncapi-engine",
     ":asyncapi-cli",
     ":handlebars-kmp",
     ":asyncapi-tools",

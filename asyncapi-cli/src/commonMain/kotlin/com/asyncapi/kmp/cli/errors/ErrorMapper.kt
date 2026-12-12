@@ -1,5 +1,7 @@
 package com.asyncapi.kmp.cli.errors
 
+import com.asyncapi.kmp.engine.errors.ApplicationError
+import com.asyncapi.kmp.engine.errors.CliErrorCode
 import com.asyncapi.kmp.tools.diff.DiffOverrideInvalidError
 import com.asyncapi.kmp.tools.diff.DiffVersionMismatchError
 import com.asyncapi.kmp.tools.optimizer.OptimizerError

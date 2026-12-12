@@ -1,5 +1,6 @@
 package com.asyncapi.kmp.cli.output
 
+import com.asyncapi.kmp.engine.output.JsonText
 import com.asyncapi.kmp.parser.AsyncApiDiagnostic
 import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
 

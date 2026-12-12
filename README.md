@@ -8,7 +8,8 @@ Context: [asyncapi/community#3664](https://github.com/asyncapi/community/issues/
 |---|---|---|---|
 | [asyncapi-parser](asyncapi-parser) | `asyncapi-parser` | - | AsyncAPI 2.x/3.x parser, validation (parser-js parity) |
 | [asyncapi-modelina](asyncapi-modelina) | `asyncapi-modelina` | - | Modelina port: models for every upstream language |
-| [asyncapi-cli](asyncapi-cli) | `asyncapi-cli` (+ `-all.jar`) | `@asyncapi/cli-kmp` | `asyncapi` CLI (`@asyncapi/cli` 6.3.1 commands) + generation API for JVM |
+| [asyncapi-engine](asyncapi-engine) | `asyncapi-engine` | - | orchestration (input, generation steps, platform I/O) + generation API (D43) |
+| [asyncapi-cli](asyncapi-cli) | `asyncapi-cli` (+ `-all.jar`) | `@asyncapi/cli-kmp` | `asyncapi` CLI (`@asyncapi/cli` 6.3.1 commands) over the engine |
 | [handlebars-kmp](handlebars-kmp) | `handlebars-kmp` | - | Handlebars.js port (D37) |
 | [asyncapi-tools](asyncapi-tools) | `asyncapi-tools` | - | optimize (`@asyncapi/optimizer`), diff (`@asyncapi/diff`) |
 | [asyncapi-generator](asyncapi-generator) | `asyncapi-generator` | - | template-set generator (D34–D40), built-in `markdown` set |
@@ -19,7 +20,7 @@ Context: [asyncapi/community#3664](https://github.com/asyncapi/community/issues/
 
 Rules:
 - `asyncapi-modelina` does not depend on `asyncapi-parser`. Both share the resolved map-of-maps contract.
-- `asyncapi-cli` orchestrates parser + modelina + generator (+ `asyncapi-generator-html`).
+- `asyncapi-engine` orchestrates parser + modelina + generator (+ `asyncapi-generator-html`); `asyncapi-cli` and `asyncapi-maven-plugin` build on it (D43).
 
 ## Usage from the command line
 

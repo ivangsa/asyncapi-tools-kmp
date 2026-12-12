@@ -1,5 +1,6 @@
 package com.asyncapi.kmp.cli.output
 
+import com.asyncapi.kmp.engine.output.JsonText
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

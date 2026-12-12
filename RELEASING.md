@@ -30,7 +30,7 @@ Workflows run only in `asyncapi/*` or when the repo variable `RELEASE_ENABLED=tr
 ## Published
 
 - Maven Central (`com.asyncapi.kmp`): `asyncapi-parser`, `asyncapi-modelina`, `asyncapi-tools`, `handlebars-kmp`,
-  `asyncapi-generator`, `asyncapi-generator-html`, `asyncapi-cli` (library; also the jbang/Gradle entry point) and
+  `asyncapi-generator`, `asyncapi-generator-html`, `asyncapi-engine`, `asyncapi-cli` (library; also the jbang/Gradle entry point) and
   `asyncapi-maven-plugin` (convention plugin `asyncapi.publish`).
 - External dependencies that must be on Maven Central: json-schema-ref-parser-kmp, `io.zenwave360.js:js-interpreter-kmp`
   (D42), clikt, kotlinx libraries.

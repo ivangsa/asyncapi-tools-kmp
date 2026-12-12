@@ -1,4 +1,4 @@
-// Maven plugin (goals `models`, `generate`) over the asyncapi-cli generation API (`com.asyncapi.kmp.cli.api`).
+// Maven plugin (goals `models`, `generate`) over the asyncapi-engine generation API (`com.asyncapi.kmp.engine.api`).
 // Mojos are Java: the descriptor generator scans Java classes only.
 plugins {
     id("asyncapi.maven-plugin")
@@ -7,7 +7,7 @@ plugins {
 group = "com.asyncapi.kmp"
 
 dependencies {
-    implementation(project(":asyncapi-cli"))
+    implementation(project(":asyncapi-engine"))
     // provided by Maven at runtime
     compileOnly(libs.maven.plugin.api)
     compileOnly(libs.maven.core)

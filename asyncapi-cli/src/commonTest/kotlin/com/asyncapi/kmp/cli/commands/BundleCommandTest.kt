@@ -1,5 +1,6 @@
 package com.asyncapi.kmp.cli.commands
 
+import com.asyncapi.kmp.engine.absolute
 import com.asyncapi.kmp.cli.testing.CliGolden
 import com.asyncapi.kmp.cli.testing.CliResult
 import com.asyncapi.kmp.cli.testing.assertSameDocument

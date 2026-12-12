@@ -1,9 +1,11 @@
 package com.asyncapi.kmp.cli.input
 
+import com.asyncapi.kmp.engine.input.ProxySettings
+import com.asyncapi.kmp.engine.input.ProxySource
 import com.asyncapi.kmp.cli.CliIo
 import com.asyncapi.kmp.cli.commands.AsyncApiCommand
-import com.asyncapi.kmp.cli.errors.ApplicationError
-import com.asyncapi.kmp.cli.errors.CliErrorCode
+import com.asyncapi.kmp.engine.errors.ApplicationError
+import com.asyncapi.kmp.engine.errors.CliErrorCode
 import com.asyncapi.kmp.cli.output.StructuredOutput
 import com.asyncapi.kmp.cli.testing.FakeEnvironment
 import com.asyncapi.kmp.cli.testing.cli

@@ -1,7 +1,9 @@
 package com.asyncapi.kmp.cli.config
 
-import com.asyncapi.kmp.cli.errors.ApplicationError
-import com.asyncapi.kmp.cli.errors.CliErrorCode
+import com.asyncapi.kmp.engine.config.AuthEntry
+import com.asyncapi.kmp.engine.config.AuthStore
+import com.asyncapi.kmp.engine.errors.ApplicationError
+import com.asyncapi.kmp.engine.errors.CliErrorCode
 import com.asyncapi.kmp.cli.testing.TestWorld
 import com.asyncapi.kmp.cli.testing.withWorld
 import kotlin.test.Test

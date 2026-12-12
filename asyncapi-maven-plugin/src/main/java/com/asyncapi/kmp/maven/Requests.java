@@ -1,7 +1,7 @@
 package com.asyncapi.kmp.maven;
 
-import com.asyncapi.kmp.cli.api.ModelsRequest;
-import com.asyncapi.kmp.cli.api.TemplateRequest;
+import com.asyncapi.kmp.engine.api.ModelsRequest;
+import com.asyncapi.kmp.engine.api.TemplateRequest;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;

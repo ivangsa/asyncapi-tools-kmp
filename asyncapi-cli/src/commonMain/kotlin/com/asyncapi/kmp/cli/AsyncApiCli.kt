@@ -1,11 +1,12 @@
 package com.asyncapi.kmp.cli
 
+import com.asyncapi.kmp.engine.CliServices
 import com.asyncapi.kmp.cli.commands.AsyncApiCommand
 import com.asyncapi.kmp.cli.commands.Topic
 import com.asyncapi.kmp.cli.commands.commandIds
 import com.asyncapi.kmp.cli.commands.commandTree
-import com.asyncapi.kmp.cli.errors.ApplicationError
-import com.asyncapi.kmp.cli.errors.CliErrorCode
+import com.asyncapi.kmp.engine.errors.ApplicationError
+import com.asyncapi.kmp.engine.errors.CliErrorCode
 import com.asyncapi.kmp.cli.errors.ErrorMapper
 import com.asyncapi.kmp.cli.output.StructuredError
 import com.asyncapi.kmp.cli.output.StructuredOutput

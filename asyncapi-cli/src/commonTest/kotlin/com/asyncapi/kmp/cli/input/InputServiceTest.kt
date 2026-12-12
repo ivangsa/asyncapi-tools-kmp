@@ -1,8 +1,14 @@
 package com.asyncapi.kmp.cli.input
 
-import com.asyncapi.kmp.cli.config.NO_CONTEXTS_SAVED
-import com.asyncapi.kmp.cli.errors.ApplicationError
-import com.asyncapi.kmp.cli.errors.CliErrorCode
+import com.asyncapi.kmp.engine.CliServices
+import com.asyncapi.kmp.engine.config.AuthEntry
+import com.asyncapi.kmp.engine.input.ProxySettings
+import com.asyncapi.kmp.engine.input.ProxySource
+import com.asyncapi.kmp.engine.input.SpecSource
+import com.asyncapi.kmp.engine.input.Specification
+import com.asyncapi.kmp.engine.config.NO_CONTEXTS_SAVED
+import com.asyncapi.kmp.engine.errors.ApplicationError
+import com.asyncapi.kmp.engine.errors.CliErrorCode
 import com.asyncapi.kmp.cli.testing.TestWorld
 import com.asyncapi.kmp.cli.testing.golden
 import com.asyncapi.kmp.cli.testing.withWorld
@@ -95,7 +101,7 @@ class InputServiceTest {
     fun `http url is fetched with matching auth headers`() = runTest {
         withWorld {
             http.responses["https://example.com/api/asyncapi.yml"] = doc
-            services.auth.add(com.asyncapi.kmp.cli.config.AuthEntry("https://example.com/api/*", "tok", headers = mapOf("X-Org" to "o")))
+            services.auth.add(com.asyncapi.kmp.engine.config.AuthEntry("https://example.com/api/*", "tok", headers = mapOf("X-Org" to "o")))
             val spec = load("https://example.com/api/asyncapi.yml")
             assertEquals(doc, spec.text)
             assertEquals("https://example.com/api/asyncapi.yml", spec.baseUri)
@@ -253,7 +259,7 @@ class InputServiceTest {
         withWorld {
             http.responses["https://example.com/asyncapi.yml"] = withRef
             http.responses["https://schemas.example.com/a.json"] = """{"type":"string"}"""
-            services.auth.add(com.asyncapi.kmp.cli.config.AuthEntry("https://**", "tok", authType = "Token"))
+            services.auth.add(com.asyncapi.kmp.engine.config.AuthEntry("https://**", "tok", authType = "Token"))
             env.variables["HTTPS_PROXY"] = "http://proxy.local:3128"
             val proxy = ProxySettings.resolve(null, null, env)
 
@@ -291,7 +297,7 @@ class InputServiceTest {
     @Test
     fun `a proxy refusal keeps its error code`() = runTest {
         withWorld {
-            val refusing = com.asyncapi.kmp.cli.CliServices(env, fs, { _, proxy ->
+            val refusing = com.asyncapi.kmp.engine.CliServices(env, fs, { _, proxy ->
                 if (proxy != null) throw ApplicationError(CliErrorCode.PROXY_ERROR, "no proxy here")
                 http.create(emptyList(), null)
             })

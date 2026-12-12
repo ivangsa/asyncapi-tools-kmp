@@ -1,15 +1,19 @@
 package com.asyncapi.kmp.cli.commands
 
+import com.asyncapi.kmp.engine.absolute
+import com.asyncapi.kmp.engine.describeSource
+import com.asyncapi.kmp.engine.isFile
+import com.asyncapi.kmp.engine.writeOutput
 import com.asyncapi.kmp.cli.CliIo
-import com.asyncapi.kmp.cli.CliServices
-import com.asyncapi.kmp.cli.document.DocumentText
-import com.asyncapi.kmp.cli.document.TextFormat
-import com.asyncapi.kmp.cli.errors.ApplicationError
-import com.asyncapi.kmp.cli.errors.CliErrorCode
+import com.asyncapi.kmp.engine.CliServices
+import com.asyncapi.kmp.engine.document.DocumentText
+import com.asyncapi.kmp.engine.document.TextFormat
+import com.asyncapi.kmp.engine.errors.ApplicationError
+import com.asyncapi.kmp.engine.errors.CliErrorCode
 import com.asyncapi.kmp.cli.input.ProxyOptions
-import com.asyncapi.kmp.cli.input.SpecSource
-import com.asyncapi.kmp.cli.input.Specification
-import com.asyncapi.kmp.cli.output.JsonText
+import com.asyncapi.kmp.engine.input.SpecSource
+import com.asyncapi.kmp.engine.input.Specification
+import com.asyncapi.kmp.engine.output.JsonText
 import com.asyncapi.kmp.cli.output.StructuredOutput
 import com.asyncapi.kmp.parser.AsyncApiDiagnostic
 import com.asyncapi.kmp.tools.optimizer.DisableOptimizationFor

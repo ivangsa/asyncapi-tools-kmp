@@ -1,8 +1,8 @@
 package com.asyncapi.kmp.cli.commands
 
 import com.asyncapi.kmp.cli.BuildInfo
-import com.asyncapi.kmp.cli.errors.ApplicationError
-import com.asyncapi.kmp.cli.errors.CliErrorCode
+import com.asyncapi.kmp.engine.errors.ApplicationError
+import com.asyncapi.kmp.engine.errors.CliErrorCode
 import com.asyncapi.kmp.cli.testing.CliResult
 import com.asyncapi.kmp.cli.testing.TestWorld
 import com.asyncapi.kmp.cli.testing.withWorld
@@ -73,7 +73,7 @@ class ConfigCommandsTest {
         }
     }
 
-    private fun jsonString(s: String) = com.asyncapi.kmp.cli.output.JsonText.stringify(s)
+    private fun jsonString(s: String) = com.asyncapi.kmp.engine.output.JsonText.stringify(s)
 
     // --- add / use / current / list / edit / remove ---
 

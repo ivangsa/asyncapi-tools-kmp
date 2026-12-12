@@ -1,5 +1,7 @@
 package com.asyncapi.kmp.cli.io
 
+import com.asyncapi.kmp.engine.io.findExecutable
+import com.asyncapi.kmp.engine.io.hardenedGitArgs
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

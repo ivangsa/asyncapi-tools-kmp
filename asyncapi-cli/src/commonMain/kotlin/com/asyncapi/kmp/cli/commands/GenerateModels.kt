@@ -1,11 +1,16 @@
 package com.asyncapi.kmp.cli.commands
 
+import com.asyncapi.kmp.engine.absolute
+import com.asyncapi.kmp.engine.describeSource
+import com.asyncapi.kmp.engine.listTree
+import com.asyncapi.kmp.engine.loadConfigFile
+import com.asyncapi.kmp.engine.writeOutput
 import com.asyncapi.kmp.cli.CliIo
-import com.asyncapi.kmp.cli.CliServices
-import com.asyncapi.kmp.cli.errors.ApplicationError
-import com.asyncapi.kmp.cli.errors.CliErrorCode
-import com.asyncapi.kmp.cli.generator.GenerationSteps
-import com.asyncapi.kmp.cli.generator.ModelsConfigBuilder
+import com.asyncapi.kmp.engine.CliServices
+import com.asyncapi.kmp.engine.errors.ApplicationError
+import com.asyncapi.kmp.engine.errors.CliErrorCode
+import com.asyncapi.kmp.engine.generator.GenerationSteps
+import com.asyncapi.kmp.engine.generator.ModelsConfigBuilder
 import com.asyncapi.kmp.cli.input.ProxyOptions
 import com.asyncapi.kmp.cli.output.CliDiagnostic
 import com.asyncapi.kmp.cli.output.DiagnosticLevel

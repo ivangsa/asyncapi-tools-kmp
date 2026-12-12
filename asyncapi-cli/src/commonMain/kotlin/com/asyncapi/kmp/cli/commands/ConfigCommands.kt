@@ -1,12 +1,14 @@
 package com.asyncapi.kmp.cli.commands
 
+import com.asyncapi.kmp.engine.absolute
+import com.asyncapi.kmp.engine.output.JsonText
 import com.asyncapi.kmp.cli.BuildInfo
 import com.asyncapi.kmp.cli.CliIo
-import com.asyncapi.kmp.cli.CliServices
-import com.asyncapi.kmp.cli.config.AuthEntry
-import com.asyncapi.kmp.cli.config.ContextStore
-import com.asyncapi.kmp.cli.errors.ApplicationError
-import com.asyncapi.kmp.cli.errors.CliErrorCode
+import com.asyncapi.kmp.engine.CliServices
+import com.asyncapi.kmp.engine.config.AuthEntry
+import com.asyncapi.kmp.engine.config.ContextStore
+import com.asyncapi.kmp.engine.errors.ApplicationError
+import com.asyncapi.kmp.engine.errors.CliErrorCode
 import com.asyncapi.kmp.cli.output.StructuredOutput
 import com.asyncapi.kmp.cli.output.StructuredStatus
 import com.github.ajalt.clikt.core.context
@@ -264,7 +266,7 @@ internal class AuthAdd(io: CliIo, private val services: CliServices) : AsyncApiC
             )
         }
         log("Auth config added for $pattern using ${if (variable != null) "env var ($variable)" else "raw token"} with auth type $type")
-        if (entry.headers != null) log("Headers: ${com.asyncapi.kmp.cli.output.JsonText.stringify(entry.headers, "  ")}")
+        if (entry.headers != null) log("Headers: ${com.asyncapi.kmp.engine.output.JsonText.stringify(entry.headers, "  ")}")
         return StructuredOutput.success(
             "Authentication config added.",
             linkedMapOf(

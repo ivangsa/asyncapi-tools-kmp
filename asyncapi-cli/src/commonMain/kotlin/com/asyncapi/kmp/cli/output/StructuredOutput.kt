@@ -1,6 +1,7 @@
 package com.asyncapi.kmp.cli.output
 
-import com.asyncapi.kmp.cli.errors.ApplicationError
+import com.asyncapi.kmp.engine.output.JsonText
+import com.asyncapi.kmp.engine.errors.ApplicationError
 
 /** `--json` envelope status (upstream `StructuredStatus`). */
 internal enum class StructuredStatus(val text: String) { SUCCESS("success"), WARNING("warning"), ERROR("error") }

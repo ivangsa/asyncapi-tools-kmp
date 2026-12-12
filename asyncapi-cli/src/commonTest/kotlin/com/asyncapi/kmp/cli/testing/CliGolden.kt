@@ -1,6 +1,6 @@
 package com.asyncapi.kmp.cli.testing
 
-import com.asyncapi.kmp.cli.document.DocumentText
+import com.asyncapi.kmp.engine.document.DocumentText
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -118,4 +118,4 @@ internal suspend fun assertSameDocument(expected: String, actual: String, messag
 
 /** Compact JSON of the parsed document: equal strings = equal values with equal key order. */
 internal suspend fun canonicalDocument(text: String): String =
-    com.asyncapi.kmp.cli.output.JsonText.stringify(DocumentText.load(text))
+    com.asyncapi.kmp.engine.output.JsonText.stringify(DocumentText.load(text))

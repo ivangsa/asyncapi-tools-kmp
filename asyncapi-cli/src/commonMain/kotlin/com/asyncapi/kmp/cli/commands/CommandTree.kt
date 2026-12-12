@@ -2,7 +2,7 @@ package com.asyncapi.kmp.cli.commands
 
 import com.asyncapi.kmp.cli.BuildInfo
 import com.asyncapi.kmp.cli.CliIo
-import com.asyncapi.kmp.cli.CliServices
+import com.asyncapi.kmp.engine.CliServices
 import com.github.ajalt.clikt.core.BaseCliktCommand
 import com.github.ajalt.clikt.core.context
 import com.github.ajalt.clikt.core.subcommands

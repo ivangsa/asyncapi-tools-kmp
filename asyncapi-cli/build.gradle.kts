@@ -74,9 +74,12 @@ kotlin {
         binaries.executable()
     }
     sourceSets {
+        all { languageSettings.optIn("com.asyncapi.kmp.engine.InternalEngineApi") }
         commonMain {
             kotlin.srcDir(generateBuildInfo)
             dependencies {
+                // D43: orchestration, I/O, library API
+                implementation(project(":asyncapi-engine"))
                 implementation(project(":asyncapi-parser"))
                 implementation(project(":asyncapi-modelina"))
                 implementation(project(":asyncapi-tools"))
@@ -88,10 +91,6 @@ kotlin {
                 implementation(libs.json.schema.ref.parser.kmp)
                 implementation(libs.kotlinx.serialization.json)
             }
-        }
-        jvmMain.dependencies {
-            // blocking facade of the generation API (Maven plugin)
-            implementation(libs.kotlinx.coroutines.core)
         }
         commonTest {
             kotlin.srcDir(generateTestPaths)

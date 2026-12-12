@@ -1,8 +1,9 @@
 package com.asyncapi.kmp.cli.input
 
-import com.asyncapi.kmp.cli.errors.ApplicationError
-import com.asyncapi.kmp.cli.errors.CliErrorCode
-import com.asyncapi.kmp.cli.io.CliEnvironment
+import com.asyncapi.kmp.engine.input.ProxySettings
+import com.asyncapi.kmp.engine.errors.ApplicationError
+import com.asyncapi.kmp.engine.errors.CliErrorCode
+import com.asyncapi.kmp.engine.io.CliEnvironment
 import com.github.ajalt.clikt.core.Context
 import com.github.ajalt.clikt.parameters.groups.OptionGroup
 import com.github.ajalt.clikt.parameters.options.option

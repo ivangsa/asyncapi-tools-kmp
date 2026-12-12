@@ -1,5 +1,6 @@
 package com.asyncapi.kmp.cli.commands
 
+import com.asyncapi.kmp.engine.listTree
 import com.asyncapi.kmp.cli.testing.TestPaths
 import com.asyncapi.kmp.cli.testing.readTextFile
 import com.asyncapi.kmp.cli.testing.withWorld

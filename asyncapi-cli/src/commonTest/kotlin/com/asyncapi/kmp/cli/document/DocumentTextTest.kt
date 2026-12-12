@@ -1,6 +1,8 @@
 package com.asyncapi.kmp.cli.document
 
-import com.asyncapi.kmp.cli.output.JsonText
+import com.asyncapi.kmp.engine.document.DocumentText
+import com.asyncapi.kmp.engine.document.TextFormat
+import com.asyncapi.kmp.engine.output.JsonText
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

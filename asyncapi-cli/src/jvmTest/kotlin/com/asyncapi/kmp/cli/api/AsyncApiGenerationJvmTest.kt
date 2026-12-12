@@ -1,4 +1,4 @@
-package com.asyncapi.kmp.cli.api
+package com.asyncapi.kmp.engine.api
 
 import java.io.File
 import java.net.URLClassLoader

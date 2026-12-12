@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.asyncapi.kmp.cli.api.ModelsRequest;
-import com.asyncapi.kmp.cli.api.TemplateRequest;
+import com.asyncapi.kmp.engine.api.ModelsRequest;
+import com.asyncapi.kmp.engine.api.TemplateRequest;
 import java.io.File;
 import java.util.LinkedHashMap;
 import java.util.List;
