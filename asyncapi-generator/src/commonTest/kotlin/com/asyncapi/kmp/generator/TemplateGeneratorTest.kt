@@ -210,6 +210,40 @@ class TemplateGeneratorTest {
     }
 
     @Test
+    fun `template path expressions are rendered with the options`() = runTest {
+        val set = memorySet(
+            """
+            name: binders
+            options:
+              binder: {type: enum, values: [a, b, c], default: a}
+            templates:
+              - {slot: common, template: "impl/{{binder}}/X.txt.hbs", target: "{{binder}}-{{serverName}}.txt"}
+              - {slot: byServer, template: "impl/{{binder}}/X.txt.hbs", target: "{{serverName}}.txt"}
+            """.trimIndent(),
+            mapOf("impl/a/X.txt.hbs" to "A {{binder}}", "impl/b/X.txt.hbs" to "B {{serverName}}"),
+        )
+        val a = MemoryOutput()
+        assertEquals(emptyList(), TemplateGenerator().generate(streetlights(), set, options(set), a).diagnostics)
+        assertEquals("A a", a.readText("a-.txt"))
+        val b = MemoryOutput()
+        val result = TemplateGenerator().generate(streetlights(), set, options(set, "binder=b"), b)
+        assertEquals(emptyList(), result.diagnostics)
+        assertEquals("B scram-connections", b.readText("scram-connections.txt"))
+        assertEquals("impl/b/X.txt.hbs", result.files.first().source)
+        // slot keys are not visible: serverName renders empty in the common entry
+        assertEquals("B ", b.readText("b-.txt"))
+
+        val c = MemoryOutput()
+        val missing = TemplateGenerator().generate(streetlights(), set, options(set, "binder=c"), c)
+        assertTrue(c.files.isEmpty())
+        assertEquals(
+            listOf(TemplateGenerator.TEMPLATE_MISSING to "/templates/0/template", TemplateGenerator.TEMPLATE_MISSING to "/templates/1/template"),
+            missing.diagnostics.map { it.code to it.pointer },
+        )
+        assertTrue(missing.diagnostics[0].message.contains("'impl/c/X.txt.hbs' (from 'impl/{{binder}}/X.txt.hbs')"), missing.diagnostics[0].message)
+    }
+
+    @Test
     fun `models target and models values are rendered with the options`() = runTest { // OQ27 (7)
         val set = memorySet(
             """

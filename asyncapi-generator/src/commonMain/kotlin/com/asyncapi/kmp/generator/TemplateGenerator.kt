@@ -87,7 +87,9 @@ public class GenerationResult internal constructor(
  * manifest `models` → Modelina (D29, [ModelinaRunner.generateFileContents]) into `models.target` (default: output root; `models`
  * string values and `target` are expressions rendered with the options, OQ27); then each
  * `templates[]` entry, in manifest order, once per item of its **Slot** ([SlotWalker] documents items and keys):
- * `when` → `target` → template (`.hbs` rendered with the set's partials; other files copied verbatim).
+ * `when` → `target` → template (`.hbs` rendered with the set's partials; other files copied verbatim). A `template` path
+ * containing `{{` is an expression rendered once per run with the options (no slot keys), e.g.
+ * `producer/{{binder}}/Producer.java.hbs`; a result that is not a file of the set is [TEMPLATE_MISSING].
  *
  * Script helpers (D38, G.012): the set's `helpers/` scripts (`.js`) are evaluated once per run in a sandboxed JS engine and their
  * public top-level functions registered as helpers (contract: `porting/rules/generator.md`). Untrusted (remote, without
@@ -168,10 +170,12 @@ public class TemplateGenerator @JvmOverloads constructor(
                 return GenerationResult(emptyList(), diagnostics.toList())
             }
 
+            val templatePaths = manifest.templates.mapIndexed { index, entry -> templatePath(index, entry, base) }
+            if (templatePaths.any { it == null }) return GenerationResult(emptyList(), diagnostics.toList())
             models?.let { renderModels(it) }
             val walker = SlotWalker(semantics, role, filters)
             manifest.templates.forEachIndexed { index, entry ->
-                for (item in walker.items(entry.slot)) renderEntry(index, entry, item, base)
+                for (item in walker.items(entry.slot)) renderEntry(index, entry, templatePaths[index]!!, item, base)
             }
             checkCollisions()
             if (diagnostics.any { it.severity == AsyncApiDiagnosticSeverity.ERROR }) return GenerationResult(emptyList(), diagnostics.toList())
@@ -257,7 +261,28 @@ public class TemplateGenerator @JvmOverloads constructor(
             }
         }
 
-        fun renderEntry(index: Int, entry: TemplateEntry, item: SlotItem, base: Map<String, Any?>) {
+        /**
+         * The set file of [entry]: `template` as is, or, when it contains `{{`, rendered with [base] (options, no slot
+         * keys). `null` (diagnostic added) when it does not render to a file of the set.
+         */
+        fun templatePath(index: Int, entry: TemplateEntry, base: Map<String, Any?>): String? {
+            if ("{{" !in entry.template) return entry.template
+            val pointer = "/templates/$index/template"
+            val rendered = inline(entry.template, base, pointer, "templates[$index]")?.trim() ?: return null
+            val path = normalizeTarget(rendered)
+            if (path == null || !set.hasFile(path)) {
+                diagnostics += error(
+                    TEMPLATE_MISSING,
+                    "template file '$rendered' (from '${entry.template}') not found in set '${manifest.name}'",
+                    pointer = pointer,
+                    source = TemplateSetManifest.FILE_NAME,
+                )
+                return null
+            }
+            return path
+        }
+
+        fun renderEntry(index: Int, entry: TemplateEntry, templatePath: String, item: SlotItem, base: Map<String, Any?>) {
             val pointer = "/templates/$index"
             val context = LinkedHashMap(base).apply { putAll(item.values) }
             val label = "${entry.slot.id} ${item.label}"
@@ -277,22 +302,22 @@ public class TemplateGenerator @JvmOverloads constructor(
                 )
                 return
             }
-            val content: ByteArray = if (entry.template.endsWith(".hbs")) {
-                val template = template(entry.template, pointer, escape = isHtmlTarget(target)) ?: return
+            val content: ByteArray = if (templatePath.endsWith(".hbs")) {
+                val template = template(templatePath, pointer, escape = isHtmlTarget(target)) ?: return
                 val text = try {
                     template.apply(context)
                 } catch (e: Exception) {
-                    diagnostics += renderError(e, entry.template, label, pointer)
+                    diagnostics += renderError(e, templatePath, label, pointer)
                     return
                 }
                 lf(text).encodeToByteArray()
             } else {
-                set.readBytes(entry.template) ?: run {
-                    diagnostics += missing(entry.template, pointer)
+                set.readBytes(templatePath) ?: run {
+                    diagnostics += missing(templatePath, pointer)
                     return
                 }
             }
-            pending += Pending(target, entry.template, content, entry.overwrite, label)
+            pending += Pending(target, templatePath, content, entry.overwrite, label)
         }
 
         /** Compiled template [path] (once per run and [escape] mode), `null` (diagnostic added once) when missing or not parseable. */
