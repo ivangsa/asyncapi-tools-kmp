@@ -209,6 +209,20 @@ class TemplateSetManifestTest {
     }
 
     @Test
+    fun `handlebars compile options`() {
+        val default = valid(minimal()).handlebars
+        assertFalse(default.compat || default.ignoreStandalone || default.preventIndent)
+        val m = valid(minimal("handlebars" to mapOf("compat" to true, "ignoreStandalone" to true)))
+        assertTrue(m.handlebars.compat && m.handlebars.ignoreStandalone)
+        assertFalse(m.handlebars.preventIndent)
+        assertEquals(listOf("/handlebars/compat" to "expected boolean (got string)"), errors(minimal("handlebars" to mapOf("compat" to "yes"))))
+        assertEquals(listOf("/handlebars" to "expected object (got boolean)"), errors(minimal("handlebars" to true)))
+        val unknown = TemplateSetManifest.fromMap(minimal("handlebars" to mapOf("strict" to true)))
+        assertNotNull(unknown.manifest)
+        assertEquals(listOf("/handlebars/strict"), unknown.diagnostics.map { it.pointer })
+    }
+
+    @Test
     fun `unknown keys are warnings`() {
         val result = TemplateSetManifest.fromMap(
             minimal(

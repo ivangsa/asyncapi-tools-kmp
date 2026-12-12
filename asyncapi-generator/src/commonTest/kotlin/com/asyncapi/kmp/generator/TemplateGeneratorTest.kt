@@ -67,6 +67,38 @@ class TemplateGeneratorTest {
     }
 
     @Test
+    fun `manifest handlebars options apply to templates, partials, target and when`() = runTest {
+        val template = "{{#each items}}\n  {{name}}-{{suffix}}\n  {{> line}}\n{{/each}}\n"
+        val files = mapOf("t.hbs" to template, "partials/line.hbs" to "{{#if suffix}}\n[{{suffix}}]\n{{/if}}\n")
+        val doc = parseAsyncApi("asyncapi: 3.0.0\ninfo: {title: t, version: '1'}\n")
+        fun manifest(handlebars: String) = """
+            name: s
+            $handlebars
+            options:
+              suffix: {default: x}
+              items: {type: file}
+            templates:
+              - {slot: common, template: t.hbs, target: "{{#each items}}{{suffix}}{{/each}}.txt", when: "{{#each items}}{{suffix}}{{/each}}"}
+        """.trimIndent()
+        suspend fun render(handlebars: String): Pair<List<String>, String?> {
+            val set = memorySet(manifest(handlebars), files)
+            val output = MemoryOutput()
+            val items = listOf(mapOf("name" to "a"), mapOf("name" to "b"))
+            val values = assertNotNull(set.manifest.resolveOptions(config = mapOf("items" to items)).values)
+            val result = TemplateGenerator().generate(doc, set, values, output)
+            assertEquals(emptyList(), result.diagnostics)
+            return output.files.keys.toList() to output.files.values.singleOrNull()?.decodeToString()
+        }
+        // default (handlebars.js): no parent lookup, standalone lines stripped; empty `when` skips the template
+        assertEquals(emptyList<String>() to null, render(""))
+        // compat + ignoreStandalone (handlebars.java): parent lookup in templates, partials, target, when; lines kept
+        assertEquals(
+            listOf("xx.txt") to "\n  a-x\n  \n[x]\n\n\n\n  b-x\n  \n[x]\n\n\n\n",
+            render("handlebars: {compat: true, ignoreStandalone: true}"),
+        )
+    }
+
+    @Test
     fun `output is deterministic`() = runTest {
         val set = fixtureSet()
         val a = MemoryOutput().also { TemplateGenerator().generate(streetlights(), set, options(set), it) }

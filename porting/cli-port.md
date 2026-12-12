@@ -44,7 +44,7 @@ Upstream command names, positionals, exit-code ranges and `--json` envelope kept
 - Runtime targets: JVM, Node.js (D23). Distribution: fat jar, GraalVM native-image, npm, Docker, jbang (D26).
 
 ### Generation flow (D34–D36)
-1. Load set (built-in / dir / zip / https / git, cache) → parse + validate manifest, resolve options.
+1. Load set (built-in / dir / zip / https / git, cache) → parse + validate manifest, resolve options. Manifest keys: `name`, `description`, `asyncapi` (range), `options`, `handlebars` (`compat`, `ignoreStandalone`, `preventIndent`: handlebars.js compile options, default off; turn on to port handlebars.java templates: parent-scope lookup, standalone lines kept), `models`, `templates[]`.
 2. Parse document (parser: dereference, traits, schema formats, parser ids); reject non-3.x or outside manifest `asyncapi` range.
 3. Optional `models` → Modelina (D29) into the output.
 4. Walk: role × action → producer/consumer, services by tag, filters → slots; per template: `when` → render `target` → render template → write (respect `overwrite`, `--no-overwrite`, `--force-write`).

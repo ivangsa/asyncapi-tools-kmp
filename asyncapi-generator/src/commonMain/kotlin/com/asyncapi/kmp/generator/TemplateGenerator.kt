@@ -1,7 +1,6 @@
 package com.asyncapi.kmp.generator
 
 import com.asyncapi.kmp.generator.loader.TemplateSet
-import com.asyncapi.kmp.handlebars.CompileOptions
 import com.asyncapi.kmp.handlebars.Handlebars
 import com.asyncapi.kmp.handlebars.HandlebarsException
 import com.asyncapi.kmp.handlebars.Template
@@ -207,7 +206,7 @@ public class TemplateGenerator @JvmOverloads constructor(
             val engine = Handlebars()
             AsyncApiHelpers(manifest.models).register(engine, semantics)
             fun render(value: Any?): Any? = when {
-                value is String && "{{" in value -> engine.compile(value, CompileOptions(noEscape = true)).apply(base)
+                value is String && "{{" in value -> engine.compile(value, manifest.handlebars.compileOptions(noEscape = true)).apply(base)
                 value is Map<*, *> -> value.entries.associate { (k, v) -> k.toString() to render(v) }
                 value is List<*> -> value.map { render(it) }
                 else -> value
@@ -228,7 +227,7 @@ public class TemplateGenerator @JvmOverloads constructor(
             }
             val target = manifest.modelsTarget?.let { expression ->
                 val text = try {
-                    engine.compile(expression, CompileOptions(noEscape = true)).apply(base).trim()
+                    engine.compile(expression, manifest.handlebars.compileOptions(noEscape = true)).apply(base).trim()
                 } catch (e: Exception) {
                     return modelsError("models: target: ${e.message ?: e}", "/models/target")
                 }
@@ -306,7 +305,7 @@ public class TemplateGenerator @JvmOverloads constructor(
                 null
             } else {
                 try {
-                    handlebars.compile(text, CompileOptions(srcName = path, noEscape = !escape))
+                    handlebars.compile(text, manifest.handlebars.compileOptions(noEscape = !escape, srcName = path))
                 } catch (e: Exception) {
                     diagnostics += renderError(e, path, null, pointer)
                     null
@@ -317,7 +316,7 @@ public class TemplateGenerator @JvmOverloads constructor(
         }
 
         fun inline(expression: String, context: Map<String, Any?>, pointer: String, label: String): String? = try {
-            handlebars.compile(expression, CompileOptions(noEscape = true)).apply(context)
+            handlebars.compile(expression, manifest.handlebars.compileOptions(noEscape = true)).apply(context)
         } catch (e: Exception) {
             diagnostics += error(
                 TEMPLATE_FAILED,
