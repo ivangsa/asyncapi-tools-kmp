@@ -32,5 +32,6 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
       - name: Build and test (JVM + JS)
-        run: ./gradlew build
+        # Maven plugin IT (real mvn) on ubuntu only
+        run: ./gradlew build ${{ matrix.os != 'ubuntu-latest' && '-PskipMavenIT' || '' }}
         shell: bash

@@ -31,8 +31,10 @@ tasks.test {
 }
 
 // Integration test with a real `mvn` (skipped when `mvn` is not on PATH or with -PskipMavenIT): every module is
-// published to <root>/build/it-repo, then src/it/sample runs `models` + `generate` (built-in markdown set).
+// published to <root>/build/it-repo, then src/it/sample runs `models` + `generate` (built-in markdown set), with its own
+// local repository (build/it-m2): never reads or writes ~/.m2.
 val itRepo = rootProject.layout.buildDirectory.dir("it-repo")
+val itLocalRepo = layout.buildDirectory.dir("it-m2")
 val mvnExecutable: String? = run {
     val windows = System.getProperty("os.name").startsWith("Windows", ignoreCase = true)
     val names = if (windows) listOf("mvn.cmd", "mvn.bat") else listOf("mvn")
@@ -52,6 +54,7 @@ val mavenIntegrationTest by tasks.registering {
     val sample = layout.projectDirectory.dir("src/it/sample")
     val work = layout.buildDirectory.dir("it/sample")
     val pluginVersion = version.toString()
+    val localRepo = itLocalRepo
     inputs.dir(sample)
     inputs.files(tasks.named("jar"), configurations.named("runtimeClasspath"))
     outputs.dir(work)
@@ -64,7 +67,7 @@ val mavenIntegrationTest by tasks.registering {
             pom.readText().replace("@PLUGIN_VERSION@", pluginVersion).replace("@IT_REPO@", itRepo.get().asFile.toURI().toString()),
         )
         fun mvn(vararg args: String): String {
-            val process = ProcessBuilder(listOf(mvnExecutable!!, "-B", "-ntp", "-U") + args).directory(dir).redirectErrorStream(true).start()
+            val process = ProcessBuilder(listOf(mvnExecutable!!, "-B", "-ntp", "-U", "-Dmaven.repo.local=${localRepo.get().asFile.absolutePath}") + args).directory(dir).redirectErrorStream(true).start()
             val out = process.inputStream.bufferedReader().readText()
             if (process.waitFor() != 0) throw GradleException("mvn ${args.joinToString(" ")} failed:\n$out")
             return out
