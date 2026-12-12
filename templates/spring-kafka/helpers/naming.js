@@ -39,8 +39,13 @@ function producerInterfaceName(serviceName, operationRoleType, options) {
     return _apiClassName(serviceName, operationRoleType);
 }
 
+/**
+ * `Default` + interface name; `<interface>Impl` when the interface name already starts with `Default` (untagged
+ * operations: service `DefaultService`), where ZenWave gives `DefaultDefaultServiceEventsProducer`.
+ */
 function producerClassName(serviceName, operationRoleType, options) {
-    return "Default" + _apiClassName(serviceName, operationRoleType);
+    var name = _apiClassName(serviceName, operationRoleType);
+    return name.indexOf("Default") === 0 ? name + "Impl" : "Default" + name;
 }
 
 function producerInMemoryName(serviceName, operationRoleType, options) {

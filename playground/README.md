@@ -44,7 +44,7 @@ mvn spring-boot:run
 Generated code (`mvn generate-sources` is enough to see it):
 
 ```
-target/generated-sources/asyncapi-provider/src/main/java/io/example/playground/producer/        DefaultServiceEventsProducer + DefaultDefaultServiceEventsProducer (KafkaTemplate)
+target/generated-sources/asyncapi-provider/src/main/java/io/example/playground/producer/        DefaultServiceEventsProducer + DefaultServiceEventsProducerImpl (KafkaTemplate)
 target/generated-sources/asyncapi-provider/src/main/java/io/example/playground/producer/model/  OrderCreated, OrderCancelled, OrderItem, ...
 target/generated-sources/asyncapi-provider/src/test/java/io/example/playground/producer/        in-memory producer test doubles
 target/generated-sources/asyncapi-client/src/main/java/io/example/playground/consumer/          IOrdersConsumerService, OrdersConsumer (@KafkaListener)
@@ -91,11 +91,11 @@ asyncapi validate apis/asyncapi.yml
 
 asyncapi generate fromTemplate apis/asyncapi.yml ../templates/spring-kafka -o out/provider --force-write \
   -p role=provider -p producerApiPackage=io.example.playground.producer \
-  -p consumerApiPackage=io.example.playground.producer -p modelPackage=io.example.playground.producer.model
+  -p modelPackage=io.example.playground.producer.model
 
 asyncapi generate fromTemplate apis/asyncapi.yml ../templates/spring-kafka -o out/client --force-write \
-  -p role=client -p producerApiPackage=io.example.playground.consumer \
-  -p consumerApiPackage=io.example.playground.consumer -p modelPackage=io.example.playground.consumer.model
+  -p role=client -p consumerApiPackage=io.example.playground.consumer \
+  -p modelPackage=io.example.playground.consumer.model
 
 # models only
 asyncapi generate models java apis/asyncapi.yml -o out/models --packageName io.example.playground.model

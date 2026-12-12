@@ -3,7 +3,9 @@ package {{producerApiPackage}};
 {{#if modelPackage}}
 import {{modelPackage}}.*;
 {{/if}}
-{{headerPropertyTypeImports messages}}
+{{#each (headerPropertyTypeImports messages)}}
+import {{this}};
+{{/each}}
 
 /**
  * {{asyncapi.description}}

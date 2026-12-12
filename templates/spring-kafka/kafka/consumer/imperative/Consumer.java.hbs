@@ -72,10 +72,10 @@ public class {{consumerName (camelCase channelName)}} {
             {{#each (operationMessages operation) as |message|}}
             {{#unless (isVisited 'messageType' (typeName message) register=true)}}
             if(unwrappedPayload instanceof {{typeName message}}) {
-                {{#if @root.exposeMessage}}
+                {{#if exposeMessage}}
                 service.{{operationIdOf operation}}{{methodSuffix message operation type=(typeName message)}}(MessageBuilder.createMessage(({{typeName message}}) unwrappedPayload, new MessageHeaders(headers)));
                 {{else}}
-                var serviceHeaders = new {{consumerServiceInterfaceName (camelCase @root.channelName)}}.{{typeName message}}Headers();
+                var serviceHeaders = new {{consumerServiceInterfaceName (camelCase channelName)}}.{{typeName message}}Headers();
                 serviceHeaders.putAll(headers);
                 service.{{operationIdOf operation}}{{methodSuffix message operation type=(typeName message)}}(({{typeName message}}) unwrappedPayload, serviceHeaders);
                 {{/if}}

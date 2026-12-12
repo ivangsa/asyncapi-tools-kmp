@@ -3,7 +3,6 @@ package io.example.api.consumer;
 import java.util.Map;
 import io.example.api.model.*;
 
-
 /**
 * 
 */

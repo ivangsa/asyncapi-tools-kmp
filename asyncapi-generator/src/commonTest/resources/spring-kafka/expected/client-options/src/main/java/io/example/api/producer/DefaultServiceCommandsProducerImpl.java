@@ -1,18 +1,12 @@
 package io.example.api.producer;
 
-import java.nio.charset.StandardCharsets;
 import java.util.Map;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 
-import org.apache.kafka.clients.producer.ProducerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageHeaders;
 import org.springframework.messaging.support.MessageBuilder;
@@ -23,57 +17,55 @@ import io.example.api.model.*;
 /**
  * 
  */
-@Component("DefaultDefaultServiceCommandsProducer")
-@jakarta.annotation.Generated(value = "asyncapi-generator:spring-kafka")
-public class DefaultDefaultServiceCommandsProducer implements DefaultServiceCommandsProducer {
+@Component("app-DefaultServiceCommandsProducerImpl")
+@jakarta.annotation.Generated(value = "asyncapi-generator:spring-kafka")@org.springframework.aot.generate.Generated
+public class DefaultServiceCommandsProducerImpl implements DefaultServiceCommandsProducer {
 
     protected Logger log = LoggerFactory.getLogger(getClass());
 
-    protected final KafkaTemplate kafkaTemplate;
+    protected final ApplicationEventPublisher applicationEventPublisher;
     protected final ApplicationContext applicationContext;
-    @Value("${app.kafka.topics.customer-commands-channel.topic:customer-commands-channel}")
-    public String customerCommandsChannelTopicName;
-    @Value("${app.kafka.topics.customer-commands-channel.timeout:10}")
-    public int customerCommandsChannelTimeout = 10;
+    public String createCustomerBindingName = "app-create-customer-x-out";
 
+    public EnvelopeWrapper envelopeWrapper;
 
-    public DefaultDefaultServiceCommandsProducer(KafkaTemplate kafkaTemplate, ApplicationContext applicationContext) {
-        this.kafkaTemplate = kafkaTemplate;
+    public DefaultServiceCommandsProducerImpl(ApplicationEventPublisher applicationEventPublisher, ApplicationContext applicationContext) {
+        this.applicationEventPublisher = applicationEventPublisher;
         this.applicationContext = applicationContext;
     }
 
+    @Autowired(required = false)
+    public void setEnvelopeWrapper(EnvelopeWrapper envelopeWrapper) {
+        this.envelopeWrapper = envelopeWrapper;
+    }
 
     /**
      * 
      */
     public boolean createCustomer(CustomerInput payload, CustomerInputHeaders headers) {
-        log.debug("Sending message to topic: {}", customerCommandsChannelTopicName);
+        log.debug("Sending message (via applicationEventPublisher) to scs binding: {}", createCustomerBindingName);
         var _headers = new CustomerInputHeaders();
         if (headers != null) {
             _headers.putAll(headers);
         }
         processRuntimeHeaders(payload, _headers, CustomerInputHeaders._runtimeheaders);
         _headers.remove("kafka_messageKey", null);
+        _headers.put("spring.cloud.stream.sendto.destination", createCustomerBindingName);
         Message message = MessageBuilder.createMessage(wrapNullPayload(payload), new MessageHeaders(_headers));
-        return sendMessage(customerCommandsChannelTopicName, message, customerCommandsChannelTimeout);
+        applicationEventPublisher.publishEvent(message);
+        return true;
     }
 
 
-
-    private boolean sendMessage(String topicName, Message message, int timeout) {
-        try {
-            var record = kafkaTemplate.getMessageConverter().fromMessage(message, topicName);
-            kafkaTemplate.send(record).get(timeout, TimeUnit.SECONDS);
-            return true;
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt(); // Restore interrupted status
-            log.error("Message sending interrupted for topic: {}", topicName, e);
-            return false;
-        } catch (TimeoutException | ExecutionException e) {
-            Throwable cause = (e instanceof ExecutionException) ? e.getCause() : e;
-            log.error("Failed to send message to topic {}: {}", topicName, cause.getMessage(), cause);
-            throw new RuntimeException("Failed to send message to topic: " + topicName, cause);
+    protected Object wrap(Object payload) {
+        if(envelopeWrapper != null) {
+            return envelopeWrapper.wrap(payload);
         }
+        return payload;
+    }
+
+    public interface EnvelopeWrapper {
+        public Object wrap(Object payload);
     }
 
     protected Object wrapNullPayload(Object payload) {

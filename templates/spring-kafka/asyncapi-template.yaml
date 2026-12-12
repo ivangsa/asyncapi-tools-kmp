@@ -4,15 +4,16 @@ description: >-
   in-memory test doubles) and @KafkaListener consumers with business interfaces, plus Modelina Java models.
   Port of ZenWave SDK asyncapi-generator `templates=SpringKafka`.
 asyncapi: ">=3.0.0 <4.0.0"
+# parent-scope lookup like handlebars.java (ZenWave templates): no @root. / ../ inside blocks
+handlebars:
+  compat: true
 options:
   producerApiPackage:
     type: string
-    required: true
-    description: Java API package name for outbound (producer) services.
+    description: Java API package name for outbound (producer) services. Required when the role generates producers.
   consumerApiPackage:
     type: string
-    required: true
-    description: Java API package name for inbound (consumer) services.
+    description: Java API package name for inbound (consumer) services. Required when the role generates consumers.
   modelPackage:
     type: string
     required: true
@@ -81,6 +82,8 @@ options:
 models:
   target: "src/main/java/{{dotPath modelPackage}}"
   language: java
+  options:
+    collectionType: List
   completeOptions:
     packageName: "{{modelPackage}}"
   presets: [description]
@@ -88,28 +91,28 @@ templates:
   # SpringKafkaTemplates: producerTemplates
   - slot: producer
     template: shared/producer/mocks/EventsProducerInMemoryContext.java.hbs
-    target: "src/test/java/{{dotPath producerApiPackage}}/EventsProducerInMemoryContext.java"
+    target: "src/test/java/{{dotPath (requiredOption 'producerApiPackage')}}/EventsProducerInMemoryContext.java"
   # producerByServiceTemplates
   - slot: producerByService
     template: shared/producer/IProducer.java.hbs
-    target: "src/main/java/{{dotPath producerApiPackage}}/{{producerInterfaceName serviceName operationRoleType}}.java"
+    target: "src/main/java/{{dotPath (requiredOption 'producerApiPackage')}}/{{producerInterfaceName serviceName operationRoleType}}.java"
   - slot: producerByService
     template: kafka/producer/outbox/none/Producer.java.hbs
-    target: "src/main/java/{{dotPath producerApiPackage}}/{{producerClassName serviceName operationRoleType}}.java"
+    target: "src/main/java/{{dotPath (requiredOption 'producerApiPackage')}}/{{producerClassName serviceName operationRoleType}}.java"
     when: "{{eq transactionalOutbox 'none'}}"
   - slot: producerByService
     template: shared/producer/outbox/modulith/Producer.java.hbs
-    target: "src/main/java/{{dotPath producerApiPackage}}/{{producerClassName serviceName operationRoleType}}.java"
+    target: "src/main/java/{{dotPath (requiredOption 'producerApiPackage')}}/{{producerClassName serviceName operationRoleType}}.java"
     when: "{{eq transactionalOutbox 'modulith'}}"
   - slot: producerByService
     template: shared/producer/mocks/InMemoryEventsProducer.java.hbs
-    target: "src/test/java/{{dotPath producerApiPackage}}/{{producerInMemoryName serviceName operationRoleType}}.java"
+    target: "src/test/java/{{dotPath (requiredOption 'producerApiPackage')}}/{{producerInMemoryName serviceName operationRoleType}}.java"
   # consumerByChannelTemplates
   - slot: consumerByChannel
     template: shared/consumer/imperative/IServiceByChannel.java.hbs
-    target: "src/main/java/{{dotPath consumerApiPackage}}/{{consumerServiceInterfaceName (camelCase channelName)}}.java"
+    target: "src/main/java/{{dotPath (requiredOption 'consumerApiPackage')}}/{{consumerServiceInterfaceName (camelCase channelName)}}.java"
     when: "{{eq style 'imperative'}}"
   - slot: consumerByChannel
     template: kafka/consumer/imperative/Consumer.java.hbs
-    target: "src/main/java/{{dotPath consumerApiPackage}}/{{consumerName (camelCase channelName)}}.java"
+    target: "src/main/java/{{dotPath (requiredOption 'consumerApiPackage')}}/{{consumerName (camelCase channelName)}}.java"
     when: "{{eq style 'imperative'}}"

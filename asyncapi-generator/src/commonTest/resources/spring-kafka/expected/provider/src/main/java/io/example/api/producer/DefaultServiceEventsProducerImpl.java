@@ -23,9 +23,9 @@ import io.example.api.model.*;
 /**
  * 
  */
-@Component("DefaultDefaultServiceEventsProducer")
+@Component("DefaultServiceEventsProducerImpl")
 @jakarta.annotation.Generated(value = "asyncapi-generator:spring-kafka")
-public class DefaultDefaultServiceEventsProducer implements DefaultServiceEventsProducer {
+public class DefaultServiceEventsProducerImpl implements DefaultServiceEventsProducer {
 
     protected Logger log = LoggerFactory.getLogger(getClass());
 
@@ -37,7 +37,7 @@ public class DefaultDefaultServiceEventsProducer implements DefaultServiceEvents
     public int customerEventsChannelTimeout = 10;
 
 
-    public DefaultDefaultServiceEventsProducer(KafkaTemplate kafkaTemplate, ApplicationContext applicationContext) {
+    public DefaultServiceEventsProducerImpl(KafkaTemplate kafkaTemplate, ApplicationContext applicationContext) {
         this.kafkaTemplate = kafkaTemplate;
         this.applicationContext = applicationContext;
     }

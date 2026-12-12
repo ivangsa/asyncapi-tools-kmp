@@ -29,7 +29,7 @@ public class {{producerClassName serviceName operationRoleType}} implements {{pr
     protected final ApplicationEventPublisher applicationEventPublisher;
     protected final ApplicationContext applicationContext;
 {{#each operations as |operation|}}
-    public String {{operationIdOf operation}}BindingName = "{{@root.componentPrefix}}{{kebabCase (operationIdOf operation)}}{{@root.componentSuffix}}-out";
+    public String {{operationIdOf operation}}BindingName = "{{componentPrefix}}{{kebabCase (operationIdOf operation)}}{{componentSuffix}}-out";
 {{/each}}
 
 {{#if useEnterpriseEnvelope}}

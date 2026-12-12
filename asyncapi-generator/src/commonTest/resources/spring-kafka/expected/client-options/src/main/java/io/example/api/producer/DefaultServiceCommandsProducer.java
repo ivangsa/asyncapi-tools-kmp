@@ -2,7 +2,6 @@ package io.example.api.producer;
 
 import io.example.api.model.*;
 
-
 /**
  * 
  */

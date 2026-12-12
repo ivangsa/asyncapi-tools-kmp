@@ -1,12 +1,12 @@
 package io.example.api.model;
 import io.example.api.model.Address;
-
+import java.util.List;
 public class Customer {
   private String id;
   private String username;
   private String email;
-  private String[] tags;
-  private Address[] addresses;
+  private List<String> tags;
+  private List<Address> addresses;
 
   public String getId() { return this.id; }
   public void setId(String id) { this.id = id; }
@@ -23,9 +23,9 @@ public class Customer {
   public String getEmail() { return this.email; }
   public void setEmail(String email) { this.email = email; }
 
-  public String[] getTags() { return this.tags; }
-  public void setTags(String[] tags) { this.tags = tags; }
+  public List<String> getTags() { return this.tags; }
+  public void setTags(List<String> tags) { this.tags = tags; }
 
-  public Address[] getAddresses() { return this.addresses; }
-  public void setAddresses(Address[] addresses) { this.addresses = addresses; }
+  public List<Address> getAddresses() { return this.addresses; }
+  public void setAddresses(List<Address> addresses) { this.addresses = addresses; }
 }

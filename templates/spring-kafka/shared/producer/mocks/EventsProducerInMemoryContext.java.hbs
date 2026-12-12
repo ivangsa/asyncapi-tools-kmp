@@ -6,10 +6,10 @@ public class EventsProducerInMemoryContext {
 
 {{#each services as |service|}}
     {{~assign 'producerInMemory' (producerInMemoryName service.serviceName service.operationRoleType)}}
-    private {{@root.producerInMemory}} {{instanceName @root.producerInMemory}} = new {{@root.producerInMemory}}();
+    private {{producerInMemory}} {{instanceName producerInMemory}} = new {{producerInMemory}}();
 
-    public {{@root.producerInMemory}} {{instanceName (producerInterfaceName service.serviceName service.operationRoleType)}}() {
-        return {{instanceName @root.producerInMemory}};
+    public {{producerInMemory}} {{instanceName (producerInterfaceName service.serviceName service.operationRoleType)}}() {
+        return {{instanceName producerInMemory}};
     }
 {{/each}}
 }

@@ -7,7 +7,9 @@ import org.springframework.messaging.Message;
 {{#if modelPackage}}
 import {{modelPackage}}.*;
 {{/if}}
-{{headerPropertyTypeImports messages}}
+{{#each (headerPropertyTypeImports messages)}}
+import {{this}};
+{{/each}}
 
 /**
 * {{asyncapi.description}}
@@ -21,7 +23,7 @@ public interface {{consumerServiceInterfaceName (camelCase channelName)}} {
     /**
      * {{{operation.summary}}}
      */
-    {{#if @root.exposeMessage}}
+    {{#if exposeMessage}}
     void {{operationIdOf operation}}{{methodSuffix message operation type=(typeName message)}}(Message<{{typeName message}}> msg);
     {{else}}
     void {{operationIdOf operation}}{{methodSuffix message operation type=(typeName message)}}({{typeName message}} payload, {{typeName message}}Headers headers);

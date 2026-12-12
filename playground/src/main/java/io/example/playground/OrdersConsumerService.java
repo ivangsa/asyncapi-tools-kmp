@@ -17,7 +17,7 @@ public class OrdersConsumerService implements IOrdersConsumerService {
     public void onOrderCreated(OrderCreated payload, OrderCreatedHeaders headers) {
         log.info("OrderCreated received: orderId={} customerId={} total={} items={} source={}",
                 payload.getOrderId(), payload.getCustomerId(), payload.getTotal(),
-                payload.getItems() == null ? 0 : payload.getItems().length, headers.source());
+                payload.getItems() == null ? 0 : payload.getItems().size(), headers.source());
     }
 
     @Override

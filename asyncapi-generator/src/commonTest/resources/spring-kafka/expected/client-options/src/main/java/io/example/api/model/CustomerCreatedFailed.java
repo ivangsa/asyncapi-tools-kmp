@@ -1,7 +1,7 @@
 package io.example.api.model;
 import io.example.api.model.CustomerEventsChannel;
 import io.example.api.model.CustomerInput;
-
+import java.util.List;
 public class CustomerCreatedFailed implements CustomerEventsChannel {
   private String id;
   private CustomerInput customerInput;

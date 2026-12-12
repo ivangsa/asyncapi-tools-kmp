@@ -25,7 +25,8 @@ Same names and defaults as ZenWave `AsyncAPIGenerator`, plus the built-ins `role
 
 | option | default | |
 |---|---|---|
-| `producerApiPackage`, `consumerApiPackage`, `modelPackage` | required | no `apiPackage` fallback (see below) |
+| `modelPackage` | required | |
+| `producerApiPackage`, `consumerApiPackage` | required when the role generates producers / consumers | checked by the `requiredOption` helper in `target`s; no `apiPackage` fallback (see below) |
 | `style` | `imperative` | only value (ZenWave's is fixed too) |
 | `transactionalOutbox` | `none` | `none` (KafkaTemplate) or `modulith` (ApplicationEventPublisher) |
 | `exposeMessage`, `useEnterpriseEnvelope` | `false` | |
@@ -47,18 +48,18 @@ Template paths mirror ZenWave's resources (`kafka/...`, `shared/...`); ZenWave's
 |---|---|---|
 | `producer` | `shared/producer/mocks/EventsProducerInMemoryContext` | `src/test/java/<producerApiPackage>/EventsProducerInMemoryContext.java` |
 | `producerByService` | `shared/producer/IProducer` | `src/main/java/<producerApiPackage>/<Service><Suffix>.java` |
-| `producerByService` | `kafka/producer/outbox/none/Producer` (`transactionalOutbox=none`) | `.../Default<Service><Suffix>.java` |
-| `producerByService` | `shared/producer/outbox/modulith/Producer` (`transactionalOutbox=modulith`) | `.../Default<Service><Suffix>.java` |
+| `producerByService` | `kafka/producer/outbox/none/Producer` (`transactionalOutbox=none`) | `.../Default<Service><Suffix>.java` (`<Service><Suffix>Impl.java` when `<Service>` starts with `Default`) |
+| `producerByService` | `shared/producer/outbox/modulith/Producer` (`transactionalOutbox=modulith`) | same as above |
 | `producerByService` | `shared/producer/mocks/InMemoryEventsProducer` | `src/test/java/<producerApiPackage>/InMemory<Service><Suffix>.java` |
 | `consumerByChannel` | `shared/consumer/imperative/IServiceByChannel` | `src/main/java/<consumerApiPackage>/I<Channel>ConsumerService.java` |
 | `consumerByChannel` | `kafka/consumer/imperative/Consumer` | `src/main/java/<consumerApiPackage>/<Channel>Consumer.java` |
-| models | Modelina java, `description` preset | `src/main/java/<modelPackage>/` |
+| models | Modelina java, `collectionType: List`, `description` preset | `src/main/java/<modelPackage>/` |
 
 Script helpers (`helpers/*.js`, contract in `porting/rules/generator.md`): `naming.js` = `camelCase`, `capitalize`,
 `lower`, `partial`, `producerInterfaceName`, `producerClassName`, `producerInMemoryName`, `consumerName`,
 `consumerServiceInterfaceName`, `consumerServiceName`, `testDoubleName`; `spring-kafka.js` = `hasEnterpriseEnvelope`,
 `methodSuffix`, `hasRuntimeHeaders`, `runtimeHeadersMap`, `canGenerateKafkaKeySetter`, `hasStringKafkaKeyExpression`,
-`propertyType`, `headerPropertyTypeImports`. Built-ins replace ZenWave's `asInstanceName` (`instanceName`),
+`propertyType`, `headerPropertyTypeImports`, `channelNames`, `requiredOption`. Built-ins replace ZenWave's `asInstanceName` (`instanceName`),
 `asPackageFolder` (`dotPath`), `kebabCase`, `eq`, `ifTruthy`, `assign`, `initVisited`/`isVisited`,
 `operationMessages`.
 
@@ -69,14 +70,15 @@ Script helpers (`helpers/*.js`, contract in `porting/rules/generator.md`): `nami
   `operation.x--channel` → `channelIdOf (operationChannel operation)`; `operationMessages` takes the operation.
   `services` (producer slot) is a list: `@key` → `service.serviceName`.
 - **Handlebars.js vs handlebars.java** (the set runs on `handlebars-kmp` = handlebars.js semantics):
-  - no parent-context lookup: option/slot keys read inside `#each` use `@root.` (`@root.exposeMessage`,
-    `@root.channelName`, `@root.componentPrefix`, `@root.producerInMemory`) or `../` in partials;
+  - parent-context lookup: manifest `handlebars: {compat: true}`, so option/slot keys read inside `#each`/partials
+    need no `@root.`/`../` (as in ZenWave);
   - partials do not see block params: `message=message` is passed to `Headers` and `prepare-headers`;
   - standalone lines are stripped (handlebars.java `prettyPrint=false` keeps them): `{{~#if}}`/`{{~/if}}`-style tags
     alone on a line lost their `~` (otherwise they would join lines). Output differs from ZenWave in blank lines only.
-- **Script helpers return text only**: `channelNames` (list for `#each`) replaced by an `isVisited` loop over the
-  operations' channels (document order; ZenWave uses a `HashSet`); `headerPropertyTypeImports` returns the
-  `import ...;` lines. Script helpers cannot call built-ins, so `methodSuffix` gets the type as hash `type=(typeName message)`.
+    `ignoreStandalone: true` with ZenWave's `~` placement was tried: `~` also eats blank lines before a tag, so output
+    changed in many places; not used.
+- **Script helpers**: `channelNames` returns the operations' channel ids in first-use order (ZenWave: `HashSet`
+  order); script helpers cannot call built-ins, so `methodSuffix` gets the type as hash `type=(typeName message)`.
 - **Dynamic partials**: `{{> (partial '../../partials/x')}}` kept; the `partial` script helper maps the path to the
   partial name.
 - **Deterministic**: `@jakarta.annotation.Generated(value = "asyncapi-generator:spring-kafka")`, no `date`.
@@ -84,6 +86,10 @@ Script helpers (`helpers/*.js`, contract in `porting/rules/generator.md`): `nami
   `messageType`, which needs `x--javaType`).
 - Fixed: `IServiceByChannel` imports header property types (`headerPropertyTypeImports messages`); ZenWave's
   client-side consumer interface does not compile when headers use `date`/`date-time`/`number`.
+- Changed: producer implementation of an untagged document (service `DefaultService`) is
+  `DefaultServiceEventsProducerImpl` (ZenWave: `DefaultDefaultServiceEventsProducer`).
+- Changed: `producerApiPackage`/`consumerApiPackage` are required only when the role generates that side (ZenWave
+  defaults them to `apiPackage`).
 - Not supported: `apiPackage` fallback (ZenWave defaults `producerApiPackage`/`consumerApiPackage` to
   `{{apiPackage}}`; manifest defaults are not expressions), `modelNamePrefix`/`modelNameSuffix`, Avro / jsonSchema
   `javaType` payloads (Modelina names models), `skipFormatting` (no Java formatter).
@@ -92,5 +98,5 @@ Script helpers (`helpers/*.js`, contract in `porting/rules/generator.md`): `nami
 
 Compared with ZenWave SDK 2.11.0-SNAPSHOT (`templates=SpringKafka skipFormatting=true`) on `asyncapi-v3.yml`,
 `role=provider|client`, default options and the `client-options` set, ignoring blank lines and indentation: only the
-`@Generated` line differs, plus the `IServiceByChannel` import fix above. Models differ (Modelina vs jsonschema2pojo):
-Modelina also emits `CustomerEventsChannel` (the channel's message union).
+`@Generated` line differs, plus the `IServiceByChannel` import fix and the `...Impl` class name above. Models differ
+(Modelina vs jsonschema2pojo): Modelina also emits `CustomerEventsChannel` (the channel's message union).

@@ -65,7 +65,6 @@
               <options>
                 <role>provider</role>
                 <producerApiPackage>io.example.playground.producer</producerApiPackage>
-                <consumerApiPackage>io.example.playground.producer</consumerApiPackage>
                 <modelPackage>io.example.playground.producer.model</modelPackage>
               </options>
             </configuration>
@@ -78,7 +77,6 @@
               <outputDirectory>${project.build.directory}/generated-sources/asyncapi-client</outputDirectory>
               <options>
                 <role>client</role>
-                <producerApiPackage>io.example.playground.consumer</producerApiPackage>
                 <consumerApiPackage>io.example.playground.consumer</consumerApiPackage>
                 <modelPackage>io.example.playground.consumer.model</modelPackage>
               </options>

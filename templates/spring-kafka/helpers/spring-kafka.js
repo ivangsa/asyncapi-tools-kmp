@@ -2,6 +2,18 @@
 // Options come from the root context (options.data.root). No regexes (D15-safe, portable).
 // Upstream: zenwave-sdk plugins/asyncapi-generator templates/AsyncAPIHandlebarsHelpers.java
 
+/**
+ * Value of option [name]; an error when it is not set. The package options are needed only by the side the role
+ * generates (producers: `producerApiPackage`, consumers: `consumerApiPackage`), so the manifest cannot require them.
+ */
+function requiredOption(name, options) {
+    var value = options.data.root[name];
+    if (value == null || value === "") {
+        throw new Error("option '" + name + "' is required: role '" + options.data.root.role + "' generates code in that package");
+    }
+    return value;
+}
+
 /** true when useEnterpriseEnvelope and an operation (or one of its messages) declares an envelope java type. */
 function hasEnterpriseEnvelope(operation, options) {
     var root = options.data.root;
@@ -90,10 +102,7 @@ function propertyType(property, options) {
     return "Object";
 }
 
-/**
- * Import lines (`import java.time.Instant;`, sorted, one per line) for the header property types of the messages.
- * Adaptation: ZenWave returns the class names for an `#each`; script helpers return text only.
- */
+/** Classes to import (`java.time.Instant`, sorted) for the header property types of the messages. */
 function headerPropertyTypeImports(messages, options) {
     var values = _isList(messages) ? _toArray(messages) : _values(messages);
     var imports = [];
@@ -110,9 +119,34 @@ function headerPropertyTypeImports(messages, options) {
         }
     }
     imports.sort();
-    var lines = [];
-    for (var k = 0; k < imports.length; k++) lines.push("import " + imports[k] + ";");
-    return lines.join("\n");
+    return imports;
+}
+
+/**
+ * Ids of the operations' channels, each once, in first-use order (ZenWave: `x--channel` values through a `HashSet`).
+ * The channel id is its key in `channels` (else `components.channels`).
+ */
+function channelNames(operations, options) {
+    var document = options.data.root.asyncapi;
+    var names = [];
+    var list = _isList(operations) ? _toArray(operations) : [operations];
+    for (var i = 0; i < list.length; i++) {
+        var channel = list[i] == null ? null : list[i].channel;
+        var id = _keyOf(_get(document, ["channels"]), channel);
+        if (id == null) id = _keyOf(_get(document, ["components", "channels"]), channel);
+        if (id != null) _addUnique(names, id);
+    }
+    return names;
+}
+
+// key of value (by identity) in map, null when absent
+function _keyOf(map, value) {
+    if (map == null || value == null) return null;
+    var keys = Object.keys(map);
+    for (var i = 0; i < keys.length; i++) {
+        if (map[keys[i]] === value) return keys[i];
+    }
+    return null;
 }
 
 // header name -> runtime expression (headers in order, then the kafka binding key as kafka_messageKey)

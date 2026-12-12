@@ -34,16 +34,11 @@ public class {{producerClassName serviceName operationRoleType}} implements {{pr
 
     protected final KafkaTemplate kafkaTemplate;
     protected final ApplicationContext applicationContext;
-{{~initVisited 'channelNames'}}
-{{#each operations as |operation|}}
-{{#with (channelIdOf (operationChannel operation)) as |channelName|}}
-{{#unless (isVisited 'channelNames' channelName register=true)}}
-    @Value("${app.kafka.topics.{{@root.componentPrefix}}{{kebabCase channelName}}.topic:{{@root.componentPrefix}}{{kebabCase channelName}} {{~lower '}'}}")
+{{#each (channelNames operations) as |channelName|}}
+    @Value("${app.kafka.topics.{{componentPrefix}}{{kebabCase channelName}}.topic:{{componentPrefix}}{{kebabCase channelName}} {{~lower '}'}}")
     public String {{instanceName channelName}}TopicName;
-    @Value("${app.kafka.topics.{{@root.componentPrefix}}{{kebabCase channelName}}.timeout:10}")
+    @Value("${app.kafka.topics.{{componentPrefix}}{{kebabCase channelName}}.timeout:10}")
     public int {{instanceName channelName}}Timeout = 10;
-{{/unless}}
-{{/with}}
 {{/each}}
 
 {{#if useEnterpriseEnvelope}}

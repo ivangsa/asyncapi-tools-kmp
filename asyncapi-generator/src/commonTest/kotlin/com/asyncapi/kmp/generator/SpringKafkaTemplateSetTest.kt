@@ -84,11 +84,35 @@ class SpringKafkaTemplateSetTest {
     @Test
     fun `option-dependent templates follow transactionalOutbox`() = runTest(timeout = 5.minutes) {
         val set = springKafkaSet()
-        val producer = "src/main/java/io/example/api/producer/DefaultDefaultServiceEventsProducer.java"
+        val producer = "src/main/java/io/example/api/producer/DefaultServiceEventsProducerImpl.java"
         val none = generate(set, cases[0])[producer]!!
         val modulith = generate(set, Case("modulith", packages + "transactionalOutbox=modulith"))[producer]!!
         assertTrue("kafkaTemplate.send(record)" in none && "applicationEventPublisher" !in none)
         assertTrue("applicationEventPublisher.publishEvent(message)" in modulith && "KafkaTemplate" !in modulith)
+    }
+
+    @Test
+    fun `package options are required only by the side the role generates`() = runTest(timeout = 5.minutes) {
+        val set = springKafkaSet()
+        val model = packages.take(1)
+        // ZenWave's document has send and receive operations: provider and client generate both sides
+        for (role in listOf("provider", "client")) {
+            for (missing in listOf("producerApiPackage", "consumerApiPackage")) {
+                val options = assertNotNull(set.manifest.resolveOptions(packages.filter { !it.startsWith(missing) } + "role=$role").values)
+                val result = TemplateGenerator().generate(parseAsyncApiFile("$root/asyncapi-v3.yml"), set, options, MemoryOutput())
+                val error = result.diagnostics.first()
+                assertEquals(TemplateGenerator.TEMPLATE_FAILED, error.code)
+                assertTrue("option '$missing' is required: role '$role'" in error.message, error.message)
+            }
+        }
+        // send-only document: the provider needs no consumer package
+        val sendOnly = parseAsyncApiFile("${TestPaths.REPO}/playground/apis/asyncapi.yml")
+        val provider = assertNotNull(set.manifest.resolveOptions(model + "producerApiPackage=p" + "role=provider").values)
+        val output = MemoryOutput()
+        assertEquals(emptyList(), TemplateGenerator().generate(sendOnly, set, provider, output).diagnostics)
+        assertTrue(output.files.keys.any { it.startsWith("src/main/java/p/") })
+        val client = assertNotNull(set.manifest.resolveOptions(model + "consumerApiPackage=c" + "role=client").values)
+        assertEquals(emptyList(), TemplateGenerator().generate(sendOnly, set, client, MemoryOutput()).diagnostics)
     }
 
     @Test

@@ -14,8 +14,8 @@
         {{#if header.description}}
         /** {{{header.description}}} */
         {{/if}}
-        {{#if ../isProducer}}
-        public {{typeName ../message}}Headers {{instanceName @key}}({{propertyType header}} {{instanceName @key}}) {
+        {{#if isProducer}}
+        public {{typeName message}}Headers {{instanceName @key}}({{propertyType header}} {{instanceName @key}}) {
             return set("{{@key}}", {{instanceName @key}});
         }
         {{else}}

@@ -32,7 +32,7 @@ public class {{producerInMemoryName serviceName operationRoleType}} implements {
     }
 
 {{#each operations as |operation|}}
-    public String {{operationIdOf operation}}BindingName = "{{@root.componentPrefix}}{{kebabCase (operationIdOf operation)}}{{@root.componentSuffix}}";
+    public String {{operationIdOf operation}}BindingName = "{{componentPrefix}}{{kebabCase (operationIdOf operation)}}{{componentSuffix}}";
 {{/each}}
 
 {{#if useEnterpriseEnvelope}}
