@@ -213,6 +213,7 @@ CLI + generator (grilling 2026-12-07). Functional spec: `.upstream/cli` (v6.3.1)
 - **Fallback:** if the port stalls, `expect/actual` Rhino (JVM) / native JS (Node).
 - **Sourcing (amended):** karate-v2 `karate-js` code is migrated (sourced) into `js-interpreter-kmp`, never consumed as a dependency: no `io.karatelabs:*` artifact anywhere in the build; MIT copyright kept in the module's `NOTICE` + `Upstream:` KDoc per file; pin = `.upstream/karate` (v2.1.4), re-sync by diffing pins. Divergences (quirk fixes D19, dropped Java interop/async) are ours.
 - **Shared library (amended):** `js-interpreter-kmp` is the common JS engine for this repo and for ZenWave SDK (JVM, handlebars.java): published `com.asyncapi.kmp:js-interpreter-kmp` (`-jvm` artifact) with a Java-friendly public API (D9). The script-helper contract (G.012: `helpers/*.js`, function name = helper name, args = params + hash/options view) is documented in `porting/rules/generator.md` so other engines implement the same contract.
+- **Amended (list returns):** script helpers may return arrays / plain objects as list / map template values (additive; contract in `porting/rules/generator.md`).
 - **Why:** helpers become data that travel with the set; same interpreter and behavior on every runtime; test262 = mechanical oracle.
 
 ## D39 — Built-in template sets: markdown and html

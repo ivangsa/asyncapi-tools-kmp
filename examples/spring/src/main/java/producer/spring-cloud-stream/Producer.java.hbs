@@ -1,0 +1,82 @@
+package {{producerApiPackage}};
+
+import java.util.Map;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cloud.stream.function.StreamBridge;
+import org.springframework.context.ApplicationContext;
+import org.springframework.messaging.Message;
+import org.springframework.messaging.MessageHeaders;
+import org.springframework.messaging.support.MessageBuilder;
+import org.springframework.stereotype.Component;
+
+{{#if modelPackage}}
+import {{modelPackage}}.*;
+{{/if}}
+
+/**
+ * {{asyncapi.description}}
+ */
+@Component("{{componentPrefix}}{{producerClassName serviceName operationRoleType}}")
+@jakarta.annotation.Generated(value = "asyncapi-generator:spring")
+{{#if generatedAnnotationClass}}
+@{{generatedAnnotationClass}}
+{{/if}}
+public class {{producerClassName serviceName operationRoleType}} implements {{producerInterfaceName serviceName operationRoleType}} {
+
+    protected Logger log = LoggerFactory.getLogger(getClass());
+
+    protected final StreamBridge streamBridge;
+    protected final ApplicationContext applicationContext;
+{{#each (channelNames operations) as |channelName|}}
+    public String {{instanceName channelName}}BindingName = "{{componentPrefix}}{{kebabCase channelName}}{{componentSuffix}}-out";
+{{/each}}
+{{#if useEnterpriseEnvelope}}
+
+    public EnvelopeWrapper envelopeWrapper;
+{{/if}}
+
+    public {{producerClassName serviceName operationRoleType}}(StreamBridge streamBridge, ApplicationContext applicationContext) {
+        this.streamBridge = streamBridge;
+        this.applicationContext = applicationContext;
+    }
+{{#if useEnterpriseEnvelope}}
+
+    @Autowired(required = false)
+    public void setEnvelopeWrapper(EnvelopeWrapper envelopeWrapper) {
+        this.envelopeWrapper = envelopeWrapper;
+    }
+{{/if}}
+{{#each operations as |operation|}}
+    {{#each (operationMessages operation) as |message|}}
+
+    /**
+     * {{operation.summary}}
+     */
+    public boolean {{operationIdOf operation}}{{methodSuffix message operation type=(typeName message) producer=true}}({{typeName message}} payload, {{typeName message}}Headers headers) {
+        log.debug("Sending message to topic: {}", {{instanceName (channelIdOf (operationChannel operation))}}BindingName);
+{{> prepare-headers message=message}}
+        Message message = MessageBuilder.createMessage({{#if (hasEnterpriseEnvelope operation)}}wrap(wrapNullPayload(payload)){{else}}wrapNullPayload(payload){{/if}}, new MessageHeaders(_headers));
+        return streamBridge.send({{instanceName (channelIdOf (operationChannel operation))}}BindingName, message);
+    }
+    {{/each}}
+{{/each}}
+{{#if useEnterpriseEnvelope}}
+
+    protected Object wrap(Object payload) {
+        if(envelopeWrapper != null) {
+            return envelopeWrapper.wrap(payload);
+        }
+        return payload;
+    }
+
+    public interface EnvelopeWrapper {
+        public Object wrap(Object payload);
+    }
+{{/if}}
+
+{{> wrapNullPayload}}
+{{> runtime-headers}}
+}

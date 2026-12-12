@@ -1,0 +1,18 @@
+package {{producerApiPackage}};
+
+@jakarta.annotation.Generated(value = "asyncapi-generator:spring")
+{{#if generatedAnnotationClass}}
+@{{generatedAnnotationClass}}
+{{/if}}
+public class EventsProducerInMemoryContext {
+
+{{#each services as |service|}}
+{{#with (producerInMemoryName service.serviceName service.operationRoleType) as |producerInMemory|}}
+    private {{producerInMemory}} {{instanceName producerInMemory}} = new {{producerInMemory}}();
+
+    public {{producerInMemory}} {{instanceName (producerInterfaceName service.serviceName service.operationRoleType)}}() {
+        return {{instanceName producerInMemory}};
+    }
+{{/with}}
+{{/each}}
+}

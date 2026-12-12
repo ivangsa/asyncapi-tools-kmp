@@ -46,7 +46,8 @@ public enum class TemplateSlot(public val id: String) {
  * One `templates[]` entry of a **Manifest**: render [template] once per [slot] item into [target].
  *
  * @property slot where the template is rendered
- * @property template path of the template file, relative to the set root (`.hbs` = rendered, else copied as-is)
+ * @property template path of the template file, relative to the set root (`.hbs` = rendered, else copied as-is); with
+ * `{{` an expression rendered once per run with the options (not slot keys), e.g. `producer/{{flavor}}/Producer.java.hbs`
  * @property target output path expression (Handlebars, rendered per slot item)
  * @property condition manifest key `when`: expression deciding per slot item whether the entry applies (evaluated by
  * the slot walker); `null` = always

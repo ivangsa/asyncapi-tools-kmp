@@ -1,5 +1,6 @@
 package com.asyncapi.kmp.generator
 
+import com.asyncapi.kmp.handlebars.CompileOptions
 import com.asyncapi.kmp.modelina.config.ModelinaConfig
 import com.asyncapi.kmp.parser.AsyncApiDiagnostic
 import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
@@ -17,6 +18,7 @@ import kotlin.jvm.JvmStatic
  * options:                           # documented, typed options (-p name=value, --config)
  *   packageName: {type: string, description: Java package, required: true}
  *   style: {type: enum, values: [imperative, reactive], default: imperative}
+ * handlebars: {compat: true, ignoreStandalone: true}  # optional compile options (all false by default)
  * models:                           # optional Modelina config (D29)
  *   target: "src/main/java/{{dotPath packageName}}/model"   # optional output directory (expression), default: output root
  *   language: java
@@ -35,6 +37,7 @@ import kotlin.jvm.JvmStatic
  * @property models Modelina config generated with the set (as written, expressions not rendered), `null` = no models
  * @property modelsTarget `models.target`: output directory of the models (expression rendered with the options),
  * `null` = output root
+ * @property handlebars Handlebars compile options of templates, partials, `target`, `when` and `models` expressions
  *
  * Upstream: zenwave-sdk `templating.sets.TemplateSetManifest`, `TemplateSetManifestParser` (`zenwave-templates.yml`);
  * generator `lib/templates/config/validator.js` (required/unknown params)
@@ -49,6 +52,7 @@ public class TemplateSetManifest internal constructor(
     public val modelsTarget: String? = null,
     /** `models` map without `target`: rendered per run (string values may hold `{{ }}` expressions), then decoded. */
     internal val modelsSource: Map<String, Any?>? = null,
+    public val handlebars: HandlebarsOptions = HandlebarsOptions(),
 ) {
     private val range: VersionRange? = asyncapi?.let { VersionRange.parse(it) }
 
@@ -202,6 +206,37 @@ public class TemplateSetManifest internal constructor(
         @JvmStatic
         @JvmOverloads
         public fun fromMap(value: Any?, source: String = FILE_NAME): ManifestResult = ManifestDecoder(source).decode(value)
+    }
+}
+
+/**
+ * Manifest `handlebars`: handlebars.js compile options a set may turn on, to port handlebars.java templates as they
+ * are. All `false` by default (handlebars.js behavior).
+ *
+ * @property compat a simple name not found in the current context is looked up in the parent contexts (handlebars.js
+ * `compat`; handlebars.java resolves parent scopes by default), so no `@root.`/`../` is needed inside blocks
+ * @property ignoreStandalone tags alone on a line keep the line's whitespace and line break (handlebars.js
+ * `ignoreStandalone`; handlebars.java `prettyPrint=false`, its default)
+ * @property preventIndent standalone partials are not indented (handlebars.js `preventIndent`)
+ */
+public class HandlebarsOptions @JvmOverloads constructor(
+    public val compat: Boolean = false,
+    public val ignoreStandalone: Boolean = false,
+    public val preventIndent: Boolean = false,
+) {
+    internal fun compileOptions(noEscape: Boolean, srcName: String? = null): CompileOptions = CompileOptions(
+        compat = compat,
+        ignoreStandalone = ignoreStandalone,
+        preventIndent = preventIndent,
+        noEscape = noEscape,
+        srcName = srcName,
+    )
+
+    override fun toString(): String = "HandlebarsOptions(compat=$compat, ignoreStandalone=$ignoreStandalone, preventIndent=$preventIndent)"
+
+    internal companion object {
+        /** Manifest keys, in documentation order. */
+        val KEYS: Set<String> = linkedSetOf("compat", "ignoreStandalone", "preventIndent")
     }
 }
 

@@ -31,6 +31,7 @@ internal class ManifestDecoder(private val source: String) {
         }
         val options = options(root["options"])
         val templates = templates(root["templates"])
+        val handlebars = root["handlebars"]?.let { handlebars(it) } ?: HandlebarsOptions()
         val modelsMap = root["models"]?.let { obj(it, "/models") }
         val modelsTarget = modelsMap?.let { string(it, MODELS_TARGET, "/models", required = false) }
         val modelsSource = modelsMap?.filterKeys { it != MODELS_TARGET }
@@ -39,7 +40,7 @@ internal class ManifestDecoder(private val source: String) {
             error("", "template set declares no templates and no models")
         }
         val failed = diagnostics.any { it.severity == AsyncApiDiagnosticSeverity.ERROR }
-        return result(if (failed || name == null) null else TemplateSetManifest(name, description, asyncapi, options, templates, models, modelsTarget, modelsSource))
+        return result(if (failed || name == null) null else TemplateSetManifest(name, description, asyncapi, options, templates, models, modelsTarget, modelsSource, handlebars))
     }
 
     private fun result(manifest: TemplateSetManifest?) = ManifestResult(manifest, diagnostics.toList())
@@ -107,6 +108,16 @@ internal class ManifestDecoder(private val source: String) {
         val overwrite = boolean(map, "overwrite", pointer) ?: true
         if (slot == null || template == null || target == null) return null
         return TemplateEntry(slot, template, target, condition, overwrite)
+    }
+
+    private fun handlebars(value: Any): HandlebarsOptions? {
+        val map = obj(value, "/handlebars") ?: return null
+        unknownKeys(map, "/handlebars", HandlebarsOptions.KEYS)
+        return HandlebarsOptions(
+            compat = boolean(map, "compat", "/handlebars") ?: false,
+            ignoreStandalone = boolean(map, "ignoreStandalone", "/handlebars") ?: false,
+            preventIndent = boolean(map, "preventIndent", "/handlebars") ?: false,
+        )
     }
 
     private fun models(value: Any): ModelinaConfig? =
@@ -182,7 +193,7 @@ internal class ManifestDecoder(private val source: String) {
         /** `models.target`: output directory of the models (expression); the other `models` keys are the Modelina config. */
         const val MODELS_TARGET = "target"
 
-        val ROOT_KEYS = linkedSetOf("name", "description", "asyncapi", "options", "models", "templates")
+        val ROOT_KEYS = linkedSetOf("name", "description", "asyncapi", "options", "handlebars", "models", "templates")
         val OPTION_KEYS = linkedSetOf("type", "description", "default", "required", "values")
         val TEMPLATE_KEYS = linkedSetOf("slot", "template", "target", "when", "overwrite")
 

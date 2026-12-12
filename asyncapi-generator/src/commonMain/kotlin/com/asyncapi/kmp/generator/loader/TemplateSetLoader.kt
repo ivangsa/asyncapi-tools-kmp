@@ -228,7 +228,8 @@ public class TemplateSetLoader @JvmOverloads constructor(
         val manifest = result.manifest ?: return null
         var ok = true
         for ((i, entry) in manifest.templates.withIndex()) {
-            if (entry.template !in sorted) {
+            // expression paths (`{{flavor}}`) are resolved and checked per run (TemplateGenerator)
+            if ("{{" !in entry.template && entry.template !in sorted) {
                 ok = false
                 diagnostics += loadError(
                     FILE_MISSING, "template file '${entry.template}' not found in set '${manifest.name}'", TemplateSetManifest.FILE_NAME,

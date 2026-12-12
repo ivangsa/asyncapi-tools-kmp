@@ -14,7 +14,8 @@ Context: [asyncapi/community#3664](https://github.com/asyncapi/community/issues/
 | [asyncapi-generator](asyncapi-generator) | `asyncapi-generator` | - | template-set generator (D34–D40), built-in `markdown` set |
 | [asyncapi-generator-html](asyncapi-generator-html) | `asyncapi-generator-html` | - | built-in `html` set (D39; ~3 MB react-component bundle) |
 | [asyncapi-maven-plugin](asyncapi-maven-plugin) | `asyncapi-maven-plugin` | - | Maven goals `models`, `generate` |
-| [templates](templates) | - | - | example template sets (`spring-kafka`), plain files |
+| [templates](templates) | - | - | example template sets (`java`: Spring Kafka / Spring Cloud Stream flavors), plain files |
+| [playground](playground) | - | - | end-to-end examples per stack ([spring](playground/spring): Maven plugin + CLI), not in the Gradle build |
 
 Rules:
 - `asyncapi-modelina` does not depend on `asyncapi-parser`. Both share the resolved map-of-maps contract.
@@ -33,9 +34,12 @@ jbang asyncapi@asyncapi/asyncapi-tools-kmp generate models java asyncapi.yml -o 
 
 # JVM 17+, fat jar from the GitHub release
 java -jar asyncapi-cli-<version>-all.jar generate fromTemplate asyncapi.yml markdown -o docs
+
+# example set: Spring producers/consumers + models (flavor spring-kafka | spring-cloud-stream)
+asyncapi generate fromTemplate asyncapi.yml examples/spring -o out -p flavor=spring-cloud-stream   -p modelPackage=com.example.model -p producerApiPackage=com.example.producer -p consumerApiPackage=com.example.consumer
 ```
 
-Template sets: built-in name (`markdown`, `html`), directory (e.g. [templates/spring-kafka](templates/spring-kafka)),
+Template sets: built-in name (`markdown`, `html`), directory (e.g. [examples/spring](examples/spring)),
 `.zip`, https zip, `git+https://...`, and on the JVM `classpath:`/`jar:`.
 
 ## Usage from Maven
@@ -121,7 +125,8 @@ Same for `generate fromTemplate <file> <set> -o <dir>`.
 
 ```
 build-logic/              convention plugins: asyncapi.kmp-library, asyncapi.publish, asyncapi.fat-jar, asyncapi.maven-plugin
-templates/                example template sets (not built-in)
+templates/                example template sets (not built-in): java (spring-kafka, spring-cloud-stream flavors)
+playground/<stack>/       end-to-end examples (spring: plain Maven project), not in the Gradle build
 gradle/libs.versions.toml shared version catalog
 gradle.properties         version of every module (one release train, RELEASING.md)
 <module>/gradle.properties  POM metadata

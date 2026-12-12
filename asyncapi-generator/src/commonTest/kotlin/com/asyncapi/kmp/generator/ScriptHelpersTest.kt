@@ -133,6 +133,59 @@ class ScriptHelpersTest {
     }
 
     @Test
+    fun `arrays and plain objects are template values`() = runTest {
+        val script = """
+            function names(ops) { var out = []; for (var i = 0; i < ops.length; i++) if (out.indexOf(ops[i].ch) < 0) out.push(ops[i].ch); return out; }
+            function point() { return { x: 1, y: [2, 3], nested: { z: "z" } }; }
+            function empty() { return []; }
+            function dates() { return new Date(0); }
+            function jsMap() { return new Map(); }
+            function fn() { return function () {}; }
+        """.trimIndent()
+        val ops = listOf(mapOf("ch" to "a"), mapOf("ch" to "b"), mapOf("ch" to "a"))
+        val r = run(
+            "{{#each (names ops)}}[{{this}}{{#if @last}}.{{/if}}]{{/each}} {{names ops}} {{#with (point)}}{{x}}-{{y.[1]}}-{{nested.z}}{{/with}} " +
+                "{{point}} {{lookup (names ops) 1}} {{#if (empty)}}E{{else}}e{{/if}} {{#each (point)}}{{@key}};{{/each}} " +
+                "{{#if (dates)}}D{{/if}} {{jsMap}} {{#if (fn)}}F{{/if}}",
+            script,
+            mapOf("ops" to ops),
+        )
+        assertEquals("[a][b.] a,b 1-3-z [object Object] b e x;y;nested; D [object Map] F", r.text)
+    }
+
+    @Test
+    fun `views passed in come back by identity`() = runTest {
+        val shared = linkedMapOf<String, Any?>("name" to "s")
+        val list = listOf(shared, "x")
+        val seen = mutableListOf<Any?>()
+        val generator = TemplateGenerator(
+            listOf(
+                object : HelperLibrary {
+                    override fun register(handlebars: com.asyncapi.kmp.handlebars.Handlebars, semantics: AsyncApiSemantics) {
+                        handlebars.registerHelper("record", com.asyncapi.kmp.handlebars.Helper { _, options -> seen += options.params[0]; "" })
+                    }
+                    override val helperNames: Set<String> = setOf("record")
+                },
+            ),
+        )
+        val script = """
+            function same(v) { return v; }
+            function first(l) { return l[0]; }
+            function wrap(l) { return [l, l[0]]; }
+            function pick(m) { return { m: m }; }
+        """.trimIndent()
+        val r = run(
+            "{{record (same shared)}}{{record (same list)}}{{record (first list)}}{{#each (wrap list)}}{{record this}}{{/each}}{{#with (pick shared)}}{{record m}}{{/with}}",
+            script,
+            mapOf("shared" to shared, "list" to list),
+            generator,
+        )
+        assertEquals("", r.text)
+        assertEquals(6, seen.size)
+        assertTrue(seen[0] === shared && seen[1] === list && seen[2] === shared && seen[3] === list && seen[4] === shared && seen[5] === shared, seen.toString())
+    }
+
+    @Test
     fun `undefined and null render empty`() = runTest {
         val r = run("[{{u}}][{{n}}][{{{n}}}]{{#if (n)}}X{{/if}}", "function u() {}\nfunction n() { return null; }")
         assertEquals("[][][]", r.text)

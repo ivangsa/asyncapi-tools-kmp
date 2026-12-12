@@ -11,6 +11,7 @@ import com.asyncapi.kmp.parser.AsyncApiDiagnostic
 import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
 import io.zenwave360.js.JsEngine
 import io.zenwave360.js.JsException
+import io.zenwave360.js.JsFunctionHandle
 
 /**
  * Script helpers of a set (D38, G.012): its `helpers/` scripts (`.js`) evaluated once, in path order, in one sandboxed
@@ -18,9 +19,12 @@ import io.zenwave360.js.JsException
  * Handlebars helper of the same name. Contract: `porting/rules/generator.md` (shared with ZenWave SDK).
  *
  * Call: `name(...params, options)` with `options` = `{hash, data: {root}, name}`; maps and lists are the engine's
- * live read-only views (lazy, identity-based: cyclic documents are never copied or walked). Result:
- * [JsEngine.callHelper] (string as is, boolean/number as values, `undefined`/`null` → empty, other values → JS
- * `String()`); Handlebars escapes strings in `{{ }}`. Block use (`{{#name}}`) is an error (v1).
+ * live read-only views (lazy, identity-based: cyclic documents are never copied or walked). Result: string as is,
+ * boolean/number as values, `undefined`/`null` → `null`; an array or plain object (own `toString`, not overridden) →
+ * a template value: list/map (a view passed in comes back as the host object itself, a JS-built one as the engine's
+ * live read-only view), usable in subexpressions, `#each`, `#with`, and printed like JS `String()` (`a,b`,
+ * `[object Object]`); any other value (`Date`, `Map`, `Set`, function, object with its own `toString`) → JS
+ * `String()`. Handlebars escapes strings in `{{ }}`. Block use (`{{#name}}`) is an error (v1).
  *
  * Every `eval` and each call runs under [MAX_STEPS] and [TIMEOUT_MILLIS].
  *
@@ -87,11 +91,29 @@ internal object ScriptHelpers {
             }
         }
         if (!ok) return false
-        for (name in helpers) handlebars.registerHelper(name, scriptHelper(engine, name))
+        engine.eval(RESULT_WRAPPER, "<asyncapi-generator>")
+        for (name in helpers) handlebars.registerHelper(name, scriptHelper(engine, name, engine.get(name) as JsFunctionHandle))
         return true
     }
 
-    private fun scriptHelper(engine: JsEngine, name: String) = Helper { _, options ->
+    /** Calls `fn(...args)`; keeps arrays and plain objects (lists/maps), any other object → `String(v)`. */
+    private const val CALL = "_asyncapi\$callHelper"
+    private val RESULT_WRAPPER = """
+        function $CALL(fn, args) {
+            var v = fn.apply(undefined, args);
+            if (v === undefined || v === null) return null;
+            var t = typeof v;
+            if (t === "string" || t === "number" || t === "boolean") return v;
+            if (t === "object") {
+                if (Array.isArray(v) && v.toString === Array.prototype.toString) return v;
+                var p = Object.getPrototypeOf(v);
+                if ((p === Object.prototype || p === null) && v.toString === Object.prototype.toString) return v;
+            }
+            return String(v);
+        }
+    """.trimIndent()
+
+    private fun scriptHelper(engine: JsEngine, name: String, fn: JsFunctionHandle) = Helper { _, options ->
         if (options.fn != null) {
             throw HandlebarsException("script helper '$name' cannot be used as a block helper (inline helpers only)")
         }
@@ -102,10 +124,11 @@ internal object ScriptHelpers {
             "data" to linkedMapOf("root" to options.data?.get("root")),
             "name" to name,
         )
-        val args = arrayOfNulls<Any?>(options.params.size + 1)
-        options.params.forEachIndexed { i, value -> args[i] = hostValue(value) }
-        args[options.params.size] = jsOptions
-        engine.callHelper(name, *args) // numbers print as JS `String(n)` (handlebars-kmp)
+        val args = ArrayList<Any?>(options.params.size + 1)
+        for (value in options.params) args += hostValue(value)
+        args += jsOptions
+        // numbers print as JS `String(n)`, lists/maps like JS `String()` (handlebars-kmp)
+        engine.call(CALL, fn, args)
     }
 
     /** Handlebars' `undefined` → `null`; a [SafeString] → its text; anything else as is (maps/lists become views). */
