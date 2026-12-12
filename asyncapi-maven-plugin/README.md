@@ -74,7 +74,7 @@ plugin dependency; it is read from the jar in place. The input may come from a j
       <goals><goal>generate</goal></goals>
       <configuration>
         <inputSpec>classpath:apis/orders/asyncapi.yml</inputSpec>
-        <templateSet>classpath:asyncapi-sets/spring-kafka</templateSet>
+        <templateSet>classpath:asyncapi-sets/java</templateSet>
         <options>
           <basePackage>com.example.orders</basePackage>
         </options>
