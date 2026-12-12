@@ -1,0 +1,84 @@
+package {{producerApiPackage}};
+
+import java.util.Map;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.messaging.Message;
+import org.springframework.messaging.MessageHeaders;
+import org.springframework.messaging.support.MessageBuilder;
+import org.springframework.stereotype.Component;
+
+{{#if modelPackage}}
+import {{modelPackage}}.*;
+{{/if}}
+
+/**
+ * {{asyncapi.description}}
+ */
+@Component("{{componentPrefix}}{{producerClassName serviceName operationRoleType}}")
+@jakarta.annotation.Generated(value = "asyncapi-generator:java")
+{{#if generatedAnnotationClass}}
+@{{generatedAnnotationClass}}
+{{/if}}
+public class {{producerClassName serviceName operationRoleType}} implements {{producerInterfaceName serviceName operationRoleType}} {
+
+    protected Logger log = LoggerFactory.getLogger(getClass());
+
+    protected final ApplicationEventPublisher applicationEventPublisher;
+    protected final ApplicationContext applicationContext;
+{{#each operations as |operation|}}
+    public String {{operationIdOf operation}}BindingName = "{{componentPrefix}}{{kebabCase (operationIdOf operation)}}{{componentSuffix}}-out";
+{{/each}}
+{{#if useEnterpriseEnvelope}}
+
+    public EnvelopeWrapper envelopeWrapper;
+{{/if}}
+
+    public {{producerClassName serviceName operationRoleType}}(ApplicationEventPublisher applicationEventPublisher, ApplicationContext applicationContext) {
+        this.applicationEventPublisher = applicationEventPublisher;
+        this.applicationContext = applicationContext;
+    }
+{{#if useEnterpriseEnvelope}}
+
+    @Autowired(required = false)
+    public void setEnvelopeWrapper(EnvelopeWrapper envelopeWrapper) {
+        this.envelopeWrapper = envelopeWrapper;
+    }
+{{/if}}
+{{#each operations as |operation|}}
+    {{#each (operationMessages operation) as |message|}}
+
+    /**
+     * {{operation.summary}}
+     */
+    public boolean {{operationIdOf operation}}{{methodSuffix message operation type=(typeName message) producer=true}}({{typeName message}} payload, {{typeName message}}Headers headers) {
+        log.debug("Sending message (via applicationEventPublisher) to scs binding: {}", {{operationIdOf operation}}BindingName);
+{{> prepare-headers message=message}}
+        _headers.put("spring.cloud.stream.sendto.destination", {{operationIdOf operation}}BindingName);
+        Message message = MessageBuilder.createMessage({{#if (hasEnterpriseEnvelope operation)}}wrap(wrapNullPayload(payload)){{else}}wrapNullPayload(payload){{/if}}, new MessageHeaders(_headers));
+        applicationEventPublisher.publishEvent(message);
+        return true;
+    }
+    {{/each}}
+{{/each}}
+{{#if useEnterpriseEnvelope}}
+
+    protected Object wrap(Object payload) {
+        if(envelopeWrapper != null) {
+            return envelopeWrapper.wrap(payload);
+        }
+        return payload;
+    }
+
+    public interface EnvelopeWrapper {
+        public Object wrap(Object payload);
+    }
+{{/if}}
+
+{{> wrapNullPayload}}
+{{> runtime-headers}}
+}

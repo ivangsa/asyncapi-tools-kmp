@@ -1,0 +1,31 @@
+
+    static class {{typeName message}}Headers extends java.util.HashMap<String, Object> {
+    {{#if isProducer}}
+        {{#if (hasRuntimeHeaders message)}}
+        static java.util.Map<String, String> _runtimeheaders = java.util.Map.ofEntries({{runtimeHeadersMap message}});
+        {{/if}}
+        {{#if (canGenerateKafkaKeySetter message)}}
+        public {{typeName message}}Headers withKafkaKey(Object key) {
+            return set("kafka_messageKey", key);
+        }
+        {{/if}}
+    {{/if}}
+    {{#each message.headers.properties as |header|}}
+        {{#if header.description}}
+        /** {{header.description}} */
+        {{/if}}
+        {{#if isProducer}}
+        public {{typeName message}}Headers {{instanceName @key}}({{propertyType header}} {{instanceName @key}}) {
+            return set("{{@key}}", {{instanceName @key}});
+        }
+        {{else}}
+        public {{propertyType header}} {{instanceName @key}}() {
+            return ({{propertyType header}}) get("{{ifTruthy (eq @key 'kafka_messageKey') 'kafka_receivedMessageKey' @key}}");
+        }
+        {{/if}}
+    {{/each}}
+        public {{typeName message}}Headers set(String header, Object value) {
+            put(header, value);
+            return this;
+        }
+    }

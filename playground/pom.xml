@@ -17,7 +17,7 @@
   <properties>
     <java.version>21</java.version>
     <asyncapi-tools.version>1.0.0-SNAPSHOT</asyncapi-tools.version>
-    <templateSet>${project.basedir}/../templates/spring-kafka</templateSet>
+    <templateSet>${project.basedir}/../templates/java</templateSet>
   </properties>
 
   <dependencies>
