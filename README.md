@@ -4,20 +4,69 @@ AsyncAPI tooling for Kotlin Multiplatform. One Kotlin codebase for JVM (Java/Kot
 
 Context: [asyncapi/community#3664](https://github.com/asyncapi/community/issues/3664).
 
-| Module | Artifact | npm | Status |
+| Module | Maven (`com.asyncapi.kmp:`) | npm | What |
 |---|---|---|---|
-| [asyncapi-parser](asyncapi-parser) | `com.asyncapi.kmp:asyncapi-parser` | `@asyncapi/parser-kmp` | imported from `ZenWave360/asyncapi-parser-kmp` (history kept) |
-| [asyncapi-modelina](asyncapi-modelina) | `com.asyncapi.kmp:asyncapi-modelina` | `@asyncapi/modelina-kmp` | skeleton |
-| [asyncapi-cli](asyncapi-cli) | `com.asyncapi.kmp:asyncapi-cli` | `@asyncapi/cli-kmp` | skeleton |
-| [handlebars-kmp](handlebars-kmp) | `com.asyncapi.kmp:handlebars-kmp` | - | D37; spec suites on by default (`-Phandlebars.spec=false` to skip) |
-| [asyncapi-tools](asyncapi-tools) | `com.asyncapi.kmp:asyncapi-tools` | - | optimize (`@asyncapi/optimizer` 2.0.1); diff TBD (C.015) |
-| [asyncapi-generator](asyncapi-generator) | `com.asyncapi.kmp:asyncapi-generator` | - | template-set SDK generator (D34–D40) |
-| [asyncapi-generator-html](asyncapi-generator-html) | `com.asyncapi.kmp:asyncapi-generator-html` | - | built-in `html` set (D39; ~3 MB react-component bundle): `HtmlTemplateSet.register(...)` + `HtmlTemplateSet.HELPERS` |
-| [asyncapi-maven-plugin](asyncapi-maven-plugin) | `com.asyncapi.kmp:asyncapi-maven-plugin` | - | Maven goals `models`, `generate` (asyncapi-cli generation API) |
+| [asyncapi-parser](asyncapi-parser) | `asyncapi-parser` | - | AsyncAPI 2.x/3.x parser, validation (parser-js parity) |
+| [asyncapi-modelina](asyncapi-modelina) | `asyncapi-modelina` | - | Modelina port: models for every upstream language |
+| [asyncapi-cli](asyncapi-cli) | `asyncapi-cli` (+ `-all.jar`) | `@asyncapi/cli-kmp` | `asyncapi` CLI (`@asyncapi/cli` 6.3.1 commands) + generation API for JVM |
+| [handlebars-kmp](handlebars-kmp) | `handlebars-kmp` | - | Handlebars.js port (D37) |
+| [asyncapi-tools](asyncapi-tools) | `asyncapi-tools` | - | optimize (`@asyncapi/optimizer`), diff (`@asyncapi/diff`) |
+| [asyncapi-generator](asyncapi-generator) | `asyncapi-generator` | - | template-set generator (D34–D40), built-in `markdown` set |
+| [asyncapi-generator-html](asyncapi-generator-html) | `asyncapi-generator-html` | - | built-in `html` set (D39; ~3 MB react-component bundle) |
+| [asyncapi-maven-plugin](asyncapi-maven-plugin) | `asyncapi-maven-plugin` | - | Maven goals `models`, `generate` |
+| [templates](templates) | - | - | example template sets (`spring-kafka`), plain files |
 
 Rules:
 - `asyncapi-modelina` does not depend on `asyncapi-parser`. Both share the resolved map-of-maps contract.
 - `asyncapi-cli` orchestrates parser + modelina + generator (+ `asyncapi-generator-html`).
+
+## Usage from the command line
+
+Same commands and flags as `@asyncapi/cli` (`asyncapi --help`). Three distributions of one CLI:
+
+```bash
+# Node.js 18+
+npx @asyncapi/cli-kmp validate asyncapi.yml          # or: npm i -g @asyncapi/cli-kmp && asyncapi ...
+
+# JVM 17+ via jbang (alias of jbang-catalog.json)
+jbang asyncapi@asyncapi/asyncapi-tools-kmp generate models java asyncapi.yml -o out --packageName com.example
+
+# JVM 17+, fat jar from the GitHub release
+java -jar asyncapi-cli-<version>-all.jar generate fromTemplate asyncapi.yml markdown -o docs
+```
+
+Template sets: built-in name (`markdown`, `html`), directory (e.g. [templates/spring-kafka](templates/spring-kafka)),
+`.zip`, https zip, `git+https://...`, and on the JVM `classpath:`/`jar:`.
+
+## Usage from Maven
+
+[asyncapi-maven-plugin](asyncapi-maven-plugin/README.md): goal `models` (= `generate models`) and `generate`
+(= `generate fromTemplate`); generated sources are added to the build.
+
+```xml
+<plugin>
+  <groupId>com.asyncapi.kmp</groupId>
+  <artifactId>asyncapi-maven-plugin</artifactId>
+  <version>${asyncapi-tools.version}</version>
+  <executions>
+    <execution>
+      <goals><goal>models</goal></goals>
+      <configuration>
+        <inputSpec>src/main/asyncapi/asyncapi.yml</inputSpec>
+        <models>
+          <language>java</language>
+          <packageName>com.example.model</packageName>
+        </models>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+```
+
+## Usage from Node.js
+
+Through the CLI (`@asyncapi/cli-kmp`, above). The libraries are not published to npm yet; the parser's JS target
+exports `parseAsyncApiText` ([asyncapi-parser](asyncapi-parser/README.md)).
 
 ## Usage from Java
 
@@ -66,12 +115,13 @@ sourceSets.main { java.srcDir(layout.buildDirectory.dir("generated/asyncapi")) }
 tasks.compileJava { dependsOn(asyncapiModels) }
 ```
 
-Same for `generate fromTemplate <file> <set> -o <dir>`. Maven: [asyncapi-maven-plugin](asyncapi-maven-plugin).
+Same for `generate fromTemplate <file> <set> -o <dir>`.
 
 ## Layout
 
 ```
-build-logic/              convention plugins: asyncapi.kmp-library, asyncapi.publish
+build-logic/              convention plugins: asyncapi.kmp-library, asyncapi.publish, asyncapi.fat-jar, asyncapi.maven-plugin
+templates/                example template sets (not built-in)
 gradle/libs.versions.toml shared version catalog
 gradle.properties         version of every module (one release train, RELEASING.md)
 <module>/gradle.properties  POM metadata
