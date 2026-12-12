@@ -12,3 +12,7 @@ node_modules/
 
 # semantic-release (release.yml)
 .release-version
+
+# playground (plain Maven project)
+playground/target/
+playground/out/

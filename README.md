@@ -15,6 +15,7 @@ Context: [asyncapi/community#3664](https://github.com/asyncapi/community/issues/
 | [asyncapi-generator-html](asyncapi-generator-html) | `asyncapi-generator-html` | - | built-in `html` set (D39; ~3 MB react-component bundle) |
 | [asyncapi-maven-plugin](asyncapi-maven-plugin) | `asyncapi-maven-plugin` | - | Maven goals `models`, `generate` |
 | [templates](templates) | - | - | example template sets (`spring-kafka`), plain files |
+| [playground](playground) | - | - | end-to-end Spring Kafka example (Maven plugin + CLI), not in the Gradle build |
 
 Rules:
 - `asyncapi-modelina` does not depend on `asyncapi-parser`. Both share the resolved map-of-maps contract.
@@ -122,6 +123,7 @@ Same for `generate fromTemplate <file> <set> -o <dir>`.
 ```
 build-logic/              convention plugins: asyncapi.kmp-library, asyncapi.publish, asyncapi.fat-jar, asyncapi.maven-plugin
 templates/                example template sets (not built-in)
+playground/               end-to-end example, plain Maven project (not in the Gradle build)
 gradle/libs.versions.toml shared version catalog
 gradle.properties         version of every module (one release train, RELEASING.md)
 <module>/gradle.properties  POM metadata

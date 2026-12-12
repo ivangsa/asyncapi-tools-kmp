@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: asyncapi-playground
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        # __TypeId__ header carries the message name, not the producer's class name
+        spring.json.type.mapping: >-
+          OrderCreated:io.example.playground.producer.model.OrderCreated,
+          OrderCancelled:io.example.playground.producer.model.OrderCancelled
+    consumer:
+      group-id: asyncapi-playground
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        # message name -> the consumer's own DTO class
+        spring.json.type.mapping: >-
+          OrderCreated:io.example.playground.consumer.model.OrderCreated,
+          OrderCancelled:io.example.playground.consumer.model.OrderCancelled
+        spring.json.trusted.packages: io.example.playground.consumer.model
+    listener:
+      ack-mode: manual
+
+# read by the generated producer and @KafkaListener (app.kafka.topics.<channel>.*)
+app:
+  kafka:
+    topics:
+      orders:
+        topic: orders

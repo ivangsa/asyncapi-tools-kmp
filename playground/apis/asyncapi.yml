@@ -1,0 +1,98 @@
+asyncapi: 3.0.0
+info:
+  title: Orders API
+  version: 1.0.0
+  description: Order lifecycle events.
+
+defaultContentType: application/json
+
+channels:
+  orders:
+    address: orders
+    messages:
+      OrderCreated:
+        $ref: '#/components/messages/OrderCreated'
+      OrderCancelled:
+        $ref: '#/components/messages/OrderCancelled'
+
+operations:
+  onOrderCreated:
+    action: send
+    summary: An order was placed.
+    channel:
+      $ref: '#/channels/orders'
+    messages:
+      - $ref: '#/channels/orders/messages/OrderCreated'
+  onOrderCancelled:
+    action: send
+    summary: An order was cancelled.
+    channel:
+      $ref: '#/channels/orders'
+    messages:
+      - $ref: '#/channels/orders/messages/OrderCancelled'
+
+components:
+  messages:
+    OrderCreated:
+      name: OrderCreated
+      headers:
+        $ref: '#/components/schemas/OrderHeaders'
+      payload:
+        $ref: '#/components/schemas/OrderCreated'
+      bindings:
+        kafka:
+          key:
+            type: string
+            x-runtime-expression: $message.payload#/orderId
+    OrderCancelled:
+      name: OrderCancelled
+      headers:
+        $ref: '#/components/schemas/OrderHeaders'
+      payload:
+        $ref: '#/components/schemas/OrderCancelled'
+      bindings:
+        kafka:
+          key:
+            type: string
+            x-runtime-expression: $message.payload#/orderId
+
+  schemas:
+    OrderHeaders:
+      type: object
+      properties:
+        source:
+          type: string
+          description: System that emitted the event.
+    OrderCreated:
+      type: object
+      additionalProperties: false
+      required: [orderId, customerId, total]
+      properties:
+        orderId:
+          type: string
+        customerId:
+          type: string
+        total:
+          type: number
+          description: Order total amount.
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+    OrderItem:
+      type: object
+      additionalProperties: false
+      properties:
+        sku:
+          type: string
+        quantity:
+          type: integer
+    OrderCancelled:
+      type: object
+      additionalProperties: false
+      required: [orderId]
+      properties:
+        orderId:
+          type: string
+        reason:
+          type: string
