@@ -114,7 +114,7 @@ class SpringTemplateSetTest {
             }
         }
         // send-only document: the provider needs no consumer package
-        val sendOnly = parseAsyncApiFile("${TestPaths.REPO}/playground/apis/asyncapi.yml")
+        val sendOnly = parseAsyncApiFile("${TestPaths.REPO}/playground/spring/apis/asyncapi.yml")
         val provider = assertNotNull(set.manifest.resolveOptions(model + "producerApiPackage=p" + "role=provider").values)
         val output = MemoryOutput()
         assertEquals(emptyList(), TemplateGenerator().generate(sendOnly, set, provider, output).diagnostics)
