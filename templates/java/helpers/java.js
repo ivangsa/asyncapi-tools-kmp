@@ -32,6 +32,35 @@ function hasEnterpriseEnvelope(operation, options) {
     return root.useEnterpriseEnvelope === true && types.length > 0;
 }
 
+/** The only message (by identity) of the operations, else null. Feeds `messageType single=(typeName ...)`. */
+function singleMessage(operations, options) {
+    var messages = _uniqueMessages(operations);
+    return messages.length === 1 ? messages[0] : null;
+}
+
+/**
+ * Payload type of a functional consumer: the envelope type when useEnterpriseEnvelope and exactly one envelope type
+ * is declared (several: `Object`); else the single message's type (hash `single`, built-in `typeName`), else `Object`.
+ */
+function messageType(operations, options) {
+    var root = options.data.root;
+    var ext = root.envelopeJavaTypeExtensionName;
+    var envelopes = [];
+    var messages = _uniqueMessages(operations);
+    for (var i = 0; i < messages.length; i++) {
+        if (messages[i][ext] != null) envelopes.push(messages[i][ext]);
+    }
+    var list = _isList(operations) ? _toArray(operations) : [operations];
+    for (var j = 0; j < list.length; j++) {
+        if (list[j] != null && list[j][ext] != null) envelopes.push(list[j][ext]);
+    }
+    if (root.useEnterpriseEnvelope === true && envelopes.length > 0) {
+        return envelopes.length === 1 ? String(envelopes[0]) : "Object";
+    }
+    var single = options.hash.single;
+    return messages.length === 1 && single != null && single !== "" ? String(single) : "Object";
+}
+
 /**
  * Method name suffix avoiding erasure clashes: separator + message type when messages are exposed (or reactive) and
  * the operation has several messages. Adaptation: the message java type comes as hash `type` (built-in `typeName`),
@@ -191,6 +220,16 @@ function _messageValues(context) {
         return out;
     }
     return _isOperation(context) ? _operationMessages(context) : [];
+}
+
+// _messageValues without duplicates (by identity), as ZenWave operationMessageValues
+function _uniqueMessages(context) {
+    var all = _messageValues(context);
+    var out = [];
+    for (var i = 0; i < all.length; i++) {
+        if (out.indexOf(all[i]) < 0) out.push(all[i]);
+    }
+    return out;
 }
 
 function _isOperation(value) {

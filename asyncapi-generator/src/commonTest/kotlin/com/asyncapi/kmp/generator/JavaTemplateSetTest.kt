@@ -34,18 +34,19 @@ class JavaTemplateSetTest {
         "consumerApiPackage=io.example.api.consumer",
     )
 
-    private val cases = listOf(
-        Case("provider", packages),
-        Case("client", packages + "role=client"),
-        Case(
-            "client-options",
-            packages + listOf(
-                "role=client", "exposeMessage=true", "transactionalOutbox=modulith", "useEnterpriseEnvelope=true",
-                "generatedAnnotationClass=org.springframework.aot.generate.Generated", "componentPrefix=app-",
-                "componentSuffix=-x", "consumerSuffix=Listener",
-            ),
-        ),
+    private val clientOptions = packages + listOf(
+        "role=client", "exposeMessage=true", "transactionalOutbox=modulith", "useEnterpriseEnvelope=true",
+        "generatedAnnotationClass=org.springframework.aot.generate.Generated", "componentPrefix=app-",
+        "componentSuffix=-x", "consumerSuffix=Listener",
     )
+
+    private val cases = listOf("spring-kafka", "spring-cloud-stream").flatMap { binder ->
+        listOf(
+            Case("provider", packages, binder),
+            Case("client", packages + "role=client", binder),
+            Case("client-options", clientOptions, binder),
+        )
+    }
 
     private suspend fun javaSet(): TemplateSet {
         val result = TemplateSetLoader(fs, git = null).load(setDir)
@@ -85,13 +86,17 @@ class JavaTemplateSetTest {
     }
 
     @Test
-    fun `option-dependent templates follow transactionalOutbox`() = runTest(timeout = 5.minutes) {
+    fun `option-dependent templates follow binder and transactionalOutbox`() = runTest(timeout = 5.minutes) {
         val set = javaSet()
         val producer = "src/main/java/io/example/api/producer/DefaultServiceEventsProducerImpl.java"
         val none = generate(set, cases[0])[producer]!!
+        val scs = generate(set, Case("provider", packages, "spring-cloud-stream"))[producer]!!
         val modulith = generate(set, Case("modulith", packages + "transactionalOutbox=modulith"))[producer]!!
+        val scsModulith = generate(set, Case("modulith", packages + "transactionalOutbox=modulith", "spring-cloud-stream"))[producer]!!
         assertTrue("kafkaTemplate.send(record)" in none && "applicationEventPublisher" !in none)
+        assertTrue("streamBridge.send(" in scs && "KafkaTemplate" !in scs)
         assertTrue("applicationEventPublisher.publishEvent(message)" in modulith && "KafkaTemplate" !in modulith)
+        assertEquals(modulith, scsModulith)
     }
 
     @Test
@@ -121,6 +126,6 @@ class JavaTemplateSetTest {
     @Test
     fun `output is deterministic`() = runTest(timeout = 5.minutes) {
         val set = javaSet()
-        assertEquals(generate(set, cases[2]), generate(set, cases[2]))
+        assertEquals(generate(set, cases[5]), generate(set, cases[5]))
     }
 }
