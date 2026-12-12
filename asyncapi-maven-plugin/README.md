@@ -141,4 +141,5 @@ plugin dependency; it is read from the jar in place. The input may come from a j
 
 Gradle module (Java mojos; descriptor by `org.gradlex.maven-plugin-development`). `./gradlew :asyncapi-maven-plugin:check`
 runs the unit tests and, when `mvn` is on PATH, `mavenIntegrationTest`: every module is published to
-`build/it-repo` and `src/it/sample` runs both goals (`-PskipMavenIT` skips it).
+`build/it-repo` and `src/it/sample` runs both goals with its own local repository (`build/it-m2`, not `~/.m2`);
+`-PskipMavenIT` skips it (CI runs it on ubuntu only).
