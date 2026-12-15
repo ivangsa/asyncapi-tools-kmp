@@ -17,16 +17,6 @@
       <url>@IT_REPO@</url>
       <snapshots><enabled>true</enabled></snapshots>
     </pluginRepository>
-    <pluginRepository>
-      <id>zenwave-snapshots</id>
-      <url>https://www.zenwave360.io/maven-snapshots/</url>
-      <releases><enabled>false</enabled></releases>
-      <snapshots><enabled>true</enabled></snapshots>
-    </pluginRepository>
-    <pluginRepository>
-      <id>zenwave-releases</id>
-      <url>https://www.zenwave360.io/maven-releases/</url>
-    </pluginRepository>
   </pluginRepositories>
 
   <build>

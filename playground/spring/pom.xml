@@ -33,16 +33,6 @@
     </dependency>
   </dependencies>
 
-  <!-- js-interpreter-kmp (asyncapi-generator dependency) is not on Maven Central yet. -->
-  <pluginRepositories>
-    <pluginRepository>
-      <id>zenwave-snapshots</id>
-      <url>https://www.zenwave360.io/maven-snapshots/</url>
-      <releases><enabled>false</enabled></releases>
-      <snapshots><enabled>true</enabled></snapshots>
-    </pluginRepository>
-  </pluginRepositories>
-
   <build>
     <plugins>
       <plugin>
