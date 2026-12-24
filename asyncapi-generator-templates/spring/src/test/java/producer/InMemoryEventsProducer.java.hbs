@@ -12,9 +12,9 @@ import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageHeaders;
 import org.springframework.messaging.support.MessageBuilder;
 
-{{#if modelPackage}}
-import {{modelPackage}}.*;
-{{/if}}
+{{#each (modelImports messages)}}
+import {{this}};
+{{/each}}
 
 /**
  * {{asyncapi.description}}

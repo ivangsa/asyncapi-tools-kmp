@@ -63,6 +63,8 @@ public class AsyncApiInputProcessor : AbstractInputProcessor() {
                             addToInputModel(payload)
                             oneOf += payload
                         }
+                        // no union when Avro was skipped and nothing is left (the classes come from the Avro tooling)
+                        if (oneOf.isEmpty() && messages.any { isSkippedAvro(it["payload"], opts) }) return
                         addToInputModel(linkedMapOf("\$id" to channelId, "oneOf" to oneOf))
                     } else if (messages.size == 1) {
                         payloadOf(messages[0])?.let(::addToInputModel)
@@ -147,7 +149,7 @@ public class AsyncApiInputProcessor : AbstractInputProcessor() {
         }
 
         /** A payload converted from Avro by the parser (multi-format schema with an Avro `schemaFormat`, D4). */
-        private fun isSkippedAvro(payload: Any, options: ProcessorOptions): Boolean {
+        private fun isSkippedAvro(payload: Any?, options: ProcessorOptions): Boolean {
             if (options.avro) return false
             val wrapper = payload.asObject() ?: return false
             return wrapper["schema"] is Map<*, *> && isAvroSchemaFormat(wrapper["schemaFormat"] as? String)

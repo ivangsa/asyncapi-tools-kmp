@@ -20,9 +20,9 @@ import org.springframework.messaging.support.MessageBuilder;
 {{/if}}
 import org.springframework.stereotype.Component;
 
-{{#if modelPackage}}
-import {{modelPackage}}.*;
-{{/if}}
+{{#each (modelImports messages)}}
+import {{this}};
+{{/each}}
 
 @Component("{{componentPrefix}}{{kebabCase channelName}}")
 @jakarta.annotation.Generated(value = "asyncapi-generator:spring")

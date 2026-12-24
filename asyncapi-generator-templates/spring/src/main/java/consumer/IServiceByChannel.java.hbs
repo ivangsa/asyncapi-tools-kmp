@@ -4,9 +4,9 @@ import java.util.Map;
 {{#if exposeMessage}}
 import org.springframework.messaging.Message;
 {{/if}}
-{{#if modelPackage}}
-import {{modelPackage}}.*;
-{{/if}}
+{{#each (modelImports messages)}}
+import {{this}};
+{{/each}}
 {{#each (headerPropertyTypeImports messages)}}
 import {{this}};
 {{/each}}

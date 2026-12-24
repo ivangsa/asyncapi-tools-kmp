@@ -24,7 +24,12 @@ class SpringTemplateSetTest {
     private val root = "${TestPaths.REPO}/asyncapi-generator/src/commonTest/resources/spring"
     private val fs = platformTemplateFileSystem()
 
-    private class Case(val name: String, val parameters: List<String>, val flavor: String = "spring-kafka") {
+    private class Case(
+        val name: String,
+        val parameters: List<String>,
+        val flavor: String = "spring-kafka",
+        val document: String = "asyncapi-v3.yml",
+    ) {
         val dir: String get() = "$flavor/$name"
     }
 
@@ -45,6 +50,8 @@ class SpringTemplateSetTest {
             Case("provider", packages, flavor),
             Case("client", packages + "role=client", flavor),
             Case("client-options", clientOptions, flavor),
+            // no modelPackage: the Avro tooling generates the classes
+            Case("avro", packages.drop(1), flavor, "asyncapi-avro.yml"),
         )
     }
 
@@ -56,7 +63,7 @@ class SpringTemplateSetTest {
     private suspend fun generate(set: TemplateSet, case: Case): Map<String, String> {
         val options = set.manifest.resolveOptions(case.parameters + "flavor=${case.flavor}")
         val output = MemoryOutput()
-        val document = parseAsyncApiFile("$root/asyncapi-v3.yml")
+        val document = parseAsyncApiFile("$root/${case.document}")
         val result = TemplateGenerator().generate(document, set, assertNotNull(options.values, options.diagnostics.toString()), output)
         assertEquals(emptyList(), result.diagnostics, case.dir)
         return output.files.keys.sorted().associateWith { output.readText(it)!! }
@@ -124,8 +131,27 @@ class SpringTemplateSetTest {
     }
 
     @Test
+    fun `Avro payloads use the classes of the Avro tooling, next to Modelina models`() = runTest(timeout = 5.minutes) {
+        val files = generate(javaSet(), Case("mixed", packages, document = "asyncapi-avro-and-json.yml"))
+        val producer = files["src/main/java/io/example/api/producer/DefaultServiceEventsProducer.java"]!!
+        assertTrue("import io.example.api.model.*;\nimport io.example.orders.avro.OrderPlaced;\n" in producer, producer)
+        assertTrue("(OrderPlaced payload" in producer && "(OrderNoted payload" in producer, producer)
+        val models = files.keys.filter { "/model/" in it }
+        assertTrue(models.any { it.endsWith("/OrderNoted.java") } && models.none { "OrderPlaced" in it }, models.toString())
+    }
+
+    @Test
+    fun `modelPackage is required when Modelina generates a payload`() = runTest(timeout = 5.minutes) {
+        val set = javaSet()
+        val options = assertNotNull(set.manifest.resolveOptions(packages.drop(1)).values)
+        val document = parseAsyncApiFile("$root/asyncapi-avro-and-json.yml")
+        val result = TemplateGenerator().generate(document, set, options, MemoryOutput())
+        assertTrue(result.diagnostics.any { "option 'modelPackage' is required" in it.message }, result.diagnostics.toString())
+    }
+
+    @Test
     fun `output is deterministic`() = runTest(timeout = 5.minutes) {
         val set = javaSet()
-        assertEquals(generate(set, cases[5]), generate(set, cases[5]))
+        assertEquals(generate(set, cases[6]), generate(set, cases[6]))
     }
 }

@@ -1,0 +1,33 @@
+asyncapi: 3.0.0
+info:
+  title: Orders with Avro payloads
+  version: 1.0.0
+channels:
+  orders:
+    address: orders
+    messages:
+      OrderPlaced:
+        headers:
+          type: object
+          properties:
+            tenant: { type: string }
+        payload:
+          schemaFormat: application/vnd.apache.avro;version=1.9.0
+          schema: { $ref: avro/OrderPlaced.avsc }
+      # full name in `name`: the class is io.example.billing.avro.OrderPaid, whatever the namespace
+      OrderPaid:
+        payload:
+          schemaFormat: application/vnd.apache.avro+json;version=1.9.0
+          schema:
+            type: record
+            name: io.example.billing.avro.OrderPaid
+            namespace: io.example.ignored
+            fields:
+              - { name: orderId, type: string }
+operations:
+  publishOrder:
+    action: send
+    channel: { $ref: '#/channels/orders' }
+  onOrder:
+    action: receive
+    channel: { $ref: '#/channels/orders' }
