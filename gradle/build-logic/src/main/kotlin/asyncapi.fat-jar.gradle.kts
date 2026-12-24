@@ -15,6 +15,7 @@ val fatJar = extensions.create<FatJarExtension>("fatJar")
 tasks.named<ShadowJar>("shadowJar") {
     archiveBaseName.set(project.name)
     archiveClassifier.set("all")
-    manifest { attributes("Main-Class" to fatJar.mainClass) }
+    // Enable-Native-Access: no JDK 24+ warning for JNA (terminal detection of mordant)
+    manifest { attributes("Main-Class" to fatJar.mainClass, "Enable-Native-Access" to "ALL-UNNAMED") }
     mergeServiceFiles()
 }

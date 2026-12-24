@@ -17,13 +17,17 @@ One version for every module (release train), following the AsyncAPI org release
 2. Push of a `feat`/`fix` commit → `.github/workflows/release.yml`:
    - `test`: `./gradlew build` on the three OSes;
    - `version`: `semantic-release --dry-run` → next version (none: stop);
-   - `stage` (no credentials): Maven staging, `:asyncapi-cli:shadowJar`, `:asyncapi-cli:npmPackage` with `-Pversion`;
+   - `stage` (no credentials): Maven staging, `:asyncapi-cli:shadowJar`, both `npmPackage` tasks with `-Pversion`, JVM zip;
+   - `native` (no credentials): `packaging/native.sh` on one runner per platform (D26), smoke test included;
+   - `package` (no credentials): `checksums.txt` + package manager manifests (`packaging/render.mjs`);
    - `publish` (environment `release`, reviewers required; no Gradle): sign + upload the staging repo to the
      Central Portal as USER_MANAGED (`.github/scripts/central-upload.sh`), `npm publish --provenance` of
-     `@asyncapi/cli-kmp` (OIDC), then semantic-release creates the tag + GitHub release with the fat jar.
+     `@asyncapi/cli-kmp` and `@asyncapi/parser-kmp` (OIDC), then semantic-release creates the tag + GitHub release with
+     the executables, zip, jar, checksums and manifests.
 3. Human clicks **Publish** on central.sonatype.com.
 4. Release published → `.github/workflows/version-bump.yml` opens `chore(release): v<VERSION>`
-   (gradle.properties + jbang-catalog.json).
+   (gradle.properties + jbang-catalog.json); `.github/workflows/distribute.yml` updates the package managers that are
+   switched on ([docs/distribution.md](docs/distribution.md)).
 
 Workflows run only in `asyncapi/*` or when the repo variable `RELEASE_ENABLED=true` (fork dry runs).
 
@@ -34,7 +38,8 @@ Workflows run only in `asyncapi/*` or when the repo variable `RELEASE_ENABLED=tr
   `asyncapi-maven-plugin` (convention plugin `asyncapi.publish`).
 - External dependencies that must be on Maven Central: json-schema-ref-parser-kmp, `io.zenwave360.js:js-interpreter-kmp`
   (D42), clikt, kotlinx libraries.
-- npm: `@asyncapi/cli-kmp` (Node CLI). GitHub release asset: `asyncapi-cli-<VERSION>-all.jar` (jbang alias `asyncapi`).
+- npm: `@asyncapi/cli-kmp` (Node CLI), `@asyncapi/parser-kmp` (Node library). GitHub release: `asyncapi-cli-<VERSION>-all.jar`
+  (jbang alias `asyncapi`), `asyncapi-cli-<VERSION>.zip` (JVM), `asyncapi-cli-<VERSION>-<platform>.tar.gz|zip` (native).
 
 ## Setup (AsyncAPI org)
 
@@ -42,9 +47,17 @@ Workflows run only in `asyncapi/*` or when the repo variable `RELEASE_ENABLED=tr
   (Central Portal user token), `GPG_PRIVATE_KEY`/`GPG_PASSPHRASE` in environment `release`.
 - Environment `release` with required reviewers.
 - Maven Central namespace `com.asyncapi` verified for the org; npm scope `@asyncapi` with a trusted publisher
-  for `@asyncapi/cli-kmp` (this repo, workflow `release.yml`, environment `release`).
+  for `@asyncapi/cli-kmp` and `@asyncapi/parser-kmp` (this repo, workflow `release.yml`, environment `release`).
 
 ## TODO
 
 - Snapshot workflow (`-SNAPSHOT` builds to a snapshot repository).
-- Pin actions by full SHA (dependabot keeps them current).
+- First run of the `native` matrix: linux-arm64, macos-arm64 and windows-x64 have never been built (only linux-x64, locally).
+
+## Moving this repository to the AsyncAPI organisation
+
+Prefer *Transfer ownership* of the repository (Settings, needs admin here and create rights in the org): it keeps history,
+issues, pull requests and redirects. If the org creates an empty repository instead, push `main` with its history
+(`git push <new-remote> main`) before enabling branch protection: a pull request with the whole project would be squashed
+into one commit, and `git blame` with it. Pull requests and issues stay behind in that case. Afterwards search for the old
+owner in the repository, set the `release` environment and secrets above, and only then set the distribution variables.

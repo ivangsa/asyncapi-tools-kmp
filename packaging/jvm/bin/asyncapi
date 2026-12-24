@@ -1,0 +1,12 @@
+#!/bin/sh
+# Resolve symlinks: SDKMAN! and users link this script.
+app="$0"
+while [ -h "$app" ]; do
+  link=$(readlink "$app")
+  case "$link" in
+    /*) app="$link" ;;
+    *) app="$(dirname "$app")/$link" ;;
+  esac
+done
+home=$(cd "$(dirname "$app")/.." && pwd)
+exec "${JAVA_HOME:+$JAVA_HOME/bin/}java" $ASYNCAPI_OPTS -jar "$home/lib/asyncapi-cli.jar" "$@"
