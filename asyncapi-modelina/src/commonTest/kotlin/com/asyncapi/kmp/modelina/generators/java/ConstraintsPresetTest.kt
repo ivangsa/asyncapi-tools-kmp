@@ -8,7 +8,7 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-// Port of test/generators/java/presets/ConstraintsPreset.spec.ts. Inputs: `oracle/cases/java/spec-constraints-*.json`.
+// Port of test/generators/java/presets/ConstraintsPreset.spec.ts. Inputs: `testing/oracle/cases/java/spec-constraints-*.json`.
 class ConstraintsPresetTest {
     private val snap = SnapFile.upstream("generators/java/presets/__snapshots__/ConstraintsPreset.spec.ts.snap")
 

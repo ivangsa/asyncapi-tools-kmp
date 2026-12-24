@@ -12,7 +12,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
-/** G.012 script helpers (`.js` files in `helpers/`, D38): contract in `porting/rules/generator.md`. */
+/** G.012 script helpers (`.js` files in `helpers/`, D38): contract in `docs/porting/rules/generator.md`. */
 class ScriptHelpersTest {
     private val manifest = "name: s\ntemplates:\n  - {slot: common, template: t.hbs, target: '{{#if html}}t.html{{else}}t.txt{{/if}}'}\n"
     private val document: Map<String, Any?> = linkedMapOf("asyncapi" to "3.0.0", "info" to linkedMapOf("title" to "Lights", "version" to "1"))

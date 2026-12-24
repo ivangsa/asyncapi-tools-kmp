@@ -17,7 +17,7 @@
   <properties>
     <java.version>21</java.version>
     <asyncapi-tools.version>1.0.0-SNAPSHOT</asyncapi-tools.version>
-    <templateSet>${project.basedir}/../../examples/spring</templateSet>
+    <templateSet>${project.basedir}/../../asyncapi-generator-templates/spring</templateSet>
     <!-- template set flavor, set by the profiles below -->
     <flavor>spring-kafka</flavor>
   </properties>

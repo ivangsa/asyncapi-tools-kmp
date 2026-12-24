@@ -6,7 +6,7 @@ import io.zenwave360.jsonrefparser.io.DocumentLoader
 internal expect fun readTextFile(path: String): String
 
 /** D11 corpus: AsyncAPI 3 spec examples (oracle inputs). */
-internal const val CORPUS: String = "${TestPaths.REPO}/oracle/inputs/asyncapi"
+internal const val CORPUS: String = "${TestPaths.REPO}/testing/oracle/inputs/asyncapi"
 
 /** AsyncAPI file → resolved map, as the generator flow prepares it (same as asyncapi-generator's tests). */
 @Suppress("UNCHECKED_CAST")

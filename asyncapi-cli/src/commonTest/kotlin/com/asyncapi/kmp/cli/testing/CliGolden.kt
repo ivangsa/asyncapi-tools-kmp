@@ -13,7 +13,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * An `oracle/cli` golden + its case (D31): `args`, fixtures, expected exit code, stdout/stderr, `--json` data and
+ * An `testing/oracle/cli` golden + its case (D31): `args`, fixtures, expected exit code, stdout/stderr, `--json` data and
  * the files the upstream CLI wrote. Reusable by every command test:
  *
  * ```
@@ -47,11 +47,11 @@ internal class CliGolden private constructor(val id: String, private val golden:
     fun setUp(world: TestWorld) {
         for (fixture in case["fixtures"]?.jsonArray.orEmpty()) {
             if (fixture is JsonPrimitive) {
-                val from = TestPaths.REPO + "/" + fixture.content
+                val from = TestPaths.ORACLE_ROOT + "/" + fixture.content
                 world.write(fixture.content.substringAfterLast('/'), readTextFile(from))
             } else {
                 val entry = fixture.jsonObject
-                copy(world, TestPaths.REPO + "/" + entry.getValue("from").jsonPrimitive.content, entry.getValue("to").jsonPrimitive.content)
+                copy(world, TestPaths.ORACLE_ROOT + "/" + entry.getValue("from").jsonPrimitive.content, entry.getValue("to").jsonPrimitive.content)
             }
         }
         world.env.variables.putAll(env)
@@ -95,7 +95,7 @@ internal class CliGolden private constructor(val id: String, private val golden:
     override fun toString() = id
 
     companion object {
-        /** Loads `oracle/cli/goldens/<id>` and its case `oracle/cli/cases/<id>`. */
+        /** Loads `testing/oracle/cli/goldens/<id>` and its case `testing/oracle/cli/cases/<id>`. */
         fun load(id: String): CliGolden = CliGolden(
             id,
             Json.parseToJsonElement(readTextFile("${TestPaths.CLI_GOLDENS}/$id")).jsonObject,

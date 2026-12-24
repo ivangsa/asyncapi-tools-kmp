@@ -17,7 +17,7 @@ import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 /**
- * Semantic helpers on the D11 corpus (oracle/inputs/asyncapi, oracle/cli/fixtures).
+ * Semantic helpers on the D11 corpus (testing/oracle/inputs/asyncapi, testing/oracle/cli/fixtures).
  *
  * Upstream: zenwave-sdk `AbstractAsyncapiGeneratorTest` (2.x fixtures replaced by 3.x corpus documents).
  */

@@ -9,7 +9,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-// Port of test/generators/java/presets/CommonPreset.spec.ts. Inputs: `oracle/cases/java/spec-common-*.json`.
+// Port of test/generators/java/presets/CommonPreset.spec.ts. Inputs: `testing/oracle/cases/java/spec-common-*.json`.
 class CommonPresetTest {
     private val snap = SnapFile.upstream("generators/java/presets/__snapshots__/CommonPreset.spec.ts.snap")
 

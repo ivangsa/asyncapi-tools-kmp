@@ -23,9 +23,11 @@ val generateTestPaths by tasks.registering {
             |internal object TestPaths {
             |    const val MODULE_DIR: String = "$moduleDir"
             |    const val REPO_DIR: String = "$repoDir"
+            |    /** Base of the `oracle/...` paths stored in cases and goldens. */
+            |    const val ORACLE_ROOT: String = "$repoDir/testing"
             |    /** Upstream test fixtures + .snap files pinned into the repo (M0.006). */
             |    const val UPSTREAM_TEST: String = "$moduleDir/src/commonTest/resources/upstream/test"
-            |    const val ORACLE_DIR: String = "$repoDir/oracle"
+            |    const val ORACLE_DIR: String = "$repoDir/testing/oracle"
             |}
             |""".trimMargin(),
         )

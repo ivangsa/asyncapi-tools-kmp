@@ -18,9 +18,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** `optimize` (C.016): oracle/cli goldens (D31: document equal as value, key order) + own cases. */
+/** `optimize` (C.016): testing/oracle/cli goldens (D31: document equal as value, key order) + own cases. */
 class OptimizeCommandTest {
-    private val unoptimized = readTextFile("${TestPaths.REPO}/oracle/cli/fixtures/optimize/unoptimizedSpec.yml")
+    private val unoptimized = readTextFile("${TestPaths.REPO}/testing/oracle/cli/fixtures/optimize/unoptimizedSpec.yml")
     private val simpleYaml = "asyncapi: 3.0.0\ninfo:\n  title: T\n  version: 1.0.0\nchannels: {}\n"
 
     private fun CliResult.data(): JsonObject = json.getValue("data").jsonObject

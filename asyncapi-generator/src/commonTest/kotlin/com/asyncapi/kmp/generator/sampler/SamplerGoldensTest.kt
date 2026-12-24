@@ -10,11 +10,11 @@ import kotlin.test.Test
 import kotlin.test.assertTrue
 
 /**
- * openapi-sampler 1.3.1 goldens (`oracle/sampler/goldens`, D39): every schema of the D11 corpus documents sampled
+ * openapi-sampler 1.3.1 goldens (`testing/oracle/sampler/goldens`, D39): every schema of the D11 corpus documents sampled
  * by upstream. Compared as values with key order; no exceptions.
  */
 class SamplerGoldensTest {
-    private val goldens = "${TestPaths.REPO}/oracle/sampler/goldens"
+    private val goldens = "${TestPaths.REPO}/testing/oracle/sampler/goldens"
 
     @Test
     fun `sampleOf matches every openapi-sampler golden`() = runTest {
@@ -23,7 +23,7 @@ class SamplerGoldensTest {
         var samples = 0
         for (file in files) {
             val golden = parseJson(readTextFileLf("$goldens/$file")) as Map<*, *>
-            val document = parseAsyncApiFile("${TestPaths.REPO}/oracle/${golden["document"]}")
+            val document = parseAsyncApiFile("${TestPaths.REPO}/testing/oracle/${golden["document"]}")
             for (entry in golden["samples"] as List<*>) {
                 entry as Map<*, *>
                 val pointer = entry["pointer"] as String

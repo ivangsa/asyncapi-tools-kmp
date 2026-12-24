@@ -1,7 +1,7 @@
 name: markdown
 description: >-
   Markdown documentation of an AsyncAPI 3 document: info, table of contents, servers, operations with their messages,
-  schema tables and examples. Port of @asyncapi/markdown-template 2.0.0 (D39), byte-exact with it (oracle/markdown).
+  schema tables and examples. Port of @asyncapi/markdown-template 2.0.0 (D39), byte-exact with it (testing/oracle/markdown).
 asyncapi: ">=3.0.0 <4.0.0"
 options:
   frontMatter:

@@ -7,7 +7,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** JSONPath over the resolved D11-corpus document `oracle/parser/cases/ids-v3.yaml` (parser ids assigned). */
+/** JSONPath over the resolved D11-corpus document `testing/oracle/parser/cases/ids-v3.yaml` (parser ids assigned). */
 class JSONPathAsyncApiTest {
 
     private suspend fun resolved(): Any? =

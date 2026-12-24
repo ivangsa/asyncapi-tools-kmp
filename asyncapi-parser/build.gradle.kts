@@ -40,12 +40,14 @@ val generateTestPaths by tasks.registering {
             |    const val UPSTREAM_TEST: String = "$moduleDir/src/commonTest/resources/upstream"
             |    /** Copied @asyncapi/bundler 1.1.1 fixtures (C.012). */
             |    const val BUNDLER_FIXTURES: String = "$moduleDir/src/commonTest/resources/bundler"
-            |    /** parser-js goldens (oracle/parser, D10). */
-            |    const val PARSER_ORACLE: String = "$repoDir/oracle/parser"
-            |    /** CLI goldens (oracle/cli, D31). */
-            |    const val CLI_ORACLE: String = "$repoDir/oracle/cli"
+            |    /** parser-js goldens (testing/oracle/parser, D10). */
+            |    const val PARSER_ORACLE: String = "$repoDir/testing/oracle/parser"
+            |    /** CLI goldens (testing/oracle/cli, D31). */
+            |    const val CLI_ORACLE: String = "$repoDir/testing/oracle/cli"
             |    /** Repository root (oracle inputs referenced by goldens). */
             |    const val REPO: String = "$repoDir"
+            |    /** Base of the `oracle/...` paths stored in cases and goldens. */
+            |    const val ORACLE_ROOT: String = "$repoDir/testing"
             |}
             |""".trimMargin(),
         )

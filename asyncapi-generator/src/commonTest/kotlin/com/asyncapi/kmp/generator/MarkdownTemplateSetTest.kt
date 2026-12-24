@@ -18,11 +18,11 @@ import kotlin.test.fail
 import kotlin.time.Duration.Companion.minutes
 
 /**
- * G.010: the built-in `markdown` set against the markdown-template 2.0.0 goldens (`oracle/markdown`, D39): every
+ * G.010: the built-in `markdown` set against the markdown-template 2.0.0 goldens (`testing/oracle/markdown`, D39): every
  * case of `goldens/index.json`, byte-exact after LF normalization, no exceptions.
  */
 class MarkdownTemplateSetTest {
-    private val oracle = "${TestPaths.REPO}/oracle/markdown"
+    private val oracle = "${TestPaths.REPO}/testing/oracle/markdown"
 
     private suspend fun markdownSet(): TemplateSet {
         val result = TemplateSetLoader(platformTemplateFileSystem(), git = null).load("markdown")
@@ -46,7 +46,7 @@ class MarkdownTemplateSetTest {
             (params["frontMatter"] as? String)?.let { params["frontMatter"] = parseYaml(readTextFileLf("$oracle/$it"), it) }
             val options = set.manifest.resolveOptions(emptyList(), params)
             val values = assertNotNull(options.values, "$name: ${options.diagnostics}")
-            val document = parseAsyncApiFile("${TestPaths.REPO}/oracle/${entry["document"]}")
+            val document = parseAsyncApiFile("${TestPaths.REPO}/testing/oracle/${entry["document"]}")
             val output = MemoryOutput()
             val result = TemplateGenerator().generate(document, set, values, output)
             assertEquals(emptyList(), result.diagnostics, name)

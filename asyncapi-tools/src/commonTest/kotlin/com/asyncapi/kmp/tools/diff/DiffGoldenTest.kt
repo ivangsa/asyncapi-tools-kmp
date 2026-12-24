@@ -9,7 +9,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * oracle/cli/goldens/diff: change list (stdout `changes`) and the exit code a CLI would use.
+ * testing/oracle/cli/goldens/diff: change list (stdout `changes`) and the exit code a CLI would use.
  * Breaking changes exit 17 unless the case passes `--no-error`.
  *
  * Upstream: `@asyncapi/diff` 0.6.1 via cli 6.3.1. The library itself does not exit.
@@ -24,8 +24,8 @@ class DiffGoldenTest {
             val case = parseJson(readTextFile("${TestPaths.CLI_CASES}/diff/$name")) as Map<*, *>
             val fixtures = case["fixtures"] as List<*>
             val args = case["args"] as List<*>
-            val first = parseSpecText(readTextFile("${TestPaths.REPO}/${fixtures[0]}"))
-            val second = parseSpecText(readTextFile("${TestPaths.REPO}/${fixtures[1]}"))
+            val first = parseSpecText(readTextFile("${TestPaths.ORACLE_ROOT}/${fixtures[0]}"))
+            val second = parseSpecText(readTextFile("${TestPaths.ORACLE_ROOT}/${fixtures[1]}"))
             val result = diff(first, second)
             val stdout = parseJson(golden["stdout"] as String) as Map<*, *>
             assertStrict(stdout["changes"], result.documentMap()["changes"], name)

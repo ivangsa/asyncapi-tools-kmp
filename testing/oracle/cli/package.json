@@ -1,0 +1,24 @@
+{
+  "name": "asyncapi-tools-kmp-oracle-cli",
+  "private": true,
+  "description": "CLI oracle (D31): runs pinned @asyncapi/cli 6.3.1 on testing/oracle/cli/cases to produce goldens. Node only to regenerate goldens.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "cli-goldens": "node run.mjs"
+  },
+  "dependencies": {
+    "@asyncapi/cli": "6.3.1"
+  },
+  "overrides": {
+    "@asyncapi/parser@^3": "3.6.4",
+    "@asyncapi/specs@^6": "6.11.1",
+    "@asyncapi/bundler": "1.1.1",
+    "@asyncapi/optimizer": "2.0.1",
+    "@asyncapi/diff": "0.6.1",
+    "@asyncapi/modelina-cli": "5.10.1",
+    "@asyncapi/modelina": "5.10.1"
+  }
+}

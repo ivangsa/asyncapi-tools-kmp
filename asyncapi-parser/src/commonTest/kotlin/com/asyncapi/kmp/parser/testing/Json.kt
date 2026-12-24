@@ -70,7 +70,7 @@ internal fun assertJsonEquals(expected: Any?, actual: Any?, path: String = "") {
 
 /**
  * Every leaf of a JSON graph as `pointer → value` lines, in document order (tree walk, cycles rejected);
- * same format as `oracle/parser/generate.mjs`: empty object `{}`, empty array `[]`, numbers as Double.
+ * same format as `testing/oracle/parser/generate.mjs`: empty object `{}`, empty array `[]`, numbers as Double.
  */
 internal fun jsonLeaves(value: Any?): List<String> {
     val out = mutableListOf<String>()
@@ -97,7 +97,7 @@ internal fun jsonLeaves(value: Any?): List<String> {
     return out
 }
 
-/** Leaves of an `oracle/parser/goldens/<name>.json` (parser-js output), in [jsonLeaves] format. */
+/** Leaves of an `testing/oracle/parser/goldens/<name>.json` (parser-js output), in [jsonLeaves] format. */
 internal fun parserGoldenLeaves(name: String): List<String> {
     val golden = parseJson(readTextFile("${TestPaths.PARSER_ORACLE}/goldens/$name")) as Map<*, *>
     return (golden["leaves"] as List<*>).map { row ->

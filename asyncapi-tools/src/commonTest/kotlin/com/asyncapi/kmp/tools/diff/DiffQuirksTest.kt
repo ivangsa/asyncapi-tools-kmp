@@ -10,7 +10,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
- * Fixed upstream bugs. Each one has a row in porting/upstream-quirks.md.
+ * Fixed upstream bugs. Each one has a row in docs/porting/upstream-quirks.md.
  */
 class DiffQuirksTest {
     @Test

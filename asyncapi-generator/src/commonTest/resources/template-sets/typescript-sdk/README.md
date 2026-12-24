@@ -123,11 +123,11 @@ always match a generated file (the tests check every relative import).
 
 ## Type-checking a generated tree
 
-`tsconfig.json` is part of the output. With TypeScript installed (e.g. the oracle's `oracle/.modelina/node_modules`):
+`tsconfig.json` is part of the output. With TypeScript installed (e.g. the oracle's `testing/oracle/.modelina/node_modules`):
 
 ```sh
 for d in asyncapi-generator/src/commonTest/resources/template-sets/expected/*/; do
-  node oracle/.modelina/node_modules/typescript/bin/tsc -p "$d/tsconfig.json" || echo "FAILED: $d"
+  node testing/oracle/.modelina/node_modules/typescript/bin/tsc -p "$d/tsconfig.json" || echo "FAILED: $d"
 done
 ```
 

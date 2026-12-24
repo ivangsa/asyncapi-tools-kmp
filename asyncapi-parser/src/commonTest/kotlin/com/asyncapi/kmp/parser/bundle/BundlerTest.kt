@@ -196,7 +196,7 @@ class BundlerTest {
 
     @Test
     fun `bundles oracle cli external-ref-v3 golden as a value including key order`() = runTest {
-        val caseDir = "${TestPaths.REPO}/oracle/cli/fixtures/bundle"
+        val caseDir = "${TestPaths.REPO}/testing/oracle/cli/fixtures/bundle"
         val document = bundle(files = listOf("$caseDir/first-asyncapiv3.yaml"))
         val golden = parseJson(readTextFile("${TestPaths.CLI_ORACLE}/goldens/bundle/external-ref-v3.json")) as Map<*, *>
         val yaml = (golden["files"] as Map<*, *>)["bundled.yaml"] as String

@@ -19,11 +19,11 @@ import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.minutes
 
 /**
- * `generate models` (C.006). `oracle/cli` goldens assert exit codes and the package error only (OQ25).
- * Written model files are compared with `oracle/goldens` (D10), the same goldens Modelina uses.
+ * `generate models` (C.006). `testing/oracle/cli` goldens assert exit codes and the package error only (OQ25).
+ * Written model files are compared with `testing/oracle/goldens` (D10), the same goldens Modelina uses.
  */
 class GenerateModelsTest {
-    private val simple = readTextFile("${TestPaths.REPO}/oracle/inputs/asyncapi/simple.yml")
+    private val simple = readTextFile("${TestPaths.REPO}/testing/oracle/inputs/asyncapi/simple.yml")
 
     @Test
     fun `oracle cli goldens check exit codes not file contents`() = runTest(timeout = 3.minutes) {
@@ -299,7 +299,7 @@ class GenerateModelsTest {
     private class GoldenModel(val name: String, val result: String, val dependencies: List<String>)
 
     private fun goldenModels(case: String): List<GoldenModel> {
-        val root = Json.parseToJsonElement(readTextFile("${TestPaths.REPO}/oracle/goldens/$case")).jsonObject
+        val root = Json.parseToJsonElement(readTextFile("${TestPaths.REPO}/testing/oracle/goldens/$case")).jsonObject
         return root.getValue("models").jsonArray.map { item ->
             val model = item.jsonObject
             GoldenModel(

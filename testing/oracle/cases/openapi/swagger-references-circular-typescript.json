@@ -1,0 +1,7 @@
+{
+  "description": "Swagger 2.0: upstream fixture references_circular.json (circular $ref)",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "../asyncapi-modelina/src/commonTest/resources/upstream/test/processors/SwaggerInputProcessor/references_circular.json"
+}

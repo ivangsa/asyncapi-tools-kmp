@@ -12,10 +12,10 @@ internal expect fun listFiles(path: String): List<String>
 internal fun readTextFileLf(path: String): String = readTextFile(path).replace("\r\n", "\n")
 
 /** D11 corpus: AsyncAPI 3 spec examples + social-media (oracle inputs). */
-internal const val CORPUS: String = "${TestPaths.REPO}/oracle/inputs/asyncapi"
+internal const val CORPUS: String = "${TestPaths.REPO}/testing/oracle/inputs/asyncapi"
 
-/** cli fixtures (oracle/cli). */
-internal const val CLI_FIXTURES: String = "${TestPaths.REPO}/oracle/cli/fixtures"
+/** cli fixtures (testing/oracle/cli). */
+internal const val CLI_FIXTURES: String = "${TestPaths.REPO}/testing/oracle/cli/fixtures"
 
 /**
  * AsyncAPI text → resolved map with the KMP parser, as the generator flow does: `dereference()`, `applyTraits()`,

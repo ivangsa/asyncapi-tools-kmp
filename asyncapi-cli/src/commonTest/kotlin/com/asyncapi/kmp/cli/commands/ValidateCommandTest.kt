@@ -19,7 +19,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * `validate` (C.011): oracle/cli goldens (D31: exit code + (pointer, severity) of structural diagnostics)
+ * `validate` (C.011): testing/oracle/cli goldens (D31: exit code + (pointer, severity) of structural diagnostics)
  * plus own cases for flags, exit codes, `--json` envelope.
  */
 class ValidateCommandTest {

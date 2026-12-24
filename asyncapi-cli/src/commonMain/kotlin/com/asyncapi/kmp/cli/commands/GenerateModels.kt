@@ -35,7 +35,7 @@ import com.github.ajalt.clikt.parameters.types.choice
  * `--config` / `--preset` / `--option` build a [ModelinaConfig]; language flags are aliases of the same config.
  * `-o` writes a directory (anything except the exact value `stdout`); omitting it prints complete models.
  *
- * File contents are compared with `oracle/goldens` (D10, OQ25). `oracle/cli` covers exit codes and flags only.
+ * File contents are compared with `testing/oracle/goldens` (D10, OQ25). `testing/oracle/cli` covers exit codes and flags only.
  *
  * Upstream: src/apps/cli/commands/generate/models.ts, flags/generate/models.flags.ts,
  * modelina-cli helpers/generate.ts

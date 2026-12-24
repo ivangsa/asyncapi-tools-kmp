@@ -1,4 +1,4 @@
-// Generic Handlebars engine (D37, D41): no AsyncAPI dependencies (porting/rules/libs.md).
+// Generic Handlebars engine (D37, D41): no AsyncAPI dependencies (docs/porting/rules/libs.md).
 plugins {
     id("asyncapi.kmp-library")
     id("asyncapi.publish")

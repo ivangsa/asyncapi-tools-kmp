@@ -100,7 +100,7 @@ class ModelinaConfigGoldensTest {
 
     private suspend fun input(case: JsonObject): Any? {
         val file = case["inputFile"]?.jsonPrimitive?.content ?: return case["input"]!!.toPlain()
-        val path = "${TestPaths.REPO_DIR}/$file"
+        val path = "${TestPaths.ORACLE_ROOT}/$file"
         if (isAsyncApi(case)) return parseAsyncApiFile(path)
         return readJsonFile(path).toPlain()
     }
