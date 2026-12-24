@@ -1,0 +1,24 @@
+{
+    "version": "{{version}}",
+    "description": "AsyncAPI command line: validate, bundle, diff, format, generate models and code from templates",
+    "homepage": "https://github.com/asyncapi/asyncapi-tools-kmp",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "{{url:windows-x64}}",
+            "hash": "{{sha256:windows-x64}}"
+        }
+    },
+    "bin": "asyncapi.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/asyncapi/asyncapi-tools-kmp/releases/download/v$version/asyncapi-cli-$version-windows-x64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        }
+    }
+}

@@ -1,0 +1,146 @@
+# Package managers, after a GitHub release (docs/distribution.md). Each channel is off until its repository variable is
+# set, so the org can switch them on one by one. The manifests come from the release itself (packaging/render.mjs).
+name: Distribute
+
+on:
+  release:
+    types: [ published ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to distribute again (e.g. v1.2.0)
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  GH_REPO: ${{ github.repository }}
+  TAG: ${{ inputs.tag || github.event.release.tag_name }}
+
+jobs:
+  homebrew:
+    if: vars.HOMEBREW_TAP != ''
+    name: Homebrew tap
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - name: Update the formula in the tap
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          TAP: ${{ vars.HOMEBREW_TAP }} # owner/homebrew-<name>
+        run: |
+          gh release download "$TAG" -p manifests.tar.gz && tar -xzf manifests.tar.gz
+          git clone --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$TAP.git" tap
+          mkdir -p tap/Formula && cp manifests/homebrew/*.rb tap/Formula/
+          cd tap && git add Formula
+          git diff --cached --quiet && exit 0
+          git -c user.name=asyncapi-bot -c user.email=info@asyncapi.io commit -m "asyncapi-kmp ${TAG#v}"
+          git push
+
+  scoop:
+    if: vars.SCOOP_BUCKET != ''
+    name: Scoop bucket
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - name: Update the manifest in the bucket
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          BUCKET: ${{ vars.SCOOP_BUCKET }} # owner/scoop-<name>
+        run: |
+          gh release download "$TAG" -p manifests.tar.gz && tar -xzf manifests.tar.gz
+          git clone --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$BUCKET.git" bucket
+          mkdir -p bucket/bucket && cp manifests/scoop/*.json bucket/bucket/
+          cd bucket && git add bucket
+          git diff --cached --quiet && exit 0
+          git -c user.name=asyncapi-bot -c user.email=info@asyncapi.io commit -m "asyncapi-kmp ${TAG#v}"
+          git push
+
+  winget:
+    if: vars.WINGET_ENABLED == 'true'
+    name: winget (PR to microsoft/winget-pkgs)
+    runs-on: windows-latest
+    environment: release
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" -p manifests.tar.gz && tar -xzf manifests.tar.gz
+      - env:
+          WINGET_CREATE_GITHUB_TOKEN: ${{ secrets.WINGET_TOKEN }} # classic PAT, scope public_repo
+        run: |
+          curl -fsSL -o wingetcreate.exe https://aka.ms/wingetcreate/latest
+          ./wingetcreate.exe submit --no-open manifests/winget
+
+  chocolatey:
+    if: vars.CHOCOLATEY_ENABLED == 'true'
+    name: Chocolatey
+    runs-on: windows-latest
+    environment: release
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" -p manifests.tar.gz && tar -xzf manifests.tar.gz
+      - working-directory: manifests/chocolatey
+        env:
+          CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_API_KEY }}
+        run: |
+          choco pack
+          choco push "asyncapi-kmp.${TAG#v}.nupkg" --source https://push.chocolatey.org/ --api-key "$CHOCOLATEY_API_KEY"
+
+  docker:
+    if: vars.DOCKER_ENABLED == 'true'
+    name: Docker image (ghcr.io)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+      - name: Linux executables of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$TAG" -p '*-linux-*.tar.gz'
+          for arch in x64:amd64 arm64:arm64; do
+            mkdir -p "context/linux/${arch#*:}"
+            tar -xzf asyncapi-cli-*-linux-"${arch%:*}".tar.gz -C "context/linux/${arch#*:}" asyncapi
+          done
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/asyncapi-kmp"
+          docker buildx build --platform linux/amd64,linux/arm64 -f packaging/docker/Dockerfile \
+            -t "$image:${TAG#v}" -t "$image:latest" --push context
+
+  sdkman:
+    if: vars.SDKMAN_CANDIDATE != ''
+    name: SDKMAN!
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - name: Publish the version (State API)
+        env:
+          CANDIDATE: ${{ vars.SDKMAN_CANDIDATE }}
+          EMAIL: ${{ secrets.SDKMAN_VENDOR_EMAIL }}
+          PASSWORD: ${{ secrets.SDKMAN_VENDOR_PASSWORD }}
+        run: |
+          token="$(jq -n '{email: env.EMAIL, password: env.PASSWORD}' |
+            curl -fsS https://state.sdkman.io/login -H 'Content-Type: application/json' -d @- | jq -r .token)"
+          echo "::add-mask::$token"
+          jq -n --arg v "${TAG#v}" --arg url "https://github.com/$GH_REPO/releases/download/$TAG/asyncapi-cli-${TAG#v}.zip" \
+            '{candidate: env.CANDIDATE, version: $v, platform: "UNIVERSAL", url: $url}' |
+            curl -fsS https://state.sdkman.io/versions -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d @-

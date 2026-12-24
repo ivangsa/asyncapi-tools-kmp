@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>asyncapi-kmp</id>
+    <version>{{version}}</version>
+    <title>AsyncAPI CLI (Kotlin Multiplatform)</title>
+    <authors>AsyncAPI Initiative</authors>
+    <projectUrl>https://github.com/asyncapi/asyncapi-tools-kmp</projectUrl>
+    <packageSourceUrl>https://github.com/asyncapi/asyncapi-tools-kmp/tree/main/packaging</packageSourceUrl>
+    <licenseUrl>https://github.com/asyncapi/asyncapi-tools-kmp/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <bugTrackerUrl>https://github.com/asyncapi/asyncapi-tools-kmp/issues</bugTrackerUrl>
+    <releaseNotes>https://github.com/asyncapi/asyncapi-tools-kmp/releases/tag/v{{version}}</releaseNotes>
+    <tags>asyncapi cli code-generation event-driven kafka</tags>
+    <summary>AsyncAPI command line: validate, bundle, diff, format, generate models and code from templates</summary>
+    <description>Native executable, no Node.js or Java needed. Validates, bundles, compares and formats AsyncAPI documents, and generates models, documentation and code from them.</description>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
