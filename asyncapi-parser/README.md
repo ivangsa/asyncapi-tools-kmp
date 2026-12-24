@@ -48,7 +48,7 @@ AsyncApiDocument document = JavaAsyncApiParser.from(new File("asyncapi.yaml"))
         .getDocument();
 ```
 
-The JS target exports `parseAsyncApiText` and `asyncApiOperationMessagesText`. Returned documents, entries, and collections are plain JavaScript objects and arrays. No AsyncAPI npm runtime is used.
+Node.js uses the npm package `@asyncapi/parser-kmp` ([guide](../docs/guides/nodejs.md)): the model API of `@asyncapi/parser` ([npm/index.mjs](npm/index.mjs), hand-written) over this module. `./gradlew :asyncapi-parser:npmPackage` assembles it in `build/npm`, `:asyncapi-parser:npmTest` tests it.
 
 ## How `applyTraits()` works
 

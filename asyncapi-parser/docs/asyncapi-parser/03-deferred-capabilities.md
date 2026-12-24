@@ -2,7 +2,7 @@
 
 Status: **LATER, MAYBE — non-normative for current implementation**
 
-Related specifications: [Spec 01 — Traits Processor](01-traits-processor-now.md), [Spec 02 — ZenWave Navigation](02-zenwave-navigation-now.md), and [Spec 04 — Validation Reference](04-validation-reference-only.md).
+Related specifications: Spec 01 — Traits Processor, Spec 02 — ZenWave Navigation, and [Spec 04 — Validation Reference](04-validation-reference-only.md).
 
 This document preserves designs that may become useful, but none of them belongs to the definition of done for Specs 01 or 02. Do not create placeholder public APIs merely to appear future-proof: unused extension points are themselves permanent maintenance surface.
 

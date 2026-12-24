@@ -57,7 +57,7 @@ Built-in Handlebars helpers of every template set (D35, D37). Source: `AsyncApiH
 | `isVisited` | key, value, `register=` | `{{isVisited 'k' 'a' register=true}}` | `false` first, `true` after (values by identity for nodes) |
 
 ## Modelina names
-`modelName` = input model name (first non-empty of `title`, `$id`, `x-parser-schema-id`; `<anonymous-schema-N>` -> `anonymous_schema_N`). `typeName` = type the set's `models` generator emits; without `models`, language-neutral Pascal name. A message argument unwraps to its payload.
+`modelName` = input model name (first non-empty of `title`, `$id`, `x-parser-schema-id`; `<anonymous-schema-N>` -> `anonymous_schema_N`). `typeName` = type the set's `models` generator emits; without `models`, language-neutral Pascal name. A message argument unwraps to its payload. For an Avro payload both are the simple name of the Avro type (its class comes from the Avro tooling), unless `models` sets `processor.avro`.
 | helper | params | example | result |
 |---|---|---|---|
 | `modelName` | schema or message | `{{modelName s}}` | `order event` |

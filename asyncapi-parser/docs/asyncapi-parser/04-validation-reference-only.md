@@ -2,7 +2,7 @@
 
 Status: **NEVER by default — reference design only**
 
-Related specifications: [Spec 01 — Traits Processor](01-traits-processor-now.md), [Spec 02 — ZenWave Navigation](02-zenwave-navigation-now.md), and [Spec 03 — Deferred Capabilities](03-deferred-capabilities.md).
+Related specifications: Spec 01 — Traits Processor, Spec 02 — ZenWave Navigation, and [Spec 03 — Deferred Capabilities](03-deferred-capabilities.md).
 
 This document preserves a secure design in case full AsyncAPI validation is ever reconsidered. It is not an implementation request, roadmap commitment, extension point requirement, or definition-of-done item for Specs 01–03.
 
