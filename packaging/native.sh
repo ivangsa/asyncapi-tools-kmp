@@ -30,7 +30,7 @@ bash "$root/packaging/smoke-test.sh" "$work/$exe"
 mkdir "$work/pkg"
 cp "$work/$exe" "$root/LICENSE" "$work/pkg/"
 if [[ "$target" == windows-* ]]; then
-  (cd "$work/pkg" && 7z a -bso0 "$work/$name.zip" "$exe" LICENSE)
+  (cd "$work/pkg" && jar cMf "$work/$name.zip" "$exe" LICENSE) # GraalVM has jar; Git Bash has no zip
   mv "$work/$name.zip" "$out/"
 else
   tar -czf "$out/$name.tar.gz" -C "$work/pkg" "$exe" LICENSE
