@@ -1,8 +1,8 @@
 package {{producerApiPackage}};
 
-{{#if modelPackage}}
-import {{modelPackage}}.*;
-{{/if}}
+{{#each (modelImports messages)}}
+import {{this}};
+{{/each}}
 {{#each (headerPropertyTypeImports messages)}}
 import {{this}};
 {{/each}}

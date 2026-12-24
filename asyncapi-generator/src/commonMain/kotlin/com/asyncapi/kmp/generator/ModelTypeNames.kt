@@ -18,6 +18,9 @@ import kotlin.coroutines.cancellation.CancellationException
  * generator starts from: special characters (keeping space, `_`, `$`), no leading digit, no empty name, then
  * [FormatHelpers.toPascalCase]. Reserved words are renamed only when `models` runs that language's generator.
  *
+ * Avro payloads are not Modelina's unless the `models` config opts in (`processor.avro`, D22): both names are the simple
+ * name of the Avro record, enum or fixed, the class the Avro tooling generates.
+ *
  * Schemas are matched by `$id` / `x-parser-schema-id` (Modelina copies the schema, so identity does not match).
  */
 internal class ModelTypeNames(
@@ -29,6 +32,7 @@ internal class ModelTypeNames(
 
     fun resolve(schema: Any?): ModelTypeName? {
         val map = asNode(schema) ?: return null
+        if (config?.processor?.get("avro") != true) avroTypeName(map)?.let { return ModelTypeName(it, it) }
         lookup(map)?.let { return it }
         asNode(map["schema"])?.let { lookup(it) }?.let { return it }
         val raw = inputModelName(map) ?: asNode(map["schema"])?.let { inputModelName(it) } ?: return null
@@ -64,6 +68,16 @@ internal class ModelTypeNames(
             }
         }
     }
+}
+
+/**
+ * Simple name of the named Avro type of a 3.x multi-format schema; null for other schemas. The parser keeps the Avro
+ * source in `x-parser-original-payload`; without it (failed conversion) `schema` is the source.
+ */
+private fun avroTypeName(holder: Map<String, Any?>): String? {
+    if (nonEmptyString(holder["schemaFormat"])?.startsWith("application/vnd.apache.avro") != true) return null
+    val source = asNode(holder["x-parser-original-payload"]) ?: asNode(holder["schema"]) ?: return null
+    return nonEmptyString(source["name"])?.substringAfterLast('.')
 }
 
 internal class ModelTypeName(val modelName: String, val typeName: String)
