@@ -13,3 +13,9 @@ updates:
     target-branch: "main"
     schedule:
       interval: "weekly"
+    ignore:
+      # asyncapi-maven-plugin compiles against the oldest Maven it supports (3.9)
+      - dependency-name: "org.apache.maven:maven-plugin-api"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "org.apache.maven:maven-core"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
