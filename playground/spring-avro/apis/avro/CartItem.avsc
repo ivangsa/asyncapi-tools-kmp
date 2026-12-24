@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "CartItem",
+  "namespace": "io.example.shoppingcart.avro",
+  "fields": [
+    { "name": "sku", "type": "string" },
+    { "name": "quantity", "type": "int" },
+    { "name": "unitPrice", "type": "Money" }
+  ]
+}

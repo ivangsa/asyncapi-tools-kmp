@@ -1,0 +1,12 @@
+# Spring profile of the spring-kafka flavor (default profile, see application.yml).
+spring:
+  kafka:
+    listener:
+      ack-mode: manual
+
+# read by the generated producer and @KafkaListener (app.kafka.topics.<channel>.*)
+app:
+  kafka:
+    topics:
+      shopping-cart:
+        topic: shopping-cart

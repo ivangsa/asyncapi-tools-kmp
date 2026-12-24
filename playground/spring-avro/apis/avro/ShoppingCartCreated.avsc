@@ -1,0 +1,8 @@
+{
+  "type": "record",
+  "name": "ShoppingCartCreated",
+  "namespace": "io.example.shoppingcart.avro",
+  "fields": [
+    { "name": "customerId", "type": "string" }
+  ]
+}

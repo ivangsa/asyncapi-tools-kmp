@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.2.0</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>io.example</groupId>
+  <artifactId>asyncapi-playground-avro</artifactId>
+  <version>1.0.0</version>
+
+  <properties>
+    <java.version>21</java.version>
+    <avro.version>1.12.1</avro.version>
+    <confluent.version>8.0.0</confluent.version>
+    <asyncapi-tools.version>1.0.0-SNAPSHOT</asyncapi-tools.version>
+    <templateSet>${project.basedir}/../../asyncapi-generator-templates/spring</templateSet>
+    <!-- template set flavor, set by the profiles below -->
+    <flavor>spring-kafka</flavor>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-kafka</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.avro</groupId>
+      <artifactId>avro</artifactId>
+      <version>${avro.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.confluent</groupId>
+      <artifactId>kafka-avro-serializer</artifactId>
+      <version>${confluent.version}</version>
+    </dependency>
+  </dependencies>
+
+  <repositories>
+    <repository>
+      <id>confluent</id>
+      <url>https://packages.confluent.io/maven/</url>
+      <snapshots><enabled>false</enabled></snapshots>
+    </repository>
+  </repositories>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+      <!-- the payload classes: from the same .avsc files the AsyncAPI document references -->
+      <plugin>
+        <groupId>org.apache.avro</groupId>
+        <artifactId>avro-maven-plugin</artifactId>
+        <version>${avro.version}</version>
+        <executions>
+          <execution>
+            <goals><goal>schema</goal></goals>
+            <configuration>
+              <sourceDirectory>${project.basedir}/apis/avro</sourceDirectory>
+              <stringType>String</stringType>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- producer and consumer: they import those classes, so there is no modelPackage -->
+      <plugin>
+        <groupId>com.asyncapi.kmp</groupId>
+        <artifactId>asyncapi-maven-plugin</artifactId>
+        <version>${asyncapi-tools.version}</version>
+        <configuration>
+          <inputSpec>apis/asyncapi.yml</inputSpec>
+          <templateSet>${templateSet}</templateSet>
+          <options>
+            <flavor>${flavor}</flavor>
+          </options>
+        </configuration>
+        <executions>
+          <!-- provider side: sends the events of the contract -->
+          <execution>
+            <id>provider</id>
+            <goals><goal>generate</goal></goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/generated-sources/asyncapi-provider</outputDirectory>
+              <options>
+                <role>provider</role>
+                <producerApiPackage>io.example.playground.producer</producerApiPackage>
+              </options>
+            </configuration>
+          </execution>
+          <!-- client side: receives the same events -->
+          <execution>
+            <id>client</id>
+            <goals><goal>generate</goal></goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/generated-sources/asyncapi-client</outputDirectory>
+              <options>
+                <role>client</role>
+                <consumerApiPackage>io.example.playground.consumer</consumerApiPackage>
+              </options>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <!-- default: KafkaTemplate producer, @KafkaListener consumer -->
+    <profile>
+      <id>spring-kafka</id>
+      <activation><activeByDefault>true</activeByDefault></activation>
+      <properties>
+        <flavor>spring-kafka</flavor>
+      </properties>
+    </profile>
+    <!-- -Pspring-cloud-stream: StreamBridge producer, functional Consumer bean (Kafka binder) -->
+    <profile>
+      <id>spring-cloud-stream</id>
+      <properties>
+        <flavor>spring-cloud-stream</flavor>
+        <spring-boot.run.profiles>spring-cloud-stream</spring-boot.run.profiles>
+      </properties>
+      <dependencyManagement>
+        <dependencies>
+          <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-dependencies</artifactId>
+            <version>2026.0.0</version>
+            <type>pom</type>
+            <scope>import</scope>
+          </dependency>
+        </dependencies>
+      </dependencyManagement>
+      <dependencies>
+        <dependency>
+          <groupId>org.springframework.cloud</groupId>
+          <artifactId>spring-cloud-stream-binder-kafka</artifactId>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+</project>

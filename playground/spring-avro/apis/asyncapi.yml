@@ -1,0 +1,66 @@
+asyncapi: 3.0.0
+info:
+  title: Shopping Cart API
+  version: 1.0.0
+  description: Shopping cart events, with Avro payloads.
+
+defaultContentType: application/*+avro
+
+channels:
+  shopping-cart:
+    address: shopping-cart
+    messages:
+      ShoppingCartCreated:
+        $ref: '#/components/messages/ShoppingCartCreated'
+      ShoppingCartItemAdded:
+        $ref: '#/components/messages/ShoppingCartItemAdded'
+
+operations:
+  onShoppingCartCreated:
+    action: send
+    summary: A customer opened a cart.
+    channel:
+      $ref: '#/channels/shopping-cart'
+    messages:
+      - $ref: '#/channels/shopping-cart/messages/ShoppingCartCreated'
+  onShoppingCartItemAdded:
+    action: send
+    summary: An item was added to a cart.
+    channel:
+      $ref: '#/channels/shopping-cart'
+    messages:
+      - $ref: '#/channels/shopping-cart/messages/ShoppingCartItemAdded'
+
+components:
+  messages:
+    ShoppingCartCreated:
+      headers:
+        $ref: '#/components/schemas/CartHeaders'
+      payload:
+        schemaFormat: application/vnd.apache.avro;version=1.9.0
+        schema:
+          $ref: avro/ShoppingCartCreated.avsc
+      bindings:
+        kafka:
+          key:
+            type: string
+            x-runtime-expression: $message.payload#/customerId
+    ShoppingCartItemAdded:
+      headers:
+        $ref: '#/components/schemas/CartHeaders'
+      payload:
+        schemaFormat: application/vnd.apache.avro;version=1.9.0
+        schema:
+          $ref: avro/ShoppingCartItemAdded.avsc
+      bindings:
+        kafka:
+          key:
+            type: string
+            x-runtime-expression: $message.payload#/customerId
+  schemas:
+    CartHeaders:
+      type: object
+      properties:
+        source:
+          type: string
+          description: System that emitted the event.

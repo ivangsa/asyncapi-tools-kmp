@@ -1,0 +1,20 @@
+# Spring profile of the spring-cloud-stream flavor (mvn -Pspring-cloud-stream activates it).
+# Native encoding: the Kafka (de)serializers of application.yml read and write the records, not Spring's converters.
+spring:
+  cloud:
+    function:
+      # consumer: the generated functional bean @Component("shopping-cart")
+      definition: shopping-cart
+    stream:
+      bindings:
+        # generated producer: StreamBridge.send("shopping-cart-out", ...)
+        shopping-cart-out:
+          destination: shopping-cart
+          producer:
+            use-native-encoding: true
+        # generated consumer: function "shopping-cart", input 0
+        shopping-cart-in-0:
+          destination: shopping-cart
+          group: asyncapi-playground-avro
+          consumer:
+            use-native-decoding: true
