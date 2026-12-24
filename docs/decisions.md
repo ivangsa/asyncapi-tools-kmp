@@ -150,6 +150,7 @@ CLI + generator (grilling 2026-12-07). Functional spec: `.upstream/cli` (v6.3.1)
 
 ## D26 — CLI distribution: fat jar + GraalVM native-image + npm
 - **Decision:** builds: JVM fat jar, GraalVM native-image binaries (linux-x64/arm64, macos-arm64, windows-x64), npm package (Kotlin/JS). v1 channels: npm, GitHub release binaries, Docker, jbang. brew/sdkman/choco later. No Kotlin/Native CLI.
+- **Amended (channels):** native-image needs no reflection config: the jar compiles as is (GraalVM 25; 58 MB, 20 MB compressed). Homebrew tap, Scoop, winget, Chocolatey, SDKMAN! and Docker are prepared (`packaging/`, `distribute.yml`) and off until the org switches them on (`docs/distribution.md`). Interim package name `asyncapi-kmp`, executable `asyncapi`.
 - **Alternatives:** Kotlin/Native binary; JVM only.
 - **Why:** json-schema-ref-parser-kmp ships jvm+js only; native-image gives a JDK-free binary today. Independent of phase 7 (D23): native-image is a packaging of the JVM build, not the C ABI.
 
@@ -235,3 +236,12 @@ CLI + generator (grilling 2026-12-07). Functional spec: `.upstream/cli` (v6.3.1)
 - **Decision:** new library module `asyncapi-engine` (package `com.asyncapi.kmp.engine`) = everything of `asyncapi-cli` that is not the command line: input resolution/loaders, auth/contexts, generation steps (Modelina config, template runtime, output rules), document text (YAML/JSON), errors/codes, platform I/O, and the library API (`AsyncApiGeneration`, later the session facade for Java and native). `asyncapi-cli` keeps clikt commands, error → exit/output mapping, structured/diagnostics output, `Main`; it depends on the engine. `asyncapi-maven-plugin` and the future native library (OQ3) depend on the engine only. Exception to the "no new library modules" rule (owner, 2026-12-12).
 - **Alternatives:** keep one module (native lib/Maven plugin carry clikt and CLI code); put the facade in `asyncapi-generator`.
 - **Why:** owner decision; Kotlin/Native target for the engine without porting the CLI (D26), lighter Maven plugin, one place for the Java/native API.
+
+## D44 — Node.js library: `@asyncapi/parser-kmp` with the Parser-API method names
+- **Decision:** the parser's JS target exports two functions of plain values (`parseDocument`, `validateDocument`); the public API is a hand-written JavaScript layer over the resolved document (`asyncapi-parser/npm/index.mjs` + `index.d.ts`): read-only models named as in Parser-API v3 (`channels()`, `operations()`, `payload()`...), 3.x documents only, `json()` for the rest. Tested on the assembled package (`npm-test/`). Generators reach Node through the CLI package.
+- **Alternatives:** `@JsExport` Kotlin classes (no overloads or properties that read well in JS, mangled collections); the plain object only; full parity with parser-js (2.x models, Spectral, custom schema parsers).
+- **Why:** owner: the parser is a commodity and needs no big API, only a decent one. Same names = no relearning, and code written for `@asyncapi/parser` mostly moves over.
+
+## D45 — Avro payloads in template sets: classes come from the Avro tooling
+- **Decision:** without `models.processor.avro` (D22), `typeName`/`modelName` of an Avro payload is the simple name of the Avro type; the `spring` set imports it from the record's namespace and does not require `modelPackage` when every payload is Avro. A record without namespace is an error.
+- **Why:** owner: the Avro plugin generates the Java classes (serializers need them: `SpecificRecord`); templates only have to name them right.
