@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: asyncapi-playground-avro
+  profiles:
+    # flavor config: application-spring-kafka.yml (default) or application-spring-cloud-stream.yml
+    default: spring-kafka
+  kafka:
+    bootstrap-servers: localhost:9092
+    properties:
+      schema.registry.url: http://localhost:8081
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+      properties:
+        # several record types in one topic: one schema subject per topic and record
+        value.subject.name.strategy: io.confluent.kafka.serializers.subject.TopicRecordNameStrategy
+    consumer:
+      group-id: asyncapi-playground-avro
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+      properties:
+        # the generated classes instead of GenericRecord
+        specific.avro.reader: true

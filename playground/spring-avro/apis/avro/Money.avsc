@@ -1,0 +1,9 @@
+{
+  "type": "record",
+  "name": "Money",
+  "namespace": "io.example.shoppingcart.avro",
+  "fields": [
+    { "name": "amount", "type": "double" },
+    { "name": "currency", "type": "string" }
+  ]
+}
