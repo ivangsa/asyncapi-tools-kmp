@@ -1,54 +1,49 @@
-@file:OptIn(kotlin.js.ExperimentalJsExport::class)
-@file:JsExport
+@file:OptIn(ExperimentalJsExport::class, DelicateCoroutinesApi::class)
 
 package com.asyncapi.kmp.parser
 
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.promise
-import kotlin.js.ExperimentalJsExport
-import kotlin.js.JsExport
 import kotlin.js.Promise
 
-@OptIn(ExperimentalJsExport::class, DelicateCoroutinesApi::class)
+/*
+ * Boundary of the `@asyncapi/parser-kmp` npm package: plain JavaScript values only. The public API (models, collections,
+ * types) is `asyncapi-parser/npm/index.mjs`.
+ */
+
+private const val IN_MEMORY = "memory://anonymous"
+
+/** `{ document, diagnostics }`: the resolved document, null when a diagnostic is an error. */
 @JsExport
-fun parseAsyncApiText(
-    input: String,
-    baseUri: String = "memory://anonymous",
-    applyTraits: Boolean = true,
-): Promise<Any?> = GlobalScope.promise {
-    val parser = AsyncApiParser.fromText(input, baseUri).dereference()
-    if (applyTraits) parser.applyTraits()
-    exportDocument(parser.getDocument())
-}
-@OptIn(ExperimentalJsExport::class, DelicateCoroutinesApi::class)
-@JsExport
-fun asyncApiOperationMessagesText(
-    input: String,
-    operationId: String,
-    baseUri: String = "memory://anonymous",
-): Promise<Any?> = GlobalScope.promise {
-    val document = AsyncApiParser.fromText(input, baseUri)
-        .dereference()
-        .applyTraits()
-        .getDocument()
-    convertToPlain(document.operationMessages(operationId).map(::entryToMap))
+fun parseDocument(input: String, source: String? = null): Promise<Any?> = GlobalScope.promise {
+    val parser = parser(input, source).validate()
+    if (!parser.hasErrors()) {
+        parser.dereference().applyTraits().convertSchemaFormats().assignParserIds()
+    }
+    val result: dynamic = js("({})")
+    result.document = if (parser.hasErrors()) null else PlainConverter().convert(parser.getDocument().effectiveRoot)
+    result.diagnostics = parser.plainDiagnostics()
+    result
 }
 
-private fun exportDocument(document: AsyncApiDocument): Any? {
-    val output = js("{}")
-    output.version = convertToPlain(
-        mapOf(
-            "raw" to document.version.raw,
-            "major" to document.version.major,
-            "minor" to document.version.minor,
-            "patch" to document.version.patch,
-            "suffix" to document.version.suffix,
-        ),
-    )
-    output.source = convertToPlain(document.source.root)
-    output.effectiveRoot = convertToPlain(document.effectiveRoot)
-    output.diagnostics = convertToPlain(document.parserDiagnostics.map { diagnostic ->
+/** Diagnostics of the structural validation. */
+@JsExport
+fun validateDocument(input: String, source: String? = null): Promise<Any?> = GlobalScope.promise {
+    parser(input, source).validate().plainDiagnostics()
+}
+
+private fun parser(input: String, source: String?): AsyncApiParser = AsyncApiParser.fromText(
+    input,
+    source ?: IN_MEMORY,
+    AsyncApiParserOptions(invalidTraitHandling = InvalidTraitHandling.COLLECT_AND_SKIP),
+)
+
+private fun AsyncApiParser.hasErrors(): Boolean =
+    getDocument().parserDiagnostics.any { it.severity == AsyncApiDiagnosticSeverity.ERROR }
+
+private fun AsyncApiParser.plainDiagnostics(): Any? = PlainConverter().convert(
+    getDocument().parserDiagnostics.map { diagnostic ->
         mapOf(
             "code" to diagnostic.code,
             "severity" to diagnostic.severity.name,
@@ -58,38 +53,42 @@ private fun exportDocument(document: AsyncApiDocument): Any? {
             "line" to diagnostic.sourceLocation?.line,
             "column" to diagnostic.sourceLocation?.column,
         )
-    })
-    output.channels = convertToPlain(document.channels().map(::entryToMap))
-    output.componentChannels = convertToPlain(document.componentChannels().map(::entryToMap))
-    output.operations = convertToPlain(document.operations().map(::entryToMap))
-    output.componentOperations = convertToPlain(document.componentOperations().map(::entryToMap))
-    output.messages = convertToPlain(document.channelMessages().map(::entryToMap))
-    output.componentMessages = convertToPlain(document.componentMessages().map(::entryToMap))
-    return output
-}
-
-private fun entryToMap(entry: AsyncApiEntry): Map<String, Any?> = mapOf(
-    "id" to entry.id,
-    "kind" to entry.kind.name,
-    "pointer" to entry.pointer,
-    "sourceUri" to entry.sourceUri,
-    "value" to entry.value,
-    "usagePointer" to entry.usagePointer,
-    "channelId" to entry.channelId,
-    "action" to entry.action,
+    },
 )
 
-private fun convertToPlain(value: Any?): Any? = when (value) {
-    null -> null
-    is Map<*, *> -> {
-        val output = js("{}")
-        value.forEach { (key, child) -> output[key.toString()] = convertToPlain(child) }
-        output
+/** Kotlin maps and lists → JavaScript objects and arrays. Shared and circular references stay shared and circular. */
+private class PlainConverter {
+    private val converted: dynamic = js("new Map()")
+
+    fun convert(value: Any?): Any? = when (value) {
+        is Map<*, *> -> converted.get(value) ?: newObject(value)
+        is Collection<*> -> converted.get(value) ?: newArray(value)
+        is Long -> value.toDouble()
+        else -> value
     }
-    is Collection<*> -> {
-        val output = js("[]")
-        value.forEach { output.push(convertToPlain(it)) }
-        output
+
+    private fun newObject(source: Map<*, *>): dynamic {
+        val target: dynamic = js("({})")
+        converted.set(source, target)
+        source.forEach { (key, child) -> define(target, key.toString(), convert(child)) }
+        return target
     }
-    else -> value
+
+    private fun newArray(source: Collection<*>): dynamic {
+        val target: dynamic = js("[]")
+        converted.set(source, target)
+        source.forEach { target.push(convert(it)) }
+        return target
+    }
+
+    /** Plain assignment of `__proto__` would change the prototype instead of adding the key. */
+    private fun define(target: dynamic, key: String, value: Any?) {
+        if (key != "__proto__") {
+            target[key] = value
+            return
+        }
+        val descriptor: dynamic = js("({ enumerable: true, configurable: true, writable: true })")
+        descriptor.value = value
+        js("Object").defineProperty(target, key, descriptor)
+    }
 }

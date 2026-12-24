@@ -4,6 +4,7 @@ plugins {
     id("asyncapi.kmp-library")
     id("asyncapi.publish")
     id("asyncapi.fat-jar")
+    id("asyncapi.npm-package")
 }
 
 // `--version` / `config versions` (D32): own version + parser + modelina (one version for all modules, RELEASING.md).
@@ -110,42 +111,9 @@ kotlin {
 // `java -jar build/libs/asyncapi-cli-<version>-all.jar <command>` (D.001).
 fatJar { mainClass.set("com.asyncapi.kmp.cli.MainKt") }
 
-// npm package (D.003): `:asyncapi-cli:npmPackage` → `build/npm` (`cd build/npm && npm pack`).
-// lib/ = Kotlin/JS production ES modules; bin/asyncapi.mjs imports the CLI module (main runs on import);
-// dependencies = the npm deps Kotlin/JS declares for this module (jsPublicPackageJson).
-val npmPackage by tasks.registering(Sync::class) {
-    group = "distribution"
-    description = "Assembles the @asyncapi/cli-kmp npm package in build/npm."
-    val compileSync = tasks.named("jsProductionExecutableCompileSync")
-    val publicPackageJson = tasks.named("jsPublicPackageJson")
-    dependsOn(compileSync, publicPackageJson)
-    val libDir = layout.buildDirectory.dir("compileSync/js/main/productionExecutable/kotlin")
-    val depsFile = layout.buildDirectory.file("tmp/jsPublicPackageJson/package.json")
-    val cliVersion = version.toString()
-    inputs.file(depsFile)
-    inputs.property("version", cliVersion)
-    from(libDir) {
-        include("*.mjs")
-        into("lib")
-    }
-    from("npm")
-    from(rootDir.resolve("LICENSE"))
-    into(layout.buildDirectory.dir("npm"))
-    doLast {
-        @Suppress("UNCHECKED_CAST")
-        val deps = (groovy.json.JsonSlurper().parse(depsFile.get().asFile) as Map<String, Any?>)["dependencies"]
-        val pkg = linkedMapOf(
-            "name" to "@asyncapi/cli-kmp",
-            "version" to cliVersion,
-            "description" to "AsyncAPI CLI (Kotlin Multiplatform port) for Node.js",
-            "license" to "Apache-2.0",
-            "repository" to mapOf("type" to "git", "url" to "git+https://github.com/asyncapi/asyncapi-tools-kmp.git", "directory" to "asyncapi-cli"),
-            "type" to "module",
-            "bin" to mapOf("asyncapi" to "bin/asyncapi.mjs"),
-            "files" to listOf("bin", "lib"),
-            "engines" to mapOf("node" to ">=18"),
-            "dependencies" to deps,
-        )
-        destinationDir.resolve("package.json").writeText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(pkg)) + "\n")
-    }
+// `:asyncapi-cli:npmPackage` → `build/npm`; bin/asyncapi.mjs imports the CLI module (main runs on import).
+npm {
+    packageName = "@asyncapi/cli-kmp"
+    packageDescription = "AsyncAPI CLI (Kotlin Multiplatform port) for Node.js"
+    entryPoints = mapOf("bin" to mapOf("asyncapi" to "bin/asyncapi.mjs"))
 }
