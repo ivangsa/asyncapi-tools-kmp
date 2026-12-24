@@ -1,6 +1,7 @@
 plugins {
     id("asyncapi.kmp-library")
     id("asyncapi.publish")
+    id("asyncapi.npm-package")
 }
 
 // @asyncapi/specs 6.11.1 schemas → commonMain string constants (D28, C.010). No KMP resource API for JVM + Node.
@@ -87,6 +88,28 @@ kotlin {
         }
     }
 }
+
+// `:asyncapi-parser:npmPackage` → `build/npm`: Parser-API models (npm/index.mjs) over the Kotlin/JS module.
+npm {
+    packageName = "@asyncapi/parser-kmp"
+    packageDescription = "AsyncAPI parser and validator for Node.js (Kotlin Multiplatform)"
+    entryPoints = mapOf(
+        "exports" to mapOf("." to mapOf("types" to "./index.d.ts", "default" to "./index.mjs")),
+        "types" to "./index.d.ts",
+    )
+}
+
+// The public API is JavaScript: test it on the assembled package.
+val npmTest by tasks.registering(Exec::class) {
+    group = "verification"
+    description = "Runs npm-test/ (node --test) against build/npm."
+    dependsOn("npmPackage")
+    inputs.dir("npm-test")
+    inputs.dir(layout.buildDirectory.dir("npm"))
+    outputs.upToDateWhen { true }
+    commandLine("node", "--test", "npm-test/parser.test.mjs")
+}
+tasks.named("check") { dependsOn(npmTest) }
 
 /** Minified JSON, split so each Kotlin string constant stays under the 64 KB UTF-8 class-file limit. */
 fun renderVendoredSpecSchemas(schemaDir: java.io.File, versions: List<String>): String {
