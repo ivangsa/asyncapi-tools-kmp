@@ -10,7 +10,7 @@ json-schema-validator = "0.5.5"
 js-interpreter-kmp = "0.1.0"
 shadow = "9.6.1"
 # compile against the oldest supported Maven (3.9), not the newest: Dependabot ignores it
-maven = "3.9.11"
+maven = "3.9.16"
 maven-plugin-annotations = "3.16.0"
 maven-plugin-development = "1.0.3"
 junit-jupiter = "6.1.3"
