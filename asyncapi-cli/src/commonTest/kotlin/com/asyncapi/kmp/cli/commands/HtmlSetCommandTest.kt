@@ -13,7 +13,7 @@ import kotlin.time.Duration.Companion.minutes
 
 /** G.011: `generate fromTemplate <doc> html` with the built-in `html` set (D39). Smoke only. */
 class HtmlSetCommandTest {
-    private val streetlights = readTextFile("${TestPaths.REPO}/oracle/inputs/asyncapi/streetlights-kafka.yml")
+    private val streetlights = readTextFile("${TestPaths.REPO}/testing/oracle/inputs/asyncapi/streetlights-kafka.yml")
 
     @Test
     fun `generates index html with the bundle`() = runTest(timeout = 5.minutes) {

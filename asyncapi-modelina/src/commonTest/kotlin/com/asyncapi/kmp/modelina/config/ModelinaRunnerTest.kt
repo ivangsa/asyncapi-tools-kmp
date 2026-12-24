@@ -40,7 +40,7 @@ class ModelinaRunnerTest {
 
     @Test
     fun `relative refs resolve against the baseUri of the input file`() = runTest {
-        val path = "${TestPaths.REPO_DIR}/oracle/inputs/jsonschema/relative-refs/pet.json"
+        val path = "${TestPaths.REPO_DIR}/testing/oracle/inputs/jsonschema/relative-refs/pet.json"
         val pet = parseJson(readTextFileLf(path))
         val models = ModelinaRunner.generateResolvingRefs(ModelinaConfig(ModelinaLanguage.JAVA), pet, fileUri(path))
         assertEquals(listOf("Pet", "Owner"), models.map { it.modelName })

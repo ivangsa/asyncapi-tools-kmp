@@ -1,0 +1,7 @@
+{
+  "description": "Swagger 2.0: upstream SwaggerInputProcessor fixture basic.json",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "../asyncapi-modelina/src/commonTest/resources/upstream/test/processors/SwaggerInputProcessor/basic.json"
+}

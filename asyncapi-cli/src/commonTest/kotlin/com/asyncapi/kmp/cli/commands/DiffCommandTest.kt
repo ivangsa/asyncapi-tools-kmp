@@ -18,10 +18,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** `diff` (C.016): oracle/cli goldens (D31: change list + exit code) + own cases. */
+/** `diff` (C.016): testing/oracle/cli goldens (D31: change list + exit code) + own cases. */
 class DiffCommandTest {
-    private val v3 = readTextFile("${TestPaths.REPO}/oracle/cli/fixtures/diff/specification-v3.yml")
-    private val v3diff = readTextFile("${TestPaths.REPO}/oracle/cli/fixtures/diff/specification-v3-diff.yml")
+    private val v3 = readTextFile("${TestPaths.REPO}/testing/oracle/cli/fixtures/diff/specification-v3.yml")
+    private val v3diff = readTextFile("${TestPaths.REPO}/testing/oracle/cli/fixtures/diff/specification-v3-diff.yml")
     private val simpleV3 = "asyncapi: 3.0.0\ninfo:\n  title: T\n  version: 1.0.0\nchannels: {}\n"
     private val simpleV2 = "asyncapi: 2.6.0\ninfo:\n  title: V2\n  version: 1.0.0\nchannels: {}\n"
 

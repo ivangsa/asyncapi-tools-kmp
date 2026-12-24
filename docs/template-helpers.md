@@ -1,6 +1,6 @@
 # Template helpers (G.005)
 
-Built-in Handlebars helpers of every template set (D35, D37). Source: `AsyncApiHelpers` in `asyncapi-generator`. Registered by `TemplateGenerator` on every run, before extra `HelperLibrary` instances (user code). Script helpers (`helpers/*.js`, G.012, contract in `porting/rules/generator.md`) may not reuse a built-in or Handlebars core name (`TEMPLATE_SCRIPT_HELPER_CLASH`).
+Built-in Handlebars helpers of every template set (D35, D37). Source: `AsyncApiHelpers` in `asyncapi-generator`. Registered by `TemplateGenerator` on every run, before extra `HelperLibrary` instances (user code). Script helpers (`helpers/*.js`, G.012, contract in `docs/porting/rules/generator.md`) may not reuse a built-in or Handlebars core name (`TEMPLATE_SCRIPT_HELPER_CLASH`).
 
 ## Conventions
 - Arguments are map-contract values (maps, lists, primitives). Document nodes are compared by identity.
@@ -65,13 +65,13 @@ Built-in Handlebars helpers of every template set (D35, D37). Source: `AsyncApiH
 | `schemaId` | schema | `{{schemaId s}}` | `$id` / `x-parser-schema-id` |
 
 ## Example values (`sampleOf`, D39)
-Port of openapi-sampler 1.3.1 (`com.asyncapi.kmp.generator.sampler`; goldens `oracle/sampler`). Example payload of a schema from `const`, first `examples`/`enum`, `default`, else by type/format (deterministic: `'string'`, `0`, `true`, `user@example.com`, `2019-08-24T14:15:22Z`, hashed uuid), `allOf` merged, first `oneOf`/`anyOf` member merged into the parent, cycles cut by identity and depth.
+Port of openapi-sampler 1.3.1 (`com.asyncapi.kmp.generator.sampler`; goldens `testing/oracle/sampler`). Example payload of a schema from `const`, first `examples`/`enum`, `default`, else by type/format (deterministic: `'string'`, `0`, `true`, `user@example.com`, `2019-08-24T14:15:22Z`, hashed uuid), `allOf` merged, first `oneOf`/`anyOf` member merged into the parent, cycles cut by identity and depth.
 | helper | params | example | result |
 |---|---|---|---|
 | `sampleOf` | schema or message (payload), `skipNonRequired=`, `skipReadOnly=`, `skipWriteOnly=`, `maxSampleDepth=` (15) | `{{#with (sampleOf s)}}{{name}}{{/with}}` | the sample: map, list or primitive; empty for a missing/non-schema argument or an unresolvable `$ref` |
 
 ## Markdown (G.010)
-Port of markdown-template 2.0.0 components (`com.asyncapi.kmp.generator.markdown`; built-in set `markdown`; goldens `oracle/markdown`). Each returns markdown text (use `{{{ }}}`; `}~}}` strips the following newline) or a value for `#each`/`#if`. Nodes are resolved AsyncAPI 3 nodes.
+Port of markdown-template 2.0.0 components (`com.asyncapi.kmp.generator.markdown`; built-in set `markdown`; goldens `testing/oracle/markdown`). Each returns markdown text (use `{{{ }}}`; `}~}}` strips the following newline) or a value for `#each`/`#if`. Nodes are resolved AsyncAPI 3 nodes.
 | helper | params | result |
 |---|---|---|
 | `mdSchema` | schema, `name=`, `hideTitle=` | schema table (`Schema.js`: rows, constraints, values, notes) |

@@ -15,6 +15,6 @@ Version: html-template 3.5.6 locks @asyncapi/react-component 3.0.3 (package-lock
 JSON, not parser-js stringified output.
 
 Update: `npm pack @asyncapi/react-component@<version>`, copy the files above, update this notice and
-porting/cli-port.md.
+docs/porting/cli-port.md.
 
 Copyright 2016-2025 AsyncAPI Initiative

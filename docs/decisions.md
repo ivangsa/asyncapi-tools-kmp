@@ -29,7 +29,7 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Decision:** JSON Schema input (standalone schema, not via parser) is received UNRESOLVED; processor runs `reflectSchemaNames` then dereferences with json-schema-ref-parser-kmp (direct dependency; still no dependency on asyncapi-parser). AsyncAPI/OpenAPI/Swagger inputs stay pre-resolved maps. No double resolution: the two input paths never chain.
 - **Alternatives:** (B) everything pre-resolved, accept name divergence; (C) pre-resolved + JSRP `resolvedRefs` (out-of-band ref sites) to emulate pre-deref naming.
 - **Why:** upstream names before dereferencing (`JsonSchemaInputProcessor.ts:105-112`, copies at `:300`); on a resolved graph first-visit wins and shared defs get wrong/anonymous names. (C) works but adds out-of-band contract data and non-upstream logic.
-- **Reservation (user):** accepted to keep upstream flow, not by conviction — Modelina takes too much responsibility; ideal is "resolved JSON in, DTOs out". Revisit after oracle parity is reached (see porting/open-questions.md).
+- **Reservation (user):** accepted to keep upstream flow, not by conviction — Modelina takes too much responsibility; ideal is "resolved JSON in, DTOs out". Revisit after oracle parity is reached (see docs/porting/open-questions.md).
 - **Known risk:** `$ref` with siblings — JSRP: resolved wins; @apidevtools (from memory, unverified): siblings win. Oracle to confirm.
 
 ## D6 — Output languages vs runtime targets
@@ -60,14 +60,14 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Why:** callbacks are upstream's model, port 1:1. `List`/`Map`/default params export poorly to JS. Callbacks don't cross a C ABI cleanly.
 
 ## D10 — Oracle: pinned Node harness → committed golden files; exact text
-- **Decision:** `oracle/` Node harness pinned to Modelina 5.10.1 / `f8e205b` (npm package if published, else built from a copy of that commit; upstream/ stays read-only). Input = list of cases (input, generator, options, built-in presets). Output = committed golden files per case (`modelName`, `result`, `dependencies`, model order). Kotlin tests read goldens only; Node needed only to regenerate. Equality = exact text after normalizing line endings to LF and final newline; nothing else. AsyncAPI cases are end-to-end: TS (parser-js inside Modelina) vs KMP (parser → `assignParserIds()` → `convertSchemaFormats()` → Modelina), so the oracle also checks D2/D4.
+- **Decision:** `testing/oracle/` Node harness pinned to Modelina 5.10.1 / `f8e205b` (npm package if published, else built from a copy of that commit; upstream/ stays read-only). Input = list of cases (input, generator, options, built-in presets). Output = committed golden files per case (`modelName`, `result`, `dependencies`, model order). Kotlin tests read goldens only; Node needed only to regenerate. Equality = exact text after normalizing line endings to LF and final newline; nothing else. AsyncAPI cases are end-to-end: TS (parser-js inside Modelina) vs KMP (parser → `assignParserIds()` → `convertSchemaFormats()` → Modelina), so the oracle also checks D2/D4.
 - **Alternatives:** live diff at test time (Node in CI); normalized comparison (whitespace, import order).
 - **Why:** agents/CI verify with `./gradlew build` alone; upstream snapshots are exact text; any further normalization would hide port bugs. Windows dev ⇒ CRLF normalization required.
 
 ## D11 — Test case sources (three layers) (layer 1 amended by D20)
 - **Decision:**
   1. 1:1 port of upstream `*.spec.ts` → `*Test.kt` (same inputs/assertions); `toMatchSnapshot()` expectations read from upstream `.snap` files by entry name (small `.snap` parser). Explicit exclusion list for XSD, TypeScript processor, AsyncAPI 2.x, JsonBinPack specs (D3, D8). This layer is the per-file "done" criterion.
-  2. `examples/` → `oracle/cases/examples/<name>.json` (input + options) → goldens via harness.
+  2. `examples/` → `testing/oracle/cases/examples/<name>.json` (input + options) → goldens via harness.
   3. Real AsyncAPI 3.x corpus × 12 output languages (default options + selected option combos): spec 3.0 examples, parser-js and cli fixtures (2.x converted once to 3.0 with `@asyncapi/converter`, converted file committed), ZenWave references: `arcadia-editions/arcadia-editions-architecture/zenwave-architecture.yml` (local + remote http pointers, exercises remote refs) and `zenwave/zenwave-playground` (15 docs: 14× 3.0.0, 1× 3.1.0).
 - **Alternatives:** oracle-only (no 1:1 spec port); snapshots only.
 - **Why:** `.snap` files are already goldens for the pinned commit; 1:1 port also verifies internals (interpreter, constrainers, splitter); layers 2–3 are end-to-end regression.
@@ -83,7 +83,7 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Why:** no types to share (`Map<String, Any?>` is the type); duplicating ~4 constant names is cheaper than another published artifact.
 
 ## D14 — ~~Replicate upstream bugs until parity ("quirks")~~ (superseded by D19)
-- **Decision:** port replicates upstream behavior bit-for-bit, bugs included. Each known bug logged in `porting/upstream-quirks.md` (id, upstream file:line, behavior, proposed fix) and marked `// QUIRK Qn` in Kotlin. Fixes only after parity, as explicit deviations (option or major version), also reported upstream.
+- **Decision:** port replicates upstream behavior bit-for-bit, bugs included. Each known bug logged in `docs/porting/upstream-quirks.md` (id, upstream file:line, behavior, proposed fix) and marked `// QUIRK Qn` in Kotlin. Fixes only after parity, as explicit deviations (option or major version), also reported upstream.
 - **Alternatives:** fix while porting + golden exceptions; agent fixes "obvious" bugs.
 - **Why:** verification is binary exact text (D10); exceptions during the port make port bugs indistinguishable from "fixes".
 
@@ -93,12 +93,12 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Why:** avoid speculative code; upstream's 148 `Object.keys/entries/values` sites only diverge for integer-like keys, rare in real docs. Oracle (D10) detects it if it matters.
 
 ## D16 — Phased plan, TypeScript generator first; task = upstream file + specs
-- **Decision:** phases 0–7 as in porting/modelina-port.md. First generator TypeScript. Task unit = one upstream source file (or tight group) + its specs, tracked in `porting/port-manifest.md`. Done = ported specs green on JVM and JS, zero golden exceptions, quirks logged (D14), no edits outside task scope.
+- **Decision:** phases 0–7 as in docs/porting/modelina-port.md. First generator TypeScript. Task unit = one upstream source file (or tight group) + its specs, tracked in `docs/porting/port-manifest.md`. Done = ported specs green on JVM and JS, zero golden exceptions, quirks logged (D14), no edits outside task scope.
 - **Alternatives:** Java first (target users); layer-wide tasks.
 - **Why:** TypeScript has the most specs/snapshots/examples, so it validates the core earliest. Java follows in phase 4. File-level tasks are independently verifiable by an agent.
 
 ## D17 — Oracle and upstream sources live inside the monorepo (closes OQ4)
-- **Decision:** `oracle/` (Node harness, cases, goldens) at monorepo root. Upstream sources are fetched, pinned, into `.upstream/` (gitignored) by `porting/tools/fetch-upstream.sh`: modelina `f8e205b`, parser-js `@asyncapi/parser@3.6.0`, avro-schema-parser and openapi-schema-parser `v3.0.24` (the versions in Modelina's `package-lock.json`). Test fixtures and `.snap` files used by Kotlin tests are copied (committed) into module test resources (M0.006). CI runs only Gradle; an optional later job regenerates goldens with Node and fails on diff.
+- **Decision:** `testing/oracle/` (Node harness, cases, goldens) at monorepo root. Upstream sources are fetched, pinned, into `.upstream/` (gitignored) by `docs/porting/tools/fetch-upstream.sh`: modelina `f8e205b`, parser-js `@asyncapi/parser@3.6.0`, avro-schema-parser and openapi-schema-parser `v3.0.24` (the versions in Modelina's `package-lock.json`). Test fixtures and `.snap` files used by Kotlin tests are copied (committed) into module test resources (M0.006). CI runs only Gradle; an optional later job regenerates goldens with Node and fails on diff.
 - **Alternatives:** sibling directory outside the repo; Node required in every CI build.
 - **Why:** worktrees and agents only see the repo; atomic commits (code + goldens + manifest status); `./gradlew build` stays the single verification command; parser-side ports (D2, D4) must match what the oracle actually runs.
 
@@ -107,7 +107,7 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Why:** no reason to deviate; messages may be asserted by specs.
 
 ## D19 — Fix upstream quirks instead of replicating them (supersedes D14, closes OQ12)
-- **Decision:** known upstream bugs are fixed in the port, not replicated. Each one keeps a row in `porting/upstream-quirks.md` (id, upstream file:line, upstream behavior, our behavior) and a `// QUIRK Qn (fixed)` marker. Upstream specs/snapshots that assert the buggy behavior are ported with the fixed expectation and the marker. Oracle goldens affected by a fix are produced from upstream + a minimal patch `oracle/patches/Qn.patch` (applied by `build-modelina.sh`), so golden comparison stays exact (D10) and every deviation is a reviewable diff. Patches/rows are candidates for upstream PRs.
+- **Decision:** known upstream bugs are fixed in the port, not replicated. Each one keeps a row in `docs/porting/upstream-quirks.md` (id, upstream file:line, upstream behavior, our behavior) and a `// QUIRK Qn (fixed)` marker. Upstream specs/snapshots that assert the buggy behavior are ported with the fixed expectation and the marker. Oracle goldens affected by a fix are produced from upstream + a minimal patch `testing/oracle/patches/Qn.patch` (applied by `build-modelina.sh`), so golden comparison stays exact (D10) and every deviation is a reviewable diff. Patches/rows are candidates for upstream PRs.
 - **Alternatives:** replicate until parity (D14).
 - **Why:** owner decision: the port is a new library; no value in carrying known bugs. The patched oracle keeps "port bug" vs "intentional fix" distinguishable.
 
@@ -122,7 +122,7 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Why:** owner decision: nobody migrates from Modelina JS to KMP by swapping packages; a JS-shaped Kotlin core is harder to maintain and extend. Exact generated output keeps verification binary.
 
 ## D21 — D20 core design choices (amends D9, D18; closes OQ11, OQ14)
-- **Decision:** core redesign per `porting/core-design.md`, executed as R.001–R.008 before M1.018. Built-in output languages only: `AbstractGenerator`, constrainers, splitter internal. Presets with options are factory functions (e.g. `tsCommonPreset(options)`), no `{preset, options}` pairs (amends D9). Logger passed in generator/processor options, no-op by default, no global mutable state (amends D18). Input schemas read as map-contract values via internal views; no Draft*/OpenAPI/Swagger/AsyncAPI schema classes.
+- **Decision:** core redesign per `docs/porting/core-design.md`, executed as R.001–R.008 before M1.018. Built-in output languages only: `AbstractGenerator`, constrainers, splitter internal. Presets with options are factory functions (e.g. `tsCommonPreset(options)`), no `{preset, options}` pairs (amends D9). Logger passed in generator/processor options, no-op by default, no global mutable state (amends D18). Input schemas read as map-contract values via internal views; no Draft*/OpenAPI/Swagger/AsyncAPI schema classes.
 - **Why:** owner decisions on the design proposal; smallest stable public API, idiomatic Kotlin, no global state.
 
 
@@ -136,10 +136,10 @@ Rule: upstream/modelina TS code is the functional spec. Decisions cover HOW to p
 - **Why:** owner decision; ship and validate the JVM/JS tooling first.
 
 ---
-CLI + generator (grilling 2026-12-07). Functional spec: `.upstream/cli` (v6.3.1), `.upstream/generator` (3.5.2). Plan: `porting/cli-port.md`.
+CLI + generator (grilling 2026-12-07). Functional spec: `.upstream/cli` (v6.3.1), `.upstream/generator` (3.5.2). Plan: `docs/porting/cli-port.md`.
 
 ## D24 — CLI: upstream command surface, clean flags
-- **Decision:** keep upstream command names, positional args, exit-code ranges (`src/errors/error-codes.ts`: 10–17 document/validation/diff, 20–27 generation, 30–37 files, 40–46 network, 50–59 args/config, 60–65 servers, 1/127/130) and the `--json` envelope `{status, message, data, errors[{code, message}]}`. Flags may diverge where upstream is poor; every divergence listed in the flag mapping table of `porting/cli-port.md`.
+- **Decision:** keep upstream command names, positional args, exit-code ranges (`src/errors/error-codes.ts`: 10–17 document/validation/diff, 20–27 generation, 30–37 files, 40–46 network, 50–59 args/config, 60–65 servers, 1/127/130) and the `--json` envelope `{status, message, data, errors[{code, message}]}`. Flags may diverge where upstream is poor; every divergence listed in the flag mapping table of `docs/porting/cli-port.md`.
 - **Alternatives:** drop-in (same flags/output/exit codes); clean CLI with feature parity only (like D20).
 - **Why:** a CLI lives in scripts/CI/GitHub Action: commands and exit codes are the contract. Upstream per-language Modelina flags cover 5 of 12 languages: not worth copying as the only interface.
 
@@ -174,7 +174,7 @@ CLI + generator (grilling 2026-12-07). Functional spec: `.upstream/cli` (v6.3.1)
 - **Why:** interoperable with an installed upstream CLI; fixes upstream proxy gap.
 
 ## D31 — CLI oracle
-- **Decision:** `oracle/cli` harness runs pinned `@asyncapi/cli@6.3.1` on `oracle/cli/cases/*.json` (command, args, fixtures) → committed goldens (exit code, `--json` stdout, generated file tree). Kotlin tests run commands in-process on JVM and JS. Equality per command: `generate models` file tree byte-exact; `validate` exit code + (pointer, severity) set; `bundle`/`optimize`/`format`/`pretty` document equal as value incl. key order (YAML style free); `diff` change list exact + exit code; exit codes identical where flags are shared; `config`/`new file` own tests. Fixtures: D11 corpus + `.upstream/cli/test/fixtures`.
+- **Decision:** `testing/oracle/cli` harness runs pinned `@asyncapi/cli@6.3.1` on `testing/oracle/cli/cases/*.json` (command, args, fixtures) → committed goldens (exit code, `--json` stdout, generated file tree). Kotlin tests run commands in-process on JVM and JS. Equality per command: `generate models` file tree byte-exact; `validate` exit code + (pointer, severity) set; `bundle`/`optimize`/`format`/`pretty` document equal as value incl. key order (YAML style free); `diff` change list exact + exit code; exit codes identical where flags are shared; `config`/`new file` own tests. Fixtures: D11 corpus + `.upstream/cli/test/fixtures`.
 - **Why:** same model as D10/D17; criteria relaxed only where D24 allows divergence.
 
 ## D32 — CLI versioning, no telemetry
@@ -212,8 +212,8 @@ CLI + generator (grilling 2026-12-07). Functional spec: `.upstream/cli` (v6.3.1)
 - **Alternatives:** Rhino (JVM) + platform JS (Node); GraalJS (+80 MB); QuickJS (native).
 - **Fallback:** if the port stalls, `expect/actual` Rhino (JVM) / native JS (Node).
 - **Sourcing (amended):** karate-v2 `karate-js` code is migrated (sourced) into `js-interpreter-kmp`, never consumed as a dependency: no `io.karatelabs:*` artifact anywhere in the build; MIT copyright kept in the module's `NOTICE` + `Upstream:` KDoc per file; pin = `.upstream/karate` (v2.1.4), re-sync by diffing pins. Divergences (quirk fixes D19, dropped Java interop/async) are ours.
-- **Shared library (amended):** `js-interpreter-kmp` is the common JS engine for this repo and for ZenWave SDK (JVM, handlebars.java): published `com.asyncapi.kmp:js-interpreter-kmp` (`-jvm` artifact) with a Java-friendly public API (D9). The script-helper contract (G.012: `helpers/*.js`, function name = helper name, args = params + hash/options view) is documented in `porting/rules/generator.md` so other engines implement the same contract.
-- **Amended (list returns):** script helpers may return arrays / plain objects as list / map template values (additive; contract in `porting/rules/generator.md`).
+- **Shared library (amended):** `js-interpreter-kmp` is the common JS engine for this repo and for ZenWave SDK (JVM, handlebars.java): published `com.asyncapi.kmp:js-interpreter-kmp` (`-jvm` artifact) with a Java-friendly public API (D9). The script-helper contract (G.012: `helpers/*.js`, function name = helper name, args = params + hash/options view) is documented in `docs/porting/rules/generator.md` so other engines implement the same contract.
+- **Amended (list returns):** script helpers may return arrays / plain objects as list / map template values (additive; contract in `docs/porting/rules/generator.md`).
 - **Why:** helpers become data that travel with the set; same interpreter and behavior on every runtime; test262 = mechanical oracle.
 
 ## D39 — Built-in template sets: markdown and html

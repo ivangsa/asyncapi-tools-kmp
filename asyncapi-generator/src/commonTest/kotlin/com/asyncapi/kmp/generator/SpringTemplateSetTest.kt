@@ -14,13 +14,13 @@ import kotlin.test.fail
 import kotlin.time.Duration.Companion.minutes
 
 /**
- * The example `spring` set (repo `examples/spring`, port of ZenWave SDK `SpringKafkaTemplates` /
+ * The example `spring` set (repo `asyncapi-generator-templates/spring`, port of ZenWave SDK `SpringKafkaTemplates` /
  * `SpringCloudStreamTemplates`, see its README) over ZenWave's `asyncapi-v3.yml` test document. Each case compares the
  * full output tree (Modelina models included) with `resources/spring/expected/<flavor>/<case>` (written on first run
  * when missing: review, then commit).
  */
 class SpringTemplateSetTest {
-    private val setDir = "${TestPaths.REPO}/examples/spring"
+    private val setDir = "${TestPaths.REPO}/asyncapi-generator-templates/spring"
     private val root = "${TestPaths.REPO}/asyncapi-generator/src/commonTest/resources/spring"
     private val fs = platformTemplateFileSystem()
 

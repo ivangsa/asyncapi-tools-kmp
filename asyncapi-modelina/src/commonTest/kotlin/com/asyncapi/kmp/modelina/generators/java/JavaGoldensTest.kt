@@ -30,7 +30,7 @@ import kotlin.test.fail
 import kotlin.time.Duration.Companion.minutes
 
 /**
- * Runs every Java oracle golden under `oracle/goldens/` (all groups: java, examples, asyncapi, ...) (D10).
+ * Runs every Java oracle golden under `testing/oracle/goldens/` (all groups: java, examples, asyncapi, ...) (D10).
  * Skipped (counted): other generators. AsyncAPI inputs run end-to-end through the KMP parser ([parseAsyncApi], D10);
  * Avro input and AsyncAPI documents run with the Avro opt-in (D3, D22: upstream default).
  * Unknown options or presets fail, so cases never pass by ignoring a setting.
@@ -61,7 +61,7 @@ class JavaGoldensTest {
         assertTrue(passed > 0, "no Java golden ran")
     }
 
-    /** Case paths relative to `oracle/cases` that have a golden. */
+    /** Case paths relative to `testing/oracle/cases` that have a golden. */
     private fun caseFiles(dir: String): List<String> = listFiles("${TestPaths.ORACLE_DIR}/goldens/$dir").flatMap { name ->
         val path = if (dir.isEmpty()) name else "$dir/$name"
         when {
@@ -83,7 +83,7 @@ class JavaGoldensTest {
     }
 
     private fun input(case: JsonObject): Any? = case["input"]?.toPlain()
-        ?: readJsonFile("${TestPaths.REPO_DIR}/${case["inputFile"]!!.jsonPrimitive.content}").toPlain()
+        ?: readJsonFile("${TestPaths.ORACLE_ROOT}/${case["inputFile"]!!.jsonPrimitive.content}").toPlain()
 
     /** AsyncAPI document: inline with an `asyncapi` key, or a YAML input file (the corpus has no JSON ones). */
     private fun isAsyncApi(case: JsonObject): Boolean {
@@ -92,10 +92,10 @@ class JavaGoldensTest {
         return (case["input"] as? JsonObject)?.containsKey("asyncapi") == true
     }
 
-    /** The case input through the KMP parser (map contract); `rewrittenVersion` as in `oracle/run.mjs` (D12). */
+    /** The case input through the KMP parser (map contract); `rewrittenVersion` as in `testing/oracle/run.mjs` (D12). */
     private suspend fun asyncApiInput(case: JsonObject): Any? {
         val inputFile = case["inputFile"]?.jsonPrimitive?.content ?: return parseAsyncApi(case["input"].toString())
-        val path = "${TestPaths.REPO_DIR}/$inputFile"
+        val path = "${TestPaths.ORACLE_ROOT}/$inputFile"
         var text = readTextFileLf(path)
         if (case["rewrittenVersion"]?.jsonPrimitive?.boolean == true) {
             text = text.replaceFirst(Regex("""(?m)^asyncapi:\s*['"]?3\.\d+\.\d+['"]?"""), "asyncapi: '3.0.0'")

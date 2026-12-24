@@ -1,5 +1,5 @@
 // Root project: no code. All modules share one version (root gradle.properties, RELEASING.md).
-// Shared build logic lives in build-logic/ (convention plugins).
+// Shared build logic lives in gradle/build-logic/ (convention plugins).
 
 // `./gradlew setVersion -PnewVersion=1.2.3`: writes the version into gradle.properties and the jbang catalog
 // (fat jar asset of the GitHub release). Run by .github/workflows/version-bump.yml after a release.

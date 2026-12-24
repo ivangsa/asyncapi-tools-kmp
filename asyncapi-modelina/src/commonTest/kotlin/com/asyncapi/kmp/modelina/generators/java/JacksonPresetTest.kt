@@ -7,7 +7,7 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-// Port of test/generators/java/presets/JacksonPreset.spec.ts. Inputs: `oracle/cases/java/spec-jackson-*.json`
+// Port of test/generators/java/presets/JacksonPreset.spec.ts. Inputs: `testing/oracle/cases/java/spec-jackson-*.json`
 // (AsyncAPI 2.6.0 documents converted to 3.0.0, D3). `union handle oneOf with default with AsyncAPI with discriminator`
 // uses `type: String` (JS constructor, not JSON): checked by its golden only (JavaGoldensTest).
 class JacksonPresetTest {

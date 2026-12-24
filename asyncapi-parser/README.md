@@ -140,7 +140,7 @@ Entries without a specification ID or natural declaration map key keep a null `i
 - 2.x: message `payload` (by the message `schemaFormat`) replaced; original in `x-parser-original-payload` on the message. Avro messages also get `bindings.kafka.key` converted (original in `x-parser-original-bindings-kafka-key`).
 - 3.x: multi-format schemas `{schemaFormat, schema}` of message payloads/headers and component schemas: `schema` replaced; original in `x-parser-original-payload` on the multi-format schema.
 
-`schemaFormat` is kept (it names the original format). AsyncAPI/JSON Schema formats are left as is; unknown formats produce a `SCHEMA_FORMAT_UNSUPPORTED` warning, failed conversions a `SCHEMA_FORMAT_CONVERSION_FAILED` error in `parserDiagnostics`. Schemas are not validated. Fixed upstream bugs: `porting/upstream-quirks.md` Q19–Q23, Q26–Q29.
+`schemaFormat` is kept (it names the original format). AsyncAPI/JSON Schema formats are left as is; unknown formats produce a `SCHEMA_FORMAT_UNSUPPORTED` warning, failed conversions a `SCHEMA_FORMAT_CONVERSION_FAILED` error in `parserDiagnostics`. Schemas are not validated. Fixed upstream bugs: `docs/porting/upstream-quirks.md` Q19–Q23, Q26–Q29.
 
 ## parser-js ids: `assignParserIds()`
 
@@ -150,7 +150,7 @@ Entries without a specification ID or natural declaration map key keep a null `i
 - `x-parser-schema-id` on schemas: component key (or `$id`), 2.x parameter key, else `<anonymous-schema-N>` in parser-js traversal order (channels, then component messages, schemas, parameters, message traits).
 - 3.x: `x-parser-unique-object-id` on channels, operations and messages (their key).
 
-Values and counters match parser-js exactly, including its traversal limits (properties/items only under an explicit `type: object`/`array`) and counter gaps; see `porting/upstream-quirks.md` Q16–Q18. Call it last:
+Values and counters match parser-js exactly, including its traversal limits (properties/items only under an explicit `type: object`/`array`) and counter gaps; see `docs/porting/upstream-quirks.md` Q16–Q18. Call it last:
 
 ```kotlin
 AsyncApiParser("asyncapi.yaml").dereference().applyTraits().convertSchemaFormats().assignParserIds()

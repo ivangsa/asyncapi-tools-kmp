@@ -5,7 +5,7 @@ plugins {
     id("asyncapi.publish")
 }
 
-// Tests read the D11 corpus (oracle/inputs) from disk on JVM and Node.
+// Tests read the D11 corpus (testing/oracle/inputs) from disk on JVM and Node.
 val generateTestPaths by tasks.registering {
     val out = layout.buildDirectory.dir("generated/testPaths/kotlin")
     val repoDir = rootDir.invariantSeparatorsPath

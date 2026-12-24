@@ -1,0 +1,7 @@
+{
+  "description": "OpenAPI 3.0: upstream fixture references_circular.json (circular $ref)",
+  "generator": "typescript",
+  "generatorOptions": {},
+  "presets": [],
+  "inputFile": "../asyncapi-modelina/src/commonTest/resources/upstream/test/processors/OpenAPIInputProcessor/references_circular.json"
+}

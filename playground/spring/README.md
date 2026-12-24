@@ -5,7 +5,7 @@ One small Spring Boot app showing the tools end to end:
 - [apis/asyncapi.yml](apis/asyncapi.yml): AsyncAPI 3.0 contract. Channel `orders` (topic `orders`), messages
   `OrderCreated` and `OrderCancelled` (JSON Schema payloads), Kafka key = `orderId` (`x-runtime-expression`),
   header `source`. Operations `onOrderCreated` / `onOrderCancelled` (`send`: the provider publishes them).
-- [pom.xml](pom.xml): `asyncapi-maven-plugin` runs the [spring](../../examples/spring) template set (`flavor` = Maven
+- [pom.xml](pom.xml): `asyncapi-maven-plugin` runs the [spring](../../asyncapi-generator-templates/spring) template set (`flavor` = Maven
   property `${flavor}`, see [Flavors](#flavors)) twice:
   - `provider` (`role=provider`): producer in `io.example.playground.producer`, DTOs in `...producer.model`;
   - `client` (`role=client`): consumer + business interface in `io.example.playground.consumer`, DTOs in
@@ -118,11 +118,11 @@ Any distribution of the CLI (`jbang asyncapi@asyncapi/asyncapi-tools-kmp`, `npx 
 ```bash
 asyncapi validate apis/asyncapi.yml
 
-asyncapi generate fromTemplate apis/asyncapi.yml ../../examples/spring -o out/provider --force-write \
+asyncapi generate fromTemplate apis/asyncapi.yml ../../asyncapi-generator-templates/spring -o out/provider --force-write \
   -p role=provider -p producerApiPackage=io.example.playground.producer \
   -p modelPackage=io.example.playground.producer.model
 
-asyncapi generate fromTemplate apis/asyncapi.yml ../../examples/spring -o out/client --force-write \
+asyncapi generate fromTemplate apis/asyncapi.yml ../../asyncapi-generator-templates/spring -o out/client --force-write \
   -p role=client -p consumerApiPackage=io.example.playground.consumer \
   -p modelPackage=io.example.playground.consumer.model
 # add -p flavor=spring-cloud-stream to both for the other flavor

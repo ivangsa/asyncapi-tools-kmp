@@ -83,7 +83,7 @@ public class GenerationResult internal constructor(
 /**
  * Generation engine (D34–D36): renders a [TemplateSet] over a resolved AsyncAPI 3 document into a [GeneratorOutput].
  *
- * Flow (`porting/cli-port.md` generation flow): check the document against the manifest (3.x, `asyncapi` range);
+ * Flow (`docs/porting/cli-port.md` generation flow): check the document against the manifest (3.x, `asyncapi` range);
  * manifest `models` → Modelina (D29, [ModelinaRunner.generateFileContents]) into `models.target` (default: output root; `models`
  * string values and `target` are expressions rendered with the options, OQ27); then each
  * `templates[]` entry, in manifest order, once per item of its **Slot** ([SlotWalker] documents items and keys):
@@ -92,7 +92,7 @@ public class GenerationResult internal constructor(
  * `producer/{{flavor}}/Producer.java.hbs`; a result that is not a file of the set is [TEMPLATE_MISSING].
  *
  * Script helpers (D38, G.012): the set's `helpers/` scripts (`.js`) are evaluated once per run in a sandboxed JS engine and their
- * public top-level functions registered as helpers (contract: `porting/rules/generator.md`). Untrusted (remote, without
+ * public top-level functions registered as helpers (contract: `docs/porting/rules/generator.md`). Untrusted (remote, without
  * `--trust-template-scripts`) scripts, script errors and names clashing with [builtInHelperNames] or a Handlebars core
  * helper are diagnostics, and nothing is rendered.
  *

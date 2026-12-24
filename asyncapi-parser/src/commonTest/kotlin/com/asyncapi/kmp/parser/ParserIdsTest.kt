@@ -9,7 +9,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 
-/** Upstream: parser-js `test/custom-operations/anonymous-naming.spec.ts` + parser-js goldens (oracle/parser). */
+/** Upstream: parser-js `test/custom-operations/anonymous-naming.spec.ts` + parser-js goldens (testing/oracle/parser). */
 class ParserIdsTest {
     private suspend fun named(json: String): AsyncApiDocument =
         AsyncApiParser.fromText(json).dereference().assignParserIds().getDocument()

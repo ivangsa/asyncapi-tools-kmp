@@ -10,7 +10,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
-/** Upstream: parser-js `src/custom-operations/parse-schema.ts` behavior + parser-js goldens (oracle/parser). */
+/** Upstream: parser-js `src/custom-operations/parse-schema.ts` behavior + parser-js goldens (testing/oracle/parser). */
 class SchemaFormatsTest {
     private suspend fun converted(text: String): AsyncApiDocument =
         AsyncApiParser.fromText(text).dereference().convertSchemaFormats().getDocument()

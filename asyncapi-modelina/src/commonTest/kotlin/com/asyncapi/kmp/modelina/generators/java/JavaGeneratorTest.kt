@@ -17,7 +17,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
-// Port of test/generators/java/JavaGenerator.spec.ts. Inputs: `oracle/cases/java/spec-generator-*.json` (JavaSpecCases).
+// Port of test/generators/java/JavaGenerator.spec.ts. Inputs: `testing/oracle/cases/java/spec-generator-*.json` (JavaSpecCases).
 // AsyncAPI 2.x documents converted to 3.0.0 (D3); their output equals the upstream 2.x snapshots, except where the spec
 // uses `type: String` (JS constructor, not JSON): `allowInheritance with allOf with caching enabled` and
 // `when collection type is list and unique items is true` are checked by their goldens only (JavaGoldensTest).

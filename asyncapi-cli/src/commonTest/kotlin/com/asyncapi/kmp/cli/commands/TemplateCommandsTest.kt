@@ -30,7 +30,7 @@ import kotlin.time.Duration.Companion.minutes
  */
 class TemplateCommandsTest {
     private val generation = "${TestPaths.REPO}/asyncapi-generator/src/commonTest/resources/generation"
-    private val streetlights = readTextFile("${TestPaths.REPO}/oracle/inputs/asyncapi/streetlights-kafka.yml")
+    private val streetlights = readTextFile("${TestPaths.REPO}/testing/oracle/inputs/asyncapi/streetlights-kafka.yml")
     private val v2 = "asyncapi: 2.6.0\ninfo: {title: t, version: '1'}\nchannels: {}\n"
 
     private fun CliResult.errorCode() = json.getValue("errors").jsonArray.single().jsonObject.getValue("code").jsonPrimitive.content
@@ -150,9 +150,9 @@ class TemplateCommandsTest {
         }
     }
 
-    // --- built-in markdown set (G.010): oracle/markdown goldens ---
+    // --- built-in markdown set (G.010): testing/oracle/markdown goldens ---
 
-    private val markdownGoldens = "${TestPaths.REPO}/oracle/markdown/goldens"
+    private val markdownGoldens = "${TestPaths.REPO}/testing/oracle/markdown/goldens"
 
     private fun markdownGolden(case: String) = readTextFile("$markdownGoldens/$case.md").replace("\r\n", "\n")
 
@@ -171,7 +171,7 @@ class TemplateCommandsTest {
     fun `markdown set params outFilename toc and frontMatter file`() = runTest(timeout = 3.minutes) {
         withWorld {
             write("doc.yml", streetlights)
-            write("fm.yaml", readTextFile("${TestPaths.REPO}/oracle/markdown/frontmatter.yaml"))
+            write("fm.yaml", readTextFile("${TestPaths.REPO}/testing/oracle/markdown/frontmatter.yaml"))
             val renamed = run("generate", "fromTemplate", "doc.yml", "markdown", "-o", "a", "-p", "outFilename=streetlights.md")
             assertEquals(0, renamed.exitCode, renamed.stderr)
             assertEquals(markdownGolden("streetlights-kafka--out-filename"), tree("a").getValue("streetlights.md"))
@@ -226,7 +226,7 @@ class TemplateCommandsTest {
             val sets = "${TestPaths.REPO}/asyncapi-generator/src/commonTest/resources/template-sets"
             val fs = platformTemplateFileSystem()
             for (rel in fs.listFiles("$sets/typescript-sdk")) write("ts-sdk/$rel", fs.readBytes("$sets/typescript-sdk/$rel").decodeToString())
-            write("kraken.yml", readTextFile("${TestPaths.REPO}/oracle/inputs/asyncapi/kraken-websocket-request-reply-multiple-channels.yml"))
+            write("kraken.yml", readTextFile("${TestPaths.REPO}/testing/oracle/inputs/asyncapi/kraken-websocket-request-reply-multiple-channels.yml"))
             val r = run("generate", "fromTemplate", "kraken.yml", "ts-sdk", "-o", "out", "-p", "role=client")
             assertEquals(0, r.exitCode, r.stderr)
             val expected = "$sets/expected/kraken-client"

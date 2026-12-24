@@ -16,7 +16,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * Optimizer vs `oracle/cli/goldens/optimize` (D31): the optimized document equals the golden as a value,
+ * Optimizer vs `testing/oracle/cli/goldens/optimize` (D31): the optimized document equals the golden as a value,
  * key order included. Cases run with the CLI defaults (all four rules, schemas optimized).
  */
 class OptimizerOracleTest {
@@ -41,7 +41,7 @@ class OptimizerOracleTest {
                 parseDocument(stdout.substringAfter("\n\n"))
             }
 
-            val optimizer = Optimizer(readTextFile("${TestPaths.REPO}/$fixture"))
+            val optimizer = Optimizer(readTextFile("${TestPaths.ORACLE_ROOT}/$fixture"))
             optimizer.getReport()
             val actual = optimizer.getOptimizedDocumentMap(
                 OptimizerOptions(rules = OptimizerRules(moveDuplicatesToComponents = true)),

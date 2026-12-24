@@ -23,7 +23,7 @@ import kotlin.time.Duration
 import kotlin.time.measureTime
 
 /**
- * C.010: [AsyncApiParser.validate] vs `oracle/parser/validate-goldens` on (source, pointer, severity).
+ * C.010: [AsyncApiParser.validate] vs `testing/oracle/parser/validate-goldens` on (source, pointer, severity).
  * `own/invalid-yaml` is asserted on its own: parser-js recovers and still validates; KMP reports a load error (D28, deviation row Q312).
  */
 class ValidateParityTest {
@@ -39,7 +39,7 @@ class ValidateParityTest {
             val origin = golden["origin"]?.jsonPrimitive?.content.orEmpty()
             val input = golden["input"]?.jsonPrimitive?.content
             val (text, uri) = if (input != null) {
-                readTextFile("${TestPaths.REPO}/$input").replace("\r\n", "\n") to fileUri("${TestPaths.REPO}/$input")
+                readTextFile("${TestPaths.ORACLE_ROOT}/$input").replace("\r\n", "\n") to fileUri("${TestPaths.ORACLE_ROOT}/$input")
             } else {
                 golden["document"]!!.toString() to "memory://anonymous"
             }
@@ -117,7 +117,7 @@ class ValidateParityTest {
 
     private fun normalizeSource(source: String?): String {
         if (source.isNullOrEmpty()) return ""
-        val repo = TestPaths.REPO.replace('\\', '/')
+        val repo = TestPaths.ORACLE_ROOT.replace('\\', '/')
         val path = source.replace('\\', '/')
         val prefix = if (repo.endsWith("/")) repo else "$repo/"
         return if (path.startsWith(prefix, ignoreCase = true)) path.substring(prefix.length) else path

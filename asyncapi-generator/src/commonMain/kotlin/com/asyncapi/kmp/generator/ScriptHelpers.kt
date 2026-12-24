@@ -16,7 +16,7 @@ import io.zenwave360.js.JsFunctionHandle
 /**
  * Script helpers of a set (D38, G.012): its `helpers/` scripts (`.js`) evaluated once, in path order, in one sandboxed
  * [JsEngine] (no `require`, I/O, timers or `console`); every top-level `function` not starting with `_` becomes a
- * Handlebars helper of the same name. Contract: `porting/rules/generator.md` (shared with ZenWave SDK).
+ * Handlebars helper of the same name. Contract: `docs/porting/rules/generator.md` (shared with ZenWave SDK).
  *
  * Call: `name(...params, options)` with `options` = `{hash, data: {root}, name}`; maps and lists are the engine's
  * live read-only views (lazy, identity-based: cyclic documents are never copied or walked). Result: string as is,

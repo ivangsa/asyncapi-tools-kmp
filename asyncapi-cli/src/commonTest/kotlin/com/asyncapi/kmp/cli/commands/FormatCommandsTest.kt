@@ -18,9 +18,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** `format` and `pretty` (C.007): oracle/cli goldens (D31: documents equal as value, key order included) + own cases. */
+/** `format` and `pretty` (C.007): testing/oracle/cli goldens (D31: documents equal as value, key order included) + own cases. */
 class FormatCommandsTest {
-    private val streetlights = readTextFile("${TestPaths.REPO}/oracle/inputs/asyncapi/streetlights-mqtt.yml")
+    private val streetlights = readTextFile("${TestPaths.REPO}/testing/oracle/inputs/asyncapi/streetlights-mqtt.yml")
     private val simpleYaml = "asyncapi: 3.0.0\ninfo:\n  title: T\n  version: 1.0.0\nchannels: {}\n"
     private val simpleJson = "{\"asyncapi\":\"3.0.0\",\"info\":{\"title\":\"T\",\"version\":\"1.0.0\"},\"channels\":{}}"
 

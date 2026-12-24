@@ -32,7 +32,7 @@ internal suspend fun cli(
     return CliResult(code, io.stdout.toString(), io.stderr.toString())
 }
 
-/** An oracle/cli golden (D31). */
+/** An testing/oracle/cli golden (D31). */
 internal fun golden(case: String): JsonObject =
     Json.parseToJsonElement(readTextFile("${TestPaths.CLI_GOLDENS}/$case")).jsonObject
 

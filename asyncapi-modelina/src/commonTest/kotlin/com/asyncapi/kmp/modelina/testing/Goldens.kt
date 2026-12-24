@@ -6,12 +6,12 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlin.test.assertEquals
 
-/** One generated model as recorded by the oracle (`oracle/run.mjs`). */
+/** One generated model as recorded by the oracle (`testing/oracle/run.mjs`). */
 internal data class GoldenModel(val modelName: String, val result: String, val dependencies: List<String>)
 
 internal class Golden(val case: String, val modelina: String, val models: List<GoldenModel>, val caseJson: JsonObject) {
     companion object {
-        /** @param case path under `oracle/goldens`, e.g. `smoke/typescript-address.json` */
+        /** @param case path under `testing/oracle/goldens`, e.g. `smoke/typescript-address.json` */
         fun load(case: String): Golden {
             val g = readJsonFile("${TestPaths.ORACLE_DIR}/goldens/$case").jsonObject
             val models = g["models"]!!.jsonArray.map { m ->

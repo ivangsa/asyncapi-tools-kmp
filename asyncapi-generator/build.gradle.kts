@@ -1,4 +1,4 @@
-// SDK generator (D34–D40): template sets over the resolved map + semantic helpers (porting/rules/generator.md).
+// SDK generator (D34–D40): template sets over the resolved map + semantic helpers (docs/porting/rules/generator.md).
 plugins {
     id("asyncapi.kmp-library")
     id("asyncapi.publish")
@@ -18,7 +18,7 @@ val generateBuiltInSets by tasks.registering {
     }
 }
 
-// Tests read the D11 corpus (oracle/inputs, oracle/cli/fixtures) from disk on JVM and Node.
+// Tests read the D11 corpus (testing/oracle/inputs, testing/oracle/cli/fixtures) from disk on JVM and Node.
 val generateTestPaths by tasks.registering {
     val out = layout.buildDirectory.dir("generated/testPaths/kotlin")
     val repoDir = rootDir.invariantSeparatorsPath

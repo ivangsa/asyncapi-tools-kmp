@@ -67,7 +67,7 @@ public class ModelinaConfigException(public val errors: List<ConfigError>) :
 /**
  * Everything needed to run Modelina on an input, as plain data.
  *
- * Config keys (see `porting/cli-port.md` for the per-language reference):
+ * Config keys (see `docs/porting/cli-port.md` for the per-language reference):
  * `language`, `options`, `completeOptions`, `fileOptions`, `presets`, `processor`.
  *
  * Not expressible (callbacks): custom `typeMapping`, `constraints`, custom presets, dependency manager, logger.

@@ -11,7 +11,7 @@ import kotlin.test.Test
  * Mustache spec (JSON files under `specs`), run like handlebars.js `spec/spec.js`: `compat: true`.
  * Out-of-scope cases are listed in [exclusionReason] (lambdas, `{{=`, `{{>*`, `{{$`, two partials).
  * On by default (H.005). If the checkout is missing, this test skips: CI does not need `.upstream`.
- * `sh porting/tools/fetch-upstream.sh` or `UPSTREAM_DIR=<checkout>/.upstream`.
+ * `sh docs/porting/tools/fetch-upstream.sh` or `UPSTREAM_DIR=<checkout>/.upstream`.
  * Report: `handlebars-kmp/build/handlebars-spec/mustache-<platform>.txt`.
  */
 class MustacheSpecTest {
@@ -25,7 +25,7 @@ class MustacheSpecTest {
         if (!fileExists(spec)) {
             println(
                 "mustache spec skipped: checkout missing at ${TestPaths.MUSTACHE_DIR} " +
-                    "(sh porting/tools/fetch-upstream.sh, or set UPSTREAM_DIR)",
+                    "(sh docs/porting/tools/fetch-upstream.sh, or set UPSTREAM_DIR)",
             )
             return
         }

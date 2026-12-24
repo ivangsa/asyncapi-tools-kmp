@@ -7,7 +7,7 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-// Port of test/generators/java/presets/DescriptionPreset.spec.ts. Inputs: `oracle/cases/java/spec-description-*.json`
+// Port of test/generators/java/presets/DescriptionPreset.spec.ts. Inputs: `testing/oracle/cases/java/spec-description-*.json`
 // (the AsyncAPI 2.6.0 document converted to 3.0.0, D3; same output as the 2.x snapshot).
 class DescriptionPresetTest {
     private val snap = SnapFile.upstream("generators/java/presets/__snapshots__/DescriptionPreset.spec.ts.snap")
