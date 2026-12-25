@@ -15,9 +15,9 @@ channel stays off until its repository variable is set.
 
 | file | built | tested |
 |---|---|---|
-| linux-x64 executable | yes, in Docker | smoke test; same output as the jar for models, markdown, html and spring |
-| linux-arm64, macos-arm64, windows-x64 | no: native-image does not cross-compile and needs a runner of each kind | on the first run of `release.yml`, which runs the smoke test before publishing |
-| JVM zip | yes | smoke test on Linux |
+| linux-x64, windows-x64 executables | yes, in Docker and on Windows 11 | smoke test, non-ASCII paths, HTTPS; same output as the jar for models, markdown, html and spring |
+| linux-arm64, macos-arm64 executables | no: native-image does not cross-compile and needs a runner of each kind | on the first run of `release.yml`, which runs the smoke test before publishing |
+| JVM zip | yes | smoke test on Linux and Windows |
 | manifests of the package managers | rendered | syntax only; nothing has been submitted anywhere |
 
 No macOS Intel executable (D26): those users have npm, jbang or the jar.

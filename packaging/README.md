@@ -19,3 +19,15 @@ MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W 2>/dev/null || pwd):/repo" -w /r
   -e NATIVE_IMAGE_ARGS="--parallelism=4 -J-Xmx7g" ghcr.io/graalvm/native-image-community:25 \
   -c 'bash packaging/native.sh asyncapi-cli/build/libs/asyncapi-cli-*-all.jar linux-x64 build/dist'
 ```
+
+Windows executable, on Windows (Git Bash). Needs the Visual Studio 2022 Build Tools with C++ and a Windows SDK, and
+[GraalVM Community 25](https://github.com/graalvm/graalvm-ce-builds/releases) unzipped in `$GRAALVM_HOME`:
+
+```bash
+winget install Microsoft.VisualStudio.2022.BuildTools --override "--passive --wait --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.Windows11SDK.22621"
+./gradlew :asyncapi-cli:shadowJar
+JAVA_HOME="$GRAALVM_HOME" PATH="$GRAALVM_HOME/bin:$PATH" NATIVE_IMAGE_ARGS="--parallelism=4 -J-Xmx7g" \
+  bash packaging/native.sh asyncapi-cli/build/libs/asyncapi-cli-*-all.jar windows-x64 build/dist
+```
+
+[windows.manifest](windows.manifest) goes inside the executable: without it, paths with non-ASCII characters are not found.
