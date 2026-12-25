@@ -35,7 +35,7 @@ jobs:
           mkdir -p tap/Formula && cp manifests/homebrew/*.rb tap/Formula/
           cd tap && git add Formula
           git diff --cached --quiet && exit 0
-          git -c user.name=asyncapi-bot -c user.email=info@asyncapi.io commit -m "asyncapi-kmp ${TAG#v}"
+          git -c user.name=asyncapi-bot -c user.email=info@asyncapi.io commit -m "asyncapi-native ${TAG#v}"
           git push
 
   scoop:
@@ -54,7 +54,7 @@ jobs:
           mkdir -p bucket/bucket && cp manifests/scoop/*.json bucket/bucket/
           cd bucket && git add bucket
           git diff --cached --quiet && exit 0
-          git -c user.name=asyncapi-bot -c user.email=info@asyncapi.io commit -m "asyncapi-kmp ${TAG#v}"
+          git -c user.name=asyncapi-bot -c user.email=info@asyncapi.io commit -m "asyncapi-native ${TAG#v}"
           git push
 
   winget:
@@ -92,7 +92,7 @@ jobs:
           CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_API_KEY }}
         run: |
           choco pack
-          choco push "asyncapi-kmp.${TAG#v}.nupkg" --source https://push.chocolatey.org/ --api-key "$CHOCOLATEY_API_KEY"
+          choco push "asyncapi-native.${TAG#v}.nupkg" --source https://push.chocolatey.org/ --api-key "$CHOCOLATEY_API_KEY"
 
   docker:
     if: vars.DOCKER_ENABLED == 'true'
@@ -122,7 +122,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ github.token }}
       - run: |
-          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/asyncapi-kmp"
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/asyncapi-native"
           docker buildx build --platform linux/amd64,linux/arm64 -f packaging/docker/Dockerfile \
             -t "$image:${TAG#v}" -t "$image:latest" --push context
 

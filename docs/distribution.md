@@ -29,11 +29,11 @@ Suggested order: the first three need nobody's approval.
 | channel | users | what it is | approval | set up once | switch on |
 |---|---|---|---|---|---|
 | **GitHub release** | everyone | the files themselves | no | nothing | always on |
-| **Homebrew tap** | macOS, Linux | a git repository `asyncapi/homebrew-tap` with our formula. `brew install asyncapi/tap/asyncapi-kmp` | no | create the repository; the token `GH_TOKEN` can push to it | `HOMEBREW_TAP=asyncapi/homebrew-tap` |
-| **Scoop bucket** | Windows developers | the same idea: repository `asyncapi/scoop-bucket`. `scoop bucket add asyncapi <url>`, `scoop install asyncapi-kmp` | no | create the repository; token as above | `SCOOP_BUCKET=asyncapi/scoop-bucket` |
-| **Docker** | CI | image on ghcr.io. `docker run --rm -v "$PWD:/work" ghcr.io/asyncapi/asyncapi-kmp validate asyncapi.yml` | no | make the package public after the first push | `DOCKER_ENABLED=true` |
-| **winget** | Windows, preinstalled | Microsoft's central catalogue, [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Each version is a pull request, opened by the workflow. `winget install AsyncAPI.CLI.KMP` | automatic checks, then a moderator | a GitHub account that signs Microsoft's CLA in the first PR; its classic token (`public_repo`) as secret `WINGET_TOKEN` | `WINGET_ENABLED=true` |
-| **Chocolatey** | Windows, companies | central catalogue with its own accounts. `choco install asyncapi-kmp` | a moderator reviews versions; expect days for the first | account on [community.chocolatey.org](https://community.chocolatey.org); API key as secret `CHOCOLATEY_API_KEY` | `CHOCOLATEY_ENABLED=true` |
+| **Homebrew tap** | macOS, Linux | a git repository `asyncapi/homebrew-tap` with our formula. `brew install asyncapi/tap/asyncapi-native` | no | create the repository; the token `GH_TOKEN` can push to it | `HOMEBREW_TAP=asyncapi/homebrew-tap` |
+| **Scoop bucket** | Windows developers | the same idea: repository `asyncapi/scoop-bucket`. `scoop bucket add asyncapi <url>`, `scoop install asyncapi-native` | no | create the repository; token as above | `SCOOP_BUCKET=asyncapi/scoop-bucket` |
+| **Docker** | CI | image on ghcr.io. `docker run --rm -v "$PWD:/work" ghcr.io/asyncapi/asyncapi-native validate asyncapi.yml` | no | make the package public after the first push | `DOCKER_ENABLED=true` |
+| **winget** | Windows, preinstalled | Microsoft's central catalogue, [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Each version is a pull request, opened by the workflow. `winget install AsyncAPI.CLI.Native` | automatic checks, then a moderator | a GitHub account that signs Microsoft's CLA in the first PR; its classic token (`public_repo`) as secret `WINGET_TOKEN` | `WINGET_ENABLED=true` |
+| **Chocolatey** | Windows, companies | central catalogue with its own accounts. `choco install asyncapi-native` | a moderator reviews versions; expect days for the first | account on [community.chocolatey.org](https://community.chocolatey.org); API key as secret `CHOCOLATEY_API_KEY` | `CHOCOLATEY_ENABLED=true` |
 | **SDKMAN!** | Java developers | installs the JVM zip. `sdk install asyncapi` | registration PR, then a vendor account | register the candidate in [sdkman-contrib](https://github.com/sdkman/sdkman-contrib), ask for the account in their Discord `#vendors` ([guide](https://github.com/sdkman/sdkman-state/wiki/Vendor-Onboarding)); secrets `SDKMAN_VENDOR_EMAIL`, `SDKMAN_VENDOR_PASSWORD` | `SDKMAN_CANDIDATE=asyncapi` |
 
 Variables and secrets go in the repository settings; the secrets in the environment `release`.
@@ -44,7 +44,7 @@ only move to core as the replacement of that one, built from source by Homebrew.
 ## Names
 
 The executable is `asyncapi`, like the JavaScript CLI: scripts keep working, and only one of the two can be installed
-(the formula declares the conflict). The packages are called `asyncapi-kmp` because `asyncapi` is taken in Homebrew and
+(the formula declares the conflict). The packages are called `asyncapi-native` because `asyncapi` is taken in Homebrew and
 Chocolatey. **To decide by the org before the first release**: once users have installed a name, changing it is a
 migration. It appears in `packaging/templates`, `distribute.yml` and this page.
 

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
-    <id>asyncapi-kmp</id>
+    <id>asyncapi-native</id>
     <version>{{version}}</version>
-    <title>AsyncAPI CLI (Kotlin Multiplatform)</title>
+    <title>AsyncAPI CLI (native)</title>
     <authors>AsyncAPI Initiative</authors>
     <projectUrl>https://github.com/asyncapi/asyncapi-tools-kmp</projectUrl>
     <packageSourceUrl>https://github.com/asyncapi/asyncapi-tools-kmp/tree/main/packaging</packageSourceUrl>

@@ -150,7 +150,7 @@ CLI + generator (grilling 2026-12-07). Functional spec: `.upstream/cli` (v6.3.1)
 
 ## D26 — CLI distribution: fat jar + GraalVM native-image + npm
 - **Decision:** builds: JVM fat jar, GraalVM native-image binaries (linux-x64/arm64, macos-arm64, windows-x64), npm package (Kotlin/JS). v1 channels: npm, GitHub release binaries, Docker, jbang. brew/sdkman/choco later. No Kotlin/Native CLI.
-- **Amended (channels):** native-image needs no reflection config: the jar compiles as is (GraalVM 25; 58 MB, 20 MB compressed). Homebrew tap, Scoop, winget, Chocolatey, SDKMAN! and Docker are prepared (`packaging/`, `distribute.yml`) and off until the org switches them on (`docs/distribution.md`). Interim package name `asyncapi-kmp`, executable `asyncapi`.
+- **Amended (channels):** native-image needs no reflection config: the jar compiles as is (GraalVM 25; 58 MB, 20 MB compressed). Homebrew tap, Scoop, winget, Chocolatey, SDKMAN! and Docker are prepared (`packaging/`, `distribute.yml`) and off until the org switches them on (`docs/distribution.md`). Package name `asyncapi-native` (says what the user gets: no Node.js or Java), executable `asyncapi`; the org confirms it before the first release.
 - **Alternatives:** Kotlin/Native binary; JVM only.
 - **Why:** json-schema-ref-parser-kmp ships jvm+js only; native-image gives a JDK-free binary today. Independent of phase 7 (D23): native-image is a packaging of the JVM build, not the C ABI.
 

@@ -1,5 +1,5 @@
 # Context: a folder with linux/<amd64|arm64>/asyncapi (the executables of the release archives), see distribute.yml.
-# docker run --rm -v "$PWD:/work" ghcr.io/asyncapi/asyncapi-kmp validate asyncapi.yml
+# docker run --rm -v "$PWD:/work" ghcr.io/asyncapi/asyncapi-native validate asyncapi.yml
 FROM debian:12-slim
 ARG TARGETPLATFORM
 # git: template sets from git+https URLs

@@ -1,16 +1,16 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
 
-PackageIdentifier: AsyncAPI.CLI.KMP
+PackageIdentifier: AsyncAPI.CLI.Native
 PackageVersion: {{version}}
 PackageLocale: en-US
 Publisher: AsyncAPI Initiative
 PublisherUrl: https://www.asyncapi.com
-PackageName: AsyncAPI CLI (Kotlin Multiplatform)
+PackageName: AsyncAPI CLI (native)
 PackageUrl: https://github.com/asyncapi/asyncapi-tools-kmp
 License: Apache-2.0
 LicenseUrl: https://github.com/asyncapi/asyncapi-tools-kmp/blob/main/LICENSE
 ShortDescription: 'AsyncAPI command line: validate, bundle, diff, format, generate models and code from templates'
-Moniker: asyncapi-kmp
+Moniker: asyncapi-native
 Tags:
 - asyncapi
 - code-generation

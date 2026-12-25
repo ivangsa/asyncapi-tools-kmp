@@ -1,4 +1,4 @@
-class AsyncapiKmp < Formula
+class AsyncapiNative < Formula
   desc "AsyncAPI CLI: validate, bundle, diff, and generate models and code"
   homepage "https://github.com/asyncapi/asyncapi-tools-kmp"
   version "{{version}}"
