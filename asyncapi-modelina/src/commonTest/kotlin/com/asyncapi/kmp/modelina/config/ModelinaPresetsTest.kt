@@ -99,7 +99,7 @@ class ModelinaPresetsTest {
 
     @Test
     fun `the registry offers exactly the built-in preset factories`() {
-        for (language in ModelinaLanguage.entries) {
+        for (language in ModelinaLanguage.entries - ModelinaLanguage.BLOOD) { // BloodConfigTest
             assertEquals(
                 factories.filter { it.language == language }.map { it.name }.sorted(),
                 ModelinaPresets.names(language).sorted(),

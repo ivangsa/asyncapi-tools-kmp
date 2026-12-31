@@ -396,7 +396,7 @@ internal object LanguageBindings {
     )
 
     private val all: Map<ModelinaLanguage, LanguageBinding<*, *, *, *>> = listOf(
-        typescript, csharp, go, java, javascript, dart, python, rust, kotlin, php, cplusplus, scala,
+        typescript, csharp, go, java, javascript, dart, python, rust, kotlin, php, cplusplus, scala, bloodBinding,
     ).associateBy { it.language }
 
     fun of(language: ModelinaLanguage): LanguageBinding<*, *, *, *> = all.getValue(language)

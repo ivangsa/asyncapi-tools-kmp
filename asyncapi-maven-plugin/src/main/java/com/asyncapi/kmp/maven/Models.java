@@ -14,7 +14,7 @@ public class Models {
     String language;
     /** {@code --packageName} (Java, Kotlin, Go, Python, Dart, Scala). */
     String packageName;
-    /** {@code --namespace} (C#, C++, PHP). */
+    /** {@code --namespace} (C#, C++, PHP, Blood). */
     String namespace;
     /** {@code --preset} values: {@code name} or {@code name:k=v,k2=v2}. */
     List<String> presets = new ArrayList<>();

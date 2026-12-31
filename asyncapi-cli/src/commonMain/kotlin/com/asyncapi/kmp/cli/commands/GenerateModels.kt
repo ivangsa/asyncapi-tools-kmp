@@ -21,6 +21,7 @@ import com.asyncapi.kmp.cli.output.formatDiagnostics
 import com.asyncapi.kmp.cli.output.governanceMessage
 import com.asyncapi.kmp.modelina.config.ModelinaConfig
 import com.asyncapi.kmp.modelina.config.ModelinaLanguage
+import com.asyncapi.kmp.modelina.generators.blood.BloodGenerator
 import com.asyncapi.kmp.modelina.util.FormatHelpers
 import com.github.ajalt.clikt.parameters.arguments.argument
 import com.github.ajalt.clikt.parameters.groups.provideDelegate
@@ -44,7 +45,7 @@ internal class GenerateModels(io: CliIo, private val services: CliServices) :
     AsyncApiCommand("models", "Generates typed models", io) {
     private val languageArg by argument(
         "language",
-        help = "typescript, csharp, golang (go), java, javascript, dart, python, rust, kotlin, php, cplusplus, scala",
+        help = "typescript, csharp, golang (go), java, javascript, dart, python, rust, kotlin, php, cplusplus, scala, blood",
     )
     private val file by argument("file", help = "Path or URL to the AsyncAPI document, or context-name")
     private val output by option(
@@ -57,7 +58,7 @@ internal class GenerateModels(io: CliIo, private val services: CliServices) :
     )
     private val namespace by option(
         "--namespace",
-        help = "Namespace for C#, C++ and PHP. Required for those languages.",
+        help = "Namespace for C#, C++ and PHP (required for those languages), and for Blood (default: models).",
     )
     private val configPath by option("--config", help = "Modelina config file (YAML or JSON). Flags override its values.")
     private val presetFlags by option("--preset", help = "Built-in preset: name or name:k=v,k2=v2. Repeatable.").multiple()
@@ -282,6 +283,7 @@ internal class GenerateModels(io: CliIo, private val services: CliServices) :
         ModelinaLanguage.PHP -> "$modelName.php"
         ModelinaLanguage.CPLUSPLUS -> "$modelName.hpp"
         ModelinaLanguage.SCALA -> "$modelName.scala"
+        ModelinaLanguage.BLOOD -> BloodGenerator.fileName(modelName)
     }
 
     private fun modelPath(files: List<String>, name: String): String? =

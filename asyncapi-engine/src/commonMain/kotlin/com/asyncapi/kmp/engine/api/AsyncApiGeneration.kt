@@ -104,7 +104,7 @@ public class ModelsRequest @JvmOverloads constructor(
     public val outputDirectory: String,
     /** `--packageName` (Java, Kotlin, Go, Python, Dart, Scala). */
     public val packageName: String? = null,
-    /** `--namespace` (C#, C++, PHP). */
+    /** `--namespace` (C#, C++, PHP, Blood). */
     public val namespace: String? = null,
     /** `--preset` values: `name` or `name:k=v,k2=v2`. */
     public val presets: List<String> = emptyList(),

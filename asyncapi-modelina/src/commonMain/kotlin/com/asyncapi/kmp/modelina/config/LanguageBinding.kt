@@ -37,7 +37,7 @@ internal class PresetSpec<P : Any>(
  * @param defaults `<Lang>Options()`: every option keeps its default unless the config sets it
  * @param decodeOptions generator options of the config on top of [defaults] (no presets/processor)
  * @param withPresets `copy(presets = ..., processorOptions = ...)`
- * @param packageWriter Rust only: `generateToPackage` (plain and resolving)
+ * @param packageWriter Rust and Blood: `generateToPackage` (plain and resolving)
  */
 internal class LanguageBinding<O : CommonGeneratorOptions<P, DM>, P : Any, DM : AbstractDependencyManager, CO>(
     val language: ModelinaLanguage,
@@ -87,7 +87,7 @@ internal class LanguageBinding<O : CommonGeneratorOptions<P, DM>, P : Any, DM : 
             decodeObject(map, "completeOptions", errors) { decodeComplete(defaultComplete, it) }
         }
         if (config.fileOptions.asPackage && packageWriter == null) {
-            errors.add("fileOptions.asPackage", "only supported for rust")
+            errors.add("fileOptions.asPackage", "only supported for rust and blood")
         }
         if (errors.list.size > errorCount) return null
         val options = withPresets(decoded, presetInstances, processor)

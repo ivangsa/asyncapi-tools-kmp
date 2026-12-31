@@ -68,7 +68,7 @@ class ModelinaConfigGoldensTest {
             })
             languages += config.language.id
         }
-        assertEquals(ModelinaLanguage.entries.map { it.id }.toSet(), languages)
+        assertEquals((ModelinaLanguage.entries - ModelinaLanguage.BLOOD).map { it.id }.toSet(), languages) // upstream has no Blood
     }
 
     @Test

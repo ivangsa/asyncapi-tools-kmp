@@ -20,6 +20,7 @@ public enum class ModelinaLanguage(public val id: String) {
     PHP("php"),
     CPLUSPLUS("cplusplus"),
     SCALA("scala"),
+    BLOOD("blood"),
     ;
 
     public companion object {
@@ -48,8 +49,8 @@ public data class PresetConfig @JvmOverloads constructor(
 /**
  * How `generateToFiles` writes the models.
  *
- * @property asPackage Rust only: write a crate (`Cargo.toml`, `src/lib.rs`, models in `src/`) instead of the plain
- * model files
+ * @property asPackage write a package instead of the plain model files: a crate for Rust (`Cargo.toml`, `src/lib.rs`,
+ * models in `src/`), the models and `package.blood` for Blood; an error for the other languages
  */
 public data class FileOptions @JvmOverloads constructor(
     val asPackage: Boolean = false,

@@ -71,7 +71,7 @@ public class ModelsConfigBuilder(
         if (language in PACKAGE_LANGUAGES) packageName?.takeIf { it.isNotBlank() }?.let { complete["packageName"] = it }
         namespace?.takeIf { it.isNotBlank() }?.let { value ->
             when (language) {
-                ModelinaLanguage.CSHARP, ModelinaLanguage.PHP -> complete["namespace"] = value
+                ModelinaLanguage.CSHARP, ModelinaLanguage.PHP, ModelinaLanguage.BLOOD -> complete["namespace"] = value
                 ModelinaLanguage.CPLUSPLUS -> section(map, "options")["namespace"] = value
                 else -> {}
             }

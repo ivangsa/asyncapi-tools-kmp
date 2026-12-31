@@ -91,6 +91,7 @@ class GenerateModelsTest {
             "php" to listOf("--namespace=Example"),
             "cplusplus" to listOf("--namespace=Example"),
             "scala" to listOf("--packageName=example"),
+            "blood" to emptyList(),
         )
         withWorld {
             write("simple.yml", simple)

@@ -1,5 +1,6 @@
 package com.asyncapi.kmp.modelina.config
 
+import com.asyncapi.kmp.modelina.generators.blood.BloodOptions
 import com.asyncapi.kmp.modelina.generators.cplusplus.CplusplusOptions
 import com.asyncapi.kmp.modelina.generators.csharp.CSharpOptions
 import com.asyncapi.kmp.modelina.generators.dart.DartOptions
@@ -44,6 +45,7 @@ class ModelinaConfigTest {
             ModelinaLanguage.PHP to PhpOptions(),
             ModelinaLanguage.CPLUSPLUS to CplusplusOptions(),
             ModelinaLanguage.SCALA to ScalaOptions(),
+            ModelinaLanguage.BLOOD to BloodOptions(),
         )
         assertEquals(ModelinaLanguage.entries.toSet(), expected.keys)
         for ((language, options) in expected) {
@@ -125,7 +127,7 @@ class ModelinaConfigTest {
         assertEquals("language: required", errorsOf(emptyMap<String, Any?>()))
         assertEquals("language: expected string", errorsOf(mapOf("language" to 3)))
         assertEquals(
-            "language: unknown language 'cobol' (expected one of: typescript, csharp, go, java, javascript, dart, python, rust, kotlin, php, cplusplus, scala)",
+            "language: unknown language 'cobol' (expected one of: typescript, csharp, go, java, javascript, dart, python, rust, kotlin, php, cplusplus, scala, blood)",
             errorsOf(mapOf("language" to "cobol")),
         )
     }
@@ -238,7 +240,7 @@ class ModelinaConfigTest {
             errorsOf(config("rust", "completeOptions" to mapOf("package" to mapOf("authors" to listOf("a", 1))))),
         )
         assertEquals(
-            "fileOptions.asPackage: only supported for rust",
+            "fileOptions.asPackage: only supported for rust and blood",
             errorsOf(config("java", "fileOptions" to mapOf("asPackage" to true))),
         )
         assertEquals(
