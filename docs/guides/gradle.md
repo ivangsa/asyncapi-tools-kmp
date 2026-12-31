@@ -26,6 +26,9 @@ tasks.compileJava { dependsOn(asyncapiModels) }
 For template sets replace the arguments with `generate fromTemplate <file> <set> -o <dir> --force-write -p ...`; sets that
 generate Java put it under `<dir>/src/main/java`.
 
+For [Blood](blood.md) the arguments are `generate models blood <file> -o <dir> --namespace events`, without the `sourceSets`
+and `compileJava` lines.
+
 ## Without a release: the CLI jar
 
 `JavaExec` runs the fat jar built by `./gradlew :asyncapi-cli:shadowJar` in this repository:

@@ -16,7 +16,7 @@ Until the first release only the last row works. Below, `asyncapi` stands for an
 | command | |
 |---|---|
 | `validate <file>` | check a document against its AsyncAPI version |
-| `generate models <language> <file>` | data classes for 12 languages |
+| `generate models <language> <file>` | data classes for 13 languages |
 | `generate fromTemplate <file> <set>` | code or documentation from a [template set](template-sets.md) |
 | `bundle <files>` | one document out of several, external `$ref`s inlined |
 | `diff <old> <new>` | changes between two versions, breaking or not |
@@ -45,7 +45,8 @@ asyncapi generate models java asyncapi.yml -o out --packageName com.example.mode
 ```
 
 Languages: `typescript`, `javascript`, `java`, `kotlin`, `scala`, `csharp`, `cplusplus`, `golang`, `python`, `rust`, `php`,
-`dart`. `--packageName` is required for Go, Java, Kotlin, Python, Dart and Scala; `--namespace` for C#, C++ and PHP.
+`dart`, [`blood`](blood.md). `--packageName` is required for Go, Java, Kotlin, Python, Dart and Scala; `--namespace` for C#, C++ and PHP.
+In Blood `--namespace` is optional.
 `--config <file>` keeps presets and options in a YAML or JSON file.
 
 Avro payloads get no model: generate those classes with the Avro tooling of your language. `processor: { avro: true }`

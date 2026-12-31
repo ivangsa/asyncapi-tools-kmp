@@ -28,6 +28,20 @@ Not on Maven Central yet: run `./gradlew publishToMavenLocal` in this repository
 </plugin>
 ```
 
+Other languages work the same way, but their files are not Java sources. For [Blood](blood.md):
+
+```xml
+<configuration>
+  <inputSpec>src/main/asyncapi/asyncapi.yml</inputSpec>
+  <outputDirectory>${project.basedir}/src/events</outputDirectory>
+  <addCompileSourceRoot>false</addCompileSourceRoot>
+  <models>
+    <language>blood</language>
+    <namespace>events</namespace>
+  </models>
+</configuration>
+```
+
 ## Spring producers and consumers
 
 ```xml

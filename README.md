@@ -1,5 +1,7 @@
 # asyncapi-tools-kmp
 
+> Branch `lang/blood`: `main` plus models for Blood. Read [docs/blood/README.md](docs/blood/README.md).
+
 The AsyncAPI tools (parser, validator, Modelina, generators, CLI) as one Kotlin Multiplatform codebase, for the JVM, for
 Node.js and as native executables. Context: [asyncapi/community#3664](https://github.com/asyncapi/community/issues/3664).
 
@@ -24,6 +26,7 @@ asyncapi generate fromTemplate asyncapi.yml html -o out/docs
 | generate Spring Kafka or Spring Cloud Stream code | [Spring template set](asyncapi-generator-templates/spring/README.md) |
 | call it from my program | [Java and Kotlin](docs/guides/java-kotlin.md), [Node.js](docs/guides/nodejs.md) |
 | write my own templates | [template sets](docs/guides/template-sets.md) |
+| generate Blood models | [Blood](docs/guides/blood.md) |
 | contribute | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
 Coding agents start at [AGENTS.md](AGENTS.md).
@@ -33,7 +36,7 @@ Coding agents start at [AGENTS.md](AGENTS.md).
 | Module | Maven (`com.asyncapi.kmp:`) | npm | What |
 |---|---|---|---|
 | [asyncapi-parser](asyncapi-parser) | `asyncapi-parser` | `@asyncapi/parser-kmp` | AsyncAPI 2.x/3.x parser, validation (parser-js parity) |
-| [asyncapi-modelina](asyncapi-modelina) | `asyncapi-modelina` | - | Modelina port: models for every upstream language |
+| [asyncapi-modelina](asyncapi-modelina) | `asyncapi-modelina` | - | Modelina port: models for every upstream language, and Blood |
 | [asyncapi-engine](asyncapi-engine) | `asyncapi-engine` | - | orchestration (input, generation steps, platform I/O) + generation API (D43) |
 | [asyncapi-cli](asyncapi-cli) | `asyncapi-cli` (+ `-all.jar`) | `@asyncapi/cli-kmp` | `asyncapi` CLI (`@asyncapi/cli` 6.3.1 commands) over the engine |
 | [handlebars-kmp](handlebars-kmp) | `handlebars-kmp` | - | Handlebars.js port (D37) |

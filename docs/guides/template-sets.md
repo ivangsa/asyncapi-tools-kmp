@@ -33,6 +33,8 @@ models:                                    # optional: Modelina models in the sa
     packageName: "{{basePackage}}.model"
 ```
 
+`models.language` is any language of `generate models`; for [Blood](blood.md) use `completeOptions: { namespace: events }`.
+
 `template`, `target`, `when` and the values of `models` may contain expressions. Files that do not end in `.hbs` are
 copied as they are. `partials/*.hbs` are available as `{{> name}}`.
 
