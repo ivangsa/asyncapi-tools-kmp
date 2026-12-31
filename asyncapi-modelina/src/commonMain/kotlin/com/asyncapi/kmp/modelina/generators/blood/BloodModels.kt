@@ -140,8 +140,19 @@ internal class BloodModels(private val options: BloodOptions) {
         return AnyModel(model.name, model.originalInput, model.options)
     }
 
+    /** Whether `null` is a value of [model]: also of a union that has a type for any value, or another such union. */
+    private fun acceptsNull(model: MetaModel, seen: IdentitySet<MetaModel> = IdentitySet()): Boolean = seen.add(model) && (
+        model.options.isNullable || when (model) {
+            is AnyModel -> true
+            is ReferenceModel -> acceptsNull(model.ref, seen)
+            is UnionModel -> model.union.any { acceptsNull(it, seen) }
+            is EnumModel -> model.values.any { it.value == null }
+            else -> false
+        }
+        )
+
     private fun unionOf(model: UnionModel): MetaModel {
-        if (model.union.any { it.options.isNullable }) model.options.isNullable = true
+        if (acceptsNull(model)) model.options.isNullable = true
         if (model.union.isEmpty()) {
             logger.warn("Blood: the union ${model.name} has no type but null, it is any JSON value", model)
             return AnyModel(model.name, model.originalInput, model.options)

@@ -1,0 +1,35 @@
+{
+  "$id": "Anything",
+  "type": "object",
+  "required": ["required"],
+  "properties": {
+    "required": {},
+    "optional": {},
+    "described": { "description": "Whatever the sender wants" },
+    "always": true,
+    "only_null": { "enum": [null] },
+    "text_or_any": { "title": "TextOrAny", "oneOf": [{ "type": "string" }, {}] },
+    "list": { "type": "array", "items": {} },
+    "map": { "type": "object", "additionalProperties": {} },
+    "open": { "title": "Open", "type": "object", "properties": { "any": {}, "next": {} }, "additionalProperties": true },
+    "event": {
+      "title": "Event",
+      "oneOf": [
+        { "title": "Changed", "type": "object", "required": ["kind"], "properties": { "kind": { "const": "changed" }, "value": {} } },
+        { "title": "Removed", "type": "object", "required": ["kind"], "properties": { "kind": { "const": "removed" }, "old": {} } }
+      ]
+    },
+    "untagged": {
+      "title": "Untagged",
+      "oneOf": [
+        { "title": "Left", "type": "object", "required": ["left"], "properties": { "left": { "type": "string" }, "value": {} } },
+        { "title": "Right", "type": "object", "required": ["right"], "properties": { "right": { "type": "string" }, "value": {} } }
+      ]
+    },
+    "tree": {
+      "title": "Tree",
+      "type": "object",
+      "properties": { "value": {}, "left": { "$ref": "#/properties/tree" }, "children": { "type": "array", "items": { "$ref": "#/properties/tree" } } }
+    }
+  }
+}

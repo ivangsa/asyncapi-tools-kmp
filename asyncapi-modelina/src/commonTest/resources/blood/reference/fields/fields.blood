@@ -25,8 +25,8 @@ pub struct Fields {
     @std.Json(omit_empty) pub unique: Option<Vec<str>> = .None,
     @std.Json(omit_empty) pub matrix: Option<Vec<Vec<i64>>> = .None,
     @std.Json(omit_empty) pub dictionary: Option<Map<str, Vec<i64>>> = .None,
-    @std.Json(omit_empty) pub anything: Option<std.json.Value> = .None,
+    @std.Json(omit_empty) pub anything: std.FieldPatch<std.json.Value> = .Unchanged,
     @std.Json(omit_empty) pub free: Option<Map<str, std.json.Value>> = .None,
-    @std.Json(omit_empty) pub nothing: Option<std.json.Value> = .None,
+    @std.Json(omit_empty) pub nothing: std.FieldPatch<std.json.Value> = .Unchanged,
     @std.Json(omit_empty) pub level: std.FieldPatch<Level> = .Unchanged,
 }

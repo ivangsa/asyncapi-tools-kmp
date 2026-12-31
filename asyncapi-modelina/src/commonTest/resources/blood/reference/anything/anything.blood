@@ -1,0 +1,18 @@
+namespace anything
+
+@derive(std.Json, Eq, Show)
+pub struct Anything {
+    pub required: std.json.Value,
+    @std.Json(omit_empty) pub optional: std.FieldPatch<std.json.Value> = .Unchanged,
+    /// Whatever the sender wants
+    @std.Json(omit_empty) pub described: std.FieldPatch<std.json.Value> = .Unchanged,
+    @std.Json(omit_empty) pub always: std.FieldPatch<std.json.Value> = .Unchanged,
+    @std.Json(omit_empty) pub only_null: std.FieldPatch<std.json.Value> = .Unchanged,
+    @std.Json(omit_empty) pub text_or_any: std.FieldPatch<TextOrAny> = .Unchanged,
+    @std.Json(omit_empty) pub list: Option<Vec<std.json.Value>> = .None,
+    @std.Json(omit_empty) pub map: Option<Map<str, std.json.Value>> = .None,
+    @std.Json(omit_empty) pub open: Option<Open> = .None,
+    @std.Json(omit_empty) pub event: Option<Event> = .None,
+    @std.Json(omit_empty) pub untagged: Option<Untagged> = .None,
+    @std.Json(omit_empty) pub tree: Option<Tree> = .None,
+}

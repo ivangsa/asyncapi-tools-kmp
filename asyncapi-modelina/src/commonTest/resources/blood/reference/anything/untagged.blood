@@ -1,0 +1,44 @@
+namespace anything
+
+@derive(Eq, Show)
+pub enum Untagged { Left { value: Left }, Right { value: Right } }
+
+impl std.Json for Untagged {
+    fn to_json(x: Untagged, mut out: [u8], mut at: u64) {
+        match x {
+            .Left(v) => std.Json.to_json(v, mut out, mut at),
+            .Right(v) => std.Json.to_json(v, mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Untagged fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    /// The first type that fits. A type that would lose a key of the value does not.
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Untagged fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        std.json.skip_value_at(bytes, mut at, depth)?
+        let end = at
+        let value = bytes[start..end]
+        if !Untagged.has_any(value, ["right"]) {
+            at = start
+            if (try std.Json.from_json_at<Left>(bytes, mut at, depth)) is .Ok(v) { return .Left(v) }
+        }
+        if !Untagged.has_any(value, ["left"]) {
+            at = start
+            if (try std.Json.from_json_at<Right>(bytes, mut at, depth)) is .Ok(v) { return .Right(v) }
+        }
+        at = start
+        if Untagged.has_any(value, ["right"]) && Untagged.has_any(value, ["left"]) {
+            fail std.json.Bad { at: start, expected: "one type of `Untagged`, several matched", found: .Open }
+        }
+        fail std.json.Bad { at: start, expected: "a type of `Untagged`, none matched", found: std.json.lex(bytes, mut at) }
+    }
+    fn absent() -> Untagged fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Untagged", found: .Missing } }
+}
+
+/// Whether `value` is an object with one of `keys`.
+priv fn Untagged.has_any(value: [u8], keys: [str]) -> bool {
+    let object = std.json.Cursor.new(value)
+    for key in keys {
+        if (object.get_field(key) ?? .None) is .Some(_) { return true }
+    }
+    false
+}

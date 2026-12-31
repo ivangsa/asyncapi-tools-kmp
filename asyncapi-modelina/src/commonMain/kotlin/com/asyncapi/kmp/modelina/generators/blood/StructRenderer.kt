@@ -19,7 +19,8 @@ internal enum class FieldPresence(val default: String) {
 
 internal fun presenceOf(property: ConstrainedObjectPropertyModel): FieldPresence = when {
     property.required -> FieldPresence.REQUIRED
-    property.property.options.isNullable && property.property.type != BLOOD_ANY -> FieldPresence.PATCH
+    // `null` is a value of a property with no type (B4).
+    property.property.options.isNullable || property.property.type == BLOOD_ANY -> FieldPresence.PATCH
     else -> FieldPresence.OPTION
 }
 

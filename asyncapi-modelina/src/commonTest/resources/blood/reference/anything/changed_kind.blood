@@ -1,0 +1,4 @@
+namespace anything
+
+@derive(std.Json, Copy, Eq, Show)
+pub enum ChangedKind { @std.Json(rename: "changed") Changed }

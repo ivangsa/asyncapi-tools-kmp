@@ -9,7 +9,9 @@ Only for the `lang/blood` branch. `D` numbers are in [decisions.md](../decisions
 - **B3 Formats are `str`.** The std types for dates, UUIDs and bytes write another text than the one they read. A comment
   gives the format.
 - **B4 Optional and nullable.** `Option<T>` for one of them, `std.FieldPatch<T>` for both, so that a missing key and
-  `null` stay different. `default` is a comment: filling it in would change what is written back.
+  `null` stay different. A property with no type accepts `null`, so an optional one is
+  `std.FieldPatch<std.json.Value>`, and a union with a member that has no type is nullable. A required one is
+  `std.json.Value`, which has its own `Null`. `default` is a comment: filling it in would change what is written back.
 - **B5 Additional properties.** Kept in a map only if the schema declares them, `additionalProperties: true` included.
   The core gives `true` to schemas that say nothing, so the generator looks at the raw schema. Options: `all`, `none`,
   and `denyUnknownFields` for closed objects.

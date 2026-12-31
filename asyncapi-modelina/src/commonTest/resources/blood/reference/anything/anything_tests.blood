@@ -1,0 +1,49 @@
+namespace anything
+
+const MISSING: str = r#"{"required":1}"#
+const VALUES: [str; 7] = ["null", "1", "\"a\"", "true", "[null]", "{\"a\":null}", "{}"]
+
+test "optional: a missing key, null and a value are three things" {
+    assert testing.round_trips<Anything>(MISSING)?
+    for key in ["optional", "described", "always", "only_null", "text_or_any", "list_item", "open_any"] {
+        for value in VALUES {
+            let text = match key {
+                "list_item" => "{\"required\":1,\"list\":[$value]}",
+                "open_any" => "{\"required\":1,\"open\":{\"any\":$value,\"other\":$value}}",
+                _ => "{\"required\":1,\"$key\":$value}",
+            }
+            assert testing.round_trips<Anything>(text)?
+        }
+    }
+    let read = std.json.decode<Anything>(r#"{"required":1,"optional":null}"#)?
+    assert read.optional == .Clear && read.described.is_unchanged()
+}
+test "required: null is a value, and a missing key is refused" {
+    for value in VALUES { assert testing.round_trips<Anything>("{\"required\":$value}")? }
+    assert testing.refused<Anything>("{}")
+}
+test "in the types of a union" {
+    for value in VALUES {
+        assert testing.round_trips<Event>("{\"kind\":\"changed\",\"value\":$value}")?
+        assert testing.round_trips<Event>("{\"kind\":\"removed\",\"old\":$value}")?
+        assert testing.round_trips<Untagged>("{\"left\":\"a\",\"value\":$value}")?
+        assert testing.round_trips<Untagged>("{\"right\":\"a\",\"value\":$value}")?
+    }
+    assert testing.round_trips<Vec<Event>>(r#"[{"kind":"changed"},{"kind":"removed"}]"#)?
+    assert testing.round_trips<Untagged>(r#"{"left":"a"}"#)?
+}
+test "in a type that contains itself" {
+    for value in VALUES { assert testing.round_trips<Tree>("{\"value\":$value,\"left\":{\"value\":$value},\"children\":[{},{\"value\":$value}]}")? }
+}
+fn describe(x: Anything) -> str {
+    match x.optional {
+        .Unchanged => "missing",
+        .Clear => "null",
+        .Set(v) => std.json.encode(v),
+    }
+}
+test "the three cases in a program" {
+    assert describe(std.json.decode(MISSING)?) == "missing"
+    assert describe(std.json.decode(r#"{"required":1,"optional":null}"#)?) == "null"
+    assert describe(std.json.decode(r#"{"required":1,"optional":{"a":1}}"#)?) == r#"{"a":1}"#
+}

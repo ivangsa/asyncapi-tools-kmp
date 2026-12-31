@@ -31,14 +31,27 @@ let text = std.json.encode(order)
 | `object` with no `properties` | `Map<str, T>` |
 | `enum`, `const` | `enum` with the original texts; numbers and mixed types too |
 | `oneOf`, `anyOf` | `enum` with one variant for each type |
-| no type | `std.json.Value` |
+| no type, or any type (`true`, `{}`, `enum: [null]`) | `std.json.Value` |
 
 | Property | Blood | Missing key | `null` |
 |---|---|---|---|
 | required | `T` | error | error |
 | required, nullable | `Option<T>` | `.None`, then written as `null` | `.None` |
 | optional | `Option<T>` | `.None`, not written | `.None`, then not written |
-| optional, nullable | `std.FieldPatch<T>` | `.Unchanged`, not written | `.Null`, written |
+| optional, nullable | `std.FieldPatch<T>` | `.Unchanged`, not written | `.Clear`, written as `null` |
+| required, no type | `std.json.Value` | error | `.Null` |
+| optional, no type | `std.FieldPatch<std.json.Value>` | `.Unchanged`, not written | `.Clear`, written as `null` |
+
+`null` is a valid value of a property with no type, and of a `oneOf` or `anyOf` with a member that has no type. To read an
+optional one:
+
+```blood
+match event.payload {
+    .Unchanged => "missing",
+    .Clear => "null",
+    .Set(value) => std.json.encode(value),
+}
+```
 
 Fields are `snake_case` and types `UpperCamel`; the JSON keeps the names of the schema. A field named as a keyword is
 `r#match`. Names that collide get `reserved_` or `Reserved` in front.
@@ -102,7 +115,7 @@ completeOptions:
 | `3` in a `number` | written back as `3.0`; use `format: decimal` to keep the text |
 | a type that always contains itself | the property is optional, with a warning |
 | a document whose root is an array, a map or a scalar | nothing for the root, with a warning |
-| `null` in an optional property with no type | read as missing, so it is not written back |
+| `null` in an optional property whose type does not allow it | read as missing, so it is not written back |
 | a number in the schema with more than 64 bits | the parser reads it as text, in every language |
 | a property with an empty key | error |
 | two discriminator values for a struct that does not declare the key | error: the value would be lost |

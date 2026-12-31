@@ -1,0 +1,7 @@
+namespace anything
+
+@derive(std.Json, Eq, Show)
+pub struct Changed {
+    pub kind: ChangedKind,
+    @std.Json(omit_empty) pub value: std.FieldPatch<std.json.Value> = .Unchanged,
+}

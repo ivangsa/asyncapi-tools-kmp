@@ -43,6 +43,7 @@ class BloodReferenceTest {
     @Test fun `discriminator that payloads do not declare`() = assertReference("tagged", "$resources/inputs/tagged.json")
     @Test fun recursive() = assertReference("recursive", "$resources/inputs/recursive.json")
     @Test fun `types and nullability`() = assertReference("fields", "$resources/inputs/fields.json")
+    @Test fun `properties that accept any value`() = assertReference("anything", "$resources/inputs/anything.json")
     @Test fun `names that collide`() = assertReference("names", "$resources/inputs/names.json")
 
     @Test fun `names and texts that clash with the generated code`() = assertReference("hostile", "$resources/inputs/hostile.json")

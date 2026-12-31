@@ -32,7 +32,7 @@ pub struct Order {
     pub location: Option<str> = .None,
     pub name: Option<str> = .None,
     pub number_1st_choice: Option<str> = .None,
-    pub anything: Option<std.json.Value> = .None,
+    pub anything: std.FieldPatch<std.json.Value> = .Unchanged,
     /// The keys that the schema does not name.
     pub additional_properties: Map<str, AdditionalProperty>,
 }
@@ -58,7 +58,7 @@ priv struct OrderFields {
     location: Option<str>,
     name: Option<str>,
     @std.Json(rename: "1st-choice") number_1st_choice: Option<str>,
-    anything: Option<std.json.Value>,
+    anything: std.FieldPatch<std.json.Value>,
 }
 
 impl std.Json for Order {
@@ -127,9 +127,9 @@ impl std.Json for Order {
             std.json.put(mut out, mut at, ",\"1st-choice\":")
             std.Json.to_json(v, mut out, mut at)
         }
-        if x.anything is .Some(v) {
+        if !x.anything.is_unchanged() {
             std.json.put(mut out, mut at, ",\"anything\":")
-            std.Json.to_json(v, mut out, mut at)
+            std.Json.to_json(x.anything, mut out, mut at)
         }
         for key in x.additional_properties.keys_view() {
             // The field has the value of these keys.

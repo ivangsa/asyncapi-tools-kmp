@@ -24,8 +24,8 @@ pub struct Root {
     pub map_union: Option<MapUnion> = .None,
     pub emptytuple: Option<Vec<std.json.Value>> = .None,
     pub tuple: Option<Tup> = .None,
-    pub nul: Option<std.json.Value> = .None,
-    pub always: Option<std.json.Value> = .None,
+    pub nul: std.FieldPatch<std.json.Value> = .Unchanged,
+    pub always: std.FieldPatch<std.json.Value> = .Unchanged,
     pub nullmap: Option<Map<str, Option<i64>>> = .None,
     /// */ /// " \ ${x}
     pub d_sc_quotation_backslash_asterisk_slash: Option<DScQuotationBackslashAsteriskSlash> = .None,
@@ -61,8 +61,8 @@ priv struct RootFields {
     map_union: Option<MapUnion>,
     emptytuple: Option<Vec<std.json.Value>>,
     tuple: Option<Tup>,
-    nul: Option<std.json.Value>,
-    always: Option<std.json.Value>,
+    nul: std.FieldPatch<std.json.Value>,
+    always: std.FieldPatch<std.json.Value>,
     nullmap: Option<Map<str, Option<i64>>>,
     @std.Json(rename: "désc \u{0} \" \\ */") d_sc_quotation_backslash_asterisk_slash: Option<DScQuotationBackslashAsteriskSlash>,
     same1: Option<UserId>,
@@ -206,16 +206,16 @@ impl std.Json for Root {
             std.Json.to_json(v, mut out, mut at)
             comma = ","
         }
-        if x.nul is .Some(v) {
+        if !x.nul.is_unchanged() {
             std.json.put(mut out, mut at, comma)
             std.json.put(mut out, mut at, "\"nul\":")
-            std.Json.to_json(v, mut out, mut at)
+            std.Json.to_json(x.nul, mut out, mut at)
             comma = ","
         }
-        if x.always is .Some(v) {
+        if !x.always.is_unchanged() {
             std.json.put(mut out, mut at, comma)
             std.json.put(mut out, mut at, "\"always\":")
-            std.Json.to_json(v, mut out, mut at)
+            std.Json.to_json(x.always, mut out, mut at)
             comma = ","
         }
         if x.nullmap is .Some(v) {

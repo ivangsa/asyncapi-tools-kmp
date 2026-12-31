@@ -11,7 +11,7 @@ pub struct Names {
     @std.Json(omit_empty) pub option: Option<ReservedOption> = .None,
     @std.Json(omit_empty) pub open: Option<Open> = .None,
     @std.Json(omit_empty) pub twin: Option<OpenFields2> = .None,
-    @std.Json(omit_empty) pub only_null: Option<std.json.Value> = .None,
+    @std.Json(omit_empty) pub only_null: std.FieldPatch<std.json.Value> = .Unchanged,
     @std.Json(rename: "日本", omit_empty) pub empty: Option<Map<str, std.json.Value>> = .None,
     /// A "quoted" ${name}
     ///
