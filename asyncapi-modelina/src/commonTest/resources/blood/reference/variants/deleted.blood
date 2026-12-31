@@ -1,0 +1,4 @@
+namespace variants
+
+@derive(std.Json, Eq, Show)
+pub struct Deleted { pub r#type: DeletedType, pub id: i64, @std.Json(omit_empty) pub reason: Option<str> = .None }

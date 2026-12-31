@@ -1,0 +1,24 @@
+namespace variants
+
+@derive(Eq, Show)
+pub enum Event { Created { value: Created }, Deleted { value: Deleted } }
+
+impl std.Json for Event {
+    fn to_json(x: Event, mut out: [u8], mut at: u64) {
+        match x {
+            .Created(v) => std.Json.to_json(v, mut out, mut at),
+            .Deleted(v) => std.Json.to_json(v, mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Event fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    /// `type` says which one it is.
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Event fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        match std.json.Cursor.new(bytes[start..bytes.len()]).field("type")?.as_str()? {
+            "created" => .Created(std.Json.from_json_at(bytes, mut at, depth)?),
+            "deleted" => .Deleted(std.Json.from_json_at(bytes, mut at, depth)?),
+            _ => fail std.json.Bad { at: start, field: .Some("type"), expected: "Event", found: .Str },
+        }
+    }
+    fn absent() -> Event fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Event", found: .Missing } }
+}

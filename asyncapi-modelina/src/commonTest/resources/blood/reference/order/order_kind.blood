@@ -1,0 +1,4 @@
+namespace order
+
+@derive(std.Json, Copy, Eq, Show)
+pub enum OrderKind { @std.Json(rename: "order") Order }

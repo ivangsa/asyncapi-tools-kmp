@@ -1,0 +1,13 @@
+namespace recursive
+
+test "recursive models" {
+    assert testing.round_trips<Node>(r#"{"name":"a","next":{"name":"b","next":{"name":"c"}},"children":[{"name":"d","children":[]}]}"#)?
+    assert testing.round_trips<Person>(r#"{"name":"a","employer":{"owner":{"name":"b"},"staff":[{"name":"c","employer":{"staff":[]}}]}}"#)?
+}
+test "recursive: too deep is refused, not a crash" {
+    let text = ""
+    for _ in 0..200 { text.push("{\"name\":\"a\",\"next\":") }
+    text.push("null")
+    for _ in 0..200 { text.push("}") }
+    assert testing.refused<Node>(text)
+}

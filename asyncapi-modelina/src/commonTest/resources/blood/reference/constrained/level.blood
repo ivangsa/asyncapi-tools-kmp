@@ -1,0 +1,5 @@
+namespace constrained
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "lowercase")
+pub enum Level { Low, Mid, High }

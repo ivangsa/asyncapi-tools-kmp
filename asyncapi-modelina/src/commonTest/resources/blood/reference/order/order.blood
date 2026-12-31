@@ -1,0 +1,155 @@
+namespace order
+
+/// A customer order.
+/// Spans two lines.
+@derive(Eq, Show)
+pub struct Order {
+    pub id: str,
+    pub status: Status,
+    pub priority: Option<Priority> = .None,
+    pub items: Vec<LineItem>,
+    pub customer: Customer,
+    pub shipping_address: Option<Address> = .None,
+    pub billing_address: Option<BillingAddress> = .None,
+    pub tags: Option<Vec<TagsItem>> = .None,
+    pub coordinates: Option<Coordinates> = .None,
+    pub metadata: Option<Map<str, str>> = .None,
+    pub notes: std.FieldPatch<str> = .Unchanged,
+    pub kind: Option<OrderKind> = .None,
+    pub version: Option<f64> = .None,
+    pub paid: Option<bool> = .None,
+    pub class: Option<str> = .None,
+    pub location: Option<str> = .None,
+    pub name: Option<str> = .None,
+    pub number_1st_choice: Option<str> = .None,
+    pub anything: Option<std.json.Value> = .None,
+    /// The keys that the schema does not name.
+    pub additional_properties: Map<str, AdditionalProperty>,
+}
+
+/// The keys of an `Order` that the schema names.
+@derive(std.Json)
+priv struct OrderFields {
+    id: str,
+    status: Status,
+    priority: Option<Priority>,
+    items: Vec<LineItem>,
+    customer: Customer,
+    @std.Json(rename: "shipping address") shipping_address: Option<Address>,
+    @std.Json(rename: "billingAddress") billing_address: Option<BillingAddress>,
+    tags: Option<Vec<TagsItem>>,
+    coordinates: Option<Coordinates>,
+    metadata: Option<Map<str, str>>,
+    notes: std.FieldPatch<str>,
+    kind: Option<OrderKind>,
+    version: Option<f64>,
+    paid: Option<bool>,
+    class: Option<str>,
+    location: Option<str>,
+    name: Option<str>,
+    @std.Json(rename: "1st-choice") number_1st_choice: Option<str>,
+    anything: Option<std.json.Value>,
+}
+
+impl std.Json for Order {
+    fn to_json(x: Order, mut out: [u8], mut at: u64) {
+        std.json.put(mut out, mut at, "{\"id\":")
+        std.Json.to_json(x.id, mut out, mut at)
+        std.json.put(mut out, mut at, ",\"status\":")
+        std.Json.to_json(x.status, mut out, mut at)
+        if x.priority is .Some(v) {
+            std.json.put(mut out, mut at, ",\"priority\":")
+            std.Json.to_json(v, mut out, mut at)
+        }
+        std.json.put(mut out, mut at, ",\"items\":")
+        std.Json.to_json(x.items, mut out, mut at)
+        std.json.put(mut out, mut at, ",\"customer\":")
+        std.Json.to_json(x.customer, mut out, mut at)
+        if x.shipping_address is .Some(v) {
+            std.json.put(mut out, mut at, ",\"shipping address\":")
+            std.Json.to_json(v, mut out, mut at)
+        }
+        if x.billing_address is .Some(v) {
+            std.json.put(mut out, mut at, ",\"billingAddress\":")
+            std.Json.to_json(v, mut out, mut at)
+        }
+        if x.tags is .Some(v) {
+            std.json.put(mut out, mut at, ",\"tags\":")
+            std.Json.to_json(v, mut out, mut at)
+        }
+        if x.coordinates is .Some(v) {
+            std.json.put(mut out, mut at, ",\"coordinates\":")
+            std.Json.to_json(v, mut out, mut at)
+        }
+        if x.metadata is .Some(v) {
+            std.json.put(mut out, mut at, ",\"metadata\":")
+            std.Json.to_json(v, mut out, mut at)
+        }
+        if !(x.notes is .Unchanged) {
+            std.json.put(mut out, mut at, ",\"notes\":")
+            std.Json.to_json(x.notes, mut out, mut at)
+        }
+        if x.kind is .Some(v) {
+            std.json.put(mut out, mut at, ",\"kind\":")
+            std.Json.to_json(v, mut out, mut at)
+        }
+        if x.version is .Some(v) {
+            std.json.put(mut out, mut at, ",\"version\":")
+            std.Json.to_json(v, mut out, mut at)
+        }
+        if x.paid is .Some(v) {
+            std.json.put(mut out, mut at, ",\"paid\":")
+            std.Json.to_json(v, mut out, mut at)
+        }
+        if x.class is .Some(v) {
+            std.json.put(mut out, mut at, ",\"class\":")
+            std.Json.to_json(v, mut out, mut at)
+        }
+        if x.location is .Some(v) {
+            std.json.put(mut out, mut at, ",\"location\":")
+            std.Json.to_json(v, mut out, mut at)
+        }
+        if x.name is .Some(v) {
+            std.json.put(mut out, mut at, ",\"name\":")
+            std.Json.to_json(v, mut out, mut at)
+        }
+        if x.number_1st_choice is .Some(v) {
+            std.json.put(mut out, mut at, ",\"1st-choice\":")
+            std.Json.to_json(v, mut out, mut at)
+        }
+        if x.anything is .Some(v) {
+            std.json.put(mut out, mut at, ",\"anything\":")
+            std.Json.to_json(v, mut out, mut at)
+        }
+        for key in x.additional_properties.keys_view() {
+            if x.additional_properties.get_view(key) is .Some(v) {
+                std.json.put(mut out, mut at, ",")
+                std.json.put_str(mut out, mut at, key)
+                std.json.put(mut out, mut at, ":")
+                std.Json.to_json(v, mut out, mut at)
+            }
+        }
+        std.json.put(mut out, mut at, "}")
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Order fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Order fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        let fields: OrderFields = std.Json.from_json_at(bytes, mut at, depth)?
+        let additional_properties: Map<str, AdditionalProperty> = Map.new()
+        let object = std.json.Pull.new(bytes[start..at])
+        object.enter_object()?
+        while object.next_field_key()? is .Some(raw) {
+            match std.json.key_str(raw)? {
+                "id" | "status" | "priority" | "items" | "customer" | "shipping address" | "billingAddress" | "tags" | "coordinates" | "metadata" | "notes" | "kind" | "version" | "paid" | "class" | "location" | "name" | "1st-choice" | "anything" => object.skip_value()?,
+                key => {
+                    let value_at = start + object.offset()
+                    object.skip_value()?
+                    additional_properties.insert(key.clone(), std.Json.from_json_at(bytes, mut value_at, depth + 1)?)
+                }
+            }
+        }
+        let OrderFields { id, status, priority, items, customer, shipping_address, billing_address, tags, coordinates, metadata, notes, kind, version, paid, class, location, name, number_1st_choice, anything } = move fields
+        Order { id, status, priority, items, customer, shipping_address, billing_address, tags, coordinates, metadata, notes, kind, version, paid, class, location, name, number_1st_choice, anything, additional_properties }
+    }
+    fn absent() -> Order fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Order", found: .Missing } }
+}

@@ -1,0 +1,8 @@
+namespace order
+
+@derive(std.Json, Eq, Show)
+pub struct Customer {
+    pub email: str,
+    @std.Json(omit_empty) pub address: Option<Address> = .None,
+    @std.Json(rename: "previousOrders", omit_empty) pub previous_orders: Option<Vec<Order>> = .None,
+}

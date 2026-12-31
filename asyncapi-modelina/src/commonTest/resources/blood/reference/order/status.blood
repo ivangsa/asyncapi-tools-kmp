@@ -1,0 +1,31 @@
+namespace order
+
+/// Lifecycle status
+@derive(Copy, Eq, Show)
+pub enum Status { New, InProgress, Shipped, DeliveredPlusReturned, Empty }
+
+impl std.Json for Status {
+    fn to_json(x: Status, mut out: [u8], mut at: u64) {
+        std.json.put_str(mut out, mut at, match x {
+            .New => "new",
+            .InProgress => "in progress",
+            .Shipped => "shipped",
+            .DeliveredPlusReturned => "delivered+returned",
+            .Empty => "",
+        })
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Status fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Status fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        let value: str = std.Json.from_json_at(bytes, mut at, depth)?
+        match value {
+            "new" => .New,
+            "in progress" => .InProgress,
+            "shipped" => .Shipped,
+            "delivered+returned" => .DeliveredPlusReturned,
+            "" => .Empty,
+            _ => fail std.json.Bad { at: start, expected: "Status", found: .Str },
+        }
+    }
+    fn absent() -> Status fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Status", found: .Missing } }
+}

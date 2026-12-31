@@ -1,0 +1,8 @@
+namespace described
+
+/// Operating mode
+///
+/// Examples: `"on"`
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "lowercase")
+pub enum Mode { On, Off }

@@ -1,0 +1,18 @@
+namespace collisions
+
+/// Property keys whose constrained names collide (Q180): reserved-word renames vs existing keys, keys formatted to the same name.
+@derive(std.Json, Eq, Show)
+pub struct Collisions {
+    pub r#type: str,
+    @std.Json(omit_empty) pub reserved_type: Option<i64> = .None,
+    @std.Json(omit_empty) pub r#enum: Option<str> = .None,
+    @std.Json(rename: "reservedEnum", omit_empty) pub reserved_enum: Option<bool> = .None,
+    @std.Json(rename: "reserved_enum", omit_empty) pub reserved_reserved_enum: Option<f64> = .None,
+    @std.Json(omit_empty) pub reserved_return: Option<str> = .None,
+    @std.Json(omit_empty) pub r#return: Option<i64> = .None,
+    @std.Json(rename: "fooBar", omit_empty) pub foo_bar: Option<str> = .None,
+    @std.Json(rename: "foo_bar", omit_empty) pub reserved_foo_bar: Option<f64> = .None,
+    @std.Json(rename: "FooBar", omit_empty) pub reserved_reserved_foo_bar: Option<bool> = .None,
+    @std.Json(rename: "1st", omit_empty) pub number_1st: Option<str> = .None,
+    @std.Json(rename: "number_1st", omit_empty) pub reserved_number_1st: Option<i64> = .None,
+}

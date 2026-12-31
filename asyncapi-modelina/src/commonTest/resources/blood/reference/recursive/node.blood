@@ -1,0 +1,4 @@
+namespace recursive
+
+@derive(std.Json, Eq, Show)
+pub struct Node { pub name: str, @std.Json(omit_empty) pub next: Option<Node> = .None, @std.Json(omit_empty) pub children: Option<Vec<Node>> = .None }

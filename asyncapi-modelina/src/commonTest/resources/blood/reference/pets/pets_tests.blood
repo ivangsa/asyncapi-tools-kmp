@@ -1,0 +1,19 @@
+namespace pets
+
+test "critter: petType chooses the struct and stays on the wire" {
+    assert testing.round_trips<Vec<Critter>>(r#"[{"petType":"Cat","name":"a","huntingSkill":"lazy"},{"name":"b","packSize":3,"petType":"Dog"},{"petType":"StickBug","name":"c","color":"green"}]"#)?
+}
+test "cat: alone it has its petType too" {
+    let cat = Cat { pet_type: .Cat, name: "a", hunting_skill: .Lazy }
+    let want = r#"{"petType":"Cat","name":"a","huntingSkill":"lazy"}"#
+    assert testing.same(std.json.encode(cat), want)? && testing.same(std.json.encode(Critter.Cat(cat.clone())), want)?
+}
+test "critter: a wrong, missing or repeated petType is refused" {
+    assert testing.refused<Critter>(r#"{"petType":"Bird","name":"a"}"#)
+    assert testing.refused<Critter>(r#"{"petType":"Dog","name":"a","huntingSkill":"lazy"}"#)
+    assert testing.refused<Critter>(r#"{"name":"a","huntingSkill":"lazy"}"#)
+    assert testing.refused<Critter>(r#"{"petType":1,"name":"a","huntingSkill":"lazy"}"#)
+    assert testing.refused<Critter>(r#"{"petType":"Cat","petType":"Cat","name":"a","huntingSkill":"lazy"}"#)
+    assert testing.refused<Critter>("null") && testing.refused<Critter>("[]")
+    assert testing.refused<Cat>(r#"{"petType":"Dog","name":"a","huntingSkill":"lazy"}"#)
+}

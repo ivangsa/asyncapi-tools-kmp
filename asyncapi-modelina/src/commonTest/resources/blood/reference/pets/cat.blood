@@ -1,0 +1,8 @@
+namespace pets
+
+@derive(std.Json, Eq, Show)
+pub struct Cat {
+    @std.Json(rename: "petType") pub pet_type: CatPetType,
+    pub name: str,
+    @std.Json(rename: "huntingSkill") pub hunting_skill: HuntingSkill,
+}

@@ -1,0 +1,4 @@
+namespace constrained
+
+@derive(std.Json, Eq, Show)
+pub struct NestedLimits { pub count: i64, @std.Json(omit_empty) pub label: Option<str> = .None }

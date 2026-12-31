@@ -1,0 +1,39 @@
+namespace oneof
+
+@derive(Eq, Show)
+pub enum AnonymousSchema1 { ObjectWithKey { value: ObjectWithKey }, ObjectWithKey2 { value: ObjectWithKey2 } }
+
+impl std.Json for AnonymousSchema1 {
+    fn to_json(x: AnonymousSchema1, mut out: [u8], mut at: u64) {
+        match x {
+            .ObjectWithKey(v) => std.Json.to_json(v, mut out, mut at),
+            .ObjectWithKey2(v) => std.Json.to_json(v, mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> AnonymousSchema1 fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    /// The first type that can read the value, but never one that would lose a key that only another type has.
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> AnonymousSchema1 fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        std.json.skip_value_at(bytes, mut at, depth)?
+        let value = bytes[start..at]
+        if !AnonymousSchema1.has_any(value, ["key2"]) {
+            at = start
+            if (try std.Json.from_json_at<ObjectWithKey>(bytes, mut at, depth)) is .Ok(v) { return .ObjectWithKey(v) }
+        }
+        if !AnonymousSchema1.has_any(value, ["key"]) {
+            at = start
+            if (try std.Json.from_json_at<ObjectWithKey2>(bytes, mut at, depth)) is .Ok(v) { return .ObjectWithKey2(v) }
+        }
+        at = start
+        fail std.json.Bad { at: start, expected: "AnonymousSchema1", found: std.json.lex(bytes, mut at) }
+    }
+    fn absent() -> AnonymousSchema1 fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "AnonymousSchema1", found: .Missing } }
+}
+/// Whether `value` is an object with one of `keys`.
+priv fn AnonymousSchema1.has_any(value: [u8], keys: [str]) -> bool {
+    let object = std.json.Cursor.new(value)
+    for key in keys {
+        if (object.get_field(key) ?? .None) is .Some(_) { return true }
+    }
+    false
+}

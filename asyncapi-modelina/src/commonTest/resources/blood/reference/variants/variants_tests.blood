@@ -1,0 +1,11 @@
+namespace variants
+
+test "a const key without a discriminator chooses too" {
+    assert testing.round_trips<Vec<Event>>(r#"[{"type":"created","id":1},{"type":"deleted","id":2,"reason":"x"},{"type":"deleted","id":2}]"#)?
+    assert testing.refused<Event>(r#"{"type":"updated","id":1}"#) && testing.refused<Event>(r#"{"id":1}"#)
+}
+test "scalars: integer before number" {
+    assert testing.round_trips<Vec<Amount>>(r#"[1,1.5,"a",9223372036854775808]"#)?
+    assert std.json.decode<Amount>("1")? == Amount.Integer(1) && std.json.decode<Amount>("1.5")? == Amount.Number(1.5)
+    assert testing.refused<Amount>("true") && testing.refused<Amount>("null")
+}

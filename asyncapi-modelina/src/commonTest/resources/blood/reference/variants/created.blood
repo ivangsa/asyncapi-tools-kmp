@@ -1,0 +1,4 @@
+namespace variants
+
+@derive(std.Json, Eq, Show)
+pub struct Created { pub r#type: CreatedType, pub id: i64 }

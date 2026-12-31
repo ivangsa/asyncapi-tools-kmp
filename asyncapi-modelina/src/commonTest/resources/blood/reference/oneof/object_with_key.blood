@@ -1,0 +1,4 @@
+namespace oneof
+
+@derive(std.Json, Eq, Show)
+pub struct ObjectWithKey { @std.Json(omit_empty) pub key: Option<str> = .None }

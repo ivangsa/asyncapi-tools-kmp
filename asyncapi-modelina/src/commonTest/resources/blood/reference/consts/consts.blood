@@ -1,0 +1,19 @@
+namespace consts
+
+/// Falsy and truthy const values side by side (OQ18).
+@derive(std.Json, Eq, Show)
+pub struct Consts {
+    @std.Json(rename: "boolFalse") pub bool_false: bool,
+    @std.Json(rename: "boolTrue") pub bool_true: bool,
+    @std.Json(rename: "intZero") pub int_zero: i64,
+    @std.Json(rename: "intOne") pub int_one: i64,
+    @std.Json(rename: "numZero", omit_empty) pub num_zero: Option<f64> = .None,
+    @std.Json(rename: "strEmpty") pub str_empty: ConstsStrEmpty,
+    @std.Json(rename: "strA") pub str_a: ConstsStrA,
+    @std.Json(rename: "enumFalse", omit_empty) pub enum_false: Option<bool> = .None,
+    @std.Json(rename: "enumTrue", omit_empty) pub enum_true: Option<bool> = .None,
+    @std.Json(rename: "levelZero", omit_empty) pub level_zero: Option<i64> = .None,
+    @std.Json(rename: "levelOne", omit_empty) pub level_one: Option<i64> = .None,
+    @std.Json(rename: "kindEmpty", omit_empty) pub kind_empty: Option<ConstsStrEmpty> = .None,
+    @std.Json(rename: "kindA", omit_empty) pub kind_a: Option<ConstsStrA> = .None,
+}

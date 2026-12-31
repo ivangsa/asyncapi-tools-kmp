@@ -1,0 +1,4 @@
+namespace pets
+
+@derive(std.Json, Copy, Eq, Show)
+pub enum DogPetType { Dog }

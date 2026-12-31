@@ -1,0 +1,20 @@
+namespace fields
+
+test "missing, null and value are three things" {
+    for text in [r#"{"required":"a","required_nullable":null}"#, r#"{"required":"a","required_nullable":"b","optional":"c","optional_nullable":null}"#, r#"{"required":"a","required_nullable":null,"optional_nullable":"d"}"#] { assert testing.round_trips<Fields>(text)? }
+}
+test "what is not kept" {
+    // Not valid for the schema, and accepted: `null` in an optional key, and a missing nullable key.
+    assert testing.becomes<Fields>(r#"{"required":"a","required_nullable":null,"optional":null}"#, r#"{"required":"a","required_nullable":null}"#)?
+    assert testing.becomes<Fields>(r#"{"required":"a"}"#, r#"{"required":"a","required_nullable":null}"#)?
+    // `null` in free-form JSON, for a key that is not required.
+    assert testing.becomes<Fields>(r#"{"required":"a","required_nullable":null,"anything":null}"#, r#"{"required":"a","required_nullable":null}"#)?
+}
+test "formats keep their text" {
+    let text = r#"{"required":"a","required_nullable":null,"int32":-5,"int64":9223372036854775807,"float":0.1,"double":1.5,"decimal":12345678901234567890.1230,"date":"2024-02-30","date_time":"2024-01-01T00:00:00.120+02:00","uuid":"9F1CAAAA-0000-0000-0000-000000000000","binary":"AP8=","with_default":"x","unique":["a","a"],"matrix":[[1],[]],"dictionary":{"b":[1],"a":[]},"anything":{"a":1.50}}"#
+    assert std.json.encode(std.json.decode<Fields>(text)?) == text
+}
+test "a number out of range is refused, and so is null for a required key" {
+    assert testing.refused<i32>("2147483648") && testing.refused<i64>("9223372036854775808") && testing.refused<i64>("1.5") && testing.refused<f64>("1e400")
+    assert testing.refused<Fields>(r#"{"required":null,"required_nullable":null}"#)
+}

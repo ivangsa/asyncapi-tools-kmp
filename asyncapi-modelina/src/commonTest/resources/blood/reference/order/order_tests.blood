@@ -1,0 +1,35 @@
+namespace order
+
+const MINIMAL: str = r#"{"id":"9F1C","status":"in progress","items":[],"customer":{"email":"a@b.c"}}"#
+
+test "order: only the required keys" { assert testing.round_trips<Order>(MINIMAL)? }
+test "order: every key" {
+    assert testing.round_trips<Order>(r#"{
+        "id":"9F1C","status":"","priority":2,"items":[{"sku":"s","quantity":1,"price":1.5,"discount":0.5},{"sku":"t","quantity":2,"discount":{"code":"c","kind":{"custom":"x"}}}],
+        "customer":{"email":"a@b.c","address":{"street":"s","city":"c","zip":"08001","country":"ES","x-floor":"3","other":[1,null]},
+                    "previousOrders":[{"id":"p","status":"new","items":[],"customer":{"email":"e"}}]},
+        "shipping address":{"street":"s","city":"c"},"billingAddress":"same","tags":["a",1.5],"coordinates":[1.5,2.5,"m"],
+        "metadata":{"k":"v"},"notes":null,"kind":"order","version":1.5,"paid":false,"class":"c","location":"l","name":"n","1st-choice":"x","anything":{"a":[1,null]},
+        "extra":7,"extra item":{"sku":"u","quantity":3}}"#)?
+}
+test "order: an unknown key of the wrong type is refused" {
+    assert testing.refused<Order>(r#"{"id":"1","status":"new","items":[],"customer":{"email":"e"},"extra":"text"}"#)
+}
+test "order: a missing or wrong key is refused" {
+    assert testing.refused<Order>(r#"{"status":"new","items":[],"customer":{"email":"e"}}"#)
+    assert testing.refused<Order>(r#"{"id":1,"status":"new","items":[],"customer":{"email":"e"}}"#)
+    assert testing.refused<Order>(r#"{"id":"1","status":"old","items":[],"customer":{"email":"e"}}"#)
+    assert testing.refused<Order>(r#"{"id":"1","status":"new","items":[],"customer":{"email":"e"},"kind":"other"}"#)
+}
+test "priority: a number, not a string" {
+    assert testing.round_trips<Priority>("3")?
+    assert testing.refused<Priority>("4") && testing.refused<Priority>("\"3\"") && testing.refused<Priority>("null")
+}
+test "coordinates: exactly three items" {
+    assert testing.round_trips<Coordinates>("[1.5,2,\"m\"]")?
+    assert testing.refused<Coordinates>("[1,2]") && testing.refused<Coordinates>("[1,2,\"m\",4]") && testing.refused<Coordinates>("[1,\"m\",2]") && testing.refused<Coordinates>("{}")
+}
+test "mixed enum" {
+    assert testing.round_trips<Vec<DiscountKind>>(r#"["percent","fixed",3,true,{"custom" : "x"}]"#)?
+    assert testing.refused<DiscountKind>("4") && testing.refused<DiscountKind>("false")
+}

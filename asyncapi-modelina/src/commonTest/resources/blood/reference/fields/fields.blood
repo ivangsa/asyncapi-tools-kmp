@@ -1,0 +1,29 @@
+namespace fields
+
+@derive(std.Json, Eq, Show)
+pub struct Fields {
+    pub required: str,
+    pub required_nullable: Option<str>,
+    @std.Json(omit_empty) pub optional: Option<str> = .None,
+    @std.Json(omit_empty) pub optional_nullable: std.FieldPatch<str> = .Unchanged,
+    @std.Json(omit_empty) pub int32: Option<i32> = .None,
+    @std.Json(omit_empty) pub int64: Option<i64> = .None,
+    @std.Json(omit_empty) pub float: Option<f32> = .None,
+    @std.Json(omit_empty) pub double: Option<f64> = .None,
+    /// A number with its exact text.
+    @std.Json(omit_empty) pub decimal: Option<std.json.Number> = .None,
+    /// `date`: the text as it came.
+    @std.Json(omit_empty) pub date: Option<str> = .None,
+    /// `date-time`: the text as it came.
+    @std.Json(omit_empty) pub date_time: Option<str> = .None,
+    /// `uuid`: the text as it came.
+    @std.Json(omit_empty) pub uuid: Option<str> = .None,
+    /// `binary`: the text as it came.
+    @std.Json(omit_empty) pub binary: Option<str> = .None,
+    /// Default: `lazy`. A missing key stays missing.
+    @std.Json(omit_empty) pub with_default: Option<str> = .None,
+    @std.Json(omit_empty) pub unique: Option<Vec<str>> = .None,
+    @std.Json(omit_empty) pub matrix: Option<Vec<Vec<i64>>> = .None,
+    @std.Json(omit_empty) pub dictionary: Option<Map<str, Vec<i64>>> = .None,
+    @std.Json(omit_empty) pub anything: Option<std.json.Value> = .None,
+}

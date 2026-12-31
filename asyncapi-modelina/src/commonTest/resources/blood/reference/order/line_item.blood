@@ -1,0 +1,9 @@
+namespace order
+
+@derive(std.Json, Eq, Show)
+pub struct LineItem {
+    pub sku: str,
+    pub quantity: i64,
+    @std.Json(omit_empty) pub price: Option<f64> = .None,
+    @std.Json(omit_empty) pub discount: Option<LineItemDiscount> = .None,
+}

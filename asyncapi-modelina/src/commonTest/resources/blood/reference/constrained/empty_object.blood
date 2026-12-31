@@ -1,0 +1,4 @@
+namespace constrained
+
+@derive(std.Json, Eq, Show)
+pub struct EmptyObject {}

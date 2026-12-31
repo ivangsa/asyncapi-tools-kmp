@@ -1,0 +1,7 @@
+namespace order
+
+@derive(std.Json, Eq, Show)
+pub struct Discount {
+    @std.Json(omit_empty) pub code: Option<str> = .None,
+    @std.Json(omit_empty) pub kind: Option<DiscountKind> = .None,
+}

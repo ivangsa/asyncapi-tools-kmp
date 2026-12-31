@@ -1,0 +1,6 @@
+namespace consts
+
+test "consts" {
+    assert testing.round_trips<Consts>(r#"{"boolFalse":false,"boolTrue":true,"intZero":0,"intOne":1,"numZero":0,"strEmpty":"","strA":"a","enumFalse":false,"enumTrue":true,"levelZero":0,"levelOne":1,"kindEmpty":"","kindA":"a"}"#)?
+    assert testing.refused<ConstsStrA>("\"b\"") && testing.refused<ConstsStrEmpty>("\"b\"")
+}

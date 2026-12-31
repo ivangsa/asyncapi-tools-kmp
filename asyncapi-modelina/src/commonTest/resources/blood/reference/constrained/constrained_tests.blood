@@ -1,0 +1,7 @@
+namespace constrained
+
+test "constrained" {
+    assert testing.round_trips<Constrained>(r#"{"code":"AB-1","quantity":1,"ratio":0.5,"tags":["a"],"nested":{"count":0}}"#)?
+    assert testing.round_trips<Constrained>(r#"{"code":"AB-1","short":"a","any pattern":"a\"b","date":"2024-01-01","quantity":1,"big":1,"ratio":0.5,"factor":0.5,"legacy":6,"tags":["a"],"matrix":[[1,2]],"pair":["a",1],"level":"mid","flag":true,"nested":{"count":0,"label":"l"},"limits":{"a":1},"empty":{}}"#)?
+    assert testing.refused<Pair>("[\"a\"]") && testing.refused<Pair>("[\"a\",1,2]")
+}

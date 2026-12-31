@@ -1,0 +1,23 @@
+namespace order
+
+@derive(Eq, Show)
+pub enum BillingAddress { Address { value: Address }, String { value: str } }
+
+impl std.Json for BillingAddress {
+    fn to_json(x: BillingAddress, mut out: [u8], mut at: u64) {
+        match x {
+            .Address(v) => std.Json.to_json(v, mut out, mut at),
+            .String(v) => std.Json.to_json(v, mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> BillingAddress fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> BillingAddress fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        if (try std.Json.from_json_at<Address>(bytes, mut at, depth)) is .Ok(v) { return .Address(v) }
+        at = start
+        if (try std.Json.from_json_at<str>(bytes, mut at, depth)) is .Ok(v) { return .String(v) }
+        at = start
+        fail std.json.Bad { at: start, expected: "BillingAddress", found: std.json.lex(bytes, mut at) }
+    }
+    fn absent() -> BillingAddress fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BillingAddress", found: .Missing } }
+}

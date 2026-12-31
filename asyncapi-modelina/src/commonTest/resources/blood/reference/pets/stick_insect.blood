@@ -1,0 +1,8 @@
+namespace pets
+
+@derive(std.Json, Eq, Show)
+pub struct StickInsect {
+    @std.Json(rename: "petType") pub pet_type: StickInsectPetType,
+    pub name: str,
+    pub color: str,
+}

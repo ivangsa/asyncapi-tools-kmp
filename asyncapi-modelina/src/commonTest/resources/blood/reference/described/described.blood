@@ -1,0 +1,30 @@
+namespace described
+
+/// Root model with padded description
+///
+/// Examples: `{"a":1}`, `[1,2]`, `null`, `"text"`, `3.5`
+@derive(std.Json, Eq, Show)
+pub struct Described {
+    /// Operating mode
+    ///
+    /// Examples: `"on"`
+    pub mode: Mode,
+    @std.Json(omit_empty) pub count: Option<i64> = .None,
+    @std.Json(omit_empty) pub ratio: Option<f64> = .None,
+    @std.Json(omit_empty) pub flag: Option<bool> = .None,
+    @std.Json(omit_empty) pub empty: Option<str> = .None,
+    /// Multi
+    /// line
+    /// description
+    @std.Json(omit_empty) pub label: Option<str> = .None,
+    /// A child
+    @std.Json(omit_empty) pub child: Option<Child> = .None,
+    /// A union
+    @std.Json(omit_empty) pub choice: Option<Choice> = .None,
+    /// Some values
+    ///
+    /// Examples: `["a","b"]`
+    @std.Json(omit_empty) pub values: Option<Vec<str>> = .None,
+    /// Free metadata
+    @std.Json(omit_empty) pub meta: Option<Map<str, str>> = .None,
+}
