@@ -33,8 +33,8 @@ class BloodGeneratorTest {
 
     @Test
     fun `an enum or a union without values is any value`() {
-        assertContains(property("""{"title": "E", "enum": [null]}""").getValue("Root"), "pub x: Option<std.json.Value>")
-        assertContains(property("""{"title": "E", "enum": []}""").getValue("Root"), "pub x: Option<")
+        assertContains(property("""{"title": "E", "enum": [null]}""").getValue("Root"), "pub x: std.FieldPatch<std.json.Value>")
+        assertContains(property("""{"title": "E", "enum": []}""").getValue("Root"), "pub x: std.FieldPatch<std.json.Value>")
         assertTrue(warnings().any { "it is any JSON value" in it }, warnings().toString())
     }
 
