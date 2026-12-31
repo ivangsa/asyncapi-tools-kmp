@@ -1,0 +1,17 @@
+namespace names
+
+test "names: every key and value keeps its text" {
+    assert testing.round_trips<Names>(r#"{"first":{"a":"1"},"second":{"b":"2"},"same":{"a":"3"},"manifest":{"name":"n"},"tests":{},"option":{"Self":"s","_":"u"},"twin":{"c":"4"},"日本":{},"text":"t","a \"b\" \\ $c ${y} é\n":"v"}"#)?
+    assert testing.round_trips<Vec<UserEvent3>>(r#"["a-b","a_b","aB","-1","1","","$x"]"#)?
+    assert testing.refused<UserEvent3>("\"ab\"") && testing.refused<UserEvent3>("null")
+}
+test "open: a key with the name of the map, and other keys" {
+    assert testing.round_trips<Vec<Open>>(r#"[{"additional_properties":"a","start":"b","x":1,"other \"key\"":"c"},{"z":"d"},{}]"#)?
+    assert testing.refused<Open>(r#"{"z":1}"#) && testing.refused<Open>(r#"{"x":"1"}"#)
+}
+test "open: a named key in the map is not written twice" {
+    let value = Open { start: .Some("a"), reserved_additional_properties: Map.new() }
+    value.reserved_additional_properties.insert("start", "b")
+    value.reserved_additional_properties.insert("x", "c")
+    assert std.json.encode(value) == r#"{"start":"a"}"#
+}

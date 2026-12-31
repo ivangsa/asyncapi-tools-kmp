@@ -1,0 +1,66 @@
+namespace checked
+
+/// Validation keywords on every kind of property
+@derive(std.Json, Eq, Show)
+pub struct Constrained {
+    pub code: str,
+    @std.Json(omit_empty) pub short: Option<str> = .None,
+    @std.Json(rename: "any pattern", omit_empty) pub any_pattern: Option<str> = .None,
+    /// Format: `date`, not checked.
+    @std.Json(omit_empty) pub date: Option<str> = .None,
+    pub quantity: i64,
+    @std.Json(omit_empty) pub big: Option<i64> = .None,
+    pub ratio: f64,
+    @std.Json(omit_empty) pub factor: Option<f32> = .None,
+    @std.Json(omit_empty) pub legacy: Option<f64> = .None,
+    pub tags: Vec<str>,
+    @std.Json(omit_empty) pub matrix: Option<Vec<Vec<i64>>> = .None,
+    @std.Json(omit_empty) pub pair: Option<Pair> = .None,
+    @std.Json(omit_empty) pub level: Option<Level> = .None,
+    @std.Json(omit_empty) pub flag: Option<bool> = .None,
+    pub nested: NestedLimits,
+    @std.Json(omit_empty) pub limits: Option<Map<str, i64>> = .None,
+    @std.Json(omit_empty) pub empty: Option<EmptyObject> = .None,
+}
+
+/// Fails with the first field that breaks a limit of the schema.
+pub fn Constrained.validate(x: Constrained) fails { std.json.Bad } {
+    if std.text.char_count(x.code) < 4 { fail std.json.Bad { at: 0, field: .Some("code"), expected: "at least 4 characters", found: .Str } }
+    if std.text.char_count(x.code) > 12 { fail std.json.Bad { at: 0, field: .Some("code"), expected: "at most 12 characters", found: .Str } }
+    if x.short is .Some(v) {
+        if std.text.char_count(v) > 3 { fail std.json.Bad { at: 0, field: .Some("short"), expected: "at most 3 characters", found: .Str } }
+    }
+    if x.date is .Some(v) {
+        if std.text.char_count(v) < 10 { fail std.json.Bad { at: 0, field: .Some("date"), expected: "at least 10 characters", found: .Str } }
+    }
+    if x.quantity < 1 { fail std.json.Bad { at: 0, field: .Some("quantity"), expected: "at least 1", found: .Number } }
+    if x.quantity > 100 { fail std.json.Bad { at: 0, field: .Some("quantity"), expected: "at most 100", found: .Number } }
+    if x.big is .Some(v) {
+        if v <= 0 { fail std.json.Bad { at: 0, field: .Some("big"), expected: "more than 0", found: .Number } }
+        if v >= 9007199254740991 { fail std.json.Bad { at: 0, field: .Some("big"), expected: "less than 9007199254740991", found: .Number } }
+    }
+    if x.ratio < -0.5 { fail std.json.Bad { at: 0, field: .Some("ratio"), expected: "at least -0.5", found: .Number } }
+    if x.ratio > 1.5 { fail std.json.Bad { at: 0, field: .Some("ratio"), expected: "at most 1.5", found: .Number } }
+    if x.factor is .Some(v) {
+        if v <= 0.25 { fail std.json.Bad { at: 0, field: .Some("factor"), expected: "more than 0.25", found: .Number } }
+        if v >= 10.75 { fail std.json.Bad { at: 0, field: .Some("factor"), expected: "less than 10.75", found: .Number } }
+    }
+    if x.legacy is .Some(v) {
+        if v <= 5.0 { fail std.json.Bad { at: 0, field: .Some("legacy"), expected: "more than 5", found: .Number } }
+        if v > 50.0 { fail std.json.Bad { at: 0, field: .Some("legacy"), expected: "at most 50", found: .Number } }
+    }
+    if x.tags.len() < 1 { fail std.json.Bad { at: 0, field: .Some("tags"), expected: "at least 1 item", found: .Other } }
+    if x.tags.len() > 10 { fail std.json.Bad { at: 0, field: .Some("tags"), expected: "at most 10 items", found: .Other } }
+    for v in x.tags {
+        if std.text.char_count(v) < 1 { fail std.json.Bad { at: 0, field: .Some("tags"), expected: "at least 1 character", found: .Str } }
+    }
+    if x.matrix is .Some(v) {
+        if v.len() > 3 { fail std.json.Bad { at: 0, field: .Some("matrix"), expected: "at most 3 items", found: .Other } }
+    }
+    NestedLimits.validate(x.nested)?
+    if x.limits is .Some(v) {
+        for v2 in v.values_view() {
+            if v2 < 0 { fail std.json.Bad { at: 0, field: .Some("limits"), expected: "at least 0", found: .Number } }
+        }
+    }
+}

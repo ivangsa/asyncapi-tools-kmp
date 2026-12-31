@@ -1,0 +1,4 @@
+namespace fields
+
+@derive(std.Json, Copy, Eq, Show)
+pub enum Level { @std.Json(rename: "low") Low }

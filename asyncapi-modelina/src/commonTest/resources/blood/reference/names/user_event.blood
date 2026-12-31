@@ -1,0 +1,6 @@
+namespace names
+
+@derive(std.Json, Eq, Show)
+pub struct UserEvent {
+    @std.Json(omit_empty) pub a: Option<str> = .None,
+}

@@ -1,0 +1,6 @@
+namespace strict
+
+@derive(std.Json, Eq, Show)
+pub struct Silent {
+    @std.Json(omit_empty) pub a: Option<str> = .None,
+}

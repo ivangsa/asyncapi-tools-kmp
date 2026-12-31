@@ -1,0 +1,6 @@
+namespace undescribed
+
+@derive(std.Json, Eq, Show)
+pub struct Child {
+    @std.Json(omit_empty) pub name: Option<str> = .None,
+}

@@ -1,0 +1,33 @@
+{
+  "$id": "Node",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": { "type": "string" },
+    "next": { "$ref": "#" },
+    "children": { "type": "array", "items": { "$ref": "#" } },
+    "person": { "$ref": "#/definitions/Person" },
+    "loop": { "$ref": "#/definitions/Loop" }
+  },
+  "definitions": {
+    "Person": {
+      "title": "Person",
+      "type": "object",
+      "required": ["name"],
+      "properties": { "name": { "type": "string" }, "employer": { "$ref": "#/definitions/Company" } }
+    },
+    "Company": {
+      "title": "Company",
+      "type": "object",
+      "required": ["staff"],
+      "properties": { "owner": { "$ref": "#/definitions/Person" }, "staff": { "type": "array", "items": { "$ref": "#/definitions/Person" } } }
+    },
+    "Loop": {
+      "title": "Loop",
+      "description": "No value can end if `again` is required.",
+      "type": "object",
+      "required": ["again", "name"],
+      "properties": { "name": { "type": "string" }, "again": { "$ref": "#/definitions/Loop" } }
+    }
+  }
+}

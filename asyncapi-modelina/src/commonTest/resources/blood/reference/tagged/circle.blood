@@ -1,0 +1,7 @@
+namespace tagged
+
+@derive(std.Json, Eq, Show)
+pub struct Circle {
+    pub kind: str,
+    pub radius: f64,
+}

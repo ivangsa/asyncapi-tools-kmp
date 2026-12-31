@@ -1,0 +1,22 @@
+namespace consts
+
+@derive(Copy, Eq, Show)
+pub enum EnumTrue { True }
+
+impl std.Json for EnumTrue {
+    fn to_json(x: EnumTrue, mut out: [u8], mut at: u64) {
+        std.json.put(mut out, mut at, match x {
+            .True => "true",
+        })
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> EnumTrue fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> EnumTrue fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        let value: std.json.Value = std.Json.from_json_at(bytes, mut at, depth)?
+        let text = std.json.encode(value)
+        if text == "true" { return .True }
+        at = start
+        fail std.json.Bad { at: start, expected: "EnumTrue", found: std.json.lex(bytes, mut at) }
+    }
+    fn absent() -> EnumTrue fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "EnumTrue", found: .Missing } }
+}

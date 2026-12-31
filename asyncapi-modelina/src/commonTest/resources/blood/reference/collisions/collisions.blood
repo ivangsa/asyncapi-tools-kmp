@@ -3,7 +3,7 @@ namespace collisions
 /// Property keys whose constrained names collide (Q180): reserved-word renames vs existing keys, keys formatted to the same name.
 @derive(std.Json, Eq, Show)
 pub struct Collisions {
-    pub r#type: str,
+    pub type: str,
     @std.Json(omit_empty) pub reserved_type: Option<i64> = .None,
     @std.Json(omit_empty) pub r#enum: Option<str> = .None,
     @std.Json(rename: "reservedEnum", omit_empty) pub reserved_enum: Option<bool> = .None,

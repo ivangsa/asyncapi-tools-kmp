@@ -1,0 +1,24 @@
+namespace names
+
+@derive(std.Json, Eq, Show)
+pub struct Names {
+    @std.Json(omit_empty) pub first: Option<UserEvent> = .None,
+    @std.Json(omit_empty) pub second: Option<UserEvent2> = .None,
+    @std.Json(omit_empty) pub third: Option<UserEvent3> = .None,
+    @std.Json(omit_empty) pub same: Option<UserEvent> = .None,
+    @std.Json(omit_empty) pub manifest: Option<Package> = .None,
+    @std.Json(omit_empty) pub tests: Option<Map<str, std.json.Value>> = .None,
+    @std.Json(omit_empty) pub option: Option<ReservedOption> = .None,
+    @std.Json(omit_empty) pub open: Option<Open> = .None,
+    @std.Json(omit_empty) pub twin: Option<OpenFields2> = .None,
+    @std.Json(omit_empty) pub only_null: Option<std.json.Value> = .None,
+    @std.Json(rename: "日本", omit_empty) pub empty: Option<Map<str, std.json.Value>> = .None,
+    /// A "quoted" ${name}
+    ///
+    /// /// and `code` \ */
+    ///  end
+    ///
+    /// Default: `"a \"b\" $c"`. A missing key stays missing.
+    @std.Json(omit_empty) pub text: Option<str> = .None,
+    @std.Json(rename: "a \"b\" \\ $$c $${y} é\n", omit_empty) pub a_quotation_b_quotation_backslash_dollar_c_dollar_curlyleft_y_curlyright: Option<str> = .None,
+}

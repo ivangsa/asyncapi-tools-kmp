@@ -1,4 +1,3 @@
 namespace collisions
 
 test "collisions" { assert testing.round_trips<Collisions>(r#"{"type":"a","reserved_type":1,"enum":"b","reservedEnum":true,"reserved_enum":0.5,"reserved_return":"c","return":2,"fooBar":"d","foo_bar":1.5,"FooBar":false,"1st":"e","number_1st":3}"#)? }
-test "keys that need escapes" { assert testing.round_trips<ReservedOption>(r#"{"a \"b\" \\ $x ${y} é":"v","in":1}"#)? }

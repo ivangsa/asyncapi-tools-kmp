@@ -1,0 +1,7 @@
+namespace tagged
+
+@derive(std.Json, Eq, Show)
+pub struct Drawing {
+    @std.Json(omit_empty) pub main: Option<Shape> = .None,
+    @std.Json(omit_empty) pub shapes: Option<Vec<Shape>> = .None,
+}

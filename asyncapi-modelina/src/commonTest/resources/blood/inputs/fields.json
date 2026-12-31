@@ -1,0 +1,29 @@
+{
+  "$id": "Fields",
+  "type": "object",
+  "required": ["required", "required_nullable"],
+  "properties": {
+    "required": { "type": "string" },
+    "required_nullable": { "type": ["string", "null"] },
+    "optional": { "type": "string" },
+    "optional_nullable": { "type": ["string", "null"] },
+    "nullable_items": { "type": "array", "items": { "type": ["integer", "null"] } },
+    "int32": { "type": "integer", "format": "int32" },
+    "int64": { "type": "integer", "format": "int64" },
+    "float": { "type": "number", "format": "float" },
+    "double": { "type": "number", "format": "double" },
+    "decimal": { "type": "number", "format": "decimal" },
+    "date": { "type": "string", "format": "date" },
+    "date_time": { "type": "string", "format": "date-time" },
+    "uuid": { "type": "string", "format": "uuid" },
+    "binary": { "type": "string", "format": "binary" },
+    "with_default": { "type": "string", "default": "lazy" },
+    "unique": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "matrix": { "type": "array", "items": { "type": "array", "items": { "type": "integer" } } },
+    "dictionary": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "integer" } } },
+    "anything": {},
+    "free": { "type": "object" },
+    "nothing": { "enum": [null] },
+    "level": { "enum": ["low", null] }
+  }
+}

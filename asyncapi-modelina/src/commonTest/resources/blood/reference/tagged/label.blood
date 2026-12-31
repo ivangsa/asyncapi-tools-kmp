@@ -1,0 +1,7 @@
+namespace tagged
+
+@derive(std.Json, Eq, Show)
+pub struct Label {
+    @std.Json(omit_empty) pub kind: Option<str> = .None,
+    @std.Json(omit_empty) pub text: Option<str> = .None,
+}

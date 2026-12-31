@@ -1,0 +1,54 @@
+namespace unions
+
+@derive(Eq, Show)
+pub enum Alike { Person { value: Person }, Pet { value: Pet } }
+
+impl std.Json for Alike {
+    fn to_json(x: Alike, mut out: [u8], mut at: u64) {
+        match x {
+            .Person(v) => std.Json.to_json(v, mut out, mut at),
+            .Pet(v) => std.Json.to_json(v, mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Alike fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    /// The only type that fits. A type that would lose a key of the value does not.
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Alike fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        std.json.skip_value_at(bytes, mut at, depth)?
+        let end = at
+        let value = bytes[start..end]
+        let found: Option<Alike> = .None
+        if !Alike.has_any(value, ["kind"]) {
+            at = start
+            if (try std.Json.from_json_at<Person>(bytes, mut at, depth)) is .Ok(v) {
+                found = .Some(.Person(v))
+            }
+        }
+        if !Alike.has_any(value, ["age"]) {
+            at = start
+            if (try std.Json.from_json_at<Pet>(bytes, mut at, depth)) is .Ok(v) {
+                if found.is_some() { fail std.json.Bad { at: start, expected: "one type of `Alike`, several matched", found: .Other } }
+                found = .Some(.Pet(v))
+            }
+        }
+        if found is .Some(one) {
+            at = end
+            return one
+        }
+        at = start
+        if Alike.has_any(value, ["kind"]) && Alike.has_any(value, ["age"]) {
+            fail std.json.Bad { at: start, expected: "one type of `Alike`, several matched", found: .Open }
+        }
+        fail std.json.Bad { at: start, expected: "a type of `Alike`, none matched", found: std.json.lex(bytes, mut at) }
+    }
+    fn absent() -> Alike fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Alike", found: .Missing } }
+}
+
+/// Whether `value` is an object with one of `keys`.
+priv fn Alike.has_any(value: [u8], keys: [str]) -> bool {
+    let object = std.json.Cursor.new(value)
+    for key in keys {
+        if (object.get_field(key) ?? .None) is .Some(_) { return true }
+    }
+    false
+}

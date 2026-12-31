@@ -1,13 +1,14 @@
 namespace oneof
 
 test "untagged: the type that knows the key" {
-    assert testing.round_trips<Vec<AnonymousSchema1>>(r#"[{"key":"a"},{"key2":"b"},{}]"#)?
+    assert testing.round_trips<Vec<AnonymousSchema1>>(r#"[{"key":"a"},{"key2":"b"}]"#)?
     assert std.json.decode<AnonymousSchema1>(r#"{"other":1,"key2":"b"}"#)? == AnonymousSchema1.ObjectWithKey2(ObjectWithKey2 { key2: .Some("b") })
 }
 test "untagged: refused before losing a key that some type knows" {
     assert testing.refused<AnonymousSchema1>(r#"{"key":"a","key2":"b"}"#)
     assert testing.refused<AnonymousSchema1>(r#"{"key":1}"#)
 }
+test "untagged: a value that fits both types is refused" { assert testing.refused<AnonymousSchema1>("{}") }
 test "untagged: not an object" {
     assert testing.refused<AnonymousSchema1>("1") && testing.refused<AnonymousSchema1>("null") && testing.refused<AnonymousSchema1>("[]")
 }

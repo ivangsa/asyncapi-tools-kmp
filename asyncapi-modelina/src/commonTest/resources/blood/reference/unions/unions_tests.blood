@@ -1,0 +1,34 @@
+namespace unions
+
+fn error_of<T: std.Json>(text: str) -> str {
+    match try std.json.decode<T>(text) { .Ok(_) => "accepted", .Err(e) => e.expected.clone() }
+}
+test "alike: the key that only one type has chooses" {
+    assert testing.round_trips<Vec<Alike>>(r#"[{"name":"a","age":1},{"name":"b","kind":"cat"}]"#)?
+}
+test "alike: several types, or none, is an error that names the union" {
+    assert error_of<Alike>(r#"{"name":"a"}"#) == "one type of `Alike`, several matched"
+    assert error_of<Alike>(r#"{"name":"a","age":1,"kind":"cat"}"#) == "one type of `Alike`, several matched"
+    assert error_of<Alike>(r#"{"age":1}"#) == "a type of `Alike`, none matched"
+    assert error_of<Alike>(r#"{"name":"a","age":"1"}"#) == "a type of `Alike`, none matched"
+    assert error_of<Alike>("1") == "a type of `Alike`, none matched" && error_of<Alike>("null") == "a type of `Alike`, none matched"
+}
+test "open: the struct only if it loses nothing" {
+    assert std.json.decode<Open>(r#"{"x":1,"y":2}"#)? == Open.Point(Point { x: 1, y: 2 })
+    assert testing.round_trips<Vec<Open>>(r#"[{"x":1,"y":2,"z":3},{"x":1},{}]"#)?
+    assert testing.refused<Open>(r#"{"x":"1"}"#) && testing.refused<Open>("[]")
+}
+test "scalars: the narrow type first" {
+    assert testing.round_trips<Vec<Scalars>>(r#"["a",1,1.5,true,[1,2],[],"on"]"#)?
+    assert std.json.decode<Scalars>(r#""on""#)? == Scalars.Mode(.On) && std.json.decode<Scalars>("1")? == Scalars.Integer(1)
+    assert testing.refused<Scalars>("null") && testing.refused<Scalars>("{}") && testing.refused<Scalars>(r#"["a"]"#)
+    assert testing.round_trips<Unions>(r#"{"scalars":null}"#)?
+}
+test "lists: an empty one fits both" {
+    assert testing.round_trips<Vec<Lists>>(r#"[["a"],[1]]"#)?
+    assert error_of<Lists>("[]") == "one type of `Lists`, several matched"
+}
+test "constants are an enum, and an open tuple a list" {
+    assert testing.round_trips<Unions>(r#"{"constants":"a","tail":["a",1,2]}"#)?
+    assert testing.refused<Unions>(r#"{"constants":"c"}"#) && testing.refused<Unions>(r#"{"tail":[true]}"#)
+}

@@ -1,0 +1,16 @@
+namespace checked
+
+@derive(std.Json, Eq, Show)
+pub struct NestedLimits {
+    pub count: i64,
+    @std.Json(omit_empty) pub label: Option<str> = .None,
+}
+
+/// Fails with the first field that breaks a limit of the schema.
+pub fn NestedLimits.validate(x: NestedLimits) fails { std.json.Bad } {
+    if x.count < 0 { fail std.json.Bad { at: 0, field: .Some("count"), expected: "at least 0", found: .Number } }
+    if x.label is .Some(v) {
+        if std.text.char_count(v) < 1 { fail std.json.Bad { at: 0, field: .Some("label"), expected: "at least 1 character", found: .Str } }
+        if std.text.char_count(v) > 64 { fail std.json.Bad { at: 0, field: .Some("label"), expected: "at most 64 characters", found: .Str } }
+    }
+}

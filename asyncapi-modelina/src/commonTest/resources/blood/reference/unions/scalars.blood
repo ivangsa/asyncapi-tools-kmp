@@ -1,0 +1,42 @@
+namespace unions
+
+@derive(Eq, Show)
+pub enum Scalars {
+    String { value: str },
+    Integer { value: i64 },
+    Number { value: f64 },
+    Boolean { value: bool },
+    List { value: Vec<i64> },
+    Mode { value: Mode },
+}
+
+impl std.Json for Scalars {
+    fn to_json(x: Scalars, mut out: [u8], mut at: u64) {
+        match x {
+            .String(v) => std.Json.to_json(v, mut out, mut at),
+            .Integer(v) => std.Json.to_json(v, mut out, mut at),
+            .Number(v) => std.Json.to_json(v, mut out, mut at),
+            .Boolean(v) => std.Json.to_json(v, mut out, mut at),
+            .List(v) => std.Json.to_json(v, mut out, mut at),
+            .Mode(v) => std.Json.to_json(v, mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Scalars fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Scalars fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        if (try std.Json.from_json_at<Mode>(bytes, mut at, depth)) is .Ok(v) { return .Mode(v) }
+        at = start
+        if (try std.Json.from_json_at<bool>(bytes, mut at, depth)) is .Ok(v) { return .Boolean(v) }
+        at = start
+        if (try std.Json.from_json_at<Vec<i64>>(bytes, mut at, depth)) is .Ok(v) { return .List(v) }
+        at = start
+        if (try std.Json.from_json_at<i64>(bytes, mut at, depth)) is .Ok(v) { return .Integer(v) }
+        at = start
+        if (try std.Json.from_json_at<f64>(bytes, mut at, depth)) is .Ok(v) { return .Number(v) }
+        at = start
+        if (try std.Json.from_json_at<str>(bytes, mut at, depth)) is .Ok(v) { return .String(v) }
+        at = start
+        fail std.json.Bad { at: start, expected: "a type of `Scalars`, none matched", found: std.json.lex(bytes, mut at) }
+    }
+    fn absent() -> Scalars fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Scalars", found: .Missing } }
+}

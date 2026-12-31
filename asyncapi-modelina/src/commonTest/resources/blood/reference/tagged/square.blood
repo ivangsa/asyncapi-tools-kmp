@@ -1,0 +1,6 @@
+namespace tagged
+
+@derive(std.Json, Eq, Show)
+pub struct Square {
+    @std.Json(omit_empty) pub side: Option<f64> = .None,
+}

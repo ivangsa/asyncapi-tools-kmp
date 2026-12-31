@@ -1,8 +1,8 @@
 # Blood reference models
 
-Written by hand: the Blood 0.0.25 code that the generator must produce. Not oracle goldens: upstream Modelina has no
-Blood generator. One namespace per input; `order`, `constrained`, `described`, `collisions`, `consts`, `pets` and `oneof`
-come from `testing/oracle/inputs` (`anyof.yml` gives the same models as `oneof.yml`). `variants`, `recursive` and `fields`
-are cases that those inputs miss.
+What the generator must write, compared whole by `BloodReferenceTest`. Not oracle goldens: upstream Modelina has no Blood
+generator. One namespace per input and options, listed in that test; the inputs are in `testing/oracle/inputs` or in
+`../inputs`.
 
-`blood check . && blood test` in this directory. The payloads of the tests are written from the schemas.
+The `*_tests.blood` files are written by hand, with payloads taken from the schemas, not from the models. Run them after
+any change here: `sh testing/blood/reference.sh`.

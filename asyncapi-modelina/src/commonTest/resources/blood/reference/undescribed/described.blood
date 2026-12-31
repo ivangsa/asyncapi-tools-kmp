@@ -1,0 +1,15 @@
+namespace undescribed
+
+@derive(std.Json, Eq, Show)
+pub struct Described {
+    pub mode: Mode,
+    @std.Json(omit_empty) pub count: Option<i64> = .None,
+    @std.Json(omit_empty) pub ratio: Option<f64> = .None,
+    @std.Json(omit_empty) pub flag: Option<bool> = .None,
+    @std.Json(omit_empty) pub empty: Option<str> = .None,
+    @std.Json(omit_empty) pub label: Option<str> = .None,
+    @std.Json(omit_empty) pub child: Option<Child> = .None,
+    @std.Json(omit_empty) pub choice: Option<Choice> = .None,
+    @std.Json(omit_empty) pub values: Option<Vec<str>> = .None,
+    @std.Json(omit_empty) pub meta: Option<Map<str, str>> = .None,
+}

@@ -3,7 +3,7 @@ namespace described
 /// A child
 @derive(std.Json, Eq, Show)
 pub struct Child {
-    /// Child name. Text that looks like Blood: "$name" ${x} \ /* [[no.such.thing]] ``` {
+    /// Child name
     ///
     /// Examples: `"Ann"`, `"Bob"`
     @std.Json(omit_empty) pub name: Option<str> = .None,

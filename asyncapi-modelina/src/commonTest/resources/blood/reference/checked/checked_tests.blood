@@ -1,0 +1,23 @@
+namespace checked
+
+const VALID: str = r#"{"code":"AB-1","quantity":1,"ratio":0.5,"tags":["a"],"nested":{"count":0},"limits":{"a":1}}"#
+
+/// The error of `VALID` with `change` instead of `part`.
+fn broken(part: str, change: str) -> str fails { std.json.Bad } {
+    let value: Constrained = std.json.decode(VALID.replace(part, change))?
+    match try Constrained.validate(value) { .Ok(_) => "valid", .Err(e) => "${e.field ?? "?"}: ${e.expected}" }
+}
+test "validate: names the field and the limit" {
+    assert broken("", "")? == "valid"
+    assert broken("\"quantity\":1", "\"quantity\":0")? == "quantity: at least 1" && broken("\"quantity\":1", "\"quantity\":101")? == "quantity: at most 100"
+    assert broken("AB-1", "AB")? == "code: at least 4 characters" && broken("AB-1", "ñññ")? == "code: at least 4 characters"
+    assert broken("\"ratio\":0.5", "\"ratio\":2")? == "ratio: at most 1.5"
+}
+test "validate: also the values inside" {
+    assert broken("[\"a\"]", "[]")? == "tags: at least 1 item" && broken("[\"a\"]", "[\"\"]")? == "tags: at least 1 character"
+    assert broken("\"count\":0", "\"count\":-1")? == "count: at least 0" && broken("{\"a\":1}", "{\"a\":-1}")? == "limits: at least 0"
+}
+test "validate: exclusive limits, also those of draft 4" {
+    assert broken("\"quantity\":1", "\"quantity\":1,\"big\":0")? == "big: more than 0"
+    assert broken("\"quantity\":1", "\"quantity\":1,\"legacy\":5")? == "legacy: more than 5" && broken("\"quantity\":1", "\"quantity\":1,\"legacy\":50")? == "valid"
+}

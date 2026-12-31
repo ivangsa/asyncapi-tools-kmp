@@ -1,0 +1,55 @@
+namespace strict
+
+@derive(Eq, Show)
+pub struct OpenObject {
+    pub a: str,
+    /// The keys that the schema does not name.
+    pub additional_properties: Map<str, std.json.Value>,
+}
+
+/// The keys of `OpenObject` that the schema names.
+@derive(std.Json)
+priv struct OpenObjectFields {
+    a: str,
+}
+
+impl std.Json for OpenObject {
+    fn to_json(x: OpenObject, mut out: [u8], mut at: u64) {
+        std.json.put(mut out, mut at, "{\"a\":")
+        std.Json.to_json(x.a, mut out, mut at)
+        for key in x.additional_properties.keys_view() {
+            // The field has the value of these keys.
+            match key {
+                "a" => continue,
+                _ => {}
+            }
+            if x.additional_properties.get_view(key) is .Some(v) {
+                std.json.put(mut out, mut at, ",")
+                std.json.put_str(mut out, mut at, key)
+                std.json.put(mut out, mut at, ":")
+                std.Json.to_json(v, mut out, mut at)
+            }
+        }
+        std.json.put(mut out, mut at, "}")
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> OpenObject fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> OpenObject fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        let fields: OpenObjectFields = std.Json.from_json_at(bytes, mut at, depth)?
+        let additional_properties: Map<str, std.json.Value> = Map.new()
+        let object = std.json.Pull.new(bytes[start..at])
+        object.enter_object()?
+        while object.next_field_key()? is .Some(raw) {
+            match std.json.key_str(raw)? {
+                "a" => object.skip_value()?,
+                key => {
+                    let value_at = start + object.offset()
+                    object.skip_value()?
+                    additional_properties.insert(key.clone(), std.Json.from_json_at(bytes, mut value_at, depth + 1)?)
+                }
+            }
+        }
+        OpenObject { a: move fields.a, additional_properties }
+    }
+    fn absent() -> OpenObject fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "OpenObject", found: .Missing } }
+}

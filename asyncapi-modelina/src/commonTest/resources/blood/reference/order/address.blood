@@ -11,7 +11,7 @@ pub struct Address {
     pub additional_properties: Map<str, std.json.Value>,
 }
 
-/// The keys of an `Address` that the schema names.
+/// The keys of `Address` that the schema names.
 @derive(std.Json)
 priv struct AddressFields {
     street: str,
@@ -35,6 +35,11 @@ impl std.Json for Address {
             std.Json.to_json(v, mut out, mut at)
         }
         for key in x.additional_properties.keys_view() {
+            // The field has the value of these keys.
+            match key {
+                "street" | "city" | "zip" | "country" => continue,
+                _ => {}
+            }
             if x.additional_properties.get_view(key) is .Some(v) {
                 std.json.put(mut out, mut at, ",")
                 std.json.put_str(mut out, mut at, key)
@@ -61,8 +66,13 @@ impl std.Json for Address {
                 }
             }
         }
-        let AddressFields { street, city, zip, country } = move fields
-        Address { street, city, zip, country, additional_properties }
+        Address {
+            street: move fields.street,
+            city: move fields.city,
+            zip: move fields.zip,
+            country: move fields.country,
+            additional_properties,
+        }
     }
     fn absent() -> Address fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Address", found: .Missing } }
 }

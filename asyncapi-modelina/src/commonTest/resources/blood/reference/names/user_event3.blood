@@ -1,0 +1,34 @@
+namespace names
+
+@derive(Copy, Eq, Show)
+pub enum UserEvent3 { Ab, ReservedAb, ReservedReservedAb, Minus1, Number1, Empty, DollarX }
+
+impl std.Json for UserEvent3 {
+    fn to_json(x: UserEvent3, mut out: [u8], mut at: u64) {
+        std.json.put_str(mut out, mut at, match x {
+            .Ab => "a-b",
+            .ReservedAb => "a_b",
+            .ReservedReservedAb => "aB",
+            .Minus1 => "-1",
+            .Number1 => "1",
+            .Empty => "",
+            .DollarX => "$$x",
+        })
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> UserEvent3 fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> UserEvent3 fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        let value: str = std.Json.from_json_at(bytes, mut at, depth)?
+        match value {
+            "a-b" => .Ab,
+            "a_b" => .ReservedAb,
+            "aB" => .ReservedReservedAb,
+            "-1" => .Minus1,
+            "1" => .Number1,
+            "" => .Empty,
+            "$$x" => .DollarX,
+            _ => fail std.json.Bad { at: start, expected: "UserEvent3", found: .Str },
+        }
+    }
+    fn absent() -> UserEvent3 fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "UserEvent3", found: .Missing } }
+}

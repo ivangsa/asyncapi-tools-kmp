@@ -1,0 +1,7 @@
+namespace strict
+
+test "strict: only a closed object refuses unknown keys" {
+    assert testing.round_trips<Strict>(r#"{"id":"1","silent":{"a":"b"},"open":{"a":"b","c":[null]}}"#)?
+    assert testing.refused<Strict>(r#"{"id":"1","other":1}"#)
+    assert testing.becomes<Strict>(r#"{"silent":{"a":"b","other":1}}"#, r#"{"silent":{"a":"b"}}"#)?
+}

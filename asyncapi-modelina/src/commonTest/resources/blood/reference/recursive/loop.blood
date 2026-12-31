@@ -1,0 +1,9 @@
+namespace recursive
+
+/// No value can end if `again` is required.
+@derive(std.Json, Eq, Show)
+pub struct Loop {
+    pub name: str,
+    /// No value can end if `again` is required.
+    @std.Json(omit_empty) pub again: Option<Loop> = .None,
+}

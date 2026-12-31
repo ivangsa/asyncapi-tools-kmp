@@ -28,6 +28,7 @@ impl std.Json for Coordinates {
     }
     fn absent() -> Coordinates fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Coordinates", found: .Missing } }
 }
+
 priv fn Coordinates.next<T: std.Json>(mut array: std.json.Pull, bytes: [u8], start: u64, depth: u64) -> T fails { std.json.Bad } {
     let .Some(_) = array.next_elem_kind()? else { fail std.json.Bad { at: start + array.offset(), expected: "3 items", found: .CloseList } }
     let item_at = start + array.offset()

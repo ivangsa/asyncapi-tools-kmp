@@ -25,6 +25,7 @@ impl std.Json for Pair {
     }
     fn absent() -> Pair fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Pair", found: .Missing } }
 }
+
 priv fn Pair.next<T: std.Json>(mut array: std.json.Pull, bytes: [u8], start: u64, depth: u64) -> T fails { std.json.Bad } {
     let .Some(_) = array.next_elem_kind()? else { fail std.json.Bad { at: start + array.offset(), expected: "2 items", found: .CloseList } }
     let item_at = start + array.offset()

@@ -1,0 +1,7 @@
+namespace unions
+
+@derive(std.Json, Eq, Show)
+pub struct Pet {
+    pub name: str,
+    @std.Json(omit_empty) pub kind: Option<PetKind> = .None,
+}

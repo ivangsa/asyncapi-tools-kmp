@@ -1,0 +1,19 @@
+{
+  "$id": "Names",
+  "type": "object",
+  "properties": {
+    "first": { "title": "UserEvent", "type": "object", "properties": { "a": { "type": "string" } } },
+    "second": { "title": "user_event", "type": "object", "properties": { "b": { "type": "string" } } },
+    "third": { "title": "USER-EVENT", "enum": ["a-b", "a_b", "aB", "-1", "1", "", "$x"] },
+    "same": { "title": "UserEvent", "type": "object", "properties": { "a": { "type": "string" } } },
+    "manifest": { "title": "Package", "type": "object", "properties": { "name": { "type": "string" } } },
+    "tests": { "title": "LoadTests", "type": "object", "properties": {} },
+    "option": { "title": "Option", "type": "object", "properties": { "Self": { "type": "string" }, "_": { "type": "string" } } },
+    "open": { "title": "Open", "type": "object", "properties": { "additional_properties": { "type": "string" }, "start": { "type": "string" }, "x": { "type": "integer" } }, "additionalProperties": { "type": "string" } },
+    "twin": { "title": "OpenFields", "type": "object", "properties": { "c": { "type": "string" } } },
+    "only_null": { "title": "OnlyNull", "enum": [null] },
+    "日本": { "title": "日本", "type": "object", "properties": {} },
+    "text": { "type": "string", "description": "A \"quoted\" ${name}\r\n\r\n/// and `code` \\ */ \u2028 end", "default": "a \"b\" $c" },
+    "a \"b\" \\ $c ${y} é\n": { "type": "string" }
+  }
+}

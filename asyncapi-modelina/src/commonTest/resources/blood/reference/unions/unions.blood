@@ -1,0 +1,11 @@
+namespace unions
+
+@derive(std.Json, Eq, Show)
+pub struct Unions {
+    @std.Json(omit_empty) pub alike: Option<Alike> = .None,
+    @std.Json(omit_empty) pub open: Option<Open> = .None,
+    @std.Json(omit_empty) pub scalars: std.FieldPatch<Scalars> = .Unchanged,
+    @std.Json(omit_empty) pub lists: Option<Lists> = .None,
+    @std.Json(omit_empty) pub constants: Option<Constants> = .None,
+    @std.Json(omit_empty) pub tail: Option<Vec<TailItem>> = .None,
+}

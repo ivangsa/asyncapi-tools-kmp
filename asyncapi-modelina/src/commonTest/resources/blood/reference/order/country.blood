@@ -1,4 +1,5 @@
 namespace order
 
 @derive(std.Json, Copy, Eq, Show)
-pub enum Country { @std.Json(rename: "ES") Es, @std.Json(rename: "US") Us, @std.Json(rename: "DE") De }
+@std.Json(rename_all: "UPPERCASE")
+pub enum Country { Es, Us, De }

@@ -1,0 +1,43 @@
+namespace unions
+
+@derive(Eq, Show)
+pub enum Open { Point { value: Point }, Map { value: Map<str, i64> } }
+
+impl std.Json for Open {
+    fn to_json(x: Open, mut out: [u8], mut at: u64) {
+        match x {
+            .Point(v) => std.Json.to_json(v, mut out, mut at),
+            .Map(v) => std.Json.to_json(v, mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Open fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    /// The first type that fits. A type that would lose a key of the value does not.
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Open fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        std.json.skip_value_at(bytes, mut at, depth)?
+        let end = at
+        let value = bytes[start..end]
+        if !Open.has_other(value, ["x", "y"]) {
+            at = start
+            if (try std.Json.from_json_at<Point>(bytes, mut at, depth)) is .Ok(v) { return .Point(v) }
+        }
+        at = start
+        if (try std.Json.from_json_at<Map<str, i64>>(bytes, mut at, depth)) is .Ok(v) { return .Map(v) }
+        at = start
+        fail std.json.Bad { at: start, expected: "a type of `Open`, none matched", found: std.json.lex(bytes, mut at) }
+    }
+    fn absent() -> Open fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Open", found: .Missing } }
+}
+
+/// Whether `value` is an object with a key that is not one of `keys`.
+priv fn Open.has_other(value: [u8], keys: [str]) -> bool {
+    let object = std.json.Cursor.new(value)
+    while (object.next_field() ?? .None) is .Some(field) {
+        let known = false
+        for key in keys {
+            if field.key_eq(key) { known = true }
+        }
+        if !known { return true }
+    }
+    false
+}

@@ -1,0 +1,35 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Tagged", "version": "1.0.0" },
+  "paths": {
+    "/shapes": {
+      "post": {
+        "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Shape" } } } },
+        "responses": { "200": { "description": "ok", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Drawing" } } } } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Shape": {
+        "title": "Shape",
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "circle": "#/components/schemas/Circle", "round": "#/components/schemas/Circle",
+            "square": "#/components/schemas/Square", "label": "#/components/schemas/Label", "extra": "#/components/schemas/Extra"
+          }
+        },
+        "oneOf": [
+          { "$ref": "#/components/schemas/Circle" }, { "$ref": "#/components/schemas/Square" },
+          { "$ref": "#/components/schemas/Label" }, { "$ref": "#/components/schemas/Extra" }
+        ]
+      },
+      "Circle": { "title": "Circle", "type": "object", "required": ["kind", "radius"], "properties": { "kind": { "type": "string" }, "radius": { "type": "number" } } },
+      "Square": { "title": "Square", "type": "object", "properties": { "side": { "type": "number" } } },
+      "Label": { "title": "Label", "type": "object", "properties": { "kind": { "type": "string" }, "text": { "type": "string" } } },
+      "Extra": { "title": "Extra", "type": "object", "properties": { "size": { "type": "integer" } }, "additionalProperties": true },
+      "Drawing": { "title": "Drawing", "type": "object", "properties": { "main": { "$ref": "#/components/schemas/Shape" }, "shapes": { "type": "array", "items": { "$ref": "#/components/schemas/Shape" } } } }
+    }
+  }
+}

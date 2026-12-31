@@ -1,0 +1,83 @@
+namespace names
+
+@derive(Eq, Show)
+pub struct Open {
+    pub additional_properties: Option<str> = .None,
+    pub start: Option<str> = .None,
+    pub x: Option<i64> = .None,
+    /// The keys that the schema does not name.
+    pub reserved_additional_properties: Map<str, str>,
+}
+
+/// The keys of `Open` that the schema names.
+@derive(std.Json)
+priv struct OpenFields {
+    additional_properties: Option<str>,
+    start: Option<str>,
+    x: Option<i64>,
+}
+
+impl std.Json for Open {
+    fn to_json(x: Open, mut out: [u8], mut at: u64) {
+        std.json.put(mut out, mut at, "{")
+        let comma = ""
+        if x.additional_properties is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"additional_properties\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.start is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"start\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.x is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"x\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        for key in x.reserved_additional_properties.keys_view() {
+            // The field has the value of these keys.
+            match key {
+                "additional_properties" | "start" | "x" => continue,
+                _ => {}
+            }
+            if x.reserved_additional_properties.get_view(key) is .Some(v) {
+                std.json.put(mut out, mut at, comma)
+                std.json.put_str(mut out, mut at, key)
+                std.json.put(mut out, mut at, ":")
+                std.Json.to_json(v, mut out, mut at)
+                comma = ","
+            }
+        }
+        std.json.put(mut out, mut at, "}")
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Open fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Open fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        let fields: OpenFields = std.Json.from_json_at(bytes, mut at, depth)?
+        let additional_properties: Map<str, str> = Map.new()
+        let object = std.json.Pull.new(bytes[start..at])
+        object.enter_object()?
+        while object.next_field_key()? is .Some(raw) {
+            match std.json.key_str(raw)? {
+                "additional_properties" | "start" | "x" => object.skip_value()?,
+                key => {
+                    let value_at = start + object.offset()
+                    object.skip_value()?
+                    additional_properties.insert(key.clone(), std.Json.from_json_at(bytes, mut value_at, depth + 1)?)
+                }
+            }
+        }
+        Open {
+            additional_properties: move fields.additional_properties,
+            start: move fields.start,
+            x: move fields.x,
+            reserved_additional_properties: additional_properties,
+        }
+    }
+    fn absent() -> Open fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Open", found: .Missing } }
+}

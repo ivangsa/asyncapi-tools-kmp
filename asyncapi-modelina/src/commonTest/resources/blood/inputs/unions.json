@@ -1,0 +1,31 @@
+{
+  "$id": "Unions",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "alike": {
+      "title": "Alike",
+      "anyOf": [
+        { "title": "Person", "type": "object", "required": ["name"], "properties": { "name": { "type": "string" }, "age": { "type": "integer" } } },
+        { "title": "Pet", "type": "object", "required": ["name"], "properties": { "name": { "type": "string" }, "kind": { "title": "PetKind", "enum": ["cat", "dog"] } } }
+      ]
+    },
+    "open": {
+      "title": "Open",
+      "oneOf": [
+        { "title": "Point", "type": "object", "required": ["x", "y"], "properties": { "x": { "type": "integer" }, "y": { "type": "integer" } } },
+        { "type": "object", "additionalProperties": { "type": "integer" } }
+      ]
+    },
+    "scalars": {
+      "title": "Scalars",
+      "oneOf": [
+        { "type": "string" }, { "type": "integer" }, { "type": "number" }, { "type": "boolean" }, { "type": "null" },
+        { "type": "array", "items": { "type": "integer" } }, { "title": "Mode", "enum": ["on", "off"] }
+      ]
+    },
+    "lists": { "title": "Lists", "oneOf": [{ "type": "array", "items": { "type": "string" } }, { "type": "array", "items": { "type": "integer" } }] },
+    "constants": { "title": "Constants", "oneOf": [{ "const": "a" }, { "const": "b" }] },
+    "tail": { "title": "Tail", "type": "array", "items": [{ "type": "string" }], "additionalItems": { "type": "integer" } }
+  }
+}

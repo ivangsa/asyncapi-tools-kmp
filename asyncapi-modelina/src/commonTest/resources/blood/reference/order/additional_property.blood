@@ -17,7 +17,7 @@ impl std.Json for AdditionalProperty {
         at = start
         if (try std.Json.from_json_at<i64>(bytes, mut at, depth)) is .Ok(v) { return .Integer(v) }
         at = start
-        fail std.json.Bad { at: start, expected: "AdditionalProperty", found: std.json.lex(bytes, mut at) }
+        fail std.json.Bad { at: start, expected: "a type of `AdditionalProperty`, none matched", found: std.json.lex(bytes, mut at) }
     }
     fn absent() -> AdditionalProperty fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "AdditionalProperty", found: .Missing } }
 }

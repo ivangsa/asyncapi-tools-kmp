@@ -1,0 +1,9 @@
+namespace strict
+
+@derive(std.Json, Eq, Show)
+@std.Json(deny_unknown_fields)
+pub struct Strict {
+    @std.Json(omit_empty) pub id: Option<str> = .None,
+    @std.Json(omit_empty) pub silent: Option<Silent> = .None,
+    @std.Json(omit_empty) pub open: Option<OpenObject> = .None,
+}

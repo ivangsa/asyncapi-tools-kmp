@@ -1,0 +1,4 @@
+namespace unions
+
+@derive(std.Json, Copy, Eq, Show)
+pub enum Constants { @std.Json(rename: "a") A, @std.Json(rename: "b") B }

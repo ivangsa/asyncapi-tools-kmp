@@ -1,0 +1,7 @@
+namespace variants
+
+@derive(std.Json, Eq, Show)
+pub struct Variants {
+    pub event: Event,
+    pub amount: Amount,
+}

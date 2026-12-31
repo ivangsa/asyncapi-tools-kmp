@@ -1,0 +1,15 @@
+{
+  "$id": "Variants",
+  "type": "object",
+  "required": ["event", "amount"],
+  "properties": {
+    "event": {
+      "title": "Event",
+      "oneOf": [
+        { "title": "Created", "type": "object", "required": ["type", "id"], "properties": { "type": { "const": "created" }, "id": { "type": "integer" } } },
+        { "title": "Deleted", "type": "object", "required": ["type", "id"], "properties": { "type": { "const": "deleted" }, "id": { "type": "integer" }, "reason": { "type": "string" } } }
+      ]
+    },
+    "amount": { "title": "Amount", "type": ["string", "number", "integer"] }
+  }
+}

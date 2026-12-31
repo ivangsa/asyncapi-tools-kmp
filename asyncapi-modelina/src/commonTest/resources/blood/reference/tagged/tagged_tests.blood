@@ -1,0 +1,19 @@
+namespace tagged
+
+test "tagged: the key keeps its value" {
+    // `round` is one of two values of a Circle; Square does not declare `kind`; Extra keeps its other keys.
+    for text in [
+        r#"{"kind":"circle","radius":1}"#, r#"{"kind":"round","radius":1}"#, r#"{"kind":"square"}"#, r#"{"kind":"square","side":2}"#,
+        r#"{"kind":"label","text":"a"}"#, r#"{"kind":"extra"}"#, r#"{"kind":"extra","size":1,"other":{"kind":"x"}}"#,
+    ] { assert testing.round_trips<Shape>(text)? }
+}
+test "tagged: a key that its struct does not have, or leaves empty, is written" {
+    assert testing.same(std.json.encode(Shape.Square(Square {})), r#"{"kind":"square"}"#)?
+    assert testing.same(std.json.encode(Shape.Square(Square { side: .Some(1.5) })), r#"{"kind":"square","side":1.5}"#)?
+    assert testing.same(std.json.encode(Shape.Label(Label { text: .Some("a") })), r#"{"kind":"label","text":"a"}"#)?
+}
+test "tagged: a wrong, missing or null key is refused" {
+    assert testing.refused<Shape>(r#"{"kind":"triangle"}"#) && testing.refused<Shape>(r#"{"side":1}"#)
+    assert testing.refused<Shape>(r#"{"kind":null}"#) && testing.refused<Shape>(r#"{"kind":1}"#) && testing.refused<Shape>("[]") && testing.refused<Shape>("null")
+    assert testing.refused<Shape>(r#"{"kind":"circle"}"#) && testing.refused<Shape>(r#"{"kind":"square","side":"1"}"#)
+}

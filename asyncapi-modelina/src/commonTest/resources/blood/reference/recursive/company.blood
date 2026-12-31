@@ -1,4 +1,7 @@
 namespace recursive
 
 @derive(std.Json, Eq, Show)
-pub struct Company { @std.Json(omit_empty) pub owner: Option<Person> = .None, pub staff: Vec<Person> }
+pub struct Company {
+    @std.Json(omit_empty) pub owner: Option<Person> = .None,
+    pub staff: Vec<Person>,
+}

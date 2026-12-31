@@ -1,0 +1,4 @@
+namespace consts
+
+@derive(std.Json, Copy, Eq, Show)
+pub enum ConstsKindA { @std.Json(rename: "a") A }

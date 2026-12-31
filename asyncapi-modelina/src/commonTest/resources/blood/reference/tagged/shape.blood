@@ -1,0 +1,46 @@
+namespace tagged
+
+@derive(Eq, Show)
+pub enum Shape {
+    Circle { value: Circle },
+    Square { value: Square },
+    Label { value: Label },
+    Extra { value: Extra },
+}
+
+impl std.Json for Shape {
+    fn to_json(x: Shape, mut out: [u8], mut at: u64) {
+        match x {
+            .Circle(v) => std.Json.to_json(v, mut out, mut at),
+            .Square(v) => Shape.put_tagged(mut out, mut at, "\"kind\":\"square\"", v),
+            .Label(v) => if v.kind is .Some(_) { std.Json.to_json(v, mut out, mut at) } else { Shape.put_tagged(mut out, mut at, "\"kind\":\"label\"", v) },
+            .Extra(v) => Shape.put_tagged(mut out, mut at, "\"kind\":\"extra\"", v),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Shape fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    /// `kind` says which one it is.
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Shape fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        match std.json.Cursor.new(bytes[start..bytes.len()]).field("kind")?.as_str()? {
+            "circle" | "round" => .Circle(std.Json.from_json_at(bytes, mut at, depth)?),
+            "square" => .Square(std.Json.from_json_at(bytes, mut at, depth)?),
+            "label" => .Label(std.Json.from_json_at(bytes, mut at, depth)?),
+            "extra" => {
+                let value: Extra = std.Json.from_json_at(bytes, mut at, depth)?
+                let _ = value.additional_properties.remove("kind")
+                .Extra(value)
+            }
+            _ => fail std.json.Bad { at: start, field: .Some("kind"), expected: "Shape", found: .Str },
+        }
+    }
+    fn absent() -> Shape fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Shape", found: .Missing } }
+}
+
+/// Writes the object `x` with one more key, `tag`, that it does not have.
+priv fn Shape.put_tagged<T: std.Json>(mut out: [u8], mut at: u64, tag: str, x: T) {
+    let text = std.json.encode(x)
+    std.json.put(mut out, mut at, "{")
+    std.json.put(mut out, mut at, tag)
+    if text != "{}" { std.json.put(mut out, mut at, ",") }
+    std.json.put(mut out, mut at, text[1..text.len()])
+}

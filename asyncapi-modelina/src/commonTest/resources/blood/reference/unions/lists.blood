@@ -1,0 +1,37 @@
+namespace unions
+
+@derive(Eq, Show)
+pub enum Lists { List { value: Vec<str> }, List2 { value: Vec<i64> } }
+
+impl std.Json for Lists {
+    fn to_json(x: Lists, mut out: [u8], mut at: u64) {
+        match x {
+            .List(v) => std.Json.to_json(v, mut out, mut at),
+            .List2(v) => std.Json.to_json(v, mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Lists fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    /// The only type that fits.
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Lists fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        std.json.skip_value_at(bytes, mut at, depth)?
+        let end = at
+        let found: Option<Lists> = .None
+        at = start
+        if (try std.Json.from_json_at<Vec<str>>(bytes, mut at, depth)) is .Ok(v) {
+            found = .Some(.List(v))
+        }
+        at = start
+        if (try std.Json.from_json_at<Vec<i64>>(bytes, mut at, depth)) is .Ok(v) {
+            if found.is_some() { fail std.json.Bad { at: start, expected: "one type of `Lists`, several matched", found: .Other } }
+            found = .Some(.List2(v))
+        }
+        if found is .Some(one) {
+            at = end
+            return one
+        }
+        at = start
+        fail std.json.Bad { at: start, expected: "a type of `Lists`, none matched", found: std.json.lex(bytes, mut at) }
+    }
+    fn absent() -> Lists fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Lists", found: .Missing } }
+}

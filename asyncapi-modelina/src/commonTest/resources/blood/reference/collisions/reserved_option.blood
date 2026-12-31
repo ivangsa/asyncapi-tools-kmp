@@ -1,8 +1,0 @@
-namespace collisions
-
-/// The schema `Option`: a type with that name would hide `Option<T>` in the whole namespace.
-@derive(std.Json, Eq, Show)
-pub struct ReservedOption {
-    @std.Json(rename: "a \"b\" \\ $$x $${y} é", omit_empty) pub a_b_x_y: Option<str> = .None,
-    @std.Json(omit_empty) pub r#in: Option<i64> = .None,
-}

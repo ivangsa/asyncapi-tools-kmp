@@ -1,0 +1,54 @@
+namespace oneof
+
+@derive(Eq, Show)
+pub enum Test2 { ObjectWithKey { value: ObjectWithKey }, ObjectWithKey2 { value: ObjectWithKey2 } }
+
+impl std.Json for Test2 {
+    fn to_json(x: Test2, mut out: [u8], mut at: u64) {
+        match x {
+            .ObjectWithKey(v) => std.Json.to_json(v, mut out, mut at),
+            .ObjectWithKey2(v) => std.Json.to_json(v, mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Test2 fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    /// The only type that fits. A type that would lose a key of the value does not.
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Test2 fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        std.json.skip_value_at(bytes, mut at, depth)?
+        let end = at
+        let value = bytes[start..end]
+        let found: Option<Test2> = .None
+        if !Test2.has_any(value, ["key2"]) {
+            at = start
+            if (try std.Json.from_json_at<ObjectWithKey>(bytes, mut at, depth)) is .Ok(v) {
+                found = .Some(.ObjectWithKey(v))
+            }
+        }
+        if !Test2.has_any(value, ["key"]) {
+            at = start
+            if (try std.Json.from_json_at<ObjectWithKey2>(bytes, mut at, depth)) is .Ok(v) {
+                if found.is_some() { fail std.json.Bad { at: start, expected: "one type of `Test2`, several matched", found: .Other } }
+                found = .Some(.ObjectWithKey2(v))
+            }
+        }
+        if found is .Some(one) {
+            at = end
+            return one
+        }
+        at = start
+        if Test2.has_any(value, ["key2"]) && Test2.has_any(value, ["key"]) {
+            fail std.json.Bad { at: start, expected: "one type of `Test2`, several matched", found: .Open }
+        }
+        fail std.json.Bad { at: start, expected: "a type of `Test2`, none matched", found: std.json.lex(bytes, mut at) }
+    }
+    fn absent() -> Test2 fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Test2", found: .Missing } }
+}
+
+/// Whether `value` is an object with one of `keys`.
+priv fn Test2.has_any(value: [u8], keys: [str]) -> bool {
+    let object = std.json.Cursor.new(value)
+    for key in keys {
+        if (object.get_field(key) ?? .None) is .Some(_) { return true }
+    }
+    false
+}

@@ -1,0 +1,7 @@
+namespace checked
+
+@derive(std.Json, Eq, Show)
+pub struct EmptyObject {}
+
+/// Fails with the first field that breaks a limit of the schema.
+pub fn EmptyObject.validate(_x: EmptyObject) fails { std.json.Bad } {}

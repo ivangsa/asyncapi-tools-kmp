@@ -1,14 +1,14 @@
 namespace variants
 
 @derive(Eq, Show)
-pub enum Amount { Integer { value: i64 }, Number { value: f64 }, String { value: str } }
+pub enum Amount { String { value: str }, Number { value: f64 }, Integer { value: i64 } }
 
 impl std.Json for Amount {
     fn to_json(x: Amount, mut out: [u8], mut at: u64) {
         match x {
-            .Integer(v) => std.Json.to_json(v, mut out, mut at),
-            .Number(v) => std.Json.to_json(v, mut out, mut at),
             .String(v) => std.Json.to_json(v, mut out, mut at),
+            .Number(v) => std.Json.to_json(v, mut out, mut at),
+            .Integer(v) => std.Json.to_json(v, mut out, mut at),
         }
     }
     fn from_json(bytes: [u8], mut at: u64) -> Amount fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
@@ -20,7 +20,7 @@ impl std.Json for Amount {
         at = start
         if (try std.Json.from_json_at<str>(bytes, mut at, depth)) is .Ok(v) { return .String(v) }
         at = start
-        fail std.json.Bad { at: start, expected: "Amount", found: std.json.lex(bytes, mut at) }
+        fail std.json.Bad { at: start, expected: "a type of `Amount`, none matched", found: std.json.lex(bytes, mut at) }
     }
     fn absent() -> Amount fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Amount", found: .Missing } }
 }

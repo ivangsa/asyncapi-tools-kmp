@@ -4,18 +4,28 @@ namespace order
 /// Spans two lines.
 @derive(Eq, Show)
 pub struct Order {
+    /// Order id
+    ///
+    /// Examples: `"9f1c"`
+    ///
+    /// Format: `uuid`, not checked.
     pub id: str,
+    /// Lifecycle status
     pub status: Status,
     pub priority: Option<Priority> = .None,
+    /// Ordered items
     pub items: Vec<LineItem>,
     pub customer: Customer,
+    /// Postal address
     pub shipping_address: Option<Address> = .None,
     pub billing_address: Option<BillingAddress> = .None,
     pub tags: Option<Vec<TagsItem>> = .None,
     pub coordinates: Option<Coordinates> = .None,
     pub metadata: Option<Map<str, str>> = .None,
+    /// Examples: `"leave at door"`, `"ring twice"`
     pub notes: std.FieldPatch<str> = .Unchanged,
     pub kind: Option<OrderKind> = .None,
+    /// Default: `1`. A missing key stays missing.
     pub version: Option<f64> = .None,
     pub paid: Option<bool> = .None,
     pub class: Option<str> = .None,
@@ -27,7 +37,7 @@ pub struct Order {
     pub additional_properties: Map<str, AdditionalProperty>,
 }
 
-/// The keys of an `Order` that the schema names.
+/// The keys of `Order` that the schema names.
 @derive(std.Json)
 priv struct OrderFields {
     id: str,
@@ -85,7 +95,7 @@ impl std.Json for Order {
             std.json.put(mut out, mut at, ",\"metadata\":")
             std.Json.to_json(v, mut out, mut at)
         }
-        if !(x.notes is .Unchanged) {
+        if !x.notes.is_unchanged() {
             std.json.put(mut out, mut at, ",\"notes\":")
             std.Json.to_json(x.notes, mut out, mut at)
         }
@@ -122,6 +132,11 @@ impl std.Json for Order {
             std.Json.to_json(v, mut out, mut at)
         }
         for key in x.additional_properties.keys_view() {
+            // The field has the value of these keys.
+            match key {
+                "id" | "status" | "priority" | "items" | "customer" | "shipping address" | "billingAddress" | "tags" | "coordinates" | "metadata" | "notes" | "kind" | "version" | "paid" | "class" | "location" | "name" | "1st-choice" | "anything" => continue,
+                _ => {}
+            }
             if x.additional_properties.get_view(key) is .Some(v) {
                 std.json.put(mut out, mut at, ",")
                 std.json.put_str(mut out, mut at, key)
@@ -148,8 +163,28 @@ impl std.Json for Order {
                 }
             }
         }
-        let OrderFields { id, status, priority, items, customer, shipping_address, billing_address, tags, coordinates, metadata, notes, kind, version, paid, class, location, name, number_1st_choice, anything } = move fields
-        Order { id, status, priority, items, customer, shipping_address, billing_address, tags, coordinates, metadata, notes, kind, version, paid, class, location, name, number_1st_choice, anything, additional_properties }
+        Order {
+            id: move fields.id,
+            status: move fields.status,
+            priority: move fields.priority,
+            items: move fields.items,
+            customer: move fields.customer,
+            shipping_address: move fields.shipping_address,
+            billing_address: move fields.billing_address,
+            tags: move fields.tags,
+            coordinates: move fields.coordinates,
+            metadata: move fields.metadata,
+            notes: move fields.notes,
+            kind: move fields.kind,
+            version: move fields.version,
+            paid: move fields.paid,
+            class: move fields.class,
+            location: move fields.location,
+            name: move fields.name,
+            number_1st_choice: move fields.number_1st_choice,
+            anything: move fields.anything,
+            additional_properties,
+        }
     }
     fn absent() -> Order fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Order", found: .Missing } }
 }

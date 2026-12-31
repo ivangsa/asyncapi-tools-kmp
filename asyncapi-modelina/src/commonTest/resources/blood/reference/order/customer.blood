@@ -2,7 +2,9 @@ namespace order
 
 @derive(std.Json, Eq, Show)
 pub struct Customer {
+    /// Format: `email`, not checked.
     pub email: str,
+    /// Postal address
     @std.Json(omit_empty) pub address: Option<Address> = .None,
     @std.Json(rename: "previousOrders", omit_empty) pub previous_orders: Option<Vec<Order>> = .None,
 }

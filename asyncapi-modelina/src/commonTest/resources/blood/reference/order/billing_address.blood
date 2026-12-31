@@ -17,7 +17,7 @@ impl std.Json for BillingAddress {
         at = start
         if (try std.Json.from_json_at<str>(bytes, mut at, depth)) is .Ok(v) { return .String(v) }
         at = start
-        fail std.json.Bad { at: start, expected: "BillingAddress", found: std.json.lex(bytes, mut at) }
+        fail std.json.Bad { at: start, expected: "a type of `BillingAddress`, none matched", found: std.json.lex(bytes, mut at) }
     }
     fn absent() -> BillingAddress fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BillingAddress", found: .Missing } }
 }

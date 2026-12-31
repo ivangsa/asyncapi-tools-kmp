@@ -1,0 +1,10 @@
+{
+  "$id": "Strict",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string" },
+    "silent": { "title": "Silent", "type": "object", "properties": { "a": { "type": "string" } } },
+    "open": { "title": "OpenObject", "type": "object", "required": ["a"], "properties": { "a": { "type": "string" } }, "additionalProperties": true }
+  }
+}

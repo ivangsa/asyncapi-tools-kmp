@@ -6,6 +6,7 @@ pub struct Constrained {
     pub code: str,
     @std.Json(omit_empty) pub short: Option<str> = .None,
     @std.Json(rename: "any pattern", omit_empty) pub any_pattern: Option<str> = .None,
+    /// Format: `date`, not checked.
     @std.Json(omit_empty) pub date: Option<str> = .None,
     pub quantity: i64,
     @std.Json(omit_empty) pub big: Option<i64> = .None,

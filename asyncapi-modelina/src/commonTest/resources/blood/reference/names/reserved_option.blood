@@ -1,0 +1,7 @@
+namespace names
+
+@derive(std.Json, Eq, Show)
+pub struct ReservedOption {
+    @std.Json(rename: "Self", omit_empty) pub r#self: Option<str> = .None,
+    @std.Json(rename: "_", omit_empty) pub empty: Option<str> = .None,
+}

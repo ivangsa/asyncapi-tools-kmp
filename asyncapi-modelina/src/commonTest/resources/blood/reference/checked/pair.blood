@@ -1,0 +1,37 @@
+namespace checked
+
+/// A JSON array with one type for each position.
+@derive(Eq, Show)
+pub struct Pair { pub item0: str, pub item1: i64 }
+
+impl std.Json for Pair {
+    fn to_json(x: Pair, mut out: [u8], mut at: u64) {
+        std.json.put(mut out, mut at, "[")
+        std.Json.to_json(x.item0, mut out, mut at)
+        std.json.put(mut out, mut at, ",")
+        std.Json.to_json(x.item1, mut out, mut at)
+        std.json.put(mut out, mut at, "]")
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Pair fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Pair fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        std.json.skip_value_at(bytes, mut at, depth)?
+        let array = std.json.Pull.new(bytes[start..at])
+        array.enter_array()?
+        let item0: str = Pair.next(mut array, bytes, start, depth)?
+        let item1: i64 = Pair.next(mut array, bytes, start, depth)?
+        if array.next_elem_kind()? is .Some(_) { fail std.json.Bad { at: start + array.offset(), expected: "2 items", found: .Other } }
+        Pair { item0, item1 }
+    }
+    fn absent() -> Pair fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Pair", found: .Missing } }
+}
+
+priv fn Pair.next<T: std.Json>(mut array: std.json.Pull, bytes: [u8], start: u64, depth: u64) -> T fails { std.json.Bad } {
+    let .Some(_) = array.next_elem_kind()? else { fail std.json.Bad { at: start + array.offset(), expected: "2 items", found: .CloseList } }
+    let item_at = start + array.offset()
+    array.skip_value()?
+    std.Json.from_json_at(bytes, mut item_at, depth + 1)?
+}
+
+/// Fails with the first field that breaks a limit of the schema.
+pub fn Pair.validate(_x: Pair) fails { std.json.Bad } {}
