@@ -1,0 +1,6 @@
+namespace hostile
+
+@derive(std.Json, Eq, Show)
+pub struct TupObj {
+    @std.Json(omit_empty) pub q: Option<Tup> = .None,
+}

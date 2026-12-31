@@ -45,6 +45,9 @@ class BloodReferenceTest {
     @Test fun `types and nullability`() = assertReference("fields", "$resources/inputs/fields.json")
     @Test fun `names that collide`() = assertReference("names", "$resources/inputs/names.json")
 
+    @Test fun `names and texts that clash with the generated code`() = assertReference("hostile", "$resources/inputs/hostile.json")
+    @Test fun `one payload in two unions`() = assertReference("shared", "$resources/inputs/shared.json")
+
     @Test fun `description off`() =
         assertReference("undescribed", "$oracle/jsonschema/described.json", BloodOptions(description = false))
 

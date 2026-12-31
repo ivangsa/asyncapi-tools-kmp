@@ -1,0 +1,57 @@
+namespace hostile
+
+@derive(Copy, Eq, Show)
+pub enum Numbers {
+    Number1,
+    Number1Dot5,
+    Number0,
+    Number1ePlus21,
+    Number9007199254740992,
+    Number18446744073709551616,
+    True,
+    False,
+    ReservedNumber1,
+    ReservedTrue,
+    A1,
+    ReservedReservedNumber1,
+}
+
+impl std.Json for Numbers {
+    fn to_json(x: Numbers, mut out: [u8], mut at: u64) {
+        std.json.put(mut out, mut at, match x {
+            .Number1 => "1",
+            .Number1Dot5 => "1.5",
+            .Number0 => "0",
+            .Number1ePlus21 => "1e+21",
+            .Number9007199254740992 => "9007199254740993",
+            .Number18446744073709551616 => "\"18446744073709551616\"",
+            .True => "true",
+            .False => "false",
+            .ReservedNumber1 => "\"1\"",
+            .ReservedTrue => "\"true\"",
+            .A1 => "{\"a\":1}",
+            .ReservedReservedNumber1 => "[1]",
+        })
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Numbers fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Numbers fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        let value: std.json.Value = std.Json.from_json_at(bytes, mut at, depth)?
+        let text = std.json.encode(value)
+        if text == "1" { return .Number1 }
+        if text == "1.5" { return .Number1Dot5 }
+        if text == "0" { return .Number0 }
+        if text == "1e+21" { return .Number1ePlus21 }
+        if text == "9007199254740993" { return .Number9007199254740992 }
+        if text == "\"18446744073709551616\"" { return .Number18446744073709551616 }
+        if text == "true" { return .True }
+        if text == "false" { return .False }
+        if text == "\"1\"" { return .ReservedNumber1 }
+        if text == "\"true\"" { return .ReservedTrue }
+        if text == "{\"a\":1}" { return .A1 }
+        if text == "[1]" { return .ReservedReservedNumber1 }
+        at = start
+        fail std.json.Bad { at: start, expected: "Numbers", found: std.json.lex(bytes, mut at) }
+    }
+    fn absent() -> Numbers fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Numbers", found: .Missing } }
+}

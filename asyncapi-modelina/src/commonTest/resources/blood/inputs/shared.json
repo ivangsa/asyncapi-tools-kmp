@@ -1,0 +1,10 @@
+{"openapi":"3.0.3","paths":{"/":{"get":{"responses":{"200":{"content":{"application/json":{"schema":{"title":"Env","type":"object","properties":{"one":{"$ref":"#/components/schemas/U1"},"two":{"$ref":"#/components/schemas/U2"},"odd":{"$ref":"#/components/schemas/Odd"}}}}}}}}}},
+"components":{"schemas":{
+ "U1":{"title":"U1","discriminator":{"propertyName":"t","mapping":{"a":"#/components/schemas/A","b":"#/components/schemas/B"}},"oneOf":[{"$ref":"#/components/schemas/A"},{"$ref":"#/components/schemas/B"}]},
+ "U2":{"title":"U2","discriminator":{"propertyName":"t","mapping":{"x":"#/components/schemas/A","c":"#/components/schemas/C"}},"oneOf":[{"$ref":"#/components/schemas/A"},{"$ref":"#/components/schemas/C"}]},
+ "Odd":{"title":"Odd","discriminator":{"propertyName":"we\"ird\\ k$ey","mapping":{"q\"\\$x":"#/components/schemas/D","r":"#/components/schemas/E"}},"oneOf":[{"$ref":"#/components/schemas/D"},{"$ref":"#/components/schemas/E"}]},
+ "A":{"title":"A","type":"object","required":["t"],"properties":{"t":{"type":"string"},"n":{"type":"integer"}}},
+ "B":{"title":"B","type":"object","properties":{"s":{"type":"string"}}},
+ "C":{"title":"C","type":"object","required":["t"],"additionalProperties":true,"properties":{"t":{"type":"string"}}},
+ "D":{"title":"D","type":"object","properties":{"s":{"type":"string"}}},
+ "E":{"title":"E","type":"object","additionalProperties":{"type":"string"},"properties":{"s":{"type":"string"}}}}}}

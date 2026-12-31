@@ -1,0 +1,13 @@
+namespace hostile
+
+@derive(std.Json, Copy, Eq, Show)
+pub enum Json {
+    Json,
+    Bad,
+    @std.Json(rename: "Self") ReservedSelf,
+    @std.Json(rename: "self") ReservedReservedSelf,
+    @std.Json(rename: "ok") Ok,
+    @std.Json(rename: "Ok") ReservedOk,
+    Some,
+    None,
+}

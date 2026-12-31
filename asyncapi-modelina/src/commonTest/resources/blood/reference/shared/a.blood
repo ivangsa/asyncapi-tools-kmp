@@ -1,0 +1,7 @@
+namespace shared
+
+@derive(std.Json, Eq, Show)
+pub struct A {
+    pub t: str,
+    @std.Json(omit_empty) pub n: Option<i64> = .None,
+}

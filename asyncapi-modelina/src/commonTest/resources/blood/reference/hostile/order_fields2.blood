@@ -1,0 +1,6 @@
+namespace hostile
+
+@derive(std.Json, Eq, Show)
+pub struct OrderFields2 {
+    @std.Json(omit_empty) pub b: Option<str> = .None,
+}

@@ -1,0 +1,10 @@
+namespace shared
+test "two unions share a payload" {
+    assert testing.round_trips<Env>(r#"{"one":{"t":"a","n":1},"two":{"t":"x"}}"#)?
+    assert testing.round_trips<Vec<U1>>(r#"[{"t":"b"},{"t":"b","s":"v"}]"#)?
+    assert testing.round_trips<U2>(r#"{"t":"c","z":[1]}"#)?
+    assert testing.refused<U2>(r#"{"t":"a"}"#)
+}
+test "a key and a value that need escapes" {
+    assert testing.round_trips<Vec<Odd>>(r#"[{"we\"ird\\ k$ey":"q\"\\$x"},{"we\"ird\\ k$ey":"r","s":"a","other":"b"}]"#)?
+}

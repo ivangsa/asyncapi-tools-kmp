@@ -1,0 +1,4 @@
+namespace hostile
+
+@derive(std.Json, Copy, Eq, Show)
+pub enum UserId3 { @std.Json(rename: "z") Z }

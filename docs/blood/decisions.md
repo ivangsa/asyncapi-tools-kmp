@@ -23,7 +23,8 @@ Only for the `lang/blood` branch. `D` numbers are in [decisions.md](../decisions
 - **B9 No std regular expressions, no refined types.** `constraints` writes a `validate` function; it leaves out
   `pattern` and inexact `multipleOf` with a warning.
 - **B10 Comments by default.** The `description` option is on, and off with `description: false`.
-- **B11 `transfusion` marks payloads only.** It adds one derive and nothing else. Transfusion v0.1.0 needs Blood 0.0.25.
+- **B11 `transfusion` marks payloads only.** It adds one derive and nothing else. Transfusion v0.1.0 and v0.2.0 need
+  Blood 0.0.25.
 - **B12 Own reference files.** Upstream has no Blood generator, so there are no oracle goldens. Files in
   `resources/blood/reference` are compared whole, and Blood tests written from the schemas run on them.
 - **B13 Schemas of merged models.** The interpreter gives properties merged by `allOf`, and members of a `oneOf` beside

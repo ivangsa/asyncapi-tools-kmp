@@ -1,0 +1,20 @@
+{"$id":"Root","type":"object","additionalProperties":{"type":"integer"},"properties":{
+ "order":{"title":"Order","type":"object","additionalProperties":true,"properties":{"a":{"type":"string"}}},
+ "order_fields":{"title":"OrderFields","type":"object","properties":{"b":{"type":"string"}}},
+ "bytes":{"type":"string"},"at":{"type":"integer"},"depth":{"type":"integer"},"out":{"type":"string"},"fields":{"type":"string"},"object":{"type":"string"},"key":{"type":"string"},"v":{"type":"string"},"raw":{"type":"string"},
+ "bad":{"title":"Bad","type":"object","properties":{"std":{"type":"string"},"json":{"title":"Json","enum":["Json","Bad","Self","self","ok","Ok","Some","None"]}}},
+ "error":{"title":"Error","type":"object","additionalProperties":true,"properties":{"Error":{"type":"string"}}},
+ "result":{"title":"Result","type":"object","properties":{"result":{"type":"boolean"}}},
+ "str":{"title":"str","type":"object","properties":{"i64":{"type":"boolean"}}},
+ "tree":{"title":"Tree","oneOf":[{"title":"Leaf","type":"object","required":["leaf"],"properties":{"leaf":{"type":"string"}},"additionalProperties":false},{"title":"Branch","type":"object","required":["children"],"properties":{"children":{"type":"array","items":{"$ref":"#/properties/tree"}}},"additionalProperties":false}]},
+ "maybe":{"title":"Maybe","oneOf":[{"type":"null"},{"title":"OnlyOne","type":"object","properties":{"x":{"type":"string"}}}]},
+ "nested":{"title":"Nested","oneOf":[{"title":"Inner","oneOf":[{"type":"string"},{"type":"integer"}]},{"type":"boolean"},{"type":"array","items":{"title":"InnerItem","anyOf":[{"type":"string"},{"type":"null"}]}}]},
+ "numbers":{"title":"Numbers","enum":[1,1.0,1.5,-0.0,1e21,9007199254740993,18446744073709551616,true,false,null,"1","true",{"a":1},[1]]},
+ "map_union":{"title":"MapUnion","oneOf":[{"type":"object","additionalProperties":{"type":"string"}},{"title":"Known","type":"object","required":["k"],"properties":{"k":{"type":"integer"}}}]},
+ "emptytuple":{"title":"EmptyTuple","type":"array","items":[],"additionalItems":false},
+ "tuple":{"title":"Tup","type":"array","items":[{"type":["string","null"]},{"title":"TupObj","type":"object","properties":{"q":{"$ref":"#/properties/tuple"}}}],"additionalItems":false},
+ "nul":{"type":"null"},"never":false,"always":true,
+ "nullmap":{"type":"object","additionalProperties":{"type":["integer","null"]}},
+ "désc \u0000 \" \\ */":{"type":"string","description":"*/ /// \" \\ ${x} \u2028","enum":["\u0000","\\","\"","$","${x}","\u007f","é","\ud83d\ude00"," ","  ","a b","a-b"]},
+ "same1":{"title":"UserID","type":"object","properties":{"n":{"type":"string"}}},"same2":{"title":"UserId","type":"object","properties":{"m":{"type":"string"}}},"same3":{"title":"USER_ID","enum":["z"]}
+}}

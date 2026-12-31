@@ -1,0 +1,318 @@
+namespace hostile
+
+@derive(Eq, Show)
+pub struct Root {
+    pub order: Option<Order> = .None,
+    pub order_fields: Option<OrderFields2> = .None,
+    pub bytes: Option<str> = .None,
+    pub at: Option<i64> = .None,
+    pub depth: Option<i64> = .None,
+    pub out: Option<str> = .None,
+    pub fields: Option<str> = .None,
+    pub object: Option<str> = .None,
+    pub key: Option<str> = .None,
+    pub v: Option<str> = .None,
+    pub raw: Option<str> = .None,
+    pub bad: Option<Bad> = .None,
+    pub error: Option<Error> = .None,
+    pub result: Option<Result> = .None,
+    pub str: Option<Str> = .None,
+    pub tree: Option<Tree> = .None,
+    pub maybe: std.FieldPatch<Maybe> = .Unchanged,
+    pub nested: Option<Nested> = .None,
+    pub numbers: std.FieldPatch<Numbers> = .Unchanged,
+    pub map_union: Option<MapUnion> = .None,
+    pub emptytuple: Option<Vec<std.json.Value>> = .None,
+    pub tuple: Option<Tup> = .None,
+    pub nul: Option<std.json.Value> = .None,
+    pub always: Option<std.json.Value> = .None,
+    pub nullmap: Option<Map<str, Option<i64>>> = .None,
+    /// */ /// " \ ${x}
+    pub d_sc_quotation_backslash_asterisk_slash: Option<DScQuotationBackslashAsteriskSlash> = .None,
+    pub same1: Option<UserId> = .None,
+    pub same2: Option<UserId2> = .None,
+    pub same3: Option<UserId3> = .None,
+    /// The keys that the schema does not name.
+    pub additional_properties: Map<str, i64>,
+}
+
+/// The keys of `Root` that the schema names.
+@derive(std.Json)
+priv struct RootFields {
+    order: Option<Order>,
+    order_fields: Option<OrderFields2>,
+    bytes: Option<str>,
+    at: Option<i64>,
+    depth: Option<i64>,
+    out: Option<str>,
+    fields: Option<str>,
+    object: Option<str>,
+    key: Option<str>,
+    v: Option<str>,
+    raw: Option<str>,
+    bad: Option<Bad>,
+    error: Option<Error>,
+    result: Option<Result>,
+    str: Option<Str>,
+    tree: Option<Tree>,
+    maybe: std.FieldPatch<Maybe>,
+    nested: Option<Nested>,
+    numbers: std.FieldPatch<Numbers>,
+    map_union: Option<MapUnion>,
+    emptytuple: Option<Vec<std.json.Value>>,
+    tuple: Option<Tup>,
+    nul: Option<std.json.Value>,
+    always: Option<std.json.Value>,
+    nullmap: Option<Map<str, Option<i64>>>,
+    @std.Json(rename: "désc \u{0} \" \\ */") d_sc_quotation_backslash_asterisk_slash: Option<DScQuotationBackslashAsteriskSlash>,
+    same1: Option<UserId>,
+    same2: Option<UserId2>,
+    same3: Option<UserId3>,
+}
+
+impl std.Json for Root {
+    fn to_json(x: Root, mut out: [u8], mut at: u64) {
+        std.json.put(mut out, mut at, "{")
+        let comma = ""
+        if x.order is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"order\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.order_fields is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"order_fields\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.bytes is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"bytes\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.at is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"at\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.depth is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"depth\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.out is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"out\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.fields is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"fields\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.object is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"object\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.key is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"key\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.v is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"v\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.raw is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"raw\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.bad is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"bad\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.error is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"error\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.result is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"result\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.str is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"str\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.tree is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"tree\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if !x.maybe.is_unchanged() {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"maybe\":")
+            std.Json.to_json(x.maybe, mut out, mut at)
+            comma = ","
+        }
+        if x.nested is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"nested\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if !x.numbers.is_unchanged() {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"numbers\":")
+            std.Json.to_json(x.numbers, mut out, mut at)
+            comma = ","
+        }
+        if x.map_union is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"map_union\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.emptytuple is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"emptytuple\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.tuple is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"tuple\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.nul is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"nul\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.always is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"always\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.nullmap is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"nullmap\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.d_sc_quotation_backslash_asterisk_slash is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"désc \\u0000 \\\" \\\\ */\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.same1 is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"same1\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.same2 is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"same2\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        if x.same3 is .Some(v) {
+            std.json.put(mut out, mut at, comma)
+            std.json.put(mut out, mut at, "\"same3\":")
+            std.Json.to_json(v, mut out, mut at)
+            comma = ","
+        }
+        for key in x.additional_properties.keys_view() {
+            // The field has the value of these keys.
+            match key {
+                "order" | "order_fields" | "bytes" | "at" | "depth" | "out" | "fields" | "object" | "key" | "v" | "raw" | "bad" | "error" | "result" | "str" | "tree" | "maybe" | "nested" | "numbers" | "map_union" | "emptytuple" | "tuple" | "nul" | "always" | "nullmap" | "désc \u{0} \" \\ */" | "same1" | "same2" | "same3" => continue,
+                _ => {}
+            }
+            if x.additional_properties.get_view(key) is .Some(v) {
+                std.json.put(mut out, mut at, comma)
+                std.json.put_str(mut out, mut at, key)
+                std.json.put(mut out, mut at, ":")
+                std.Json.to_json(v, mut out, mut at)
+                comma = ","
+            }
+        }
+        std.json.put(mut out, mut at, "}")
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Root fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Root fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        let fields: RootFields = std.Json.from_json_at(bytes, mut at, depth)?
+        let additional_properties: Map<str, i64> = Map.new()
+        let object = std.json.Pull.new(bytes[start..at])
+        object.enter_object()?
+        while object.next_field_key()? is .Some(raw) {
+            match std.json.key_str(raw)? {
+                "order" | "order_fields" | "bytes" | "at" | "depth" | "out" | "fields" | "object" | "key" | "v" | "raw" | "bad" | "error" | "result" | "str" | "tree" | "maybe" | "nested" | "numbers" | "map_union" | "emptytuple" | "tuple" | "nul" | "always" | "nullmap" | "désc \u{0} \" \\ */" | "same1" | "same2" | "same3" => object.skip_value()?,
+                key => {
+                    let value_at = start + object.offset()
+                    object.skip_value()?
+                    additional_properties.insert(key.clone(), std.Json.from_json_at(bytes, mut value_at, depth + 1)?)
+                }
+            }
+        }
+        Root {
+            order: move fields.order,
+            order_fields: move fields.order_fields,
+            bytes: move fields.bytes,
+            at: move fields.at,
+            depth: move fields.depth,
+            out: move fields.out,
+            fields: move fields.fields,
+            object: move fields.object,
+            key: move fields.key,
+            v: move fields.v,
+            raw: move fields.raw,
+            bad: move fields.bad,
+            error: move fields.error,
+            result: move fields.result,
+            str: move fields.str,
+            tree: move fields.tree,
+            maybe: move fields.maybe,
+            nested: move fields.nested,
+            numbers: move fields.numbers,
+            map_union: move fields.map_union,
+            emptytuple: move fields.emptytuple,
+            tuple: move fields.tuple,
+            nul: move fields.nul,
+            always: move fields.always,
+            nullmap: move fields.nullmap,
+            d_sc_quotation_backslash_asterisk_slash: move fields.d_sc_quotation_backslash_asterisk_slash,
+            same1: move fields.same1,
+            same2: move fields.same2,
+            same3: move fields.same3,
+            additional_properties,
+        }
+    }
+    fn absent() -> Root fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Root", found: .Missing } }
+}

@@ -1,0 +1,18 @@
+namespace hostile
+test "root: names of local variables" {
+    assert testing.round_trips<Root>(r#"{"bytes":"a","at":1,"depth":2,"out":"b","fields":"c","object":"d","key":"e","v":"f","raw":"g","start":7,"order":{"a":"x","b":1},"order_fields":{"b":"y"},"error":{"Error":"e","z":1},"str":{"i64":true},"nullmap":{"a":1,"b":null},"always":[1],"same1":{"n":"1"},"same2":{"m":"2"},"same3":"z"}"#)?
+    assert testing.refused<Root>(r#"{"other":"text"}"#)
+}
+test "tree" {
+    assert testing.round_trips<Tree>(r#"{"children":[{"leaf":"a"},{"children":[]}]}"#)?
+    assert testing.refused<Tree>(r#"{"children":[{"leaf":"a","children":[]}]}"#) && testing.refused<Tree>("{}")
+}
+test "names" { assert testing.round_trips<Bad>(r#"{"std":"a","json":"Self"}"#)?; assert testing.round_trips<Vec<Json>>(r#"["Json","Bad","Self","self","ok","Ok","Some","None"]"#)? }
+test "text" { assert testing.round_trips<Vec<DScQuotationBackslashAsteriskSlash>>(r#"["\u0000","\\","\"","$","${x}","\u007f","é","\ud83d\ude00"," ","  ","a b","a-b"]"#)? }
+test "numbers" {
+    assert testing.round_trips<Vec<Numbers>>(r#"[1,1.5,true,false,"1","true",{"a":1},[1]]"#)?
+    assert testing.refused<Numbers>("2") && testing.refused<Numbers>(r#""2""#)
+}
+test "nested" { assert testing.round_trips<Vec<Nested>>(r#"["a",1,true,["b",null]]"#)? }
+test "map or struct" { assert testing.round_trips<Vec<MapUnion>>(r#"[{"k":1},{"k":"a","z":"b"},{}]"#)? }
+test "tuple" { assert testing.round_trips<Tup>(r#"[null,{"q":["a",{}]}]"#)?; assert testing.refused<Tup>(r#"["a"]"#) && testing.refused<Tup>(r#"["a",{},1]"#) }

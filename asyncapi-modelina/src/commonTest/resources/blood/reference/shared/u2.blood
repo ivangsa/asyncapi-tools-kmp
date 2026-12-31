@@ -1,0 +1,24 @@
+namespace shared
+
+@derive(Eq, Show)
+pub enum U2 { A { value: A }, C { value: C } }
+
+impl std.Json for U2 {
+    fn to_json(x: U2, mut out: [u8], mut at: u64) {
+        match x {
+            .A(v) => std.Json.to_json(v, mut out, mut at),
+            .C(v) => std.Json.to_json(v, mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> U2 fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    /// `t` says which one it is.
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> U2 fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        match std.json.Cursor.new(bytes[start..bytes.len()]).field("t")?.as_str()? {
+            "x" => .A(std.Json.from_json_at(bytes, mut at, depth)?),
+            "c" => .C(std.Json.from_json_at(bytes, mut at, depth)?),
+            _ => fail std.json.Bad { at: start, field: .Some("t"), expected: "U2", found: .Str },
+        }
+    }
+    fn absent() -> U2 fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "U2", found: .Missing } }
+}

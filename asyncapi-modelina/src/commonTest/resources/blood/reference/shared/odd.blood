@@ -1,0 +1,37 @@
+namespace shared
+
+@derive(Eq, Show)
+pub enum Odd { D { value: D }, E { value: E } }
+
+impl std.Json for Odd {
+    fn to_json(x: Odd, mut out: [u8], mut at: u64) {
+        match x {
+            .D(v) => Odd.put_tagged(mut out, mut at, "\"we\\\"ird\\\\ k$$ey\":\"q\\\"\\\\$$x\"", v),
+            .E(v) => Odd.put_tagged(mut out, mut at, "\"we\\\"ird\\\\ k$$ey\":\"r\"", v),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Odd fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    /// `we"ird\ k$ey` says which one it is.
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Odd fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        match std.json.Cursor.new(bytes[start..bytes.len()]).field("we\"ird\\ k$$ey")?.as_str()? {
+            "q\"\\$$x" => .D(std.Json.from_json_at(bytes, mut at, depth)?),
+            "r" => {
+                let value: E = std.Json.from_json_at(bytes, mut at, depth)?
+                let _ = value.additional_properties.remove("we\"ird\\ k$$ey")
+                .E(value)
+            }
+            _ => fail std.json.Bad { at: start, field: .Some("we\"ird\\ k$$ey"), expected: "Odd", found: .Str },
+        }
+    }
+    fn absent() -> Odd fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Odd", found: .Missing } }
+}
+
+/// Writes the object `x` with one more key, `tag`, that it does not have.
+priv fn Odd.put_tagged<T: std.Json>(mut out: [u8], mut at: u64, tag: str, x: T) {
+    let text = std.json.encode(x)
+    std.json.put(mut out, mut at, "{")
+    std.json.put(mut out, mut at, tag)
+    if text != "{}" { std.json.put(mut out, mut at, ",") }
+    std.json.put(mut out, mut at, text[1..text.len()])
+}

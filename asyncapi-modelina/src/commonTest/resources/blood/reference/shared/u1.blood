@@ -1,0 +1,33 @@
+namespace shared
+
+@derive(Eq, Show)
+pub enum U1 { A { value: A }, B { value: B } }
+
+impl std.Json for U1 {
+    fn to_json(x: U1, mut out: [u8], mut at: u64) {
+        match x {
+            .A(v) => std.Json.to_json(v, mut out, mut at),
+            .B(v) => U1.put_tagged(mut out, mut at, "\"t\":\"b\"", v),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> U1 fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    /// `t` says which one it is.
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> U1 fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        match std.json.Cursor.new(bytes[start..bytes.len()]).field("t")?.as_str()? {
+            "a" => .A(std.Json.from_json_at(bytes, mut at, depth)?),
+            "b" => .B(std.Json.from_json_at(bytes, mut at, depth)?),
+            _ => fail std.json.Bad { at: start, field: .Some("t"), expected: "U1", found: .Str },
+        }
+    }
+    fn absent() -> U1 fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "U1", found: .Missing } }
+}
+
+/// Writes the object `x` with one more key, `tag`, that it does not have.
+priv fn U1.put_tagged<T: std.Json>(mut out: [u8], mut at: u64, tag: str, x: T) {
+    let text = std.json.encode(x)
+    std.json.put(mut out, mut at, "{")
+    std.json.put(mut out, mut at, tag)
+    if text != "{}" { std.json.put(mut out, mut at, ",") }
+    std.json.put(mut out, mut at, text[1..text.len()])
+}

@@ -1,0 +1,7 @@
+namespace hostile
+
+@derive(std.Json, Eq, Show)
+pub struct Bad {
+    @std.Json(omit_empty) pub std: Option<str> = .None,
+    @std.Json(omit_empty) pub json: Option<Json> = .None,
+}

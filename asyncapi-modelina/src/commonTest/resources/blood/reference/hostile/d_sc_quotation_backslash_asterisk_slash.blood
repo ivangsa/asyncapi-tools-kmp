@@ -1,0 +1,18 @@
+namespace hostile
+
+/// */ /// " \ ${x}
+@derive(std.Json, Copy, Eq, Show)
+pub enum DScQuotationBackslashAsteriskSlash {
+    @std.Json(rename: "\u{0}") Empty,
+    @std.Json(rename: "\\") Backslash,
+    @std.Json(rename: "\"") Quotation,
+    @std.Json(rename: "$$") Dollar,
+    @std.Json(rename: "$${x}") DollarCurlyleftXCurlyright,
+    @std.Json(rename: "\u{7f}") ReservedEmpty,
+    @std.Json(rename: "é") ReservedReservedEmpty,
+    @std.Json(rename: "😀") ReservedReservedReservedEmpty,
+    @std.Json(rename: " ") ReservedReservedReservedReservedEmpty,
+    @std.Json(rename: "  ") ReservedReservedReservedReservedReservedEmpty,
+    @std.Json(rename: "a b") Ab,
+    @std.Json(rename: "a-b") ReservedAb,
+}

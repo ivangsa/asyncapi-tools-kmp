@@ -36,7 +36,7 @@ let text = std.json.encode(order)
 | Property | Blood | Missing key | `null` |
 |---|---|---|---|
 | required | `T` | error | error |
-| required, nullable | `Option<T>` | error | `.None` |
+| required, nullable | `Option<T>` | `.None`, then written as `null` | `.None` |
 | optional | `Option<T>` | `.None`, not written | `.None`, then not written |
 | optional, nullable | `std.FieldPatch<T>` | `.Unchanged`, not written | `.Null`, written |
 
@@ -63,7 +63,8 @@ the struct has an `additional_properties` map that keeps them.
   missing or `null` key is an error. A struct that does not declare the discriminator does not have the field: the union
   writes the key.
 - Without it, every type is tried. No type fits: ``a type of `Pet`, none matched``. More than one fits: ``one type of
-  `Pet`, several matched``. A struct fits only if no key of the value is lost. The generator warns about each pair of types
+  `Pet`, several matched``. A struct does not fit if the value has a key that only
+  another type of the union can keep. The generator warns about each pair of types
   that it cannot always tell apart.
 - **A value of an `anyOf` that is valid for two types at once is refused**, although JSON Schema accepts it.
 - Trying every type is slow for unions that contain themselves many levels deep. Use a discriminator there.
@@ -88,7 +89,7 @@ completeOptions:
   namespace: events
 ```
 
-**Transfusion v0.1.0 works only with Blood 0.0.25**, not with 0.0.28.
+**Transfusion v0.1.0 and v0.2.0 work only with Blood 0.0.25**, not with 0.0.28.
 
 ## Limits
 
@@ -101,6 +102,7 @@ completeOptions:
 | `3` in a `number` | written back as `3.0`; use `format: decimal` to keep the text |
 | a type that always contains itself | the property is optional, with a warning |
 | a document whose root is an array, a map or a scalar | nothing for the root, with a warning |
+| `null` in an optional property with no type | read as missing, so it is not written back |
 | a property with an empty key | error |
 | two discriminator values for a struct that does not declare the key | error: the value would be lost |
 

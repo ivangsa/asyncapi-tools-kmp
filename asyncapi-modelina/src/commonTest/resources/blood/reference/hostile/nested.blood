@@ -1,0 +1,30 @@
+namespace hostile
+
+@derive(Eq, Show)
+pub enum Nested {
+    Inner { value: Inner },
+    Boolean { value: bool },
+    List { value: Vec<Option<InnerItem>> },
+}
+
+impl std.Json for Nested {
+    fn to_json(x: Nested, mut out: [u8], mut at: u64) {
+        match x {
+            .Inner(v) => std.Json.to_json(v, mut out, mut at),
+            .Boolean(v) => std.Json.to_json(v, mut out, mut at),
+            .List(v) => std.Json.to_json(v, mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Nested fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Nested fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        if (try std.Json.from_json_at<Inner>(bytes, mut at, depth)) is .Ok(v) { return .Inner(v) }
+        at = start
+        if (try std.Json.from_json_at<bool>(bytes, mut at, depth)) is .Ok(v) { return .Boolean(v) }
+        at = start
+        if (try std.Json.from_json_at<Vec<Option<InnerItem>>>(bytes, mut at, depth)) is .Ok(v) { return .List(v) }
+        at = start
+        fail std.json.Bad { at: start, expected: "a type of `Nested`, none matched", found: std.json.lex(bytes, mut at) }
+    }
+    fn absent() -> Nested fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Nested", found: .Missing } }
+}

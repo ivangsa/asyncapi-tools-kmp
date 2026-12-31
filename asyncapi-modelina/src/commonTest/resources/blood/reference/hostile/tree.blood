@@ -1,0 +1,44 @@
+namespace hostile
+
+@derive(Eq, Show)
+pub enum Tree { Leaf { value: Leaf }, Branch { value: Branch } }
+
+impl std.Json for Tree {
+    fn to_json(x: Tree, mut out: [u8], mut at: u64) {
+        match x {
+            .Leaf(v) => std.Json.to_json(v, mut out, mut at),
+            .Branch(v) => std.Json.to_json(v, mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Tree fails { std.json.Bad } { std.Json.from_json_at(bytes, mut at, 0)? }
+    /// The first type that fits. A type that would lose a key of the value does not.
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Tree fails { std.json.Bad } {
+        let start = std.json.skip_ws(bytes, at)
+        std.json.skip_value_at(bytes, mut at, depth)?
+        let end = at
+        let value = bytes[start..end]
+        if !Tree.has_any(value, ["children"]) {
+            at = start
+            if (try std.Json.from_json_at<Leaf>(bytes, mut at, depth)) is .Ok(v) { return .Leaf(v) }
+        }
+        if !Tree.has_any(value, ["leaf"]) {
+            at = start
+            if (try std.Json.from_json_at<Branch>(bytes, mut at, depth)) is .Ok(v) { return .Branch(v) }
+        }
+        at = start
+        if Tree.has_any(value, ["children"]) && Tree.has_any(value, ["leaf"]) {
+            fail std.json.Bad { at: start, expected: "one type of `Tree`, several matched", found: .Open }
+        }
+        fail std.json.Bad { at: start, expected: "a type of `Tree`, none matched", found: std.json.lex(bytes, mut at) }
+    }
+    fn absent() -> Tree fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Tree", found: .Missing } }
+}
+
+/// Whether `value` is an object with one of `keys`.
+priv fn Tree.has_any(value: [u8], keys: [str]) -> bool {
+    let object = std.json.Cursor.new(value)
+    for key in keys {
+        if (object.get_field(key) ?? .None) is .Some(_) { return true }
+    }
+    false
+}

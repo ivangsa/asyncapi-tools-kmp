@@ -1,0 +1,6 @@
+namespace hostile
+
+@derive(std.Json, Eq, Show)
+pub struct OnlyOne {
+    @std.Json(omit_empty) pub x: Option<str> = .None,
+}
