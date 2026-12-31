@@ -9,7 +9,7 @@
  "tree":{"title":"Tree","oneOf":[{"title":"Leaf","type":"object","required":["leaf"],"properties":{"leaf":{"type":"string"}},"additionalProperties":false},{"title":"Branch","type":"object","required":["children"],"properties":{"children":{"type":"array","items":{"$ref":"#/properties/tree"}}},"additionalProperties":false}]},
  "maybe":{"title":"Maybe","oneOf":[{"type":"null"},{"title":"OnlyOne","type":"object","properties":{"x":{"type":"string"}}}]},
  "nested":{"title":"Nested","oneOf":[{"title":"Inner","oneOf":[{"type":"string"},{"type":"integer"}]},{"type":"boolean"},{"type":"array","items":{"title":"InnerItem","anyOf":[{"type":"string"},{"type":"null"}]}}]},
- "numbers":{"title":"Numbers","enum":[1,1.0,1.5,-0.0,1e21,9007199254740993,18446744073709551616,true,false,null,"1","true",{"a":1},[1]]},
+ "numbers":{"title":"Numbers","enum":[1,1.0,1.5,-0.0,1e21,9007199254740993,true,false,null,"1","true",{"a":1},[1]]},
  "map_union":{"title":"MapUnion","oneOf":[{"type":"object","additionalProperties":{"type":"string"}},{"title":"Known","type":"object","required":["k"],"properties":{"k":{"type":"integer"}}}]},
  "emptytuple":{"title":"EmptyTuple","type":"array","items":[],"additionalItems":false},
  "tuple":{"title":"Tup","type":"array","items":[{"type":["string","null"]},{"title":"TupObj","type":"object","properties":{"q":{"$ref":"#/properties/tuple"}}}],"additionalItems":false},

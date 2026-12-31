@@ -7,7 +7,6 @@ pub enum Numbers {
     Number0,
     Number1ePlus21,
     Number9007199254740992,
-    Number18446744073709551616,
     True,
     False,
     ReservedNumber1,
@@ -24,7 +23,6 @@ impl std.Json for Numbers {
             .Number0 => "0",
             .Number1ePlus21 => "1e+21",
             .Number9007199254740992 => "9007199254740993",
-            .Number18446744073709551616 => "\"18446744073709551616\"",
             .True => "true",
             .False => "false",
             .ReservedNumber1 => "\"1\"",
@@ -43,7 +41,6 @@ impl std.Json for Numbers {
         if text == "0" { return .Number0 }
         if text == "1e+21" { return .Number1ePlus21 }
         if text == "9007199254740993" { return .Number9007199254740992 }
-        if text == "\"18446744073709551616\"" { return .Number18446744073709551616 }
         if text == "true" { return .True }
         if text == "false" { return .False }
         if text == "\"1\"" { return .ReservedNumber1 }

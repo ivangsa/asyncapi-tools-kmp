@@ -103,6 +103,7 @@ completeOptions:
 | a type that always contains itself | the property is optional, with a warning |
 | a document whose root is an array, a map or a scalar | nothing for the root, with a warning |
 | `null` in an optional property with no type | read as missing, so it is not written back |
+| a number in the schema with more than 64 bits | the parser reads it as text, in every language |
 | a property with an empty key | error |
 | two discriminator values for a struct that does not declare the key | error: the value would be lost |
 
