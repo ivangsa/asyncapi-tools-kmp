@@ -53,12 +53,13 @@ public class AsyncApiGeneration(workingDirectory: String) {
             request.namespace,
         )
         val directory = services.absolute(request.outputDirectory)
-        val models = GenerationSteps.generateModels(config, document.effectiveRoot, directory, spec.baseUri)
+        val warnings = LinkedHashSet<String>()
+        val models = GenerationSteps.generateModels(config, document.effectiveRoot, directory, spec.baseUri, warnings)
         GenerationReport(
             directory,
             services.listTree(directory),
             models.map { it.modelName },
-            document.parserDiagnostics.map { describe(it) },
+            document.parserDiagnostics.map { describe(it) } + warnings,
         )
     }
 
@@ -92,7 +93,9 @@ public class AsyncApiGeneration(workingDirectory: String) {
     }
 
     private fun describe(d: AsyncApiDiagnostic): String =
-        "${d.severity.name.lowercase()} ${d.code}${d.pointer?.takeIf { it.isNotEmpty() }?.let { " at $it" } ?: ""}: ${d.message}"
+        // the same text as the warnings of [models]: a build that runs both reports it once
+        if (d.code == MODELS_WARNING) d.message
+        else "${d.severity.name.lowercase()} ${d.code}${d.pointer?.takeIf { it.isNotEmpty() }?.let { " at $it" } ?: ""}: ${d.message}"
 }
 
 /** Input of [AsyncApiGeneration.models]; mirrors the `generate models` flags. */
@@ -135,7 +138,8 @@ public class TemplateRequest @JvmOverloads constructor(
 
 /**
  * Outcome of a run: [files] = absolute paths of written files (models: every file under [outputDirectory]),
- * [models] = generated model names (`models` only), [warnings] = non-error diagnostics, one line each.
+ * [models] = generated model names (`models` only), [warnings] = non-error diagnostics and the warnings
+ * of Modelina, one line each.
  */
 public class GenerationReport(
     public val outputDirectory: String,
@@ -151,5 +155,8 @@ public class GenerationException(
     message: String,
     cause: Throwable? = null,
 ) : Exception(message, cause)
+
+/** Code of the Modelina warnings of a template set (`TemplateGenerator`). */
+private const val MODELS_WARNING = "TEMPLATE_MODELS_WARNING"
 
 private class WorkingDirectory(private val base: CliEnvironment, override val cwd: String) : CliEnvironment by base

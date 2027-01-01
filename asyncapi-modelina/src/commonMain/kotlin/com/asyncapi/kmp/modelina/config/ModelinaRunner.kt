@@ -2,6 +2,8 @@ package com.asyncapi.kmp.modelina.config
 
 import com.asyncapi.kmp.modelina.input.AbstractInputProcessor
 import com.asyncapi.kmp.modelina.metamodel.OutputModel
+import com.asyncapi.kmp.modelina.util.ModelLogger
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 
 /**
@@ -12,37 +14,54 @@ import kotlin.jvm.JvmStatic
  * Every function validates the config first ([ModelinaConfig.validate]) and throws [ModelinaConfigException].
  * The `*ResolvingRefs` variants dereference JSON Schema `$ref`s first (D5, D8); `baseUri` = URI of the file the input was
  * read from, for relative `$ref`s (default: none, local and absolute `$ref`s only; never the current directory, OQ17).
+ * `logger` receives the messages of the run, e.g. warnings about models that cannot be generated (D21; default: none).
  */
 public object ModelinaRunner {
     /**
      * Generates the models: complete models if [ModelinaConfig.completeOptions] is set, scattered models otherwise.
      */
     @JvmStatic
-    public fun generate(config: ModelinaConfig, input: Any?): List<OutputModel> = plan(config).generate(input)
+    @JvmOverloads
+    public fun generate(
+        config: ModelinaConfig,
+        input: Any?,
+        logger: ModelLogger = ModelLogger.NONE,
+    ): List<OutputModel> = plan(config, logger).generate(input)
 
     /** [generate] resolving JSON Schema `$ref`s first. */
     public suspend fun generateResolvingRefs(
         config: ModelinaConfig,
         input: Any?,
         baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI,
-    ): List<OutputModel> = plan(config).generateResolvingRefs(input, baseUri)
+        logger: ModelLogger = ModelLogger.NONE,
+    ): List<OutputModel> = plan(config, logger).generateResolvingRefs(input, baseUri)
 
     /**
      * Generates complete models into [outputDirectory], one file per model (Rust with
      * [FileOptions.asPackage]: a crate). Returns the written models.
      */
     @JvmStatic
-    public fun generateToFiles(config: ModelinaConfig, input: Any?, outputDirectory: String): List<OutputModel> =
-        plan(config).generateToFiles(input, outputDirectory)
+    @JvmOverloads
+    public fun generateToFiles(
+        config: ModelinaConfig,
+        input: Any?,
+        outputDirectory: String,
+        logger: ModelLogger = ModelLogger.NONE,
+    ): List<OutputModel> = plan(config, logger).generateToFiles(input, outputDirectory)
 
     /**
      * The files [generateToFiles] would write, in memory and in write order (no I/O): path relative to the output
      * directory (`/`-separated; Rust crate: `src/...`, `Cargo.toml`) → content.
      */
     @JvmStatic
-    public fun generateFileContents(config: ModelinaConfig, input: Any?): List<ModelFile> {
+    @JvmOverloads
+    public fun generateFileContents(
+        config: ModelinaConfig,
+        input: Any?,
+        logger: ModelLogger = ModelLogger.NONE,
+    ): List<ModelFile> {
         val files = ArrayList<ModelFile>()
-        plan(config).generateToFiles(input, "") { directory, relativePath, content ->
+        plan(config, logger).generateToFiles(input, "") { directory, relativePath, content ->
             files += ModelFile(listOf(directory, relativePath).filter { it.isNotEmpty() }.joinToString("/").trimStart('/'), content)
         }
         return files
@@ -54,11 +73,12 @@ public object ModelinaRunner {
         input: Any?,
         outputDirectory: String,
         baseUri: String = AbstractInputProcessor.DEFAULT_BASE_URI,
-    ): List<OutputModel> = plan(config).generateToFilesResolvingRefs(input, outputDirectory, baseUri)
+        logger: ModelLogger = ModelLogger.NONE,
+    ): List<OutputModel> = plan(config, logger).generateToFilesResolvingRefs(input, outputDirectory, baseUri)
 
-    private fun plan(config: ModelinaConfig): ModelinaPlan {
+    private fun plan(config: ModelinaConfig, logger: ModelLogger): ModelinaPlan {
         val errors = ConfigErrors()
-        val plan = LanguageBindings.of(config.language).plan(config, errors)
+        val plan = LanguageBindings.of(config.language).plan(config, errors, logger)
         errors.throwIfAny()
         return plan!!
     }

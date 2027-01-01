@@ -10,6 +10,7 @@ import com.asyncapi.kmp.modelina.metamodel.ProcessorOptions
 import com.asyncapi.kmp.modelina.render.AbstractDependencyManager
 import com.asyncapi.kmp.modelina.util.FileWriter
 import com.asyncapi.kmp.modelina.util.IndentationTypes
+import com.asyncapi.kmp.modelina.util.ModelLogger
 
 /** A validated config, ready to run. */
 internal interface ModelinaPlan {
@@ -36,7 +37,7 @@ internal class PresetSpec<P : Any>(
  *
  * @param defaults `<Lang>Options()`: every option keeps its default unless the config sets it
  * @param decodeOptions generator options of the config on top of [defaults] (no presets/processor)
- * @param withPresets `copy(presets = ..., processorOptions = ...)`
+ * @param withPresets `copy(presets = ..., processorOptions = ..., logger = ...)`
  * @param packageWriter Rust only: `generateToPackage` (plain and resolving)
  */
 internal class LanguageBinding<O : CommonGeneratorOptions<P, DM>, P : Any, DM : AbstractDependencyManager, CO>(
@@ -44,7 +45,7 @@ internal class LanguageBinding<O : CommonGeneratorOptions<P, DM>, P : Any, DM : 
     val defaults: O,
     val presets: List<PresetSpec<P>>,
     val decodeOptions: (O, ObjReader) -> O,
-    val withPresets: (O, List<P>, ProcessorOptions) -> O,
+    val withPresets: (O, List<P>, ProcessorOptions, ModelLogger) -> O,
     val defaultComplete: CO,
     val decodeComplete: (CO, ObjReader) -> CO,
     val newGenerator: (O) -> AbstractGenerator<O, P, DM, CO>,
@@ -70,7 +71,7 @@ internal class LanguageBinding<O : CommonGeneratorOptions<P, DM>, P : Any, DM : 
     }
 
     /** Decodes and validates [config]; `null` (errors recorded) if invalid. */
-    fun plan(config: ModelinaConfig, errors: ConfigErrors): ModelinaPlan? {
+    fun plan(config: ModelinaConfig, errors: ConfigErrors, logger: ModelLogger = ModelLogger.NONE): ModelinaPlan? {
         val errorCount = errors.list.size
         val decoded = decodeObject(config.options, "options", errors) { decodeOptions(defaults, it) } ?: defaults
         val processor = decodeProcessor(config.processor, errors)
@@ -90,7 +91,7 @@ internal class LanguageBinding<O : CommonGeneratorOptions<P, DM>, P : Any, DM : 
             errors.add("fileOptions.asPackage", "only supported for rust")
         }
         if (errors.list.size > errorCount) return null
-        val options = withPresets(decoded, presetInstances, processor)
+        val options = withPresets(decoded, presetInstances, processor, logger)
         return Plan(options, newGenerator(options), complete, complete ?: defaultComplete, config.fileOptions.asPackage)
     }
 

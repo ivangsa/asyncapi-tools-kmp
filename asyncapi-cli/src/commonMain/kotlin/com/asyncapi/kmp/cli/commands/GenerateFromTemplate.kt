@@ -111,6 +111,7 @@ internal class GenerateFromTemplate(io: CliIo, private val services: CliServices
         log(line)
         val warnings = (loaded.diagnostics + result.diagnostics)
             .filter { it.severity == AsyncApiDiagnosticSeverity.WARNING }
+        warnings.map { it.message }.distinct().forEach { logErr("Warning: $it") }
         return StructuredOutput.success(
             "Files generated successfully.",
             linkedMapOf(

@@ -142,7 +142,9 @@ internal class GenerateModels(io: CliIo, private val services: CliServices) :
         val config = buildConfig(language, configMap)
         val toFiles = output != null && output != "stdout"
         val directory = if (toFiles) services.absolute(output!!) else null
-        val generated = GenerationSteps.generateModels(config, document.effectiveRoot, directory, spec.baseUri)
+        val warnings = LinkedHashSet<String>()
+        val generated = GenerationSteps.generateModels(config, document.effectiveRoot, directory, spec.baseUri, warnings)
+        warnings.forEach { logErr("Warning: $it") }
         val written = if (directory != null) listFiles(directory) else emptyList()
         val summary = if (toFiles) {
             generated.joinToString(", ") { it.modelName }
@@ -170,7 +172,7 @@ internal class GenerateModels(io: CliIo, private val services: CliServices) :
                 },
                 "logs" to emptyList<String>(),
                 "diagnostics" to diagnostics.map { it.toEnvelope() },
-                "warnings" to emptyList<Any>(),
+                "warnings" to warnings.map { linkedMapOf("code" to "MODEL_GENERATION_WARNING", "message" to it) },
             ),
         )
     }

@@ -4,6 +4,7 @@ import com.asyncapi.kmp.generator.loader.TemplateSet
 import com.asyncapi.kmp.generator.loader.TemplateSetLoader
 import com.asyncapi.kmp.generator.loader.platformTemplateFileSystem
 import com.asyncapi.kmp.generator.testing.TestPaths
+import com.asyncapi.kmp.generator.testing.ownDiagnostics
 import com.asyncapi.kmp.generator.testing.parseAsyncApiFile
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -65,7 +66,7 @@ class SpringTemplateSetTest {
         val output = MemoryOutput()
         val document = parseAsyncApiFile("$root/${case.document}")
         val result = TemplateGenerator().generate(document, set, assertNotNull(options.values, options.diagnostics.toString()), output)
-        assertEquals(emptyList(), result.diagnostics, case.dir)
+        assertEquals(emptyList(), result.ownDiagnostics, case.dir)
         return output.files.keys.sorted().associateWith { output.readText(it)!! }
     }
 
@@ -115,7 +116,7 @@ class SpringTemplateSetTest {
             for (missing in listOf("producerApiPackage", "consumerApiPackage")) {
                 val options = assertNotNull(set.manifest.resolveOptions(packages.filter { !it.startsWith(missing) } + "role=$role").values)
                 val result = TemplateGenerator().generate(parseAsyncApiFile("$root/asyncapi-v3.yml"), set, options, MemoryOutput())
-                val error = result.diagnostics.first()
+                val error = result.ownDiagnostics.first()
                 assertEquals(TemplateGenerator.TEMPLATE_FAILED, error.code)
                 assertTrue("option '$missing' is required: role '$role'" in error.message, error.message)
             }
@@ -124,10 +125,10 @@ class SpringTemplateSetTest {
         val sendOnly = parseAsyncApiFile("${TestPaths.REPO}/playground/spring/apis/asyncapi.yml")
         val provider = assertNotNull(set.manifest.resolveOptions(model + "producerApiPackage=p" + "role=provider").values)
         val output = MemoryOutput()
-        assertEquals(emptyList(), TemplateGenerator().generate(sendOnly, set, provider, output).diagnostics)
+        assertEquals(emptyList(), TemplateGenerator().generate(sendOnly, set, provider, output).ownDiagnostics)
         assertTrue(output.files.keys.any { it.startsWith("src/main/java/p/") })
         val client = assertNotNull(set.manifest.resolveOptions(model + "consumerApiPackage=c" + "role=client").values)
-        assertEquals(emptyList(), TemplateGenerator().generate(sendOnly, set, client, MemoryOutput()).diagnostics)
+        assertEquals(emptyList(), TemplateGenerator().generate(sendOnly, set, client, MemoryOutput()).ownDiagnostics)
     }
 
     @Test
