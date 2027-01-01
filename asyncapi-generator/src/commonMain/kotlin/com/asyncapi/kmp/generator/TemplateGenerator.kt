@@ -7,6 +7,7 @@ import com.asyncapi.kmp.handlebars.Template
 import com.asyncapi.kmp.modelina.config.ModelinaConfig
 import com.asyncapi.kmp.modelina.config.ModelinaConfigException
 import com.asyncapi.kmp.modelina.config.ModelinaRunner
+import com.asyncapi.kmp.modelina.util.ModelLogger
 import com.asyncapi.kmp.parser.AsyncApiDiagnostic
 import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
 import kotlin.jvm.JvmOverloads
@@ -245,11 +246,19 @@ public class TemplateGenerator @JvmOverloads constructor(
 
         fun renderModels(models: ResolvedModels) {
             val config = models.config
+            val warnings = LinkedHashSet<String>()
+            val logger = object : ModelLogger {
+                override fun warn(message: String, vararg context: Any?) { warnings += message }
+                override fun error(message: String, vararg context: Any?) { warnings += message }
+            }
             val files = try {
-                ModelinaRunner.generateFileContents(config, document)
+                ModelinaRunner.generateFileContents(config, document, logger)
             } catch (e: Exception) {
                 diagnostics += error(MODELS_FAILED, "models (${config.language.id}): ${e.message ?: e}", pointer = "/models", source = TemplateSetManifest.FILE_NAME)
                 return
+            }
+            warnings.mapTo(diagnostics) {
+                AsyncApiDiagnostic(MODELS_WARNING, AsyncApiDiagnosticSeverity.WARNING, it, pointer = "/models", source = TemplateSetManifest.FILE_NAME)
             }
             for (file in files) {
                 val path = normalizeTarget(models.target?.let { "$it/${file.path}" } ?: file.path)
@@ -404,6 +413,9 @@ public class TemplateGenerator @JvmOverloads constructor(
 
         /** Diagnostic code: the manifest `models` entry failed (Modelina). */
         public const val MODELS_FAILED: String = "TEMPLATE_MODELS_FAILED"
+
+        /** Diagnostic code: a warning of Modelina about the models; each message once. */
+        internal const val MODELS_WARNING: String = "TEMPLATE_MODELS_WARNING"
 
         /** Diagnostic code: a `.js` script in `helpers/` failed to evaluate (syntax error, throw, budget); source = script path. */
         public const val SCRIPT_FAILED: String = "TEMPLATE_SCRIPT_FAILED"

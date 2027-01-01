@@ -70,8 +70,8 @@ public class ModelinaConfigException(public val errors: List<ConfigError>) :
  * Config keys (see `docs/porting/cli-port.md` for the per-language reference):
  * `language`, `options`, `completeOptions`, `fileOptions`, `presets`, `processor`.
  *
- * Not expressible (callbacks): custom `typeMapping`, `constraints`, custom presets, dependency manager, logger.
- * Use the generators directly for those.
+ * Not expressible (callbacks): custom `typeMapping`, `constraints`, custom presets, dependency manager.
+ * Use the generators directly for those. The logger is a parameter of [ModelinaRunner].
  *
  * @property language output language
  * @property options generator options of the language (`<Lang>Options` properties, `indentation`); none of

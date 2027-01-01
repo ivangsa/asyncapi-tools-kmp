@@ -8,10 +8,12 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.apache.maven.model.Build;
 import org.apache.maven.plugin.MojoFailureException;
+import org.apache.maven.plugin.logging.SystemStreamLog;
 import org.apache.maven.project.MavenProject;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -85,6 +87,34 @@ class MojoTest {
         assertTrue(Files.readString(dir.resolve("target/gen/API.md")).contains("Account Service"));
         assertTrue(dir.resolve("target/gen/src/main/java/UserSignedUp.java").toFile().isFile());
         assertEquals(List.of(dir.resolve("target/gen/src/main/java").toFile().getAbsolutePath()), project.getCompileSourceRoots());
+    }
+
+    @Test
+    void warningsGoToTheMavenLog() throws Exception {
+        String warning = "asyncapi: Failed to convert anonymous_schema_2 to MetaModel, defaulting to AnyModel";
+        MavenProject project = project();
+        assertEquals(List.of(), warnings(configure(new ModelsMojo(), project, "target/quiet")));
+        Files.writeString(dir.resolve("src/main/asyncapi/schemas/user.yml"),
+            "title: UserSignedUp\ntype: object\nproperties:\n  extra: {}\n");
+        assertEquals(List.of(warning), warnings(configure(new ModelsMojo(), project, "target/models")));
+        Files.createDirectories(dir.resolve("set"));
+        Files.writeString(dir.resolve("set/asyncapi-template.yaml"), "name: m\nmodels: {language: java}\n");
+        GenerateMojo generate = configure(new GenerateMojo(), project, "target/gen");
+        generate.templateSet = "set"; // its models and <models> give the same warning
+        assertEquals(List.of(warning), warnings(generate));
+    }
+
+    private static List<String> warnings(AbstractAsyncApiMojo mojo) throws Exception {
+        List<String> warnings = new ArrayList<>();
+        mojo.setLog(new SystemStreamLog() {
+            @Override
+            public void warn(CharSequence content) {
+                warnings.add(content.toString());
+            }
+        });
+        mojo.models = new Models("java", "com.example.model");
+        mojo.execute();
+        return warnings;
     }
 
     @Test

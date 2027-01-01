@@ -6,6 +6,7 @@ import com.asyncapi.kmp.generator.loader.TemplateSetLoader
 import com.asyncapi.kmp.generator.loader.platformTemplateFileSystem
 import com.asyncapi.kmp.generator.testing.CORPUS
 import com.asyncapi.kmp.generator.testing.TestPaths
+import com.asyncapi.kmp.generator.testing.ownDiagnostics
 import com.asyncapi.kmp.generator.testing.parseAsyncApi
 import com.asyncapi.kmp.generator.testing.parseAsyncApiFile
 import com.asyncapi.kmp.handlebars.Helper
@@ -45,7 +46,7 @@ class TemplateGeneratorTest {
         val set = fixtureSet()
         val output = MemoryOutput()
         val result = TemplateGenerator().generate(streetlights(), set, options(set), output)
-        assertEquals(emptyList(), result.diagnostics)
+        assertEquals(emptyList(), result.ownDiagnostics)
         assertTrue(result.files.all { it.status == GeneratedFileStatus.WRITTEN })
 
         val expectedDir = "$fixtures/expected/streetlights-kafka"
@@ -86,7 +87,7 @@ class TemplateGeneratorTest {
             val items = listOf(mapOf("name" to "a"), mapOf("name" to "b"))
             val values = assertNotNull(set.manifest.resolveOptions(config = mapOf("items" to items)).values)
             val result = TemplateGenerator().generate(doc, set, values, output)
-            assertEquals(emptyList(), result.diagnostics)
+            assertEquals(emptyList(), result.ownDiagnostics)
             return output.files.keys.toList() to output.files.values.singleOrNull()?.decodeToString()
         }
         // default (handlebars.js): no parent lookup, standalone lines stripped; empty `when` skips the template
@@ -113,7 +114,7 @@ class TemplateGeneratorTest {
         val result = TemplateGenerator().generate(
             streetlights(), set, options(set, "role=client", "excludeOperationIds=turnOff", "withServers=false"), output,
         )
-        assertEquals(emptyList(), result.diagnostics)
+        assertEquals(emptyList(), result.ownDiagnostics)
         val paths = output.files.keys
         // client: send -> EVENT_CONSUMER, receive -> COMMAND_PRODUCER
         assertTrue("api/DefaultServiceCommandsProducer.ts" in paths, paths.toString())
@@ -144,7 +145,7 @@ class TemplateGeneratorTest {
             "index.md" to "old".encodeToByteArray(),
         )
         val refused = TemplateGenerator().generate(streetlights(), set, options(set), MemoryOutput(existing))
-        assertEquals(listOf(TemplateGenerator.OUTPUT_NOT_EMPTY), refused.diagnostics.map { it.code })
+        assertEquals(listOf(TemplateGenerator.OUTPUT_NOT_EMPTY), refused.ownDiagnostics.map { it.code })
         assertTrue(refused.files.isEmpty())
 
         val output = MemoryOutput(existing)
@@ -168,7 +169,7 @@ class TemplateGeneratorTest {
         val fs = MemoryFileSystem()
         fs.put("/out/keep.txt", "x")
         val refused = TemplateGenerator().generate(streetlights(), set, options(set), GeneratorOutput.directory("/out/", fs))
-        assertEquals(listOf(TemplateGenerator.OUTPUT_NOT_EMPTY), refused.diagnostics.map { it.code })
+        assertEquals(listOf(TemplateGenerator.OUTPUT_NOT_EMPTY), refused.ownDiagnostics.map { it.code })
         val ok = TemplateGenerator().generate(streetlights(), set, options(set), GeneratorOutput.directory("/fresh", fs))
         assertTrue(ok.isSuccess)
         assertEquals("Copied verbatim: {{not rendered}}\n", fs.readBytes("/fresh/LICENSE.txt").decodeToString())
@@ -259,7 +260,9 @@ class TemplateGeneratorTest {
         )
         val output = MemoryOutput()
         val result = TemplateGenerator().generate(streetlights(), set, options(set, "basePackage=org.example"), output)
-        assertEquals(emptyList(), result.diagnostics)
+        // the same schema in two messages; each warning once, files and success are not affected
+        assertEquals(listOf(TemplateGenerator.MODELS_WARNING to "/models"), result.diagnostics.map { it.code to it.pointer })
+        assertTrue(result.isSuccess)
         assertTrue(output.files.isNotEmpty())
         for (path in output.files.keys) {
             assertTrue(path.startsWith("src/main/java/org/example/model/"), path)

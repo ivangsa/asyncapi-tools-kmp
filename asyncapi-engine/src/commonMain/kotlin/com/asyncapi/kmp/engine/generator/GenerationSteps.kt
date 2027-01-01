@@ -25,6 +25,7 @@ import com.asyncapi.kmp.modelina.config.ModelinaConfig
 import com.asyncapi.kmp.modelina.config.ModelinaConfigException
 import com.asyncapi.kmp.modelina.config.ModelinaRunner
 import com.asyncapi.kmp.modelina.metamodel.OutputModel
+import com.asyncapi.kmp.modelina.util.ModelLogger
 import com.asyncapi.kmp.parser.AsyncApiDiagnostic
 import com.asyncapi.kmp.parser.AsyncApiDiagnosticSeverity
 import com.asyncapi.kmp.parser.AsyncApiDocument
@@ -62,11 +63,24 @@ public object GenerationSteps {
         throw parseFailed(error)
     }
 
-    /** Modelina run; [directory] null = in memory. [baseUri] = the input: leftover `$ref`s resolve against it (OQ17). */
-    suspend fun generateModels(config: ModelinaConfig, input: Any?, directory: String?, baseUri: String): List<OutputModel> =
-        try {
-            if (directory == null) ModelinaRunner.generateResolvingRefs(config, input, baseUri)
-            else ModelinaRunner.generateToFilesResolvingRefs(config, input, directory, baseUri)
+    /**
+     * Modelina run; [directory] null = in memory. [baseUri] = the input: leftover `$ref`s resolve against it (OQ17).
+     * The warnings of Modelina are added to [warnings], each message once.
+     */
+    suspend fun generateModels(
+        config: ModelinaConfig,
+        input: Any?,
+        directory: String?,
+        baseUri: String,
+        warnings: MutableSet<String>,
+    ): List<OutputModel> {
+        val logger = object : ModelLogger {
+            override fun warn(message: String, vararg context: Any?) { warnings += message }
+            override fun error(message: String, vararg context: Any?) { warnings += message }
+        }
+        return try {
+            if (directory == null) ModelinaRunner.generateResolvingRefs(config, input, baseUri, logger)
+            else ModelinaRunner.generateToFilesResolvingRefs(config, input, directory, baseUri, logger)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: ModelinaConfigException) {
@@ -80,6 +94,7 @@ public object GenerationSteps {
                 cause = error,
             )
         }
+    }
 
     /**
      * `generate fromTemplate`: same preparation as `generate models` (dereference, traits, schema formats, parser

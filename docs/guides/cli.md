@@ -51,6 +51,8 @@ Languages: `typescript`, `javascript`, `java`, `kotlin`, `scala`, `csharp`, `cpl
 Avro payloads get no model: generate those classes with the Avro tooling of your language. `processor: { avro: true }`
 in the `--config` file generates them here instead.
 
+Warnings about the models go to stderr, or to `warnings` with `--json`. They do not change the exit code.
+
 ## Code and documentation
 
 ```bash

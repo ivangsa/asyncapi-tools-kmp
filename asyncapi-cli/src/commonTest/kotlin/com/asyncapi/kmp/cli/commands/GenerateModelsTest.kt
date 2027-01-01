@@ -150,6 +150,36 @@ class GenerateModelsTest {
     }
 
     @Test
+    fun `warnings go to stderr once each and change nothing else`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            // Modelina gives three warnings for this document, two of them equal
+            write("gitter.yml", readTextFile("${TestPaths.REPO}/testing/oracle/inputs/asyncapi/gitter-streaming.yml"))
+            val warnings = listOf(
+                "Failed to convert anonymous_schema_32 to MetaModel, defaulting to AnyModel",
+                "Java generator, cannot generate this type of model, Rooms",
+            )
+            val args = arrayOf("generate", "models", "java", "gitter.yml", "--packageName=com.example")
+            for (output in listOf(emptyList(), listOf("-o", "out"))) {
+                val result = run(*args, *output.toTypedArray())
+                assertEquals(0, result.exitCode)
+                assertEquals(warnings.joinToString("") { "Warning: $it\n" }, result.stderr)
+                assertTrue(warnings.none { it in result.stdout })
+            }
+            val json = run(*args, "--json")
+            assertEquals(0, json.exitCode)
+            assertEquals("", json.stderr)
+            assertEquals(
+                warnings,
+                json.json.getValue("data").jsonObject.getValue("warnings").jsonArray.map { it.jsonObject.getValue("message").jsonPrimitive.content },
+            )
+        }
+        withWorld {
+            write("simple.yml", simple)
+            assertEquals("", run("generate", "models", "java", "simple.yml", "--packageName=com.example").stderr)
+        }
+    }
+
+    @Test
     fun `stdout json has content and directory json has paths`() = runTest(timeout = 3.minutes) {
         withWorld {
             write("simple.yml", simple)

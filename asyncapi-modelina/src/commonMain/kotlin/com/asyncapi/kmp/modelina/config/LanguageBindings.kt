@@ -136,7 +136,7 @@ internal object LanguageBindings {
                 rawPropertyNames = r.boolean("rawPropertyNames", d.rawPropertyNames),
             )
         },
-        withPresets = { o, presets, processor -> o.copy(presets = presets, processorOptions = processor) },
+        withPresets = { o, presets, processor, logger -> o.copy(presets = presets, processorOptions = processor, logger = logger) },
         defaultComplete = TypeScriptCompleteModelOptions(),
         decodeComplete = { d, r -> d.copy(exportType = r.enum("exportType", d.exportType)) },
         newGenerator = { TypeScriptGenerator(it) },
@@ -165,7 +165,7 @@ internal object LanguageBindings {
                 handleNullable = r.boolean("handleNullable", d.handleNullable),
             )
         },
-        withPresets = { o, presets, processor -> o.copy(presets = presets, processorOptions = processor) },
+        withPresets = { o, presets, processor, logger -> o.copy(presets = presets, processorOptions = processor, logger = logger) },
         defaultComplete = CSharpCompleteModelOptions(),
         decodeComplete = { d, r -> d.copy(namespace = r.string("namespace", d.namespace)) },
         newGenerator = { CSharpGenerator(it) },
@@ -181,7 +181,7 @@ internal object LanguageBindings {
                 namespace = r.string("namespace", d.namespace),
             )
         },
-        withPresets = { o, presets, processor -> o.copy(presets = presets, processorOptions = processor) },
+        withPresets = { o, presets, processor, logger -> o.copy(presets = presets, processorOptions = processor, logger = logger) },
         defaultComplete = Unit,
         decodeComplete = { d, _ -> d },
         newGenerator = { CplusplusGenerator(it) },
@@ -194,7 +194,7 @@ internal object LanguageBindings {
             PresetSpec("json-serializable", listOf("DART_JSON_PRESET")) { dartJsonSerializablePreset() },
         ),
         decodeOptions = { d, r -> d.copy(indentation = r.indentation(d.indentation)) },
-        withPresets = { o, presets, processor -> o.copy(presets = presets, processorOptions = processor) },
+        withPresets = { o, presets, processor, logger -> o.copy(presets = presets, processorOptions = processor, logger = logger) },
         defaultComplete = DartCompleteModelOptions(),
         decodeComplete = { d, r -> d.copy(packageName = r.string("packageName", d.packageName)) },
         newGenerator = { DartGenerator(it) },
@@ -218,7 +218,7 @@ internal object LanguageBindings {
                 unionArrModelName = r.string("unionArrModelName", d.unionArrModelName),
             )
         },
-        withPresets = { o, presets, processor -> o.copy(presets = presets, processorOptions = processor) },
+        withPresets = { o, presets, processor, logger -> o.copy(presets = presets, processorOptions = processor, logger = logger) },
         defaultComplete = GoCompleteModelOptions(),
         decodeComplete = { d, r -> d.copy(packageName = r.string("packageName", d.packageName)) },
         newGenerator = { GoGenerator(it) },
@@ -255,7 +255,7 @@ internal object LanguageBindings {
                 useOptionalForNullableProperties = r.boolean("useOptionalForNullableProperties", d.useOptionalForNullableProperties),
             )
         },
-        withPresets = { o, presets, processor -> o.copy(presets = presets, processorOptions = processor) },
+        withPresets = { o, presets, processor, logger -> o.copy(presets = presets, processorOptions = processor, logger = logger) },
         defaultComplete = JavaCompleteModelOptions(),
         decodeComplete = { d, r -> d.copy(packageName = r.string("packageName", d.packageName)) },
         newGenerator = { JavaGenerator(it) },
@@ -276,7 +276,7 @@ internal object LanguageBindings {
                 moduleSystem = r.enum<JsModuleSystem>("moduleSystem", d.moduleSystem),
             )
         },
-        withPresets = { o, presets, processor -> o.copy(presets = presets, processorOptions = processor) },
+        withPresets = { o, presets, processor, logger -> o.copy(presets = presets, processorOptions = processor, logger = logger) },
         defaultComplete = JavaScriptCompleteModelOptions(),
         decodeComplete = { d, _ -> d },
         newGenerator = { JavaScriptGenerator(it) },
@@ -298,7 +298,7 @@ internal object LanguageBindings {
                 collectionType = r.enum<KotlinCollectionType>("collectionType", d.collectionType),
             )
         },
-        withPresets = { o, presets, processor -> o.copy(presets = presets, processorOptions = processor) },
+        withPresets = { o, presets, processor, logger -> o.copy(presets = presets, processorOptions = processor, logger = logger) },
         defaultComplete = KotlinCompleteModelOptions(),
         decodeComplete = { d, r -> d.copy(packageName = r.string("packageName", d.packageName)) },
         newGenerator = { KotlinGenerator(it) },
@@ -312,7 +312,7 @@ internal object LanguageBindings {
             PresetSpec("json-serializable", listOf("PHP_JSON_SERIALIZABLE_PRESET")) { phpJsonSerializablePreset() },
         ),
         decodeOptions = { d, r -> d.copy(indentation = r.indentation(d.indentation)) },
-        withPresets = { o, presets, processor -> o.copy(presets = presets, processorOptions = processor) },
+        withPresets = { o, presets, processor, logger -> o.copy(presets = presets, processorOptions = processor, logger = logger) },
         defaultComplete = PhpCompleteModelOptions(),
         decodeComplete = { d, r ->
             d.copy(
@@ -333,7 +333,7 @@ internal object LanguageBindings {
             PresetSpec("pydantic", listOf("PYTHON_PYDANTIC_PRESET")) { pythonPydanticPreset() },
         ),
         decodeOptions = { d, r -> d.copy(indentation = r.indentation(d.indentation)) },
-        withPresets = { o, presets, processor -> o.copy(presets = presets, processorOptions = processor) },
+        withPresets = { o, presets, processor, logger -> o.copy(presets = presets, processorOptions = processor, logger = logger) },
         defaultComplete = PythonCompleteModelOptions(),
         decodeComplete = { d, r -> d.copy(packageName = r.string("packageName", d.packageName)) },
         newGenerator = { PythonGenerator(it) },
@@ -349,7 +349,7 @@ internal object LanguageBindings {
             },
         ),
         decodeOptions = { d, r -> d.copy(indentation = r.indentation(d.indentation)) },
-        withPresets = { o, presets, processor -> o.copy(presets = presets, processorOptions = processor) },
+        withPresets = { o, presets, processor, logger -> o.copy(presets = presets, processorOptions = processor, logger = logger) },
         defaultComplete = RustCompleteModelOptions(),
         decodeComplete = { d, r ->
             d.copy(
@@ -389,7 +389,7 @@ internal object LanguageBindings {
                 collectionType = r.enum<ScalaCollectionType>("collectionType", d.collectionType),
             )
         },
-        withPresets = { o, presets, processor -> o.copy(presets = presets, processorOptions = processor) },
+        withPresets = { o, presets, processor, logger -> o.copy(presets = presets, processorOptions = processor, logger = logger) },
         defaultComplete = ScalaCompleteModelOptions(),
         decodeComplete = { d, r -> d.copy(packageName = r.string("packageName", d.packageName)) },
         newGenerator = { ScalaGenerator(it) },

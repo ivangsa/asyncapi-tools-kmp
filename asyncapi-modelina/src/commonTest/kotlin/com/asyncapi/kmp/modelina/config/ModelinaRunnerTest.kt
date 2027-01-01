@@ -5,6 +5,7 @@ import com.asyncapi.kmp.modelina.generators.java.JavaGenerator
 import com.asyncapi.kmp.modelina.generators.java.JavaOptions
 import com.asyncapi.kmp.modelina.testing.createTempDirectory
 import com.asyncapi.kmp.modelina.testing.deleteRecursively
+import com.asyncapi.kmp.modelina.testing.MockLogger
 import com.asyncapi.kmp.modelina.testing.TestPaths
 import com.asyncapi.kmp.modelina.testing.fileExists
 import com.asyncapi.kmp.modelina.testing.fileUri
@@ -36,6 +37,18 @@ class ModelinaRunnerTest {
         assertEquals(direct.generateCompleteModels(input, JavaCompleteModelOptions("my.pkg")).map { it.result }, complete.map { it.result })
         assertTrue(complete.all { "package my.pkg;" in it.result })
         assertTrue(scattered.none { "package my.pkg;" in it.result })
+    }
+
+    @Test
+    fun `the logger receives the warnings of every language`() {
+        val untyped = parseJson("""{"${'$'}id":"Root","type":"object","properties":{"any":{}}}""")
+        for (language in ModelinaLanguage.entries) {
+            val logger = MockLogger()
+            val config = ModelinaConfig(language)
+            val models = ModelinaRunner.generate(config, untyped, logger)
+            assertTrue(logger.warnMock.calls.any { "defaulting to AnyModel" in it[0].toString() }, language.id)
+            assertEquals(ModelinaRunner.generate(config, untyped).map { it.result }, models.map { it.result }, language.id)
+        }
     }
 
     @Test

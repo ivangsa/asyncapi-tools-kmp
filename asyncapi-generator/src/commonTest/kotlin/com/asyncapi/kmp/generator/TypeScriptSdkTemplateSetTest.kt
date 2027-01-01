@@ -5,6 +5,7 @@ import com.asyncapi.kmp.generator.loader.TemplateSetLoader
 import com.asyncapi.kmp.generator.loader.platformTemplateFileSystem
 import com.asyncapi.kmp.generator.testing.CORPUS
 import com.asyncapi.kmp.generator.testing.TestPaths
+import com.asyncapi.kmp.generator.testing.ownDiagnostics
 import com.asyncapi.kmp.generator.testing.parseAsyncApiFile
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -49,7 +50,7 @@ class TypeScriptSdkTemplateSetTest {
         val options = set.manifest.resolveOptions(case.parameters)
         val output = MemoryOutput()
         val result = TemplateGenerator().generate(parseAsyncApiFile(case.document), set, assertNotNull(options.values, options.diagnostics.toString()), output)
-        assertEquals(emptyList(), result.diagnostics, case.name)
+        assertEquals(emptyList(), result.ownDiagnostics, case.name)
         return output
     }
 

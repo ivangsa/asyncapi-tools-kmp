@@ -7,9 +7,11 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecution;
 import org.apache.maven.plugin.MojoExecutionException;
@@ -74,8 +76,9 @@ abstract class AbstractAsyncApiMojo extends AbstractMojo {
             thread.setContextClassLoader(getClass().getClassLoader());
             try {
                 BlockingAsyncApiGeneration generation = new BlockingAsyncApiGeneration(project.getBasedir().getAbsolutePath());
+                Set<String> logged = new HashSet<>();
                 for (GenerationReport report : generate(generation)) {
-                    report.getWarnings().forEach(w -> getLog().warn("asyncapi: " + w));
+                    report.getWarnings().stream().filter(logged::add).forEach(w -> getLog().warn("asyncapi: " + w));
                     getLog().info("asyncapi: " + report.getFiles().size() + " file(s) in " + report.getOutputDirectory());
                 }
             } catch (GenerationException e) {

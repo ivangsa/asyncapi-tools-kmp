@@ -64,6 +64,24 @@ class TemplateCommandsTest {
     }
 
     @Test
+    fun `warnings about the models go to stderr`() = runTest(timeout = 3.minutes) {
+        withWorld {
+            // the helper typeName runs Modelina again: the warning is still printed once
+            write("set/asyncapi-template.yaml", "name: m\nmodels: {language: java}\ntemplates:\n  - {slot: bySchema, template: templates/s.hbs, target: \"{{schemaName}}.txt\"}\n")
+            write("set/templates/s.hbs", "{{typeName schema}}")
+            write("doc.yml", streetlights)
+            write("simple.yml", readTextFile("${TestPaths.REPO}/testing/oracle/inputs/asyncapi/simple.yml"))
+            val r = run("generate", "fromTemplate", "doc.yml", "set", "-o", "out")
+            assertEquals(0, r.exitCode, r.stderr)
+            assertEquals(
+                "Warning: Overwriting existing model with name turnOnOffPayload, are there two models with the same name present? Overwriting the old model.\n",
+                r.stderr,
+            )
+            assertEquals("", run("generate", "fromTemplate", "simple.yml", "set", "-o", "quiet").stderr)
+        }
+    }
+
+    @Test
     fun `json envelope`() = runTest(timeout = 3.minutes) {
         withWorld {
             fixture()
